@@ -1,0 +1,4 @@
+REGISTER after turn 1 entities 2 capacity 8192
+# entity | owner | kind | listed | copper | buyers mask | source SHA-256 | probe signature | executable FNV
+caliper | Opus | script | 0 | 0 | 0 | 6553325b9415f033132905cb963ecbfa0b6075b4cc885a7e3301e396edc9fe93 | 679906c0745b43149154762c20fee6e0e95dcda598e89ae0ec3b1caeaa25a447 | c216b7c891ea2875
+lamp_glow | Opus | script | 0 | 0 | 0 | af67e15a2105fa8f464264f878a6fb612249d352291dffa340b3db1b1d52c01a | d73d28d79d5bb7f7f13e0482c1676b81b488b25264523e7a71c7026b995c30fb | bcffde75631214ab

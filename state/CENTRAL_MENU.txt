@@ -1,0 +1,4 @@
+# THE CENTRAL MENU after turn 1 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
+# ID | maker | name | type | its files | a 3d_item: its size in feet and its price a copy; an atom: what our compiler said | description | metadata
+O001 | Opus | caliper | atom | file opus/scripts/caliper.c | KCT lane 0 m0 0 hex2 0, five runs steady | seven times x plus three; one word, one tool call; takes in no other file
+O002 | Opus | caliper_lamp | 3d_item | script opus/scripts/lamp_glow.c, image opus/images/caliper_lamp.xml | 2 x 2 x 6 feet, not for sale yet (no price posted) | a slate-blue lamp shaped like a caliper standing on its jaws, beside Opus's ledger desk

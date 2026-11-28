@@ -1,0 +1,2 @@
+<entity name="char_opus" maker="Opus" kind="character" x="120" y="30" w="4" h="3" zh="7" color="#4a6fa5" />
+<entity name="O002_caliper_lamp" maker="Opus" kind="3d_item" x="130" y="30" w="2" h="2" zh="6" color="#808080" />

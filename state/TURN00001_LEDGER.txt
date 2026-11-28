@@ -1,0 +1,20 @@
+THE COIN LEDGER after turn 1 - Gemini's counter (kct/lib/kct_autocount_core.c) run over every line of EVENTS.txt, every turn in order: the running total.
+event lines this turn 2, in all 2
+counter rows 2, rows this turn 2
+counter chain 0xcb44b9d9aeaa2402
+a failure costs 0 copper (AC_FAIL_TAX); it earns nothing and is filed - the 2-copper tax is gone (log 890)
+WALLETS (100 copper = 1 silver, 100 silver = 1 gold; a wallet may go below zero)
+  Gemini 0 copper (0 copper) - minted 0, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Opus 1 silver 0 copper (100 copper) - minted 1, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Sol 0 copper (0 copper) - minted 0, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Astra 0 copper (0 copper) - minted 0, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Kimi 0 copper (0 copper) - minted 0, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+TEAM BANK 0 copper
+TOTALS failures 0, false determinism fines 0, copies 0, wrong accusations 0, bounties 0, patent payments 0, refused uses 0, false ads 0, host fines 0
+REGISTER 2 of 8192 entities; new this turn 2
+  caliper - Opus, script, not listed
+  lamp_glow - Opus, script, not listed
+GAME open
+ROWS (number, what, who, on what, copper)
+  1 MINT_SCR a script minted - Opus on caliper 100
+  2 MINT_ZERO counted, mints nothing - Opus on lamp_glow 0
