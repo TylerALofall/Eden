@@ -331,3 +331,65 @@ ADDENDUM 11 (2026-11-28) - THE PRE-LAUNCH REVIEW, CHECKED, AND THE PLAN FOR ITS 
      After it, item 7: how each model hands in its next move on GitHub.
   WAITING FOR: the reviewer's list (a pass condition for each repair - an outside judge for these tests, not written by
   Claude), and the Architect's go.
+
+ADDENDUM 12 (2026-11-28) - THE GO, AND CSHELL 11's PLAN BEFORE ITS CODE. The Architect: "what does two gos get us! Go go !"
+  (the atom list for Gemini's menu, and these repairs). The reviewer's list never arrived; the pass conditions below are
+  Claude's, written before the code. TWO MORE RETRY HOLES FOUND WHILE PLANNING, the same kind as R3, both in the turn:
+  (a) POSITIONS.txt is read (kct_cshell_10.c line 3758), rewritten (3865), and only then the turn's chain line (3914) -
+  a turn played again after a stop between the two moves every character twice; (b) the coin's hand-off files
+  (CURRENT_SUBS/MARKET/ACCUSE/UNITS.txt, probe_input.bin, build/BUILD.sh) are written AFTER the turn's chain line - a stop
+  between them leaves the coin the last turn's hand-offs. Everything else the turn reads it either writes whole first or
+  gets back the same on a second play (the passes, the kept menus, the scripts).
+  CSHELL 11 = CShell 10 and (no output of an old game changes but one new file a turn):
+   1 codes <manifest> -> KCT_CODE_LIST.txt, every .c and .h it names; atoms <raw> -> KCT_ATOM_LIST.txt, one line a file:
+     ATOM (lane 0, m0 0, and our compiler reports no include - log 925), MOLECULE <n> (it compiles and the compiler
+     reports n includes, nested ones too), REFUSED (lane and m0 codes). New launcher kct/team/tools/kct_atoms.sh: the
+     CShell makes the list, the frozen chain runs each file, the compiler's own words are kept whole behind a marker line
+     in KCT_ATOM_RAW.txt, the CShell decides. The compiler is the judge, never a text search (log 359).
+   2 the turn: reads the positions after the last turn from that turn's own TURN<n-1>_POSITIONS.txt (a game begun before
+     CShell 11: the rolling POSITIONS.txt; turn 1: none) and writes TURN<n>_POSITIONS.txt whole before POSITIONS.txt -
+     the one new file a turn, in no receipt, so no chain changes; the hand-off files move BEFORE the chain line.
+   3 the coin: EVENTS.txt is never appended again - rebuilt whole from TURN00001_EVENTS.txt ... TURN<n>_EVENTS.txt (every
+     one must be there before it is touched), the same bytes, so the receipt is the same; gt_commit moves before the
+     chain line. (The 1,048,000-byte read stays until CShell 12 - R4 needs the counter fed in pieces, a change to Gemini's
+     file that goes in with V6.1.)
+   4 gather: when the last turn's coin has not run it answers exit 4 (was an ERR) - the referee then runs
+     kct_turn.sh finish <state> (build, probes, runs, coin of the turn already played) and stops for that tick.
+   5 settle <old> <new> -> SETTLE_REPORT.txt, exit 0 settled, 2 refused: the new TURN_CHAIN.txt begins with the old one
+     byte for byte; every line is a turn or coin line in order (turn n+1 after coin n, coin n right after turn n); every
+     line's receipt in the new state hashes to what its line says and the chain adds up from "none"; what was added ends
+     with a coin line and adds at most one turn; the last turn's two receipts check - every file they name has its
+     fingerprint. NOT CHECKED, said plainly: the data files of EARLIER turns (their receipts are checked, their files are
+     not re-hashed every tick) - the replay check, run by anyone, covers them.
+  THEN: the two-job referee (play without the key, publish after settle), and the rehearsal on its own branch.
+
+ADDENDUM 13 (2026-11-28) - CSHELL 11 DONE (log 927). kct/team/tools/kct_cshell_11.c (1f695a998273f7c8...) by the CShell's
+  copy; its program kct/team/tools/kct_cshell built in the trunk, lane 0 m0 0 hex2 0, c439ec1fdd5fe9a4... == the tested build
+  (two builds the same bytes); launchers kct_turn.sh v1.5 and kct_referee.sh v1.1 (edited in place == the tested copies),
+  NEW kct_atoms.sh (f277b42a0f57773b..., by the CShell's copy); kct/team/ATOM_LIST_1.txt (da30655d6609683a..., the list as
+  run from the trunk at 7624e3d's manifest). FOUND ON THE WAY: OUR COMPILER HOLDS AT MOST 1,024 STRING LITERALS IN ONE PROGRAM
+  (m2 error 27) - CShell 10 already used about 940; the first build of CShell 11 stopped there. The compiler is frozen and
+  stays so: CShell 11's words live in four message tables (one literal each, pieces split by '|', msg_put copies piece n) -
+  about 962 now, room for CShell 12. One more mistake caught before any build: tally already used each_line's "which" 2, so
+  the atom lines take 3. PREDICTED FIRST (scratch c11_PREDICT.txt), ALL MET:
+    P1 two builds the same; P2 the sample turn == EXPECTED_TURN_CHAIN_2.txt, one new file TURN00001_POSITIONS.txt (==
+    POSITIONS.txt); P3 the seven CShell 10 games replay SAME, each folder == its CShell 10 replay but for one positions
+    file a turn, the command logs identical; P4 THE TURN PLAYED AGAIN (merger test turns, Opus walking 100 -> 10, 40 a
+    turn; turn 2's two chain lines taken back off): CShell 11 - chain SAME, 0 files differ; CONTROL CShell 10 - Opus walks
+    on to 20, chain differs, 7 files; P5 THE COIN PLAYED AGAIN (the coin game's two kept zips, coin 2's line taken back
+    off): CShell 11 finish - EVENTS.txt 10 lines, chain SAME, 0 files differ; CONTROL CShell 10 - 14 lines (turn 2's four
+    twice), chain differs; P6 THE REFEREE: a stop after the fingerprints and a stop before them - each next tick answers
+    4, finishes the turn, chain SAME, 0 files differ, the tick after plays nothing; a changed bundle then plays as turn 2,
+    the three games' chains the same; P7 SETTLE: settled - nothing added, a first turn, a next turn, a coin alone; refused,
+    each with its reason and line - a chain not beginning with the old, an old receipt changed, the chain not adding up, a
+    chain ending in a turn, two turns at once, a world file changed, a ledger changed, a line that is not a chain line;
+    P8 THE ATOM LIST: 4,104 files - 2,232 ATOM, 1,643 MOLECULE, 229 REFUSED, every path in the class of log 926; by eye
+    (grep): every MOLECULE file holds "include"; 504 ATOM files hold "#include" text the compiler never took in - under an
+    #if our compiler finds false (kct__divhc3.c: "#ifdef __SSE2__", 61 bytes, nothing left to compile), in a comment or in a
+    string; 20 seconds; the trunk untouched but the run's own ignored files. FROM THE TRUNK: the sample turn ==
+    EXPECTED_TURN_CHAIN_2.txt; the atom list == the test tree's. FOR THE TEAM: an atom by the compiler's word may hold
+    nothing at all (every include switched off) - whether an empty file counts as an atom is the team's to say (log 349
+    proposed "at least one function besides main"; never ruled).
+  OWNED: test state folders copied with cp -r, chain lines taken back off with head and mv, a receipt and data files
+  changed with printf, one test bundle made with Info-ZIP zip - scratch only; a test tree of links to the trunk had to have
+  its links to the trunk's own run-output files removed first, or the run would have written through them.
