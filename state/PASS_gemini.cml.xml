@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<cml>
+  <pass owner="Gemini">
+    <entity name="char_gemini" maker="Gemini" kind="character" x="74" y="28" w="3" h="3" zh="7" color="#20c8d8" />
+  </pass>
+</cml>

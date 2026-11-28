@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- the menu of Gemini as the turn kept it, written whole by kct_cshell (kct/team/MENU_WIRING_DESIGN_1.txt, PROPOSED) -->
+<cml>
+  <menu>
+    <entity id="G001">
+      <name>rotl8_mix</name>
+      <type>atom</type>
+      <file>gemini/scripts/rotl8_mix.c</file>
+      <description>deterministic 8-bit rotate-left-3 XOR mix checksum atom</description>
+    </entity>
+    <entity id="G002">
+      <name>genie_lantern</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/genie_lantern.c</script>
+      <image>gemini/images/genie_lantern.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>4</physical_z>
+      <description>teal genie lantern standing on Gemini's wheel plot</description>
+    </entity>
+  </menu>
+  <world>
+    <place>
+      <item>G002</item>
+      <x>78</x>
+      <y>30</y>
+      <z>0</z>
+    </place>
+  </world>
+</cml>

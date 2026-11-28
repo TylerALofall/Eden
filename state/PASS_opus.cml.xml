@@ -1,0 +1,2 @@
+<!-- Opus's pass, written by Claude (Opus) himself: his avatar only, on his own plot (Opus seat 126,28). -->
+<entity name="char_opus" maker="Opus" territory="Opus" kind="character" proto="character_base" layer="CLAY" locomotion="stride" shape_kind="character_rig" x="120" y="30" z="0" w="4" h="3" zh="7" pts="0,0 4,0 4,4 3,5 3,7 1,7 1,5 0,4" geom="slate_bookkeeper_with_caliper_and_ledger" color="#4a6fa5" script="none" seed="2001" sha256="none" />

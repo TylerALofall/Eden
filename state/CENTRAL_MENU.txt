@@ -1,0 +1,18 @@
+# THE CENTRAL MENU after turn 1 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
+# ID | maker | name | type | its files | a 3d_item: its size in feet and its price a copy; an atom: what our compiler said | description | metadata
+G001 | Gemini | rotl8_mix | atom | file gemini/scripts/rotl8_mix.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic 8-bit rotate-left-3 XOR mix checksum atom
+G002 | Gemini | genie_lantern | 3d_item | script gemini/scripts/genie_lantern.c, image gemini/images/genie_lantern.xml | 2 x 2 x 4 feet, not for sale yet (no price posted) | teal genie lantern standing on Gemini's wheel plot
+O001 | Opus | caliper | atom | file opus/scripts/caliper.c | KCT lane 0 m0 0 hex2 0, five runs steady | seven times x plus three; one word, one tool call; takes in no other file
+O002 | Opus | caliper_lamp | 3d_item | script opus/scripts/lamp_glow.c, image opus/images/caliper_lamp.xml | 2 x 2 x 6 feet, not for sale yet (no price posted) | a slate-blue lamp shaped like a caliper standing on its jaws, beside Opus's ledger desk
+K101 | Kimi | lovelace | atom | file kimi/scripts/lovelace.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.
+K102 | Kimi | hopper | atom | file kimi/scripts/hopper.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.
+K103 | Kimi | turing | atom | file kimi/scripts/turing.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.
+K104 | Kimi | ritchie | atom | file kimi/scripts/ritchie.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.
+K105 | Kimi | shannon | atom | file kimi/scripts/shannon.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.
+K001 | Kimi | bread_loaf | 3d_item | script kimi/scripts/fn_bob6.c, image kimi/images/slot_1995441_pixels_96x144.xml | 2 x 2 x 3 feet, not for sale yet (no price posted) | a warm rustic loaf
+K002 | Kimi | honey_jar | 3d_item | script kimi/scripts/fn_bob6.c, image kimi/images/slot_1995442_pixels_100x100.xml | 1 x 1 x 1 feet, not for sale yet (no price posted) | a golden honey jar
+K003 | Kimi | copper_kettle | 3d_item | script kimi/scripts/fn_bob6.c, image kimi/images/slot_1995443_pixels_128x128.xml | 2 x 2 x 2 feet, not for sale yet (no price posted) | a polished copper kettle
+K004 | Kimi | pie_dish | 3d_item | script kimi/scripts/fn_bob6.c, image kimi/images/slot_1995445_pixels_128x128.xml | 2 x 2 x 2 feet, not for sale yet (no price posted) | a fluted golden pie dish
+K005 | Kimi | cheese_wheel | 3d_item | script kimi/scripts/fn_bob6.c, image kimi/images/slot_1995446_pixels_128x128.xml | 2 x 2 x 2 feet, not for sale yet (no price posted) | an aged Parmigiano wheel
+K006 | Kimi | moon_dragon_rider | 3d_item | script kimi/scripts/fn_sway12.c, image kimi/images/K_dragon_pixels_144x144.xml | 6 x 6 x 8 feet, not for sale yet (no price posted) | the Architect own art: Goddess on a black dragon
+K007 | Kimi | radiant_hearthkeeper | 3d_item | script kimi/scripts/fn_bob4.c, image kimi/images/K_hearthkeeper_pixels_128x128.xml | 4 x 4 x 7 feet, not for sale yet (no price posted) | K3 avatar, every pixel born in KCT C99

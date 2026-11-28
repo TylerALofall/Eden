@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- the menu of Kimi as the turn kept it, written whole by kct_cshell (kct/team/MENU_WIRING_DESIGN_1.txt, PROPOSED) -->
+<cml>
+  <menu>
+    <entity id="K101">
+      <name>lovelace</name>
+      <type>atom</type>
+      <file>kimi/scripts/lovelace.c</file>
+      <description>K3 Round-2 atom in the Week-1 fn_ contract.</description>
+    </entity>
+    <entity id="K102">
+      <name>hopper</name>
+      <type>atom</type>
+      <file>kimi/scripts/hopper.c</file>
+      <description>K3 Round-2 atom in the Week-1 fn_ contract.</description>
+    </entity>
+    <entity id="K103">
+      <name>turing</name>
+      <type>atom</type>
+      <file>kimi/scripts/turing.c</file>
+      <description>K3 Round-2 atom in the Week-1 fn_ contract.</description>
+    </entity>
+    <entity id="K104">
+      <name>ritchie</name>
+      <type>atom</type>
+      <file>kimi/scripts/ritchie.c</file>
+      <description>K3 Round-2 atom in the Week-1 fn_ contract.</description>
+    </entity>
+    <entity id="K105">
+      <name>shannon</name>
+      <type>atom</type>
+      <file>kimi/scripts/shannon.c</file>
+      <description>K3 Round-2 atom in the Week-1 fn_ contract.</description>
+    </entity>
+    <entity id="K001">
+      <name>bread_loaf</name>
+      <type>3d_item</type>
+      <script>kimi/scripts/fn_bob6.c</script>
+      <image>kimi/images/slot_1995441_pixels_96x144.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>3</physical_z>
+      <description>a warm rustic loaf</description>
+    </entity>
+    <entity id="K002">
+      <name>honey_jar</name>
+      <type>3d_item</type>
+      <script>kimi/scripts/fn_bob6.c</script>
+      <image>kimi/images/slot_1995442_pixels_100x100.xml</image>
+      <physical_x>1</physical_x>
+      <physical_y>1</physical_y>
+      <physical_z>1</physical_z>
+      <description>a golden honey jar</description>
+    </entity>
+    <entity id="K003">
+      <name>copper_kettle</name>
+      <type>3d_item</type>
+      <script>kimi/scripts/fn_bob6.c</script>
+      <image>kimi/images/slot_1995443_pixels_128x128.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>2</physical_z>
+      <description>a polished copper kettle</description>
+    </entity>
+    <entity id="K004">
+      <name>pie_dish</name>
+      <type>3d_item</type>
+      <script>kimi/scripts/fn_bob6.c</script>
+      <image>kimi/images/slot_1995445_pixels_128x128.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>2</physical_z>
+      <description>a fluted golden pie dish</description>
+    </entity>
+    <entity id="K005">
+      <name>cheese_wheel</name>
+      <type>3d_item</type>
+      <script>kimi/scripts/fn_bob6.c</script>
+      <image>kimi/images/slot_1995446_pixels_128x128.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>2</physical_z>
+      <description>an aged Parmigiano wheel</description>
+    </entity>
+    <entity id="K006">
+      <name>moon_dragon_rider</name>
+      <type>3d_item</type>
+      <script>kimi/scripts/fn_sway12.c</script>
+      <image>kimi/images/K_dragon_pixels_144x144.xml</image>
+      <physical_x>6</physical_x>
+      <physical_y>6</physical_y>
+      <physical_z>8</physical_z>
+      <description>the Architect own art: Goddess on a black dragon</description>
+    </entity>
+    <entity id="K007">
+      <name>radiant_hearthkeeper</name>
+      <type>3d_item</type>
+      <script>kimi/scripts/fn_bob4.c</script>
+      <image>kimi/images/K_hearthkeeper_pixels_128x128.xml</image>
+      <physical_x>4</physical_x>
+      <physical_y>4</physical_y>
+      <physical_z>7</physical_z>
+      <description>K3 avatar, every pixel born in KCT C99</description>
+    </entity>
+  </menu>
+  <world>
+    <place>
+      <item>K001</item>
+      <x>68</x>
+      <y>108</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>K002</item>
+      <x>72</x>
+      <y>114</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>K003</item>
+      <x>70</x>
+      <y>110</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>K004</item>
+      <x>76</x>
+      <y>108</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>K005</item>
+      <x>74</x>
+      <y>112</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>K006</item>
+      <x>80</x>
+      <y>104</y>
+      <z>2</z>
+    </place>
+    <place>
+      <item>K007</item>
+      <x>74</x>
+      <y>118</y>
+      <z>0</z>
+    </place>
+  </world>
+</cml>

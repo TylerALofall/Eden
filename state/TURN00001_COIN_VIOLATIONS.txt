@@ -1,0 +1,5 @@
+MENU: genie_lantern - no atom record for this script
+MENU: lamp_glow - no atom record for this script
+MENU: fn_bob4 - no atom record for this script
+MENU: fn_bob6 - no atom record for this script
+MENU: fn_sway12 - no atom record for this script

@@ -1,0 +1,3 @@
+<world>
+<entity name="char_kimi" maker="Kimi" territory="Kimi" kind="character" proto="character_base" layer="CLAY" locomotion="soar" shape_kind="character_rig" x="74" y="112" z="0" w="4" h="3" zh="7" pts="0,0 4,0 4,3 3,4 3,7 1,7 1,4 0,3" color="#c94b6d" script="none" seed="3001" sha256="none" />
+</world>

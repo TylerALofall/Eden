@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- the menu of Opus as the turn kept it, written whole by kct_cshell (kct/team/MENU_WIRING_DESIGN_1.txt, PROPOSED) -->
+<cml>
+  <menu>
+    <entity id="O001">
+      <name>caliper</name>
+      <type>atom</type>
+      <file>opus/scripts/caliper.c</file>
+      <description>seven times x plus three; one word, one tool call; takes in no other file</description>
+    </entity>
+    <entity id="O002">
+      <name>caliper_lamp</name>
+      <type>3d_item</type>
+      <script>opus/scripts/lamp_glow.c</script>
+      <image>opus/images/caliper_lamp.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>6</physical_z>
+      <description>a slate-blue lamp shaped like a caliper standing on its jaws, beside Opus's ledger desk</description>
+    </entity>
+  </menu>
+  <world>
+    <place>
+      <item>O002</item>
+      <x>130</x>
+      <y>30</y>
+      <z>0</z>
+    </place>
+  </world>
+</cml>
