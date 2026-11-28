@@ -93,3 +93,9 @@ ADDENDUM 1 (2026-11-28) - CLAUDE SET IT UP INSTEAD. The Architect: "I'd rather y
   The Architect's switches in GitHub's settings (this session cannot reach them): Copilot's automatic review (Settings,
   Rules, Rulesets, a branch ruleset with "Automatically request Copilot code review"), and Actions' write permission if
   the referee's first manual run says it may not push.
+
+ADDENDUM 2 (2026-11-28) - THE REFEREE IS TWO JOBS NOW (kct/team/HOSTING_DESIGN_1.txt ADDENDA 11-14, log 928). The
+  proposed one-job workflow above is replaced: "play" runs the players' programs with read access only and no key kept on
+  disk; "publish" runs none of them, and our CShell's settle must pass before state/ is kept. A push to a branch named
+  rehearsal/... runs one tick on that branch; the first rehearsal on GitHub played the sample bundle and matched this
+  bench byte for byte, and its replay said SAME. The clock is still OFF on main.

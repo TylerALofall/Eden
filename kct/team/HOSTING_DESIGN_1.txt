@@ -393,3 +393,29 @@ ADDENDUM 13 (2026-11-28) - CSHELL 11 DONE (log 927). kct/team/tools/kct_cshell_1
   OWNED: test state folders copied with cp -r, chain lines taken back off with head and mv, a receipt and data files
   changed with printf, one test bundle made with Info-ZIP zip - scratch only; a test tree of links to the trunk had to have
   its links to the trunk's own run-output files removed first, or the run would have written through them.
+
+ADDENDUM 14 (2026-11-28) - R1 DONE AND THE REHEARSAL (log 928; launch check 2 of ADDENDUM 11).
+  .github/workflows/referee.yml is now TWO JOBS: "play" (permissions contents: read; checkout with persist-credentials:
+  false; the referee launcher; the links the launcher made removed; state/ handed on as an artifact, only when anything
+  but the command log changed) and "publish" (permissions contents: write; runs no player's program; our CShell's settle
+  checks the artifact against the kept state/ - on refusal it prints SETTLE_REPORT.txt and stops; then state/ is
+  committed and pushed to the branch the run started on). On main the referee still starts only by hand - THE CLOCK IS
+  OFF; a push to a branch named rehearsal/... runs one tick there.
+  THE REHEARSAL (scratch rehearsal_PREDICT.txt, written before the push): branch rehearsal/1 = main 00f00e8 + players/sol.zip
+  (the bytes of SAMPLE_TURN_1.zip), commit 1c9e0cf; GitHub run 46163765432 (https://github.com/TylerALofall/Eden/actions/
+  runs/46163765432). ALL MET: RH1 play success 16:11:03-08, publish success 16:11:11-20 (every step: checkout, tick, keep,
+  upload; checkout, download, settle, keep), one commit 1ca7d8f "referee tick" by github-actions[bot], 83 files, all in
+  state/; RH2 its state/TURN_CHAIN.txt == the chain of the same players folder played here, byte for byte (turn 00001
+  receipt 59dfa5e7..., coin 00001 receipt 17145bba...) - GitHub's machine == this one; every file both hold the same, the
+  differences only what git leaves out by design (the launcher's links, GATHERED.zip) and state/.gitignore; RH3 the
+  published state replayed here with kct_replay.sh: SAME, 2 lines; RH4 publish began after play ended (GitHub's public
+  jobs list) - the job logs need a login, so the key settings are the workflow file as run, not read from a log; RH5 main
+  stayed 00f00e8 throughout.
+  NOT DONE: removing the branch - GitHub refused the deletion from this session (HTTP 403, three tries); rehearsal/1 stays
+  on GitHub until the Architect removes it (harmless; the referee on main never reads it).
+  OWNED: the commit 0d39500 changed referee.yml without resealing MANIFEST.sha256, so GitHub's proof failed on it (one
+  changed file); resealed in 00f00e8, proof success. My first watch of the run stopped early (my check read the wrong
+  line of GitHub's answer) - watched again by the run's own id.
+  NEXT (from ADDENDUM 11): CShell 12 - Gemini's counter V6.1 (8,192 tools), the per-turn ledger, the event history read in
+  pieces (no 1,048,000-byte ceiling); the menu rule for callable tools (Captain Astra rules first); then item 7, how each
+  model hands in its next move on GitHub.
