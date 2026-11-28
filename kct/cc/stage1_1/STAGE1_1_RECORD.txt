@@ -1,0 +1,29 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | kct_cc stage 1.1 - KCT READS THE MENU (ROADMAP_1 S3, MENU-1): the record (the captain)
+Written 2026-11-21. Predictions logged first (log line 457), structure only.
+THE CHANGE: kct/cc/stage1_1/kct_cc.c = stage 1 + pp_menu (26 lines) + two
+calls in pp_run: before every source, kct/menu/kct_master_definition_sec1.c
+and sec2.c are read through the same directive reader; their definitions stay
+(names and bodies copied into the pool by pp_setmac - read before trusting
+it), their text is dropped (the source's line numbers do not move).
+Stage 1 (kct/cc/kct_cc, 6f578ef7...) is untouched.
+P1 root property: lines 3-2253 == layer6_m2/M2.c lines 1-2251 (cmp 0). HELD
+P2 fixed point: m2 -> a, a -> b, b -> c; a == b == c; kct/cc/stage1_1/kct_cc
+   sha256 7a633d4bee1fc91527ba63a0e16b73064bd3aee0bb435cef919f86ef895c52b9,
+   118823 bytes. HELD
+P3 the 43 #-free sources (M2.c, kct_cc.c, t1-t41): output and exit equal to
+   stage 1's, 43 of 43. HELD
+P4 with stage 1.1 in the seat: NEVER_CHECKS 11/0, SLICE_CHECKS 5/0. HELD
+P5 a file using size_t, const, EINVAL, NULL, true with no include: stage 1
+   refuses it (25); stage 1.1 builds it (0 0 0) and it returns 29 (7 + 22). HELD
+P6 the gate (glibc 2.44 + coreutils 9.12, kct/stack/TOOL_gate_kcc.sh unchanged):
+   the trunk's 2 doors:           918 -> 931 compiled (899 + 32), lost 0
+   + Gemini's 8 doors (verbatim): 976 compiled (935 + 41), lost 0;
+                                  admitted 970 (929 + 41), fixed point pass 2
+   (earlier: 8 doors alone 957; the defines bolted onto the doors 963)
+   Every file stage 1 compiled still compiles. HELD
+NOT YET (named): MENU-2 (a word given a second meaning is still taken
+silently - measured at log line 388); the three WATCH holes; the unsigned
+maxima; capacity checked by KCT (the slice keeps it by convention). KCT does
+not define __GNUC__: GNU headers take their non-gcc branches (register_t).
+Rows kept: kct/cc/stage1_1/gate/MENU_ONLY_* and MENU_DOORS_*.
+VERDICT checks=6 failed=0

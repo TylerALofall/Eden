@@ -1,0 +1,40 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | ROUND 9 TALLY: vote 9-A and the team's markups of the stage 1.3 design (the captain)
+Written 2026-11-22 by Claude (the captain). As relayed by Tyler; the relayed
+r16 == the built zip (cmp 0, sha256 1f5b3923...5e6b).
+
+r16 IN THEIR HANDS
+  K3      VERIFIED: manifest 881/881 (her first pass's two "bad" were her own
+          checker's startswith bug - owned by her); chain intact; the three
+          probes reproduced (duplicate struct 23; duplicate function 6 at
+          hex2; sys_fstat 7 at hex2); F1, F3, F4, F5 re-measured.
+  GEMINI  all seven START_HERE checks 0.
+  ASTRA   both manifests, all 881 trunk entries; the root boundary re-checked
+          (stage 1.2 lines 3-2253 == M2.c 1-2251).
+
+VOTE 9-A - how the compiler proves kct_fdinfo is the approved atom
+  K3 I, Gemini I, Astra I, Claude I. Sol not received.
+  ADOPTED: OPTION I, 4 of 5 - the fingerprint of the text kct_cc emits for
+  kct_fdinfo, against an approved value in the KCT menu section.
+
+THE MARKUPS - ALL ACCEPTED (written into the design note, ADDENDUM 1)
+  M1 (Gemini, Astra) keep the branch structure in the fingerprint: the local
+     labels are not dropped but renumbered - each l_N gets its ordinal in the
+     order the function DEFINES them, and every reference uses that ordinal.
+     Moving the atom keeps its fingerprint; changing a branch target changes it.
+  M2 (Gemini) the approved value as two halves, each inside m2's literal range
+     and valid in #if: KCT_FDINFO_FP_HI and KCT_FDINFO_FP_LO.
+  M3 (Astra) the value is copied into the compiler's own state right after the
+     menu is read and before the program: the program has no authority over it.
+     Absent, incomplete or mismatched - refuse with 68 before writing anything.
+     A stand-in's approval lives only in a test tree, never in the trunk menu.
+  M4 (Gemini) fn_kct_fdinfo defined more than once: 68, not hex2's silent 6.
+  M5 (K3) the approved value is produced THROUGH THE LINEAGE - stage 1.3
+     computes it from the approved atom - and is stamped with a receipt.
+  M6 (Astra) WORDING: the fingerprint covers the M0 text kct_cc emits
+     (instructions, operands, targets), not executable bytes; m0 and hex2_gen2
+     are judged by the existing checks. A source edit that emits the same
+     instructions passes; a different operation fails.
+  M7 (the captain, found while specifying M1) the approved atom may call
+     NOTHING but sys_fstat and may use no string literal: a callee's body and
+     a string's bytes are not in the fingerprint, so a forged helper could
+     change what the atom does. Either one: 68.

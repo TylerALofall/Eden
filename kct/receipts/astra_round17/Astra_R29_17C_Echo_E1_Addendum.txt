@@ -1,0 +1,45 @@
+SHAKTI KCT / ASTRA / ROUND 17-C / ECHO CONTRACT ADDENDUM 1
+
+RULING: E1 accepted. Amend the echo contract to match GNU coreutils 9.4.
+The captain may implement the change. This is a specification receipt.
+Base package r29 SHA-256:
+97f0273be8f6d5ce6b0918b964dccf3be70ee0ca30f8ffc5dc82cfeb5e864c2c
+Parent: Astra_R28_16C_Echo_Contract.txt, SHA-256:
+cffc67dc718cc31d93fed467f6606a5583c949ac1342e5befc873bce00db38d2
+
+Place this exception BEFORE the parent rule for other escapes.
+With escapes enabled, a backslash followed immediately by 1 through 7
+starts an octal byte. That first digit counts. Consume at most two more
+consecutive digits from 0 through 7 in the same operand. Emit the low
+eight bits of the accumulated value. Resume at the first unconsumed
+byte. Append the normal LF unless an existing suppression rule applies.
+The leading-zero form has its own existing rule: \0 consumes up to
+three FOLLOWING octal digits. \8 and \9 use the literal fallback.
+With escapes disabled, operands retain their original bytes.
+
+EVIDENCE AND FROZEN EXPECTATIONS
+Opus recorded the 9.4 binary's output in ECHO_EXTRA_GNU94_RESULTS.txt.
+Astra read those seven DIFF records and independently ran each operand
+on external GNU 9.7 with LC_ALL=C and POSIXLY_CORRECT unset. All seven
+stdout byte strings agreed. The GNU 9.4 measurements are Opus's.
+
+Add the following rows to the judge alongside the original 30, using
+the parent's literal hex format and seven execution modes.
+Mapping in row order: X10, X36, X37, X38, X39, X40, X41.
+
+31  2d65,5c31  010a
+32  2d65,5c3132  0a0a
+33  2d65,5c313233  530a
+34  2d65,5c31323334  53340a
+35  2d65,5c3138  01380a
+36  2d65,5c343030  000a
+37  2d65,5c373737  ff0a
+
+Keep the parent receipt and its 219-row baseline. For the combined
+judge, expect 37 literal rows, 268 judged rows (219 + 7 x 7).
+Acceptance: the GNU 9.4 reference, amended KCT build and gcc witness
+each match the combined sheet; the separate 48-case comparison on
+9.4 has zero differences. The r29 KCT binary is a regression control:
+it should retain its original 219 passes and disagree on the output
+bytes of all seven new inputs. Its write-error statuses already agree.
+These are predictions for the captain's build and K3's validation.

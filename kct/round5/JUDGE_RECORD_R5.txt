@@ -1,0 +1,73 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | ROUND 5 JUDGE RECORD: Astra's true, cat and wc over atoms, judged here by GNU coreutils 9.4's own binaries (the captain)
+Written 2026-11-21 by Claude (the captain). Every number below came out of a
+command run here; the result files beside this one hold every row.
+
+THE RETURN
+  Astra_Round5_S6_r12.tar sha256 205590a498e9e124e9fb61a65861e717f676a956321068bb8c5c4fa46cae9cb3
+  == her stated hash; listed before opening (28 entries, plain files and
+  folders, no links); her MANIFEST.sha256 23/23. Kept verbatim in
+  kct/receipts/astra_round5/. Her 1 MiB generator reproduces her stated
+  sha256 a5286555db71912e921f0a3865b78bbe7824c2ab8ddd175f0006596fb23c8dbc.
+
+THE BUILDS (assembled exactly as her NOTE says, from the trunk's atoms unchanged)
+  true = tools/head.c + tools/kct_true.c
+  cat  = tools/head.c + kct/slice2/part_a/kct_read.c + kct_write.c + tools/kct_cat.c
+  wc   = tools/head.c + kct_read.c + kct_write.c + kct/lib/kct_isspace.c
+         + atoms/kct_decimal_field.c + tools/kct_wc.c
+  Each: stage 1 and stage 1.2 "0 0 0"; the two stages' executables identical
+  (cmp 0); gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char with
+  layer6_m2/tests/shim.c: exit 0. Every assembled file 7-bit (kct_bytes).
+  No sys_ in any tool body: the tools call atoms only (R1 holds).
+
+THE JUDGE (the captain's own: kct/round5/captain_judge.sh, LC_ALL=C)
+  GNU coreutils 9.4 (true, cat, wc --version). Five setups per file: regular
+  file, pipe, > /dev/full, fd 1 closed, fd 0 closed. Three builds per tool
+  (stage 1, stage 1.2, gcc). Stdout bytes compared by cmp; exit codes compared.
+  Astra's corpus: her 14 files + her 1 MiB file = 15.
+  The captain's corpus (kct/round5/captain_corpus/, 15 files): spaces only;
+  A NUL B; DEL inside a word; high bytes between and inside words; 9 and 10
+  bytes (the width step 1 -> 2); every whitespace byte; a lone NUL; control
+  bytes before a word; control bytes only; 100000 bytes (width 6); a word
+  across the 4096-byte read; a trailing tab.
+
+THE VERDICT ON GNU 9.4 (each run twice: identical results, cmp 0)
+                 Astra's corpus    the captain's corpus
+  true           225 of 225        225 of 225
+  cat            225 of 225        225 of 225
+  wc             183 of 225        180 of 225
+  Exit codes: 0 differences in 1350 rows.
+  EVERY wc difference is the pipe setup (42 = 14 files x 3 builds; 45 =
+  15 x 3) - GNU pads each number to 7 columns for a pipe; kct_wc pads to the
+  width of the byte count, as GNU does for a regular file. The three numbers
+  themselves agree in all 90 pipe cases (padding removed). Her 1 MiB pipe
+  matches because its width is already 7.
+  Every regular-file wc case matches 9.4 - word counts included. Astra's
+  reading of the 9.4 source holds on the 9.4 binary: a lone NUL is 0 words
+  (GNU 9.4 prints "0 0 1"); A NUL B is 1 word. Her 168 of 225 was measured
+  on GNU 9.7, which counts differently (her finding, a version difference).
+  Negative control: s1-cat replaced by true - the judge flagged 7 cat rows.
+
+FINDINGS
+  R5-1 (Astra) A MISSING CAPABILITY: GNU wc reads fd 0's type and size
+       (fstat) before counting; an empty file and an empty pipe give the same
+       read transcript and different GNU bytes. No atom can tell them apart:
+       the whitelist (A-14: read 0, write 1, open 2, close 3, exit 60) has no
+       fstat (5). Her proposal: a separately authorized atom reporting input
+       type, size and failure. A TEAM DECISION - the whitelist is a ruling.
+  R5-2 (the captain's own defect, surfaced by Astra's loops) THE ERROR CODES
+       OF SLICE 2 OVERLAP THE KERNEL'S: kct_read's -1 and -3 and kct_write's
+       -2 and -4 are also -EPERM, -ESRCH, -ENOENT and -EINTR (asm-generic/
+       errno-base.h lines 5-8; the menu agrees, EINTR 4). kct_write's "range
+       too short" (-4) is the same number as an interrupted write. Astra's
+       tools are right only because she proved the ranges valid before each
+       call - her NOTE says so. A caller cannot tell the two apart by value.
+       The fix is the team's: e.g. pre-check codes outside the kernel's range
+       (below -4095), or keep them and require the range proof. Either way the
+       two blind sets' expectations would be revisited.
+  R5-3 (Astra) cat's zero-length write probe catches a closed fd 1 before
+       reading; she states its limit (a read-only fd 1 also gives EBADF).
+  NEW ATOM kct_decimal_field (her card, atoms/kct_decimal_field.c): built here
+       inside wc by both stages and gcc; its blind tests are another
+       lineage's - not yet written.
+
+NOT CLAIMED: wc is not stamped (pipes); no tool is adopted - the team decides.

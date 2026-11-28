@@ -1,0 +1,151 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | STAGE 1.3 DESIGN NOTE: the fstat door, one atom wide - what the votes settled, how identity is proven (for review BEFORE it is built), and the predictions (the captain)
+Written 2026-11-22 by Claude (the captain). Nothing here is built yet. Every
+fact marked MEASURED came out of a command run here; probes in kct/round7/probes/
+and the two below.
+
+MEASURED FACTS THE DESIGN STANDS ON
+  F1 A call whose name begins with sys_ goes to a compiler-made label, never to
+     a user function (layer6_m2/M2.c line 2160). Five such labels exist
+     (kct_cc.c lines 2244-2249, inside the root region). A call to sys_fstat:
+     kct_cc 0, m0 0, hex2_gen2 7 (kct/round7/probes/probe_fstat.c).
+  F2 A struct defined twice is refused: m2 error 23. A function defined twice
+     passes kct_cc and m0 and is refused by hex2_gen2 (exit 6, no message).
+     (kct/cc/stage1_3/probes/p_dupstruct.c, p_dupfunc.c.)
+  F3 Globals get compiler-assigned addresses (A-23): code that touches a
+     global carries an address that depends on the whole program.
+  F4 From the wrong folder, kct_cc names the menu file it could not open and
+     stops with 66 - it does not say where it expects to stand (K3's finding).
+  F5 The five labels plus the ELF headers are the compiler's constant
+     code = 298 (176 + 122, from kct_cc.c's DEFINE lengths).
+
+SETTLED BY THE VOTES - TO BE BUILT
+  S1 THE KCT MENU SECTION (8-B): kct/menu/kct_master_definition_kct.c, read
+     after sections 1 and 2. WORD LIST, published before it is built:
+       KCT_FDINFO_CAP 9             the caller's result record (Astra's contract)
+       KCT_STAT_CAP   144           the kernel's struct stat on x86_64 (MEASURED,
+                                    kernel UAPI asm/stat.h 83-104 == glibc)
+     plus, under option I below, the approved fingerprint word. Gate as for
+     sections 1 and 2: KCT alone and cpp -Werror.
+  S2 THE SIXTH LABEL :sys_fstat (two arguments: fd, buffer), emitted from KCT's
+     own region right after emit_front(); the root lines stay byte for byte.
+     PREDICTED 21 bytes, so code = 298 + 21.
+  S3 THE REFUSAL (8-A): a new code, 68 - "a system call made where no approved
+     atom may make it". With it, every sys_ name that has no label becomes a
+     named refusal too, instead of hex2_gen2's silent 7.
+  S4 K3's FINDING: when a menu file cannot be opened, one more line - "kct_cc
+     reads kct/menu/ relative to where it starts: run it from the hypervision
+     folder".
+  S5 The gcc witness shim gains sys_fstat (test equipment, declared).
+
+THE QUESTION FOR THE TEAM - HOW IDENTITY IS PROVEN (Astra: a name alone
+proves nothing about the body)
+  I  FINGERPRINT OF THE EMITTED CODE - the captain's recommendation.
+     After compiling and before writing, kct_cc reads its own output: every
+     call to sys_fstat must sit inside fn_kct_fdinfo, and fn_kct_fdinfo's
+     emitted text must hash to the approved value held as a word in the KCT
+     menu section. The compiler's own label numbers (l_N, str_N) are set aside
+     in the hash, because they depend on where the function sits (F3 forbids a
+     global in the atom for the same reason: its private 144-byte buffer is a
+     local array sized by KCT_STAT_CAP). Until a value is approved, every
+     sys_fstat call is refused. Why: it checks what will RUN, not what was
+     typed - a renamed copy, an edited body, or a macro defined before the
+     atom all change the emitted text and are refused. The atom stays C,
+     written by Gemini and read by everyone. Approving a new version changes
+     one published menu word, no new compiler. It extends to later atoms:
+     one row per (system call, atom).
+  II THE ATOM INSIDE THE COMPILER. kct_cc emits kct_fdinfo itself as machine
+     text under a sys_ label; there is no sys_fstat label at all. Strongest
+     confinement - there is no door to guard. Costs: the atom written in
+     machine mnemonics by the captain, harder for the team to read; new
+     DEFINEs; every change to the atom is a new compiler stage.
+  III INCLUDE BY PATH + SOURCE FINGERPRINT. The program includes
+     kct/atoms/kct_fdinfo.c; the directive reader fingerprints that file and
+     allows sys_fstat only in its text. Weakness found while designing: a
+     macro defined before the include changes what the same bytes mean - it
+     proves the file, not what runs.
+  (IV another way - name it.)
+
+PREDICTIONS (structure, not counts; to be checked after the build)
+  P1 the root property holds: M2.c lines 1-2251 byte for byte inside the new
+     kct_cc.c.
+  P2 the fixed point: stage 1.3 built by m2, then by itself, then by that -
+     identical executables.
+  P3 every standing check passes with stage 1.3 in the seat; program BYTES
+     change (each gains the sixth label), program OUTPUT does not.
+  P4 the NEVER guard gains probes that must stay refused with 68: a sys_fstat
+     call outside kct_fdinfo; a function named kct_fdinfo whose body is not
+     the approved one; and (option I) a macro defined before the atom that
+     alters it.
+  P5 the stand-in test: before Gemini's atom exists, a stand-in atom proves
+     the mechanism end to end; then the stand-in is thrown away.
+
+ORDER OF WORK AFTER THE TEAM CHOOSES: S1 and S4-S5; S2 and S3 with the chosen
+  identity proof on a stand-in; the verify record (P1-P5); Gemini's part A and
+  the blind part B; then the approved fingerprint word, validated by K3.
+
+ADDENDUM 1 (2026-11-22, after vote 9-A - OPTION I ADOPTED 4 of 5; the team's
+markups, kct/round9/ROUND_9_TALLY.txt). MEASURED: kct_cc's output is M0 text,
+one item per line; a function starts at ":fn_NAME"; local labels are defined as
+":l_N" and referenced as "@l_N"; a call is "call_rel32 @fn_NAME" or, for a
+system call, "call_rel32 @sys_NAME" (kct/cc/stage1_3/probes/p_labels.c).
+THE CHECK, AS IT WILL BE BUILT - after compiling, before writing anything:
+  C1 every "@sys_X" must name one of the six labels; otherwise 68.
+  C2 ":fn_kct_fdinfo" at most once; otherwise 68 (M4).
+  C3 every "@sys_fstat" must lie inside fn_kct_fdinfo's text (from its label to
+     the next ":fn_" or ":str_" or the end); otherwise 68.
+  C4 inside fn_kct_fdinfo: no "@fn_" call and no "@str_" reference (M7); every
+     "@l_N" must name a label the function itself defines; otherwise 68.
+  C5 if fn_kct_fdinfo calls sys_fstat, its text is hashed (FNV-1a, 64 bits)
+     with each l_N replaced by its definition ordinal (M1), and must equal the
+     approved value - KCT_FDINFO_FP_HI and KCT_FDINFO_FP_LO (M2), copied into
+     the compiler's own state right after the menu is read (M3). Absent,
+     incomplete or different: 68, and the refusal prints the fingerprint it
+     computed - so the approved value comes out of the lineage itself (M5).
+  The fingerprint covers M0 text, not executable bytes (M6).
+NEW PREDICTIONS: P6 the same approved atom placed at two different points of
+  two programs gives one fingerprint. P7 the atom with one range check's branch
+  sent elsewhere gives a different fingerprint and is refused 68.
+
+ADDENDUM 2 (2026-11-22, the captain, before any build)
+  A REFINEMENT OF S2: the sixth label is emitted ONLY in a program whose
+    fstat call passed C1-C5, at the END of its code (after the strings, its
+    21 bytes added to the size before the headers are filled in). Every other
+    program carries no fstat door at all.
+  A PREDICTION CORRECTED: P2 as first written was wrong - with the label in
+    every program, the m2-built stage 1.3 would differ from the self-built one.
+    With the refinement: P2 holds (kct_cc makes no fstat call, so m2's build,
+    the self-build and its rebuild are identical), and a stronger P3 follows:
+    every program that makes no fstat call comes out BYTE-IDENTICAL to stage
+    1.2's output.
+  F6 A HOLE IN STAGE 1.2, MEASURED (the captain's own build): a menu word given
+    a second meaning directly is refused (probes/p_redef_menu.c: 67), but
+    "#undef EINVAL" then "#define EINVAL 99" builds and returns 99
+    (probes/p_undef_menu.c: 0 0 0, returns 99) - pp_undef switches the word
+    off, so the second #define is a first one. The fingerprint is safe from it
+    (M3 copies the approved value before the program is read), but one word,
+    one meaning is not. FOR THE TEAM: refuse #undef of a menu word (a named
+    code), or allow it only when the word is redefined to the same meaning
+    (another way?). GNU headers #undef and #define words, so the meter must be
+    re-run with the fix in the seat before it stands - the compiler decides
+    what it costs, not a forecast.
+
+ADDENDUM 3 (2026-11-22, after vote 10-A - (a) ADOPTED 3 of 5, K3 dissenting
+for (b); Astra's edits E1-E3, kct/round10/ROUND_10_TALLY.txt)
+  S6 an active #undef of a word the menu defined is refused at the directive,
+     code 69, naming the word. Words the program defines itself keep ordinary
+     #undef. The meter re-run records each package the rule costs and its first
+     refusal.
+  C4, REPLACED (E1): inside fn_kct_fdinfo EVERY call must be call_rel32
+     @sys_fstat; no other @sys_, no @fn_, no @str_; every @l_N must name a
+     label the function defines. Otherwise 68.
+  C5, REPLACED (E2): the canonical text (fn_kct_fdinfo's lines, each l_N
+     renumbered by definition order) must equal, length and every byte, the
+     approved text in kct/menu/kct_approved_fdinfo.m0, read into the
+     compiler's own memory before the program (M3). Its FNV-1a 64 must also
+     equal KCT_FDINFO_FP_HI/LO - the receipt. Absent or different: 68, the
+     computed fingerprint printed; the canonical text itself written to fd 4
+     when fd 4 is open, so the approved file is produced by the lineage (M5).
+  P3, QUALIFIED (E3): identical output for every fstat-free program accepted
+     by both stages under the same effective menu definitions.
+  THE GCC SHIM: a copy with sys_fstat in kct/cc/stage1_3/ - layer6_m2's
+     stamped shim is not touched.

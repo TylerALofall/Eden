@@ -1,0 +1,65 @@
+ENOTSUP | glibc userspace alias beyond kernel UAPI; pinned glibc 2.44 header unavailable here.
+INT16_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+INT32_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+INT64_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+INT8_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+INT8_MAX | Associated type int8_t withheld.
+INT8_MIN | Associated type int8_t withheld.
+INTMAX_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+INT_FAST16_MAX | Associated type int_fast16_t withheld.
+INT_FAST16_MIN | Associated type int_fast16_t withheld.
+INT_FAST32_MAX | Associated type int_fast32_t withheld.
+INT_FAST32_MIN | Associated type int_fast32_t withheld.
+INT_FAST64_MAX | Associated type int_fast64_t withheld.
+INT_FAST64_MIN | Associated type int_fast64_t withheld.
+INT_FAST8_MAX | Associated type int_fast8_t withheld.
+INT_FAST8_MIN | Associated type int_fast8_t withheld.
+INT_LEAST8_MAX | Associated type int_least8_t withheld.
+INT_LEAST8_MIN | Associated type int_least8_t withheld.
+LLONG_MAX | long long rank is unavailable in m2; equal numeric width does not preserve rank.
+LLONG_MIN | long long rank is unavailable in m2; equal numeric width does not preserve rank.
+MB_LEN_MAX | Maximum multibyte encoding length across locales needs the target locale contract.
+SIG_ATOMIC_MAX | N1256 7.18.3; associated target type and range unverified.
+SIG_ATOMIC_MIN | N1256 7.18.3; associated target type and range unverified.
+SIZE_MAX | KCT rejects use of (~0UL) in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+UINT16_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+UINT32_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+UINT32_MAX | KCT rejects use of 0xffffffffU in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+UINT64_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+UINT64_MAX | KCT rejects use of (~0UL) in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+UINT8_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+UINTMAX_C | N1256 7.18.4 requires a function-like macro; KCT rejects invocation.
+UINTMAX_MAX | KCT rejects use of (~0UL) in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+UINTPTR_MAX | KCT rejects use of (~0UL) in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+UINT_FAST16_MAX | Associated type uint_fast16_t withheld.
+UINT_FAST32_MAX | Associated type uint_fast32_t withheld.
+UINT_FAST64_MAX | Associated type uint_fast64_t withheld.
+UINT_FAST8_MAX | Associated type uint_fast8_t withheld.
+UINT_LEAST32_MAX | KCT rejects use of 0xffffffffU in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+UINT_LEAST64_MAX | KCT rejects use of (~0UL) in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+UINT_MAX | KCT rejects use of 0xffffffffU in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+ULLONG_MAX | long long rank is unavailable in m2; equal numeric width does not preserve rank.
+ULONG_MAX | KCT rejects use of (~0UL) in the C expression (exit 5). No spelling validated in both preprocessing and C with the required unsigned type.
+WCHAR_MAX | N1256 7.18.3; associated target type and range unverified.
+WCHAR_MIN | N1256 7.18.3; associated target type and range unverified.
+WINT_MAX | N1256 7.18.3; associated target type and range unverified.
+WINT_MIN | N1256 7.18.3; associated target type and range unverified.
+__extension__ | Token deletion lacks a general equivalence proof for its source-language meaning.
+__restrict | Token deletion lacks a general equivalence proof for its source-language meaning.
+bool | N1256 7.16 requires _Bool. unsigned long retains 2 on assignment; see probes.
+const | Token deletion lacks a general equivalence proof for its source-language meaning.
+errno | N1256 7.5 requires a modifiable int lvalue; no backing errno object supplied.
+inline | Token deletion lacks a general equivalence proof for its source-language meaning.
+int8_t | signed char use refused by KCT (20).
+int_fast16_t | Fastest ABI choice needs pinned implementation evidence; N1256 7.18.1.3 does not select an underlying type.
+int_fast32_t | Fastest ABI choice needs pinned implementation evidence; N1256 7.18.1.3 does not select an underlying type.
+int_fast64_t | Fastest ABI choice needs pinned implementation evidence; N1256 7.18.1.3 does not select an underlying type.
+int_fast8_t | Fastest ABI choice needs pinned implementation evidence; N1256 7.18.1.3 does not select an underlying type.
+int_least8_t | signed char use refused by KCT (20).
+offsetof | N1256 7.17 requires a function-like macro.
+restrict | Token deletion lacks a general equivalence proof for its source-language meaning.
+uint_fast16_t | Fastest ABI choice needs pinned implementation evidence; N1256 7.18.1.3 does not select an underlying type.
+uint_fast32_t | Fastest ABI choice needs pinned implementation evidence; N1256 7.18.1.3 does not select an underlying type.
+uint_fast64_t | Fastest ABI choice needs pinned implementation evidence; N1256 7.18.1.3 does not select an underlying type.
+uint_fast8_t | Fastest ABI choice needs pinned implementation evidence; N1256 7.18.1.3 does not select an underlying type.
+wchar_t | R3 wide-character ABI unspecified; N1256 7.17 leaves its integer type implementation-defined.

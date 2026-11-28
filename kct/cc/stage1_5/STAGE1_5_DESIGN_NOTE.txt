@@ -1,0 +1,107 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | STAGE 1.5 DESIGN NOTE: no dead code - the Architect's rule, measured first (for review BEFORE it is built) (the captain)
+Written 2026-11-22 by Claude (the captain). Nothing here is built.
+THE ARCHITECT: "before said and done, no dead code is my vote"; the order of
+steps is the captain's to decide - measure first, then design, then build.
+
+MEASURED (stage 1.4, this machine; scratch probes, numbers from commands)
+  D1 the Architect's question (log 538): in a program with the argument door,
+     the old :rt_start stays as 15 bytes of dead code; hand-repointing the
+     header to it still runs (Linux zeroes rbp), and the edit changes the
+     executable's sha256.
+  D2 EVERY program also carries the five built-in helpers - sys_read, sys_write,
+     sys_open (25 bytes each), sys_close (17), sys_exit (15): 107 bytes, written
+     by emit_front() whether called or not. The argc probe calls none of them
+     (107 dead bytes); kct_cc's own output calls all five (read 2, write 25,
+     open 4, close 4, exit 2 references).
+  D3 m0 accepts trailing spaces on a line with identical output; "b8 %60" for
+     "mov_eax_imm32 %60" gives identical output; "48 89 c7" for mov_rdi_rax and
+     "0f 05" for syscall give the SAME executable bytes (cmp 0) - only the
+     intermediate text groups the hex differently.
+  D4 the old startup's text is 68 characters; the new startup written as
+       :rt_start / 31 ed / call_rel32 @fn_main / 48 89 c7 / b8 %60 / 0f 05
+     is 58 - padded with 10 spaces it fits exactly, so no position moves.
+
+THE DESIGN (stage 1.5 = stage 1.4 + KCT-region code only; root lines untouched)
+  N1 THE STARTUP IN PLACE: in a program that gets sys_argp, the compiler
+     overwrites the old :rt_start text in its own output with D4's text of the
+     same length (2 more machine bytes: code + 2). No "$rt_argvs" header swap,
+     no stub at the end, no second entry: the one startup zeroes rbp itself.
+     This REPLACES stage 1.4's S3 (whose stub left 15 dead bytes).
+  N2 UNUSED HELPERS BLANKED: after the gate's scan, each of the five helpers
+     that no line of the program calls ("@sys_read" ...) has its text in the
+     output overwritten with spaces of the same length and its bytes taken off
+     the code size. A program carries exactly the helpers it calls.
+  N3 doors stay as stage 1.3/1.4 made them: emitted only when used.
+
+PREDICTIONS (structure; byte facts falsifiable by p_filesz == file length)
+  P1 root property. P2 fixed point - kct_cc calls all five helpers and has no
+     argument door, so m2's build == the self-build == its rebuild.
+  P3 every program's BEHAVIOR unchanged: all eight standing checks pass with
+     1.5 in the seat; the meter's verdicts unchanged. Program BYTES change only
+     by the blanked helpers (and, with the argument door, the in-place startup);
+     a program that calls all five and no door is byte-identical to 1.4's.
+  P4 every built executable's header size == its length.
+  P5 the stand-in argument pair: Astra's table again, KCT == gcc; and there is
+     only one entry - nothing left to repoint.
+  TO MEASURE AT BUILD: that m0 accepts a line holding only spaces (N2 leaves
+     such lines); if it does not, the blanking uses another same-length form.
+
+ADDENDUM 1 (2026-11-22) - THE OPEN MEASUREMENT SETTLED
+  Astra: r25's m0 accepts lines holding only spaces - four lines of 68 spaces
+  added to the macros.m0 fixture (one before a label, one at the end): the same
+  executable byte for byte, header 182 == file 182, "M0 works" three times,
+  exit 0. REPRODUCED by the captain on layer5_m0/tests/macros.m0 (space lines
+  after line 1, before the first label at line 33, mid-file, at the end):
+  executable identical (cmp 0), header 182 == length 182, "M0 works" x3, exit 0.
+  N2's blanking can leave whole lines of spaces. Remaining for the build, as
+  Astra says: that the compiler blanks exactly the helpers a program leaves
+  unused - no more, no fewer.
+
+ADDENDUM 2 (2026-11-22, on K3's question relayed with r26: does blanking
+change what the approved atoms' fingerprints cover - and what happens to an
+approval when a stage changes?) - THE CAPTAIN had not seen her earlier wording
+of this catch in any relayed message; this is his reading of it.
+  WHY THE APPROVALS SHOULD HOLD: a fingerprint covers ONLY its function's own
+  text, from ":fn_<name>" to the next ":fn_" or ":str_". N1 rewrites :rt_start
+  and N2 blanks the five helpers - all in the front, before the first ":fn_",
+  outside every approved function. Neither touches a function's text.
+  P6 (NEW, to be proven at build): stage 1.5 emits, for kct_fdinfo, kct_argc
+     and kct_arg, canonical texts byte-identical to the approved ones (fd 4,
+     5, 6 compared with kct/menu/ and the round 15 candidate) - NO re-keying.
+  THE RE-KEY RULE (for every later stage): if a stage changes the text the
+     compiler emits for ANY approved function, that stage is not stamped until
+     each affected approval is produced again through the lineage (its new
+     canonical text from the new stage itself), its receipt recomputed, and K3
+     validates it - the old and new receipts both kept in the log.
+
+ADDENDUM 3 (2026-11-22, K3's review, kept verbatim in
+kct/branch_utf8/receipts/K3_REVIEW_R26_RELAYED.txt)
+  HER PREMISE QUESTION, MEASURED: the approved canonical texts contain NO
+  prelude bytes. kct/menu/kct_approved_fdinfo.m0 and the round 15 candidates
+  kct_approved_argc.m0 / kct_approved_arg.m0 each begin at their own
+  ":fn_<name>" line, hold exactly one ":fn_" line, no "rt_start", no ":sys_"
+  label, and only their own door call (@sys_fstat, @sys_argp, @sys_argp). In
+  the compiler the fingerprinted region starts at that ":fn_" line
+  (kct/cc/stage1_4/kct_cc.c line 4556) and is what kc_atom checks (line 4582).
+  P6 SHARPENED, in her words: the STORED pre-1.5 approved .m0 bytes (kct/menu/
+  and kct/round15/approval_candidate/) against stage 1.5's emission of the
+  same sources - the comparison spans the migration.
+  HER r25 WORDS (which had not reached the captain), now adopted:
+    N4 "canonical emission on fds 4/5/6 happens post-blank, so approvals always
+       fingerprint what ships": stage 1.5 blanks first, then fingerprints.
+    THE RE-KEY RULE, completed: old receipts are explicitly RETIRED - marked
+       retired in the menu card and the log - never silently overwritten.
+ADDENDUM 4 (2026-11-22, Gemini's 16-B review, kept verbatim in
+kct/branch_utf8/receipts/GEMINI_R27_LINEUP_AND_16B_REVIEW_RELAYED.txt)
+  GEMINI: PASS - no errors found (N1, N2, N4, P6, the re-key rule).
+  HIS NOTE, ADOPTED FOR THE BUILD: N2's scan for "@sys_<name>" counts a WHOLE
+  label only - the name must be followed by a byte <= ' ' (space, newline, or
+  the end of the text), so a longer label can never count by its prefix. The
+  same whole-label rule holds for every label the stage 1.5 build finds by
+  scanning its own output.
+  MEASURED: stage 1.4's output for its own source (kct_cc.c) holds exactly the
+  five helper labels - :sys_read :sys_write :sys_open :sys_close :sys_exit,
+  called @sys_write 25 times, @sys_open 4, @sys_close 4, @sys_read 2,
+  @sys_exit 2 - and no helper or door name is a prefix of another today; a
+  later door could be (sys_exit inside sys_exit_group), and the rule stops that
+  before it exists.

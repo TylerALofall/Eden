@@ -1,0 +1,2377 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.1a | cc0 seed compiler, M0 language (A-20)
+#
+# Piece 6.1a: reads C on stdin, writes M0 text on stdout. This piece
+# compiles only:   <type> name(<anything>);            (prototypes: skipped)
+#                  <type> name(<anything>) { return <number>; }
+# with comments /* */ and //. Later pieces (CC0_PLAN.txt) grow the grammar.
+# Output: codegen macro table + ELF header (sizes counted, then filled in)
+#         + runtime prelude + compiled functions (CALLING_CONVENTION.txt).
+# Build:  ./layer5_m0/m0 < cc0.m0 | ./layer3_hex2/hex2 > cc0
+# Errors: nothing on stdout; one line on stderr "cc0: error E at byte P";
+#   exit code E: 1 bad character | 3 read failed | 4 write failed
+#   5 bad identifier (uppercase, leading '_', over 28) | 9 source 1 MiB or more
+#   10 output over 16 MiB | 20 syntax error | 21 unterminated comment
+#   22 number too large
+# Syscalls: 0 read, 1 write, 60 exit.
+# Memory (Law 1), all fixed: code 0x400000 (r+x); data 0x600000, 0x1101000
+#   bytes (r+w, zero-filled): 0x600000 variables, 0x600100 digit scratch,
+#   0x601000 source (1 MiB), 0x701000 output (16 MiB).
+# cc0's own instructions are the macros below (cc0 macro table), checked by
+# the A-24 oracle: tests/cc0_macro_test.m0 against tests/cc0_macro_oracle.s.
+# All jumps are near (4-byte), so no jump can be out of range.
+
+## ==== cc0 macro table: cc0's own instructions ====
+DEFINE ld_rax 488b0425              # mov rax,[abs32]          %addr
+DEFINE ld_rbx 488b1c25              # mov rbx,[abs32]          %addr
+DEFINE ld_rcx 488b0c25              # mov rcx,[abs32]          %addr
+DEFINE st_rax 48890425              # mov [abs32],rax          %addr
+DEFINE st_imm 48c70425              # mov qword [abs32],imm32  %addr %imm
+DEFINE inc_abs 48ff0425             # inc qword [abs32]        %addr
+DEFINE lea_rsi_rax_d32 488db0       # lea rsi,[rax+d32]        %d
+DEFINE ldb_rcx_d32 0fb681           # movzx eax,byte [rcx+d32] %d
+DEFINE ldb_edx_rcx_d32 0fb691       # movzx edx,byte [rcx+d32] %d
+DEFINE ldb_rsi_d32 0fb686           # movzx eax,byte [rsi+d32] %d
+DEFINE ldb_edx_rdi_d32 0fb697       # movzx edx,byte [rdi+d32] %d
+DEFINE ldb_rsi 0fb606               # movzx eax,byte [rsi]
+DEFINE ldb_rdi 0fb607               # movzx eax,byte [rdi]
+DEFINE stb_rbx_d32 8883             # mov [rbx+d32],al         %d
+DEFINE stb_dl_rdi_d32 8897          # mov [rdi+d32],dl         %d
+DEFINE stb_dl_rdi 8817              # mov [rdi],dl
+DEFINE mov_rbx_rax 4889c3           # mov rbx,rax
+DEFINE mov_rcx_rax 4889c1           # mov rcx,rax
+DEFINE mov_rsi_rax 4889c6           # mov rsi,rax
+DEFINE mov_rdx_rax 4889c2           # mov rdx,rax
+DEFINE mov_rdi_rax 4889c7           # mov rdi,rax
+DEFINE mov_rdi_rbx 4889df           # mov rdi,rbx
+DEFINE mov_rax_rdi 4889f8           # mov rax,rdi
+DEFINE add_rax_rbx 4801d8           # add rax,rbx
+DEFINE sub_rax_rbx 4829d8           # sub rax,rbx
+DEFINE add_rax_rcx 4801c8           # add rax,rcx
+DEFINE add_rsi_rax 4801c6           # add rsi,rax
+DEFINE sub_rdx_rax 4829c2           # sub rdx,rax
+DEFINE add_rax_imm8 4883c0          # add rax,imm8             byte
+DEFINE sub_rax_imm8 4883e8          # sub rax,imm8             byte
+DEFINE add_rcx_imm8 4883c1          # add rcx,imm8             byte
+DEFINE add_rdi_imm8 4883c7          # add rdi,imm8             byte
+DEFINE add_edx_imm8 83c2            # add edx,imm8             byte
+DEFINE imul_rax_10 486bc00a         # imul rax,rax,10
+DEFINE neg_rax 48f7d8               # neg rax
+DEFINE div_rcx 48f7f1               # div rcx
+DEFINE xor_eax_eax 31c0             # xor eax,eax
+DEFINE xor_edi_edi 31ff             # xor edi,edi
+DEFINE xor_edx_edx 31d2             # xor edx,edx
+DEFINE inc_rsi 48ffc6               # inc rsi
+DEFINE inc_rdi 48ffc7               # inc rdi
+DEFINE dec_rsi 48ffce               # dec rsi
+DEFINE dec_rdi 48ffcf               # dec rdi
+DEFINE dec_rcx 48ffc9               # dec rcx
+DEFINE mov_eax_imm32 b8             # mov eax,imm32            %n or $label
+DEFINE mov_ecx_imm32 b9             # mov ecx,imm32            %n
+DEFINE mov_edx_imm32 ba             # mov edx,imm32            %n
+DEFINE mov_esi_imm32 be             # mov esi,imm32            %n or $label
+DEFINE mov_edi_imm32 bf             # mov edi,imm32            %n
+DEFINE mov_rax_imm32 48c7c0         # mov rax,imm32            %n
+DEFINE mov_al_imm8 b0               # mov al,imm8              byte
+DEFINE test_rax_rax 4885c0          # test rax,rax
+DEFINE test_rdx_rdx 4885d2          # test rdx,rdx
+DEFINE test_al_al 84c0              # test al,al
+DEFINE cmp_rax_rbx 4839d8           # cmp rax,rbx
+DEFINE cmp_eax_edx 39d0             # cmp eax,edx
+DEFINE cmp_al_imm8 3c               # cmp al,imm8              byte
+DEFINE cmp_dl_imm8 80fa             # cmp dl,imm8              byte
+DEFINE cmp_rax_imm8 4883f8          # cmp rax,imm8             byte (0-127)
+DEFINE cmp_rax_imm32 483d           # cmp rax,imm32            %n
+DEFINE cmp_rbx_imm32 4881fb         # cmp rbx,imm32            %n
+DEFINE cmp_rdi_imm32 4881ff         # cmp rdi,imm32            %n
+DEFINE jmp_n e9                     # jmp rel32                @label
+DEFINE je_n 0f84                    # je rel32                 @label
+DEFINE jne_n 0f85                   # jne rel32                @label
+DEFINE jb_n 0f82                    # jb rel32                 @label
+DEFINE jae_n 0f83                   # jae rel32                @label
+DEFINE ja_n 0f87                    # ja rel32                 @label
+DEFINE jbe_n 0f86                   # jbe rel32                @label
+DEFINE js_n 0f88                    # js rel32                 @label
+DEFINE jns_n 0f89                   # jns rel32                @label
+DEFINE jle_n 0f8e                   # jle rel32                @label
+DEFINE call_n e8                    # call rel32               @label
+DEFINE ret_n c3                     # ret
+DEFINE sys_call 0f05                # syscall
+DEFINE push_rax 50                  # push rax
+DEFINE pop_rax 58                   # pop rax
+DEFINE push_rcx 51                  # push rcx
+DEFINE pop_rcx 59                   # pop rcx
+## added in piece 6.1b
+DEFINE mov_rax_rbx 4889d8           # mov rax,rbx
+DEFINE ldb_ecx_rsi 0fb60e           # movzx ecx,byte [rsi]
+DEFINE stb_al_rdi 8807              # mov [rdi],al
+DEFINE ld_rax_rbx8 488b04dd         # mov rax,[rbx*8+d32]      %d
+DEFINE st_rax_rbx8 488904dd         # mov [rbx*8+d32],rax      %d
+DEFINE shl_rdi_5 48c1e705           # shl rdi,5
+DEFINE shl_rax_3 48c1e003           # shl rax,3
+DEFINE add_rdi_imm32 4881c7         # add rdi,imm32            %n
+DEFINE add_rax_imm32 4805           # add rax,imm32            %n
+DEFINE ld32_rsi 8b06                # mov eax,dword [rsi]
+DEFINE ld32_rsi4 8b4604             # mov eax,dword [rsi+4]
+DEFINE push_rsi 56                  # push rsi
+DEFINE pop_rsi 5e                   # pop rsi
+DEFINE add_rsi_imm8 4883c6          # add rsi,imm8             byte
+## added in piece 6.1d
+DEFINE inc_rcx 48ffc1               # inc rcx
+DEFINE shr_eax_4 c1e804             # shr eax,4
+DEFINE and_eax_15 83e00f            # and eax,15
+DEFINE and_rax_imm8 4883e0          # and rax,imm8 (sign-extended)  byte
+DEFINE imul_rax_rbx 480fafc3        # imul rax,rbx
+DEFINE shr_rax_3 48c1e803           # shr rax,3
+DEFINE sub_rax_rcx 4829c8           # sub rax,rcx
+DEFINE push_rbx 53                  # push rbx
+DEFINE pop_rbx 5b                   # pop rbx
+
+## ==== ELF header (author data, R3) ====
+7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+02 00 3e 00 %1
+$start %0                           # entry
+%64 %0
+%0 %0
+%0 40 00 38 00 02 00 00 00 00 00 00 00
+%1 %5                               # code: LOAD, read+execute
+%0 %0
+%4194304 %0
+%4194304 %0
+%12102 %0                           # file size 12102, measured with wc after the first 6.1d build (6.1c: 8620)
+%12102 %0                           # memory size: same
+%4096 %0
+%1 %6                               # data: LOAD, read+write
+%0 %0
+%6291456 %0
+%6291456 %0
+%0 %0
+%18190336 %0                        # memory size 0x1159000 (6.1d: + offsets, globals, string pool)
+%4096 %0
+
+## ==== variables (8 bytes each) ====
+## srclen 6291456 | pos 6291464 | tok 6291472 | tval 6291480 | tstart 6291488
+## tlen 6291496 | outlen 6291504 | code 6291512 | pa 6291520 | pb 6291528
+## pc 6291536 | nstart 6291544 | nlen 6291552 | retval 6291560 | err 6291568
+## digit scratch ends at 6291744 (0x600120) | source 6295552 (0x601000)
+## output 7344128 (0x701000) | output limit 16777216 | source limit 1048576
+## token kinds: 0 end | 1 number | 2 identifier | 3 punctuation (tval = the char)
+
+## ==== start: read the whole source ====
+:start
+st_imm %6291456 %0                  # srclen = 0
+:rd_loop
+ld_rax %6291456
+lea_rsi_rax_d32 %6295552            # rsi = source + srclen
+mov_edx_imm32 %1048576
+sub_rdx_rax                         # room left
+test_rdx_rdx
+je_n @err_srcbig
+xor_eax_eax                         # read
+xor_edi_edi                         # stdin
+sys_call
+test_rax_rax
+js_n @err_read
+je_n @rd_done
+mov_rbx_rax
+ld_rax %6291456
+add_rax_rbx
+st_rax %6291456
+jmp_n @rd_loop
+:rd_done
+
+## ==== the fixed front of every output ====
+st_imm %6291504 %0                  # outlen = 0
+mov_esi_imm32 $t_macros
+call_n @emit_str
+mov_esi_imm32 $t_h1
+call_n @emit_str
+ld_rax %6291504
+st_rax %6291520                     # pa: code size placeholder 1
+mov_esi_imm32 $t_ph
+call_n @emit_str
+ld_rax %6291504
+st_rax %6291528                     # pb: code size placeholder 2
+mov_esi_imm32 $t_ph
+call_n @emit_str
+mov_esi_imm32 $t_h2
+call_n @emit_str
+ld_rax %6291504
+st_rax %6291536                     # pc: data size placeholder
+mov_esi_imm32 $t_ph
+call_n @emit_str
+mov_esi_imm32 $t_h3
+call_n @emit_str
+mov_esi_imm32 $t_prelude
+call_n @emit_str
+st_imm %6291512 %298                # code bytes so far: header 176 + prelude 122 (measured)
+st_imm %6292256 %6291456            # gnext: the first global goes at 0x600000
+st_imm %6291464 %0                  # pos = 0
+call_n @next_token
+:top_loop
+ld_rax %6291472
+test_rax_rax
+je_n @finish
+call_n @parse_toplevel
+jmp_n @top_loop
+
+## ==== finish: fill in the sizes, write everything ====
+:finish
+call_n @emit_strings
+ld_rax %6292256                     # data size = globals' end - 0x600000,
+add_rax_imm32 %-6291456             # rounded up to 8, at least 8
+add_rax_imm8 07
+and_rax_imm8 f8
+cmp_rax_imm8 08
+jae_n @fi_dsz
+mov_eax_imm32 %8
+:fi_dsz
+st_rax %6292360
+ld_rax %6291512
+ld_rbx %6291520
+call_n @put10
+ld_rax %6291512
+ld_rbx %6291528
+call_n @put10
+ld_rax %6292360                     # data size
+ld_rbx %6291536
+call_n @put10
+mov_esi_imm32 %7344128
+ld_rax %6291504
+mov_rdx_rax
+:wr_loop
+test_rdx_rdx
+je_n @exit_ok
+mov_eax_imm32 %1                    # write
+mov_edi_imm32 %1                    # stdout
+sys_call
+test_rax_rax
+jle_n @err_write
+add_rsi_rax
+sub_rdx_rax
+jmp_n @wr_loop
+:exit_ok
+xor_edi_edi
+mov_eax_imm32 %60
+sys_call
+
+## ==== emit_strings: each pooled string as ":str_<n>" + hex bytes + 00; counts its bytes ====
+:emit_strings
+st_imm %6291672 %0
+:esg_loop
+ld_rax %6291672
+ld_rbx %6292264
+cmp_rax_rbx
+jae_n @esg_done
+mov_esi_imm32 $t_strlbl
+call_n @emit_str
+ld_rax %6291672
+add_rax_imm8 01
+call_n @emit_dec
+mov_al_imm8 0a
+call_n @emit_byte
+ld_rbx %6291672
+ld_rax_rbx8 %24465408
+mov_rsi_rax                         # rsi = the string's start in the pool
+ld_rax_rbx8 %24473600              # rax = its length
+push_rax
+mov_rcx_rax
+ld_rax %6291512
+add_rax_rcx
+add_rax_imm8 01                     # its bytes + the terminating 0
+st_rax %6291512
+pop_rax
+mov_rcx_rax                         # rcx = its length
+test_rax_rax
+je_n @esg_zero
+:esg_byte
+ldb_rsi_d32 %24203264
+call_n @emit_hexbyte
+inc_rsi
+dec_rcx
+jne_n @esg_byte
+:esg_zero
+mov_esi_imm32 $t_zero
+call_n @emit_str
+inc_abs %6291672
+jmp_n @esg_loop
+:esg_done
+ret_n
+:emit_hexbyte                       # al as two hex digits and a space
+push_rax
+shr_eax_4
+call_n @hexdig
+pop_rax
+and_eax_15
+call_n @hexdig
+mov_al_imm8 20
+jmp_n @emit_byte
+:hexdig
+cmp_al_imm8 0a
+jb_n @hd_num
+add_rax_imm8 27
+:hd_num
+add_rax_imm8 30
+jmp_n @emit_byte
+
+## ==== put10: rax = value, rbx = output position of a '%'; writes 10 digits after it ====
+:put10
+mov_rdi_rbx
+add_rdi_imm8 0a                     # position of the last digit
+mov_ecx_imm32 %10
+mov_esi_imm32 %10                   # ten digits
+:p10_loop
+xor_edx_edx
+div_rcx
+add_edx_imm8 30
+stb_dl_rdi_d32 %7344128
+dec_rdi
+dec_rsi
+jne_n @p10_loop
+ret_n
+
+## ==== emit_byte: al into the output (clobbers rbx only) ====
+:emit_byte
+ld_rbx %6291504
+cmp_rbx_imm32 %16777216
+jae_n @err_outfull
+stb_rbx_d32 %7344128
+inc_abs %6291504
+ret_n
+
+## ==== emit_str: rsi = zero-terminated text ====
+:emit_str
+ldb_rsi
+test_al_al
+je_n @es_done
+call_n @emit_byte
+inc_rsi
+jmp_n @emit_str
+:es_done
+ret_n
+
+## ==== emit_m: rsi = macro entry (byte length, then zero-terminated name); one line; counts bytes ====
+:emit_m
+ldb_ecx_rsi
+inc_rsi
+push_rcx
+call_n @emit_str
+mov_al_imm8 0a
+call_n @emit_byte
+pop_rcx
+ld_rax %6291512
+add_rax_rcx
+st_rax %6291512
+ret_n
+
+## ==== emit_m_num: as emit_m, plus " %value" (rax); counts 4 more bytes ====
+:emit_m_num
+push_rax
+ldb_ecx_rsi
+inc_rsi
+push_rcx
+call_n @emit_str
+mov_al_imm8 20
+call_n @emit_byte
+mov_al_imm8 25
+call_n @emit_byte
+pop_rcx
+pop_rax
+push_rcx
+call_n @emit_dec
+mov_al_imm8 0a
+call_n @emit_byte
+pop_rcx
+add_rcx_imm8 04
+ld_rax %6291512
+add_rax_rcx
+st_rax %6291512
+ret_n
+
+## ==== emit_m_lbl: as emit_m, plus " @l_<n>" (rax = n); counts 4 more bytes ====
+:emit_m_lbl
+push_rax
+ldb_ecx_rsi
+inc_rsi
+push_rcx
+call_n @emit_str
+mov_esi_imm32 $t_reflbl
+call_n @emit_str
+pop_rcx
+pop_rax
+push_rcx
+call_n @emit_dec
+mov_al_imm8 0a
+call_n @emit_byte
+pop_rcx
+add_rcx_imm8 04
+ld_rax %6291512
+add_rax_rcx
+st_rax %6291512
+ret_n
+
+## ==== emit_lbl_def: ":l_<n>" line (rax = n); no bytes ====
+:emit_lbl_def
+push_rax
+mov_esi_imm32 $t_lbl
+call_n @emit_str
+pop_rax
+call_n @emit_dec
+mov_al_imm8 0a
+jmp_n @emit_byte
+
+## ==== emit_seq: rsi = list of macro entry addresses (4 bytes each), ended by 0 ====
+:emit_seq
+ld32_rsi
+test_rax_rax
+je_n @sq_done
+push_rsi
+mov_rsi_rax
+call_n @emit_m
+pop_rsi
+add_rsi_imm8 04
+jmp_n @emit_seq
+:sq_done
+ret_n
+
+## ==== new_label: rax = a fresh label number ====
+:new_label
+inc_abs %6291592
+ld_rax %6291592
+ret_n
+
+## ==== emit_dec: rax as signed decimal ====
+:emit_dec
+test_rax_rax
+jns_n @ed_pos
+push_rax
+mov_al_imm8 2d
+call_n @emit_byte
+pop_rax
+neg_rax
+:ed_pos
+call_n @to_digits
+:ed_emit
+ldb_rdi
+call_n @emit_byte
+inc_rdi
+cmp_rdi_imm32 %6291744
+jb_n @ed_emit
+ret_n
+
+## ==== to_digits: rax (not negative) into digits ending at 0x600120; rdi = first ====
+:to_digits
+mov_ecx_imm32 %10
+mov_edi_imm32 %6291744
+:td_loop
+xor_edx_edx
+div_rcx
+add_edx_imm8 30
+dec_rdi
+stb_dl_rdi
+test_rax_rax
+jne_n @td_loop
+ret_n
+
+## ==== next_token: the lexer ====
+:next_token
+:nt_skip
+ld_rax %6291464
+ld_rbx %6291456
+cmp_rax_rbx
+jae_n @nt_eof
+mov_rcx_rax
+ldb_rcx_d32 %6295552                # eax = source[pos]
+cmp_al_imm8 20
+je_n @nt_ws
+cmp_al_imm8 09
+je_n @nt_ws
+cmp_al_imm8 0a
+je_n @nt_ws
+cmp_al_imm8 0d
+je_n @nt_ws
+cmp_al_imm8 2f                      # '/'
+jne_n @nt_token
+ldb_edx_rcx_d32 %6295553            # edx = source[pos+1] (zero past the end)
+cmp_dl_imm8 2f
+je_n @nt_line
+cmp_dl_imm8 2a
+je_n @nt_block
+jmp_n @nt_token
+:nt_ws
+inc_abs %6291464
+jmp_n @nt_skip
+:nt_line                            # // comment: skip through the line feed
+ld_rax %6291464
+ld_rbx %6291456
+cmp_rax_rbx
+jae_n @nt_skip
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+inc_abs %6291464
+cmp_al_imm8 0a
+jne_n @nt_line
+jmp_n @nt_skip
+:nt_block                           # /* comment */
+ld_rax %6291464
+add_rax_imm8 02
+st_rax %6291464
+:nt_blk
+ld_rax %6291464
+ld_rbx %6291456
+cmp_rax_rbx
+jae_n @err_comment
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+inc_abs %6291464
+cmp_al_imm8 2a
+jne_n @nt_blk
+ld_rax %6291464
+ld_rbx %6291456
+cmp_rax_rbx
+jae_n @err_comment
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+cmp_al_imm8 2f
+jne_n @nt_blk
+inc_abs %6291464
+jmp_n @nt_skip
+:nt_eof
+st_imm %6291472 %0
+ret_n
+:nt_token                           # al = the character
+push_rax
+ld_rax %6291464
+st_rax %6291488                     # tstart = pos
+pop_rax
+cmp_al_imm8 27                      # ' : a character literal
+je_n @nt_charlit
+cmp_al_imm8 22                      # " : a string literal
+je_n @nt_string
+cmp_al_imm8 30
+jb_n @nt_notdigit
+cmp_al_imm8 39
+jbe_n @nt_number
+:nt_notdigit
+cmp_al_imm8 61
+jb_n @nt_notlower
+cmp_al_imm8 7a
+jbe_n @nt_ident
+:nt_notlower
+cmp_al_imm8 5f                      # '_' may not start a name (A-27)
+je_n @err_ident
+cmp_al_imm8 41
+jb_n @nt_punct
+cmp_al_imm8 5a
+jbe_n @err_ident                    # uppercase (A-27)
+:nt_punct                           # al = the character, rcx = pos
+st_rax %6291480                     # tval = the character
+ldb_edx_rcx_d32 %6295553            # edx = the next character
+cmp_dl_imm8 3d                      # next is '='?
+jne_n @np_and
+cmp_al_imm8 3d
+je_n @np_eq2
+cmp_al_imm8 21
+je_n @np_eq2
+cmp_al_imm8 3c
+je_n @np_eq2
+cmp_al_imm8 3e
+je_n @np_eq2
+jmp_n @np_and
+:np_eq2                             # == != <= >= : tval = char + 0x3d00
+ld_rax %6291480
+add_rax_imm32 %15616
+st_rax %6291480
+jmp_n @np_two
+:np_and
+cmp_al_imm8 26
+jne_n @np_or
+cmp_dl_imm8 26
+jne_n @np_single
+st_imm %6291480 %9766               # && = 0x2626
+jmp_n @np_two
+:np_or
+cmp_al_imm8 7c
+jne_n @np_single
+cmp_dl_imm8 7c
+jne_n @err_char                     # a single '|' is not in C0
+st_imm %6291480 %31868              # || = 0x7c7c
+:np_two
+inc_abs %6291464
+jmp_n @nt_punct_ok
+:np_single                          # ( ) { } ; , * + - / % < > = ! &
+cmp_al_imm8 28
+je_n @nt_punct_ok
+cmp_al_imm8 29
+je_n @nt_punct_ok
+cmp_al_imm8 7b
+je_n @nt_punct_ok
+cmp_al_imm8 7d
+je_n @nt_punct_ok
+cmp_al_imm8 3b
+je_n @nt_punct_ok
+cmp_al_imm8 2c
+je_n @nt_punct_ok
+cmp_al_imm8 2a
+je_n @nt_punct_ok
+cmp_al_imm8 2b
+je_n @nt_punct_ok
+cmp_al_imm8 2d
+je_n @nt_punct_ok
+cmp_al_imm8 2f
+je_n @nt_punct_ok
+cmp_al_imm8 25
+je_n @nt_punct_ok
+cmp_al_imm8 3c
+je_n @nt_punct_ok
+cmp_al_imm8 3e
+je_n @nt_punct_ok
+cmp_al_imm8 3d
+je_n @nt_punct_ok
+cmp_al_imm8 21
+je_n @nt_punct_ok
+cmp_al_imm8 26
+je_n @nt_punct_ok
+cmp_al_imm8 5b                      # [
+je_n @nt_punct_ok
+cmp_al_imm8 5d                      # ]
+je_n @nt_punct_ok
+jmp_n @err_char
+:nt_punct_ok
+st_imm %6291472 %3
+inc_abs %6291464
+ret_n
+:nt_number
+st_imm %6291472 %1
+st_imm %6291480 %0
+:nn_loop
+ld_rax %6291464
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+cmp_al_imm8 30
+jb_n @nn_done
+cmp_al_imm8 39
+ja_n @nn_done
+sub_rax_imm8 30
+mov_rbx_rax
+ld_rax %6291480
+imul_rax_10
+add_rax_rbx
+st_rax %6291480
+inc_abs %6291464
+jmp_n @nn_loop
+:nn_done
+ld_rax %6291464
+ld_rbx %6291488
+sub_rax_rbx
+cmp_rax_imm8 12                     # more than 18 digits?
+ja_n @err_number
+ret_n
+:nt_ident
+st_imm %6291472 %2
+:ni_loop
+inc_abs %6291464
+ld_rax %6291464
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+cmp_al_imm8 5f
+je_n @ni_loop
+cmp_al_imm8 30
+jb_n @ni_done
+cmp_al_imm8 39
+jbe_n @ni_loop
+cmp_al_imm8 61
+jb_n @ni_upper
+cmp_al_imm8 7a
+jbe_n @ni_loop
+:ni_upper
+cmp_al_imm8 41
+jb_n @ni_done
+cmp_al_imm8 5a
+jbe_n @err_ident                    # uppercase inside a name (A-27)
+:ni_done
+ld_rax %6291464
+ld_rbx %6291488
+sub_rax_rbx
+st_rax %6291496                     # tlen
+cmp_rax_imm8 1c                     # over 28?
+ja_n @err_ident
+ret_n
+
+## ==== literals (6.1d): 'c' becomes a number token; "text" goes to the string pool ====
+:lit_char                           # rax = one source character, escapes decoded; pos advances
+ld_rax %6291464
+ld_rbx %6291456
+cmp_rax_rbx
+jae_n @err_literal
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+inc_abs %6291464
+cmp_al_imm8 0a
+je_n @err_literal
+cmp_al_imm8 5c                      # backslash
+je_n @lc_esc
+ret_n
+:lc_esc
+ld_rax %6291464
+ld_rbx %6291456
+cmp_rax_rbx
+jae_n @err_literal
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+inc_abs %6291464
+cmp_al_imm8 6e                      # n
+je_n @lc_n
+cmp_al_imm8 74                      # t
+je_n @lc_t
+cmp_al_imm8 30                      # 0
+je_n @lc_0
+cmp_al_imm8 5c
+je_n @lc_same
+cmp_al_imm8 27
+je_n @lc_same
+cmp_al_imm8 22
+je_n @lc_same
+jmp_n @err_literal
+:lc_n
+mov_eax_imm32 %10
+ret_n
+:lc_t
+mov_eax_imm32 %9
+ret_n
+:lc_0
+xor_eax_eax
+:lc_same
+ret_n
+:nt_charlit
+inc_abs %6291464                    # past the opening quote
+call_n @lit_char
+st_rax %6291480                     # tval = the character's value
+ld_rax %6291464
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+cmp_al_imm8 27
+jne_n @err_literal
+inc_abs %6291464
+st_imm %6291472 %1                  # a number token
+ret_n
+:nt_string
+inc_abs %6291464                    # past the opening quote
+ld_rax %6292264
+cmp_rax_imm32 %1024
+jae_n @err_strings
+ld_rbx %6292264
+ld_rax %6292272
+st_rax_rbx8 %24465408               # starts[n] = pool length
+:ns_loop
+ld_rax %6291464
+ld_rbx %6291456
+cmp_rax_rbx
+jae_n @err_literal
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+cmp_al_imm8 22
+je_n @ns_end
+call_n @lit_char
+ld_rbx %6292272
+cmp_rbx_imm32 %262144
+jae_n @err_strings
+stb_rbx_d32 %24203264               # pool[poolen] = byte
+inc_abs %6292272
+jmp_n @ns_loop
+:ns_end
+inc_abs %6291464                    # past the closing quote
+ld_rbx %6292264
+ld_rax_rbx8 %24465408
+mov_rcx_rax
+ld_rax %6292272
+sub_rax_rcx
+st_rax_rbx8 %24473600               # lens[n] = pool length - start
+mov_rax_rbx
+st_rax %6291480                     # tval = the string's index
+inc_abs %6292264
+st_imm %6291472 %4                  # a string token
+ret_n
+
+## ==== expect_p: rax = punctuation that must come next; consumes it ====
+:expect_p
+mov_rbx_rax
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @err_syntax
+ld_rax %6291480
+cmp_rax_rbx
+jne_n @err_syntax
+jmp_n @next_token
+
+## ==== is_kw: rsi = keyword; eax = 1 if the current token is exactly it ====
+:is_kw
+ld_rax %6291472
+cmp_rax_imm8 02
+jne_n @kw_no
+ld_rax %6291488
+mov_rdi_rax
+:kw_loop
+ldb_rsi
+test_al_al
+je_n @kw_end
+ldb_edx_rdi_d32 %6295552
+cmp_eax_edx
+jne_n @kw_no
+inc_rsi
+inc_rdi
+jmp_n @kw_loop
+:kw_end
+mov_rax_rdi
+ld_rbx %6291488
+sub_rax_rbx
+ld_rbx %6291496
+cmp_rax_rbx
+jne_n @kw_no
+mov_eax_imm32 %1
+ret_n
+:kw_no
+xor_eax_eax
+ret_n
+
+## ==== parse_toplevel: one prototype or one function ====
+:parse_toplevel
+call_n @parse_type
+test_rax_rax
+je_n @err_syntax
+ld_rax %6291472
+cmp_rax_imm8 02
+jne_n @err_syntax
+ld_rax %6291488
+st_rax %6291544                     # nstart
+ld_rax %6291496
+st_rax %6291552                     # nlen
+call_n @next_token
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @pt_global
+ld_rax %6291480
+cmp_rax_imm8 28                     # '(' : a function; anything else: a global
+jne_n @pt_global
+call_n @next_token                  # past '('
+st_imm %6291576 %0                  # no locals yet
+st_imm %6291680 %0                  # no stack slots yet
+st_imm %6292280 %0                  # no parameters yet
+:pt_params
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @pt_param
+ld_rax %6291480
+cmp_rax_imm8 29                     # ')'
+je_n @pt_pend
+:pt_param
+call_n @parse_type
+test_rax_rax
+je_n @err_syntax
+ld_rax %6291472
+cmp_rax_imm8 02
+jne_n @pt_after                     # unnamed (allowed in prototypes)
+st_imm %6292304 %0                  # tcnt = 0
+call_n @add_local
+inc_abs %6292280
+call_n @next_token
+:pt_after
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @err_syntax
+ld_rax %6291480
+cmp_rax_imm8 29
+je_n @pt_pend
+cmp_rax_imm8 2c                     # ','
+jne_n @err_syntax
+call_n @next_token
+jmp_n @pt_param
+:pt_pend
+call_n @next_token                  # past ')'
+st_imm %6291672 %0                  # parameter i at +16 + 8 x (n-1-i)
+:pt_fix
+ld_rax %6291672
+ld_rbx %6292280
+cmp_rax_rbx
+jae_n @pt_fixed
+ld_rax %6292280
+ld_rbx %6291672
+sub_rax_rbx
+shl_rax_3
+add_rax_imm8 08
+ld_rbx %6291672
+st_rax_rbx8 %24133632
+inc_abs %6291672
+jmp_n @pt_fix
+:pt_fixed
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @pt_body
+ld_rax %6291480
+cmp_rax_imm8 3b                     # ';' : a prototype, skip it
+jne_n @pt_body
+jmp_n @next_token
+:pt_global                          # type name ; or type name [ N ] ;
+st_imm %6292304 %0
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @err_syntax
+ld_rax %6291480
+cmp_rax_imm8 5b
+jne_n @pg_semi
+call_n @array_count
+:pg_semi
+mov_eax_imm32 %59
+call_n @expect_p
+jmp_n @add_global
+:pt_body
+mov_eax_imm32 %123                  # '{'
+call_n @expect_p
+mov_esi_imm32 $t_fn
+call_n @emit_str
+ld_rax %6291544
+mov_rsi_rax
+ld_rcx %6291552
+:pt_nm
+ldb_rsi_d32 %6295552
+call_n @emit_byte
+inc_rsi
+dec_rcx
+jne_n @pt_nm
+mov_al_imm8 0a
+call_n @emit_byte
+mov_esi_imm32 $s_pro
+call_n @emit_seq
+mov_esi_imm32 $t_subrsp
+call_n @emit_str
+ld_rax %6291504
+st_rax %6291584                     # framepos: where the frame size's '%' is
+mov_esi_imm32 $t_ph10
+call_n @emit_str
+ld_rax %6291512
+add_rax_imm8 07                     # sub_rsp_imm32: 3 bytes + 4
+st_rax %6291512
+:pt_stmts
+ld_rax %6291472
+test_rax_rax
+je_n @err_syntax                    # end of input inside a function
+cmp_rax_imm8 03
+jne_n @pt_stmt
+ld_rax %6291480
+cmp_rax_imm8 7d                     # '}'
+je_n @pt_end
+:pt_stmt
+call_n @parse_stmt
+jmp_n @pt_stmts
+:pt_end
+call_n @next_token
+xor_eax_eax                         # falling off the end returns 0
+mov_esi_imm32 $m_mov_rax_imm32
+call_n @emit_m_num
+mov_esi_imm32 $s_epi
+call_n @emit_seq
+ld_rax %6291680
+shl_rax_3                           # frame size = 8 x stack slots
+ld_rbx %6291584
+call_n @put10
+ret_n
+
+## ==== parse_type: eax = 1 and tbase/tptr set if a type starts here, else eax = 0 ====
+:parse_type
+mov_esi_imm32 $k_long
+call_n @is_kw
+test_rax_rax
+jne_n @pty_long
+mov_esi_imm32 $k_int
+call_n @is_kw
+test_rax_rax
+jne_n @pty_int
+mov_esi_imm32 $k_char
+call_n @is_kw
+test_rax_rax
+jne_n @pty_char
+xor_eax_eax
+ret_n
+:pty_long
+st_imm %6291600 %8
+jmp_n @pty_stars0
+:pty_int
+st_imm %6291600 %4
+jmp_n @pty_stars0
+:pty_char
+st_imm %6291600 %1
+:pty_stars0
+st_imm %6291608 %0
+call_n @next_token
+:pty_stars
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @pty_done
+ld_rax %6291480
+cmp_rax_imm8 2a
+jne_n @pty_done
+inc_abs %6291608
+call_n @next_token
+jmp_n @pty_stars
+:pty_done
+mov_eax_imm32 %1
+ret_n
+
+## ==== parse_stmt: block, if, while, declaration, return, or expression statement ====
+:parse_stmt
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @ps_words
+ld_rax %6291480
+cmp_rax_imm8 7b                     # '{'
+je_n @ps_block
+:ps_words
+mov_esi_imm32 $k_if
+call_n @is_kw
+test_rax_rax
+jne_n @ps_if
+mov_esi_imm32 $k_while
+call_n @is_kw
+test_rax_rax
+jne_n @ps_while
+jmp_n @ps_simple
+
+:ps_block                           # { statements }
+call_n @next_token
+:pb_loop
+ld_rax %6291472
+test_rax_rax
+je_n @err_syntax
+cmp_rax_imm8 03
+jne_n @pb_stmt
+ld_rax %6291480
+cmp_rax_imm8 7d                     # '}'
+je_n @pb_end
+:pb_stmt
+call_n @parse_stmt
+jmp_n @pb_loop
+:pb_end
+jmp_n @next_token
+
+:ps_if                              # if ( cond ) stmt [ else stmt ]
+call_n @next_token
+mov_eax_imm32 %40
+call_n @expect_p
+call_n @expr
+mov_eax_imm32 %41
+call_n @expect_p
+call_n @new_label                   # E: past the then-part
+push_rax
+mov_esi_imm32 $m_test_rax_rax
+call_n @emit_m
+pop_rax
+push_rax
+mov_esi_imm32 $m_je_rel32
+call_n @emit_m_lbl
+call_n @parse_stmt
+mov_esi_imm32 $k_else
+call_n @is_kw
+test_rax_rax
+jne_n @pi_else
+pop_rax                             # no else: E goes here
+jmp_n @emit_lbl_def
+:pi_else
+call_n @new_label                   # F: the end
+push_rax
+mov_esi_imm32 $m_jmp_rel32
+call_n @emit_m_lbl
+pop_rcx                             # rcx = F
+pop_rax                             # rax = E
+push_rcx
+call_n @emit_lbl_def                # :E
+call_n @next_token                  # past 'else'
+call_n @parse_stmt
+pop_rax
+jmp_n @emit_lbl_def                 # :F
+
+:ps_while                           # while ( cond ) stmt
+call_n @next_token
+call_n @new_label                   # T: the top
+push_rax
+call_n @emit_lbl_def                # :T
+call_n @new_label                   # F: the exit
+push_rax
+mov_eax_imm32 %40
+call_n @expect_p
+call_n @expr
+mov_eax_imm32 %41
+call_n @expect_p
+mov_esi_imm32 $m_test_rax_rax
+call_n @emit_m
+pop_rax
+push_rax
+mov_esi_imm32 $m_je_rel32
+call_n @emit_m_lbl
+call_n @parse_stmt
+pop_rcx                             # rcx = F
+pop_rax                             # rax = T
+push_rcx
+mov_esi_imm32 $m_jmp_rel32
+call_n @emit_m_lbl                  # jmp back to T
+pop_rax
+jmp_n @emit_lbl_def                 # :F
+
+:ps_simple
+call_n @parse_type
+test_rax_rax
+jne_n @ps_decl
+mov_esi_imm32 $k_return
+call_n @is_kw
+test_rax_rax
+jne_n @ps_return
+call_n @expr
+mov_eax_imm32 %59                   # ';'
+jmp_n @expect_p
+:ps_return
+call_n @next_token
+call_n @expr
+mov_esi_imm32 $s_epi
+call_n @emit_seq
+mov_eax_imm32 %59
+jmp_n @expect_p
+:ps_decl                            # type name ; or type name [ N ] ;
+ld_rax %6291472
+cmp_rax_imm8 02
+jne_n @err_syntax
+st_imm %6292304 %0                  # tcnt = 0
+call_n @add_local
+push_rax                            # its index
+call_n @next_token
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @pd_slots
+ld_rax %6291480
+cmp_rax_imm8 5b
+jne_n @pd_slots
+call_n @array_count
+:pd_slots
+pop_rbx
+push_rbx
+ld_rax %6292304
+st_rax_rbx8 %24135680               # cnt[i]
+call_n @slots_for                   # rax = slots it needs
+ld_rbx %6291680
+add_rax_rbx
+st_rax %6291680                     # nslots grows
+shl_rax_3
+neg_rax                             # offset = -8 x nslots: the lowest slot
+pop_rbx
+st_rax_rbx8 %24133632               # off[i]
+mov_eax_imm32 %59
+jmp_n @expect_p
+
+## ==== array_count: at '[': reads [ N ] into tcnt ====
+:array_count
+call_n @next_token
+ld_rax %6291472
+cmp_rax_imm8 01
+jne_n @err_syntax
+ld_rax %6291480
+test_rax_rax
+je_n @err_syntax                    # an array of 0 elements
+cmp_rax_imm32 %1048576
+ja_n @err_number
+st_rax %6292304
+call_n @next_token
+mov_eax_imm32 %93                   # ']'
+jmp_n @expect_p
+
+## ==== add_local: the current identifier with tbase/tptr/tcnt; rax = its index ====
+:add_local
+call_n @find_local                  # also fills the name buffer
+test_rax_rax
+jns_n @err_dup
+ld_rax %6291576
+cmp_rax_imm32 %256
+jae_n @err_locals
+ld_rbx %6291576
+mov_rdi_rbx
+shl_rdi_5
+add_rdi_imm32 %24121344             # rdi = names[n]
+mov_esi_imm32 %6291968
+mov_ecx_imm32 %32
+:al_copy
+ldb_rsi
+stb_al_rdi
+inc_rsi
+inc_rdi
+dec_rcx
+jne_n @al_copy
+ld_rbx %6291576
+ld_rax %6291600
+st_rax_rbx8 %24129536               # size[n]
+ld_rax %6291608
+st_rax_rbx8 %24131584               # ptr[n]
+ld_rax %6292304
+st_rax_rbx8 %24135680               # cnt[n]
+ld_rax %6291576
+inc_abs %6291576
+ret_n
+
+## ==== add_global: name at nstart/nlen with tbase/tptr/tcnt; address by CALLING_CONVENTION 3 ====
+:add_global
+ld_rax %6291488
+push_rax
+ld_rax %6291496
+push_rax
+ld_rax %6291544
+st_rax %6291488
+ld_rax %6291552
+st_rax %6291496
+call_n @find_global                 # also fills the name buffer
+test_rax_rax
+jns_n @err_dup
+ld_rax %6292248
+cmp_rax_imm32 %1024
+jae_n @err_globals
+ld_rbx %6292248
+mov_rdi_rbx
+shl_rdi_5
+add_rdi_imm32 %24137728             # rdi = global names[n]
+mov_esi_imm32 %6291968
+mov_ecx_imm32 %32
+:ag_copy
+ldb_rsi
+stb_al_rdi
+inc_rsi
+inc_rdi
+dec_rcx
+jne_n @ag_copy
+ld_rbx %6292248
+ld_rax %6291600
+st_rax_rbx8 %24170496               # gsize[n]
+ld_rax %6291608
+st_rax_rbx8 %24178688               # gptr[n]
+ld_rax %6292304
+st_rax_rbx8 %24195072               # gcnt[n]
+ld_rax %6292256
+add_rax_imm8 07
+and_rax_imm8 f8                     # next multiple of 8
+st_rax_rbx8 %24186880               # gaddr[n]
+push_rax
+call_n @bytes_t
+pop_rbx
+add_rax_rbx
+st_rax %6292256                     # gnext
+inc_abs %6292248
+pop_rax
+st_rax %6291496
+pop_rax
+st_rax %6291488
+ret_n
+
+## ==== sizes from tbase/tptr/tcnt ====
+:elsize_t                           # rax = element size: 8 for any pointer, else the base size
+ld_rax %6291608
+test_rax_rax
+jne_n @et_8
+ld_rax %6291600
+ret_n
+:et_8
+mov_eax_imm32 %8
+ret_n
+:bytes_t                            # rax = whole size: count x element, or one element
+call_n @elsize_t
+push_rax
+ld_rax %6292304
+test_rax_rax
+je_n @bt_one
+pop_rbx
+imul_rax_rbx
+ret_n
+:bt_one
+pop_rax
+ret_n
+:slots_for                          # rax = 8-byte stack slots: 1 for a scalar
+ld_rax %6292304
+test_rax_rax
+jne_n @sf_arr
+mov_eax_imm32 %1
+ret_n
+:sf_arr
+call_n @bytes_t
+add_rax_imm8 07
+shr_rax_3
+ret_n
+
+## ==== tok_to_name: the current identifier into the 32-byte name buffer, zero-padded ====
+:tok_to_name
+st_imm %6291968 %0
+st_imm %6291976 %0
+st_imm %6291984 %0
+st_imm %6291992 %0
+ld_rax %6291488
+mov_rsi_rax
+mov_edi_imm32 %6291968
+ld_rcx %6291496
+:tn_loop
+ldb_rsi_d32 %6295552
+stb_al_rdi
+inc_rsi
+inc_rdi
+dec_rcx
+jne_n @tn_loop
+ret_n
+
+## ==== find_local: rax = index of the current identifier among the locals, or -1 ====
+:find_local
+call_n @tok_to_name
+st_imm %6291672 %0                  # vidx = 0
+:fl_next
+ld_rax %6291672
+ld_rbx %6291576
+cmp_rax_rbx
+jae_n @fl_none
+ld_rbx %6291672
+mov_rdi_rbx
+shl_rdi_5
+add_rdi_imm32 %24121344
+mov_esi_imm32 %6291968
+mov_ecx_imm32 %32
+:fl_cmp
+ldb_rsi
+ldb_edx_rdi_d32 %0
+cmp_eax_edx
+jne_n @fl_miss
+inc_rsi
+inc_rdi
+dec_rcx
+jne_n @fl_cmp
+ld_rax %6291672
+ret_n
+:fl_miss
+inc_abs %6291672
+jmp_n @fl_next
+:fl_none
+mov_rax_imm32 %-1
+ret_n
+
+## ==== find_global: rax = index of the current identifier among the globals, or -1 ====
+:find_global
+call_n @tok_to_name
+st_imm %6291672 %0
+:fg_next
+ld_rax %6291672
+ld_rbx %6292248
+cmp_rax_rbx
+jae_n @fg_none
+ld_rbx %6291672
+mov_rdi_rbx
+shl_rdi_5
+add_rdi_imm32 %24137728
+mov_esi_imm32 %6291968
+mov_ecx_imm32 %32
+:fg_cmp
+ldb_rsi
+ldb_edx_rdi_d32 %0
+cmp_eax_edx
+jne_n @fg_miss
+inc_rsi
+inc_rdi
+dec_rcx
+jne_n @fg_cmp
+ld_rax %6291672
+ret_n
+:fg_miss
+inc_abs %6291672
+jmp_n @fg_next
+:fg_none
+mov_rax_imm32 %-1
+ret_n
+
+## ==== expressions: each emits code leaving the value in rax, its type in tybase/typtr ====
+## assignment by "undo the last load" (CC0_PLAN 4b.2): parse the left side as an
+## expression; if '=' follows and its last emitted line was a load, take that
+## load back out (rax then holds the address) and store instead.
+:expr
+:assign
+call_n @logor
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @as_done
+ld_rax %6291480
+cmp_rax_imm8 3d                     # a single '='
+jne_n @as_done
+ld_rax %6292224                     # ldend
+ld_rbx %6291504                     # outlen
+cmp_rax_rbx
+jne_n @err_syntax                   # the left side is not assignable
+ld_rax %6291704
+st_rax %6291504                     # outlen = ldpos: the load line is removed
+ld_rax %6291512
+sub_rax_imm8 03                     # every load macro is 3 bytes
+st_rax %6291512
+st_imm %6292224 %0                  # that load cannot be undone twice
+ld_rax %6292240
+push_rax                            # the store macro for this width
+ld_rax %6291688
+push_rax
+ld_rax %6291696
+push_rax                            # the left side's type
+mov_esi_imm32 $m_push_rax
+call_n @emit_m                      # push the address
+call_n @next_token                  # past '='
+call_n @assign                      # the value (right-associative)
+mov_esi_imm32 $m_pop_rbx
+call_n @emit_m
+pop_rax
+st_rax %6291696
+pop_rax
+st_rax %6291688
+pop_rax
+mov_rsi_rax
+call_n @emit_m                      # store_8 / store_32 / store_64
+:as_done
+ret_n
+
+:logor
+call_n @logand
+:lo_loop
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @lo_done
+ld_rax %6291480
+cmp_rax_imm32 %31868                # ||
+jne_n @lo_done
+call_n @new_label
+push_rax
+mov_esi_imm32 $s_bool
+call_n @emit_seq
+mov_esi_imm32 $m_test_rax_rax
+call_n @emit_m
+pop_rax
+push_rax
+mov_esi_imm32 $m_jne_rel32
+call_n @emit_m_lbl
+call_n @next_token
+call_n @logand
+mov_esi_imm32 $s_bool
+call_n @emit_seq
+pop_rax
+call_n @emit_lbl_def
+call_n @ty_long
+jmp_n @lo_loop
+:lo_done
+ret_n
+
+:logand
+call_n @equality
+:la_loop
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @la_done
+ld_rax %6291480
+cmp_rax_imm32 %9766                 # &&
+jne_n @la_done
+call_n @new_label
+push_rax
+mov_esi_imm32 $m_test_rax_rax
+call_n @emit_m
+pop_rax
+push_rax
+mov_esi_imm32 $m_je_rel32
+call_n @emit_m_lbl
+call_n @next_token
+call_n @equality
+mov_esi_imm32 $s_bool
+call_n @emit_seq
+pop_rax
+call_n @emit_lbl_def
+call_n @ty_long
+jmp_n @la_loop
+:la_done
+ret_n
+
+:equality
+call_n @relational
+:eq_loop
+mov_esi_imm32 $tab_eq
+call_n @match_op
+test_rax_rax
+je_n @eq_done
+push_rax
+mov_esi_imm32 $m_push_rax
+call_n @emit_m
+call_n @next_token
+call_n @relational
+pop_rax
+mov_rsi_rax
+call_n @emit_seq
+call_n @ty_long
+jmp_n @eq_loop
+:eq_done
+ret_n
+
+:relational
+call_n @additive
+:rl_loop
+mov_esi_imm32 $tab_rel
+call_n @match_op
+test_rax_rax
+je_n @rl_done
+push_rax
+mov_esi_imm32 $m_push_rax
+call_n @emit_m
+call_n @next_token
+call_n @additive
+pop_rax
+mov_rsi_rax
+call_n @emit_seq
+call_n @ty_long
+jmp_n @rl_loop
+:rl_done
+ret_n
+
+:additive                           # + and -, with pointer scaling (CC0_PLAN 4b.6)
+call_n @term
+:ad_loop
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @ad_done
+ld_rax %6291480
+cmp_rax_imm8 2b
+je_n @ad_op
+cmp_rax_imm8 2d
+jne_n @ad_done
+:ad_op
+ld_rax %6291480
+push_rax                            # the operator
+ld_rax %6291688
+push_rax
+ld_rax %6291696
+push_rax                            # the left side's type
+mov_esi_imm32 $m_push_rax
+call_n @emit_m
+call_n @next_token
+call_n @term                        # right side: value in rax, type in tybase/typtr
+pop_rax
+st_rax %6292328                     # alptr
+pop_rax
+st_rax %6292320                     # albase
+pop_rax
+st_rax %6292312                     # aop
+ld_rax %6292328
+test_rax_rax
+jne_n @ad_lptr
+ld_rax %6291696
+test_rax_rax
+jne_n @ad_rptr
+mov_esi_imm32 $m_pop_rbx            # integer op integer
+call_n @emit_m
+call_n @ad_emit_op
+call_n @ty_long
+jmp_n @ad_loop
+:ad_lptr
+ld_rax %6291696
+test_rax_rax
+jne_n @ad_pp
+call_n @esize_left                  # pointer op integer: scale the integer
+call_n @emit_scale
+mov_esi_imm32 $m_pop_rbx
+call_n @emit_m
+call_n @ad_emit_op
+ld_rax %6292320
+st_rax %6291688
+ld_rax %6292328
+st_rax %6291696                     # result: the left pointer's type
+jmp_n @ad_loop
+:ad_rptr                            # integer + pointer
+ld_rax %6292312
+cmp_rax_imm8 2b
+jne_n @err_syntax                   # integer - pointer is not C
+mov_esi_imm32 $m_pop_rbx
+call_n @emit_m
+mov_esi_imm32 $m_xchg_rax_rbx
+call_n @emit_m
+call_n @esize_ty
+call_n @emit_scale
+mov_esi_imm32 $m_add_rax_rbx
+call_n @emit_m
+jmp_n @ad_loop                      # result: the right pointer's type (unchanged)
+:ad_pp                              # pointer - pointer: difference in elements
+ld_rax %6292312
+cmp_rax_imm8 2d
+jne_n @err_syntax
+mov_esi_imm32 $m_pop_rbx
+call_n @emit_m
+mov_esi_imm32 $s_subtail
+call_n @emit_seq
+call_n @esize_left
+cmp_rax_imm8 01
+je_n @ad_ppdone
+push_rax
+mov_esi_imm32 $m_push_rax
+call_n @emit_m
+pop_rax
+mov_esi_imm32 $m_mov_rax_imm32
+call_n @emit_m_num
+mov_esi_imm32 $s_divtail
+call_n @emit_seq
+:ad_ppdone
+call_n @ty_long
+jmp_n @ad_loop
+:ad_done
+ret_n
+:ad_emit_op                         # add, or subtract, by aop
+ld_rax %6292312
+cmp_rax_imm8 2b
+jne_n @ae_sub
+mov_esi_imm32 $m_add_rax_rbx
+jmp_n @emit_m
+:ae_sub
+mov_esi_imm32 $s_subtail
+jmp_n @emit_seq
+:esize_left                         # rax = pointee size of the saved left type
+ld_rax %6292328
+cmp_rax_imm8 01
+ja_n @ez_8
+ld_rax %6292320
+ret_n
+:esize_ty                           # rax = pointee size of the current type
+ld_rax %6291696
+cmp_rax_imm8 01
+ja_n @ez_8
+ld_rax %6291688
+ret_n
+:ez_8
+mov_eax_imm32 %8
+ret_n
+:emit_scale                         # rax = size; emits imul_rax_imm32 unless it is 1
+cmp_rax_imm8 01
+je_n @sc_done
+mov_esi_imm32 $m_imul_rax_imm32
+jmp_n @emit_m_num
+:sc_done
+ret_n
+:ty_long                            # the result is a long
+st_imm %6291688 %8
+st_imm %6291696 %0
+ret_n
+
+:term
+call_n @unary
+:tm_loop
+mov_esi_imm32 $tab_mul
+call_n @match_op
+test_rax_rax
+je_n @tm_done
+push_rax
+mov_esi_imm32 $m_push_rax
+call_n @emit_m
+call_n @next_token
+call_n @unary
+pop_rax
+mov_rsi_rax
+call_n @emit_seq
+call_n @ty_long
+jmp_n @tm_loop
+:tm_done
+ret_n
+
+## ==== match_op: rsi = table of (operator, code sequence); rax = sequence or 0 ====
+:match_op
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @mo_no
+:mo_loop
+ld32_rsi
+test_rax_rax
+je_n @mo_no
+ld_rbx %6291480
+cmp_rax_rbx
+je_n @mo_yes
+add_rsi_imm8 08
+jmp_n @mo_loop
+:mo_yes
+ld32_rsi4
+ret_n
+:mo_no
+xor_eax_eax
+ret_n
+
+:unary
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @postfix
+ld_rax %6291480
+cmp_rax_imm8 2d                     # '-'
+je_n @un_neg
+cmp_rax_imm8 21                     # '!'
+je_n @un_not
+cmp_rax_imm8 2a                     # '*'
+je_n @un_deref
+cmp_rax_imm8 26                     # '&'
+je_n @un_addr
+jmp_n @postfix
+:un_neg
+call_n @next_token
+call_n @unary
+mov_esi_imm32 $m_neg_rax
+call_n @emit_m
+jmp_n @ty_long
+:un_not
+call_n @next_token
+call_n @unary
+mov_esi_imm32 $s_not
+call_n @emit_seq
+jmp_n @ty_long
+:un_deref                           # * e : one level less, then load
+call_n @next_token
+call_n @unary
+ld_rax %6291696
+test_rax_rax
+je_n @err_syntax                    # not a pointer
+sub_rax_imm8 01
+st_rax %6291696
+jmp_n @emit_load_ty
+:un_addr                            # & name : the address, no load (C0: names only)
+call_n @next_token
+ld_rax %6291472
+cmp_rax_imm8 02
+jne_n @err_syntax
+call_n @find_local
+test_rax_rax
+js_n @ua_glob
+push_rax
+mov_rbx_rax
+call_n @emit_addr
+pop_rbx
+ld_rax_rbx8 %24129536
+st_rax %6291688
+ld_rax_rbx8 %24131584
+add_rax_imm8 01
+st_rax %6291696
+jmp_n @next_token
+:ua_glob
+call_n @find_global
+test_rax_rax
+js_n @err_undef
+mov_rbx_rax
+push_rax
+ld_rax_rbx8 %24186880
+mov_esi_imm32 $m_mov_rax_imm32
+call_n @emit_m_num
+pop_rbx
+ld_rax_rbx8 %24170496
+st_rax %6291688
+ld_rax_rbx8 %24178688
+add_rax_imm8 01
+st_rax %6291696
+jmp_n @next_token
+
+:postfix                            # primary, then any number of [ index ]
+call_n @primary
+:pf_loop
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @pf_done
+ld_rax %6291480
+cmp_rax_imm8 5b
+jne_n @pf_done
+ld_rax %6291696
+test_rax_rax
+je_n @err_syntax                    # indexing something that is not a pointer
+ld_rax %6291688
+push_rax
+ld_rax %6291696
+push_rax
+mov_esi_imm32 $m_push_rax
+call_n @emit_m
+call_n @next_token
+call_n @expr
+mov_eax_imm32 %93                   # ']'
+call_n @expect_p
+pop_rax
+st_rax %6291696
+pop_rax
+st_rax %6291688                     # the pointer's type again
+call_n @esize_ty
+call_n @emit_scale
+mov_esi_imm32 $m_pop_rbx
+call_n @emit_m
+mov_esi_imm32 $m_add_rax_rbx
+call_n @emit_m
+ld_rax %6291696
+sub_rax_imm8 01
+st_rax %6291696
+call_n @emit_load_ty
+jmp_n @pf_loop
+:pf_done
+ret_n
+
+:primary
+ld_rax %6291472
+cmp_rax_imm8 01
+je_n @pr_num
+cmp_rax_imm8 02
+je_n @pr_var
+cmp_rax_imm8 04
+je_n @pr_str
+cmp_rax_imm8 03
+jne_n @err_syntax
+ld_rax %6291480
+cmp_rax_imm8 28                     # '('
+jne_n @err_syntax
+call_n @next_token
+call_n @expr
+mov_eax_imm32 %41                   # ')'
+jmp_n @expect_p
+:pr_num
+ld_rax %6291480
+cmp_rax_imm32 %2147483647
+ja_n @err_number
+mov_esi_imm32 $m_mov_rax_imm32
+call_n @emit_m_num
+call_n @ty_long
+jmp_n @next_token
+:pr_str                             # "text": its address, type char*
+ld_rax %6291480
+add_rax_imm8 01                     # str_<index+1>
+push_rax
+mov_esi_imm32 $t_movstr
+call_n @emit_str
+pop_rax
+call_n @emit_dec
+mov_al_imm8 0a
+call_n @emit_byte
+ld_rax %6291512
+add_rax_imm8 05                     # mov_eax_imm32: 1 byte + 4
+st_rax %6291512
+st_imm %6291688 %1
+st_imm %6291696 %1
+jmp_n @next_token
+:pr_var
+call_n @peek_paren
+test_rax_rax
+jne_n @pr_call
+call_n @find_local
+test_rax_rax
+js_n @pv_glob
+push_rax
+mov_rbx_rax
+call_n @emit_addr
+pop_rbx
+ld_rax_rbx8 %24129536
+st_rax %6291688
+ld_rax_rbx8 %24131584
+st_rax %6291696
+ld_rax_rbx8 %24135680
+jmp_n @pv_tail
+:pv_glob
+call_n @find_global
+test_rax_rax
+js_n @err_undef
+mov_rbx_rax
+push_rax
+ld_rax_rbx8 %24186880
+mov_esi_imm32 $m_mov_rax_imm32
+call_n @emit_m_num                  # the global's address
+pop_rbx
+ld_rax_rbx8 %24170496
+st_rax %6291688
+ld_rax_rbx8 %24178688
+st_rax %6291696
+ld_rax_rbx8 %24195072
+:pv_tail                            # rax = element count: an array is not loaded
+test_rax_rax
+jne_n @pv_array
+call_n @emit_load_ty
+jmp_n @next_token
+:pv_array
+inc_abs %6291696                    # an array name is a pointer to its first element
+jmp_n @next_token
+
+:pr_call                            # name ( args ) : pushed left to right
+ld_rax %6291488
+push_rax
+ld_rax %6291496
+push_rax
+call_n @next_token                  # past the name
+mov_eax_imm32 %40
+call_n @expect_p
+xor_eax_eax
+push_rax                            # argument count
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @pc_arg
+ld_rax %6291480
+cmp_rax_imm8 29
+je_n @pc_end
+:pc_arg
+call_n @expr
+mov_esi_imm32 $m_push_rax
+call_n @emit_m
+pop_rax
+add_rax_imm8 01
+push_rax
+ld_rax %6291472
+cmp_rax_imm8 03
+jne_n @err_syntax
+ld_rax %6291480
+cmp_rax_imm8 2c
+jne_n @pc_end
+call_n @next_token
+jmp_n @pc_arg
+:pc_end
+mov_eax_imm32 %41
+call_n @expect_p
+pop_rax
+st_rax %6292336                     # argument count
+pop_rax
+st_rax %6292344                     # callee name length
+pop_rax
+st_rax %6292352                     # callee name start
+mov_esi_imm32 $t_call
+call_n @emit_str
+call_n @is_sys
+test_rax_rax
+jne_n @pc_noprefix
+mov_esi_imm32 $t_fnp
+call_n @emit_str
+:pc_noprefix
+ld_rax %6292352
+mov_rsi_rax
+ld_rcx %6292344
+:pc_nm
+ldb_rsi_d32 %6295552
+call_n @emit_byte
+inc_rsi
+dec_rcx
+jne_n @pc_nm
+mov_al_imm8 0a
+call_n @emit_byte
+ld_rax %6291512
+add_rax_imm8 05                     # call_rel32: 1 byte + 4
+st_rax %6291512
+ld_rax %6292336
+shl_rax_3
+mov_esi_imm32 $m_add_rsp_imm32
+call_n @emit_m_num                  # the caller removes the arguments
+jmp_n @ty_long
+
+:is_sys                             # eax = 1 if the callee's name starts with "sys_"
+ld_rax %6292344
+cmp_rax_imm8 04
+jbe_n @isys_no
+ld_rax %6292352
+mov_rcx_rax
+ldb_rcx_d32 %6295552
+cmp_al_imm8 73
+jne_n @isys_no
+ldb_rcx_d32 %6295553
+cmp_al_imm8 79
+jne_n @isys_no
+ldb_rcx_d32 %6295554
+cmp_al_imm8 73
+jne_n @isys_no
+ldb_rcx_d32 %6295555
+cmp_al_imm8 5f
+jne_n @isys_no
+mov_eax_imm32 %1
+ret_n
+:isys_no
+xor_eax_eax
+ret_n
+
+:peek_paren                         # eax = 1 if the next non-blank source character is '('
+ld_rax %6291464
+mov_rcx_rax
+:pp_loop
+ldb_rcx_d32 %6295552
+cmp_al_imm8 20
+je_n @pp_skip
+cmp_al_imm8 09
+je_n @pp_skip
+cmp_al_imm8 0a
+je_n @pp_skip
+cmp_al_imm8 0d
+je_n @pp_skip
+cmp_al_imm8 28
+jne_n @pp_no
+mov_eax_imm32 %1
+ret_n
+:pp_skip
+inc_rcx
+jmp_n @pp_loop
+:pp_no
+xor_eax_eax
+ret_n
+
+## ==== emit_addr: local rbx = index -> lea from its offset ====
+:emit_addr
+ld_rax_rbx8 %24133632
+mov_esi_imm32 $m_lea_rax_rbp_disp32
+jmp_n @emit_m_num
+
+## ==== emit_load_ty: load by the current type; remember it for "undo the last load" ====
+:emit_load_ty
+ld_rax %6291504
+st_rax %6291704                     # ldpos
+ld_rax %6291696
+test_rax_rax
+jne_n @lt_64                        # any pointer: 8 bytes
+ld_rax %6291688
+cmp_rax_imm8 01
+je_n @lt_8
+cmp_rax_imm8 04
+je_n @lt_32
+:lt_64
+mov_esi_imm32 $m_load_64
+mov_eax_imm32 $m_store_64
+jmp_n @lt_emit
+:lt_8
+mov_esi_imm32 $m_load_u8
+mov_eax_imm32 $m_store_8
+jmp_n @lt_emit
+:lt_32
+mov_esi_imm32 $m_load_s32
+mov_eax_imm32 $m_store_32
+:lt_emit
+st_rax %6292240                     # ldstore
+call_n @emit_m
+ld_rax %6291504
+st_rax %6292224                     # ldend
+ret_n
+
+## ==== errors: message on stderr, nothing on stdout ====
+:err_char
+mov_eax_imm32 %1
+jmp_n @die
+:err_read
+mov_eax_imm32 %3
+jmp_n @die
+:err_write
+mov_eax_imm32 %4
+jmp_n @die
+:err_ident
+mov_eax_imm32 %5
+jmp_n @die
+:err_srcbig
+mov_eax_imm32 %9
+jmp_n @die
+:err_outfull
+mov_eax_imm32 %10
+jmp_n @die
+:err_syntax
+mov_eax_imm32 %20
+jmp_n @die
+:err_comment
+mov_eax_imm32 %21
+jmp_n @die
+:err_dup
+mov_eax_imm32 %23
+jmp_n @die
+:err_locals
+mov_eax_imm32 %24
+jmp_n @die
+:err_undef
+mov_eax_imm32 %25
+jmp_n @die
+:err_literal
+mov_eax_imm32 %26
+jmp_n @die
+:err_strings
+mov_eax_imm32 %27
+jmp_n @die
+:err_globals
+mov_eax_imm32 %28
+jmp_n @die
+:err_number
+mov_eax_imm32 %22
+:die
+st_rax %6291568
+mov_esi_imm32 $t_err1
+mov_edx_imm32 %11
+call_n @write2
+ld_rax %6291568
+call_n @write2_dec
+mov_esi_imm32 $t_err2
+mov_edx_imm32 %9
+call_n @write2
+ld_rax %6291464
+call_n @write2_dec
+mov_esi_imm32 $t_nl
+mov_edx_imm32 %1
+call_n @write2
+ld_rax %6291568
+mov_rdi_rax
+mov_eax_imm32 %60
+sys_call
+:write2                             # rsi = text, rdx = length, to stderr
+mov_eax_imm32 %1
+mov_edi_imm32 %2
+sys_call
+ret_n
+:write2_dec                         # rax as decimal, to stderr
+call_n @to_digits
+mov_rax_rdi
+mov_rsi_rax
+mov_edx_imm32 %6291744
+sub_rdx_rax
+jmp_n @write2
+
+## ==== texts ====
+:t_macros
+"DEFINE push_rax 50
+DEFINE push_rbx 53
+DEFINE pop_rax 58
+DEFINE pop_rbx 5b
+DEFINE push_rbp 55
+DEFINE pop_rbp 5d
+DEFINE mov_rbp_rsp 4889e5
+DEFINE mov_rsp_rbp 4889ec
+DEFINE sub_rsp_imm32 4881ec
+DEFINE add_rsp_imm32 4881c4
+DEFINE call_rel32 e8
+DEFINE ret c3
+DEFINE mov_rax_imm32 48c7c0
+DEFINE mov_eax_imm32 b8
+DEFINE movabs_rax_imm64 48b8
+DEFINE lea_rax_rbp_disp32 488d85
+DEFINE load_u8 0fb600
+DEFINE load_s16 480fbf00
+DEFINE load_u16 0fb700
+DEFINE load_s32 486300
+DEFINE load_u32 8b00
+DEFINE load_64 488b00
+DEFINE store_8 8803
+DEFINE store_16 668903
+DEFINE store_32 8903
+DEFINE store_64 488903
+DEFINE add_rax_rbx 4801d8
+DEFINE sub_rbx_rax 4829c3
+DEFINE mov_rax_rbx 4889d8
+DEFINE mov_rbx_rax 4889c3
+DEFINE imul_rax_rbx 480fafc3
+DEFINE xchg_rax_rbx 4893
+DEFINE cqo 4899
+DEFINE idiv_rbx 48f7fb
+DEFINE div_rbx 48f7f3
+DEFINE xor_edx_edx 31d2
+DEFINE mov_rax_rdx 4889d0
+DEFINE and_rax_rbx 4821d8
+DEFINE or_rax_rbx 4809d8
+DEFINE xor_rax_rbx 4831d8
+DEFINE not_rax 48f7d0
+DEFINE neg_rax 48f7d8
+DEFINE mov_rcx_rax 4889c1
+DEFINE shl_rbx_cl 48d3e3
+DEFINE sar_rbx_cl 48d3fb
+DEFINE shr_rbx_cl 48d3eb
+DEFINE add_rax_imm32 4805
+DEFINE imul_rax_imm32 4869c0
+DEFINE cmp_rbx_rax 4839c3
+DEFINE test_rax_rax 4885c0
+DEFINE sete_al 0f94c0
+DEFINE setne_al 0f95c0
+DEFINE setl_al 0f9cc0
+DEFINE setle_al 0f9ec0
+DEFINE setg_al 0f9fc0
+DEFINE setge_al 0f9dc0
+DEFINE setb_al 0f92c0
+DEFINE setbe_al 0f96c0
+DEFINE seta_al 0f97c0
+DEFINE setae_al 0f93c0
+DEFINE zext_8 0fb6c0
+DEFINE zext_16 0fb7c0
+DEFINE zext_32 89c0
+DEFINE sext_8 480fbec0
+DEFINE sext_16 480fbfc0
+DEFINE sext_32 4863c0
+DEFINE jmp_rel32 e9
+DEFINE je_rel32 0f84
+DEFINE jne_rel32 0f85
+DEFINE syscall 0f05
+DEFINE mov_rdi_rbp_disp8 488b7d
+DEFINE mov_rsi_rbp_disp8 488b75
+DEFINE mov_rdx_rbp_disp8 488b55
+DEFINE mov_rdi_rax 4889c7
+" 00
+:t_h1
+"7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+02 00 3e 00 %1
+$rt_start %0
+%64 %0
+%0 %0
+%0 40 00 38 00 02 00 00 00 00 00 00 00
+%1 %5
+%0 %0
+%4194304 %0
+%4194304 %0
+" 00
+:t_ph
+"%0000000000 %0
+" 00
+:t_h2
+"%4096 %0
+%1 %6
+%0 %0
+%6291456 %0
+%6291456 %0
+%0 %0
+" 00
+:t_h3
+"%4096 %0
+" 00
+:t_prelude
+":rt_start
+call_rel32 @fn_main
+mov_rdi_rax
+mov_eax_imm32 %60
+syscall
+:sys_read
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 20
+mov_rsi_rbp_disp8 18
+mov_rdx_rbp_disp8 10
+mov_eax_imm32 %0
+syscall
+pop_rbp
+ret
+:sys_write
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 20
+mov_rsi_rbp_disp8 18
+mov_rdx_rbp_disp8 10
+mov_eax_imm32 %1
+syscall
+pop_rbp
+ret
+:sys_open
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 20
+mov_rsi_rbp_disp8 18
+mov_rdx_rbp_disp8 10
+mov_eax_imm32 %2
+syscall
+pop_rbp
+ret
+:sys_close
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 10
+mov_eax_imm32 %3
+syscall
+pop_rbp
+ret
+:sys_exit
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 10
+mov_eax_imm32 %60
+syscall
+" 00
+:t_fn
+":fn_" 00
+:k_long
+"long" 00
+:k_int
+"int" 00
+:k_char
+"char" 00
+:k_return
+"return" 00
+## ---- codegen macro entries: byte length, then the name (6.1b) ----
+:m_push_rax 01 "push_rax" 00
+:m_pop_rax 01 "pop_rax" 00
+:m_pop_rbx 01 "pop_rbx" 00
+:m_push_rbp 01 "push_rbp" 00
+:m_mov_rbp_rsp 03 "mov_rbp_rsp" 00
+:m_mov_rsp_rbp 03 "mov_rsp_rbp" 00
+:m_pop_rbp 01 "pop_rbp" 00
+:m_ret 01 "ret" 00
+:m_mov_rax_imm32 03 "mov_rax_imm32" 00
+:m_lea_rax_rbp_disp32 03 "lea_rax_rbp_disp32" 00
+:m_load_64 03 "load_64" 00
+:m_load_s32 03 "load_s32" 00
+:m_load_u8 03 "load_u8" 00
+:m_store_64 03 "store_64" 00
+:m_store_32 02 "store_32" 00
+:m_store_8 02 "store_8" 00
+:m_mov_rbx_rax 03 "mov_rbx_rax" 00
+:m_add_rax_rbx 03 "add_rax_rbx" 00
+:m_sub_rbx_rax 03 "sub_rbx_rax" 00
+:m_mov_rax_rbx 03 "mov_rax_rbx" 00
+:m_imul_rax_rbx 04 "imul_rax_rbx" 00
+:m_xchg_rax_rbx 02 "xchg_rax_rbx" 00
+:m_cqo 02 "cqo" 00
+:m_idiv_rbx 03 "idiv_rbx" 00
+:m_mov_rax_rdx 03 "mov_rax_rdx" 00
+:m_cmp_rbx_rax 03 "cmp_rbx_rax" 00
+:m_sete_al 03 "sete_al" 00
+:m_setne_al 03 "setne_al" 00
+:m_setl_al 03 "setl_al" 00
+:m_setle_al 03 "setle_al" 00
+:m_setg_al 03 "setg_al" 00
+:m_setge_al 03 "setge_al" 00
+:m_zext_8 03 "zext_8" 00
+:m_test_rax_rax 03 "test_rax_rax" 00
+:m_neg_rax 03 "neg_rax" 00
+:m_je_rel32 02 "je_rel32" 00
+:m_jne_rel32 02 "jne_rel32" 00
+:m_jmp_rel32 01 "jmp_rel32" 00
+:m_add_rsp_imm32 03 "add_rsp_imm32" 00
+:m_imul_rax_imm32 03 "imul_rax_imm32" 00
+:s_subtail $m_sub_rbx_rax $m_mov_rax_rbx %0
+:s_divtail $m_mov_rbx_rax $m_pop_rax $m_cqo $m_idiv_rbx %0
+:t_movstr
+"mov_eax_imm32 $str_" 00
+:t_call
+"call_rel32 @" 00
+:t_fnp
+"fn_" 00
+:t_strlbl
+":str_" 00
+:t_zero
+"00
+" 00
+:k_if
+"if" 00
+:k_else
+"else" 00
+:k_while
+"while" 00
+## ---- code sequences: macro entry addresses, ended by 0 ----
+:s_pro $m_push_rbp $m_mov_rbp_rsp %0
+:s_epi $m_mov_rsp_rbp $m_pop_rbp $m_ret %0
+:s_bool $m_test_rax_rax $m_setne_al $m_zext_8 %0
+:s_not $m_test_rax_rax $m_sete_al $m_zext_8 %0
+:s_store_tail $m_mov_rbx_rax $m_pop_rax %0
+:s_add $m_pop_rbx $m_add_rax_rbx %0
+:s_sub $m_pop_rbx $m_sub_rbx_rax $m_mov_rax_rbx %0
+:s_mul $m_pop_rbx $m_imul_rax_rbx %0
+:s_div $m_pop_rbx $m_xchg_rax_rbx $m_cqo $m_idiv_rbx %0
+:s_mod $m_pop_rbx $m_xchg_rax_rbx $m_cqo $m_idiv_rbx $m_mov_rax_rdx %0
+:s_eq $m_pop_rbx $m_cmp_rbx_rax $m_sete_al $m_zext_8 %0
+:s_ne $m_pop_rbx $m_cmp_rbx_rax $m_setne_al $m_zext_8 %0
+:s_lt $m_pop_rbx $m_cmp_rbx_rax $m_setl_al $m_zext_8 %0
+:s_le $m_pop_rbx $m_cmp_rbx_rax $m_setle_al $m_zext_8 %0
+:s_gt $m_pop_rbx $m_cmp_rbx_rax $m_setg_al $m_zext_8 %0
+:s_ge $m_pop_rbx $m_cmp_rbx_rax $m_setge_al $m_zext_8 %0
+## ---- operator tables: (token value, sequence), ended by 0 ----
+## == 0x3d3d=15677  != 0x3d21=15649  <= 0x3d3c=15676  >= 0x3d3e=15678
+:tab_eq %15677 $s_eq %15649 $s_ne %0
+:tab_rel %60 $s_lt %62 $s_gt %15676 $s_le %15678 $s_ge %0
+:tab_mul %42 $s_mul %47 $s_div %37 $s_mod %0
+:t_subrsp
+"sub_rsp_imm32 " 00
+:t_ph10
+"%0000000000
+" 00
+:t_lbl
+":l_" 00
+:t_reflbl
+" @l_" 00
+:t_err1
+"cc0: error " 00
+:t_err2
+" at byte " 00
+:t_nl
+0a 00

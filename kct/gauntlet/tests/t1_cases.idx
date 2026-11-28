@@ -1,0 +1,56 @@
+1 SPACE 0 50 1 1
+2 INCLUDE 50 18 2 2
+3 SPACE 68 1 2 2
+4 INCLUDE 69 18 3 3
+5 SPACE 87 1 3 3
+6 MACRO 88 16 4 4 | name LIMIT | defines LIMIT | uses - | gate - | cond -
+7 SPACE 104 1 4 4
+8 MACRO 105 36 5 5 | name TWICE | defines TWICE | uses LIMIT | gate - | cond -
+9 SPACE 141 2 5 6
+10 COND 143 18 7 7
+11 SPACE 161 1 7 7
+12 GARBAGE 162 12 8 8
+13 SPACE 174 1 8 8
+14 COND 175 6 9 9
+15 SPACE 181 2 9 10
+16 TYPE 183 31 11 11 | name struct.point | defines struct.point | uses - | gate - | cond -
+17 SPACE 214 1 11 11
+18 TYPE 215 29 12 12 | name word_t | defines word_t | uses - | gate typedef | cond -
+19 SPACE 244 1 12 12
+20 TYPE 245 51 13 13 | name cmp_fn | defines cmp_fn | uses - | gate typedef | cond -
+21 SPACE 296 1 13 13
+22 TYPE 297 36 14 14 | name enum.color | defines enum.color red green blue | uses - | gate enum | cond -
+23 SPACE 333 1 14 14
+24 DECL 334 19 15 15 | name counter | defines counter | uses - | gate extern | cond -
+25 SPACE 353 1 15 15
+26 DATA 354 56 16 16 | name names | defines names | uses - | gate static | cond -
+27 SPACE 410 1 16 16
+28 DATA 411 21 17 17 | name total | defines total other | uses - | gate - | cond -
+29 SPACE 432 1 17 17
+30 DECL 433 26 18 18 | name helper | defines helper | uses v | gate static | cond -
+31 SPACE 459 2 18 19
+32 FUNC 461 103 20 27 | name helper | defines helper | uses v c LIMIT | gate static ternary | cond -
+33 SPACE 564 2 27 28
+34 COND 566 13 29 29
+35 SPACE 579 1 29 29
+36 FUNC 580 29 30 30 | name pick | defines pick | uses - | gate - | cond L29.0
+37 SPACE 609 1 30 30
+38 COND 610 5 31 31
+39 SPACE 615 1 31 31
+40 FUNC 616 29 32 32 | name pick | defines pick | uses - | gate - | cond L29.1
+41 SPACE 645 1 32 32
+42 COND 646 6 33 33
+43 SPACE 652 2 33 34
+44 FUNC 654 62 35 38 | name lone | defines lone | uses WANT_STATIC | gate static | cond -
+45 SPACE 716 2 38 39
+46 FUNC 718 90 40 50 | name braces | defines braces | uses a X | gate - | cond -
+47 SPACE 808 1 50 50
+48 STRAY 809 1 51 51
+49 SPACE 810 1 51 51
+50 COND 811 18 52 52
+51 SPACE 829 1 52 52
+52 GARBAGE 830 1 53 53
+53 SPACE 831 1 53 53
+54 COND 832 6 54 54
+55 SPACE 838 1 54 54
+TOTAL | bytes 839 | records 55 | pieces 15 | func 5 | macro 2 | type 4 | decl 2 | data 2 | open 0 | mcall 0 | stray 1 | garbage 2 | groups 6 | uneven 4 | tokens 188

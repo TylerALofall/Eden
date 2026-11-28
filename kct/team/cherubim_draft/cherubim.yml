@@ -1,0 +1,51 @@
+# NOTE 101 | KCT | THE CHERUBIM - DRAFT for the team's eye (kct/team/PROPOSAL_THE_CHERUBIM_1.txt). NOT ACTIVE. Paths assume
+# the repository root holds the trunk as hypervision/ and a cherubim/ folder with the Team Kit 1 lane and library and the
+# kernels to boot - open question O2. Pinned action versions. Every step ends in an exit code; the run fails on the first.
+name: cherubim
+on: [push, pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: C1 trunk manifest
+        run: cd hypervision && sha256sum -c --quiet MANIFEST.sha256
+      - name: C2 log chain
+        run: cd hypervision && kct/kct_fnvchain < hypervision_log_body.txt | cmp - hypervision_log.txt
+      - name: C3 standing checks
+        run: |
+          cd hypervision
+          for c in kct/cc/tests/never/NEVER_CHECKS.sh kct/slice1/SLICE_CHECKS.sh kct/slice2/SLICE2_CHECKS.sh kct/cc/STAGE_CHECKS.sh \
+                   kct/round6/DECIMAL_FIELD_CHECKS.sh kct/cc/stage1_3/STAGE13_CHECKS.sh kct/round11/FDINFO_CHECKS.sh \
+                   kct/cc/stage1_4/STAGE14_CHECKS.sh kct/round15/ARG_CHECKS.sh kct/cc/stage1_5/STAGE15_CHECKS.sh \
+                   kct/round17/ECHO_CHECKS.sh kct/catalog/CATALOG_CHECKS.sh kct/cc/stage2a/STAGE2A_CHECKS.sh kct/gauntlet/GAUNTLET_CHECKS.sh; do
+            v=$(bash "$c" 2>&1 | tail -n 1); echo "$c -> $v"; case "$v" in *failed=0*) ;; *) exit 1 ;; esac
+          done
+          bash kct/gauntlet/note1_probes/RUN_PROBES.sh | cmp - kct/gauntlet/note1_probes/RUN_PROBES_FIRST_RUN.txt
+          bash kct/gauntlet/note1_probes/RUN_PROBES.sh kct/gauntlet/subset_probes | cmp - kct/gauntlet/subset_probes/RUN_PROBES_FIRST_RUN.txt
+      - name: C4 the gate on changed C files
+        run: |
+          git fetch --depth=2 origin "${{ github.sha }}" || true
+          files=$(git diff --name-only HEAD~1 HEAD -- '*.c' | grep -E '/(atoms|kct_atoms|molecules)/' || true)
+          [ -z "$files" ] && { echo "no atom or molecule changed"; exit 0; }
+          cd hypervision && bash ../cherubim/team_kit/gate/GATE.sh ../cherubim/team_kit $(printf '../%s ' $files)
+  boot:
+    runs-on: ubuntu-24.04
+    needs: gate
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 grub-pc-bin grub-common xorriso mtools
+      - name: C5 boot every kernel, keep the serial log, require the expected lines
+        run: |
+          mkdir -p serial
+          for k in cherubim/boots/*.elf; do
+            n=$(basename "$k" .elf); mkdir -p "iso_$n/boot/grub"; cp "$k" "iso_$n/boot/shakti_kernel.elf"
+            cp cherubim/boots/grub.cfg "iso_$n/boot/grub/grub.cfg"; grub-mkrescue -o "$n.iso" "iso_$n"
+            timeout 30s qemu-system-x86_64 -cdrom "$n.iso" -display none -nic none -serial "file:serial/$n.log" -no-reboot -no-shutdown || true
+            while IFS= read -r line; do grep -Fq -- "$line" "serial/$n.log" || { echo "MISSING in $n: $line"; exit 1; }; done < "cherubim/boots/$n.expected"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serial-logs
+          path: serial/

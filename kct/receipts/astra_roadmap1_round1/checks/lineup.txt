@@ -1,0 +1,7 @@
+R3 x86-64 Linux. Working directory: hypervision.
+sha256sum -c --quiet MANIFEST.sha256: exit 0; no output.
+m2 < layer6_m2/M2.c | m0 | hex2_gen2 | cmp - layer6_m2/m2: exits 0 0 0 0.
+kct_cc kct/cc/kct_cc.c 3>&- < /dev/null | m0 | hex2_gen2 | cmp - kct/cc/kct_cc: exits 0 0 0 0.
+The executables came from the R3 paths in NOTE_TO_ASTRA_1.txt.
+int8_t: function return type + parameter probe: exit 20 at byte 8. Local declaration probe: exit 25 at byte 22. Both tested the literal signed char spelling.
+word-probes columns: word, kct_cc, m0, hex2, executable exit, diagnostic. A dash means that stage was skipped. Probes check both halves of the constant in compiled code and compare preprocessing values. Type probes check storage size and negative/unsigned behavior. They do not establish general conformance of KCT.

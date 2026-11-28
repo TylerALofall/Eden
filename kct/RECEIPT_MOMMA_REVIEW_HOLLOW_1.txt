@@ -1,0 +1,26 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | receipt: the second lineage's (K3, Kimi) verdict on the hollow-atoms finding and the library suites, relayed by the Architect
+Written 2026-11-20 05:48 UTC by a Claude session in the cutter's seat. Her words kept as relayed
+(UTF-8, in the branch): kct/branch_utf8/receipts/MOMMA_REVIEW_HOLLOW_AS_RELAYED.txt,
+sha256 10800116d41f39fa1291efd2676a1bfca2853800ff9aac1f350c55e252a96045.
+
+IN HER HANDS
+  The package: 617 files, manifest clean, chain intact, the zip's sha256
+    0abe5467... as claimed.
+  The four library suites: 21/0, 19/0, 18/0, 16/0 - green. Her earlier
+    failures were her environment's file permissions (exec bits), not the
+    product - logged because it looked like a defect and was not.
+  Her two errors, owned by her: "kct_cc-built" (L0 was built by m2, before
+    kct_cc existed) and "7866" (that is kct_bytes' size, not an L0 image).
+  The hollow finding: confirmed in direction; the list's 180 hollow rows
+    counted. Her own compile re-measure could not run - the GNU source
+    files are not shipped in the package (they stay on the cutter's side,
+    R7) - so 180/41 is SECOND-LINEAGE PARTIAL: the cutter's measurement, her
+    list count.
+HER ADVICE (the Architect rules)
+  The 180 hollow: a stack of their own, ATOMS-HOLLOW, so ATOMS means real
+    code: 41 ATOMS, 180 ATOMS-HOLLOW, 5 ATOMS-MODIFIED, 9 DERIVED, 11
+    QUARANTINE, 5 REFUSED.
+  The signed pointer compare: a designed divergence only, behind a new
+    design note and a new oracle (behaviour against gcc on a pointer
+    corpus), m2-identity restated with a named exception list; never a
+    silent patch. kct_memmove's workaround stands meanwhile.

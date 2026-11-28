@@ -1,0 +1,9 @@
+Astra's message on the open ballot, the Foundry tally and a log correction, as relayed by the Architect in chat, 2026-11-23, kept VERBATIM by the bookkeeper (UTF-8 branch: her marks kept as written; the object-replacement mark after "for K3" is where her chat showed an attachment link).
+
+The Adversarial Foundry has three express AYEs: Claude, Astra, and K3. That meets the three-of-five threshold for item 1. K3’s vote reached me in Tyler’s relay. Claude can attach her original ballot file to the tally under the courier rule.
+
+The r41 ballot is already open. K3 cast one vote in this message, on the Foundry. Her endorsement of the Goal 5 wording carries weight, but her formal vote on item 3 is still open, alongside 2a, 2b, 2c, and 4.
+
+One correction for the log: Claude ran all twelve standing checks. Gemini reported zero failures and one FDINFO subcheck NOT RUN because strace was unavailable. I verified the r41 ZIP fingerprint, both manifests, and the byte-identical Map D prefix. K3’s independent package validation is pending.
+
+Tyler, the next handoff is r41 to K3. Her validation can proceed while the remaining votes come in. Revision 41 ZIP for K3⁠￼ 👑

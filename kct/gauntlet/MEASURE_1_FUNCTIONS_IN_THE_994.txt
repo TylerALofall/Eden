@@ -1,0 +1,76 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | GAUNTLET MEASURE 1: WHAT THE 994 COLLECTED FILES HOLD - are they the atoms we need? (Claude, 2026-11-23; the Architect: 'Thoae 994 atoms might be all we need !')
+METHOD: every file pipeline 1 collected in package 39 (kct/pour/POUR_1_glibc_admitted.txt, 953; kct/pour/POUR_1_coreutils_admitted.txt, 41) compiled again by kct_cc stage 1.5 under r39's door map; the function definitions counted from kct_cc's own output (every compiled function is a ':fn_NAME' label in its M0). Compared with the 281 libc functions coreutils' programs call (kct/catalog/ATOM_COVERAGE_MEASURE_1.txt).
+RESULT:
+  files holding no function at all (constants, types, empty after the # lines): 889 of 994
+  files defining functions: 105 - 263 definitions, 67 distinct names besides main
+  of the 281 libc functions coreutils' programs call: 0 are among them
+  OF THE 67: 21 are OUR OWN library (kct_*), pulled in by the door table when a GNU file includes string.h, ctype.h or another forwarded header - not GNU code at all; 46 are GNU's own, and they are test stubs and tiny helpers (listed below).
+READING: the 994 are almost all WORDS (headers of constants and types). The ACTIONS programs use - strlen, printf, free, ... - are all in the rejects: their files stop on #include. That is why #include must be fixed: the actions live behind it.
+THE 67 NAMES:
+bar
+baz
+bcopy
+dummy1
+dummy2
+f
+f2
+foo
+fp32
+fp64
+fp64a
+fpxx
+fpxxo
+fun
+fun1
+fun2
+fun3
+get_text
+get_text2
+get_value
+getfoo
+hello
+in_dso_1
+in_dso_2
+kct_abs
+kct_bgetc
+kct_bpeek
+kct_bputc
+kct_errno_is_err
+kct_isdigit
+kct_isspace
+kct_memcmp
+kct_memcpy
+kct_memmove
+kct_memset
+kct_parse_u64
+kct_ptrdiff
+kct_strchr
+kct_strcmp
+kct_strlen
+kct_strncmp
+kct_tolower
+kct_toupper
+kct_u32_mask
+kct_u64_max
+la_version
+moved_function
+my_isalpha
+my_tolower
+my_toupper
+other_function
+preload
+setfoo
+test
+test_func
+tst_audit18bmod1_func
+tst_audit24bmod1_func1
+tst_audit24bmod1_func2
+tst_audit24bmod2_func1
+tst_audit25mod1_func1
+tst_audit25mod1_func2
+tst_audit25mod2_func1
+tst_audit25mod2_func2
+tst_audit25mod3_func1
+tst_audit25mod4_func1
+weak
+xsi_strerror_r

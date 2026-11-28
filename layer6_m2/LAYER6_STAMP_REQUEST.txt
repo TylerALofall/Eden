@@ -1,0 +1,45 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 | stamp request from the cutter to the second lineage (A-6, A-15, A-26)
+The stamp is the second lineage's to give (A-6: VERIFIED needs two lineages).
+This file lists the evidence; every item is a record in this package.
+
+WHAT LAYER 6 IS
+  cc0  - the seed C compiler, hand-written in M0, compiles C0 (A-20). Frozen.
+         layer6_m2/cc0 sha256 b631a88a43057ea180444c059ad4a025de23f5e9cfa97696b0054bd015a018ac
+         Named defects D-1, D-2 (A-42), repros in cc0.anchor.txt; M2.c cannot reach them.
+  m2   - the real compiler, written in C0 (A-33), the A-21 subset: C0 plus hex
+         literals, for/break/continue, short and unsigned, bitwise and shifts,
+         += -= ++ --, void, casts and void *, sizeof(type), structs, struct
+         arrays. layer6_m2/m2 sha256 5ef17b1a8259768998833e28111cdb32cc5cec97b7c3e03e1f3a6ccb0e0b269f
+  Assembled on the upper chain by HEX2-GEN2 (VERIFIED, 55d45828...) per A-34;
+  cc0 itself (the root) is built by m0 + hex2-gen1.
+
+THE LEGS
+  oracle (R3, A-24): the macro table (74 macros) and cc0's own macros (102)
+    byte-identical to GNU as, 0 relocations (VERIFY_step60, step61e).
+  behavior oracle (A-22, A-28): t1-t41 compiled by m2 agree with gcc + shim
+    in exit code and output, 41 of 41, every value predicted by hand first
+    from 6.2h on (VERIFY_step63, section 4).
+  replication (A-32, A-42): m2 == cc0 byte for byte on every C0 program where
+    cc0 is correct (37 programs, 17 error inputs, every step 6.2a-6.2j).
+  self-host / fixed point (A-6, A-15): cc0 -> m2a -> m2b -> m2c, all equal,
+    equal to the stored binary (VERIFY_step63, section 1).
+  DDC (A-24, A-36, A-37): gcc -O0, gcc -O2, clang -O0, clang -O2, and gcc -O2
+    with every undefined behavior made a trap, each built M2.c; each result
+    compiled M2.c; assembled, all five are byte-identical to m2b. Each also
+    prints m2b's output on all 42 inputs (VERIFY_step63, sections 2-3).
+  syscall audit (A-14): m2 has 6 sites, all in the prelude (60 0 1 2 3 60);
+    every corpus binary has exactly 6 syscall byte pairs (the prelude).
+  A-29: every text file of the package 7-bit clean. A-40: every record ends
+    in one VERDICT line. A-41: host tools declared in each record's header.
+
+KNOWN LIMITS (named, not hidden)
+  Not in the subset (A-21): floats, unions, enums, switch, goto, the comma
+  operator, ?:, initializers, sizeof on expressions, multi-file programs.
+  struct by value is refused (A-35). The C0 corpus programs never exercise
+  error codes above 28. Mixed-sign comparisons are checked against gcc with
+  -Wno-sign-compare in probes only (gcc -Wextra refuses them).
+
+THE REQUEST
+  LAYER 6 | VERIFIED | m2 5ef17b1a8259768998833e28111cdb32cc5cec97b7c3e03e1f3a6ccb0e0b269f
+  (root cc0 b631a88a...018ac) - the KCT-ShaktiCompiler's first stamped layer,
+  if the second lineage's battery agrees.

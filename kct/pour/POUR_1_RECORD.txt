@@ -1,0 +1,55 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE BIG POUR, RUN 1 (ROADMAP_1 S4): pass after pass until nothing new - the record (the captain)
+Written 2026-11-23 by Claude (the captain). Every number came out of a command
+run here. Design: kct/pour/POUR_DESIGN_NOTE.txt (and its ADDENDUM 1). Tool:
+kct/pour/TOOL_pour.sh. A MEASUREMENT: the doors it opened live only in the
+scratch copies; nothing entered the trunk's menu or door table.
+
+THE RULES: the Architect - "pour! Pass after pass till nothings left";
+  MENU-4 no generation limit; MENU-3 exact path from the tree root; KCT the
+  only filter (kct_cc stage 1.5 exit 0, then m0 exit 0); GNU atom = stands
+  alone, molecule = needs #include. Start: the standing meter's tree (the
+  installed menu, our 2 doors, Gemini's 8 measured forwards).
+
+THE PASSES (kct/pour/POUR_1_*_passes.txt)
+  coreutils 9.12 (13 s): pass 0 - 1862 tried, 41 admitted (39 GNU atoms, 2
+    molecules), 0 doors - stopped.
+  glibc 2.44 (2 min 36 s, 02:08:22 to 02:10:58 UTC):
+    pass 0 - 14963 tried, 935 admitted, 37 doors opened (table 2499 -> 4974
+             bytes, far under kct_cc's 65535);
+    pass 1 - 14028 tried, 18 more admitted, 0 new doors - stopped.
+    953 admitted: 913 GNU atoms, 40 molecules (22 in pass 0 through quoted
+    includes, 18 in pass 1 through the new doors).
+  P1 HELD: pass 0's rows (file, kct_cc, m0) == the meter's, both trees (cmp
+    0). P2 HELD: every pass recorded; stopped on a pass with no new door.
+    P3 HELD: coreutils gained nothing (config.h).
+  THE STOP RULE, MEASURED - not only reasoned: a third pass with the same
+    table tried all 14010 remaining glibc files and admitted 0.
+  IN ALL: 976 -> 994 (glibc 953 + coreutils 41). The compounding gave 18.
+
+WHAT HOLDS THE REST OF GLIBC (the confirmation pass; each file's FIRST
+refusal - the compiler stops there; kct/pour/POUR_1_glibc_refusal_codes.txt)
+  12086 of 14010: code 64, an include not found. The rest 1924: code 20
+  (m2) 763, 61 (#error) 559, 42 (#if) 289, 5 (m2) 238, 41 (function-like
+  macro, stage 2) 41, 25 (m2) 14, 63 (a table full) 13, 1 (m2) 4, 50 (#if
+  division by zero) 2, 46 (character constant) 1.
+  THE MISSING INCLUDES (kct/pour/POUR_1_glibc_missing_includes.txt: 1284
+  names, each with the files it stops and where it lives):
+    174 names live ONLY under glibc's include/ folder - they stop 7314
+        files: math.h 986, unistd.h 569, pthread.h 412, fenv.h 373,
+        features.h 297, dlfcn.h 291, assert.h 264, argp.h 257 ...
+    587 names exist at the exact path from the root but did not pass KCT -
+        1582 files (support/check.h 274 ...).
+    523 names exist nowhere in the tree - 3190 files (stdarg.h 229, a
+        compiler's own header; init-arch.h 194 ...).
+  WOULD A WIDER DOOR ROOT HELP? MEASURED: of the 174 include/-only names,
+    only 5 of their include/ files passed KCT (they stand before 250
+    files); 169 did not - 160 of them stop on code 64 themselves (e.g.
+    include/math.h begins with #include <math/math.h>), 4 on code 20, and 5
+    were never tried (4 names climb out with ../, 1 is a .def file). The wall
+    is a chain, deeper than one folder.
+
+NEXT, FOR THE TEAM: follow the chains - for the biggest blockers, trace each
+  include to the first name that is missing from the tree or refused for a
+  reason other than 64; those are the real doors (or menu words, or forward
+  headers of ours) worth building. K3 re-runs one pass on her own GNU
+  download. Nothing here is adopted.

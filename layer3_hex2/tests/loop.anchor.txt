@@ -1,0 +1,12 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 3 HEX2 | hash anchor for test binary (R4)
+binary:        layer3_hex2/tests/loop
+sha256:        bf9be4a03b98298c374e49d55be06767775d959e80c44291b4f531067b9b3e60
+size:          181 bytes
+source:        layer3_hex2/tests/loop.hex2       sha256 c871d4a6132362090a4ddabdb4273c51ff4ff2d6b39f83a86346261d0ddc6b1d
+oracle source: layer3_hex2/tests/loop_oracle.s   sha256 71f8fdc36944deb2fd5562aeee8e15e5ecaf9c3fc081e2c6de56f11bd375568e
+built by:      layer3_hex2/hex2 (sha256 68ecc490...d7e6) from loop.hex2
+purpose:       test only, not a layer. Proves hex2's relative references.
+behavior:      prints "hex2" and a line feed three times, exit 0
+values:        &begin = 02 (offset 121) | &loop = e9, -23 (offset 151)
+               @finish (offset 153) | table at offset 172:
+               $start = 78 00 40 00 | @start = c4 ff ff ff (-60) | &table = f7 (-9)

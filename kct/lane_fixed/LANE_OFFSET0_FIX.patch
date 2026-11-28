@@ -1,0 +1,19 @@
+--- kct_cc_lane.c
++++ kct_cc_lane.c
+@@ -1215,6 +1215,7 @@
+     if (mcnt[mk2] != 0) {
+         typtr = typtr + 1;
+         arrend = outlen;
++        ldend = 0;
+         return 0;
+     }
+     return emit_load_ty();
+@@ -1484,7 +1485,7 @@
+    load's code size, so assignment can undo it exactly */
+ long emit_load_ty() {
+     long b;
+-    if (typtr == 0 && tybase >= 32) return 0;
++    if (typtr == 0 && tybase >= 32) { ldend = 0; return 0; }
+     ldpos = outlen;
+     b = tybase;
+     if (typtr != 0) b = 8;

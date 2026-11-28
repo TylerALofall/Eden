@@ -1,0 +1,11 @@
+/*
+ATOM        kct_abs
+WORD        INTERNAL
+MEANING     Magnitude of signed 64-bit long as unsigned long (handles LONG_MIN without UB); NOT C99 7.20.6.1 int abs(int) or long labs(long)
+INPUTS      x: long - signed 64-bit integer
+OUTPUT      unsigned long - |x| as unsigned 64-bit integer
+ERRORS      none
+SYSCALLS    none
+DETERMINISM pure - output depends only on x
+ORACLE      unsigned long magnitude: (x < 0) ? (0UL - (unsigned long)x) : (unsigned long)x under gcc -std=c99
+*/

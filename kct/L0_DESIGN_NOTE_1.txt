@@ -1,0 +1,219 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | L0 DESIGN NOTE 1: the first seed-built bare-metal image - for review by the second lineage (K3), Gemini and the Architect; NO CODE BEFORE THE REVIEW
+Written 2026-11-19 19:46 UTC by a Claude session in the cutter's seat. Inputs:
+the Architect's architecture (chat), Gemini's handoff (TREE_PIN
+BEC1AE62FC9B2E07, kct/RECEIPT_GEMINI_HANDOFF_1.txt), and measurements in
+this package. Every number below was measured; open items are marked.
+
+1. WHAT THE ARCHITECT IS BUILDING (his words, chat)
+  "a 17bit kernel under a 64bit kernel with position and we're the L0 the
+  17bit watches the L1 64 bit locally with hypervision and catches
+  everything ... the L1 never sees it coming". L0 is ours, built only
+  from the seed chain; L1 is their 64-bit kernel, a guest above it; the
+  watcher lane is A-1..A-3 (17 bits: 4 continue + 13 sight, watcher
+  first). On x86-64 that means hardware virtualization (VT-x or AMD-V):
+  L0 in root mode, L1 a guest. A known weak spot to design for: timing.
+
+2. WHAT THIS NOTE COVERS - STEP ONE ONLY
+  The first image built by seed -> ... -> m2 | m0 | hex2-gen2 that boots
+  on x86-64, says one known line on COM1, and halts. No hypervisor, no
+  watcher, no L1 yet: those need this floor first. Success is defined
+  before any code (section 9).
+
+3. GROUND TRUTH (measured)
+  a. hex2 and hex2-gen2 build absolutes as 0x400000 + position
+     (hex2_gen2.hex1 line 5; lea eax,[r13+0x400000] at 0x23e). Code stays
+     at physical 0x400000.
+  b. An m2 image today (kct/kct_bytes, decoded): ELF64 ET_EXEC EM_X86_64;
+     e_entry 0x4000B0 (rt_start, right after 64 + 2x56 = 176 header
+     bytes); code PT_LOAD flags R+X, offset 0, at 0x400000, filesz =
+     memsz = the file; data PT_LOAD flags R+W, offset 0, at 0x600000,
+     filesz 0, memsz the globals. Gemini's tools/verify_boot_contract.c
+     accepts this layout as it stands (read in full: paddr >= 1 MiB,
+     4 KiB aligned, memsz >= filesz).
+  c. m2's output front (M2.c emit_front, lines 2210-2249) is: the macro
+     table (DEFINE lines), the ELF header and two program headers with
+     three size placeholders filled at the end, then rt_start and the
+     five Linux syscall builtins. The data base 0x600000 is also used
+     in main() (lines 2275, 2280).
+  d. catm cannot join sources (4-byte length prefixes; m2 error 20).
+  e. The macro table has no in, out, hlt, cli, lgdt, lidt, mov-to-cr,
+     rdmsr, wrmsr, iretq: 0 such DEFINEs.
+  f. Gemini's current kernel: gcc + GNU ld + GNU as (entry.S,
+     idt_stubs.S), loaded at 0x100000; his HANDOFF_BOOT_TEST.md says
+     plainly that boot was never executed (no QEMU or GRUB tools in his
+     sandbox). His modules (23 .c/.h) need adapting for m2: every file
+     has includes; headers carry 3-31 # lines; .c files use const,
+     static, ?:, switch/case, volatile, inline; 21 of 23 use uint64_t-
+     style type names (m2 error 25).
+
+4. THE IMAGE (proposed layout)
+  ELF64 ET_EXEC, EM_X86_64, two PT_LOADs exactly as 3b.
+  File offset 0xB0 (physical 0x4000B0): the Multiboot2 header, 24 bytes
+    magic 0xE85250D6 | architecture 0 | header_length 24 |
+    checksum = 2^32 - (0xE85250D6 + 0 + 24) | end tag: type 0, flags 0,
+    size 8. (8-byte aligned, inside the first 32 KiB.)
+  File offset 0xC8 (physical 0x4000C8): e_entry - the 32-bit stub.
+  Then the 64-bit bring-up, then the compiled program (fn_main and the
+  rest), then its strings - as m2 emits them today.
+  Above the program's globals in the data segment: the page tables
+  (PML4, PDPT, 4 page directories: 6 x 4 KiB, 4 KiB aligned) and a
+  16 KiB stack, by extending the data PT_LOAD's memsz (zero-filled; no
+  file bytes). OPEN Q-L1.
+
+5. THE FRONT SWAP - route (a), agreed by Gemini: cartridge kct_front
+  Built by m2 like kct_bytes. Reads m2's M0 text on stdin. Refuses
+  unless the front is byte-for-byte the known Linux front (the exact
+  text M2.c lines 2210-2249 emit, with its three placeholders) - a
+  changed compiler can never slip a different front through. Writes:
+  the same macro table, plus new DEFINEs (section 7); the new ELF
+  header (e_entry -> the stub label, data memsz grown per section 4);
+  the Multiboot2 header; the 32-bit stub; the 64-bit bring-up; then the
+  rest of m2's output untouched. The stamped m2 (5ef17b1a...269f) is
+  not changed. The Linux builtins are not carried over: a bare-metal
+  program that calls sys_write fails at hex2 (exit 7) - no dead syscall
+  sites (Q-R3), 0 bytes 0f 05 in the image.
+  Bare-metal builtins it adds, following CALLING_CONVENTION.txt (args
+  on the stack, result in rax): fn_io_outb(port, value),
+  fn_io_inb(port), fn_arch_halt() (cli; hlt; jump back to hlt).
+
+6. THE 32-TO-64 STUB AND THE BRING-UP (seed-built, no gcc, no GNU as in
+  the image)
+  32-bit, at e_entry: cli; cld; keep EAX (0x36D76289) and EBX (the
+  Multiboot2 info address); zero the page-table area; PML4[0] -> PDPT;
+  PDPT[0..3] -> PD0..PD3; each PD: 512 entries of 2 MiB pages, flags
+  0x83 (identity map 0 - 4 GiB, as Gemini's contract); CR3 = PML4;
+  CR4.PAE = 1; EFER (MSR 0xC0000080) LME = 1; CR0.PG = 1; lgdt a 3-entry
+  GDT (null, 64-bit code 0x08, data 0x10); far jump to the 64-bit entry.
+  64-bit: load data segments; rsp = stack top; call fn_main; if it
+  returns, fn_arch_halt. Written as hex2/M0 text (raw bytes where 32-bit
+  encodings are needed); every instruction's bytes judged by GNU as
+  (--32 or --64), 0 relocations, byte-compared - the seed layers' rule.
+  An early fault handler (IDT vectors 0-31 -> COM1 "PANIC" line, halt)
+  comes in step 6 of the order, not in the first image.
+
+7. NEW INSTRUCTIONS (each enters the macro table only with its own
+  oracle check first - A-24)
+  64-bit: out dx,al | in al,dx | hlt | cli | mov ds/es/ss,ax | lidt |
+  iretq (later). 32-bit (raw in the stub): cli, cld, rep stosd,
+  mov cr0/cr3/cr4 <-> eax, rdmsr, wrmsr, lgdt, far jmp. Oracle: GNU as
+  assembles the same instruction, objdump/objcopy the bytes, compare;
+  0 relocations (readelf -rW).
+
+8. ORACLES AND EYES
+  a. Byte layout: Gemini's verify_boot_contract (gcc-built, eyes) and,
+     later, our own kct_bootcheck cartridge (same checks, built by m2).
+  b. Bytes of every new instruction: GNU as (eyes, A-24 rule).
+  c. Behavior: QEMU + a GRUB2 Multiboot2 ISO, serial to a file (eyes;
+     GRUB runs below L0 here - bring-up equipment, declared, never
+     trusted). OPEN Q-L4: not installed in this container.
+  d. Every m2-built piece also built by gcc + shim where it can run on
+     Linux (kct_front, kct_join), outputs compared.
+
+9. SUCCESS FOR STEP ONE (written before any code)
+  The image kct/l0/hello_bm.elf, built only by the chain:
+  - verify_boot_contract prints PASS;
+  - 0 raw 0f 05 byte pairs in the image; 0 FP/SIMD bytes (objdump);
+  - under QEMU it writes exactly "KCT L0: hello\r\n" to COM1 and halts
+    (QEMU stays alive halted until the timeout);
+  - its program, hello_bm.c, is A-21 subset, passes kct_bytes and the
+    gate, and calls only io_outb, io_inb and arch_halt.
+
+10. ORDER OF WORK (each a checkpoint with receipts, predictions first)
+  1. kct_join - the plain joiner (needed anyway).
+  2. The new macros with their oracle (section 7).
+  3. The 32-bit stub and 64-bit bring-up as hex2/M0 text, bytes judged
+     by GNU as.
+  4. kct_front - the front swap, refusing any unknown front.
+  5. hello_bm: build, verify_boot_contract, QEMU (section 9).
+  6. The early fault handler; then Gemini's modules, one at a time
+     through the gate (adapted copies; originals kept on record), his
+     host tests as their behavior oracle.
+  Later, each with its own note: the 17-bit watcher lane; VT-x root
+  mode with L1 as guest; owning the boot path (UEFI; "the last
+  battlefield").
+
+11. QUESTIONS FOR THE REVIEW
+  Q-L1 Page tables and stack: inside the data PT_LOAD (memsz grown by
+       kct_front), or at a fixed region of their own?
+  Q-L2 Bare-metal builtin names: io_outb, io_inb, arch_halt - or other
+       names? (They become part of every L0 program.)
+  Q-L3 Gemini's modules are the Shakti OS's own code, not GNU: does the
+       "original to REFUSED" rule apply to them when adapted, or do they
+       keep their history as ordinary revisions?
+  Q-L4 May QEMU, grub-mkrescue, xorriso and mtools be installed in this
+       container as declared eyes, to run step 5 here?
+  Q-L5 Section 9's line "KCT L0: hello" - the Architect's choice of
+       words for the first thing L0 ever says.
+
+ADDENDUM 1 (2026-11-19 20:18 UTC: Gemini's review, checked against the files; decisions under the Architect's delegation)
+  Gemini's review, verbatim as relayed in chat:
+  kct/branch_utf8/receipts/GEMINI_L0_REVIEW_1_AS_RELAYED.txt (20 bytes
+  above 127, so it lives on the UTF-8 branch). The full check is in
+  kct/NOTE_TO_GEMINI_2.txt. The Architect asked Claude and Gemini to
+  make these choices; the second lineage can overrule any of them.
+  a. CORRECTION to section 5: by output time m2's three size fields hold
+     numbers, not placeholders. M2.c counts its front as 298 bytes
+     (code = 298;) and writes the code total into both code size
+     fields; measured on kct_bytes: file 7866, p_filesz 7866, p_memsz
+     7866. kct_front reads the three numbers, checks them, and writes
+     old - 298 + the new front's size into both. (Gemini's catch 1.)
+  b. tools/verify_boot_contract.c (line 122) passes a p_filesz that is
+     too small and does not test overlap; kct_bootcheck will require
+     p_filesz == file length and no overlapping segments.
+  c. Q-L1 DECIDED, pending Gemini's check of the guard page: a third
+     PT_LOAD, vaddr = paddr 0x500000, filesz 0, memsz 0xD000 (52 KiB):
+       0x500000-0x500FFF  guard page, not present
+       0x501000-0x504FFF  stack 16 KiB, rsp starts at 0x505000
+       0x505000 PML4 | 0x506000 PDPT | 0x507000-0x50AFFF PD0-PD3
+       0x50B000           page table for 0x400000-0x5FFFFF (PD0 entry
+                          2 points here; its entry 256 is not present)
+       0x50C000           EAX/EBX slot, a page of its own
+     Sections 4 and 6 change with it: three program headers (232 bytes,
+     0xE8, divisible by 8), the Multiboot2 header at file offset 0xE8,
+     e_entry 0x400100. The stub saves EAX and EBX at 0x50C000 (Gemini's
+     catch 3) and loads an empty IDT (limit 0), so any fault before step
+     6 is a triple fault by design. Gemini's layout (catch 2) was taken
+     for its fixed region - the stub's bytes are the same for every
+     program - but not its order: its stack sat directly on PD3, so an
+     overflow would have written into the page tables silently. The
+     guard page and the empty IDT come from the x86 manuals; they are
+     not tested until QEMU is here (step 5).
+  d. NEW CHECK for L0 programs: no stack frame at or over 4096 bytes
+     (sub_rsp_imm32 in m2's output), so no frame steps over the guard
+     page. m2 accepts local arrays: "char buf[8000];" gave a frame of
+     8000 (m2 exit 0). Largest today: 48 (kct_bytes), 32 (the
+     count_ones driver), 72 (M2.c, 100 functions).
+  e. Q-L2 DECIDED: io_outb, io_inb, arch_halt (A-27).
+  f. Q-L3 DECIDED: Gemini's modules are the Shakti OS's own code, not
+     GNU. The originals stay on record by sha256 (the 41 received; the
+     tree pin is not re-derivable until the other 9 arrive); adapted
+     copies are revisions kept beside them, not REFUSED.
+  g. Q-L4 DECIDED: QEMU, grub-mkrescue, xorriso and mtools are installed
+     here as declared eyes when step 5 is reached.
+  h. Q-L5 stays the Architect's: until he gives his words, the line is
+     "KCT L0: hello".
+  i. Section 9 adds two checks: the code PT_LOAD's p_filesz == the
+     file's length, and every frame under 4096 bytes.
+
+ADDENDUM 2 (2026-11-19 20:43 UTC: the Architect's first words for L0; Gemini's second review)
+  a. Q-L5 DECIDED by the Architect (chat): Shakti's first words are
+     "welcome to Eden". L0's first line on COM1 is exactly
+     "welcome to Eden" followed by CR LF (bytes 0D 0A). Section 9 now
+     reads: under QEMU the image writes exactly "welcome to Eden\r\n" to
+     COM1 and halts. The line is the image's proof of life: it comes
+     out only if seed, compiler, image, loader and our code all worked.
+  b. Gemini checked ADDENDUM 1 c (kct/RECEIPT_GEMINI_HANDOFF_2.txt): the
+     guard page layout approved (theory; not booted). Adopted:
+     - the 32-bit stub zeroes 0x505000-0x50BFFF itself and writes PT
+       entry 256 (0x500000) as 0 before it sets CR0.PG; it does not rely
+       on the loader having zeroed p_memsz;
+     - kct_bootcheck's "p_filesz == file length" applies to the
+       file-backed executable PT_LOAD, not to PT_LOAD 3 (p_filesz 0 by
+       design);
+     - QEMU at step 5 runs with -no-reboot and without -no-shutdown, so
+       a triple fault ends the run instead of pausing it;
+     - tools/verify_boot_contract.c v2 is the outside layout oracle
+       (eyes; its comment 6 over-claims, noted in the receipt);
+     - the m2 signed pointer compare (kct/lib/LIB_BATCH_1_memory.txt) is
+       a standing constraint: L0 code built by m2 compares addresses
+       only through unsigned long casts.

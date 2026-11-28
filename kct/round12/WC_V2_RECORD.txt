@@ -1,0 +1,36 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | ROUND 12 RECORD: Astra's wc v2, which asks the approved kct_fdinfo before counting, judged by GNU coreutils 9.4 - 450 of 450 (the captain)
+Written 2026-11-22 by Claude (the captain). Every number came out of a command
+run here; the two result files beside this one hold every row.
+
+THE RETURN: Astra_R12B_wc_v2.tar sha256 e5780cda3f9914e8ad7d8469195d1bb169f23d2cae7bd6a1a80594b76974a3ad
+  == her stated hash; listed before opening (5 files); manifest 4/4; 7-bit;
+  kept verbatim in kct/receipts/astra_round12/. Her change: before reading,
+  kct_fdinfo on fd 0 - a regular file: width = digits of its whole size; any
+  other kind: 7; a failed query: 1 (GNU 9.4 wc.c 721-774, her reading). Built
+  on the v1 kct_read/kct_write (her loops prove every range first).
+
+THE BUILDS (her recipe, from the trunk): wc v2 by stage 1.3 "0 0 0"; the
+  kct_fdinfo inside it emits exactly kct/menu/kct_approved_fdinfo.m0 (cmp 0);
+  stage 1.3's self-build == the shipped compiler and builds the same wc v2
+  (cmp 0); the gcc witness (shim13 + the three menu files) builds.
+
+THE VERDICT ON GNU 9.4 (kct/round5/captain_judge.sh; in this run the wc slots
+  s1 and s12 both hold stage 1.3 builds, true and cat are round 5's; run twice,
+  identical):
+                 Astra's corpus    the captain's corpus
+  true           225 of 225        225 of 225
+  cat            225 of 225        225 of 225
+  wc v2          225 of 225        225 of 225     - wc: 450 of 450
+  1350 rows, 0 differences in bytes or exit codes.
+  Astra's own check.sh in gnu94 mode: 150 rows for each of the three builds,
+  0 failures. Edge cases equal to GNU 9.4: a 100-byte file read from 99
+  "  0   1   1"; /dev/null three seven-column zeros; fd 0 closed "0 0 0", exit 1.
+  NEGATIVE CONTROL: the round 5 wc under the same judge fails 29 rows, every
+  one a pipe (the 30th pipe, the 1 MiB file, is already 7 digits wide).
+
+WHAT IT MEANS: S6's first proof stands for three tools - GNU's true, cat and
+  wc written again over atoms, the third one using an atom the compiler trusts
+  by its own fingerprint, byte for byte with GNU 9.4's own binaries.
+NOT A STANDING CHECK YET: this judge needs GNU coreutils 9.4 binaries, which
+  the other benches do not have (Astra 9.7); a portable form would replay
+  GNU 9.4's recorded outputs - a later step.

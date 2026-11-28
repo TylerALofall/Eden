@@ -1,0 +1,56 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the forward headers: string.h -> kct_string.h, ctype.h -> kct_ctype.h - the bridge for include lines; spec and predictions, written and logged before any file
+Written 2026-11-19 23:58 UTC by a Claude session in the cutter's seat, on the Architect's words
+(chat): It has to forward string.h -> kct_string.h or it's never bridged.
+
+WHAT THEY ARE
+  One file of ours per GNU header, by our own name: kct/lib/kct_string.h
+  answers string.h, kct/lib/kct_ctype.h answers ctype.h. Each holds only
+  the declarations of our functions that header stands for - no # line,
+  no code - the job a C header has. An include line forwards to it; its
+  declarations point at the .c files (kct/lib/KCT_HEADERS.txt OURS) that
+  do the work. The header table gains a FORWARD line per header:
+  HEADER -> REJECTED -> FORWARD -> OURS.
+
+MEASURED BEFORE WRITING (scratch probes)
+  m2 accepts a declaration-only file (0/0/0); a declaration repeated
+  twice is accepted by m2 and gcc (no guard lines needed). FINDING: m2
+  does not compare a declaration with its definition - a wrong one
+  (returning long instead of void *) built 0/0/0; gcc refuses it,
+  "conflicting types" (exit 1). So gcc is the judge of agreement.
+
+PREDICTIONS
+  W1 Each forward file: kct_bytes clean, no # line, and it passes the
+     gate alone with the harness line (m2 0, m0 0, hex2 0).
+  W2 Each declaration agrees with its definition: the forward file in
+     front of each of its .c files, and in front of all of them joined,
+     builds with gcc -Werror (0 warning bytes) and with m2 (0/0/0).
+  W3 Forwarded twice in front of its .c files: m2 0/0/0, gcc 0.
+  W4 Each forward file declares exactly the functions its OURS files
+     define (the two name lists are equal).
+  W5 Negative control: the same forward file with one declaration made
+     wrong fails under gcc (exit 1, conflicting types); m2 still builds
+     it - its known limit, written down.
+  W6 The header table: per header one HEADER, two REJECTED, one FORWARD
+     naming an existing file, one OURS whose files are all lines of
+     kct/lib/KCT_TABLE.txt.
+
+RESULTS (2026-11-19 23:59 UTC; the 35 lines above are as logged before any file)
+  The bridge, per header, in kct/lib/KCT_HEADERS.txt:
+    HEADER angle string.h -> REJECTED include/string.h, string/string.h
+    -> FORWARD kct/lib/kct_string.h -> OURS 8 files
+    HEADER angle ctype.h -> REJECTED include/ctype.h, ctype/ctype.h
+    -> FORWARD kct/lib/kct_ctype.h -> OURS 4 files
+  W1 PASS  both forward files: kct_bytes clean, no # line, gate alone 0/0/0.
+  W2 PASS  every declaration agrees with its definition: gcc -Werror, 0
+           warnings, in front of each .c (8 and 4) and of all joined;
+           m2 0/0/0 joined.
+  W3 PASS  forwarded twice: m2 0/0/0, gcc 0 warnings.
+  W4 PASS  each forward file declares exactly what its OURS files define.
+  W5 PASS  one declaration made wrong: gcc refuses ("conflicting types",
+           exit 1); m2 builds it (exit 0) - its limit, so gcc is the
+           judge of agreement for every forward file.
+  W6 PASS  per header 1 HEADER, 2 REJECTED, 1 FORWARD (file exists), 1
+           OURS (every file a KCT_TABLE line).
+  Checks: kct/lib/FORWARD1_CHECKS.sh - VERDICT checks=16 failed=0.
+  sha256: kct/lib/kct_string.h e2947f2c5b9862b10ff3b8d8b2074944ee2e09677c534462b48256452999a594
+          kct/lib/kct_ctype.h  d193902f0cb0db1404f5328926aa58e7bd58f67e4bd69426771ca4ee1a28b900

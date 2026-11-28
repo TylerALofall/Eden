@@ -1,0 +1,67 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | MASTER LIST OF TOOL CALLS v1 - one word per atom, the tool belt. Books: Claude, 2026-11-24.
+Columns: WORD | BY | FILE (in this kit) | ONE JOB | OUTSIDE JUDGE | STATUS
+STATUS words: GATED = PASSED THE BUILD GATE, gate/GATE.sh (ascii 0, our chain 0/0/0, KCT lane 0/0/0 incl. link) on 2026-11-24. Compiles and links - NOT evidence of deterministic behavior (open + read of changing input passes it).
+              JUDGED = its creator's checks compared it to something the creator did not write.
+              SELF-JUDGED = compared only to the creator's own second copy or hand-written answers (work order open).
+
+THE BOARD - 37 ATOMS FROM THE TEAM MEETING (zero overlap)
+ memchr        | Claude | atoms/claude/kct_memchr.c      | first byte c in n bytes             | glibc memchr                 | GATED JUDGED
+ strrchr       | Claude | atoms/claude/kct_strrchr.c     | last c in a string                  | glibc strrchr                | GATED JUDGED
+ strspn        | Claude | atoms/claude/kct_strspn.c      | length of the start made of accept  | glibc strspn                 | GATED JUDGED
+ hex_u64       | Claude | atoms/claude/kct_hex_u64.c     | u64 -> 16 lowercase hex digits      | glibc printf %016lx          | GATED JUDGED
+ crc32         | Claude | atoms/claude/kct_crc32.c       | CRC-32 (gzip/zlib), chainable       | gzip trailer, 3892 files     | GATED JUDGED
+ write_all     | Claude | atoms/claude/kct_write_all.c   | write until every byte is out       | cmp through a pipe           | GATED JUDGED (retry path not exercised)
+ line_next     | Claude | atoms/claude/kct_line_next.c   | index of the next newline           | gawk length(), 3892 files    | GATED JUDGED
+ isort_u64     | Claude | atoms/claude/kct_isort_u64.c   | sort u64 in place, no heap          | glibc qsort                  | GATED JUDGED
+ bsearch_u64   | Claude | atoms/claude/kct_bsearch_u64.c | lowest index of key, or -1          | glibc bsearch                | GATED JUDGED
+ sha256        | Claude | atoms/claude/kct_sha256.c      | SHA-256 of n bytes                  | FIPS vectors + sha256sum     | GATED JUDGED
+ astra_level   | Astra  | atoms/astra/kct_astra_level.c  | first differing offset, ends count  | glibc memcmp (witness)       | GATED JUDGED
+ astra_stick   | Astra  | atoms/astra/kct_astra_stick.c  | count a chosen byte, NUL included   | glibc memchr (witness)       | GATED JUDGED
+ astra_highbit | Astra  | atoms/astra/kct_astra_highbit.c| first byte over 127, or -1          | witness, all 256 bytes       | GATED JUDGED
+ astra_fnname  | Astra  | atoms/astra/kct_astra_fnname.c | measure the name in a :fn_ label    | glibc islower/isdigit        | GATED JUDGED
+ astra_hexbyte | Astra  | atoms/astra/kct_astra_hexbyte.c| two hex digits -> byte, or -1       | glibc strtol (witness)       | GATED JUDGED
+ astra_commstep| Astra  | atoms/astra/kct_astra_commstep.c| sorted merge step: left/right/both | glibc memcmp (witness)       | GATED JUDGED
+ astra_le32    | Astra  | atoms/astra/kct_astra_le32.c   | read 4 bytes little-endian          | od, bc, uniq, cut, gawk (A1 v2) | GATED JUDGED (A1 v2 6e3bc004...; named + portable)
+ astra_alignpad| Astra  | atoms/astra/kct_astra_alignpad.c| padding to an alignment            | od, bc, uniq, cut, gawk (A1 v2) | GATED JUDGED (A1 v2 6e3bc004...; named + portable)
+ astra_field   | Astra  | atoms/astra/kct_astra_field.c  | locate field n; empty != missing    | od, bc, uniq, cut, gawk (A1 v2) | GATED JUDGED (A1 v2 6e3bc004...; named + portable)
+ astra_uniqrun | Astra  | atoms/astra/kct_astra_uniqrun.c| count back-to-back copies of a line | od, bc, uniq, cut, gawk (A1 v2) | GATED JUDGED (A1 v2 6e3bc004...; named + portable)
+ lovelace      | K3     | atoms/k3/kct_lovelace.c        | odd parity of the low byte          | gcc __builtin_parityll       | GATED JUDGED
+ hopper        | K3     | atoms/k3/kct_hopper.c          | printable 0x20..0x7E -> 1/0         | glibc isprint, 256 values    | GATED JUDGED
+ turing        | K3     | atoms/k3/kct_turing.c          | reverse the 8 bits of a byte        | her own second copy          | GATED SELF-JUDGED (WO_K3 K1)
+ ritchie       | K3     | atoms/k3/kct_ritchie.c         | rotate u64 left by one              | her own second copy          | GATED SELF-JUDGED (WO_K3 K1)
+ thompson      | K3     | atoms/k3/kct_thompson.c        | count bytes 0x80..0xBF              | her own second copy          | GATED SELF-JUDGED (WO_K3 K1)
+ euclid        | K3     | atoms/k3/kct_euclid.c          | greatest common divisor             | her own second copy          | GATED SELF-JUDGED (WO_K3 K1)
+ shannon       | K3     | atoms/k3/kct_shannon.c         | swap a byte's nibbles               | her own second copy          | GATED SELF-JUDGED (WO_K3 K1)
+ lamport       | K3     | atoms/k3/kct_lamport.c         | logical tick: max(a,b) + 1          | her own second copy          | GATED SELF-JUDGED (WO_K3 K1)
+ dijkstra      | K3     | atoms/k3/kct_dijkstra.c        | add one, stop at a ceiling          | her own second copy          | GATED SELF-JUDGED (WO_K3 K1)
+ backus        | K3     | atoms/k3/kct_backus.c          | depth step, floor at zero           | her own second copy          | GATED SELF-JUDGED (WO_K3 K1)
+ parse_hex64   | Gemini | (G1 package, atoms/)           | hex text -> u64                     | strtoull base 16 (his)       | GATED JUDGED (G1 7b42b417...; Boot 3 printed a result by this name)
+ bswap64       | Gemini | (G1 package, atoms/)           | reverse the 8 bytes of a u64        | __builtin_bswap64 (his)      | GATED JUDGED (G1 7b42b417...; Boot 3 printed a result by this name)
+ ctz_u64       | Gemini | (G1 package, atoms/)           | trailing zero bits, 0 -> 64         | __builtin_ctzll (his)        | GATED JUDGED (G1 7b42b417...; Boot 3 printed a result by this name)
+ strcspn       | Gemini | (G1 package, atoms/)           | length of the start with no reject  | glibc strcspn (his)          | GATED JUDGED (G1 7b42b417...; Boot 3 printed a result by this name)
+ memrchr       | Gemini | (G1 package, atoms/)           | last byte c in n bytes              | glibc memrchr (his)          | GATED JUDGED (G1 7b42b417...; Boot 3 printed a result by this name)
+ rotl32        | Gemini | (G1 package, atoms/)           | rotate u32 left by r & 31           | rotate vectors (his)         | GATED SELF-JUDGED: his own shift expressions (G1 7b42b417...)
+ rotr32        | Gemini | (G1 package, atoms/)           | rotate u32 right by r & 31          | rotate vectors (his)         | GATED SELF-JUDGED: his own shift expressions (G1 7b42b417...)
+
+ALREADY OURS BEFORE THE MEETING (40 words, status in their own files and checks):
+ abs arg argc bgetc bool bpeek bputc bytes cat copy clz_u64 decimal_field echo errno_is_err fdinfo fnv64 fnvchain
+ isdigit isspace memcmp memcpy memmove memset parse_u64 popcount_u64 ptrdiff read strchr strcmp strcpy strlen
+ strncmp strstr tolower toupper true u32_mask u64_max wc write
+ (Measured today: cat and wc refuse when compiled alone - code 20 - they are molecules that need struct kct_obj
+  from their parts. Compiled-alone is not their test; building with their parts is.)
+
+POINTERS - how a GNU call reaches our atom (proven 2026-11-24, no compiler change):
+ one line in the kct_ header that answers the include:   #define memchr kct_memchr
+ The probe called memchr(...) and our kct_memchr ran and answered right (exit 7 as predicted).
+ The same works for capital names (#define FILE struct kct_file ran, exit 3) and for empty markers
+ (#define __BEGIN_DECLS). Function-like names (__set_errno(x)) are still refused (code 41).
+ Candidate pointers, to be PROVEN by the link check before they count (WO_GEMINI G3):
+  memchr->kct_memchr strrchr->kct_strrchr strspn->kct_strspn strcspn->kct_strcspn memrchr->kct_memrchr
+  isprint->kct_hopper  memcpy/memset/memmove/memcmp/strlen/strcmp/strchr/strncmp/strcpy/strstr -> their kct_ twins
+  sha256_buffer->kct_sha256, full_write->kct_write_all, crc32->kct_crc32 (contracts differ in small ways: judge first)
+
+MOLECULES (built only from board atoms plus glue)
+ kct_comm      | Astra  | archive ce706c32...d997 (relayed) | Shovel S5: two sorted files -> comm's three columns | GNU comm, 19 input pairs
+               | STATUS: INDEPENDENTLY VERIFIED - Gemini rebuilt the executable byte for byte; both builds == GNU comm on 19 pairs;
+               | 4 refusal checks pass; a planted wrong output caught. Calls only read and write. A2 CLOSED (log 756).
+               | Claude has not run this archive himself. Trunk adoption: a separate decision.

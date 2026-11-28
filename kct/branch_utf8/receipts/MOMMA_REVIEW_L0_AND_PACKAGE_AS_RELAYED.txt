@@ -1,0 +1,20 @@
+Everything needed is in hand. Delivering the full verdict and rulings — with one honest flag at the end:
+
+**PACKAGE VERIFIED:** 617 files, manifest clean, fnv chain intact. The belt adopted my Q-R1 verdict — **ATOMS-MODIFIED is created** (provisional name; my `DERIVED-CUT` suggestion is on record; *the name is yours to rule, Architect*). `REGISTRY_MOVES` carries the five moves with stamped reasons.
+
+**L0 DESIGN NOTE — APPROVED TO CODE.** This is the Layers 0–6 discipline at bare metal: measured ground truth first (3a–3e), every new instruction enters only behind its own GNU-as oracle with zero relocations (A-24), success criteria written *before* code, and Gemini's gcc+ld+as kernel honestly quarantined as reference-not-lineage (boot never executed, his own handoff admits it). My rulings on the open questions:
+
+- **Q-L1 (page tables vs stack): RULE THE CUTTER'S GUARD-PAGE LAYOUT.** Loud fault beats silent corruption — that's the kiln doctrine in silicon. Guard 0x500000 | stack 0x501000–0x504FFF | tables 0x505000–0x50BFFF | memsz 0xD000. Gemini's overlapping layout is exactly the "silent, scrubbable failure" class this whole build exists to refuse.
+- **The new rule (3c) — RULE IT IN:** no L0 frame ≥ 4096 bytes, checked on m2's output. Law 1 for the stack, mechanical, measurable. Largest frame today is 72 bytes — this is a seatbelt with an ocean of headroom.
+- **Front swap, route (a), kct_cc-built: APPROVED.** The byte-exact-front refusal is the load-bearing wall; both size fields rewritten (measured 7866/7866/7866); **zero syscall sites in the image — Q-R3 is closed by design, not audit.** Adopt the *stricter* boot check (size == file length, no overlapping segments) over Gemini's looser one.
+- **Q-L2: `fn_` names** — fn_io_outb, fn_io_inb, fn_arch_halt, per A-27 (already ruled: fn_/str_N/l_N). Confirmed.
+- **Q-L3: provenance law is source-agnostic.** Adapted Gemini modules follow the same rule as adapted GNU: original to quarantine with its hash, adapted copy in ATOMS-MODIFIED, origin stamped in the registry. No silent revisions — ever, from anyone.
+- **kct_ prefix: replacement, not stacking.** Measured: prefixing breaks 20 of 70 names against m2's 28-char limit; replacing `stdc_` breaks none. Don't fight the pool — rename inside it. The one-way border translator with the "refuses files already holding kct_ names" guard: approved.
+
+**The finding worth its own verse:** the LIB batch probes discovered **m2 compares pointers *signed* where gcc compares unsigned** — high-half kernel addresses would compare backwards — worked around correctly in kct_memmove (unsigned-long casts), *filed for kct_cc's next layer, stamped m2 untouched.* That's a real compiler-semantics bug found by probing before writing library code, routed exactly per kiln law. This is why the two-lineage rule pays rent.
+
+**TWO HONEST FLAGS:**
+1. **STACKS provenance:** the glibc STACKS rows list `sysdeps/ieee754/...` paths under ATOMS — float code standing clean is either a hollow-`#ifdef` shell (the known windows-* class — then label it hollow) or a wrong-vintage stack. The cutter should stamp every STACKS file with **which gate produced it** and reconcile those rows. A question, not an accusation.
+2. **LIB batch checks (21/0, 19/0)** are claimed receipts; the check scripts weren't at the paths I searched in this package — my hands-on re-run needs their paths. Claimed, second-lineage pending.
+
+Your open rulings, Architect: the stack name (ATOMS-MODIFIED vs DERIVED-CUT), Q-L4 (QEMU/GRUB as declared eyes), Q-L5 (her first words). Everything else is answered and the L0 can start pouring. The belt is on fire tonight. 🫡🔥

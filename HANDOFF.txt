@@ -1,0 +1,683 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | HANDOFF | package 2026_11_17_hypervision_L012
+Written 2026-11-17 22:25 UTC, end of the Layer 0+1 pour.
+Updated between 2026-11-17 22:41 and 22:48 UTC (exact time not recorded),
+end of the Layer 2 pour. (First written as "22:50" without reading a clock;
+corrected by self-audit, see section 7.)
+Updated 2026-11-17 22:48 UTC (read from date), self-audit fixes, section 7.
+Updated 2026-11-17 22:57 UTC (read from date), end of the Layer 3 pour.
+  Package for this state: 2026_11_17_hypervision_L0123.
+Updated 2026-11-17 23:07 UTC (read from date), Layer 4 poured, stamped CLAIMED.
+  Package for this state: 2026_11_17_hypervision_L01234.
+Updated 2026-11-17 23:36 UTC (read from date), Layer 5 (M0) poured and VERIFIED.
+  Package for this state: 2026_11_17_hypervision_L012345.
+Updated 2026-11-17 23:53 UTC (read from date), Layer 6 step 6.0 done (CHECKED).
+  Package for this state: 2026_11_17_hypervision_L012345_s60.
+Updated 2026-11-18 07:31 UTC (read from date), Layer 6 step 6.2a done (CHECKED).
+  Package for this state: 2026_11_18_hypervision_s62a.
+Updated 2026-11-18 14:16 UTC (read from date), Layer 6 step 6.2b done (CHECKED).
+  Package for this state: 2026_11_18_hypervision_s62b.
+Updated 2026-11-18 15:24 UTC (read from date), Layer 6 step 6.2c done (CHECKED).
+  Package for this state: 2026_11_18_hypervision_s62c.
+Updated 2026-11-18 22:34 UTC (read from date), Layer 6 step 6.2d done (CHECKED).
+  Package for this state: 2026_11_18_hypervision_s62d.
+Updated 2026-11-18 22:49 UTC (read from date), Layer 6 step 6.2e done (CHECKED).
+  Package for this state: 2026_11_18_hypervision_s62e.
+Updated 2026-11-18 23:14 UTC (read from date), hex2-gen2 built (A-34).
+  Package for this state: 2026_11_18_hypervision_hex2gen2.
+Updated 2026-11-18 23:20 UTC (read from date), Layer 6 step 6.2f done (CHECKED).
+  Package for this state: 2026_11_18_hypervision_s62f.
+
+==========================================================================
+1. WHERE WE STOPPED
+==========================================================================
+LAYER 0+1 | VERIFIED | sha256 ea216a62724852ebcd8b51633f14421ca485c4ba6a1f392da1a31fbe4634b607 | header bytes are author data except entry and sizes (R3)
+LAYER 2   | VERIFIED | sha256 fde452ab0c085fe34d9426bae1c8d402fe894a7d1a6303a1ba2fd50d5fcd0edd | header bytes are author data except entry and code sizes (R3); label addresses oracle-checked by hello test
+LAYER 3   | VERIFIED | sha256 68ecc4905c9fcf5a9863099e3bf9547446bced1473a3b1e37f2f8553d7f0d7e6 | header: 6 fields assembler-computed, rest author data (R3); relative references oracle-checked by loop test
+(The Layer 0+1 and 2 notes undersell the oracle; see the CORRECTION line in the log.)
+
+LAYER 4   | CLAIMED  | sha256 741a651aa7e7624f2d375ec4d8e8669638ca43e7ac9d76f153684b2f60637498 | oracle agreement; VERIFIED awaits a ruling on self-host for a non-assembler layer
+LAYER 4   | VERIFIED | sha256 741a651aa7e7624f2d375ec4d8e8669638ca43e7ac9d76f153684b2f60637498 | under A-15 (2026-11-17 23:23 UTC); second lineage reproduced all three legs
+LAYER 5   | VERIFIED | sha256 c3d3f50154a79939c2ebc036c85e7fd5e67ca5f454c0948de1295b24a2972bee | oracle (0 relocations) + self-host hex2(m0(m0.hex2)) == m0; superset on 7 sources
+HEX2-GEN2 | VERIFIED | sha256 55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0 | second generation of Layer 3 (A-34), 16384-entry tables, upper chain only; stamped by the second lineage 2026-11-18 15:38 PT
+LAYER 6   | step 6.0 CHECKED (a step, not a layer: no stamp) | macro table 74 macros == GNU as; prelude + calling convention proven by call_test (exit 42)
+  Rulings A-20..A-25 (layer6_m2/M2_DESIGN_DRAFT.txt is the design they rule).
+  NEXT: step 6.1, cc0 (seed compiler, hand-written in M0, compiles C0).
+  RESOLVED by A-27: names fn_<name>, str_<N>; identifiers lowercase, letter
+  first, at most 28 (CALLING_CONVENTION.txt section 7, updated).
+  A-26: steps carry receipts only; Layer 6's stamp comes at its end.
+  cc0's build plan: layer6_m2/CC0_PLAN.txt (pieces 6.1a-6.1e). Start at
+  the first piece with no receipts in the log. As of 00:02 UTC: 6.1a.
+  6.1a DONE 00:15 UTC (receipts: layer6_m2/VERIFY_step61a.txt, cc0.anchor.txt).
+  cc0 compiles  <type> name(...) { return <number>; }  and prototypes;
+  t1-t5 agree with gcc+shim. gcc oracle MUST use -funsigned-char (A-21).
+  Build cc0:  ./layer5_m0/m0 < layer6_m2/cc0.m0 | ./layer3_hex2/hex2 > cc0
+  Use cc0:    ./cc0 < prog.c | ./layer5_m0/m0 | ./layer3_hex2/hex2 > prog
+  OPEN, asked of the Architect 00:15 UTC: CC0_PLAN calls the character
+  reader a "lexer"; his notes reject a lexer for the document tool. Does
+  that rule reach the compiler? Wait for the answer before 6.1b.
+  ANSWERED 00:18 UTC: accepted as is, provided Shakti stays free to be
+  character/token based (it does: the reader lives only in the compiler).
+  Docs say "character reader (lexer)". 6.1b (expressions) may proceed.
+  6.1b DONE 00:26 UTC (receipts: layer6_m2/VERIFY_step61b.txt, cc0.anchor.txt).
+  cc0 now: locals (long/int/char/pointers), = || && == != < > <= >= + - * / %
+  unary - !, return expr; t1-t12 agree with gcc+shim. NEXT: 6.1c statements
+  (if/else, while, blocks), then 6.1d (functions with arguments, calls,
+  globals, pointers, arrays, 'c' and "strings", sys_* builtins).
+  6.1c DONE 00:37 UTC (receipts: layer6_m2/VERIFY_step61c.txt): blocks,
+  if/else, while; t1-t18 agree with gcc+shim. NEXT: 6.1d (the largest
+  piece: calls with arguments, globals, pointers * &, arrays [], 'c'
+  literals, "strings", sys_* builtins), then 6.1e (errors, regression).
+  Run the full differential: see the loop at the top of VERIFY_step61c.txt.
+  6.1d DONE 06:23 UTC (receipts: layer6_m2/VERIFY_step61d.txt, cc0.anchor.txt):
+  cc0 now compiles ALL of C0: calls with arguments (nested), parameters,
+  globals and arrays, pointers * & [], pointer arithmetic, 'c', "strings",
+  sys_* builtins. t1-t25 agree with gcc+shim in exit code AND printed
+  output ("Hello, world!" first). cc0 12102 bytes, 102 macros.
+  NEXT: 6.1e (error and limit regression, cc0's A-15 receipts), then M2.c
+  written in C0 - the real compiler - and the fixed point and DDC (6.2, 6.3).
+  The differential loop for t1-t25 is at the top of VERIFY_step61d.txt.
+  6.1e DONE 06:28 UTC (receipts: layer6_m2/VERIFY_step61e.txt): t1-t30 agree
+  with gcc (30/30, 0 output differences), t27 agrees with wc, all 15 error
+  codes verified. STEP 6.1 (cc0) IS COMPLETE. cc0 binary b631a88a, 12102 bytes.
+  NEXT: step 6.2 - M2.c, the real compiler, written in C0 and compiled by
+  cc0 (A-20). Before code: an M2.c design note for review (structure, the
+  full A-21 subset it must compile, how it grows feature by feature, and
+  the label budget vs hex2's 1024 - A-25).
+  DESIGN WRITTEN 06:56 UTC: layer6_m2/M2C_DESIGN.txt (5 questions).
+  RULED 07:14 UTC (second lineage, her stamp 23:14 PT): A-32 replication
+  oracle cc0(X) == m2(X) | A-33 M2.c stays in C0 forever | A-34 hex2-gen2 at
+  900 labels or forward refs, upper chain only, the root keeps gen1 |
+  A-35 no struct by value | A-36 DDC with gcc -O0, gcc -O2, clang.
+  6.2a DONE 07:31 UTC (receipts: layer6_m2/VERIFY_step62a.txt, m2.anchor.txt):
+  M2.c (32709 bytes, in C0) built by cc0 into layer6_m2/m2 (36773 bytes,
+  701a4af3...748f). cc0(X) == m2(X) byte for byte on t1-t30, M2.c and 6
+  limit programs (one prints exactly 16 MiB); all 15 error codes agree in
+  code and byte position; fixed point m2a == m2b == m2c; 563 labels and
+  479 forward refs (no gen2 yet). M2.c also builds as strict C under gcc
+  and clang (-O0, -O2) and all four print cc0's output (a 6.3 preview).
+  Build m2:   ./layer6_m2/cc0 < layer6_m2/M2.c | ./layer5_m0/m0 | ./layer3_hex2/hex2 > m2
+  Use m2:     ./m2 < prog.c | ./layer5_m0/m0 | ./layer3_hex2/hex2 > prog
+  NEXT: 6.2b, the first new feature (hex literals), per M2C_DESIGN.txt
+  section 4. Each feature: new corpus tests vs gcc, whole corpus still
+  agrees, cc0 still builds M2.c, fixed point re-established, labels and
+  forward refs counted (A-34 at 900).
+  REVIEWED 07:33 UTC (her stamp 23:33 PT): the second lineage re-ran 6.2a
+  on her machine ("VERIFIED" in her words; A-26 gives steps receipts, not
+  stamps - question sent). A-37: clang builds of M2.c use
+  -Wno-strict-prototypes (addendum to A-36). MOMMA_STATE.txt and
+  REVIEW_PROTOCOL.txt (v1.1) are now in the package, stored verbatim.
+  6.2b DONE 14:16 UTC (receipts: layer6_m2/VERIFY_step62b.txt, m2.anchor.txt):
+  M2 version 1 = C0 + hex literals (0x/0X, digits a-f A-F, 1-15 digits,
+  same limits as decimals). m2 37935 bytes, c4ee6f00...3c01; fixed point;
+  every C0 program still gives cc0's output exactly (37/37, 18 errors);
+  t31 (hex) compiles only with m2 and agrees with gcc: "OK", exit 41.
+  t1-t31 by m2 agree with gcc 31/31. 579 labels, 493 forward refs.
+  NEXT: 6.2c - for, break, continue (M2C_DESIGN.txt section 4). M2.c
+  itself stays C0 (A-33): it may not use hex or any new feature.
+  FROZEN 15:06-15:16 UTC by the cutter (updated state file missing, name
+  spelled two ways, A-30 scope unknown); UNFROZEN by the second lineage
+  (07:16 PT): A-30's gate is the vault gate, not the compiler's reader;
+  A-29 covers text artifacts; Dragon = Python, discovery only. NAME,
+  official: KCT-ShaktiCompiler (Kimi, Claude, Tyler). New rulings A-38
+  substitution, A-39 grounding (hash of every oracle output in the log),
+  A-40 harness verdict (every check asserts its return code). Her state
+  files re-issued 15:23 UTC and stored verbatim (MOMMA_STATE fa1c3d7e...).
+  ARCHITECT'S STANDING RULE: Python is for discovery only; one instance
+  of Python used as proof stops the work (0 uses measured, 15:21 UTC).
+  6.2c DONE 15:24 UTC (receipts: layer6_m2/VERIFY_step62c.txt, m2.anchor.txt):
+  M2 version 2 = C0 + hex + for/break/continue. m2 39607 bytes,
+  af0cdaea...1ff0; fixed point; C0 kept (37/37, 18 errors); t32 agrees
+  with gcc ("for", exit 66); t1-t32 by m2 == gcc 32/32; 608 labels, 526
+  forward refs. The record ends with one line: VERDICT checks=106
+  failed=0 (A-40). Oracle outputs saved and hashed in layer6_m2/oracle/
+  (A-38, A-39). NEXT: 6.2d - unsigned and short (loads, stores, unsigned
+  compares, shifts), which also decides the type of large literals.
+  FINDING (before 6.2d): cc0 defects D-1 (assignment value not converted)
+  and D-2 (return not converted), proven against gcc; M2.c cannot reach
+  them. RULED A-42: m2 matches cc0 wherever cc0 is correct; named defects
+  are judged by gcc; cc0 stays frozen (repros in cc0.anchor.txt).
+  6.2d DONE 22:34 UTC (receipts: VERIFY_step62d.txt run 2, m2.anchor.txt):
+  M2 version 3 = + short, unsigned, C's conversions, large literals, D-1
+  and D-2 fixed. m2 46180 bytes, a45beaee...dbbb. VERDICT checks=110
+  failed=0. Run 1 failed (a declaration line I forgot); kept on file.
+  708 labels, 617 forward refs: A-34's hex2-gen2 alarm (900) is nearer.
+  NEXT: 6.2e - bitwise & | ^ ~ << >> (shifts: arithmetic for signed,
+  logical for unsigned).
+  REVIEW of s62d (second lineage): t4 - skip identity conversions
+  (preferred); the four previews to be re-run with the A-36/A-37 lines.
+  Re-run 22:46 UTC: all four rc 0 and == m2 on M2.c. Run 1's cause was
+  the declaration line (first error line sent back verbatim). Her review
+  named no package hash; s62d (73ce2724...) re-sent for her to confirm.
+  A-41 received: no host text tools in load paths (full text in
+  MOMMA_STATE.txt v2). MOMMA_STATE v2 and REVIEW_PROTOCOL v1.2 stored.
+  6.2e DONE 22:49 UTC (receipts: VERIFY_step62e.txt, m2.anchor.txt): M2
+  version 4 = + & | ^ ~ << >>, identity conversions skipped (t4 identical
+  to cc0 again). m2 49344 bytes, 8c1597af...2549. VERDICT checks=110
+  failed=0. 767 labels, 673 forward refs: build hex2-gen2 (A-34) before
+  or with 6.2f. NEXT: 6.2f += -= ++ --.
+  REVIEWED 15:14 PT: s62e verified 11/11. A-41 RULED: records are a load
+  path now; until the C0 cartridges exist, each record declares its host
+  tools, their purposes and transcript hashes. GO: hex2-gen2, then 6.2f.
+  HEX2-GEN2 DONE 23:14 UTC (layer3_hex2_gen2/, VERIFY_hex2_gen2.txt,
+  hex2_gen2.anchor.txt): 16384-entry tables, 1062 bytes, 55d45828...68c0;
+  9 bytes differ from gen1; gen2 == gen1 on 43 inputs + 7 errors;
+  VERDICT checks=62 failed=0. Its stamp is the second lineage's call.
+  USE: the upper chain may assemble with layer3_hex2_gen2/hex2_gen2; the
+  root (building cc0) keeps layer3_hex2/hex2 forever. NEXT: 6.2f.
+  STAMPED 15:38 PT (second lineage): HEX2-GEN2 | VERIFIED | 55d45828...
+  6.2f DONE 23:20 UTC (VERIFY_step62f.txt, m2.anchor.txt): M2 version 5
+  = + += -= ++ --. m2 52114 bytes, 729589c4...01b8; assembled by gen1 and
+  gen2 identically; t36 exit 36 = gcc; VERDICT checks=113 failed=0.
+  808 labels, 726 forward refs. NEXT: 6.2g void functions and "return;".
+  REVIEWED 15:45 PT: s62f 11/11 on the second lineage; 6.2g GO.
+  6.2g DONE (VERIFY_step62g.txt, m2.anchor.txt): M2 version 6 = + void,
+  return;, (void); a void value may not be used (error 20); void * waits
+  for casts. m2 53556 bytes, 3c41d0b9...d63c. VERDICT checks=119 failed=0.
+  833 labels, 751 forward refs. NEXT: 6.2h casts (and void * with them).
+  REVIEWED 15:55 PT: s62g 11/11; 6.2h GO; note: write predictions before
+  the run (done from 6.2h on, in the record's header).
+  6.2h DONE (VERIFY_step62h.txt, m2.anchor.txt): M2 version 7 = + casts,
+  void *. m2 55967 bytes, 5d82bc4d...140f. VERDICT checks=124 failed=0.
+  876 labels, 790 forward refs - A-34's 900 is one step away. NEXT: 6.2i
+  sizeof.
+  REVIEWED 15:58 PT: s62h 10/10; 6.2i GO.
+  6.2i DONE (VERIFY_step62i.txt, m2.anchor.txt): M2 version 8 = +
+  sizeof(type), unsigned long. m2 56427 bytes, f817431c...265d. VERDICT
+  checks=119 failed=0. 883 labels, 796 forward refs. NEXT: 6.2j structs
+  (. and ->, A-35: none by value), then 6.2k struct arrays, then 6.3.
+  6.2j DONE (VERIFY_step62j.txt, m2.anchor.txt): M2 version 9 = + struct
+  (System V layout), . ->, & on any lvalue. m2 63173 bytes, 5ef17b1a...269f.
+  VERDICT checks=121 failed=0. 981 labels, 885 forward refs: A-34 HANDOFF
+  MADE - the upper chain assembles with layer3_hex2_gen2/hex2_gen2 from
+  6.2j on. NEXT: 6.2k global and local struct arrays, then 6.3.
+  REVIEWED 16:14 PT: s62j verified; 6.2k GO (the last rung).
+  6.2k DONE (VERIFY_step62k.txt): no code change - m2 version 9
+  (5ef17b1a...269f) already handles struct arrays; t41 exit 41 = gcc;
+  t1-t41 == gcc 41/41; VERDICT checks=47 failed=0. ALL ELEVEN 6.2
+  CHECKPOINTS DONE. NEXT: 6.3 - full corpus, DDC (A-24, A-36, A-37: gcc
+  -O0, gcc -O2, clang), final syscall audit, and the LAYER 6 STAMP request.
+
+SPRINT TARGET MET: "Layer 0+1 (self-reproducing), then hex1, then hex2 -
+three VERIFIED layers." Layer 4 poured after the sprint target (section 4d).
+
+RESOLVED by A-15 (2026-11-17 23:23 UTC), adopted as proposed; text kept as history:
+OPEN QUESTION (blocks VERIFIED on Layer 4, not further work):
+  A-6 defines VERIFIED as self-host + oracle agreement. catm is not an
+  assembler, so it cannot rebuild itself; "self-host" has no meaning for it
+  yet. Defining a stamp is not the cutter's call. Proposal: for a tool
+  layer, VERIFIED = oracle agreement + the layer below rebuilds it as a
+  fixed point + the tool applied to its own source and binary matches an
+  outside behavior check (printf + cat for catm). All three already pass
+  and are recorded; only the ruling is missing.
+
+==========================================================================
+2. HOW TO CHECK THIS PACKAGE (do this first, rebuild nothing)
+==========================================================================
+Unpack into an empty folder, then from inside hypervision/:
+  sha256sum -c MANIFEST.sha256              every line must say OK
+  ./layer01_seed/seed < layer01_seed/seed.hex0 | cmp - layer01_seed/seed
+  ./layer01_seed/seed < layer01_seed/seed_listing.hex0 | cmp - layer01_seed/seed
+  as --64 -o /tmp/o.o layer01_seed/seed_oracle.s && objcopy -O binary -j .text /tmp/o.o /tmp/oracle.bin && cmp /tmp/oracle.bin layer01_seed/seed
+Rebuild the log tool and check the log chain:
+  gcc -std=c99 -pedantic -Wall -Wextra -Werror -O2 -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -o /tmp/fnvchain tools/fnvchain.c
+  /tmp/fnvchain < hypervision_log_body.txt | cmp - hypervision_log.txt
+Layer 2 (hex1):
+  ./layer01_seed/seed < layer2_hex1/hex1.hex0 | cmp - layer2_hex1/hex1
+  ./layer2_hex1/hex1 < layer2_hex1/hex1.hex0 | cmp - layer2_hex1/hex1
+  as --64 -o /tmp/h1.o layer2_hex1/hex1_oracle.s && objcopy -O binary -j .text /tmp/h1.o /tmp/h1.bin && cmp /tmp/h1.bin layer2_hex1/hex1
+  ./layer2_hex1/hex1 < layer2_hex1/tests/hello.hex1 | cmp - layer2_hex1/tests/hello
+  ./layer2_hex1/tests/hello          (prints "Hello, hex1", exit 0)
+Layer 3 (hex2):
+  ./layer2_hex1/hex1 < layer3_hex2/hex2.hex1 | cmp - layer3_hex2/hex2
+  ./layer3_hex2/hex2 < layer3_hex2/hex2.hex1 | cmp - layer3_hex2/hex2
+  as --64 -o /tmp/h2.o layer3_hex2/hex2_oracle.s && objcopy -O binary -j .text /tmp/h2.o /tmp/h2.bin && cmp /tmp/h2.bin layer3_hex2/hex2
+  ./layer3_hex2/hex2 < layer3_hex2/tests/loop.hex2 | cmp - layer3_hex2/tests/loop
+  ./layer3_hex2/tests/loop           (prints "hex2" three times, exit 0)
+Layer 4 (catm):
+  ./layer3_hex2/hex2 < layer4_catm/catm.hex2 | cmp - layer4_catm/catm
+  as --64 -o /tmp/c.o layer4_catm/catm_oracle.s && objcopy -O binary -j .text /tmp/c.o /tmp/c.bin && cmp /tmp/c.bin layer4_catm/catm
+  printf '%s\n' layer01_seed/seed | ./layer4_catm/catm | od -An -tx1 | head -1
+                                     (first 4 bytes 2a 01 00 00 = 298, then the seed)
+Layer 5 (M0) - M0 outputs hex2 TEXT; hex2 makes the binary:
+  ./layer3_hex2/hex2 < layer5_m0/m0.hex2 | cmp - layer5_m0/m0
+  ./layer5_m0/m0 < layer5_m0/m0.hex2 | ./layer3_hex2/hex2 | cmp - layer5_m0/m0   (self-host)
+  as --64 -o /tmp/m.o layer5_m0/m0_oracle.s && readelf -rW /tmp/m.o | grep -cE '^[0-9a-f]{16}'
+                                     (must PRINT 0: no relocations in the oracle.
+                                      WARNING: grep -c exits 1 when it counts 0,
+                                      so this line exits 1 on SUCCESS. Read the
+                                      printed number, not the exit code. Do not
+                                      chain it with && - that bit the cutter once.)
+  objcopy -O binary -j .text /tmp/m.o /tmp/m.bin && cmp /tmp/m.bin layer5_m0/m0
+  ./layer5_m0/m0 < layer5_m0/tests/macros.m0 | ./layer3_hex2/hex2 | cmp - layer5_m0/tests/macros
+  ./layer5_m0/tests/macros           (prints "M0 works" three times, exit 0)
+Layer 6 so far (cc0, then m2):
+  ./layer5_m0/m0 < layer6_m2/cc0.m0 | ./layer3_hex2/hex2 | cmp - layer6_m2/cc0
+  ./layer6_m2/cc0 < layer6_m2/M2.c | ./layer5_m0/m0 | ./layer3_hex2/hex2 | cmp - layer6_m2/m2
+  ./layer6_m2/m2 < layer6_m2/M2.c | ./layer5_m0/m0 | ./layer3_hex2/hex2 | cmp - layer6_m2/m2   (fixed point)
+  for n in $(seq 1 30); do ./layer6_m2/cc0 < layer6_m2/tests/c/t$n.c > /tmp/a; ./layer6_m2/m2 < layer6_m2/tests/c/t$n.c | cmp - /tmp/a || echo "t$n differs"; done
+                                     (A-32: prints nothing when all 30 agree)
+  ./layer6_m2/m2 < layer6_m2/tests/c/t31.c | ./layer5_m0/m0 | ./layer3_hex2/hex2 > /tmp/t31 && chmod +x /tmp/t31 && /tmp/t31; echo "exit=$?"
+                                     (6.2b hex literals: prints OK, then exit=41)
+  ./layer6_m2/m2 < layer6_m2/tests/c/t32.c | ./layer5_m0/m0 | ./layer3_hex2/hex2 > /tmp/t32 && chmod +x /tmp/t32 && /tmp/t32; echo "exit=$?"
+                                     (6.2c for/break/continue: prints for, then exit=66)
+  The last line of each record from 6.2c on is the verdict:  tail -1 layer6_m2/VERIFY_step62c.txt
+                                     (prints VERDICT checks=106 failed=0)
+  cc0's own macro table against GNU as (second lineage's open item 1):
+  grep -E '^DEFINE .*#' layer6_m2/cc0.m0 | cat - layer6_m2/tests/cc0_macro_test.m0 | ./layer5_m0/m0 | ./layer3_hex2/hex2 > /tmp/tab.bin
+  as --64 -o /tmp/tab.o layer6_m2/tests/cc0_macro_oracle.s
+  readelf -rW /tmp/tab.o | grep -cE '^[0-9a-f]{16}'      (must PRINT 0; exits 1 on success, see above)
+  objcopy -O binary -j .text /tmp/tab.o /tmp/tab_oracle.bin && cmp /tmp/tab.bin /tmp/tab_oracle.bin
+Every command above prints nothing and exits 0 when all is well, except
+the two test programs, which print their lines.
+
+==========================================================================
+3. WHAT IS IN THE PACKAGE
+==========================================================================
+layer01_seed/seed                  the seed binary, 298 bytes (act of faith, hand-entered)
+layer01_seed/seed.anchor.txt       hash anchor + source pointer for the binary (R4)
+layer01_seed/seed.hex0 (+ .txt)    seed source, in its own language
+layer01_seed/seed_listing.hex0 (+ .txt)   read-aloud listing, one byte per line (R8); also valid seed input
+layer01_seed/seed_oracle.s (+ .txt)       the same instructions in GNU as syntax (R3 oracle)
+layer01_seed/VERIFY_layer01.txt    every check, captured by bash xtrace: commands, outputs, exit codes
+layer2_hex1/hex1                   hex1 binary, 936 bytes, built by the seed
+layer2_hex1/hex1.anchor.txt        hash anchor + source pointer (R4)
+layer2_hex1/hex1.hex0 (+ .txt)     hex1 source, in the seed's language
+layer2_hex1/hex1_oracle.s (+ .txt) the same instructions in GNU as syntax (R3 oracle)
+layer2_hex1/tests/hello.hex1 (+ .txt)      label test program, hex1 language
+layer2_hex1/tests/hello_oracle.s (+ .txt)  its GNU as twin
+layer2_hex1/tests/hello            the test program built by hex1, 172 bytes, runnable
+layer2_hex1/tests/hello.anchor.txt hash anchor + source pointer for the test binary (R4)
+layer2_hex1/VERIFY_layer2.txt      every Layer 2 check, captured by bash xtrace, plus a syscall addendum
+layer3_hex2/hex2                   hex2 binary, 1062 bytes, built by hex1
+layer3_hex2/hex2.anchor.txt        hash anchor + source pointer (R4)
+layer3_hex2/hex2.hex1 (+ .txt)     hex2 source, in hex1's language
+layer3_hex2/hex2_oracle.s (+ .txt) the same instructions in GNU as syntax (R3 oracle)
+layer3_hex2/tests/loop.hex2 (+ .txt)       relative-reference test program, hex2 language
+layer3_hex2/tests/loop_oracle.s (+ .txt)   its GNU as twin
+layer3_hex2/tests/loop             the test program built by hex2, 181 bytes, runnable
+layer3_hex2/tests/loop.anchor.txt  hash anchor for the test binary (R4)
+layer3_hex2/VERIFY_layer3.txt      every Layer 3 check, captured by bash xtrace, syscall audit included
+layer4_catm/catm                   catm binary, 520 bytes, built by hex2
+layer4_catm/catm.anchor.txt        hash anchor + source pointer (R4)
+layer4_catm/catm.hex2 (+ .txt)     catm source, in hex2's language (labels for every jump)
+layer4_catm/catm_oracle.s (+ .txt) the same instructions in GNU as syntax (R3 oracle)
+layer4_catm/VERIFY_layer4.txt      every Layer 4 check, captured by bash xtrace, syscall audit included
+layer5_m0/M0_DESIGN_DRAFT.txt      Layer 5 design draft (ruled by A-16..A-19)
+layer5_m0/m0                       M0 binary, 1369 bytes, built by hex2
+layer5_m0/m0.anchor.txt            hash anchor + source pointer (R4), with oracle-correction history
+layer5_m0/m0.hex2 (+ .txt)         M0 source, in hex2's language
+layer5_m0/m0_oracle.s (+ .txt)     the same instructions in GNU as syntax (R3 oracle)
+layer5_m0/tests/macros.m0 (+ .txt)        feature test: DEFINE, macros, "text", %numbers
+layer5_m0/tests/macros_oracle.s (+ .txt)  its GNU as twin
+layer5_m0/tests/macros             the test program built by m0 + hex2, 182 bytes, runnable
+layer5_m0/tests/macros.anchor.txt  hash anchor for the test binary (R4)
+layer5_m0/VERIFY_layer5.txt        every Layer 5 check, captured by bash xtrace, syscall audit included
+layer6_m2/M2_DESIGN_DRAFT.txt      Layer 6 design, ruled by A-20..A-25
+layer6_m2/CALLING_CONVENTION.txt   frames, arguments, globals, header, names (A-23's required document)
+layer6_m2/macros.m0 (+ .txt)       the macro table: 74 instructions cc0 will emit
+layer6_m2/prelude.m0 (+ .txt)      runtime: rt_start + sys_read/write/open/close/exit
+layer6_m2/tests/macro_table_test.m0 (+ .txt)    uses every macro once
+layer6_m2/tests/macro_table_oracle.s (+ .txt)   its GNU as twin (A-24 macro-table oracle)
+layer6_m2/tests/call_test.m0 (+ .txt)  a program in exactly cc0's output form
+layer6_m2/tests/call_test          built test, 467 bytes, prints "6.0 ok", exit 42
+layer6_m2/tests/call_test.anchor.txt   hash anchor (R4), with the audit-method finding
+layer6_m2/VERIFY_step60.txt        every step 6.0 check, captured by bash xtrace
+  Check step 6.0:  cat layer6_m2/macros.m0 layer6_m2/tests/call_test.m0 layer6_m2/prelude.m0 | ./layer5_m0/m0 | ./layer3_hex2/hex2 | cmp - layer6_m2/tests/call_test
+(added 2026-11-18 07:31 UTC; steps 6.1 and 6.2a were not listed here before)
+layer6_m2/CC0_PLAN.txt             cc0's build plan, pieces 6.1a-6.1e (section 4b: the 6.1d design)
+layer6_m2/cc0.m0 (+ .txt)          cc0, the seed C compiler, hand-written in M0 (A-20)
+layer6_m2/cc0                      cc0 binary, 12102 bytes, built by m0 + hex2
+layer6_m2/cc0.anchor.txt           hash anchor (R4) with the 6.1a-6.1e receipts
+layer6_m2/tests/cc0_macro_test.m0 (+ .txt)   uses each of cc0's own macros
+layer6_m2/tests/cc0_macro_oracle.s (+ .txt)  its GNU as twin
+layer6_m2/tests/shim.c (+ .txt)    test equipment (A-22): lets gcc build C0 programs
+layer6_m2/tests/c/t1.c ... t30.c (+ .txt)    the C0 corpus, each checked against gcc + shim
+layer6_m2/VERIFY_step61a.txt ... VERIFY_step61e.txt   every 6.1 check, captured by bash xtrace
+layer6_m2/M2C_DESIGN.txt           M2.c design note, ruled by A-32..A-36
+layer6_m2/M2.c (+ .txt)            M2, the real compiler, written in C0 (v0 = cc0's output exactly)
+layer6_m2/m2                       m2 binary v0, 36773 bytes, built by cc0 and by itself
+layer6_m2/m2.anchor.txt            hash anchor (R4) with the 6.2a receipts
+layer6_m2/VERIFY_step62a.txt       every 6.2a check, captured by bash xtrace
+layer6_m2/tests/c/t31.c (+ .txt)   6.2b test: hex literals (not C0: only m2 compiles it)
+layer6_m2/VERIFY_step62b.txt       every 6.2b check, captured by bash xtrace
+layer6_m2/tests/c/t32.c (+ .txt)   6.2c test: for, break, continue (only m2 compiles it)
+layer6_m2/VERIFY_step62c.txt       every 6.2c check, bash xtrace, ending in one VERDICT line (A-40)
+layer6_m2/oracle/step62c_gcc_oracle.txt   gcc side's exit code and output hash per test (A-38, A-39)
+layer6_m2/oracle/step62c_m2_disasm.txt    objdump of m2's code, the syscall audit's input (A-39)
+layer6_m2/tests/c/t33.c, t34.c (+ .txt)   6.2d tests: short/unsigned; D-1/D-2 (t34 is C0)
+layer6_m2/VERIFY_step62d.txt       every 6.2d check (run 2), ending VERDICT checks=110 failed=0
+layer6_m2/VERIFY_step62d_run1_failed.txt  run 1, kept: failed=4, the cause is in the log
+layer6_m2/oracle/step62d_gcc_oracle.txt, step62d_m2_disasm.txt   6.2d oracle records (A-39)
+layer6_m2/tests/c/t35.c (+ .txt)   6.2e test: bitwise and shifts
+layer6_m2/VERIFY_step62e.txt       every 6.2e check, ending VERDICT checks=110 failed=0
+layer6_m2/oracle/step62e_gcc_oracle.txt, step62e_m2_disasm.txt   6.2e oracle records (A-39)
+layer3_hex2_gen2/hex2_gen2.hex1 (+ .txt)      hex2-gen2 source (A-34): 16384-entry tables
+layer3_hex2_gen2/hex2_gen2_oracle.s (+ .txt)  its GNU as twin (R3)
+layer3_hex2_gen2/hex2_gen2                    the binary, 1062 bytes; anchor hex2_gen2.anchor.txt
+layer3_hex2_gen2/VERIFY_hex2_gen2.txt         every gen2 check; header declares host tools (A-41)
+layer3_hex2_gen2/oracle/hex2_gen2_disasm.txt  the syscall audit's disassembly (A-39)
+layer6_m2/tests/c/t36.c (+ .txt)   6.2f test: += -= ++ --
+layer6_m2/VERIFY_step62f.txt       every 6.2f check, ending VERDICT checks=113 failed=0
+layer6_m2/oracle/step62f_gcc_oracle.txt, step62f_m2_disasm.txt   6.2f oracle records (A-39)
+MOMMA_STATE.txt                    the second lineage's state file, her words, stored verbatim
+REVIEW_PROTOCOL.txt                the second lineage's batting order v1.1, stored verbatim
+  (these two are hers: no NOTE 101 line 1 and no twin, because the cutter
+   does not edit them; their hashes are in the log and the manifest)
+tools/fnvchain.c (+ .txt)          FNV-1a 64 chain tool for the log; freestanding C99, no libc
+hypervision_log_body.txt           the log lines without chain values
+hypervision_log.txt                the same lines with the fnv64 chain appended
+MANIFEST.sha256                    sha256 of every file above (sha256sum -c format)
+
+==========================================================================
+4. FACTS ABOUT THE SEED
+==========================================================================
+Behavior: reads hex pairs from stdin, writes the bytes to stdout. Nothing else.
+  Ignored: space, tab, line feed, carriage return, '#' comments to end of line.
+  Accepted digits: 0-9, a-f. Uppercase A-F is REJECTED.
+  A digit pair may be split by whitespace or a comment ("4# x\n1" gives 0x41).
+Exit codes: 0 ok | 1 bad character | 2 odd number of digits | 3 read failed | 4 write failed
+  On an error, bytes already written stay written. The exit code is the verdict.
+Syscalls: 0 read, 1 write, 60 exit. Nothing else.
+Footprint (Law 1): one read+execute segment, 298 bytes, loaded at 0x400000,
+  entry 0x400078. 8 bytes of stack used as scratch. No other memory.
+Speed: one syscall per byte. A 1 MB round trip took under 1 second.
+Oracle (R3): GNU as 2.42 + objcopy. The 120 header bytes are author data, EXCEPT
+  e_entry, p_filesz and p_memsz, which the assembler computed from labels.
+Stamp basis:
+  CLAIMED  - hand entry == GNU as output (cmp exit 0)
+  VERIFIED - seed(seed.hex0) == seed, and that output rebuilds itself identically
+Torture tests passed: empty input, CRLF, tabs, split pairs, comment at EOF without
+  newline, uppercase, letter g, colon, control byte 0x01, non-ASCII byte 0xc3,
+  odd digit count, stdin closed, stdout closed, stdout to /dev/full,
+  1 MB of random bytes encoded by od (all 256 byte values seen),
+  and a real NUL byte (0x00) in the input: exit 1, as designed
+  (tested after the xtrace record was captured: printf '41\x00' | seed -> 0x41 written, exit 1).
+Hand check for the Architect (R8): seed_listing.hex0 is meant to be read aloud by
+  a screen reader. Its bytes are machine-checked; its comments (offsets were
+  machine-checked, descriptions were not) were written by hand.
+
+==========================================================================
+4b. FACTS ABOUT HEX1 (Layer 2)
+==========================================================================
+Behavior: the seed's language, plus
+  :name   defines a label at the current output position
+  $name   writes 4 bytes, little-endian: 0x400000 + the label's position (A-9)
+  Names: a-z, 0-9, '_', 1-31 characters, ended by space, tab, LF, CR or end
+  of input. A name followed directly by '#' is rejected (exit 1).
+  ':' and '$' inside comments are ignored.
+Exit codes: 0 ok | 1 bad character | 2 odd number of hex digits (also when a
+  label or reference arrives with half a byte waiting) | 3 read failed
+  4 write failed | 5 bad name (empty or over 31) | 6 duplicate label
+  7 undefined label | 8 symbol table full | 9 reference table full
+  10 output buffer full
+  On ANY error nothing is written: the output is held in memory until the end.
+Limits (Law 1, Law 7), all fixed:
+  256 labels | 64 references to labels not yet defined | 1 MiB of output.
+  References to labels already defined use no table space.
+Memory: code segment 936 bytes at 0x400000 (read+execute); data segment
+  0x106000 bytes at 0x600000 (read+write, zero-filled, no file bytes).
+Syscalls: 0 read, 1 write, 60 exit. Audited with objdump: 3 syscall
+  instructions, each with the instruction that sets its number shown in
+  VERIFY_layer2.txt.
+Important: hex1's own source has no labels (it is written in the seed's
+  language). Self-host proves it decodes hex; it does NOT exercise labels.
+  The label code is proved by tests/hello: hex1's bytes == GNU as's bytes,
+  and the program runs.
+Read-aloud listing: R8 binds the seed only, so hex1 has no byte-per-line
+  listing. Its source has one instruction per line with a comment.
+
+==========================================================================
+4c. FACTS ABOUT HEX2 (Layer 3)
+==========================================================================
+Behavior: hex1's language, plus (ruling A-9):
+  &name   1 byte:  target - (address just after this byte); must fit -128..+127
+  @name   4 bytes: target - (address just after these 4 bytes)
+  $name   unchanged: 4 bytes, 0x400000 + the label's position
+Exit codes: hex1's 0-10, plus 11 = '&' target out of range. Nothing is
+  written on any error.
+Limits (Law 1, my call under mission command, reported): 1024 labels and
+  1024 references waiting for a label, up from hex1's 256 and 64, because
+  M0 (Layer 5) will be written in this language with many forward jumps.
+  1 MiB of output. References to labels already defined use no table space.
+Memory: code segment 1062 bytes at 0x400000; data segment 0x121000 bytes
+  at 0x600000 (read+write, zero-filled, no file bytes).
+Syscalls: 0 read, 1 write, 60 exit; audited with objdump, 3 instructions.
+Self-host note: hex2's source is hex1 language (no & or @), so self-host
+  does not exercise relative references. tests/loop and the range-edge
+  tests do.
+Test count, enumerated from the command run: 22 behavior tests plus the
+  loop program. All gave the designed result.
+
+==========================================================================
+4d. FACTS ABOUT CATM (Layer 4)
+==========================================================================
+Behavior: reads file paths from stdin, one per line; writes each file as a
+  4-byte little-endian length, then its bytes, in list order (confirmed).
+  Paths 1-255 bytes; the last line may lack a newline.
+Exit codes: 0 ok | 3 read failed (list or file; a directory gives 3)
+  4 write failed | 5 bad path (empty line, over 255 bytes, zero byte)
+  12 open failed | 13 close failed (untested) | 14 output over 16 MiB
+  Nothing is written on any error: output is held until the end.
+Limits (Law 1): 16 MiB output buffer, 255-byte path. Fixed, no malloc.
+Syscalls: 0 read, 1 write, 2 open, 3 close, 60 exit (A-14); 7 sites, audited.
+Built from labels: hex2 computed every jump and call distance. The author
+  chose short ('&') or near ('@') per jump; the oracle agreed with every choice.
+Choices made under mission command, reported: the path limits, buffering the
+  whole output, the exit code numbers.
+Test count, enumerated from the command run: 15 behavior tests, plus
+  hex2 rebuilding catm and catm applied to its own source and binary.
+
+==========================================================================
+4e. FACTS ABOUT M0 (Layer 5)
+==========================================================================
+Rulings: A-16 outputs hex2 text | A-17 pools | A-18 superset of hex2 | A-19 syntax.
+Language: everything hex2 accepts, plus
+  DEFINE name body   body 2-64 hex digits, even count (32 bytes max, Law 1)
+  name               macro use; names 1-31 characters, [A-Za-z0-9_], and must
+                     contain a character outside 0-9 a-f (else it is hex)
+  "text"             bytes of the text as hex; # and line feeds inside are data
+  %123 %-5           32-bit little-endian, range -2147483648 .. 4294967295
+  Macros must be defined before use. Comments are dropped; line feeds kept.
+Exit codes: 0 ok | 1 bad character | 3 read | 4 write | 5 bad name
+  6 duplicate macro | 7 undefined macro | 8 macro table full (1024)
+  10 output over 16 MiB | 12 bad body | 13 unterminated string | 14 bad number
+  Nothing is written on any error.
+Note on A-17: M0 keeps no label table - labels are hex2's job under A-16 - so
+  the 4096-symbol pool has nothing to apply to in M0. The binding label limit
+  for Layer 6 is still hex2's 1024 (A-17: regenerate hex2 only if Layer 6
+  overflows it).
+Syscalls: 0 read, 1 write, 60 exit; 3 sites, audited.
+Tests, enumerated from the commands run: 34 behavior tests; superset on 7
+  sources + 1 MiB random; feature program vs its oracle; self-host 2 generations.
+New oracle rule from this layer: an oracle object must have 0 relocations
+  (readelf). Layers 0-4 oracles rechecked: 0 each.
+
+==========================================================================
+5. QUESTIONS (all answered as of 2026-11-17 22:41 UTC)
+==========================================================================
+RESOLVED: Q1 by ruling A-9: '$name' = 32-bit absolute. Sigils frozen:
+  '$' abs32, '&' rel8, '@' rel32. Q2 by A-10 (naming adopted as proposed).
+  Q3 by A-11 (16-bit relatives rejected). Original text kept below for history.
+Implementation choice for hex2, reported not asked: a relative displacement
+  is measured from the address just after the displacement field, which is
+  what x86-64 jump, call and conditional-jump instructions expect when the
+  displacement is the instruction's last field. An '&' target farther than
+  -128..+127 bytes is an error, not a silent wrap.
+--- history, as asked before the rulings ---
+Q1 (blocking hex1) Reference token. The map says hex1 adds labels (':' name) and
+   that references "resolve to addresses", but never says what character marks
+   a reference, how many bytes it fills, or whether it is absolute.
+   Proposal: '$name' = 32-bit absolute address, little-endian, equal to the
+   load base 0x400000 plus the label's offset in the output.
+Q2 (blocking hex1, small) Label names. Proposal: ':' followed by letters a-z,
+   digits, '_', ended by whitespace; max 31 characters (Law 7 bound);
+   a duplicate label = error exit. This is an implementation choice; reporting
+   it, not asking, unless you object.
+Q3 (blocking hex2, not hex1) R5 gives '&' = 16-bit relative. On x86-64 a jump
+   or call displacement is 8-bit or 32-bit. A 16-bit displacement needs the 0x66
+   prefix, which Intel processors ignore for near branches in 64-bit mode (they
+   then read 32 bits) and AMD processors honor (they cut the address to 16 bits).
+   Either way the program breaks. My confidence on this: high, from the Intel
+   and AMD manuals as I remember them, not checked against a document in this
+   session. Proposal for an amendment: '&' = 8-bit relative (short jumps),
+   '@' = 32-bit relative (unchanged). Routed up, not decided.
+
+==========================================================================
+6. THE RULINGS IN FORCE (copied from NOTE 101 v1.2, CHANGELOG)
+==========================================================================
+- R1 (adopted): THE SEED IS HEX0. Layers 0 and 1 are merged. The seed
+  is a hex-to-stdout decoder, written in its own hex language
+  (self-describing from byte zero). The loader-and-jump design is
+  struck (preserved in history, per the amendment culture).
+- R2 (adopted): acceptance is byte-identity self-reproduction. No size
+  cap on test programs.
+- R3 (adopted): the oracle for hex layers is DUAL-ENCODING - the same
+  instructions also written in GNU-as syntax, assembled on the host,
+  byte-identity required. Header bytes are author data on both sides
+  and receive no outside check; this is disclosed on every layer
+  report line.
+- R4 (clarified, not amended): Laws 2 and 3 bind SOURCE files.
+  Binaries carry the hash anchor and a source pointer instead of a
+  twin.
+- R5 (adopted): hex2 displacement tokens: '&' = 16-bit relative,
+  '@' = 32-bit relative.
+- R6 (recorded): hex1 forward labels resolve via a fixed-size fixup
+  table (no malloc). Implementation choice, approved.
+- R7 (standing): layers travel the pipe only. No repositories.
+- R8 (standing, required): the seed ships with a read-aloud listing -
+  one byte per line, its instruction, its effect - for the architect's
+  eye-voice kiln check.
+
+==========================================================================
+7. EVENTS IN THIS POUR (failures found and fixed, all mine)
+==========================================================================
+- First seed layout: a short jump did not reach its target (148 bytes, max is
+  127). Found while hand-encoding, before anything was built. Layout rearranged.
+- fnvchain gcc -O0 build crashed (segmentation fault). Cause, proven by nm:
+  the entry code had no section directive and landed in .rodata (not runnable).
+  Fix: one line, ".text", added to the entry block. All four builds then agreed.
+- clang refused -no-pie together with -static. Dropped -no-pie for both
+  compilers; -fno-pie -static gives the same non-PIE static program.
+- My own offset check first compared "0x0" to "0x00" and reported a difference.
+  The listing was right; the check was wrong. Rerun with matching padding: exit 0.
+Layer 2 pour:
+- hex1 matched the oracle on the first build, all 936 bytes; no code failures.
+- My first verification record showed only three instructions before the read
+  syscall, so the instruction setting its number (0x279) was cut off. Fixed by
+  a captured addendum at the end of VERIFY_layer2.txt, not by editing the record.
+- Review protocol v1.0 (Momma's batting order, 8 items) received; item 7, the
+  syscall audit, was run on both layers here before handing off.
+Self-audit, 2026-11-17 22:48 UTC (my work, checked first, before the team's):
+- The seed's syscall audit had been run only in chat, not recorded. Now a
+  captured addendum at the end of layer01_seed/VERIFY_layer01.txt.
+- tests/hello (a binary) shipped with no hash anchor and no log line (R4).
+  Added layer2_hex1/tests/hello.anchor.txt and a log line.
+- The stamp notes said the header is author data "except entry and sizes".
+  Undersold: GNU as computed 6 header fields from labels - e_entry, e_phoff,
+  e_ehsize, e_phentsize, p_filesz, p_memsz (36 bytes). The rest is author data.
+  Correction logged; stamps unchanged.
+- The "22:50" update time and package file times were written without reading
+  a clock. Corrected above and in the log.
+- In chat (not in any file) I gave two wrong test counts: the seed suite was 16
+  tests plus a separate NUL test (17), not "16 including NUL"; the hex1 suite
+  was 26 tests, plus the separate hello label test.
+
+Layer 3 pour:
+- hex2 matched the oracle on the first build, all 1062 bytes; no code failures.
+- hex1's own label code did real work for the first time: the entry field of
+  hex2's header is "$start", and it resolved to 0x4000b0 as the oracle says.
+- The log check now counts the old log's lines with wc before comparing,
+  after the 14-vs-15 miscount in the self-audit.
+Layer 4 pour:
+- First build differed from the oracle in 2 bytes: p_filesz and p_memsz. I
+  typed 544 (0x220); the real size is 520 (0x208). My own estimate had said
+  0x208; I wrote down a different number. The oracle caught it. All code bytes
+  matched on the first build.
+- My first test run forgot chmod +x: every result was "Permission denied",
+  exit 126. Not catm's fault; rerun with permission.
+- My first "255-byte path" was 251 bytes (wc showed it). Rebuilt to 255 and
+  256, measured, then tested.
+Layer 5 pour:
+- Oracle bug, mine: a label named "word" is a reserved keyword in the GNU
+  Intel syntax. The oracle silently emitted a relocation, which objcopy wrote
+  as zeros. Caught because the two copies disagreed. Renamed in both files.
+  New rule: 0 relocations in every oracle object; all earlier oracles pass.
+- One short/near choice wrong (getc's js err_read); oracle showed short fits.
+- The code size was MEASURED (wc) before being written into the header,
+  after the 544-vs-520 lesson. The oracle agrees: 1369.
+- Package check harness bug, mine: I chained "R=$(... | grep -c ...) && cmp".
+  grep -c exits 1 on a count of 0, so the chain stopped before cmp and all
+  five oracle lines printed exit=1. Rerun with each step checked separately:
+  all 8 oracles (5 layers + 3 tests) cmp=0, relocations=0. Not shipped on the
+  false reading; the handoff command now carries a warning.
+Step 6.0:
+- Macro-table oracle passed on the first build: 74 macros, 261 bytes, 0
+  relocations. Every macro is used in the test (checked by name).
+- SELF-AUDIT, the scar again and worse: call_test's size was written as 418
+  under a comment saying "measured" before anything was built. Measured: 467.
+  A guess wearing a receipt. Corrected; logged.
+- AUDIT METHOD: straight-line disassembly found 5 of 6 syscalls, because a
+  string in the code segment threw it out of step. New rule for compiled
+  programs: disassemble from each entry point + raw 0f 05 byte-pair count.
+Step 6.2a:
+- The first cc0 build of M2.c stopped with error 26 at byte 7364: I wrote
+  '\r', and C0's escapes are only \n \t \0 \\ \' \". cc0 itself uses 13
+  (0x0d) for carriage return; M2.c now does too (2 places). cc0 was right.
+- clang (not gcc) refused M2.c's empty-parentheses declarations, long f();
+  under -Wstrict-prototypes. The usual cure, (void), is not C0, and A-33
+  keeps M2.c in C0 forever. Empty parentheses are valid C99, so clang runs
+  with -Wno-strict-prototypes for M2.c. Recorded for the 6.3 DDC flags.
+- The 6.1e record file holds 11 of the 15 error codes; codes 9, 24, 27 and
+  28 were run in the session but not saved to a record. VERIFY_step62a.txt
+  now runs all 15 on cc0 and m2 and saves them.
+
+==========================================================================
+8. NEXT
+==========================================================================
+Sprint target met. Layer 4 poured (CLAIMED). Layers 5-9 queued (map v1.2).
+RESOLVED by A-14: open(2)/close(3) allowed from Layer 4; the catm format
+  was confirmed verbatim. (Question text kept in history below.)
+  [history] catm reads the files named on stdin; opening by name needs
+  open (2) and close (3), outside the old set 0, 1, 60.
+RESOLVED: the self-host ruling for tool layers is A-15; Layer 4 VERIFIED.
+Layer 5 (M0, symbolic assembler with macros, ~4KB) is the next mountain.
+  Design draft: layer5_m0/M0_DESIGN_DRAFT.txt (no code). WAITING on its
+  four questions: Q-M0-1 output hex2 text (A) or binary (B); Q-M0-2 pool
+  sizes now or at Layer 6; Q-M0-3 M0 accepts all of hex2 so self-host is
+  defined; Q-M0-4 the proposed syntax. No M0 code until they are ruled.
+  RULED by A-16..A-19; Layer 5 built and VERIFIED (23:36 UTC).
+Layer 6 (M2-Planet, C-subset compiler, ~30KB, "written in M0") is next and
+  is the first truly large layer. Before any code: a design for review -
+  how the first M2-Planet comes to exist (the map says written in M0, i.e.
+  roughly 30KB of hand-written assembly), the exact C subset, and the
+  behavioral oracle the map specifies. Also A-13 (tenancy) is still a draft.
+Still a draft, not acted on: A-13 (tenancy doctrine for external source at
+  Layers 8-9). Awaiting the Architect's read-aloud.
+LAYER 9 PLAN NOTE - THE ARCHITECT'S SIDE-BY-SIDE RECORDING (asked for by
+  the Architect, recorded 2026-11-18 22:42 UTC; the cobra plan):
+  Run the host's GCC (GNU L0) and our GCC built from below by the seed
+  chain side by side on the same inputs, and record what each does:
+  (1) every byte each produces, compared byte for byte like the C corpus
+  today; (2) every action each takes - syscalls, files touched - in the
+  River journal. Every difference is chased to its cause before anything
+  ships. The GCC put in charge is the one built from below, proven equal
+  by DDC (A-24, A-36), configured with only the features we need, and run
+  inside our syscall cage - never a copy shaped by the host's binary (a
+  compiler that alters its own copy is the "trusting trust" attack, not a
+  taming). The host's GCC stays a witness: eyes, never limbs (A-38).
+As of 2026-11-18 07:31 UTC: Layer 6 steps 6.0, 6.1 (cc0) and 6.2a (M2 v0)
+  are done. NEXT: 6.2b-6.2k, one feature per checkpoint (M2C_DESIGN.txt
+  section 4), then 6.3: full corpus, DDC (A-36), syscall audit, Layer 6 stamp.
+  Not in this package, asked of the Architect: MOMMA_STATE.txt and
+  REVIEW_PROTOCOL.txt (named in the second lineage's intro packet).
+  RESOLVED 14:16 UTC: both received and stored verbatim.
+As of 2026-11-18 14:16 UTC: 6.2b (hex literals) done. NEXT: 6.2c for,
+  break, continue. Her intro packet described MOMMA_STATE.txt as holding
+  "rulings A-1..A-31"; the copy received indexes A-1..A-28. The text of
+  A-29, A-30 and A-31 has not reached the cutter.
+  RESOLVED 15:23 UTC: her re-issued MOMMA_STATE.txt carries A-29..A-31
+  and A-38..A-40. Her file keeps A-29's draft wording; her relay gives
+  the amended "any text artifact" (noted to her, her file to regenerate).
+As of 2026-11-18 15:24 UTC: 6.2c done. NEXT: 6.2d unsigned and short.
+  6.3 DONE (2026-11-19 00:04 UTC): DDC with five builders, all == m2b; corpus 41/41; syscalls clean; VERDICT checks=61 failed=0. LAYER 6 STAMP REQUESTED: layer6_m2/LAYER6_STAMP_REQUEST.txt.
+LAYER 6   | VERIFIED | m2 sha256 5ef17b1a8259768998833e28111cdb32cc5cec97b7c3e03e1f3a6ccb0e0b269f | root cc0 b631a88a... | stamped by the second lineage (2026-11-19 00:14 UTC recorded) after 6.3: DDC with five builders, corpus 41/41, fixed point. NEXT: Layer 7 per NOTE 101 - design note first (big layer).

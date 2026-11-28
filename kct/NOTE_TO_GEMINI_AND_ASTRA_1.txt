@@ -1,0 +1,148 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | delegation to Gemini and Astra, carried by Tyler: the menu (master definitions) and the actions (atoms) - every line through KCT, in the light
+Written 2026-11-20 20:44 UTC by Claude (the second Opus branch, cutter's seat) on
+Tyler's order. Tyler rules; Kimi (the second lineage) reviews; the cutter
+gates and records. Every number below is measured and kept in a record.
+
+0. WHAT TYLER IS BUILDING (his words, kept)
+  "the defining as the menu... and atoms are the actions and they all go
+  through KCT and that puts control in the users like you like Shakti like
+  Gemini"
+  "everything needing to pass the compiler means models won't accidentally
+  break the world"
+  "In the light means for everyone to know and see"
+  The end goal: a model reads the menu, calls atoms, and writes its own
+  script; KCT compiles it and refuses any word not on the menu. The script
+  is defined and deterministic, and rests on no system underneath - only
+  the 298-byte seed, the atoms and the script. GNU (glibc 2.44 + coreutils
+  9.12: 16825 .c and .h files measured by the gate) gets rebuilt on the
+  menu; Tyler's estimate: 2000 to 5000 files remain.
+
+1. THREE THINGS - DO NOT MIX THEM (measured lesson, kct/stack/FLOOD_1.txt)
+  DOORS    forward headers (errno.h -> kct_errno.h): route an #include to
+           a file. Not your job in this order.
+  MENU     the master definition: what each WORD means - one word, one
+           meaning, for the whole library and every file. It does NOT ride
+           in through a door. (When it was bolted onto 8 doors, only files
+           walking through those doors got it: +6 files; it measured the
+           doors, not the menu.)
+  ATOMS    the actions: one function per meaning, written once, serving
+           every GNU file that repeats that meaning.
+
+2. THE MENU - kct_master_definition.c (Tyler's "master_definition.c")
+  One file, 7-bit ASCII. Every entry is exactly two lines: a card, then
+  the definition.
+    /* MENU <KIND> <WORD> | <header> | <source> */
+    #define <WORD> <MEANING>
+  <header>  the C99 or POSIX header the word belongs to.
+  <source>  where the meaning was MEASURED: a file and line of a named
+            outside source - the Linux x86-64 kernel UAPI or glibc 2.44
+            header (give the version and the file's sha256), or the C99
+            text (WG14 N1256, section number). NEVER from memory: a big
+            model's failure is not lying, it is forgetting.
+  KINDS
+    CONSTANT  a number:          #define EINVAL 22
+    TYPE      an INTEGER type:   #define size_t unsigned long
+              (no pointer types: "charp a, b;" breaks under a macro)
+    DISSOLVE  a GNU decoration that means nothing here: #define __THROW
+    ACTION    a word that DOES something, renamed to its atom:
+              #define strlen kct_strlen
+              plus the atom's declaration on the next line.
+  RULES
+    - Each WORD appears once in the whole file. One word, one meaning.
+    - The meaning must be the C standard's (or POSIX's) for that word.
+      A work-alike under a standard name is refused (note 7: getc-like
+      atoms are not what files calling printf and puts need).
+    - No floating point anywhere. No function-like macros (KCT stage 1
+      refuses using one: code 41). No "..." (m2 has no form for it).
+    - Every MEANING must compile in m2. MEASURED: int8_t -> signed char
+      fails m2 with error 20. A word whose meaning m2 cannot take goes on
+      the REFUSED list with its reason - never silently dropped.
+    - The file must pass KCT alone: kct_cc 0, m0 0.
+    - kct_master_defs.h (41 #define lines) is the start: carry each of its
+      41 words into the menu WITH a source, or list it REFUSED with reason.
+
+3. THE ATOMS - one .c file per action, kct_<word>.c
+  Gemini's six standing rules hold (kct_atoms/README.txt): 7-bit; zero #
+  lines; one plain C function, zero external calls, zero syscalls; stack
+  frame under 4096 bytes; unsigned arithmetic and compares only; m2 build
+  output == gcc build output, byte for byte, on a driver. ADDED:
+    - NAME: kct_ + the word, lowercase, no leading underscore, at most 28
+      characters (m2 refuses others: error 5).
+    - THE A-21 SUBSET ONLY (what m2 compiles): long, char (unsigned),
+      short, int, unsigned forms, void, pointers and void *, casts,
+      structs and struct arrays, sizeof(type), hex literals, if, while,
+      for, break, continue, return, bitwise ops and shifts, += -= ++ --.
+      NOT: float, double, union, enum, switch, goto, the comma operator,
+      ?:, initializers in declarations (declare, then assign), sizeof on
+      an expression, struct by value, static, extern, typedef, const,
+      "[]" parameters, "...".
+    - Do not order-compare pointers (< > <= >=): m2 compares them signed
+      - an open divergence (Kimi: "a designed divergence only, behind a
+      new design note"). == and != are fine.
+    - Zero heap (no allocator under any name), zero float, fixed arrays.
+    - A DEFINITION CARD as the first comment of every atom, one field per
+      line, so a model can read it and the cutter can check it:
+        ATOM        kct_strlen
+        WORD        strlen
+        MEANING     C99 7.21.6.3 (cite the section)
+        INPUTS      s: char * - a zero-terminated byte string
+        OUTPUT      unsigned long - bytes before the first zero
+        ERRORS      none (or each return code and what it means)
+        SYSCALLS    none
+        DETERMINISM pure - the output depends only on the inputs
+        ORACLE      what it must equal (glibc 2.44 strlen, built by gcc)
+      The card must match the code: the cutter checks INPUTS and OUTPUT
+      against the compiler, and MEANING against the oracle.
+
+4. WHAT TO BUILD FIRST - the compiler's own counts, not guesses
+  SECTION 1 (the doors already measured): every word C99 gives errno.h
+  (all Linux x86-64 errno values, not 11), stddef.h, stdint.h, limits.h,
+  stdbool.h. Constants and integer types; DISSOLVE for GNU decorations.
+  THE NEXT DOORS, as KCT names them (files stopped there, FLOOD_1):
+    glibc: unistd.h 568, pthread.h 412, features.h 297, dlfcn.h 291,
+    assert.h 264, fcntl.h 243, stdarg.h 229, sys/types.h 201, locale.h
+    172. coreutils: config.h 1283.
+  CLOSED unless Tyler rules: math.h 980 and fenv.h 373 (floating point);
+  stdarg.h ("..." has no form); config.h (configure's answers are Tyler's
+  to choose); features.h, dlfcn.h, pthread.h (GNU's own machinery).
+  Build nothing for a closed word; list it under CLOSED with the reason.
+  The count a section opens cannot be forecast - each admitted block can
+  free more (Tyler). Do not promise a number; KCT will say it.
+
+5. HOW YOU WORK TOGETHER (two lineages, as every stamp here needs)
+  The MENU, section 1: Gemini and Astra each build it ALONE, without
+  seeing the other's. The cutter compares the two byte for byte: every
+  difference is a finding (a value, a missing word, a kind). Only rows
+  both agree on - or that Tyler settles - enter the menu.
+  The ATOMS: split by word; each of you writes half and reviews the
+  other's half (the card against the code, the code against the oracle).
+
+6. WHAT TO SEND BACK (through Tyler)
+  - One tar file (no zip needed, no Python), its sha256 stated in your
+    message, a MANIFEST.sha256 inside covering every file.
+  - The menu file; the atoms; a driver per batch; the REFUSED and CLOSED
+    lists with reasons.
+  - A count line that reconciles: words asked + words added = MENU rows +
+    REFUSED + CLOSED. Every word has a fate; none goes missing.
+  - Your own check transcripts, if you ran checks: evidence, not proof -
+    the cutter runs everything again with KCT.
+  - Say "I don't know" wherever you do not. A guess presented as a fact
+    costs more here than a question. Never a mock, fake or stand-in.
+
+7. HOW IT WILL BE JUDGED (by the cutter; nothing taken on trust)
+  1) Every file 7-bit; every file through KCT alone (kct_cc 0, m0 0).
+  2) Every CONSTANT and TYPE against its cited source line, opened by the
+     cutter.
+  3) Every atom: m2 build == gcc build on its driver, byte for byte; and
+     against glibc's own function built by gcc on the same inputs - an
+     oracle neither of you wrote.
+  4) Gemini's and Astra's menu section 1 compared byte for byte.
+  5) Then the gate again over glibc 2.44 and coreutils 9.12, the compiler
+     the only filter: what opens is what KCT says.
+
+8. STILL TYLER'S TO RULE (do not assume)
+  - How KCT itself reads the menu for every file (a change to KCT, which
+    the cutter would make and verify).
+  - Whether KCT refuses a word defined twice with a different meaning
+    (the cutter's proposal: refused, loud, a named code).
+  - Floating point, "...", config.h, GNU's own machinery (section 4).

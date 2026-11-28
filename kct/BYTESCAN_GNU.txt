@@ -1,0 +1,109 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the byte scan: every byte of coreutils 9.12 and glibc 2.44 checked for control bytes, direction-flipping and invisible characters - the Architect's prediction tested
+Written 2026-11-19 17:07 UTC by a Claude session in the cutter's seat, on
+the Architect's word (chat): if you got method to catch it do it.
+Read-only discovery (A-38 eyes): nothing in the compiler or in any
+accepted list changes. GNU text stays in quarantine; hits are named by
+file, line and byte offset, never copied here.
+
+THE ARCHITECT'S PREDICTION (his words, chat, written 7-bit, A-29):
+  GNU is going to have a filthy supremacy subprocess from a control
+  character set and we're going to find it ...
+  there will be two swaps or flips that only add up if both conditions
+  are true ... very tough to find
+
+THE CUTTER'S PREDICTION (written before the scan):
+  P1 BIDI: 0 direction-flipping characters in any C, assembly or build
+     script file of either tree.
+  P2 ZERO-WIDTH: 0 invisible characters in any C or assembly file.
+  P3 CONTROL: raw control bytes in C or assembly files: fewer than 10
+     files in both trees together, each with a plain reason (raw test
+     data, or terminal escape codes in a test).
+  P4 OTHER NON-ASCII: many files - authors' names, translations, glibc's
+     locale and charmap data - none of it a trigger by itself.
+  P5 Control bytes common in binary data files (.mo, .gmo, test inputs).
+
+WHAT COUNTS (exact bytes; LC_ALL=C)
+  CONTROL     a byte 0x00-0x08, 0x0E-0x1F or 0x7F (A-30's gate keeps
+              9 10 11 12 13 and 32-126; these are the rest below 128)
+  BIDI        UTF-8 of U+202A-U+202E (E2 80 AA-AE), U+2066-U+2069
+              (E2 81 A6-A9), U+200E U+200F (E2 80 8E/8F), U+061C (D8 9C):
+              the characters of Trojan Source, CVE-2021-42574
+  ZERO-WIDTH  UTF-8 of U+200B-U+200D (E2 80 8B-8D), U+2060 (E2 81 A0),
+              U+FEFF (EF BB BF)
+  NONASCII    any byte 0x80-0xFF (counted per file only)
+  Kinds of file: C (.c .h .S .s), BUILD (Makefile* .mk .m4 .ac .am .in
+  configure .sh .awk .sed .pl .py), OTHER (the rest).
+  Files: coreutils-9.12 3895 (C 1862, BUILD 1448, OTHER 585);
+         glibc-2.44 20947 (C 17146, BUILD 648, OTHER 3153).
+
+WHAT THIS SCAN CANNOT SHOW
+  A trigger that needs two conditions lives in what code DOES, not in
+  which bytes it holds. This scan finds hiding places (bytes a reader
+  cannot see), not intentions. Zero hits would not clear GNU; hits are
+  not proof of a trigger. The behavior side is the Layer 9 side-by-side
+  recording (HANDOFF section 8).
+
+RESULTS (the scan ran after the PREDICT log line; written 2026-11-19 17:13 UTC)
+  24842 files, every byte (coreutils 3895, glibc 20947); scan exit 0.
+  C AND ASSEMBLY, 19008 files: 0 control bytes, 0 direction characters,
+  0 invisible characters. P1, P2, P3 held.
+  BUILD, 2096 files by the name rule: 0 direction characters. Control
+  bytes in 6 files, every one read in context:
+    coreutils Makefile.in and gnulib-tests/Makefile.in, 7 each: ESC (0x1b)
+      in the terminal color codes for test results (red = ESC[0;31m and
+      so on) - Automake's color-tests block.
+    coreutils po/boldquot.sed, 4: ESC[1m and ESC[0m around curly quotes -
+      gettext's script that bolds quoted words.
+    coreutils configure and glibc configure, 2 each: FS = BEL (0x07), the
+      field separator autoconf gives awk in config.status.
+    glibc localedata/C.UTF-8.in, 27: a table pairing each character with
+      its code point (0x01 ; <U1>, 0x02 ; <U2> ...) - a locale test input.
+  Invisible characters in 3 files the name rule called BUILD:
+  localedata/ml_IN.UTF-8.in 6, si_LK.UTF-8.in 3, ps_AF.UTF-8.in 2 - locale
+  test inputs, not scripts. The rule (*.in = BUILD) was the cutter's and
+  is too wide; it did not hide anything, it over-flagged.
+  OTHER: direction characters 1684 in 25 files. Marks 1641 (RLM 1578,
+  LRM 50, ALM 13) - everyday punctuation of right-to-left text (1612 of
+  all 1684 hits are in coreutils' Arabic translation: po/ar.po 827 and
+  its compiled po/ar.gmo 785; 3 more are single hits in po/pt_BR.gmo,
+  po/nb.gmo and po/hu.gmo). Embeddings, overrides and isolates - the Trojan
+  Source class - 43, in 8 files, every one read
+  (kct/BYTESCAN_TROJAN_CLASS.txt):
+    localedata/locales fa_IR 8, az_IR 4, ps_AF 2: <RLE> ... <PDF> around
+      date and time formats, <LRE> ... <PDF> around a phone-number format
+      - how right-to-left locales keep numbers in order.
+    iconvdata/testdata IBM1390, IBM1399, IBM4899, IBM12712 ..UTF8, 5 each:
+      the charset's table lists these characters (LRE RLE PDF LRO RLO in
+      a row).
+    libio/tst-widetext.input 9: titled "Full BMP Test File" - every
+      character of Unicode's Basic Multilingual Plane, these among them.
+  Invisible characters, all files: 81 (the 11 above included): locale
+  files, old ChangeLogs, charset test data, coreutils' Brazilian
+  Portuguese translation.
+  Reported, not scored: P4 1106 files hold a non-ASCII byte; P5 231 OTHER
+  files hold control bytes.
+
+THE ANSWER TO THE ARCHITECT'S PREDICTION
+  In the code and build scripts of coreutils 9.12 and glibc 2.44 there is
+  no hidden control-character set at the byte level: every control byte,
+  direction character and invisible character found has a plain,
+  visible purpose, read in context. The 43 Trojan Source class
+  characters sit only in data built to hold them, none in code.
+  This does NOT clear GNU of a two-condition trigger: that would live in
+  what code does, not in which bytes it holds. The prediction is open,
+  not refuted; its test is behavior (Layer 9's side-by-side recording).
+
+CHECKS (kct/BYTESCAN_CHECKS.sh; each value computed, then compared)
+  PASS C1 record header unchanged since its PREDICT log line (cmp exit) [0]
+  PASS C2 patterns still find the probe: control lines / bidi / zero-width / non-ASCII lines [2/3/2/6]
+  PASS C3 per-file rows: all / coreutils / glibc [24842/3895/20947]
+  PASS C4 kinds coreutils C/BUILD/OTHER (same as the record's find counts) [1862/1448/585]
+  PASS C5 kinds glibc C/BUILD/OTHER [17146/648/3153]
+  PASS C6 bidi: per-file sum == hit rows [1684]
+  PASS C7 zero-width: per-file sum == hit rows [81]
+  PASS C8 every per-file row has 7 fields (no broken path) [0]
+  PASS C9 PREDICTION P1: C or build files holding a direction-flipping character [0]
+  PASS C10 PREDICTION P2: C or assembly files holding an invisible character [0]
+  PASS C11 PREDICTION P3: fewer than 10 C or assembly files with raw control bytes (0) [yes]
+  REPORTED, NOT SCORED: P4 files with any non-ASCII byte: 1106; P5 OTHER files with control bytes: 231
+VERDICT checks=11 failed=0

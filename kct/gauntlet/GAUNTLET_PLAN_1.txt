@@ -1,0 +1,170 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE GAUNTLET, PLAN 1 - GNU in two pipelines: whole files through the KCT filter, and every reject broken down till atoms (a PROPOSAL for Astra's ruling; nothing is built)
+Written 2026-11-23 by Claude (the builder), on the Architect's order "Plan
+first" (log 699), for Captain Astra to rule on and the team to vote.
+Read kct/menu/kct_master_definition_OUTLINE_1.txt first: it defines atom,
+molecule, the atom page, KCT, the filter and the marks used here ([HIS
+WORDS], [RULED], [MEASURED], [BUILT], [PROPOSED], [OPEN]).
+
+==========================================================================
+1. WHY - IN THE ARCHITECT'S WORDS
+==========================================================================
+1.1 [HIS WORDS log 697] "Listen if you don't fix "include" or "#include"
+    it's a never ending crap shoot ... every single file deterministic or
+    not decomposes into deterministic at some point you need to find that
+    point autonomously by breaking every single file down and matching it
+    against an action. Amputate all limbs at the non deterministic actions
+    and correct them to work deterministically by making a script thats
+    like the gauntlet for code and it takes GNU whole and poops out atoms
+    . If you're doing anything else it's a waste of time really"
+1.2 [HIS WORDS log 698] the machine, as he drew it:
+      gnu = two pipe lines :
+      Pass 1         | all rejects
+      KCT filter     | make gauntlet and it breaks down every file till
+                     | atoms go back into gnu filter collect
+      Atoms collected | atoms rejected
+1.3 [HIS WORDS log 696] the course correction: "this is getting muscled
+    not outsmarted and that's backwards . We'd be done if we're using the
+    tool to deconstruct its self were only building the missing gaps".
+1.4 WHAT WENT WRONG BEFORE (the builder's own account): the pour sent
+    whole GNU files through KCT and the team fought each refusal by hand -
+    header search orders, door maps, a macro engine, one menu word. Every
+    one of those walls was an #include chain. The gauntlet ends that: no
+    piece ever reaches outside our pure list (rule G-R2).
+
+==========================================================================
+2. THE MACHINE
+==========================================================================
+      GNU, every file
+         |
+      PIPELINE 1 - the KCT filter, whole files          [BUILT: the pour]
+         |-- passes --> ATOMS COLLECTED
+         |-- fails  --> ALL REJECTS
+                           |
+      PIPELINE 2 - THE GAUNTLET breaks every reject down    [PROPOSED]
+                   till atoms
+                           |
+                    back through the KCT filter
+                       |-- passes --> ATOMS COLLECTED
+                       |-- fails  --> ATOMS REJECTED - the gaps, the
+                                      only things left to build
+
+2.1 [MEASURED] PIPELINE 1 TODAY. Under exact map D (the door table that
+    package 40 recorded): 16825 GNU files (glibc 2.44 and coreutils 9.12,
+    every .c and .h); 1016 pass; 15809 are the rejects
+    (kct/cc/stage2a/J6_REGRESSION_ROWS_MAP_D.txt). glibc's rejects by
+    first refusal code (kct/pour/POUR_1_glibc_refusal_codes.txt, 14010
+    files): 64 an include not found 12086; 20 m2's subset 763; 61 #error
+    559; 42 #if syntax 289; 5 m2's subset 238; 41 a function-like macro
+    used 41; others 34. 86% of glibc's rejects stop on an include.
+
+==========================================================================
+3. WORDS THE GAUNTLET USES
+==========================================================================
+W1 PIECE. One top-level thing in a C file: a function definition, a type
+   definition, a constant definition, a declaration. Found by the gauntlet
+   in the file's text after comments and line splices are removed (the
+   same first phases kct_cc already performs). [PROPOSED]
+W2 BREAK DOWN. Cut a rejected file into its pieces, and record for every
+   piece the names it uses but does not define. [PROPOSED]
+W3 ACTION. A call one piece makes to a function. Every action is one of:
+   an atom already on the atom page; another piece (broken down first); a
+   non-deterministic action (W4); unknown. [HIS WORDS "matching it against
+   an action"; the four kinds PROPOSED]
+W4 NON-DETERMINISTIC ACTION. A call whose result can differ between two
+   runs on the same inputs: the clock, random numbers, process and user
+   ids, the environment, the state of files and devices outside the call's
+   inputs. Floating point is cut as well (the Architect: "no floats").
+   THE LIST ITSELF IS MEASURED AND VOTED, NOT WRITTEN FROM MEMORY. [OPEN]
+W5 AMPUTATE. Cut a piece at a non-deterministic action. [HIS WORDS]
+W6 CORRECT. Make the cut piece deterministic. The proposed form: the value
+   the action would have fetched comes IN as an input instead - the clock
+   reading, the random seed, the id - so the same inputs always give the
+   same result. [HIS WORDS "correct them to work deterministically"; the
+   form PROPOSED - asked of the Architect in chat after log 698]
+W7 ATOM (here). A piece that passes KCT with NOTHING BUT THE ATOM PAGE
+   behind it - no #include of anything. [PROPOSED; asked of the Architect]
+
+==========================================================================
+4. THE RULES OF THE GAUNTLET
+==========================================================================
+G-R1 KCT IS THE ONLY FILTER. A piece is collected only when kct_cc exits 0
+     on it (and m0 after it). The gauntlet decides nothing about a piece's
+     fate; it only cuts, records and feeds. [HIS WORDS log 621]
+G-R2 THE ATOM PAGE IS THE ONLY HEADER. Every piece is compiled with the
+     atom page and nothing else: every #include line is removed from the
+     piece; what the piece needs must be an atom or another piece. This is
+     the fix for #include. [PROPOSED - asked in chat after log 698]
+G-R3 SMALLEST FIRST. A piece is tried only after every piece it needs has
+     been tried; collected pieces join what the next pieces may use; passes
+     repeat until a pass collects nothing (the pour's own stop rule).
+     [PROPOSED; the stop rule BUILT in kct/pour/TOOL_pour.sh]
+G-R4 NO FLOATS, NOTHING NON-DETERMINISTIC. A piece with a floating-point
+     type or operation, or a non-deterministic action, is not collected as
+     it stands. [HIS WORDS logs 695, 697]
+G-R5 GNU'S FILES ARE NEVER CHANGED. Every cut and every correction is a NEW
+     file, kept beside a record of the original's path, line range and
+     sha256. [RULED in spirit: the brief's KCT LIB paragraph,
+     "a modified file's original goes to REFUSED"]
+G-R6 A CORRECTED PIECE IS ITS OWN CLASS. K3's rule (Q-R1, the brief's KCT
+     LIB paragraph): "a modified copy is not an atom" - ATOMS-MODIFIED.
+     Amputated and corrected pieces are modified copies. PROPOSED: they are
+     collected as CORRECTED ATOMS, apart from untouched ones, each carrying
+     its cut (what was amputated, what input replaced it). The team rules
+     whether that class may stand on the atom page. [OPEN - a conflict
+     between his order and an earlier rule, raised before any build]
+G-R7 THE GAUNTLET IS OURS. It is a C program built by KCT, like the catalog
+     program - not a shell script. [RULED: the brief's KCT LIB paragraph,
+     "every new file of ours must build under KCT"]
+G-R8 EVERY STEP RECORDED. For every reject: its pieces, every piece's
+     verdict and code, every cut. A count is reported only when a command
+     produced it. [RULED: kct/ROADMAP_1.txt section 6]
+G-R9 NOTHING ADOPTED BY THE GAUNTLET. It collects candidates; the atom page
+     changes only by the team's vote, after K3 validates. [RULED: A17 of
+     the outline]
+
+==========================================================================
+5. THE STEPS, IN ORDER [PROPOSED]
+==========================================================================
+P0 THIS PLAN - Astra rules; the team votes G-R2, G-R6 and W6's form; the
+   Architect answers what is his (W6, W7).
+P1 MEASURE BEFORE CODE, on coreutils' 1821 rejects first (the smaller
+   tree), then glibc's: how many pieces the rejects hold; how many pieces
+   use nothing outside the atom page; the actions the rejects call, ranked
+   (the start of W4's list). Host tools only count (A-38).
+P2 THE DESIGN NOTE - the gauntlet's program: how it finds pieces, how it
+   records needs, its output files - with predictions, before any code.
+P3 BUILD THE FIRST CUT - break down and refeed only: pieces through KCT
+   with the atom page alone; no amputation yet. Judged by: every piece's
+   bytes trace to the original file by line range; KCT's verdict alone;
+   the NEVER rows still refused when fed through the gauntlet.
+P4 RUN IT on coreutils' rejects, then glibc's, pass after pass to a pass
+   that collects nothing. Report: atoms collected, atoms rejected by code.
+P5 AMPUTATION AND CORRECTION - after G-R6 and W6 are settled: cut pieces
+   at non-deterministic actions, correct them, refeed. Each corrected
+   piece judged against the original function on inputs where they must
+   agree.
+P6 THE ATOMS REJECTED - the gap list, ranked by how many pieces each gap
+   blocks: the only things left to build.
+P7 VALIDATION - K3 re-runs one pass on her own bench; the team votes what
+   enters the atom page.
+
+==========================================================================
+6. WHAT THE GAUNTLET IS NOT
+==========================================================================
+- not a new filter: KCT stays the only one (G-R1);
+- not a way around the NEVER rows: a NEVER pattern cut into a piece is
+  still refused by KCT;
+- not GNU's build: GNU's own build scripts are not needed - no piece looks
+  outside the atom page (G-R2);
+- not the atom page: it hands candidates to the team (G-R9).
+
+==========================================================================
+7. OPEN - AND WHO ANSWERS
+==========================================================================
+O1 W7/G-R2: a piece is an atom when it passes KCT with only the atom page
+   behind it - the Architect (asked in chat after log 698).
+O2 W6: correction = the uncertain value made an input - the Architect.
+O3 G-R6: corrected pieces as their own class - the team (K3's rule meets
+   the Architect's order).
+O4 W4's list of non-deterministic actions - measured in P1, voted.
+O5 The order of P1-P7 and who builds what - Captain Astra.

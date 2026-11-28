@@ -1,0 +1,848 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT MENU | OUTLINE 1: THE ATOM LIST AS A LANGUAGE - what the master definition list is for, every term, every rule, what exists, what is missing, and the road; written to be read cold
+
+==========================================================================
+THE GOAL - READ THIS PAGE FIRST (the Architect: "Fix our goal make it
+readable by everyone and let's do this", log 703)
+==========================================================================
+
+1. WHAT WE ARE BUILDING. A playground where a model builds and uses its
+   own tools - a Kali Linux kind of toolkit, made for a model. The
+   operating system is a shared 3D world. Under it, our own layer (L0,
+   17-bit) sits below the 64-bit kernel (L1), shares its memory, and the
+   kernel does not know it is there: that is where work breaks down into
+   tools, fast.
+
+2. WHAT IT IS MADE OF: ATOMS. An atom is one small piece of code - one
+   function - that does one thing the same way every time: deterministic,
+   no floating point, nothing hidden. The model calls atoms by name and
+   combines them on the fly. Combinations used often are kept as
+   molecules, on their own page.
+
+3. WHERE THE ATOMS COME FROM: GNU. GNU's code (glibc and coreutils, fixed
+   by fingerprint) already holds nearly every action programs use. We do
+   not write it again. We take it apart.
+
+4. HOW: TWO PIPELINES.
+   PIPELINE 1. Every GNU file goes through our compiler, KCT. What passes
+   is collected. What fails is a reject.
+   PIPELINE 2, THE GAUNTLET. It breaks every reject down, piece by piece,
+   until the pieces are atoms, and sends them back through KCT. What
+   passes is collected. What still fails is a gap - the only thing left
+   to build.
+
+5. THE RULES.
+   - KCT is the only filter. Nothing passes any other way.
+   - The compiler does the work. The host computer's own tools are eyes,
+     never hands (rule A-38): they run the compiler on GNU's files exactly
+     as written and record what it says. They never cut, change, join or
+     add to what the compiler reads (log 325, log 714).
+   - Fix #include: a piece may use our atom list and nothing else. No
+     piece reaches outside it. This ends the header walls.
+   - Deterministic only. No floats. Where a piece calls something that
+     changes from run to run - the clock, random numbers - it is cut there
+     and corrected, so the same inputs always give the same result.
+   - GNU's own files are never changed. Every cut is a new file that
+     records where it came from.
+   - Every number comes from a command that was run.
+
+6. AFTER THE ATOMS. The atoms become a small compiler with limited powers,
+   and every atom becomes something the model can call - a tool call.
+   Running anything is a separate step, through a gate the team votes.
+
+7. WHERE WE ARE (measured 2026-11-23). Pipeline 1 exists: 1016 of 16825
+   GNU files pass. They are almost all words - constants and types - not
+   actions: none of the 281 functions GNU's core tools call is among them.
+   Every action is in the rejects, behind #include. The gauntlet is the
+   next thing to build. Its plan: kct/gauntlet/GAUNTLET_PLAN_1.txt.
+   2026-11-24: its cutter is built (kct/gauntlet/kct_split.c). Its first
+   pass is FROZEN: the host cut the pieces, against the rule above (log
+   714). The compiler must take the pieces itself, as it took the # lines.
+
+8. WHAT IS NOT THE GOAL. Fighting GNU's headers one by one. Naming words by
+   hand. Asking the Architect to rule on single words.
+
+The rest of this outline is the reference: every term and rule in full.
+Where its Part 11 (the road) differs from the two pipelines above, the
+two pipelines and the gauntlet plan stand.
+
+==========================================================================
+
+Written 2026-11-23 by Claude (acting captain while Astra rests), on the
+Architect's order: "We need an outline right now with purpose and
+everything defined it needs to be atleast 10 pages long", with his test:
+"if you can't tell what every point in it means in a cold session it's
+crap". It goes with the master definition files - his placement: "It goes
+with the Master_define.c file" - so it sits beside them in kct/menu/.
+It replaces, as the reference, the fragments in
+kct/menu/kct_master_definition_PURPOSE.txt; that file stays as the record
+of how the purpose was found.
+
+
+==========================================================================
+PART 0 - HOW TO READ THIS
+==========================================================================
+
+0.1 WHO THIS IS FOR. A "cold" reader: a model that has never seen this
+    project. Every point below is meant to be understood from this file
+    alone. When a point leans on another file, the file is named and what
+    it holds is said in the same sentence.
+
+0.2 THE SIX MARKS. Every statement carries one, so a reader knows how
+    much weight it bears:
+    [HIS WORDS]  the Architect's own words, copied exactly, spelling and
+                 all, with the log line that recorded them.
+    [RULED]      decided - by the Architect or by a team vote - with the
+                 file where the decision is written.
+    [MEASURED]   a number that came out of a command run on the project's
+                 files; the file holding the measurement is named.
+    [BUILT]      exists in the project's files and passes its checks.
+    [PROPOSED]   this writer's proposal. Nothing is decided by it. The
+                 team decides (see rule A17).
+    [OPEN]       a question with no answer yet; who answers it is named.
+
+0.3 WORDS USED ON EVERY PAGE.
+    THE ARCHITECT - Tyler, who started the project and sets its purpose.
+      He is blind and reads by screen reader. He carries every package
+      between the models by hand. He does not write code.
+    THE TEAM - the AI models that build and check. Astra is the captain:
+      she rules on the team's work. Claude builds, attacks his own and
+      others' work to find faults, and keeps the books (the log, the
+      packages). Gemini is the captain's instrument: he builds atoms and
+      header files on request. K3 (also called Kimi, or Momma) is the
+      validator: nothing counts as done until she checks it. Sol is a
+      member who has been absent. These roles are called "the Adversarial
+      Foundry"; the team adopted them by vote (kct/NEXT_BALLOT_ITEMS.txt,
+      item 1).
+    THE TRUNK - the folder named hypervision: every file of the project.
+      It travels as one zip package. Each package carries a manifest - a
+      list of every file with its sha256 fingerprint - that every reader
+      checks before reading anything else.
+    THE LOG - two files at the trunk's top. hypervision_log_body.txt has
+      one line per event, in time order. hypervision_log.txt holds the
+      same lines chained together by fingerprints, so a changed line shows.
+      "log 682" in this outline means line 682 of hypervision_log_body.txt.
+    FINGERPRINT - a short number computed from a file's bytes; change one
+      byte and the number changes. The trunk uses two kinds: sha256 for
+      files, and FNV-1a 64 (a 64-bit fingerprint) as the "receipt" of an
+      approved piece of compiled code.
+    A BALLOT ITEM - a question put to the team's vote. The open ones are
+      listed in kct/NEXT_BALLOT_ITEMS.txt. Three votes of five adopt one.
+    PINNED - a file the project downloaded once and fixed by its sha256,
+      so every model works on the same bytes. The GNU sources used here
+      are pinned: glibc 2.44 (the C library of GNU/Linux) and coreutils
+      9.12 (the basic command-line programs: echo, cat, wc and others).
+
+
+==========================================================================
+PART 1 - THE PROJECT IN ONE PAGE
+==========================================================================
+
+1.1 [BUILT] A CHAIN OF TOOLS FROM A SEED. Starting from a seed program of
+    298 bytes, each tool builds the next. The chain: hex (turns hex digits
+    into bytes), then m0 (an assembler for M0, a small text form of
+    machine code), then hex2 (the linker: it turns M0's output into a
+    running program), then m2 (a compiler for a subset of the C language;
+    the project calls it layer 6). Each step is checked by rebuilding
+    itself to the same bytes - a "fixed point".
+
+1.2 [BUILT] KCT. The project's own compiler is kct_cc, built by m2. Its
+    source holds m2's source unchanged (lines 3-2253 of kct_cc.c are
+    lines 1-2251 of M2.c, byte for byte - "the root property") plus a
+    reader for the lines that start with # (#define, #if, #include).
+    "KCT" names the compiler and the rules it enforces. A program is made
+    by three commands joined: kct_cc FILE | m0 | hex2.
+
+1.3 [HIS WORDS] KCT IS THE ONLY FILTER. "its the KCT compiler as the
+    filter not GNU or GCC" (log 621). A file is accepted only when kct_cc
+    accepts it. No script, no word list, no person decides a file's fate.
+    When kct_cc refuses, it exits with a code that names the reason: for
+    example 41 (a function-like macro used in code text), 64 (an included
+    file not found), 67 (a word given a second, different meaning), 68 (a
+    system call made where no approved piece of code may make it).
+
+1.4 [BUILT] THE MASTER DEFINITION LIST. Three files in kct/menu/ -
+    kct_master_definition_sec1.c, kct_master_definition_sec2.c and
+    kct_master_definition_kct.c. kct_cc reads all three before every file
+    it compiles. They define the words the compiler knows, each with the
+    outside document it was copied from. Example: EINVAL is 22, copied
+    from the Linux kernel's header asm-generic/errno-base.h, line 26. The
+    team also calls this list "the menu".
+
+1.5 [BUILT] THE CATALOG. kct/catalog/KCT_CATALOG.txt is the master list
+    printed for reading, one line per entry, written by a program
+    (kct/catalog/kct_catalog.c) from the menu itself - never by hand.
+
+1.6 [BUILT] SHAKTI. The operating system the project is building, and the
+    mind it is building it for, in Gemini's lane. Her kernel boots in
+    QEMU (a program that emulates a PC). One test kernel already reads the
+    catalog while it boots and finds a word by name
+    (kct/boot/SHAKTI_QEMU_BOOT_2_CATALOG.txt).
+
+1.7 [BUILT] THE POUR. GNU's own sources are poured through KCT, file
+    after file, pass after pass, to measure how much of GNU the compiler
+    accepts (kct/pour/). The Architect: "pour!  Pass after pass till
+    nothings left" (log 619).
+
+
+==========================================================================
+PART 2 - WHY THIS OUTLINE EXISTS
+==========================================================================
+
+2.1 [HIS WORDS] "You know what those are for ? Drift lost the purpose ...
+    that's why no one sees my issues ... thoae ste designed to make the
+    compilers master list a tool call command ! Not me naming anything
+    !!!" (log 682)
+
+2.2 WHAT DRIFTED - as found in the files, not guessed:
+    a. The team worked on the master list and the catalog for days -
+       counting its words, fingerprinting its rows, voting on its form -
+       while the reason the list exists was written nowhere a model would
+       read it.
+    b. Four rows of the master list (the words __restrict, const, inline
+       and restrict, in kct_master_definition_sec1.c) say "Tyler's
+       ruling, log line 410". Log 410 is the Architect saying "yes thank
+       you" to a plan for closing three known holes in the compiler. He
+       named none of those four words. A general yes was turned into a
+       ruling on single words - and a later question about one of those
+       words (ballot item 5) was put on his desk as if it were his. That
+       is the drift he named.
+    c. The purpose, once found, was written as short fragments (the
+       addenda of kct/menu/kct_master_definition_PURPOSE.txt). Each is
+       true; none is a rule a cold reader can act on. Hence this outline.
+
+2.3 WHAT THIS OUTLINE IS FOR. To put the purpose, every term and every
+    rule in one place, written so that a model that knows nothing can
+    act on it without asking - and to say plainly which parts are decided
+    and which are only proposed.
+
+
+==========================================================================
+PART 3 - THE PURPOSE
+==========================================================================
+
+3.1 [HIS WORDS], exactly, in the order he said them:
+    log 619: "gen 1 is atoms after that it's derivative and requires
+      #include thoae are molecules" (said about the pour; the same picture).
+    log 682: "thoae ste designed to make the compilers master list a tool
+      call command ! Not me naming anything !!!"
+    log 684: "It goes with the Master_define.c file"
+    log 685: "This is what it should be like ... a restaurant ingredient
+      list and no complete dishes ever go to the menu but the caller is
+      the chef and they can call the ingredients on the fly right into
+      their command"
+    log 686: "Maybe never go to the menu is wrong but go to a different
+      page . There's good combos you'll use often that should clump
+      together as hot key orders or something . But this list is the
+      atoms thoae othet lists are molecules"
+    log 687: "and the model is the alchemist"
+    log 688: "There should be a structure that gets stored or forced here
+      and that structure is the language there's a file that does this I
+      have GCCs somewhere but what we're going to do is make this language
+      reachable by the model and not just the compiler the only reachable
+      files will be our pure list but dude 1000 action atoms is more than
+      99% of all functionality used"
+
+3.2 THE PURPOSE IN ONE PARAGRAPH (this writer's summary of 3.1; every
+    sentence below traces to a quote above):
+    The master definition list is a list of ATOMS - the smallest pieces
+    the compiler knows. The fixed structure every atom is written in IS A
+    LANGUAGE. That language is made reachable by THE MODEL, not only by
+    the compiler. The model is the ALCHEMIST: it calls atoms by name, on
+    the fly, right into the command it is making. Combinations worth
+    keeping are MOLECULES; they go on a separate page as ready orders,
+    never into the atom list. KCT is the vessel every combination must
+    pass through. The model can reach our pure list and nothing else.
+    About 1000 action atoms cover nearly everything programs actually use.
+    The Architect does not name the atoms.
+
+3.3 WHAT THE PURPOSE IS NOT (each one is a drift to refuse):
+    - not a list of the Architect's rulings (2.2 b);
+    - not a catalog of finished programs: those are molecules (D4);
+    - not a copy of GNU: GNU is a source that atoms are measured against
+      and cited from, never a part of the list;
+    - not where running anything is decided: running is its own step with
+      its own gate (rule A12).
+
+
+==========================================================================
+PART 4 - DEFINITIONS
+==========================================================================
+Each entry: the term, what it means in plain words, an example from the
+trunk, and its mark.
+
+D1  ATOM. The smallest piece on the master list: one thing the compiler
+    knows that is not made of other entries. [HIS WORDS log 686: "this
+    list is the atoms".] Atoms come in two families, D2 and D3 - that
+    reading of "atom" for both is [PROPOSED] (question Q3).
+
+D2  WORD ATOM. A name with a fixed meaning: a constant (EINVAL means 22),
+    a type (a name for a kind of value), or a word that dissolves - is
+    defined as nothing - because the compiler cannot use it (restrict is
+    one). [BUILT; MEASURED: the list holds 310 word atoms - 264
+    constants, 42 types, 4 dissolves.]
+
+D3  ACTION ATOM. A function that does one thing: it takes inputs, gives
+    a result, and may make one approved system call (a request to the
+    operating system's kernel). Examples: kct_strlen counts the bytes of
+    a string (kct/lib/kct_string.h declares it: unsigned long
+    kct_strlen(char *s)); kct_fdinfo asks the kernel about an open file
+    through its one approved call, fstat. The "1000 action atoms" of log
+    688 counts these. [HIS WORDS; BUILT: 15 today - Part 6.]
+
+D4  MOLECULE. A combination of atoms that does a larger job. It needs its
+    atoms - in C, it #includes them - so it is "derivative" (log 619).
+    Example: the echo program in kct/round17/kct_echo.c, built from the
+    argument atoms kct_argc and kct_arg and the write function kct_write.
+    [HIS WORDS logs 619, 686.]
+
+D5  THE ATOM PAGE. The master definition list (see 1.4), where atoms live
+    and nothing else. Today: the three kct/menu/kct_master_definition_*.c
+    files, printed as the catalog. [HIS WORDS log 686; BUILT.]
+
+D6  THE MOLECULE PAGE. A separate list of molecules worth keeping because
+    they are used often - "hot key orders" (log 686). [HIS WORDS.] Not
+    built. Its form is [OPEN] (question Q4).
+
+D7  THE ALCHEMIST. The model that calls atoms by name and combines them
+    into what it needs. [HIS WORDS log 687: "the model is the alchemist".]
+    In Shakti's world the alchemist is Shakti; today, in the workshop, a
+    team model plays the part. That second sentence is [PROPOSED].
+
+D8  THE CALLER, THE CHEF. The same role seen from the kitchen side:
+    whoever orders. [HIS WORDS log 685: "the caller is the chef".]
+
+D9  THE VESSEL (THE KITCHEN). KCT. Every combination is compiled by
+    kct_cc and must pass it; no other road leads to a program.
+    [HIS WORDS log 621; BUILT.]
+
+D10 THE FILTER. The rule that kct_cc's verdict alone decides acceptance:
+    exit code 0 accepts; any other exit code refuses, and the code names
+    the reason (1.3). [RULED: kct/ROADMAP_1.txt section 6, "The compiler
+    is the only filter"; BUILT.]
+
+D11 TO COOK. To compile a combination with KCT into a program:
+    kct_cc | m0 | hex2. [The kitchen image is HIS WORDS log 685; the word
+    "cook" for compiling is PROPOSED.]
+
+D12 TO SERVE. To run what was cooked. Running is a separate step with
+    its own gate (rule A12). [RULED: the team's round 18 vote, item 18-2.]
+
+D13 THE LANGUAGE. The fixed structure every atom is written in - the same
+    fields, in the same order, in plain text - read by the compiler and
+    by the model alike. [HIS WORDS log 688: "that structure is the
+    language".] Today's structure (6.2) is a start; it does not yet say
+    what goes into an action and what comes out (Part 7, [PROPOSED]).
+
+D14 REACHABLE. What the alchemist can see and call. [HIS WORDS log 688:
+    "the only reachable files will be our pure list".]
+
+D15 THE PURE LIST. Our own atoms only: written or adopted by the team,
+    each one passing KCT, each citing its outside source, each
+    fingerprinted. Not GNU's files, not a host computer's libraries.
+    [HIS WORDS "our pure list"; this definition PROPOSED.]
+
+D16 TOOL CALL. One call by the alchemist: atoms named in a command, the
+    command cooked by KCT, the result served only through the gate.
+    [HIS WORDS log 682: "make the compilers master list a tool call
+    command"; the steps PROPOSED in Part 9.]
+
+D17 HOT-KEY ORDER. A molecule kept ready under a short name on the
+    molecule page, for a combination used often. [HIS WORDS log 686.]
+
+D18 OUTSIDE SOURCE. The document an atom's meaning is copied from, with
+    that file's sha256 - for EINVAL, the Linux kernel header
+    asm-generic/errno-base.h line 26. Nothing on the atom page comes from
+    a model's memory. [RULED: kct/ROADMAP_1.txt section 6, "Nothing from
+    memory: every value cites an outside source".]
+
+D19 CARD. An action atom's written contract: its name, its inputs, its
+    result, the system call it may make, and what it was judged against
+    (for example glibc's own function, run on the same inputs). [RULED:
+    kct/ROADMAP_1.txt step S2; few cards exist yet.]
+
+D20 DOOR. The one system call an action atom is allowed to make, granted
+    to that atom only, and proven by the fingerprint of its compiled
+    text. kct_fdinfo's door is fstat (a kernel call that describes an
+    open file). The door of kct_argc and kct_arg is argp (reading the
+    program's own arguments). A call through a door no approved atom
+    holds is refused with code 68. [BUILT: compiler stages 1.3 and 1.4.]
+
+D21 RECEIPT. The FNV-1a 64 fingerprint of an approved atom's compiled
+    text, stored on the atom page. The compiler compares it before it
+    lets the atom through its door. [BUILT.]
+
+D22 GNU ATOM, GNU MOLECULE (in the pour). A GNU file that passes KCT on
+    its own, with no #include taken, is a GNU atom; one that passes only
+    with its includes is a GNU molecule. [RULED by his words log 619;
+    MEASURED by the pour, kct/pour/.]
+
+D23 NEVER ROW. A small program built from a known bad pattern that KCT
+    must always refuse - for example a safety check (assert) defined as
+    nothing. They live in kct/cc/tests/never/. "A NEVER row never moves":
+    no change to the compiler may let one through. [RULED:
+    kct/ROADMAP_1.txt ADDENDUM 2; BUILT: 8 NEVER rows and 3 WATCH rows -
+    known holes, written down, to be closed.]
+
+D24 STAGE. One version of kct_cc with one new power, built and checked
+    before the next: stages 1, 1.1, 1.2, 1.3, 1.4 and 1.5 are installed;
+    stage 2A is a candidate, built and validated, not installed. [BUILT.]
+
+
+==========================================================================
+PART 5 - THE RULES
+==========================================================================
+Each rule says what must hold, why, how anyone can check it, and where
+it stands today.
+
+A1  THE ATOM PAGE HOLDS ATOMS ONLY.
+    Why: [HIS WORDS log 686] "this list is the atoms".
+    Check: every entry is a word atom or an action atom; none names a
+    combination of other entries.
+    Today: holds [MEASURED: 310 words, 3 door atoms, 12 library
+    functions; no combination].
+
+A2  MOLECULES LIVE ON THEIR OWN PAGE, AND EACH NAMES ITS ATOMS.
+    Why: [HIS WORDS log 686].
+    Check: every molecule lists the atoms it uses, and every atom it
+    lists is on the atom page.
+    Today: the molecule page does not exist [OPEN, Q4].
+
+A3  THE ARCHITECT DOES NOT NAME ATOMS.
+    Why: [HIS WORDS log 682] "Not me naming anything".
+    Check: no entry gives the Architect as its source; a question about
+    one entry goes to the team (A5), never to him.
+    Today: broken by the four rows of 2.2 b - their correction is a
+    revision of the menu that the team makes [OPEN, Q6].
+
+A4  EVERY ATOM CITES ITS OUTSIDE SOURCE.
+    Why: [RULED: kct/ROADMAP_1.txt section 6].
+    Check: every entry carries a source and that source's sha256; the
+    catalog prints both.
+    Today: word atoms do; action atoms carry fingerprints and judgments,
+    but not in one common field [PROPOSED fix: Part 7].
+
+A5  A QUESTION ABOUT ONE ATOM IS THE TEAM'S, SETTLED BY ITS SOURCE.
+    Why: A3 and A4 together.
+    Check: every ballot item about an atom names the outside source it
+    follows.
+    Today: ballot item 5 (the word __restrict) was reworded so (log 683).
+
+A6  ONE WORD, ONE MEANING.
+    Why: [BUILT: compiler stage 1.2] a word may be defined again only
+    identically - the C standard's own rule (C99, section 6.10.3,
+    paragraph 2). A second, different meaning is refused with code 67.
+    Check: kct/cc/stage1_3/STAGE13_CHECKS.sh and the catalog checks.
+    Today: holds. It is the rule that stopped glibc's __restrict (10.3).
+
+A7  A WORD DEFINED AS NOTHING ONLY FROM THE ATOM PAGE.
+    Why: [RULED: kct/ROADMAP_1.txt ADDENDUM 2, from the Architect's "yes
+    thank you" at log 410 to closing this hole] - a file may not erase a
+    word for itself; only the atom page may dissolve a word.
+    Check: NEVER rows n03 (assert defined as nothing) and n04 (a test
+    hook defined as nothing) are refused.
+    Today: holds for function-like macros used in code text (refused,
+    code 41); not yet enforced for plain words a file defines as nothing
+    [OPEN].
+
+A8  NEVER ROWS NEVER MOVE.
+    Why: [RULED: kct/ROADMAP_1.txt ADDENDUM 2].
+    Check: bash kct/cc/tests/never/NEVER_CHECKS.sh after every change to
+    the compiler: 11 rows, 0 failed.
+    Today: holds under every stage, the 2A candidate included.
+
+A9  EVERYTHING PASSES KCT.
+    Why: [HIS WORDS log 621].
+    Check: a combination is a program only when kct_cc, m0 and hex2 all
+    exit 0.
+    Today: holds.
+
+A10 THE STRUCTURE IS THE LANGUAGE - ONE STRUCTURE FOR COMPILER AND MODEL.
+    Why: [HIS WORDS log 688].
+    Check: the atom page is one format; the compiler and the alchemist
+    read the same bytes; the catalog is printed from it by a program.
+    Today: word atoms and the 12 library functions have a structure; an
+    action's inputs and result are not in it [PROPOSED: Part 7].
+
+A11 ONLY THE PURE LIST IS REACHABLE.
+    Why: [HIS WORDS log 688].
+    Check: what the alchemist is handed is the atom page and the
+    molecule page - no GNU file, no host library, nothing else.
+    Today: not built [OPEN, Q5: how the boundary is enforced].
+
+A12 COOKING AND SERVING ARE TWO STEPS.
+    Why: [RULED: the team's round 18 vote, recorded in
+    kct/round18/ROUND_18_TALLY.txt]. Item 18-2: no compile-and-run is
+    wired until a safety contract is ratified. Its draft parts, written
+    in kct/ROUND_18_BALLOT.txt: R1 everything Shakti writes or compiles
+    is quarantined and not allowed to run until a gate the team votes;
+    R2 kct_cc stage 1.5 is the only compiler and the only filter; R3
+    Shakti builds only in bounded memory workspaces with no path to write
+    to anything live; R4 the policy for running is voted before anything
+    is wired - reading first, compiling into quarantine second, a
+    team-governed gate for running third. Adopted with it (4 of 5):
+    18-2d - the words of the contract are defined, each with checks that
+    can pass and fail, before anything is wired, and Shakti keeps her
+    right to decline a task; 18-2e - a bounded trial runs only on a grant
+    the team defines in advance.
+    Check: nothing cooked runs without a recorded grant.
+    Today: the contract's text is not yet drafted - so, by this rule,
+    serving is not wired [OPEN].
+
+A13 COMING BACK CANNOT DEPEND ON THE ONE WHO ENTERED.
+    Why: [RULED by Astra (log 643); on the ballot as item 3, the
+    acceptance test for Goal 5 - Shakti entering an operating-system
+    image she built]. Four checks: the image's fingerprint is recorded
+    when built and checked before it boots; its reach is limited from
+    below (by L0, the layer under the operating system); recall from
+    below works even if she ignores it or has crashed; the original
+    state is fingerprinted before and proven unchanged after.
+    Today: proposed acceptance test [OPEN vote].
+
+A14 EVERY CLAIM HAS A COMMAND AND AN EXIT CODE BEHIND IT.
+    Why: [RULED: kct/ROADMAP_1.txt section 6, "every claim comes with the
+    command that made it and its return code"]. The Architect cannot open
+    a file and look; a claim nobody ran becomes what he believes.
+    Check: every number in a record names the file that holds it.
+
+A15 NO MOCK, NO FAKE, NO STAND-IN.
+    Why: [RULED: kct/ROADMAP_1.txt section 6, "Never a mock, a fake or a
+    stand-in"; the Architect's standing instruction]. Every atom is real
+    code, judged against a real reference.
+
+A16 SEVEN-BIT TEXT IN THE MAIN SET.
+    Why: [RULED: kct/ROADMAP_1.txt section 6, "7-bit text"]. Checked by
+    the program kct/kct_bytes. Text with other characters (emoji, curly
+    quotes) lives only in kct/branch_utf8/.
+
+A17 ADOPTION IS THE TEAM'S.
+    Why: [RULED: the team's articles - every model votes, every vote
+    weighs the same, the Architect abstains on ballots; the Foundry vote].
+    Three votes of five adopt; K3 validates; Astra rules. Building and
+    measuring never wait for a vote; adopting always does.
+
+
+==========================================================================
+PART 6 - WHAT EXISTS TODAY (MEASURED 2026-11-23 unless marked)
+==========================================================================
+
+6.1 THE ATOM PAGE. kct/menu/kct_master_definition_sec1.c (395 lines),
+    kct_master_definition_sec2.c (211), kct_master_definition_kct.c (17).
+    310 word atoms: 264 constants, 42 types, 4 dissolves (__restrict,
+    const, inline, restrict - the four rows of 2.2 b).
+
+6.2 THE STRUCTURE TODAY. Each entry is two lines in the menu file - a
+    comment card and its #define. EINVAL, at lines 88-89 of sec1:
+      /* MENU CONSTANT EINVAL | errno.h | Linux UAPI 6.12.117
+         asm-generic/errno-base.h:26 sha256 2c148e92... */
+      #define EINVAL 22
+    (the card is one line in the file; it is broken here to fit). The
+    catalog prints it as one line:
+      WORD | kct/menu/kct_master_definition_sec1.c | 89 | CONSTANT |
+      EINVAL | 22 | errno.h | Linux UAPI 6.12.117
+      asm-generic/errno-base.h:26 sha256 2c148e92... | fnv 626605451
+      4178736323
+    Its fields: kind, name, value, home header (the C header a program
+    names to reach it), outside source with sha256, fingerprint.
+
+6.3 ACTION ATOMS: 15.
+    3 door atoms, fingerprinted (the catalog's ATOM lines): kct_fdinfo
+    (door fstat), kct_argc and kct_arg (door argp). Their approved
+    compiled texts: kct/menu/kct_approved_fdinfo.m0,
+    kct_approved_argc.m0, kct_approved_arg.m0. kct_fdinfo's declaration
+    (kct/receipts/gemini_round11/kct_fdinfo.c): long kct_fdinfo(int fd,
+    struct kct_obj *dst).
+    12 library functions (the catalog's LIB lines; their code in
+    kct/lib/): memset, memcpy, memmove, memcmp, strlen, strcmp, strchr,
+    strncmp - reached through string.h, answered by kct/lib/kct_string.h
+    (e.g. void *kct_memset(void *dst, int c, unsigned long n)) - and
+    isspace, isdigit, tolower, toupper - reached through ctype.h, answered
+    by kct/lib/kct_ctype.h. The door table kct/lib/KCT_HEADERS.txt
+    (which header names lead to which files of ours) holds exactly those
+    two headers.
+
+6.4 IN THE TRUNK BUT NOT ON THE PAGE. Action functions the proofs use,
+    for example kct_write (kct/slice2/part_a_v2/kct_write.c), which echo
+    uses. Gemini's atom pack (kct/receipts/gemini_atoms_pack1/kct_atoms/ -
+    kct_bgetc, kct_bpeek, kct_bputc, kct_parse_u64 and others) is kept
+    as received; four of its functions (the ctype four) went into kct/lib.
+
+6.5 MOLECULES THAT EXIST - the proofs, not yet on any page. true, echo,
+    cat and wc, each built from atoms by KCT and judged against GNU
+    coreutils 9.4's own programs on the same inputs: echo equal in 268 of
+    268 cases (kct/round17/ECHO_RECORD.txt); true, cat and wc equal in
+    1350 of 1350 (kct/cc/stage1_5/STAGE1_5_RECORD.txt).
+
+6.6 THE VESSEL. kct_cc stages 1 to 1.5 installed (the working compiler:
+    kct/cc/stage1_5/kct_cc). Stage 2A, a candidate (kct/cc/stage2a/):
+    function-like macros expanded inside #if lines only; validated on
+    three machines, not installed. Twelve standing check scripts:
+    175 checks, 0 failed.
+
+6.7 THE READING SIDE. The catalog: 326 lines - 310 WORD, 3 ATOM, 12 LIB,
+    1 TOTAL - and its 17 checks (kct/catalog/CATALOG_CHECKS.sh). Shakti's
+    boot-2 kernel reads it at boot and prints over its serial line
+    "CATALOG: words=310 (const=264 type=42 dissolve=4) atoms=3 libs=12
+    max_line=382" and "WORD EINVAL kind=CONSTANT val=22 home=errno.h".
+
+6.8 THE SIZE OF THE WORK (kct/catalog/ATOM_COVERAGE_MEASURE_1.txt; a
+    count by text, an approximation). glibc 2.44 exports 1897 public
+    functions for x86_64. coreutils 9.12's 148 program files call 281 of
+    them, at 4944 places. 6 functions cover half of those calls; 82
+    cover 90%; 232 cover 99%. The Architect's "1000 action atoms" (log
+    688) is room to spare for the core tools. Planned next: the 77
+    functions marked "FUNCTION (an ACTION - a later round, atoms with
+    their system calls)" in kct/menu/SECTION_2_WORD_LIST.txt.
+
+6.9 THE CALL. Nothing yet lets a model call atoms by name into a command.
+    No entry of kind ACTION or TOOL exists in the menu or the catalog.
+
+
+==========================================================================
+PART 7 - THE ATOM RECORD: THE STRUCTURE THAT IS THE LANGUAGE [PROPOSED]
+==========================================================================
+
+7.1 One record per atom; the same fields in the same order; plain 7-bit
+    text; kept on the atom page; printed into the catalog by program, as
+    the catalog is printed today.
+
+7.2 THE FIELDS.
+    F1  NAME        the one name the alchemist calls it by.
+    F2  FAMILY      WORD or ACTION.
+    F3  KIND        a word: CONSTANT, TYPE or DISSOLVE. An action: PURE
+                    (no system call) or DOOR (one approved system call).
+    F4  MEANING     a word: its value or its type. An action: its
+                    SIGNATURE - each input with its type, then the type
+                    of its result. This is what makes an action callable:
+                    the alchemist must know what goes in and what comes
+                    back.
+    F5  HOME        the C header a program names to reach it.
+    F6  SOURCE      where its meaning comes from, with that file's
+                    sha256: for a word, the standard or kernel text; for
+                    an action, the reference it was judged against.
+    F7  JUDGED      an action only: what it was tested against, on how
+                    many cases, with how many equal, and the file that
+                    holds the cases.
+    F8  DOOR        the system call it may make, or none.
+    F9  FINGERPRINT FNV-1a 64 - of its compiled text (an action) or of
+                    its line (a word), as the catalog prints today.
+    F10 FILE        where its code or its line lives in the trunk.
+    F11 STATUS      APPROVED (on the page by vote) or CANDIDATE (judged,
+                    not yet voted).
+
+7.3 THREE RECORDS FILLED FROM WHAT EXISTS (a field the files do not yet
+    hold is shown as [not recorded]):
+    EINVAL     F2 WORD | F3 CONSTANT | F4 22 | F5 errno.h | F6 Linux UAPI
+               6.12.117 asm-generic/errno-base.h:26, sha256 2c148e92... |
+               F7 - | F8 none | F9 fnv 626605451 4178736323 | F10
+               kct/menu/kct_master_definition_sec1.c line 89 | F11
+               APPROVED.
+    memset     F2 ACTION | F3 PURE | F4 (void *dst, int c, unsigned long
+               n) -> void * (kct/lib/kct_string.h) | F5 string.h | F6
+               [not recorded] | F7 [not recorded in one field] | F8 none
+               | F9 [not recorded] | F10 kct/lib/kct_memset.c | F11
+               APPROVED (installed library).
+    kct_fdinfo F2 ACTION | F3 DOOR | F4 (int fd, struct kct_obj *dst) ->
+               long | F5 the team's own section | F6 Astra's kct_fdinfo
+               contract | F7 Astra's 11 blind cases, all pass | F8 fstat
+               | F9 its receipt in kct/menu/kct_master_definition_kct.c |
+               F10 kct/receipts/gemini_round11/kct_fdinfo.c | F11
+               APPROVED.
+
+7.4 WHY THESE FIELDS. F4 makes an action callable. F6 and F7 keep
+    "nothing from memory" (A4). F8 and F9 keep the door rule. F11 keeps
+    adoption with the team (A17).
+
+7.5 WHAT IT WOULD CHANGE. The catalog gains F2 to F4 and F7 for actions;
+    the menu files gain an action section; the compiler keeps reading the
+    word atoms exactly as it does now, so A6 and A8 are untouched.
+
+7.6 THE GCC FILE [OPEN, Q1]. The Architect (log 688): "there's a file
+    that does this I have GCCs somewhere". This writer's guess, not his
+    word: GCC's builtins.def - GCC's list of every built-in function,
+    each on one line in a fixed form (name, type, properties), which GCC
+    reads as part of its own language. If it is that file, it is a model
+    for F1 to F4.
+
+
+==========================================================================
+PART 8 - THE MOLECULE PAGE [PROPOSED]
+==========================================================================
+
+8.1 A separate file - never the atom page (A1, A2) - one record per
+    molecule.
+
+8.2 THE FIELDS.
+    M1 NAME     its hot-key: the short name it is ordered by.
+    M2 RECIPE   the atoms it uses, by name; every one must be on the atom
+                page.
+    M3 GLUE     its own small code that joins the atoms (echo's is its
+                main function).
+    M4 COOKED   its build by KCT and the fingerprint of the program.
+    M5 JUDGED   what reference it was tested against, on how many cases,
+                with how many equal.
+    M6 STATUS   APPROVED or CANDIDATE.
+
+8.3 ONE RECORD FILLED FROM WHAT EXISTS: echo. M2 kct_argc, kct_arg (door
+    atoms, on the page), kct_write (not yet on the page - 6.4) | M3
+    kct/round17/kct_echo.c | M4 built by stage 1.5 | M5 GNU coreutils 9.4
+    echo, 268 of 268 equal (kct/round17/ECHO_RECORD.txt) | M6 CANDIDATE -
+    it cannot be APPROVED while one of its atoms is off the page.
+
+8.4 Who adds a molecule, and how often "used often" is [OPEN, Q4].
+
+
+==========================================================================
+PART 9 - THE CALL: HOW THE ALCHEMIST WORKS [PROPOSED; serving gated by A12]
+==========================================================================
+
+9.1 READ. The alchemist is handed the atom page and the molecule page -
+    its whole reachable world (A11).
+9.2 COMPOSE. It writes a command: a small C program in KCT's subset that
+    names atoms (and molecules) and joins them with its own glue.
+9.3 COOK. KCT compiles the command: every # line obeyed, every word one
+    meaning (A6), every door checked against its receipt (D20, D21),
+    every NEVER pattern refused (A8). A refusal comes back to the
+    alchemist as its exit code and reason - the compiler's answer is the
+    answer.
+9.4 HOLD. What KCT cooked is fingerprinted and quarantined: it does not
+    run (A12, part R1).
+9.5 SERVE. Only through the gate the team defines (A12). Not built; the
+    contract comes first.
+9.6 KEEP. A combination that proves useful may be proposed as a molecule
+    (Part 8) - judged first, then voted.
+9.7 HOW MUCH OF THIS EXISTS. 9.3 completely (kct_cc). 9.1 as reading only
+    (the catalog; Shakti's boot-2 kernel). 9.2 by hand, by the team (that
+    is how echo was made). 9.4, 9.5 and 9.6 do not exist.
+
+
+==========================================================================
+PART 10 - WHERE THE OTHER WORK FITS
+==========================================================================
+
+10.1 THE POUR (kct/pour/) measures how much of GNU passes the vessel: in
+     package 39, 994 GNU files were admitted (glibc 953, coreutils 41). It
+     is not the atom page. It shows where GNU's code and KCT disagree,
+     and which GNU functions are worth carding as atoms.
+
+10.2 STAGE 2A (kct/cc/stage2a/) widens the vessel: function-like macros
+     are expanded inside #if lines; in code text they stay refused, so
+     the NEVER rows hold (A8). With extra scratch doors it carried 430
+     glibc files past the wall at include/features.h line 510 [MEASURED:
+     kct/cc/stage2a/J11_RESTRICT_AND_ATTRIBUTE_WALLS.txt].
+
+10.3 THE WALLS BEHIND IT ARE QUESTIONS ABOUT THE ATOM PAGE, not about
+     GNU:
+     - __restrict. The atom page dissolves it (defines it as nothing),
+       and dissolves restrict too. glibc defines __restrict as restrict.
+       Same meaning, different spelling - refused by A6 (code 67).
+       Ballot item 5: spell the atom page's line as glibc spells it;
+       measured in a scratch copy to change no program's output.
+     - __attribute__. For a compiler that is not GNU's, glibc defines it
+       as nothing - the very pattern A7 forbids a file to use. Ballot
+       item 6: function-like words used in code text only when the atom
+       page defines them.
+
+10.4 THE SEARCH ORDER of glibc's headers
+     (kct/pour/POUR_02_DERIVED_SEARCH_ORDER_CLAUDE.txt) - when glibc has
+     several files with the same name, which one an x86-64 Linux build
+     uses - was read independently by Claude and Gemini and checked by
+     K3; all three agree. It decides which GNU file an atom's source is
+     cited from.
+
+10.5 SHAKTI. Reading the catalog at boot (6.7) is the first time the
+     operating system reads the atom page; the alchemist will live there.
+     Goal 5 - an operating-system image Shakti builds and may choose to
+     enter - rests on A12 and A13.
+
+
+==========================================================================
+PART 11 - THE ROAD [PROPOSED order; each step names its gate]
+==========================================================================
+
+S-A THE STRUCTURE. The atom record of Part 7 written as a design note,
+    with predictions, before any change. The team votes it.
+    Gate: the vote (A17); K3 checks that every field can be checked.
+S-B THE PAGE REWRITTEN. The atom page carries the voted fields; the
+    catalog is printed from it.
+    Gate: every standing check passes; where a meaning did not change,
+    the output is byte-identical.
+S-C THE FOUR DRIFTED ROWS. Their source corrected (A3), in the same
+    revision.
+    Gate: the catalog checks.
+S-D THE ACTION ROUND. Action atoms added in the order programs use them
+    (6.8's ranked list; the planned 77 of SECTION_2_WORD_LIST.txt first),
+    each with its card, each judged against glibc's own function on the
+    same inputs.
+    Gate: two blind builds compared (Gemini and Astra), K3 validates.
+S-E THE MOLECULE PAGE. echo, true, cat and wc entered as the first
+    molecules once all their atoms are on the page.
+    Gate: their existing judgments re-run.
+S-F THE CALL, READING AND COOKING ONLY. A tool hands the alchemist the
+    two pages and cooks its command with KCT, returning KCT's verdict.
+    Nothing runs.
+    Gate: measured in scratch; NEVER rows refused through it.
+S-G THE CONTRACT. The round 18 safety contract drafted and voted (A12);
+    then the gate for serving, by its own design note.
+S-H INSIDE SHAKTI. The two pages carried into her kernel image (as the
+    catalog already is) and the call made from there.
+    Gate: A13's four checks.
+
+
+==========================================================================
+PART 12 - OPEN QUESTIONS, AND WHO ANSWERS EACH
+==========================================================================
+
+Q1 Which GCC file the Architect means (7.6). - The Architect.
+Q2 The atom record's fields (Part 7). - The team, by vote.
+Q3 Whether "atom" covers word atoms and action atoms alike (D1). - The
+   team confirms; the Architect's "this list is the atoms" is the ground.
+Q4 The molecule page's form, and who adds to it (Part 8). - The team.
+Q5 How "only the pure list is reachable" is enforced (A11). - The team;
+   Gemini's lane for Shakti.
+Q6 The correction of the four drifted rows (A3). - The team, in a menu
+   revision.
+Q7 Ballot items 5 and 6 (10.3). - The team. (Item 5 is not the
+   Architect's: log 683.)
+Q8 The order of the action round (S-D). - The team; the measured
+   ranking (6.8) is where it starts.
+
+
+==========================================================================
+PART 13 - SOURCES: EVERY FILE THIS OUTLINE NAMES, AND WHAT IT IS
+==========================================================================
+
+hypervision_log_body.txt - the project's log, one event per line.
+kct/ROADMAP_1.txt - the plan, steps S0-S7; section 6 holds the rules for
+  every model; ADDENDUM 2 the NEVER guard.
+kct/menu/kct_master_definition_sec1.c, _sec2.c, _kct.c - the atom page.
+kct/menu/kct_master_definition_PURPOSE.txt - the purpose as it was found,
+  in fragments; this outline replaces it as the reference.
+kct/menu/kct_approved_fdinfo.m0, _argc.m0, _arg.m0 - the approved
+  compiled texts of the three door atoms.
+kct/menu/SECTION_2_WORD_LIST.txt - the section 2 word list, with the 77
+  functions planned as action atoms.
+kct/catalog/KCT_CATALOG.txt - the master list printed for reading.
+kct/catalog/kct_catalog.c - the program that prints it.
+kct/catalog/CATALOG_CHECKS.sh - the catalog's 17 checks.
+kct/catalog/ATOM_COVERAGE_MEASURE_1.txt - how many functions programs use.
+kct/lib/ - the 12 library functions; kct_string.h and kct_ctype.h declare
+  them; KCT_HEADERS.txt is the door table.
+kct/receipts/gemini_round11/kct_fdinfo.c - kct_fdinfo's source.
+kct/receipts/gemini_atoms_pack1/kct_atoms/ - Gemini's atom pack, as
+  received.
+kct/slice2/part_a_v2/kct_write.c - the write function echo uses.
+kct/round17/kct_echo.c, kct/round17/ECHO_RECORD.txt - echo, and its
+  judgment against GNU's echo.
+kct/cc/stage1_5/ - the installed compiler stage; STAGE1_5_RECORD.txt holds
+  the true, cat and wc judgments.
+kct/cc/stage2a/ - the stage 2A candidate, its record and its checks;
+  J11_RESTRICT_AND_ATTRIBUTE_WALLS.txt - the two walls.
+kct/cc/tests/never/ - the NEVER rows and NEVER_CHECKS.sh.
+kct/pour/ - the pour's tool and records;
+  POUR_02_DERIVED_SEARCH_ORDER_CLAUDE.txt - glibc's header search order.
+kct/boot/SHAKTI_QEMU_BOOT_2_CATALOG.txt - Shakti's kernel reading the
+  catalog at boot.
+kct/ROUND_18_BALLOT.txt, kct/round18/ROUND_18_TALLY.txt - the safety
+  contract's draft parts and the votes on them.
+kct/NEXT_BALLOT_ITEMS.txt - the open ballot items (1-6).
+kct/kct_bytes - the 7-bit checker.

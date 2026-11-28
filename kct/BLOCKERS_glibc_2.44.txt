@@ -1,0 +1,71 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | glibc 2.44: which missing include blocks the most files that could otherwise build (measurement; nothing built, nothing fixed)
+Written 2026-11-19 17:59 UTC by a Claude session in the cutter's seat, on the Architect's
+words (chat): run the file tester add a logger find out what file is
+blocking the most other "includes" and manually fix the ones that free
+up the most things. Tool: kct/TOOL_blockers.awk (host awk, eyes).
+Accepted (main set): 230 (ATOMS 221, DERIVED 9; the 11 in QUARANTINE do
+not count). A file is CLEAN when gate_scan exits 0 and finds no # line
+but includes, no float, heap, asm or word m2 lacks, and kct_bytes finds
+no byte above 127 (the UTF-8 gate).
+  SUMMARY blocked_files 13120 clean_blocked_files 2415
+  Sole-blocked clean files (one missing include only): 1121
+
+TOP 15 BY CLEAN FILES FREED WHEN THIS ALONE IS FIXED (key sole_clean any_clean any_blocked)
+  <stdbit.h> 65 65 101
+  <support/xthread.h> 39 43 213
+  <stdlib.h> 25 134 1939
+  <stdio.h> 15 143 2177
+  <unistd.h> 13 175 1408
+  <fenv_libc.h> 12 36 77
+  locale/localeinfo.h 10 13 67
+  localedata/tests-mbwc/dat_isw-funcs.h 10 10 11
+  sysdeps/unix/sysv/linux/aarch64/tst-bti-skeleton.c 9 9 11
+  <fenv.h> 7 120 438
+  <stdio_ext.h> 7 8 50
+  <pthreadP.h> 6 17 227
+  elf/ifuncmain1.c 6 7 7
+  libio/tst-cleanup.c 6 6 6
+  nptl/tst-initializers1.c 6 6 6
+
+TOP 10 BY ALL BLOCKED FILES WAITING (key any_blocked any_clean sole_clean)
+  <errno.h> 2228 322 2
+  <stdio.h> 2177 143 15
+  <string.h> 1976 60 4
+  <stdlib.h> 1939 134 25
+  <unistd.h> 1408 175 13
+  <support/test-driver.c> 1164 21 1
+  <math.h> 1108 35 2
+  <stdint.h> 1041 12 1
+  <support/check.h> 958 57 3
+  <shlib-compat.h> 790 9 0
+
+GREEDY ORDER, direct includes only (step key freed_now freed_total)
+  1 <stdbit.h> 65 65
+  2 <support/xthread.h> 39 104
+  3 <stdlib.h> 25 129
+  4 <stdio.h> 31 160
+  5 <dlfcn.h> 18 178
+  6 <unistd.h> 15 193
+  7 <errno.h> 48 241
+  8 <sys/socket.h> 20 261
+  9 <signal.h> 16 277
+  10 <sys/types.h> 16 293
+  11 <sys/mman.h> 13 306
+  12 <fenv_libc.h> 12 318
+  13 <string.h> 11 329
+  14 <fcntl.h> 11 340
+  15 <sysdep.h> 12 352
+
+WHAT THE RANKING DOES NOT KNOW
+  It is an upper bound. gate_scan does not see every form m2 refuses:
+  the 65 <stdbit.h> files all use the (NAME) declarator and 11 use
+  unsigned long long, both refused by m2 (error 20, probes R1 R2), and
+  their bodies call a stdbit.h macro that, without a preprocessor, is
+  the function itself. Fixing <stdbit.h> alone frees 0 of them; each
+  file must change (kct/workflow/WORKFLOW_stdc_count_ones.txt). Freed
+  files may still call code not held (hex2 exit 7). The compiler is the
+  real test.
+  The <support/xthread.h> 39 are support/xpthread_* wrappers that call
+  pthread, which is not held.
+Full rank list: kct/BLOCKERS_RANK_glibc_2.44.txt; sole-blocked list:
+kct/BLOCKERS_SOLE_glibc_2.44.txt.

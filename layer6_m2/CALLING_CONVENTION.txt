@@ -1,0 +1,75 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.0 | calling convention and program layout
+Status: written for step 6.0 under rulings A-20..A-25. This is the
+documentation A-23 requires: every global's address and every frame slot
+follows a printed rule. cc0 and M2 must both obey it.
+
+1. PIPELINE
+   compiler < prog.c | m0 | hex2 > prog
+   The compiler writes one M0 text: the macro table (macros.m0), the ELF
+   header, the runtime prelude (prelude.m0), the compiled functions, the
+   string literals. Every instruction it emits is a macro from macros.m0,
+   whose encodings are checked by the macro-table oracle.
+
+2. MEMORY LAYOUT (two segments, as Layers 2-5)
+   code segment  address 0x400000, read+execute. File offset 0. Its size
+                 in the header is the exact byte count of the program.
+   data segment  address 0x600000, read+write, zero-filled, no file bytes.
+                 Holds every global variable. Its memory size is the total
+                 size of the globals, rounded up to 8, at least 8.
+   stack         given by the kernel at start; grows down.
+   No heap. No malloc (Law 1): programs declare fixed global arrays.
+
+3. GLOBAL ADDRESSES (A-23: compiler-assigned, written as %numbers)
+   Globals get addresses in order of declaration, starting at 0x600000.
+   Each global starts at the next multiple of 8 (simple, wastes a little,
+   never misaligned). Size: char 1, short 2, int 4, long 8, pointer 8,
+   array = count x element size, struct = its laid-out size (section 6).
+   The address of a global is emitted as:  mov_rax_imm32 %<address>
+
+4. THE ELF HEADER THE COMPILER WRITES
+   Same fields as Layers 2-5. Two values are only known at the end: the
+   code size and the data size. The compiler writes them as %0000000000
+   (ten digits) placeholders and fills them in when it has finished, since
+   its whole output is held in memory anyway. Entry: $rt_start.
+   Check, for every compiled program: the code size in the header must
+   equal the size of the file hex2 writes (wc -c).
+
+5. CALLING CONVENTION (stack machine)
+   Caller:  evaluates arguments LEFT TO RIGHT, pushing each (push_rax);
+            call_rel32 @fn_<name>; then add_rsp_imm32 %<8 x argument count>.
+   Callee:  push_rbp; mov_rbp_rsp; sub_rsp_imm32 %<8 x local slots>
+            ... body ...
+            result in rax; mov_rsp_rbp; pop_rbp; ret
+   With N arguments, argument i (0 = first) is at [rbp + 16 + 8*(N-1-i)].
+   Local slot j (0 = first) is at [rbp - 8*(j+1)]. Every argument and
+   local scalar takes one 8-byte slot. Local arrays and structs take
+   enough 8-byte slots to hold them; their address is the lowest slot.
+   Return value: rax. No register is preserved across a call except rbp
+   and rsp; the stack machine keeps nothing live in registers anyway.
+   Entry: rt_start calls fn_main with no arguments and exits with its
+   return value as the exit code.
+
+6. VALUES
+   Every value is computed in rax at 64 bits. Loads widen by type:
+   char and unsigned char load_u8 (A-21: plain char is unsigned) | short
+   load_s16 | unsigned short load_u16 | int load_s32 | unsigned int
+   load_u32 | long, unsigned long, pointers load_64. Stores narrow:
+   store_8/16/32/64. Comparisons use signed set* for signed types and
+   unsigned set* (setb/setbe/seta/setae) for unsigned types and pointers.
+   Struct layout (for M2, not C0): members in order, each at the next
+   multiple of its own size (max 8); the struct's size rounded up to 8.
+
+7. NAMES (ruling A-27, 2026-11-18)
+   Functions:        fn_<name>
+   String literals:  str_<N>, numbered by the compiler from 1
+   Branch targets:   l_<N>, numbered by the compiler from 1 (compiler-made;
+                     A-27 names functions and strings; this prefix is the
+                     cutter's choice for the remaining compiler labels)
+   Globals:          no label (A-23: compiler-assigned %number addresses)
+   Builtins:         sys_read sys_write sys_open sys_close sys_exit; entry rt_start
+   Source convention for this build's C (M2.c and every C0 test program):
+   identifiers are lowercase letters, digits and '_', start with a letter,
+   at most 28 characters (fn_ + 28 = 31, hex2's limit). The compiler checks
+   this mechanically and stops with an error naming the identifier.
+   [Original text, before A-27: function names limited the same way;
+   compiler labels used one prefix "l_" for branches and strings.]

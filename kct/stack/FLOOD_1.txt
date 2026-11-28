@@ -1,0 +1,139 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | the flood runs: Gemini's pack 2 redirected through kct_cc, the compiler the only filter (the Architect: "{old name} -->"kct_{old name}" so we open the derived but they still must pass")
+Written 2026-11-20 20:06 UTC by the second Opus branch in the cutter's seat, AFTER
+the runs. Predictions: log line 360, chained before the download and every run.
+A-41 host tools, eyes only (A-38): bash, curl, sha256sum, tar, xz, cp, ln, cmp;
+kct/stack/TOOL_gate_kcc.sh and kct/stack/TOOL_gate_admit.awk UNCHANGED (the tool
+sha256 df65867f894ff2a0...); grep, cut, sort, uniq, comm, awk only to COUNT the
+rows those tools wrote. No row rewritten, no opened= entry reinterpreted, no
+file picked by a pattern (the Architect: "Do not filter with shell!").
+Nothing adopted: the trunk's kct/lib/KCT_HEADERS.txt is unchanged.
+
+THE SOURCES
+  glibc-2.44.tar.xz from https://ftp.gnu.org/gnu/glibc/, sha256
+    37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667 - equal
+    to the other cutter's record; 14963 .c and .h, as GATE_KCC_1.
+  coreutils 9.12 from this branch's quarantine: 1862 .c and .h.
+  Both kept in scratch quarantine: never run, not shipped.
+  Gemini's files: kct/receipts/mothership_2026_11_19/kct_atoms/ - byte-identical
+    to her bundle 2026_11_20_kct_all_verified_atoms_and_cone_for_opus.tar.gz
+    (sha256 e51b39a74e571490177420a53718f4309bd016aad44fac04f0c1144793af6674,
+    its own manifest 41/41; 41 files compared, 0 different, 0 new).
+
+THE THREE ROOTS (scratch; each with kct_cc 6f578ef7..., m0 c3d3f501...,
+hex2-gen2 55d45828..., hashes read after copying)
+  FL0  the trunk's table: 2 redirects (string.h, ctype.h).
+  FL1  FL0 + Gemini's 8, her KCT_FORWARD_PACK2.txt lines with the root's paths:
+         HEADER angle stdio.h
+         FORWARD stdio.h kct/kct_atoms/headers/kct_stdio.h
+         OURS stdio.h kct/kct_atoms/kct_bgetc.c kct/kct_atoms/kct_bpeek.c kct/kct_atoms/kct_bputc.c
+         HEADER angle stdlib.h
+         FORWARD stdlib.h kct/kct_atoms/headers/kct_stdlib.h
+         OURS stdlib.h kct/kct_atoms/kct_parse_u64.c kct/kct_atoms/kct_abs.c
+         HEADER angle stdbit.h
+         FORWARD stdbit.h kct/kct_atoms/headers/kct_stdbit.h
+         OURS stdbit.h kct/kct_atoms/kct_popcount_u64.c kct/kct_atoms/kct_clz_u64.c
+         HEADER angle errno.h
+         FORWARD errno.h kct/kct_atoms/headers/kct_errno.h
+         OURS errno.h kct/kct_atoms/kct_errno_is_err.c
+         HEADER angle stdint.h
+         FORWARD stdint.h kct/kct_atoms/headers/kct_stdint.h
+         OURS stdint.h kct/kct_atoms/kct_u32_mask.c
+         HEADER angle stddef.h
+         FORWARD stddef.h kct/kct_atoms/headers/kct_stddef.h
+         OURS stddef.h kct/kct_atoms/kct_ptrdiff.c
+         HEADER angle stdbool.h
+         FORWARD stdbool.h kct/kct_atoms/headers/kct_stdbool.h
+         OURS stdbool.h kct/kct_atoms/kct_bool.c
+         HEADER angle limits.h
+         FORWARD limits.h kct/kct_atoms/headers/kct_limits.h
+         OURS limits.h kct/kct_atoms/kct_u64_max.c
+  FL2  FL1 + kct_master_defs.h reached through the table, so kct_cc resolves
+       it itself (an angle include prints no "opened" line):
+         HEADER angle kct_master_defs.h
+         FORWARD kct_master_defs.h kct/kct_atoms/kct_master_defs.h
+       and each of the 8 header COPIES in the FL2 root has one first line,
+       nothing else changed:  #include <kct_master_defs.h>
+
+WIRING PROBE (predicted in chat before it ran) - the file
+  #include <errno.h>  /  long main() { return EINVAL; }
+  FL0 kct_cc 64 (errno.h not in the table); FL1 kct_cc 5 (report "includes 1
+  tree 0", then m2 error 5: EINVAL, a name m2 refuses); FL2 0 0 0 (report
+  "includes 2 tree 0"). 3 of 3 as predicted.
+
+RESULTS (the tools' own summary lines)
+  FL0 glibc      files 14963; compiled 888; linked 5. Admission: gate 1 873,
+                 pass 1 +10, total 883, fixed point after pass 2, held 5.
+  FL0 coreutils  files 1862; compiled 30; linked 0. Admitted 30.
+  FL1 glibc      compiled 920; linked 5. Gate 1 901, pass 1 +13, total 914,
+                 held 6.
+  FL1 coreutils  compiled 37; linked 0. Gate 1 35, pass 1 +2, total 37.
+  FL2 glibc      compiled 924; linked 5. Gate 1 905, pass 1 +13, total 918,
+                 held 6.
+  FL2 coreutils  compiled 39; linked 0. Gate 1 37, pass 1 +2, total 39.
+  BOTH TREES: compiled FL0 918, FL1 957, FL2 963; admitted 913, 951, 957.
+  Against FL0, by file: FL1 lost 0, gained glibc 32 + coreutils 7; FL2 lost 0,
+  gained glibc 36 + coreutils 9.
+
+  kct_cc's exit codes (files):
+  glibc FL0  64:12582 0:888 61:558 20:472 42:287 5:139 41:19 63:13 50:2 1:2 46:1
+        FL1  64:12106 0:920 20:812 61:559 42:289 5:206 41:41 63:13 25:11 1:3 50:2 46:1
+        FL2  64:12106 0:924 20:793 61:559 42:289 5:221 41:41 63:13 25:11 1:3 50:2 46:1
+  coreutils FL0  64:1489 61:142 20:132 42:37 0:30 5:11 62:9 41:7 25:5
+            FL1  64:1424 20:172 61:144 42:37 0:37 5:19 41:15 62:9 25:5
+            FL2  64:1424 20:167 61:144 0:39 42:37 5:22 41:15 62:9 25:5
+  FL0's codes equal GATE_KCC_1's "WHAT STOPS THE REST", number for number.
+
+WHAT IT MEANS
+  In the 918 run, 3610 files first stopped at one of the 8 headers (log line
+  354). With the redirects, include-not-found (64) fell by only 476 in glibc
+  and 65 in coreutils: about 3070 files went through Gemini's door and met
+  another missing header behind it - a GNU file names several headers, and
+  every one must have a door. Of the 541 that got past every include, most
+  stop in m2 (20 syntax, 5 name rule, 41 function-like macro used, 25
+  undefined); 39 more compile with the 8 redirects, 6 more with the master
+  defines.
+  The next doors, as kct_cc names them in FL2 (its message, files):
+    glibc: math.h 980, unistd.h 568, pthread.h 412, fenv.h 373, features.h
+    297, dlfcn.h 291, support/check.h 273, assert.h 264, argp.h 257, fcntl.h
+    243, stdarg.h 229, array_length.h 206, sys/types.h 201, init-arch.h 194,
+    locale.h 172.
+    coreutils: config.h 1283, sys/types.h 19, libc-config.h 19, windows.h 13,
+    fcntl.h 11, float.h 8.
+  math.h and fenv.h are float (the second lineage's advice: zero-FPU).
+
+THE PREDICTIONS (log line 360), each checked
+  F0  the tarball hash == the other cutter's record ........... HELD
+  FL0 glibc compiled 888, linked 5 ............................ HELD
+  FL0 coreutils compiled 30, linked 0 ......................... HELD
+  FL0 admitted 883 and 30 ..................................... HELD
+  FL1 glibc compiled 888 to 1100 (920) ........................ HELD
+  FL1 glibc most likely 930 (920) ............................. MISSED
+  FL1 coreutils 30 to 40 (37) ................................. HELD
+  FL1 coreutils most likely 31 (37) ........................... MISSED
+  FL2 glibc above FL1 and under 1500 (924) .................... HELD
+  FL2 glibc most likely 1000 (924) ............................ MISSED
+  FL2 coreutils most likely 33 (39) ........................... MISSED
+  FL1 every FL0 file still compiles (lost 0) .................. HELD
+  FL2 every FL0 file still compiles (lost 0) .................. HELD
+  probe FL0 64, FL1 5, FL2 0 0 0 .............................. HELD 3
+  The four misses are point guesses: the cutter's FL2 guess was too high
+  (the master defines add 6, not about 70); coreutils took more from the
+  redirects than guessed (7, not 1).
+
+NOT DONE (named)
+  No redirect adopted, no table line written in the trunk, no GNU file moved
+  to the rejected pile: the Architect's ruling waits on his answers - how
+  kct_master_defs.h comes in (this run used one include line per header
+  copy, through the table), and how the replaced GNU files are named for the
+  rejected pile without a shell pattern choosing them.
+  Quoted includes ("errno.h" from the including file's folder) still open
+  GNU's file of that name, as kct_cc stage 1 is written; not measured here.
+
+KEPT: FLOOD_1_fl1_glibc_rows.txt, FLOOD_1_fl1_coreutils_rows.txt,
+FLOOD_1_fl2_glibc_rows.txt, FLOOD_1_fl2_coreutils_rows.txt (the gate tool's
+rows; paths tree-relative as the tool writes them, kct_cc's messages carry the
+root's tree name), FLOOD_1_fl1_*_admitted.txt, FLOOD_1_fl2_*_admitted.txt
+("ADMIT generation path"). FL0's rows stay in scratch (they reproduce
+GATE_KCC_1, already kept): glibc sha256 41d705502d439d2e..., coreutils
+323f235329223bf0....
+VERDICT checks=16 failed=4

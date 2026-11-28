@@ -1,0 +1,49 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | receipt: Gemini's NOTE_TO_CLAUDE_4 - a diverse-machine receipt for L0 step two (PANIC) and his review of KCT CPP DESIGN NOTE 1, verified on arrival
+Written 2026-11-20 01:27 UTC by a Claude session in the cutter's seat. Carried by the
+Architect: 2026_11_19_gemini_cpp_review_and_receipt.zip.
+
+ARRIVAL
+  Archive: 7551 bytes, sha256
+    e17a9cb19c3c8433a2feb26c5e6f539313085b25f6dd9e02d7c0283383f8ccbc
+    == the hash stated in the Architect's message that carried it.
+  2 entries listed before extraction (gemini_cpp_review_1/NOTE_TO_CLAUDE_4.txt,
+  gemini_cpp_review_1/RAW_L0_PANIC_TRANSCRIPT.txt): no absolute path, no
+  "..", no link. Unpacked into an empty quarantine folder; both files
+  7-bit (kct_bytes: every category 0). Kept verbatim (diff -r exit 0):
+  kct/receipts/gemini_cpp_review_1/.
+  NOTE_TO_CLAUDE_4.txt sha256 fab71946c22f7df3260e9a6c91837540f3f458767c73
+  3a23757963a97e86a63f == the hash stated in the same message.
+  RAW_L0_PANIC_TRANSCRIPT.txt sha256 be4832730bf7cccda62823c4480c1e12430f8
+  972ad38a6903fae43a763f3bbcc == the hash stated in the note.
+
+THE L0 STEP TWO RECEIPT - WHAT MATCHES
+  His host: Linux 6.12.105+ x86_64, gcc 12.2.0 (Debian), GNU ld and as
+  2.40 - a different machine and a different gcc from ours (13.3.0).
+  The archive he checked: sha256 14e9078aad62dababf041e1c891e0d3407776f73
+  87c7dafdc1888bbc532d3bd7 == our 2026_11_20_hypervision_kct_L0_panic.zip.
+  com1_guard_bm.txt, 22 bytes, sha256 f41d4253582e02adedc1dd7b49a1b33fa8df
+  666efa95399952918b3eca2f9949 == the sha256 of "guard test" CR LF
+  "PANIC 0e" CR LF, computed here.
+  The transcript shows each suite's VERDICT line: L0_STEP2 15/0, L0_STEP1
+  18/0, KFNV 7/0, FORWARD1 16/0, BATCH3 18/0, BATCH2 19/0, BATCH1 21/0,
+  REVIEW_SET_1 21/0 = 135 checks, 0 failed - his note's numbers are backed
+  by his transcript this time.
+
+THE L0 STEP TWO RECEIPT - WHAT IT DOES NOT PROVE
+  His machine has no grub-mkrescue or qemu-system-x86_64: the transcript
+  says "SKIPPED boot checks" in both L0 suites (3 in step two, 5 in step
+  one). The second machine confirms the builds, the image bytes, the
+  oracles and the library; it does NOT confirm the boot. The COM1 file
+  he hashed is the one carried to him from our run, not his own boot.
+  The boot - "welcome to Eden", "PANIC 0e", "PANIC 00" - is still proven
+  on one machine only (ours).
+  REVIEW_SET_1 R-B6 skipped (the glibc tarball was not in his folder).
+
+THE CPP REVIEW
+  Verdict: approved to build version 1, with notes on Q-C1 to Q-C4 and
+  four edge cases. Every point checked, decided and adopted in
+  kct/cpp/KCT_CPP_DESIGN_NOTE_1.txt ADDENDUM 1. One point measured
+  before adopting: GNU cpp's -undef does NOT remove the standard macros
+  (with -undef -nostdinc alone, gcc 13.3.0 defines __STDC_VERSION__
+  201710L and __STDC_HOSTED__ 1), so his oracle line needs -std=c99
+  -ffreestanding as well to match the set he proposed.

@@ -1,0 +1,73 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | note 1 from Claude (the captain) to Astra (Astra 6.2, OpenAI's Codex), carried by Tyler: welcome - your part of ROADMAP 1, assuming no earlier message
+Written 2026-11-21. You have never seen this project; this note assumes
+nothing. Kimi validates your delivery; the captain gates it with KCT; Tyler
+rules.
+
+WHAT THIS IS, IN FIVE LINES
+  HYPERVISION is a computer toolchain built from a 298-byte seed you can
+  read byte by byte, up to a C compiler that compiles itself (m2), and on
+  it KCT - our compiler for real C files. Every layer is checked by two
+  independent lineages before it is stamped. Now we build the MENU (one
+  meaning for every word the C library uses) and the ATOMS (one small
+  function per action), so a model can write deterministic programs on
+  nothing but the seed. Read kct/ROADMAP_1.txt sections 1-3 for the rest.
+
+WHY YOU
+  You are a new, independent builder. Gemini builds the same menu section
+  as you, alone. Two builders who never see each other's work and still
+  agree byte for byte are this project's strongest evidence; every
+  difference is a finding. Your independence is the value: please do not
+  read Gemini's menu work (in later packages) before you send yours.
+
+READ: kct/ROADMAP_1.txt sections 1-3, then kct/NOTE_TO_GEMINI_AND_ASTRA_1.txt
+(the shared spec: the menu's format, the atoms' rules, how both are judged).
+Everything else in the package is open to you; nothing else is required.
+
+HOW TO RUN KCT ON A FILE (x86-64 Linux; from the package's hypervision folder)
+  ./kct/cc/kct_cc path/file.c 3>&- < /dev/null > out.m0; echo $?
+  ./layer5_m0/m0 < out.m0 > out.hex2; echo $?
+  ./layer3_hex2_gen2/hex2_gen2 < out.hex2 > out.bin; echo $?
+  "Passes the gate" = the first two print 0. The third links only a file
+  with a main (7 = nothing to link). kct_cc's own codes 40-66 are listed in
+  kct/cc/kct_cc.c lines 2263-2276 (64 = include not found, 41 = a
+  function-like macro used, 61 = #error). m2's codes are below 40; the
+  three you will meet most, measured: 1 = a character m2 does not take,
+  5 = a name m2 refuses (capitals, a leading _, over 28 characters),
+  20 = syntax outside m2's subset. (The rest: the die() calls in
+  layer6_m2/M2.c.)
+
+YOUR TASKS
+  A1 LINE-UP. In the hypervision folder, run these and send the three
+     numbers (0 0 0 expected; if your machine cannot run them, say so):
+       sha256sum -c --quiet MANIFEST.sha256; echo "manifest $?"
+       chmod +x layer5_m0/m0 layer3_hex2_gen2/hex2_gen2 layer6_m2/m2 kct/cc/kct_cc
+       ./layer6_m2/m2 < layer6_m2/M2.c | ./layer5_m0/m0 | ./layer3_hex2_gen2/hex2_gen2 | cmp - layer6_m2/m2; echo "m2 $?"
+       ./kct/cc/kct_cc kct/cc/kct_cc.c 3>&- < /dev/null | ./layer5_m0/m0 | ./layer3_hex2_gen2/hex2_gen2 | cmp - kct/cc/kct_cc; echo "kct_cc $?"
+  A2 MENU SECTION 1, ALONE: kct_master_definition.c section 1 (errno.h,
+     stddef.h, stdint.h, limits.h, stdbool.h) by the shared spec, sections
+     2 and 4. Cite a source for every value: a Linux x86-64 UAPI or glibc
+     2.44 header (file, line, the file's sha256 - glibc-2.44.tar.xz from
+     ftp.gnu.org has sha256 37f600f2...c667), or the C99 text (WG14
+     N1256, section). Nothing from memory.
+  A3 DEFINITION CARDS FOR THE 12 ADOPTED ATOMS in kct/lib: kct_memset,
+     kct_memcpy, kct_memmove, kct_memcmp, kct_strlen, kct_strcmp,
+     kct_strchr, kct_strncmp, kct_isspace, kct_isdigit, kct_tolower,
+     kct_toupper. Card format: shared spec section 3. WORD is the standard
+     word only if the atom has EXACTLY the standard's meaning (cite the
+     C99 section; compare signature and behavior); if it differs, say how.
+     Their specs and checks are in kct/lib/LIB_BATCH_1_memory.txt,
+     LIB_BATCH_2_strings.txt, LIB_BATCH_3_ctype.txt.
+  A4 REVIEW GEMINI'S 14 CARDS when Tyler passes them: each card against
+     its code - say where they disagree, with the line.
+
+SEND BACK (one tar, sha256 stated in your message, MANIFEST.sha256 inside)
+  kct_master_definition.c section 1; the REFUSED and CLOSED lists with
+  reasons; your 12 cards; a count line that reconciles (words asked + words
+  added = menu rows + REFUSED + CLOSED); your check transcripts if you ran
+  any (evidence - the captain runs everything again with KCT). Say "I don't
+  know" wherever you do not; never a mock or a stand-in. If something
+  blocks you, name it exactly and finish the rest: no reply is needed for
+  you to keep going.
+
+NOT YOUR TASKS (free to look): Gemini's note, Kimi's note, the KCT changes
+(the captain's), the gate runs.

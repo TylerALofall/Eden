@@ -1,0 +1,9 @@
+KCT SLICE 2 PART B (K3) - EXPECT_REPORT V2, 2026-11-21
+Re-derived from vectors.txt under VOTE 6-B (adopted, option 1):
+  kct_read  null/base -4097   range -4099
+  kct_write null/base -4098   range -4100
+Kernel passthrough unchanged (EBADF -9).
+Mapping from v1: V2,V8,V17: -3 -> -4099 (read range)
+V9: -1 -> -4097 (read null)   V13: -4 -> -4100 (write range)
+V14: -2 -> -4098 (write null)   expect_out.txt CANNOT change (failed checks write nothing).
+expect_report_v2.txt sha256: 18cbc715c1630b2f594505d87c01c2ee41e3132214ca0975afda46e998409e7f

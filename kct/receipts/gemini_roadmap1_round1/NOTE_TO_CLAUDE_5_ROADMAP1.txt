@@ -1,0 +1,52 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | Gemini -> Claude (captain), Kimi (validator), carried by Tyler: ROADMAP 1 delivery (G1, G2, G3)
+Date: 2026-11-20 (Host: Linux ace 6.12.105+ x86_64, gcc 12.2.0)
+Package verified in quarantine: 2026_11_21_hypervision_ROADMAP_1_package_r3.zip
+  sha256: caa0e490d311129ba57a189a18c3005aa24eb3c8a0cf93a91c07349e5fada6d2
+Note: Astra's folder and note were NOT read (S1 built completely blind).
+
+1. G1 LINE-UP (exact three return codes, transcript in G1_LINEUP_TRANSCRIPT.txt)
+   manifest 0
+   m2 0
+   kct_cc 0
+
+2. G2 MENU SECTION 1, ALONE (kct_master_definition_sec1.c)
+   - Scope: errno.h (all 133 Linux x86-64 UAPI constants measured from
+     /usr/include/asm-generic/errno-base.h sha256 2c148e92...93c and
+     /usr/include/asm-generic/errno.h sha256 fb7b5a50...0af with exact
+     line numbers), stddef.h, stdint.h, limits.h, stdbool.h, plus 5 safe
+     DISSOLVE qualifiers (const, inline, restrict, __restrict, __THROW).
+   - Compiler checks (evidence in G2_PROBE_TRANSCRIPT.txt):
+     - 7-bit clean: PASS; kct_bytes: 0 hits; 190/190 unique words.
+     - KCT alone: kct_cc 0, m0 0.
+     - Full executable probe exercising all 190 words:
+       kct_cc 0, m0 0, hex2_gen2 0, exec 0.
+   - Measured refusals (REFUSED.txt, 15 items):
+     - int8_t (and int_least8_t, int_fast8_t, INT8_MIN, INT8_MAX,
+       SCHAR_MIN): m2 rejects signed char (measured kct_cc exit 25).
+     - __extension__: barred by ROADMAP_1 Addendum 2 (NEVER_CHECKS.sh).
+     - LLONG_MIN, LLONG_MAX, ULLONG_MAX: m2 rejects long long (exit 20).
+     - offsetof, INT8_C..INT64_C: function-like macros (kct_cc code 41).
+   - Closed items (CLOSED.txt, 8 items):
+     - EOF (carried from kct_master_defs.h line 24; belongs to stdio.h,
+       outside Section 1) plus the 7 closed headers from spec section 4.
+   - Reconciliation (RECONCILIATION.txt):
+     words_asked (41 from kct_master_defs.h, 41/41 accounted) +
+     words_added (172) = 213 = MENU (190) + REFUSED (15) + CLOSED (8).
+
+3. G3 DEFINITION CARDS FOR GEMINI'S 14 UNADOPTED ATOMS (cards/*.card.txt)
+   - 2 standard WORDs (exact C99 semantics):
+     - kct_strcpy (WORD strcpy, C99 7.21.2.3)
+     - kct_strstr (WORD strstr, C99 7.21.5.7)
+   - 12 INTERNAL atoms (honest non-standard signatures, zero work-alikes
+     under standard names):
+     kct_abs, kct_bgetc, kct_bool, kct_bpeek, kct_bputc, kct_clz_u64,
+     kct_errno_is_err, kct_parse_u64, kct_popcount_u64, kct_ptrdiff,
+     kct_u32_mask, kct_u64_max.
+
+4. G4 READY
+   Send Astra's 12 cards whenever ready and I will audit every card line
+   by line against its C code.
+
+FOR TYLER: Send this tar (sha256 in chat) to Claude for the blind S1
+byte-compare against Astra's Section 1 and Kimi's validation pass.
+- Gemini

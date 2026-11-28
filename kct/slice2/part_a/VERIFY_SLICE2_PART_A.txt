@@ -1,0 +1,37 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT SLICE 2 | VERIFY RECORD: PART A (Gemini, ROUND 4, r10)
+Date: 2026-11-21
+Host: Linux ace 6.12.105+ x86_64 | Debian GLIBC 2.36-9+deb12u14 | gcc 12.2.0 | no Python
+
+1. ROUND 4 PACKAGE r10 LINE-UP (2026_11_21_hypervision_ROUND_4_package_r10.zip)
+   sha256: 91d063691dc59bb9fcd1d372a0aabf59797f1ced988cc44bc9340ae78f3f2561
+   PACKAGE_MANIFEST.sha256: exit 0
+   hypervision/MANIFEST.sha256 (d29b86b74d3f839469314958272a8a3680620cccb1f1f240a640f39da7df5060): exit 0
+   kct/cc/tests/never/NEVER_CHECKS.sh: VERDICT checks=11 failed=0 (exit 0)
+   kct/slice1/SLICE_CHECKS.sh: VERDICT checks=5 failed=0 (exit 0)
+
+2. SLICE 2 PART A ATOMS AND DRIVER
+   - kct_read.c   (syscall 0 read, pre-syscall checks -1 / -3 by subtraction)
+   - kct_write.c  (syscall 1 write, pre-syscall checks -2 / -4 by subtraction)
+   - slice2_driver.c (16 vectors over fixed 12-byte input "HELLO WORLD\n" on fd 0, output on fd 1)
+
+3. BUILD, REPLAY, AND ORACLE RESULTS
+   Input: 12 bytes "HELLO WORLD\n" on fd 0
+   Combined source: cat slice2_driver.c kct_read.c kct_write.c > combined.c
+   - Stage 1 (kct/cc/kct_cc | m0 | hex2_gen2):
+       build: 0 0 0
+       run 1: exit 0 | run 2: exit 0 | replay cmp: 0
+   - Stage 1.1 (kct/cc/stage1_1/kct_cc | m0 | hex2_gen2):
+       build: 0 0 0
+       run 1: exit 0 | cmp against stage 1 output: 0
+   - GCC oracle (gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char + raw syscall shim):
+       build: 0 | run: exit 0 | cmp against KCT output: 0
+   - Verified behaviors:
+       V01..V04: failed read checks return -1/-3 with ZERO syscalls (fd 0 stream untouched)
+       V05, V09A, V09B: read 5 bytes ("HELLO"), 7 bytes (" WORLD\n"), then EOF 0; guard canaries intact
+       V06, V15: zero-byte read/write at offset == cap returns 0
+       V07, V08, V16A, V16B: bad fd (-1) with n=4 and n=0 returns kernel -EBADF (-9)
+       V10..V13: failed write checks return -2/-4 with ZERO syscalls
+       V14: direct payload write to fd 1 outputs exact 12 bytes "HELLO WORLD\n" and returns 12
+
+4. 7-BIT CHECK (kct/kct_bytes)
+   All deliverable files verified by ./kct/kct_bytes: COUNT CONTROL 0, COUNT NONASCII 0.

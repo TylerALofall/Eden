@@ -1,0 +1,4 @@
+pass tried admitted_new admitted_total doors_new table_bytes
+0 1862 41 41 0 2499
+STOP pass 0: no new door - the next pass could only repeat this one
+admitted 41 (gnu_atom 39, molecule 2) of 1862; doors added 0; passes 1

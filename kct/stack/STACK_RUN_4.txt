@@ -1,0 +1,127 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | stack run 4: run 3 again with Gemini's forward pack 2 (8 forward headers) in the header table, under the Architect's generation rule and unlimited
+Written 2026-11-20 01:24 UTC by a Claude session in the cutter's seat, AFTER
+the run. The plan and both guesses below are copied from the log line
+PREDICT 2026-11-20 01:13 UTC, which was chained before any run.
+
+WHAT WAS ADDED: Gemini's forward pack 2 (the Architect's upload
+2026_11_19_gemini_kct_forward_pack2.zip, sha256 13d351fb31f0991337967790
+affe109e8fb5e8ad74806ec082a68eaa084373c2 - no hash was stated with it, so
+there was nothing to compare against). 8 forward headers kct_errno.h kct_limits.h
+kct_stdbit.h kct_stdbool.h kct_stddef.h kct_stdint.h kct_stdio.h
+kct_stdlib.h, and the 12 atoms they name. The pack stays in quarantine and
+is NOT adopted into kct/lib: this run is a measurement. Its table lines,
+turned into our form, were appended to kct/lib/KCT_HEADERS.txt for this
+run only: kct/stack/STACK_RUN_4_header_table.txt (35 lines: 10 HEADER, 10
+FORWARD, 10 OURS); the files were read from a copy root (kct/lib plus the
+pack's kct_atoms/).
+
+THE TOOL: kct/stack/TOOL_stack_run4.sh = TOOL_stack_run3.sh with the header
+table and the root of its files as arguments (diff checked before run 4).
+
+THE GUESSES (as logged, 01:13 UTC)
+  The Architect, his words (chat): 1000+.
+  The cutter: at most 5 new files beyond run 3's 247, most likely 0 -
+  because the files behind those headers use the types and macros
+  (size_t, uint64_t, NULL, EINVAL), which the forward headers do not
+  supply.
+
+ATTEMPT 1 WAS INVALID (CORRECTION logged 01:16 UTC): the cutter's
+conversion of the pack's table took the wrong field, so all 8 FORWARD
+lines had no path. The run's own check printed "8 missing" and the run
+went on anyway. Fixed: the right field; the run now stops if any table
+file is missing or any FORWARD line has no path. Its count of error lines
+now also catches "Is a directory" and any "error". Rerun from scratch:
+table 10/10/10, 0 missing, 0 empty paths, 0 error lines, 151 s.
+
+RESULTS (rerun, 2026-11-20 01:19 UTC)
+  glibc, under the Architect's rule (limit 1):
+    pass 0 - 498 guarded files with no include line, 16 generation 0
+             (as run 3);
+    pass 1 - 492 candidates (run 3: 73), 11 admitted (run 3: 10);
+    pass 2 - 483 candidates, 0 admitted, 22 held (generation 2).
+    Accepted: 258 = 10 forward (virtual) + 221 seed + 16 guard gen 0 + 11
+    derived. Real GNU files: 248 (run 3: 247). Run 3's files: none lost.
+    The 8 forward headers themselves: counted, generation 0 (forward
+    entries 2 -> 10).
+    New GNU file: stdlib/sys/errno.h, generation 1 (its one line is
+    "#include <errno.h>"; it leans on KCTFWD/errno.h).
+  glibc, unlimited: 260; real GNU 250 (run 3: 248); new: stdlib/sys/
+    errno.h (gen 1) and include/sys/errno.h (gen 2, one line
+    "#include <stdlib/sys/errno.h>").
+  coreutils: 0 GNU files, both modes (10 = the forward entries only).
+  Self-checks: 0 accepted paths naming our own files, 0 duplicates.
+
+  AGAINST THE GUESSES
+  The Architect's 1000+: 248 real files under his rule, 250 without it.
+  The cutter's number (at most 5, most likely 0): 1 - inside the bound.
+  The cutter's REASON was mostly WRONG (measured below): types and macros
+  stop only 80 of the 405 failing builds; most stop at C that m2 does not
+  take.
+
+WHAT THE 8 HEADERS DID (measured): the bridge works. 419 more glibc files
+now have every include line resolved and reach m2 (pass-1 candidates 73
+-> 492). Of their 420 variant-B builds (one file had two choices): 1
+built through hex2 (stdlib/sys/errno.h); 14 passed m2 and m0 and stopped
+in hex2 (11 code 7: a call to a label nobody defines; 3 code 6: a label
+defined twice); 405 stopped in m2.
+
+WHERE m2 FIRST STOPPED in those 405 (kct/stack/STACK_RUN_4_why_419.txt).
+Each build was replayed with blank() copied verbatim from the tool, and
+m2's message "error N at byte B" was read. The replay matched the
+recorded m2 exit code in 420 of 420 builds. FIRST stop only: a file that
+stops at "static" may hold # lines further down.
+  163  a C word m2 does not take: static 84, extern 44, typedef 13,
+       const 13, double 4, volatile 2, enum 2, union 1
+   64  a # line left in the text (the macro wall - kct_cpp's job)
+   61  a function name in parentheses, "unsigned char (stdc_bit_ceil_uc)
+       (...)" - glibc writes the name that way so a macro of the same
+       name is not expanded (all 61 checked: '(' before, "stdc_...)"
+       after)
+   54  m2's name rule, error 5: a name that starts with '_' or holds a
+       capital letter (layer6_m2/M2.c: die(5) in the identifier lexer)
+   16  a type name nobody defines: size_t 8, uint32_t 3, int64_t 2,
+       uint64_t 1, ptrdiff_t 1, int32_t 1
+   14  an array parameter, "char *argv[]"
+   33  other (listed in the file; error 20 at a newline after a type such
+       as div_t, error 25 at ')' in 3)
+  405
+
+WHAT IT MEANS
+  The forward headers bridge the include lines - they did that for 419
+  files. What stops those files is not the bridge. It is, first, m2's own
+  subset (static, extern, typedef, const; names with '_' or capitals;
+  "(name)"; "[]" parameters): 292 of 405. Only after that come macros (64)
+  and types (16). kct_cpp v1 alone will not open these 419; the next wall
+  is a decision about m2's subset, the Architect's language - brought to
+  him, not decided here.
+
+ADDENDUM 1 (2026-11-20 01:25 UTC, the Architect's question in chat: "somethings wrong how
+you're converting the new name to fill the place when a file says #include
+are you still blocking the #?")
+  a. HOW AN INCLUDE LINE IS CONVERTED (unchanged since run 2): the line
+     "#include <stdio.h>" becomes an empty line, so every other line keeps
+     its number; the text of our bridge for stdio.h (the OURS files, then
+     the FORWARD header kct_stdio.h) is joined IN FRONT of the file. Not
+     "#include <kct_stdio.h>" in its place: that would still be a # line,
+     and m2 takes no # line.
+  b. SHOWN on one real file, stdio-common/bug2.c (11 lines; line 1 is
+     "#include <stdio.h>"; it calls puts and printf): the text fed to m2
+     is 108 lines - Gemini's 3 stdio atoms and kct_stdio.h (lines 1-97),
+     the empty line where the include was (98), the file (99-108); 0 #
+     lines left. m2 exit 0, m0 exit 0, hex2 exit 7: the calls fn_printf
+     and fn_puts reach labels nobody defines. The bridge works; the
+     stdio pack supplies kct_bgetc, kct_bpeek, kct_bputc (getc, ungetc
+     and putc work-alikes), not puts or printf, and no table line maps
+     puts or printf to a kct_ name.
+  c. YES, the # is still a stop - every # line that is not an include or
+     a strict guard: #define, #if, #ifdef, #else, #endif, #undef, #error,
+     #pragma, #line. m2 takes none of them, by design. That is the 64
+     "a # line left" first stops, and it is kct_cpp's job.
+  d. The near misses (kct/stack/STACK_RUN_4_wanted_names.txt): the 15
+     files that passed m2 and m0, rebuilt as variant A, call these names
+     nobody defines - main 12 (variant B supplies it), puts 8, printf 7,
+     sscanf 1, abort 1, fun2 1. PREDICTION, not measured: kct_puts and
+     kct_printf in the table would open 12 more files (the 14 hex2 stops
+     less scanf9.c and tst-gcs-mod1.c). printf takes a variable number of
+     arguments, and m2's subset has no "..." - a design question, brought
+     to the Architect, not decided here.

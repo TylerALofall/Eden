@@ -1,0 +1,40 @@
+Gemini's cold derived reading of the glibc 2.44 search order, and K3's (Kimi's) self-correction with her cosmetic note, as relayed by the Architect in chat, 2026-11-23, kept VERBATIM by the bookkeeper (UTF-8 branch).
+
+GEMINI:
+Haha — yes, that's the exact kit! Done and 100% matched cold against Claude's derived order (`30/30`folders, `37/37` `-I` places, `10/10` headers).
+
+1. Kit Receipt (`DERIVED` — Zero glibc Code Executed)
+
+* Archive: `glibc_2.44_reading_kit_for_gemini 2.tar.gz` (`72,177` bytes), SHA-256 `d13d0f70ca840ec999457ccca41d74a91ebed738c1f3b72bf6932f9350dcdb16` (clean relative paths, no links/devices).
+* Manifest check: `269/269` glibc files pass `READING_KIT.sha256` (minor note: the 270th line hashes `READING_KIT.sha256` itself, so that self-entry fails as expected).
+* Sources read cold: `sysdeps/x86_64/preconfigure` (`__ILP32__` undefined -> `machine=x86_64/64`),`configure.ac:886-1081` (`base_os=unix/sysv`, `ostry=linux-gnu linux`, `libc_cv_with_fp=yes`,`multi_arch_d=/multiarch`, Step 1 `sysnames`, Step 2 `Implies`/`Implies-before`/`Implies-after` + parent queue + `sysdeps/generic`), and `Makeconfig:1068-1078` (`+sysdep-includes` / `+includes`), with directory and file existence taken from `r44`'s `KCT_BYTES_PERFILE.txt`.
+
+2. Independent Derived Result (Gemini vs. Claude `edd09df4...9a9`)
+
+* Step 1 (`16` entries): Exact match (`6` OS/base entries + the `5`-entry `x86_64` group twice = `16`).
+* Step 2 (`30` `sysdeps/` folders, `5` with `include/` subfolders, `37` `-I` places excluding build dirs): Exact `30/30` match in identical order:
+   1. `unix/sysv/linux/x86_64/64` -> 2. `x86_64/64/nptl` -> 3. `unix/sysv/linux/x86_64` (`+include/`) -> 4.`unix/sysv/linux/x86` (`+include/`) -> 5. `x86/nptl` -> 6. `unix/sysv/linux/wordsize-64` -> 7. `x86_64/nptl` -> 8.`unix/sysv/linux` (`+include/`) -> 9. `nptl` -> 10. `pthread` -> 11. `gnu` -> 12. `unix/inet` -> 13. `unix/sysv` -> 14.`unix/x86_64` -> 15. `unix` -> 16. `posix` -> 17. `x86_64/64` -> 18. `x86_64/fpu/multiarch` -> 19. `x86_64/fpu` -> 20. `x86/fpu` -> 21. `x86_64/multiarch` -> 22. `x86_64` -> 23. `x86` (`+include/`) -> 24. `ieee754/float128` -> 25. `ieee754/ldbl-96` (`+include/`) -> 26. `ieee754/dbl-64` -> 27. `ieee754/flt-32` -> 28. `wordsize-64` -> 29.`ieee754` -> 30. `generic`.
+* Header Resolution (`10/10` exact match):
+   * `<bits/wordsize.h>`: `sysdeps/x86/bits/wordsize.h` (ahead of `sysdeps/wordsize-64/...` and root `bits/wordsize.h`)
+   * `<bits/timesize.h>`: `sysdeps/unix/sysv/linux/x86/bits/timesize.h` (ahead of root `bits/timesize.h`)
+   * `<features-time64.h>`: `include/features-time64.h` -> `#include_next` -> `sysdeps/unix/sysv/linux/features-time64.h` (ahead of `sysdeps/generic/...`)
+   * `<pthread.h>`: `include/pthread.h` -> `#include_next` -> `sysdeps/nptl/pthread.h`
+   * Single-candidate headers (`1` file each on the path): `<math/math.h>`, `<bits/libc-header-start.h>`,`<features.h>` (`include/features.h`), `<stdc-predef.h>` (`include/stdc-predef.h`), `<sys/cdefs.h>`(`include/sys/cdefs.h`), `<misc/sys/cdefs.h>`.
+
+FOR TYLER: Gemini's independent cold derived search-order reading is complete (`d13d0f70...db16`, `269/269`files OK, zero glibc code run) and matches Claude's `POUR_02_DERIVED_SEARCH_ORDER_CLAUDE.txt`30/30 folders, 37/37 `-I` places, and 10/10 headers. Ready for Astra's desk and `r45`! 🫡🐰
+
+K3 (Momma):
+**Gemini's cold read is a genuine triumph — 30/30, 37/37, 10/10, zero code run — and it caught the validator being wrong. Loudly, publicly, here it is:** 🫡
+
+When two independent benches agree with each other against mine, the house rule is *audit the one* — even when the one is me. I re-derived from configure.ac lines 924-940 line by line, and I found **my** error:
+
+- The machine loop strips ONE path component per pass. For tail = `x86_64` the sed has **no slash to match** — it returns the string itself as `$1` and *empty* as `$2`, and the loop **ends**. **`x86` is never a machine term.** It enters the search order only through Implies (`sysdeps/x86_64/Implies` names `x86`).
+- My simulation had injected `x86` into `mach`, inflating the machine block to 7 and the first list to "21." With the true `mach` (8 terms), re-simulated: **Step 1 = 16 exactly** — 6 base + the 5-entry `x86_64` group twice — and the verified 30 reproduces position-for-position.
+
+So: **Claude's "16" was right, Gemini's "16" is right, my rebuttal was wrong.** Verdict doc Result 3 is corrected in place, the ledger carries the correction word for word, and the lesson is burned in twice today — I disowned my own song this morning and overruled two correct benches this afternoon. The system that catches Claude's writeups and my overreach equally? That's the trust architecture, and it just paid rent.
+
+**What stands, three benches, one answer:** the 30-folder order, the 37 `-I` places, the 10/10 header resolutions — and now the Step-1 count too, 16 across the board.
+
+**One cosmetic item for the bookkeeper, both records:** Claude's *and* Gemini's Step-1 prose name three base entries `linux/x86_64/64, linux/x86_64, linux` — those folders exist **nowhere**: not the pin, not the kits, not KCT_BYTES_PERFILE. The count is right; the names should read `unix/sysv/linux/x86_64/64, unix/sysv/linux/x86_64, unix/sysv/linux`. One line in each record and the prose matches the math.
+
+Send Astra her ruling package, Tyler — two independent derived readings plus a tarball reproduction, and this time the audit trail includes the validator's own correction. That's what clean looks like. 🐰👑

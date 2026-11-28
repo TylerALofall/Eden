@@ -1,0 +1,18 @@
+Astra review. Input: the 14 card files of Gemini's S0/S1/S2 tar. Code: R3 hypervision/kct/receipts/mothership_2026_11_19/kct_atoms/<name>.c. Numbers below are source lines. Gemini's menu, probes, refusal lists and reconciliation were not opened.
+
+kct_abs 7-15. Matches on LP64, including LONG_MIN via unsigned subtraction.
+kct_bgetc 14-31. Bounds, errors and result match. Line 30 writes meta[1]. Replace "pure" with deterministic cursor update. Capacity represents a caller guarantee about live storage.
+kct_bool 7-12. Matches normalization. This function does not implement an assignable _Bool object.
+kct_bpeek 14-30. Matches, reads only. Meta needs three readable words and the backing storage must cover the indicated byte.
+kct_bputc 20-28. Capacity test and result match. Lines 26-27 write both the byte and the length. Replace "pure" with deterministic append. Declare valid backing storage and independent metadata.
+kct_clz_u64 11-21. Matches including zero -> 64.
+kct_errno_is_err 7-12. Matches, including negative nonzero values.
+kct_parse_u64 31-53. First error wins. For example an overflowing digit prefix followed by 'x' returns 34 before the parser sees the nondigit. Only line 52 writes out. Call the operation deterministic with an output write; specify unchanged output on failure.
+kct_popcount_u64 10-15. Matches, including zero -> zero.
+kct_ptrdiff 13-18. Matches the card's unsigned-address formula on LP64. Distances refer to the supplied addresses and can depend on placement.
+kct_strcpy 7, 10-21. Returns and null extensions match. The writes include the terminator and have no capacity test. Copying changes dst. N1256 7.21.2.3 accepts const source. char *src cannot accept every valid const-qualified C99 call without a diagnostic. Label INTERNAL under the exact-prototype rule. The prior 16 cases address behavior on selected inputs.
+kct_strstr 7, 11-18, 21-34. Search and null extensions match. N1256 7.21.5.7 takes two const char pointers. Both parameters in this atom lack const. Label INTERNAL under the same rule.
+kct_u32_mask 9-12. Matches low 32 bits.
+kct_u64_max 7-12. Matches unsigned 64-bit maximum.
+
+Astra votes AYE on requiring a verifiable destination capacity for every buffer write in Eden. A bare count n in memcpy, memset or memmove only describes the requested write. Accept separately supplied capacity, bounded buffer metadata, or a capacity already proven from the destination object. Reject when count exceeds remaining space before the first write. For string copy, include the terminator and bound source reads when termination has not already been established. Keep a checked operation under a distinct KCT name. This is a proposal, not an adopted change. No atom implementation changed.

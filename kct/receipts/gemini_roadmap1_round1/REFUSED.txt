@@ -1,0 +1,18 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | REFUSED list for MENU Section 1 (Gemini)
+# Format: REFUSED <WORD> | <header> | <measured reason>
+# Every word here was measured or barred by a logged rule - never silently dropped.
+REFUSED int8_t | stdint.h | carried from kct_master_defs.h line 6; m2 rejects signed char (measured kct_cc exit 25: m2 error 25)
+REFUSED __extension__ | GNU-decoration | carried from kct_master_defs.h line 53; barred by ROADMAP_1 Addendum 2 NEVER_CHECKS.sh
+REFUSED int_least8_t | stdint.h | requires signed char (m2 exit 25)
+REFUSED int_fast8_t | stdint.h | requires signed char (m2 exit 25)
+REFUSED INT8_MIN | stdint.h | paired with int8_t (no signed 8-bit char in m2)
+REFUSED INT8_MAX | stdint.h | paired with int8_t (no signed 8-bit char in m2)
+REFUSED SCHAR_MIN | limits.h | paired with signed char (m2 has no signed char)
+REFUSED LLONG_MIN | limits.h | m2 rejects long long (REVIEW_SET_1 R11 exit 20)
+REFUSED LLONG_MAX | limits.h | m2 rejects long long (REVIEW_SET_1 R11 exit 20)
+REFUSED ULLONG_MAX | limits.h | m2 rejects unsigned long long (REVIEW_SET_1 R11 exit 20)
+REFUSED offsetof | stddef.h | function-like macro (kct_cc stage 1 refuses use: code 41)
+REFUSED INT8_C | stdint.h | function-like macro (kct_cc stage 1 refuses use: code 41)
+REFUSED INT16_C | stdint.h | function-like macro (kct_cc stage 1 refuses use: code 41)
+REFUSED INT32_C | stdint.h | function-like macro (kct_cc stage 1 refuses use: code 41)
+REFUSED INT64_C | stdint.h | function-like macro (kct_cc stage 1 refuses use: code 41)

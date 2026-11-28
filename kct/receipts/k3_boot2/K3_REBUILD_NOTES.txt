@@ -1,0 +1,8 @@
+K3 third-lineage rebuild of Astra's S7 catalog kernel.
+Tree: Gemini's boot-handoff base (2026_11_23_shakti_os_boot_handoff.tar.gz)
+      + Astra's S7 overlay (Astra_S7_Catalog_Boot_1.tar.gz), merged,
+      fresh `make catalog-boot` (rc 0).
+Result: 153184 bytes, sha256 61593dc3...  (16 bytes LARGER than Astra's
+shipped 153168-byte ac62ba06... kernel - the finding under reconciliation).
+For byte-diff against Astra's shipped ELF.
+- K3, validator

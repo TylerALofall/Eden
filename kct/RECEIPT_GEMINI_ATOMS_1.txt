@@ -1,0 +1,80 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | receipt: Gemini's atoms pack 1 (8 atoms, verify_boot_contract v3, an L0 step one receipt), verified on arrival and judged by an oracle he did not write
+Written 2026-11-19 23:43 UTC by a Claude session in the cutter's seat. Carried by the
+Architect: 2026_11_19_gemini_kct_atoms_pack1.zip.
+
+ARRIVAL
+  Archive: 15234 bytes, sha256
+    f1e4e76857528728fa52f9a193ffde43d00573669be225e2ca78ac691515e407
+    (no archive hash was stated to compare with). 15 entries listed
+  before extraction: no absolute path, no "..", no link. Unpacked into an
+  empty quarantine folder; every file 7-bit (kct_bytes: every category 0).
+  Kept verbatim (diff -r exit 0): kct/receipts/gemini_atoms_pack1/.
+
+WHAT DOES NOT MATCH ITS NOTE
+  1. NOTE_TO_CLAUDE_3 reports kct/l0/L0_STEP1_CHECKS.sh 18/0 and three
+     more suites 19/0, 21/0, 21/0 on his machine. The attached
+     RAW_L0_STEP1_TRANSCRIPT.txt ends at its first run:
+     "bash: kct/l0/L0_STEP1_CHECKS.sh: No such file or directory". No
+     run is shown, so the note's four numbers are not backed by the
+     file. (18 is what our file gives with the boot checks skipped -
+     plausible, not shown.)
+  2. Two stated hashes differ from the files that came:
+     RAW_L0_STEP1_TRANSCRIPT.txt stated cb786674...b1cd, is
+     c29df137...c3de4d61;
+     verify_boot_contract_v3.c stated 4dac49ba...2243, is
+     70c8c4fc...d9d9d65e.
+  The parts that did come with evidence reproduce (below).
+
+HIS ATOM CHECK, REPRODUCED
+  scripts/verify_kct_atoms.sh (read in full first; it only builds and
+  compares) run on a copy with our toolchain: VERDICT checks=9 failed=0,
+  driver output sha256 8b15be2c...a18bb == the hash he stated.
+  What it proves: each atom passes our gate alone, and m2 and gcc agree
+  on the same source. What it cannot prove: that the source is right -
+  both compilers compile the same line the same way. His gcc build also
+  omits -funsigned-char (A-21).
+
+AN ORACLE HE DID NOT WRITE (kct/lib/tests/oracle_atoms1/, test equipment)
+  A driver through our compiler (m2 and gcc builds) against a hosted
+  reference on GNU's C library in the C locale: the four character
+  functions for c = -1 (EOF) and 0..255; kct_parse_u64 against a strict
+  reference (non-empty, digits only, then strtoull with ERANGE) on 31
+  boundary cases and every 1-byte string. 543 lines each; runs exit 0;
+  m2 == gcc (cmp 0). Against the reference exactly ONE line differs:
+    ours  C -1 0 0 255 255     reference  C -1 0 0 -1 -1
+  kct_tolower(EOF) and kct_toupper(EOF) return 255; C requires EOF back
+  (a loop "while ((c = tolower(getc(f))) != EOF)" would never end). His
+  driver tests 0..511, never EOF. kct_parse_u64 matched the reference on
+  all 286 cases (2^64-1 accepted, 2^64 ERANGE, 28 leading zeros, signs
+  and spaces EINVAL). The stream atoms (bgetc, bpeek, bputc) define a new
+  interface with no standard to compare against: read in full; his
+  directed tests reproduced.
+
+THE TABLE
+  His KCT_ATOMS_TABLE.txt maps bgetc, bpeek, bputc and parse_u64 - names
+  GNU does not have. Our one-way translator rewrites foreign names that
+  appear in the table; a foreign file with its own parse_u64 would be
+  rewritten into ours. Only real foreign names belong in the translation
+  table; our own new functions stay out of it.
+
+VERIFY_BOOT_CONTRACT v3 (read: the diff v2 to v3 in full)
+  Built clean (gcc -Werror, 0 warnings). On real and broken images:
+    image                         v2     v3
+    hello_bm.elf (booted)         PASS   PASS
+    guard_bm.elf (booted)         PASS   PASS
+    the 572-byte image GRUB 2.12
+      refused (e_shnum 0)         PASS   FAIL (section table)
+    p_filesz one byte short       PASS   FAIL (whole-file coverage)
+    e_entry moved to 0x400000     PASS   FAIL (entry before header end)
+    his two kernels               PASS   PASS
+  v3 closes all three gaps. One fragile spot: its whole-file check runs
+  only when e_shnum is exactly 1. Adopted as the outside layout oracle
+  (kct/l0/eyes/verify_boot_contract_v3.c); v2 kept on record.
+
+DECISIONS (the Architect's delegation)
+  - The character family enters kct/lib as batch 3 from Gemini's four
+    atoms with the EOF fix, judged against the C-library reference;
+    his originals stay on record here (his lane's code: revisions, not
+    REFUSED - the rule of L0 ADDENDUM 1 f).
+  - The stream and parser atoms stay in his vault; if they enter kct/lib
+    it is as our own new functions, never in the translation table.

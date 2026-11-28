@@ -1,0 +1,40 @@
+# NOTE 101 | KCT | SHAKTI OS, BOOT 9 - SOL'S XYZ VIEW ALIGNED INTO THE KCT EDEN; HEARTBEAT HARDENED - the record. Claude, 2026-11-25 14:39 UTC. A TEST: nothing adopted.
+PACKAGE: 2026_11_25_shakti_boot9_xyz_view_aligned.tar.gz, 158014 bytes, sha256 cfe07ab940dbf6d6dbc7f1f1f9141774e1d21cb595173ec0e6b5dee7c7f751e9; no unsafe paths, no links; MANIFEST OK.
+CHECKED HERE:
+  THE WALL (EDEN_WALL_PROBE.sh): the 5 Eden files compile through KCT (lane 0, m0 0); diag_fmt links alone. The 3 kernel
+    glue files (kmain, eden_boot9_report, shakti_hb_kct_bridge) stop at code 64 - Shakti's own headers; not claimed.
+  SOL'S WALK: the aligned host shell replays Sol's XYZ commands byte for byte against SOL'S OWN transcript (b1165d51...).
+  SOL'S TESTS, his copies, -Werror: zone 47/0, garden 32/0, sol_speed 16/0; world 41/0 after one rename only -
+    eden_personal_circles_overlap (29 chars, over the 28-char limit) became eden_circles_overlap. Legitimate.
+  THE ENGINE: builds through the KCT lane 0/0/0; its 57,349 embedded bytes (FNV-1a 0x8691EB95D563A410, = his) occur intact
+    in our own build; no syscall pair; 63 functions, 987 references, all relative. It runs Sol's XYZ checks itself (view
+    at two heights, the Z cutoff, both sides of the east gate, emote, a /tell with Sol refused, a house built) and returns
+    an error instead of the 606 Sol Speed bytes if any fails; the kernel requires 606 bytes with FNV-1a 0x3B1BE364EC89A75E.
+  THE HEARTBEAT: bytes identical to Boot 8. Boot 8's catch FIXED: a failed dispatch now counts a fault, and the Boot 9
+    report refuses (the kernel panics) unless hb_faults is 0. nm: no gcc Eden or heartbeat logic, only bridges and blobs.
+BOOT: grub 0 both; qemu (timeout 30s) 124 both.
+
+NORMAL KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HSHAKTI_HOME: boot=OK arch=x86_64 kernel_start=0x0000000000100000 kernel_end=0x0000000000141000 avail_ram=0x0000000007F7FC00^M
+  OK: status^M
+  DIAG_RING: cap=32 used=4 total=4 overwritten=0 rejected=0 next_seq=5^M
+  MEM_OWNER: cap=32 used=1 claimed=0x0000000000041000 rejected=0^M
+  TICK_CLOCK: seq=4 epoch=0 frame=4 reg=0 sat=0 events=4/64 dropped=0^M
+  FILE_QUARANTINE: cap=16 used=0 quar=0 recon=0 rej=0 exec_den=0^M
+  MOTHERSHIP: epoch=2 beat=1 ratio=1:64:32 page_cap=1 shapes=3 stopped=0 goal=welcome to Eden^M
+  TOOLCALL_BOOT_1: strlen("welcome to Eden")=15 toupper('s')=S isdigit('7')=1^M
+  TOOLCALL_BOOT_2: hex64=16 ctz=3 strcspn=6 memrchr_off=4 bswap_ok=1 rotl32=0x0000000023456781 rotr32=0x0000000081234567^M
+  TOOLCALL: cap=32 reg=11 ok=10 ref=1 tamper=0 denied=1^M
+  EDEN_BOOT9_XYZ_1: bytes=57349 hash=0x8691EB95D563A410 substeps=100 tamper_refused=1^M
+  EDEN_BOOT9_XYZ_2: sol_speed_bytes=606 tr_fnv64=0x3B1BE364EC89A75E hb_faults=0 status=PASS^M
+  SHAKTI_HOME: status=READY halt=expected_m1^M
+
+PANIC KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HPANIC: file=kernel/kmain.c line=135 code=0x00000000DEAD0001 reason=deliberate panic-and-halt verification test^M
+
+RESULT: PASS both. Honest notes:
+  1. REGRESSION: the aligned host shell dropped Sol Speed - '--sol-speed' and '/sol-speed' are gone ('unknown command');
+     Sol's XYZ shell still had them. The kernel still plays Sol Speed; the host shell should get it back.
+  2. A heartbeat fault is caught at the report, not the moment it happens; and a dispatch that runs but returns an error
+     code is not counted as a fault - only a failed invoke is.
+  3. 'substeps=100' in the line is printed text; the substeps are exercised inside the engine's checks.

@@ -1,0 +1,24 @@
+Dargc=3
+D1 ret=5 area=a570726f626500a5a5a5a5a5a5a5a5a5
+D2 ret=0 area=a500a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+D3 ret=9 area=a574776f20776f72647300a5a5a5a5a5
+D4 ret=9 area=a574776f20776f72647300a5a5a5a5a5
+D5 ret=-4105 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+D6 ret=-4105 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+D7 ret=-4104 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+D8 ret=-4104 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+D9 ret=-4103 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+D10 ret=-4103 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+D11 ret=-4104 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+Nargc=3
+N11 ret=-4104 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+N10 ret=-4103 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+N9 ret=-4103 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+N8 ret=-4104 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+N7 ret=-4104 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+N6 ret=-4105 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+N5 ret=-4105 area=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+N4 ret=9 area=a574776f20776f72647300a5a5a5a5a5
+N3 ret=9 area=a574776f20776f72647300a5a5a5a5a5
+N2 ret=0 area=a500a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+N1 ret=5 area=a570726f626500a5a5a5a5a5a5a5a5a5

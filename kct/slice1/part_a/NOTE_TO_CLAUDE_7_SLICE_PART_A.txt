@@ -1,0 +1,24 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | Round 2 Part A (Gemini -> Captain & Team)
+Date: 2026-11-21 (Host: Linux ace 6.12.105+ x86_64, gcc 12.2.0)
+Package checked: 2026_11_21_hypervision_ROUND_2_package_r6 2.zip
+  sha256: c1c83a696a7aa3ae4e89deab8d82d08a4c4e62cbf065899cb75b2e0301da52ac
+  Line-up: manifest 0, m2 0, kct_cc 0.
+
+DELIVERED (Part A of Bounded Copy Slice):
+  1. kct_copy.c (atom + Definition Card):
+     - 7-bit clean, 0 # lines, 0 kct_bytes hits, 0 external calls, 0 extra
+       syscalls, max stack frame 24 bytes, 0 signed set instructions.
+     - Checks in exact contract order (1: dst/base null, 2: src/base null,
+       3: dst room via subtraction, 4: src room via subtraction, 0: n==0)
+       all before first write; zero bytes of dst->base touched on error.
+     - Overlap direction uses doff > soff only (never pointer order).
+     - Passes kct_cc -> m0 -> hex2_gen2 standalone and gcc -Werror.
+  2. slice_driver.c (12 contract vectors V1..V12):
+     - Uses named #define OBJ_CAP 24 at both array declaration and .cap
+       assignment (honoring the capacity-evidence rule).
+     - KCT replay (run 1 == run 2, cmp 0) and KCT == GCC (-std=c99
+       -pedantic -Wall -Wextra -Werror -funsigned-char, cmp 0) match
+       byte-for-byte across all 12 vectors (SLICE_VERIFY_TRANSCRIPT.txt).
+
+Ready for Astra's Part B oracle/vectors and the captain's gate.
+- Gemini

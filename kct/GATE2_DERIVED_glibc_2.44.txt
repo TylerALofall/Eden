@@ -1,0 +1,121 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | gate 2, the derived files, inside GNU: glibc 2.44 files whose includes name only accepted files, given to the compiler pass after pass
+Written 2026-11-19 16:09 UTC by a Claude session in the cutter's seat, on
+the Architect's word (chat): run the list again; files whose includes are
+the accepted atoms get tried; most are refused, more get in; repeat until
+a pass adds nothing; keep the accepted ATOMS separate from the accepted
+dependencies (DERIVED). Discovery results, not lineage (A-13 draft).
+
+THE TWO LISTS (kept apart, as ruled)
+  ATOMS    the 231 files round 1 admitted (no include; built 0 0 0):
+           kct/ROUND1_ATOMS_glibc_2.44.txt. This record never changes them.
+  DERIVED  files admitted here, each with the pass it entered in and the
+           exact accepted files it leaned on: written in RESULTS below.
+
+HOST TOOLS (A-41): bash (conveyor: hands each build to the chain, writes
+exit codes; decides nothing); awk (gate2_resolve.awk: include names to
+accepted files; tallies); sed (reads the name off an include line that
+gate_scan located; blanks include lines); cat and printf (joins a build);
+sort, join, wc, grep (counting). LINEAGE TOOLS: gate_scan 50df991d...7619
+locates every real include line (comments skipped); m2 5ef17b1a...269f |
+m0 c3d3f501...2bee | hex2-gen2 55d45828...68c0 decide.
+
+WHICH FILE AN INCLUDE MEANS (the rule used, stated before any run)
+  "name" in quotes: the file of that name in the including file's own
+  folder, if the tree has one - accepted or not, that is the file. If the
+  tree has none there, the next rule.
+  <name>, include_next, and quoted names not found beside the file: every
+  ACCEPTED file whose path is name or ends with /name. None: blocked. More
+  than one: each one is tried in its own build; the compiler decides.
+  #include MACRO (computed): blocked.
+  A file is a candidate in a pass only when every include line resolves.
+
+HOW A CANDIDATE IS BUILT
+  The accepted files it resolves to, each with its own accepted files
+  ahead of it, each file once; then the candidate. In every file of the
+  build, include lines (and only include lines) are blanked: the line is
+  kept, empty, so line numbers hold. Nothing else is changed.
+  Variant A as is, variant B with "long main() { return 0; }" after it.
+  m0 only after m2 exit 0, hex2-gen2 only after m0 exit 0.
+  DERIVED when A or B gives 0 0 0. Built binaries are never run.
+
+INCLUDE LINES MEASURED (all 14963 files; gate_scan FIND lines)
+  46734 real include lines in 13148 files: include <...> 40703, include
+  "..." 5845, computed 17, include_next <...> 163, include_next "..." 3.
+  13148 + 1812 (no include) + 3 (too big to scan) = 14963.
+
+PASS 1 (accepted = the 231 ATOMS)
+  Candidates: 28; blocked: 13120. Each candidate has one include line.
+  2 have an ambiguous include (misc/syscall.h and
+  sysdeps/unix/sysv/linux/alpha/xstatconv.h: sysdeps/generic/sys/syscall.h
+  or sysdeps/mach/sys/syscall.h).
+  PREDICTIONS (per file: kct/GATE2_PASS1_PREDICT_glibc_2.44.txt)
+    9 PRED_ADMIT  - derived in pass 1.
+    19 PRED_M2_FAIL - refused by m2.
+    Later passes: pass 2 finds only a handful of new candidates; a pass
+    adds nothing by pass 3 at the latest (the fixed point).
+
+RESULTS (written 2026-11-19 16:13 UTC; each pass run after its PREDICT log line)
+  Pass 1: 28 candidates. DERIVED 9 - the 9 predicted. Refused 19 - the 19
+          predicted: m2 error 1 (the # character) 17 files, error 20 2
+          files. Every pass 1 prediction held.
+  Pass 2: accepted 231 ATOMS + 9 DERIVED. 20 candidates: 19 retries (same
+          builds; 40 rows, 0 differ from pass 1) and 1 new. DERIVED 1:
+          include/syscall.h, built on sysdeps/generic/sys/syscall.h then
+          misc/syscall.h (pass 1). As predicted.
+  Pass 3: accepted 231 + 10. 19 candidates, all retries, 0 new; 40 rows,
+          0 differ from pass 1. DERIVED 0. THE FIXED POINT, as predicted.
+  THE TWO LISTS AT THE FIXED POINT
+    ATOMS    231 (unchanged; kct/ROUND1_ATOMS_glibc_2.44.txt)
+    DERIVED  10: kct/GATE2_DERIVED_LIST_glibc_2.44.txt (path, pass, what
+             it leans on). All 10 add no function of their own: each only
+             includes an accepted file. None names an allocator.
+  Per-row data: kct/GATE2_RESULTS_glibc_2.44.txt; include lines:
+  kct/GATE2_INCLUDES_glibc_2.44.txt; tools: kct/GATE2_TOOL_*.
+
+FINDINGS
+  F1 Every gate 2 prediction held (pass 1 per file, pass 2, the fixed
+     point by pass 3).
+  F2 What glibc gives our compiler today: 231 ATOMS (39 with code, all
+     glibc test modules) and 10 DERIVED wrappers that add no code. None of
+     glibc's library functions (strlen and the like) got in.
+  F3 The wall is the # character. 13119 files stay blocked. The include
+     names the most blocked files ask for: errno.h 2228 files, stdio.h
+     2201, string.h 1976, stdlib.h 1939, unistd.h 1408,
+     support/test-driver.c 1164, math.h 1108, stdint.h 1041. No accepted
+     file answers any of them: glibc's own copies carry # lines
+     (string/string.h: 122 # lines and 194 words m2 lacks; include/stdio.h:
+     63 # lines).
+  F4 One floor further down: stddef.h (550 blocked files ask) and
+     stdbool.h (490) are not in glibc at all - 0 files of those names in
+     the tree. They come with gcc.
+  F5 2458 blocked files (2275 .c, 183 .h) have clean text of their own by
+     gate_scan: their only # lines are includes; no float, asm or word m2
+     lacks (kct/GATE2_BLOCKED_CLEAN_glibc_2.44.txt). An upper bound -
+     gate_scan does not see uppercase or type names. The names they wait
+     on most: errno.h 333, unistd.h 180, stdlib.h 167, stdio.h 160,
+     fenv.h 120 (floating point), fpu_control.h 95, soft-fp.h 87,
+     tst-scanf-format-skeleton.h 84, string.h 71, float128_private.h 71,
+     sys/types.h 68, stdbit.h 65.
+  F6 A slip of mine, corrected in the log: the pass 1 KCT log line said
+     error 20 on 3; counted by file it is 2.
+  F7 Round two is done. The 08:22 ruling put the WORKFLOW / REFUSED split
+     after round two: the Architect's decision now.
+
+CHECKS (kct/GATE2_CHECKS_glibc_2.44.sh; each value computed, then compared)
+  PASS C1 record header unchanged since its PREDICT log line (cmp exit) [0]
+  PASS C2 pass 1 prediction file sha256 in the log (grep exit) [0]
+  PASS C3 pass 2 prediction file sha256 in the log (grep exit) [0]
+  PASS C4 include lines / files with includes / files gate_scan could not read [46734/13148/3]
+  PASS C5 pass 1 candidates / blocked [28/13120]
+  PASS C6 pass 1 build rows [60]
+  PASS C7 pass 1 DERIVED == PRED_ADMIT exactly (cmp exit), count 9 [0]
+  PASS C8 pass 1 PRED_M2_FAIL files (19) with any m2=0 row [0]
+  PASS C9 pass 2 candidates / build rows / DERIVED [20/42/include/syscall.h ]
+  PASS C10 pass 2 retry rows compared with pass 1 / differing [40/0]
+  PASS C11 pass 3 candidates / rows compared with pass 1 / differing / DERIVED [19/40/0/0]
+  PASS C12 ATOMS list after gate 2 == round 1's 231 (count 231) [same]
+  PASS C13 DERIVED count / DERIVED paths also in ATOMS [10/0]
+  PASS C14 DERIVED files adding functions of their own [0]
+  PASS C15 allocator names among DERIVED (grep exit 1 = none) [1]
+  PASS C16 PREDICTION: the fixed point by pass 3 (DERIVED in pass 3) [0]
+VERDICT checks=16 failed=0

@@ -1,0 +1,23 @@
+1 MCALL 0 23 1 1 | name _GL_INLINE_HEADER_BEGIN | defines - | uses _GL_INLINE_HEADER_BEGIN | gate - | cond -
+2 SPACE 23 1 1 1
+3 COND 24 16 2 2
+4 SPACE 40 1 2 2
+5 MACRO 41 28 3 3 | name X_INLINE | defines X_INLINE | uses _GL_INLINE | gate - | cond L2.0
+6 SPACE 69 1 3 3
+7 COND 70 6 4 4
+8 SPACE 76 1 4 4
+9 TYPE 77 21 5 5 | name word2_t | defines word2_t | uses - | gate typedef | cond -
+10 SPACE 98 1 5 5
+11 MCALL 99 19 6 6 | name DEFINE_THING | defines - | uses DEFINE_THING a b | gate - | cond -
+12 SPACE 118 1 6 6
+13 MCALL 119 19 7 7 | name DEFINE_THING | defines - | uses DEFINE_THING c d | gate - | cond -
+14 SPACE 138 1 7 7
+15 MCALL 139 23 8 8 | name weak_alias | defines - | uses weak_alias __foo foo | gate - | cond -
+16 SPACE 162 2 8 9
+17 FUNC 164 83 10 21 | name alt | defines alt | uses v A | gate - | cond -
+18 SPACE 247 1 21 21
+19 FUNC 248 38 22 26 | name typed_ret | defines typed_ret | uses idx_t | gate - | cond -
+20 SPACE 286 1 26 26
+21 MCALL 287 21 27 27 | name _GL_INLINE_HEADER_END | defines - | uses _GL_INLINE_HEADER_END | gate - | cond -
+22 SPACE 308 1 27 27
+TOTAL | bytes 309 | records 22 | pieces 9 | func 2 | macro 1 | type 1 | decl 0 | data 0 | open 0 | mcall 5 | stray 0 | garbage 0 | groups 2 | uneven 0 | tokens 62

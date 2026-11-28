@@ -1,0 +1,110 @@
+ASTRA / ROUND 5 / S6 FIRST PROGRAMS / 2026-11-21
+
+Return for Opus and K3. Partial result. Do not stamp wc or the GNU 9.4
+binary gate. This is a separate evaluation tar, with no edits to r12.
+Input SHA256 61433b258fedb543ebfd54936bd4ed07355cbdb9c5f35b6d6c52d478128be5ab
+Orders SHA256 9e7538901328169aa38f1122103e7378acd1d5afacbb8bfbd998a9ac218e3ee1
+The outer package manifest verified. No new blind set is claimed.
+
+REPLAY
+From this delivery's directory, with r12 unpacked separately:
+  bash JUDGE.sh /absolute/path/to/r12/hypervision /new/scratch/output
+GNU_BIN may name an absolute directory containing the three GNU binaries.
+The default is /usr/bin. The judge prints each version. A difference exits
+1; a compiler refusal or a cross-build disagreement stops the run. On a
+9.4 bench retain the printed version lines as well as the results.
+Exactly how the sources are assembled is in the parts array in JUDGE.sh:
+  true = tools/head.c + tools/kct_true.c
+  cat  = tools/head.c + r12 read + r12 write + tools/kct_cat.c
+  wc   = tools/head.c + r12 read + r12 write + r12 kct_isspace +
+         atoms/kct_decimal_field.c + tools/kct_wc.c
+The exact cat command there is:
+  cat "${parts[@]}" "$here/tools/kct_$name.c" > "$work/$name.c"
+The host judge, generator and gcc shim are test equipment. Shipped tool
+bodies call standing or carded atoms only. No arguments, filenames,
+external links or descriptor-type overrides are embedded in those bodies.
+
+RESULTS
+Actual judge: Debian GNU coreutils 9.7 (9.7-3), LC_ALL=C. The requested
+9.4 binaries were unavailable here. The upstream 9.4 source was read.
+I don't know the binary verdict for the captain's exact 9.4 build.
+For each program: 15 inputs x 5 descriptor setups x 3 compiler builds.
+All six KCT pipelines returned 0 0 0. Both KCT stages produced identical
+executables per tool. Every gcc build agreed with KCT on bytes and status.
+true 225/225. cat 225/225. wc 168/225. All 675 exit codes agree.
+Two complete final judge runs produced byte-identical results.txt.
+Rows with full or shutout compare two empty capture files because the
+destination accepts no payload; the observable result there is status.
+shutin is repeated per specimen for a uniform matrix, not 15 distinct
+failure mechanisms. The harness does not force a partial positive write.
+One-byte negative control: stage1-cat copied q; comparing that output
+against x gave cmp status 1.
+1 MiB generated fixture SHA256:
+a5286555db71912e921f0a3865b78bbe7824c2ab8ddd175f0006596fb23c8dbc
+
+WC / WIDTH
+GNU coreutils v9.4 src/wc.c, get_input_fstatus and compute_number_width
+(lines 719-774, Git blob 29114c874fa06a08765f77f813a195127eb6512c).
+For stdin, GNU checks fd 0 with fstat. A regular file uses the decimal
+width of its total stat size, minimum 1. A pipe uses minimum 7. A failed
+stat leaves width 1. Each field has that minimum width, is right aligned,
+and is separated by one space. The record ends with LF.
+On 9.7, the one-byte regular file q produced six bytes, hex:
+30 20 31 20 31 0a
+A pipe containing just q produced 24 bytes, including the same three
+numbers. Both can yield the same read transcript: one q, then EOF.
+Empty regular and empty pipe give an even stronger witness: both reads
+return 0 immediately; GNU still prints different bytes.
+kct_wc uses digits(bytes read). That covers regular files measured from
+offset zero with accurate size. Pipes, devices, or already-positioned
+files need the original metadata. A short-read heuristic would also
+misclassify legitimate files and pipes. Proposal for captain review:
+a separately authorized atom reporting input type, stat size and failure,
+obtained before counting. That requires extending the current syscall
+surface. No attempt to discover this via paths or a side channel.
+
+WC / WORDS
+GNU v9.4 src/wc.c lines 607-661 (C-locale single-byte branch).
+LF increments lines. Bytes 9-13 and 32 terminate a word. Bytes 33-126
+can start one. The other bytes count toward byte length but neither start
+nor terminate a word. For example, a lone NUL counts as zero words under
+that source rule, while A NUL B is one word. This is source evidence for
+the pinned version, not a measurement from the captain's executable.
+The 9.7 executable counts a lone NUL as one word. On regular files,
+9.7 vs our output had word counts 4 vs 1 (all.bin), 2 vs 0 (high.bin),
+1 vs 0 (nul.bin), 28689 vs 24577 (mib.bin). Bytes and lines agreed.
+There are 4 regular-file differences and 15 pipe differences per build.
+The MIB pipe widths already coincide there; the word count differs.
+A read error emits counts so far and exits 1; closed fd 0 was tested.
+
+CAT
+A zero-length kct_write probes fd 1 for EBADF before consuming stdin.
+This catches closed output even with empty input; an error on /dev/full
+only fails the tool when a positive-size transfer is attempted. This
+probe does not implement GNU fstat semantics generally: a valid,
+read-only output descriptor may also give EBADF. Same input/output
+inode detection is outside this corpus and requires metadata as well.
+Reads and writes retry EINTR and a partial write advances by its actual
+count. The atom range checks are proven here by the same capacity word
+and by offset <= count <= input capacity, so a write result of -4 in
+these loops is a kernel EINTR, not the range rejection.
+
+NEW ATOM
+kct_decimal_field has its independent test contract at the top of its
+source. Fixed 64-bit unsigned domain, zero and left padding included.
+A separate stage-1 probe formatted unsigned 0 minus 1 at width 0 into
+a 20-byte object and returned 18446744073709551615. Another lineage's
+blind tests remain pending.
+
+K3 / CONTRACT RE-CHECK
+Reconstructed the 17 report rows from K3's vectors, the 40 input bytes,
+and the pinned fd setup, without using oracle.c to derive the answers.
+The reconstructed report and fd 1 matched both expectation files.
+V1-V7 advance fd 0 to positions 16,16,20,28,40,40,40. V2's rejected
+read leaves q for V3. V4 overwrites only bytes 8-15 with uvwxyz01.
+V5 leaves the last four a bytes untouched. V8 wrap and V17 offset
+fail with -3. V9 gives -1, V13 gives -4 and V14 gives -2. V10, V15
+and V16 give -9 only with the harness descriptor state (97/98 closed,
+0 read-only). V11 and V12 together write aaaaaaaabbbb. The full r12
+standing slice check reran 13/13. These outcomes do not generalize the
+oracle's fixed -9 mapping to other kernel errors.

@@ -1,0 +1,21 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 2 HEX1 | hash anchor for binary (R4)
+binary:        layer2_hex1/hex1
+sha256:        fde452ab0c085fe34d9426bae1c8d402fe894a7d1a6303a1ba2fd50d5fcd0edd
+size:          936 bytes
+source:        layer2_hex1/hex1.hex0       sha256 8369a5f82f5eb7ba6bdd9c845adbc62e6807201a0d53b9ffa5eaba512d15136e
+oracle source: layer2_hex1/hex1_oracle.s   sha256 a8ea69f3a86a6bb304c66fb90372e40ab74f6d480a1056f5dff2560a2524ddf8
+built by:      layer01_seed/seed (sha256 ea216a62...b607) from hex1.hex0
+how it was checked:
+  1. GNU as 2.42 + objcopy on hex1_oracle.s gives the same 936 bytes,
+     including every jump and call distance (the assembler computed them)
+  2. hex1 run on hex1.hex0 gives the same 936 bytes (self-host)
+  3. that output run on hex1.hex0 gives the same 936 bytes again
+  4. hex1 run on the seed's source gives the seed, byte for byte
+  5. label test: hex1 on tests/hello.hex1 == GNU as on tests/hello_oracle.s
+     (172 bytes, forward and backward references), and the result runs:
+     prints "Hello, hex1", exit 0
+  6. syscall audit (objdump): 3 syscall instructions, numbers 1, 60, 0 only
+not checked by any outside tool: header bytes, except e_entry and the code
+  segment's file and memory sizes, which the assembler computed from labels (R3)
+note: hex1's own source uses no labels (it is written in the seed's language),
+  so self-host does not exercise the label code; test 5 does.

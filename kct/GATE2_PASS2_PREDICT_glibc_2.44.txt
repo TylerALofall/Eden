@@ -1,0 +1,21 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | glibc 2.44 gate 2 pass 2 per-file predictions, written before the pass: RETRY_SAME = refused in pass 1, same build now, so the same exit codes and m2 byte; and the one new candidate
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_acosf.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_acosl.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_asin.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_atanh.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_cosh.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_exp.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_exp10.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_exp2.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_ilogbf.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_ilogbl.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_log.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_log10.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_log2.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_sinh.c
+RETRY_SAME sysdeps/m68k/m680x0/fpu/e_sqrt.c
+RETRY_SAME sysdeps/htl/timer_routines.h
+RETRY_SAME sysdeps/i386/i686/nptl/tls.h
+RETRY_SAME sysdeps/unix/sysv/linux/alpha/xstatconv.h
+RETRY_SAME sysdeps/x86/link_map.h
+PRED_ADMIT include/syscall.h (its own text: no # line beyond the include, no float, asm or word m2 lacks - see gate 1 row)

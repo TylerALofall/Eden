@@ -1,0 +1,107 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT MENU | WHAT THE MASTER LIST IS FOR - it goes with the master definition files (kct_master_definition_sec1.c, _sec2.c, _kct.c); read it before touching any of them
+Written 2026-11-23 by Claude (acting captain), at the Architect's word.
+Not read by kct_cc or the catalog tool (they read the three .c files by
+name); it travels beside them so every model meets it.
+
+THE ARCHITECT'S WORDS (chat, log 682):
+  "You know what those are for ? Drift lost the purpose ... that's why no
+  one sees my issues ... thoae ste designed to make the compilers master
+  list a tool call command ! Not me naming anything !!!"
+  And where it belongs (log 684): "It goes with the Master_define.c file".
+
+THE PURPOSE, as the bookkeeper wrote it back to him and he placed it here:
+  The master list is the compiler's own command list. Every entry is
+  something KCT knows how to build or handle. Printed as the catalog, it
+  becomes the list of TOOL CALLS Shakti can make - a name, what goes in,
+  what comes back, and the binary KCT built behind it. The entries come
+  from the compiler and its measured, cited sources. THE ARCHITECT DOES NOT
+  NAME THEM. Compiler plumbing - a CONSTANT, a TYPE, a DISSOLVE word such
+  as __restrict - is settled by the team under the rules and never goes to
+  his desk.
+
+WHAT EVERY MODEL KEEPS FROM IT
+  - A row says what the word is and the outside source it follows. A row
+    never names the Architect as the one who chose a word.
+  - A question about one word is the team's, by the menu's own rule (each
+    row follows its cited outside source) - not a ruling to ask him for.
+  - The catalog (kct/catalog/KCT_CATALOG.txt) is the master list printed
+    for reading; the tool calls are what the list is for.
+
+KNOWN DRIFT, FOR THE TEAM TO CORRECT (found 2026-11-23, log 683): four rows
+  of kct_master_definition_sec1.c cite "Tyler's ruling, log line 410" -
+  __restrict (line 342), const (344), inline (348), restrict (368). Log 410
+  is his "yes thank you" to closing the three WATCH holes as part of S3; he
+  named none of these words. The rows are not edited here: the catalog
+  prints and checks them byte for byte, so their correction is a menu
+  revision the team makes and the checks re-run.
+
+ADDENDUM 1 (2026-11-23, the Architect's own picture - it corrects the
+  bookkeeper's wording above)
+  HIS WORDS (chat, log 685): "This is what it should be like ... a
+  restaurant ingredient list and no complete dishes ever go to the menu
+  but the caller is the chef and they can call the ingredients on the fly
+  right into their command"
+  SO THE LIST IS AN INGREDIENT LIST. Its entries are ingredients - the
+  words (constants, types), the atoms (kct_fdinfo, kct_argc, kct_arg) and
+  the library functions (the LIB rows) - never a finished dish. The
+  CALLER IS THE CHEF: Shakti names the ingredients she needs right inside
+  her command, on the fly; KCT is the kitchen that cooks that command (it
+  passes KCT, the only filter) the moment it is called.
+  CORRECTED: the paragraph above said each entry would carry "the binary
+  KCT built behind it" - that is a dish on the menu, and it is wrong. No
+  finished program goes on the list: true, echo, cat and wc proved the
+  ingredients cook right (each was assembled from atoms, judged against
+  GNU's own binaries), and they stay proofs, not menu entries.
+  STILL STANDING BESIDE IT: the team's adopted round 18 safety contract
+  (18-2) - what the kitchen cooks is quarantined, and running it is a
+  separate act through the gate the team votes. Calling ingredients into a
+  command and running the result stay two steps.
+
+ADDENDUM 2 (2026-11-23, the Architect - it corrects ADDENDUM 1's "no
+  finished program goes on the list")
+  HIS WORDS (chat, log 686): "Maybe never go to the menu is wrong but go to
+  a different page . There's good combos you'll use often that should
+  clump together as hot key orders or something . But this list is the
+  atoms thoae othet lists are molecules"
+  TWO PAGES:
+  - THIS PAGE - the master definition list - is THE ATOMS: the ingredients
+    the chef calls by name into a command, on the fly.
+  - ANOTHER PAGE - kept apart from this one - holds THE MOLECULES: good
+    combinations of atoms, used often, clumped together as hot-key orders.
+    A molecule is made of atoms (his rule at the pour: "gen 1 is atoms
+    after that it's derivative and requires #include those are
+    molecules"). true, echo, cat and wc - each assembled from atoms - are
+    molecules: they belong on that page, not this one.
+  The molecule page is not built; its form is the team's design (Astra's
+  desk). The atom page stays atoms only.
+
+ADDENDUM 3 (2026-11-23, the Architect)
+  HIS WORDS (chat, log 687): "and the model is the alchemist"
+  THE WHOLE PICTURE, in his terms: the master definition list holds the
+  ATOMS; a separate page holds the MOLECULES (often-used combinations,
+  hot-key orders); THE MODEL IS THE ALCHEMIST - the one who combines atoms
+  into molecules, calling them by name, on the fly. Every combination
+  passes KCT, the only filter; running what it makes stays the second step
+  (the round 18 safety contract).
+
+ADDENDUM 4 (2026-11-23, the Architect)
+  HIS WORDS (chat, log 688): "There should be a structure that gets stored
+  or forced here and that structure is the language there's a file that
+  does this I have GCCs somewhere but what we're going to do is make this
+  language reachable by the model and not just the compiler the only
+  reachable files will be our pure list but dude 1000 action atoms is more
+  than 99% of all functionality used"
+  WHAT IT ADDS:
+  - THE STRUCTURE IS THE LANGUAGE: every atom on this page is written in
+    one fixed structure, stored (or forced) here; that structure is the
+    language the alchemist speaks.
+  - REACHABLE BY THE MODEL, NOT ONLY THE COMPILER: the same structure KCT
+    reads, the model reads.
+  - THE ONLY REACHABLE FILES ARE OUR PURE LIST: the alchemist reaches the
+    atoms on this page and nothing else.
+  - THE SIZE, MEASURED (kct/catalog/ATOM_COVERAGE_MEASURE_1.txt): coreutils
+    9.12's programs call 281 of glibc's 1897 exported functions; 232 cover
+    99% of the calls, 82 cover 90%, 6 cover half. A text count, one tree -
+    and 1000 atoms holds that several times over.
+  OPEN: the GCC file he has in mind (asked - GCC's builtins.def, its list of
+  every built-in function in one fixed structure, is a guess, not his word).

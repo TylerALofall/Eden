@@ -1,0 +1,1 @@
+standard C99 declarations, same flags: exit 0

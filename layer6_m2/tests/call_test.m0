@@ -1,0 +1,85 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.0 | calling-convention test, M0 language
+# Hand-written in exactly the form cc0 will emit, for this C program:
+#     long g;                       (global, address 0x600000)
+#     long add(long a, long b) { return a + b; }
+#     long main() { long x; x = add(40, 2); g = x; sys_write(1, "6.0 ok\n", 7); return g; }
+# Built as: cat macros.m0 tests/call_test.m0 prelude.m0 | m0 | hex2
+# Expected: prints "6.0 ok" and a line feed, exit code 42.
+
+## ELF header - sizes written as the compiler will, then filled in by measurement
+7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+02 00 3e 00 %1
+$rt_start %0
+%64 %0
+%0 %0
+%0 40 00 38 00 02 00 00 00 00 00 00 00
+## code segment
+%1 %5
+%0 %0
+%4194304 %0
+%4194304 %0
+%0000000467 %0                      # code size 467, measured with wc after the first build
+%0000000467 %0                      # (first written as 418, a guess wrongly labeled "measured";
+                                    #  logged as a self-audit finding)
+%4096 %0
+## data segment: one long global
+%1 %6
+%0 %0
+%6291456 %0
+%6291456 %0
+%0 %0
+%0000000008 %0                      # data size: 8 (one long)
+%4096 %0
+
+:fn_main
+push_rbp
+mov_rbp_rsp
+sub_rsp_imm32 %8                    # one local slot: x at [rbp-8]
+mov_rax_imm32 %40                   # argument 1
+push_rax
+mov_rax_imm32 %2                    # argument 2
+push_rax
+call_rel32 @fn_add
+add_rsp_imm32 %16
+push_rax                            # value of add(...)
+lea_rax_rbp_disp32 %-8              # address of x
+mov_rbx_rax
+pop_rax
+store_64                            # x = add(40, 2)
+lea_rax_rbp_disp32 %-8
+load_64                             # value of x
+push_rax
+mov_rax_imm32 %6291456              # address of g
+mov_rbx_rax
+pop_rax
+store_64                            # g = x
+mov_rax_imm32 %1                    # sys_write(1, "6.0 ok\n", 7)
+push_rax
+mov_eax_imm32 $l_1
+push_rax
+mov_rax_imm32 %7
+push_rax
+call_rel32 @sys_write
+add_rsp_imm32 %24
+mov_rax_imm32 %6291456              # return g
+load_64
+mov_rsp_rbp
+pop_rbp
+ret
+
+:fn_add
+push_rbp
+mov_rbp_rsp
+lea_rax_rbp_disp32 %24              # a: first of 2 arguments, [rbp+16+8*(2-1-0)]
+load_64
+push_rax
+lea_rax_rbp_disp32 %16              # b: second of 2 arguments, [rbp+16]
+load_64
+pop_rbx
+add_rax_rbx                         # a + b
+mov_rsp_rbp
+pop_rbp
+ret
+
+:l_1
+"6.0 ok" 0a

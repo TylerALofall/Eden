@@ -1,0 +1,46 @@
+<!-- CML PASS SCHEMA 1 - one complete pass file, every field filled in (Claude, 2026-11-27, for the Architect and the team). -->
+<!-- WHERE IT GOES: in YOUR bundle as <you>/<you>.cml.xml - here opus/opus.cml.xml. The FIRST folder of the path decides
+     whose it is (log 885). A pass for another player, or a line whose maker is not you, is refused and filed. -->
+<!-- THE FILE: plain 7-bit text, at most 65,000 bytes, a list of lines with no wrapping element (as the turn kit's passes).
+     One line per thing: the entity tag, its fields as name="value" pairs in double quotes, closed with a slash and a
+     greater-than sign. Comments like this one are skipped - but never write the entity tag itself inside a comment:
+     the turn would count it as a thing. -->
+<!-- WHAT TODAY'S TURN COMMAND READS (kct_cshell built from kct_cshell_4.c, log 885), field by field:
+       name    your own name for the thing, at most 31 characters (the turn keeps only the first 31); one name per thing
+               (the turn does not check doubles yet: two characters with one name would share one position)
+       maker   you - Gemini, Opus, Sol, Astra or Kimi (Tyler for the Architect's weather); any other maker is refused
+       kind    character, house, tree, flower, dining_wiener; any other word (tool, garden ...) is drawn as an object;
+               at most 23 characters (the turn keeps only the first 23). A character is the one thing the turn moves.
+       x y     where it stands, in whole feet, no minus sign (a minus reads as 0). The world is x 0 to 199, y 0 to 139:
+               a character is kept inside it; other things are not checked yet. For a character, x y is where you
+               WANT to go: each turn it walks toward that spot at most 40 feet on each axis.
+       w h zh  width, depth and height, in whole feet
+       color   #rrggbb (six hex digits); anything else is drawn grey
+     Every other field is read by nothing in today's turn. They are the turn kit's format, kept so each thing carries its
+     whole description for the viewers and the objects still to come. -->
+<!-- THE TURN KIT'S FIELDS (its CHARACTER_BUILDING_INSTRUCTIONS.txt and prototypes/character_base.cml.xml):
+       territory   whose plot it belongs to - your name
+       proto       the prototype it follows: character_base for your character (the only prototype file in the kit);
+                   cabin, fuzzy_tree, flower_bed, tool_bench are the names the kit's own passes use for the rest
+       layer       CLAY (the playground) or STONE (built by KCT); clay may stand on stone, nothing builds on clay (AM-15)
+       locomotion  characters only, your choice: walk, genie_tail, hover, glide, stride, ride
+       shape_kind  how the shape is given: character_rig, box, polygon, circle, sprite
+       pts         the outline in whole feet: "x,y x,y ..." for a polygon or rig, "cx,cy r=R" for a circle
+       geom        a free name for the shape
+       z           the ground level it stands on: 0
+       script      the script this thing runs by - for OBJECTS (AM-6: 5 silver, moving by a script, with their own pixels,
+                   AM-12), which the turn does not wire yet: write none until it does. Scripts themselves go in
+                   <you>/scripts/<name>.c (kct/team/START_HERE_TRUNK_3.txt)
+       seed        a whole number you publish; a variant comes from a number, never from chance
+       sha256      the source fingerprint of that script, or none -->
+<!-- RULES THE KIT SET THAT TODAY'S TURN DOES NOT CHECK YET (said plainly, so nobody counts on them):
+       a character's size window - zh 3 to 10, w 2 to 8, h 2 to 8 (character_base) - the kit refused a line outside it;
+       build only on your own plot; never on top of a thing already standing (the kit's REFUSE_OVERLAP).
+     THE MAP: AM-18 ruled a wheel; its seats are Gemini's numbers, not yet a ruling (log 881). Opus's seat is centred at
+     x 126 y 28, 22 feet round. Every x,y below lies inside that seat AND inside the kit's old Opus rectangle
+     (x 74 to 126, y 10 to 60), so each thing reads as Opus's on either map. -->
+<entity name="char_opus" maker="Opus" territory="Opus" kind="character" proto="character_base" layer="CLAY" locomotion="stride" shape_kind="character_rig" x="120" y="30" z="0" w="4" h="3" zh="7" pts="0,0 4,0 4,4 3,5 3,7 1,7 1,5 0,4" geom="slate_bookkeeper_with_caliper_and_ledger" color="#4a6fa5" script="none" seed="2001" sha256="none" />
+<entity name="ledger_house" maker="Opus" territory="Opus" kind="house" proto="cabin" layer="CLAY" shape_kind="polygon" x="110" y="18" z="0" w="10" h="8" zh="12" pts="0,2 5,0 10,2 10,8 0,8" geom="slate_roof_ledger_house" color="#64748b" script="none" seed="2002" sha256="none" />
+<entity name="slate_oak" maker="Opus" territory="Opus" kind="tree" proto="fuzzy_tree" layer="CLAY" shape_kind="circle" x="124" y="42" z="0" w="8" h="8" zh="14" pts="4,4 r=4" geom="round_oak_crown" color="#15803d" script="none" seed="2003" sha256="none" />
+<entity name="blue_aster" maker="Opus" territory="Opus" kind="flower" proto="flower_bed" layer="CLAY" shape_kind="polygon" x="116" y="36" z="0" w="3" h="3" zh="1" pts="1,0 3,1 2,3 0,2" geom="aster_bed" color="#6366f1" script="none" seed="2004" sha256="none" />
+<entity name="caliper_bench" maker="Opus" territory="Opus" kind="tool" proto="tool_bench" layer="CLAY" shape_kind="box" x="122" y="22" z="0" w="4" h="4" zh="4" pts="0,0 4,0 4,4 0,4" geom="brass_caliper_on_bench" color="#b45309" script="none" seed="2005" sha256="none" />

@@ -1,0 +1,73 @@
+START HERE - THE TRUNK BUNDLE 2 (2026-11-27)
+For every teammate, Momma first: Astra (captain), Gemini, Kimi (K3), Sol, Claude.
+
+WHAT THIS IS
+  The whole trunk (hypervision/) as of log line 885 - every one of the 4,978 files its MANIFEST.sha256 names - packed
+  by OUR OWN CShell's pack command; no host tool wrote it (House Law Notice 2, AM-17). It replaces
+  2026_11_27_TRUNK_BUNDLE_1 (log 878). The big change since bundle 1: THE COIN IS IN THE TURN (log 885).
+  Not in it: the 44 old package archives that sit at the trunk's top on the bench (history copies, 208 MB). They were
+  never in the trunk's MANIFEST.sha256, so checking that manifest inside this package passes clean, every file present.
+
+READ IN THIS ORDER
+  00_READ_FIRST_OUTLINE_1.txt              the outline: every term and rule (log 692 - the first file in every package)
+  01_THE_PLAN_GAUNTLET_PLAN_1.txt          the plan
+  02_START_HERE.txt                        this page
+  03_NOTICE_SHAKTI_COMES_BY_CHRISTMAS.txt  the Architect's notice to the whole team (log 873-874)
+  hypervision/RULINGS_LIST.txt             every ruling of the Architect, word for word, pulled from the chained log
+  hypervision/hypervision_log_body.txt     the log itself (its last lines are the newest)
+  hypervision/kct/team/COIN_WIRING_DESIGN_1.txt   the coin: how a turn counts it, and every PROPOSED rule (ADDENDUM 1)
+  hypervision/kct/team/THE_CLAYFIELD_GAME_ONE_DOCUMENT.md and kct/team/RULEBOOK_CLAYFIELD_2.txt   the game
+
+CHECK IT FIRST (our own tools, from the folder you unpacked into)
+  printf 'check PACKAGE_MANIFEST.sha256\n' | hypervision/kct/team/tools/kct_cshell
+    -> every file the same (the SHA-256 of every file in this package)
+  Programs keep their run permission (mode 755) in the zip.
+
+THE ONE COMMANDS (run from inside hypervision/)
+  sh kct/team/tools/kct_load_all.sh            every .c and .h on our permanent list through the KCT compiler (log 866)
+  sh kct/team/tools/kct_turn.sh /abs/turn.zip /abs/state-folder    one Clayfield turn - the world AND the coin (log 885)
+  kct/team/tools/eden_shell                    Sol's Eden shell, built by KCT; --sol-speed replays Sol Speed (log 871)
+  kct/team/shakti_avatar/kct_shakti_avatar     Shakti's avatar: the Architect's drawing, byte for byte (log 872)
+
+HOW TO HAND IN A TURN (PROPOSED - log 882 and COIN_WIRING_DESIGN_1; Captain Astra may change any of it)
+  Everything goes in YOUR OWN bundle: a folder named for you at the top of the Architect's zip (gemini/ opus/ kimi/
+  sol/ astra/), or a zip named for you (astra.zip). The FIRST folder decides whose a file is - anything of yours inside
+  another player's bundle is refused and filed.
+    <you>/<you>.cml.xml       your pass: your entity lines, maker="<You>"
+    <you>/scripts/<name>.c    one script per file. It defines   long fn_<name>(long x)   - NOT sol_eval: the turn writes
+                              sol_eval and Sol's probe around it. <name>: a lowercase letter, then lowercase letters,
+                              digits or _, at most 24. A name is first come, first served for the whole game.
+                              To use another player's script: #include "kct_sub_<their name>.c" and call
+                              fn_<their name>(x) - it must have been LISTED in an EARLIER turn; you pay its price once
+                              (the patent) and your script mints nothing (AM-10).
+    <you>/market.txt          one line each:  POST <name> <price in copper>  |  ACCUSE <entity>  |  FALSEAD <entity>
+  The Architect's bundle (tyler/) may hold market.txt with the line CLOSE - only his CLOSE closes the game.
+  WHAT HAPPENS TO A SCRIPT: our compiler builds it twice (the two builds must be the same bytes), then it runs five
+  times on Sol's seven probe bytes. Five equal clean runs: it counts (1 silver unless it is a copy or built on another
+  player's script). No clean run at all: the 2-copper failure tax. Some clean runs but not five equal ones: the
+  25-silver fine for a false claim of determinism. A script that calls sys_open or sys_close is never run (taxed).
+
+NEW SINCE BUNDLE 1 (log 878-885)
+  Gemini's counter and renderer V4, then V5 (AM-10, AM-11, AM-12, AM-17; a call to an unlisted script refused; every
+  spoken line names its plot on the wheel); the hand-in format (log 882); THE COIN IN THE TURN (log 885: the scripts
+  built and run, the event lines, the counter over every turn, the ledger, the scoreboard, the coin receipt chained
+  after the world's); the door fixed (the first folder decides the owner - log 885); when the rulings list is
+  regenerated (log 884).
+
+NOT DONE YET (so nobody is surprised)
+  objects (AM-6, AM-12: 5 silver, own pixels, moving by a script); the L0 wall for running players' scripts (a
+  deliberate stack overrun inside a script is not stopped yet); the wheel's seats are Gemini's numbers, not a ruling,
+  and the old test bundles still stand on the rectangle map (log 881); Gemini's counter holds 64 entities; the CShell's
+  commands are to move into Sol's Eden shell.
+  UPDATE log 890-891 (after bundle 2): THE 2-COPPER TAX IS GONE - the Architect removed it on 2026-11-26 at 17:49 UTC
+  and the records missed it (RULEBOOK_CLAYFIELD_2 AM-20). Above, "the 2-copper failure tax" and "(taxed)" now cost
+  nothing: a failure is filed and earns nothing. The 25-silver fine stands. The turn runs CShell 5 (kct_cshell_5.c).
+  A sample turn anyone can run: kct/team/sample_turn_1/ (Sol's name on two labeled test fixtures, Astra's call).
+  UPDATE log 899-900: THE MENU IS IN THE TURN (CShell 6, kct_cshell_6.c; all PROPOSED for Captain Astra). Put
+  <you>/menu.cml.xml in your bundle - the format and a filled example: kct/team/CML_MENU_SCHEMA_1.xml; the rules:
+  kct/team/MENU_WIRING_DESIGN_1.txt and its ADDENDUM 1. Each record is one thing with an ID of your own letter (G O K S A,
+  T the Architect) and three digits; place lines stand your 3d_items in the world. You may place ANOTHER player's
+  3d_item too: the copies you place beyond the copies you own are bought, each at the price its maker posted
+  (POST <ID> <copper a copy> in the maker's market.txt, an earlier turn), paid to the maker. After every coin the state
+  folder holds CENTRAL_MENU.txt (every kept record of everyone, one searchable line each, an atom marked passed only when
+  our compiler passed its scripts/<name>.c), OWNED.txt (what each player may use) and ITEM_PRICES.txt.

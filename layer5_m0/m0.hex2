@@ -1,0 +1,511 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 5 M0 | source, written in hex2's language
+#
+# What it does (rulings A-16..A-19): reads M0 text on stdin, writes hex2
+# text on stdout. hex2 (Layer 3) then turns that text into a binary.
+# M0's language is a strict superset of hex2's (A-18):
+#   # comment            dropped
+#   hex digits 0-9 a-f   copied as they are (hex2 pairs them)
+#   :name &name @name $name   copied as they are (hex2 resolves them)
+#   DEFINE name body     defines a macro: body = 2 to 64 hex digits, even count
+#   name                 a macro use: replaced by its body
+#   "text"               the bytes of the text as hex, no terminator
+#   %123  %-5            a 32-bit little-endian number as 8 hex digits
+# A word made only of 0-9 a-f is hex. A word with any other letter (a-z,
+# A-Z) or '_' is a macro name: 1 to 31 characters, defined before use.
+# Every output token is followed by a space; line feeds are kept.
+# Output is held in a 16 MiB buffer and written once at the end, so a failed
+# run writes nothing.
+# Exit codes: 0 ok | 1 bad character | 3 read failed | 4 write failed
+#   5 bad name | 6 duplicate macro | 7 undefined macro | 8 macro table full
+#   10 output full | 12 bad macro body | 13 unterminated string | 14 bad number
+# Syscalls: 0 read, 1 write, 60 exit. No others.
+# Memory (Law 1), all fixed, no malloc:
+#   code segment 0x400000, read+execute
+#   data segment 0x600000, 0x1021000 bytes, read+write, zero-filled, no file bytes:
+#     0x600000 input byte | 0x600040 name buffer, 32 bytes
+#     0x601000 macro table, 1024 x 128 (name 32, body length 4, body 64)
+#     0x621000 output buffer, 16 MiB
+# Registers: r13d output length | r14d macro count | r9d pushed-back
+#   character or -1 | r10d end of input seen | r12d word start or digit
+#   count | r15d word length or minus sign | ebx word class or number
+#   r8d macro entry being defined
+# Jumps use labels: '&' short, '@' near. hex2 measures every distance.
+
+## ---- ELF header (author data, per R3; entry computed by hex2) ----
+7f 45 4c 46 02 01 01 00     # magic, 64-bit, little-endian, version 1, System V
+00 00 00 00 00 00 00 00     # padding
+02 00 3e 00 01 00 00 00     # executable, x86-64, version 1
+$start 00 00 00 00          # entry
+40 00 00 00 00 00 00 00     # program headers at 64
+00 00 00 00 00 00 00 00     # no section table
+00 00 00 00                 # flags
+40 00 38 00 02 00           # header 64, program header 56, two program headers
+00 00 00 00 00 00           # no sections
+
+## ---- program header 1: code ----
+01 00 00 00 05 00 00 00     # LOAD, read+execute
+00 00 00 00 00 00 00 00     # file offset 0
+00 00 40 00 00 00 00 00     # address 0x400000
+00 00 40 00 00 00 00 00     # physical 0x400000
+59 05 00 00 00 00 00 00     # file size 1369 (measured with wc after building; the oracle agrees)
+59 05 00 00 00 00 00 00     # memory size 1369
+00 10 00 00 00 00 00 00     # align 4096
+
+## ---- program header 2: data ----
+01 00 00 00 06 00 00 00     # LOAD, read+write
+00 00 00 00 00 00 00 00     # file offset 0
+00 00 60 00 00 00 00 00     # address 0x600000
+00 00 60 00 00 00 00 00     # physical 0x600000
+00 00 00 00 00 00 00 00     # file size 0
+00 10 02 01 00 00 00 00     # memory size 0x1021000
+00 10 00 00 00 00 00 00     # align 4096
+
+## ---- start ----
+:start
+45 31 ed                    # xor r13d,r13d       output length 0
+45 31 f6                    # xor r14d,r14d       no macros
+45 31 d2                    # xor r10d,r10d       end of input not seen
+41 83 c9 ff                 # or r9d,-1           nothing pushed back
+
+## ---- main: one token at a time ----
+:main
+e8 @getc                    # call getc
+85 c0                       # test eax,eax
+0f 88 @finish               # js finish (near)
+3c 0a                       # cmp al,10
+74 &nl                      # je nl
+3c 20                       # cmp al,32
+74 &main                    # je main
+3c 09                       # cmp al,9
+74 &main                    # je main
+3c 0d                       # cmp al,13
+74 &main                    # je main
+3c 23                       # cmp al,'#'
+74 &comment                 # je comment
+3c 3a                       # cmp al,':'
+74 &sigil                   # je sigil
+3c 26                       # cmp al,'&'
+74 &sigil                   # je sigil
+3c 40                       # cmp al,'@'
+74 &sigil                   # je sigil
+3c 24                       # cmp al,'$'
+74 &sigil                   # je sigil
+3c 22                       # cmp al,'"'
+74 &string                  # je string
+3c 25                       # cmp al,'%'
+0f 84 @number               # je number (near)
+e8 @classify                # call classify
+85 c9                       # test ecx,ecx
+0f 84 @err_char             # jz err_char (near)
+eb &wd_start                # jmp wd_start
+
+## ---- nl: keep the line feed ----
+:nl
+e8 @put                     # call put
+eb &main                    # jmp main
+
+## ---- comment: skip to end of line ----
+:comment
+e8 @getc                    # call getc
+85 c0                       # test eax,eax
+0f 88 @finish               # js finish (near)
+3c 0a                       # cmp al,10
+75 &comment                 # jne comment
+eb &nl                      # jmp nl
+
+## ---- sigil: copy : & @ $ and the name up to whitespace ----
+:sigil
+e8 @put                     # call put            the sigil
+:sg_loop
+e8 @getc                    # call getc
+85 c0                       # test eax,eax
+78 &sg_space                # js sg_space
+3c 20                       # cmp al,32
+74 &sg_back                 # je sg_back
+3c 09                       # cmp al,9
+74 &sg_back                 # je sg_back
+3c 0a                       # cmp al,10
+74 &sg_back                 # je sg_back
+3c 0d                       # cmp al,13
+74 &sg_back                 # je sg_back
+e8 @put                     # call put
+eb &sg_loop                 # jmp sg_loop
+:sg_back
+41 89 c1                    # mov r9d,eax         push the whitespace back
+:sg_space
+b0 20                       # mov al,32
+e8 @put                     # call put
+e9 @main                    # jmp main (near)
+
+## ---- string: "text" as hex ----
+:string
+e8 @getc                    # call getc
+85 c0                       # test eax,eax
+0f 88 @err_string           # js err_string (near)
+3c 22                       # cmp al,'"'
+74 &st_end                  # je st_end
+e8 @put_hex                 # call put_hex
+eb &string                  # jmp string
+:st_end
+b0 20                       # mov al,32
+e8 @put                     # call put
+e9 @main                    # jmp main (near)
+
+## ---- wd_start: a word - hex digits, or a macro name ----
+## (label was "word"; renamed because "word" is a reserved keyword in the
+##  oracle's assembler syntax, which made the oracle emit a blank relocation)
+:wd_start
+45 89 ec                    # mov r12d,r13d       where the word starts in the output
+89 cb                       # mov ebx,ecx         its class so far
+:wd_loop
+e8 @put                     # call put            copy the character
+e8 @getc                    # call getc
+e8 @classify                # call classify
+85 c9                       # test ecx,ecx
+74 &wd_end                  # jz wd_end
+39 d9                       # cmp ecx,ebx
+76 &wd_loop                 # jbe wd_loop
+89 cb                       # mov ebx,ecx         word is not all hex
+eb &wd_loop                 # jmp wd_loop
+:wd_end
+41 89 c1                    # mov r9d,eax         push the terminator back
+83 fb 01                    # cmp ebx,1           all hex?
+75 &wd_name                 # jne wd_name
+b0 20                       # mov al,32
+e8 @put                     # call put
+e9 @main                    # jmp main (near)
+:wd_name
+45 89 ef                    # mov r15d,r13d
+45 29 e7                    # sub r15d,r12d       name length
+41 83 ff 1f                 # cmp r15d,31
+0f 87 @err_name             # ja err_name (near)
+45 89 e5                    # mov r13d,r12d       take the name back out of the output
+e8 @load_name               # call load_name
+48 b8 44 45 46 49 4e 45 00 00   # mov rax,"DEFINE"
+bf 40 00 60 00              # mov edi,0x600040
+48 3b 07                    # cmp rax,[rdi]
+0f 84 @do_define            # je do_define (near)
+e8 @mlookup                 # call mlookup
+48 85 c0                    # test rax,rax
+0f 84 @err_undef            # jz err_undef (near)
+8b 48 20                    # mov ecx,[rax+32]    body length
+48 8d 70 24                 # lea rsi,[rax+36]    body
+:em_loop
+85 c9                       # test ecx,ecx
+74 &em_done                 # jz em_done
+8a 06                       # mov al,[rsi]
+e8 @put                     # call put
+48 ff c6                    # inc rsi
+ff c9                       # dec ecx
+eb &em_loop                 # jmp em_loop
+:em_done
+b0 20                       # mov al,32
+e8 @put                     # call put
+e9 @main                    # jmp main (near)
+
+## ---- number: %123 or %-5, 32-bit little-endian ----
+:number
+45 31 ff                    # xor r15d,r15d       not negative
+31 db                       # xor ebx,ebx         value
+45 31 e4                    # xor r12d,r12d       digit count
+e8 @getc                    # call getc
+83 f8 2d                    # cmp eax,'-'
+75 &nm_loop                 # jne nm_loop
+41 ff c7                    # inc r15d            negative
+e8 @getc                    # call getc
+:nm_loop
+89 c2                       # mov edx,eax
+83 ea 30                    # sub edx,48
+83 fa 09                    # cmp edx,9
+77 &nm_end                  # ja nm_end           not a digit
+48 6b db 0a                 # imul rbx,rbx,10
+48 01 d3                    # add rbx,rdx
+41 ff c4                    # inc r12d
+41 83 fc 0a                 # cmp r12d,10
+0f 87 @err_number           # ja err_number (near) more than 10 digits
+e8 @getc                    # call getc
+eb &nm_loop                 # jmp nm_loop
+:nm_end
+41 89 c1                    # mov r9d,eax         push the terminator back
+45 85 e4                    # test r12d,r12d
+0f 84 @err_number           # jz err_number (near) no digits
+45 85 ff                    # test r15d,r15d
+74 &nm_pos                  # jz nm_pos
+b8 00 00 00 80              # mov eax,0x80000000
+48 39 c3                    # cmp rbx,rax
+0f 87 @err_number           # ja err_number (near) below -2147483648
+f7 db                       # neg ebx
+eb &nm_emit                 # jmp nm_emit
+:nm_pos
+b8 ff ff ff ff              # mov eax,0xffffffff
+48 39 c3                    # cmp rbx,rax
+0f 87 @err_number           # ja err_number (near) above 4294967295
+:nm_emit
+89 d8                       # mov eax,ebx
+e8 @put_hex                 # call put_hex        byte 0
+89 d8                       # mov eax,ebx
+c1 e8 08                    # shr eax,8
+e8 @put_hex                 # call put_hex        byte 1
+89 d8                       # mov eax,ebx
+c1 e8 10                    # shr eax,16
+e8 @put_hex                 # call put_hex        byte 2
+89 d8                       # mov eax,ebx
+c1 e8 18                    # shr eax,24
+e8 @put_hex                 # call put_hex        byte 3
+b0 20                       # mov al,32
+e8 @put                     # call put
+e9 @main                    # jmp main (near)
+
+## ---- do_define: DEFINE name body ----
+:do_define
+e8 @next_word               # call next_word      the name
+83 fb 02                    # cmp ebx,2           must contain a non-hex letter
+0f 85 @err_name             # jne err_name (near)
+41 83 ff 1f                 # cmp r15d,31
+0f 87 @err_name             # ja err_name (near)
+45 89 e5                    # mov r13d,r12d       take it back out of the output
+e8 @load_name               # call load_name
+48 b8 44 45 46 49 4e 45 00 00   # mov rax,"DEFINE"
+bf 40 00 60 00              # mov edi,0x600040
+48 3b 07                    # cmp rax,[rdi]
+0f 84 @err_name             # je err_name (near)  DEFINE is not a macro name
+e8 @mlookup                 # call mlookup
+48 85 c0                    # test rax,rax
+0f 85 @err_dup              # jnz err_dup (near)
+41 81 fe 00 04 00 00        # cmp r14d,1024
+0f 83 @err_macfull          # jae err_macfull (near)
+45 89 f0                    # mov r8d,r14d
+41 c1 e0 07                 # shl r8d,7
+41 81 c0 00 10 60 00        # add r8d,0x601000    the new entry
+be 40 00 60 00              # mov esi,0x600040
+48 8b 06                    # mov rax,[rsi]       copy the 32-byte name
+49 89 00                    # mov [r8],rax
+48 8b 46 08                 # mov rax,[rsi+8]
+49 89 40 08                 # mov [r8+8],rax
+48 8b 46 10                 # mov rax,[rsi+16]
+49 89 40 10                 # mov [r8+16],rax
+48 8b 46 18                 # mov rax,[rsi+24]
+49 89 40 18                 # mov [r8+24],rax
+e8 @next_word               # call next_word      the body
+83 fb 01                    # cmp ebx,1           must be all hex, not empty
+0f 85 @err_body             # jne err_body (near)
+41 83 ff 40                 # cmp r15d,64
+0f 87 @err_body             # ja err_body (near)  over 64 hex digits
+41 f7 c7 01 00 00 00        # test r15d,1
+0f 85 @err_body             # jnz err_body (near) odd count
+45 89 e5                    # mov r13d,r12d       take it back out of the output
+45 89 78 20                 # mov [r8+32],r15d    body length
+31 c9                       # xor ecx,ecx
+:db_loop
+44 39 f9                    # cmp ecx,r15d
+73 &db_done                 # jae db_done
+41 0f b6 84 0c 00 10 62 00  # movzx eax,byte [r12+rcx+0x621000]
+41 88 44 08 24              # mov [r8+rcx+36],al
+ff c1                       # inc ecx
+eb &db_loop                 # jmp db_loop
+:db_done
+41 ff c6                    # inc r14d
+e9 @main                    # jmp main (near)
+
+## ---- finish: write the whole output ----
+:finish
+be 00 10 62 00              # mov esi,0x621000
+44 89 ea                    # mov edx,r13d
+:fl_loop
+48 85 d2                    # test rdx,rdx
+74 &exit_ok                 # jz exit_ok
+b8 01 00 00 00              # mov eax,1           write
+89 c7                       # mov edi,eax         stdout
+0f 05                       # syscall
+48 85 c0                    # test rax,rax
+7e &err_write               # jle err_write
+48 01 c6                    # add rsi,rax
+48 29 c2                    # sub rdx,rax
+eb &fl_loop                 # jmp fl_loop
+:exit_ok
+31 ff                       # xor edi,edi
+eb &do_exit                 # jmp do_exit
+
+## ---- error exits ----
+:err_char
+bf 01 00 00 00 eb &do_exit  # exit 1
+:err_read
+bf 03 00 00 00 eb &do_exit  # exit 3
+:err_write
+bf 04 00 00 00 eb &do_exit  # exit 4
+:err_name
+bf 05 00 00 00 eb &do_exit  # exit 5
+:err_dup
+bf 06 00 00 00 eb &do_exit  # exit 6
+:err_undef
+bf 07 00 00 00 eb &do_exit  # exit 7
+:err_macfull
+bf 08 00 00 00 eb &do_exit  # exit 8
+:err_outfull
+bf 0a 00 00 00 eb &do_exit  # exit 10
+:err_body
+bf 0c 00 00 00 eb &do_exit  # exit 12
+:err_string
+bf 0d 00 00 00 eb &do_exit  # exit 13
+:err_number
+bf 0e 00 00 00              # exit 14, falls into do_exit
+:do_exit
+b8 3c 00 00 00              # mov eax,60          exit
+0f 05                       # syscall
+
+## ---- getc: eax = next character (pushed-back first), or -1 ----
+:getc
+45 85 c9                    # test r9d,r9d
+78 &gc_read                 # js gc_read          nothing pushed back
+44 89 c8                    # mov eax,r9d
+41 83 c9 ff                 # or r9d,-1
+c3                          # ret
+:gc_read
+45 85 d2                    # test r10d,r10d      end of input already seen?
+75 &gc_eof                  # jnz gc_eof
+31 c0                       # xor eax,eax         read
+31 ff                       # xor edi,edi         stdin
+be 00 00 60 00              # mov esi,0x600000
+ba 01 00 00 00              # mov edx,1
+0f 05                       # syscall
+48 85 c0                    # test rax,rax
+78 &err_read                # js err_read (short; first written near, the oracle showed short fits)
+74 &gc_eof0                 # jz gc_eof0
+0f b6 06                    # movzx eax,byte [rsi]
+c3                          # ret
+:gc_eof0
+41 ba 01 00 00 00           # mov r10d,1
+:gc_eof
+83 c8 ff                    # or eax,-1
+c3                          # ret
+
+## ---- classify: ecx = 0 not a word character, 1 hex digit, 2 other word character ----
+:classify
+89 c2                       # mov edx,eax
+83 ea 30                    # sub edx,48
+83 fa 09                    # cmp edx,9
+76 &cl_hex                  # jbe cl_hex          0-9
+89 c2                       # mov edx,eax
+83 ea 61                    # sub edx,97
+83 fa 05                    # cmp edx,5
+76 &cl_hex                  # jbe cl_hex          a-f
+83 fa 19                    # cmp edx,25
+76 &cl_word                 # jbe cl_word         g-z
+89 c2                       # mov edx,eax
+83 ea 41                    # sub edx,65
+83 fa 19                    # cmp edx,25
+76 &cl_word                 # jbe cl_word         A-Z
+83 f8 5f                    # cmp eax,'_'
+74 &cl_word                 # je cl_word
+31 c9                       # xor ecx,ecx
+c3                          # ret
+:cl_hex
+b9 01 00 00 00              # mov ecx,1
+c3                          # ret
+:cl_word
+b9 02 00 00 00              # mov ecx,2
+c3                          # ret
+
+## ---- put: al into the output buffer ----
+:put
+41 81 fd 00 00 00 01        # cmp r13d,0x1000000
+0f 83 @err_outfull          # jae err_outfull (near)
+41 88 85 00 10 62 00        # mov [r13+0x621000],al
+41 ff c5                    # inc r13d
+c3                          # ret
+
+## ---- put_hex: al as two hex digits ----
+:put_hex
+89 c2                       # mov edx,eax
+c1 e8 04                    # shr eax,4
+83 e0 0f                    # and eax,15
+e8 @hexdig                  # call hexdig         high digit
+89 d0                       # mov eax,edx
+83 e0 0f                    # and eax,15
+eb &hexdig                  # jmp hexdig          low digit
+:hexdig
+83 f8 0a                    # cmp eax,10
+72 &hd_num                  # jb hd_num
+83 c0 27                    # add eax,39          10-15 become a-f
+:hd_num
+83 c0 30                    # add eax,48
+eb &put                     # jmp put
+
+## ---- mlookup: name at 0x600040; rax = macro entry or 0 ----
+:mlookup
+be 40 00 60 00              # mov esi,0x600040
+31 c9                       # xor ecx,ecx
+b8 00 10 60 00              # mov eax,0x601000
+:ml_loop
+44 39 f1                    # cmp ecx,r14d
+73 &ml_none                 # jae ml_none
+48 8b 16                    # mov rdx,[rsi]
+48 3b 10                    # cmp rdx,[rax]
+75 &ml_next                 # jne ml_next
+48 8b 56 08                 # mov rdx,[rsi+8]
+48 3b 50 08                 # cmp rdx,[rax+8]
+75 &ml_next                 # jne ml_next
+48 8b 56 10                 # mov rdx,[rsi+16]
+48 3b 50 10                 # cmp rdx,[rax+16]
+75 &ml_next                 # jne ml_next
+48 8b 56 18                 # mov rdx,[rsi+24]
+48 3b 50 18                 # cmp rdx,[rax+24]
+75 &ml_next                 # jne ml_next
+c3                          # ret                 found
+:ml_next
+05 80 00 00 00              # add eax,128
+ff c1                       # inc ecx
+eb &ml_loop                 # jmp ml_loop
+:ml_none
+31 c0                       # xor eax,eax
+c3                          # ret
+
+## ---- load_name: r15d bytes at output+r12 into the name buffer, zero-padded ----
+:load_name
+31 c0                       # xor eax,eax
+bf 40 00 60 00              # mov edi,0x600040
+48 89 07                    # mov [rdi],rax
+48 89 47 08                 # mov [rdi+8],rax
+48 89 47 10                 # mov [rdi+16],rax
+48 89 47 18                 # mov [rdi+24],rax
+31 c9                       # xor ecx,ecx
+:ln_loop
+44 39 f9                    # cmp ecx,r15d
+73 &ln_done                 # jae ln_done
+41 0f b6 84 0c 00 10 62 00  # movzx eax,byte [r12+rcx+0x621000]
+88 04 0f                    # mov [rdi+rcx],al
+ff c1                       # inc ecx
+eb &ln_loop                 # jmp ln_loop
+:ln_done
+c3                          # ret
+
+## ---- next_word: skip whitespace, copy one word into the output scratch ----
+## ----   r12d = where it starts, r15d = length, ebx = class (0 empty, 1 hex, 2 name)
+:next_word
+e8 @getc                    # call getc
+83 f8 20                    # cmp eax,32
+74 &next_word               # je next_word
+83 f8 09                    # cmp eax,9
+74 &next_word               # je next_word
+83 f8 0a                    # cmp eax,10
+74 &next_word               # je next_word
+83 f8 0d                    # cmp eax,13
+74 &next_word               # je next_word
+45 89 ec                    # mov r12d,r13d
+31 db                       # xor ebx,ebx
+45 31 ff                    # xor r15d,r15d
+:nw_loop
+e8 @classify                # call classify
+85 c9                       # test ecx,ecx
+74 &nw_end                  # jz nw_end
+39 d9                       # cmp ecx,ebx
+76 &nw_keep                 # jbe nw_keep
+89 cb                       # mov ebx,ecx
+:nw_keep
+e8 @put                     # call put
+41 ff c7                    # inc r15d
+e8 @getc                    # call getc
+eb &nw_loop                 # jmp nw_loop
+:nw_end
+41 89 c1                    # mov r9d,eax         push the terminator back
+c3                          # ret

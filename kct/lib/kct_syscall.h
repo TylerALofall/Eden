@@ -1,0 +1,46 @@
+/* NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | kct_syscall.h: answers #include for syscall.h (44) (sys/syscall.h). 7-bit ASCII, A-21 subset, zero heap, zero float, deterministic. */
+
+#define KCT_HDR_KCT_SYSCALL_H 1
+/* Linux x86-64 core syscall numbers (deterministic integer constants) */
+#define SYS_read 0
+#define SYS_write 1
+#define SYS_open 2
+#define SYS_close 3
+#define SYS_stat 4
+#define SYS_fstat 5
+#define SYS_lstat 6
+#define SYS_poll 7
+#define SYS_lseek 8
+#define SYS_mmap 9
+#define SYS_mprotect 10
+#define SYS_munmap 11
+#define SYS_ioctl 16
+#define SYS_access 21
+#define SYS_pipe 22
+#define SYS_select 23
+#define SYS_dup 32
+#define SYS_dup2 33
+#define SYS_getpid 39
+#define SYS_socket 41
+#define SYS_exit 60
+#define SYS_wait4 61
+#define SYS_kill 62
+#define SYS_uname 63
+#define SYS_fcntl 72
+#define SYS_getcwd 79
+#define SYS_chdir 80
+#define SYS_rename 82
+#define SYS_mkdir 83
+#define SYS_rmdir 84
+#define SYS_unlink 87
+#define SYS_readlink 89
+#define SYS_chmod 90
+#define SYS_getuid 102
+#define SYS_getgid 104
+#define SYS_geteuid 107
+#define SYS_getegid 108
+#define SYS_prctl 157
+#define SYS_getdents64 217
+#define SYS_exit_group 231
+#define SYS_openat 257
+#define SYS_newfstatat 262

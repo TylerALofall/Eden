@@ -1,0 +1,35 @@
+Round 2 Part B | x86-64 LP64 | independent of Part A
+Reset before each call. A is a 24-byte array, B a separate 12-byte array.
+Use OBJ_A_CAP and OBJ_B_CAP respectively at declaration and handle construction.
+A starts 000102030405060708090a0b0c0d0e0f1011121314151617
+B starts 80ff007fa55ac33c10ef42bd
+TWIN is another handle with A's base and OBJ_A_CAP capacity.
+NULL is a null handle. BAD is a handle with null base and zero capacity.
+MAX denotes unsigned long zero minus one.
+Columns: vector destination source destination-offset source-offset count description
+V1 A B 12 0 12 Exact destination and source end
+V2 A B 13 0 12 One byte beyond destination
+V3 A B 24 12 0 Both offsets at end, empty copy
+V4 A B 25 0 0 Destination offset beyond end even with zero count
+V5 A B 8 0 MAX Count addition would wrap
+V6 A B 0 8 5 Source one byte too short
+V7 A A 0 3 12 Overlap toward lower addresses
+V8 A A 3 0 12 Overlap toward higher addresses
+V9 NULL B 0 0 1 Missing destination
+V10 A NULL 0 0 1 Missing source
+V11 BAD NULL 0 0 1 Destination base null before missing source
+V12 A BAD 25 0 0 Source base null before destination range
+V13 A B 24 12 1 Both ranges short; destination first
+V14 A B 0 13 0 Source offset beyond end even with zero count
+V15 A A 4 4 8 Identical interval
+V16 A B MAX 0 2 Destination offset addition would wrap
+V17 A B 1 MAX 2 Source offset addition would wrap
+V18 A B 2 3 4 Distinct objects, both offsets nonzero
+V19 A TWIN 2 0 10 Distinct handles with equal base
+V20 NULL NULL 0 0 0 Both missing; zero count still checks destination
+
+Output: lowercase contiguous two-digit hex, no spaces after the final byte,
+one LF per line. For NULL or BAD destination print an empty dst= field:
+there are no destination bytes to inspect. In those cases both backing arrays
+still exist. Check they are unchanged independently of the printed field.
+On failure with a valid destination print its entire unchanged storage.

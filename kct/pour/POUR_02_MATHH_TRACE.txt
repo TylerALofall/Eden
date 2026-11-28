@@ -1,0 +1,67 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | POUR 02, THE PINNED math.h TRACE UNDER MAP D (Astra's order) - the record
+Written 2026-11-23 05:34 UTC by Claude. Order:
+kct/receipts/astra_pour02/Astra_Pour_02_MathH_Trace_Order_RELAYED.txt.
+Every number came out of a command run here. A SCRATCH TRACE: nothing adopted,
+no pour run, no vote.
+
+START: the pinned glibc 2.44 tree (tarball 37f600f2...c667 == pin, kept on
+  this bench); kct_cc stage 1.5; EXACT map D - the table Astra returned,
+  kct/receipts/astra_pour02/Astra_r40_Map_D_KCT_HEADERS.txt, 75 lines 5211
+  bytes 9c5db2eb18f5bcb7017ca14d6b17c460732e672cb90a74f7519cc76c8e2554fa.
+  Unchanged parent: glibc-2.44/include/math.h (sha256 c3fc2a1cf085d341...).
+
+1. FIRST REFUSAL UNDER EXACT MAP D (preserved):
+   code 64 (include not found), name math/math.h, at line 7 of
+   glibc-2.44/include/math.h ('#include <math/math.h>'). No GNU header opened.
+
+2. ONE MAPPING AT A TIME (scratch copy; each header opened is from strace -e
+   open,openat on kct_cc - the kernel's record, not ours). Each name had
+   exactly ONE file in the tree at that name below a search folder (find),
+   so no ranking choice was needed at any step:
+   +1 FORWARD math/math.h glibc-2.44/math/math.h
+      -> 64, bits/libc-header-start.h, line 27 of glibc-2.44/math/math.h
+         opened: math/math.h
+   +2 FORWARD bits/libc-header-start.h glibc-2.44/bits/libc-header-start.h
+      -> 64, features.h, line 33 of glibc-2.44/bits/libc-header-start.h
+         opened: + bits/libc-header-start.h (its line-28 #error guard passed:
+         math.h defines __GLIBC_INTERNAL_STARTING_HEADER_IMPLEMENTATION)
+   +3 FORWARD features.h glibc-2.44/include/features.h
+      (the other two files ending in features.h are bits/platform/features.h,
+      a different name)
+      -> 41, __GLIBC_USE, line 510 of glibc-2.44/include/features.h
+         opened: + include/features.h, then through map D's doors
+         sysdeps/unix/sysv/linux/features-time64.h,
+         sysdeps/x86/bits/wordsize.h,
+         sysdeps/unix/sysv/linux/x86/bits/timesize.h,
+         sysdeps/x86/bits/wordsize.h (again; it has no guard)
+   Final scratch map: 78 lines 5372 bytes
+     1c769b9f830ef2b53f32857c096b721aa0a1866c14339bf1ae3d974cee61903b
+
+3. THE CODE 41, IDENTIFIED
+   INVOCATION: glibc-2.44/include/features.h line 510
+     '#if __GLIBC_USE (ISOC23)'
+   ACTIVE DEFINITION: glibc-2.44/include/features.h line 197
+     '#define __GLIBC_USE(F)	__GLIBC_USE_ ## F' - the only definition of
+     __GLIBC_USE( in the whole tree (grep). kct_cc took the #define at 197;
+     it refuses the USE in #if at 510 (stage 2 work: a function-like macro
+     plus ## pasting).
+   WHAT IT WOULD EXPAND TO: __GLIBC_USE_ISOC23, set at line 272
+     ('# define __GLIBC_USE_ISOC23 0') - lines 268-273 choose 0 unless
+     _ISOC23_SOURCE, _ISOC2Y_SOURCE or __STDC_VERSION__ > 201710L.
+   GNU WITNESS (gcc 13.3 -E -dM -undef -nostdinc -std=c99 -ffreestanding
+     -D__x86_64__=1 -D__LP64__=1, the team's oracle flags, include folders
+     include, sysdeps/unix/sysv/linux/x86, sysdeps/unix/sysv/linux,
+     sysdeps/x86, the root - a LABELLED, PARTIAL order, not the configured
+     one): __STDC_VERSION__ 199901L, __GLIBC_USE_ISOC23 0, the same
+     __GLIBC_USE definition. So under our settings the line reads #if 0.
+   LOOK-AHEAD, GCC ONLY (not a kct_cc result): GCC itself stops later, at
+     include/features.h line 540 -> include/sys/cdefs.h line 26, column 55,
+     'missing binary operator before token "("' on IS_IN (libc) - glibc's
+     own build force-includes its symbol header first. Gemini's 2.36 trace
+     found its 41 in sys/cdefs.h; on 2.44 the first 41 comes earlier, in
+     features.h itself, and sys/cdefs.h is the next file after it.
+
+SEARCH ORDER: configure NOT run (Astra: leave it this round). Every step
+  above had a single candidate, so this trace does not depend on the order.
+  The derived reading of configure.ac plus the Implies files (Claude and
+  Gemini, independently, labelled derived) is a separate task.

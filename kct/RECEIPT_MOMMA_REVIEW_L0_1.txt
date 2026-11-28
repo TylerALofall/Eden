@@ -1,0 +1,53 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | receipt: the second lineage's (K3, Kimi) verdict on the package and on L0 DESIGN NOTE 1, relayed by the Architect - with the cutter's measurements on her two flags
+Written 2026-11-20 05:38 UTC by a Claude session in the cutter's seat. Her words kept as relayed
+(UTF-8, in the branch): kct/branch_utf8/receipts/
+MOMMA_REVIEW_L0_AND_PACKAGE_AS_RELAYED.txt, sha256 567fce8a89e7d66af756339c92cb232b4313dfb95c9735434fd98b0da559dfa7.
+
+PACKAGE VERIFIED in her hands: 617 files (MANIFEST.sha256's 616 lines and
+  the manifest itself), manifest clean, chain intact; the five
+  ATOMS -> ATOMS-MODIFIED moves in funnel/REGISTRY_MOVES.txt.
+  The stack name: she calls ATOMS-MODIFIED provisional and leaves it to the
+  Architect. He already handed it to the cutter in chat ("You name the
+  stack ? atoms is what we were calling them"); ATOMS-MODIFIED is the
+  name, DERIVED-CUT stays on record as her suggestion.
+
+L0 DESIGN NOTE 1 - APPROVED TO CODE, with her rulings (L0 steps one and two
+  were built and booted on 2026-11-19 and 2026-11-20 under the same choices:
+  kct/l0/L0_STEP1_BUILD.txt, L0_STEP2_BUILD.txt):
+  Q-L1 the cutter's guard-page layout (guard 0x500000, stack 0x501000-
+       0x504FFF, tables 0x505000-0x50BFFF, memsz 0xD000) - as built.
+  3c   no L0 frame of 4096 bytes or more, checked on m2's output - ruled in.
+  Front route (a) approved; the stricter boot check (size == file length,
+       no overlapping segments) adopted. Her text says "kct_cc-built" and
+       "7866/7866/7866": the L0 images are built by m2 with kct_front and
+       kct_front2 (kct_cc did not exist yet), and 7866 bytes is kct_bytes'
+       size - noted; the ruling stands for route (a) as built.
+  Q-L2 fn_ names (fn_io_outb, fn_io_inb, fn_arch_halt), A-27 - confirmed.
+  Q-L3 provenance is source-agnostic: an adapted Gemini module follows the
+       adapted-GNU rule - original to quarantine with its hash, the adapted
+       copy in ATOMS-MODIFIED, the origin in the registry.
+  kct_ by replacement, not stacking; the one-way translator with its guard
+       against files already holding kct_ names - approved.
+  The signed pointer compare in m2 (found by the library probes): her
+       direction - for kct_cc's next layer, m2 untouched. Recorded: a kct_cc
+       that compares pointers unsigned no longer equals m2's m0 on #-free
+       sources (oracle O1), so it needs its own oracle and a design note
+       first.
+  Her list of the Architect's open rulings, as the files stand: the stack
+       name - handed to the cutter, done; Q-L4 - DECIDED (L0 DESIGN NOTE 1
+       ADDENDUM 1 g: QEMU, grub-mkrescue, xorriso, mtools installed as
+       declared eyes); Q-L5 - DECIDED (ADDENDUM 2 a: "welcome to Eden").
+
+HER FLAG F1 - float paths under ATOMS: MEASURED, AND LARGER
+  kct/stack/HOLLOW_ATOMS_1_NOTE.txt: 180 of the 221 ATOMS are hollow -
+  comments only, the compiler sees no token (m2 alone gives the same m0 as
+  for an empty file, cmp 0). All 51 sysdeps/ieee754 rows are hollow. 41
+  ATOMS carry code. The STACKS file now carries a provenance stamp (which
+  gate produced its rows). No row moved: labelling the 180 is the
+  Architect's to rule.
+HER FLAG F2 - the library checks: their paths are kct/lib/BATCH1_CHECKS.sh,
+  kct/lib/BATCH2_CHECKS.sh, kct/lib/BATCH3_CHECKS.sh,
+  kct/lib/FORWARD1_CHECKS.sh (all four in the manifest, run from the
+  hypervision folder: bash kct/lib/BATCH1_CHECKS.sh). Run here again
+  today: 21/0, 19/0, 18/0, 16/0. Gemini's transcript shows the same four
+  passing on his machine (kct/RECEIPT_GEMINI_CPP_REVIEW_1.txt).

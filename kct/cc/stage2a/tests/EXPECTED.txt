@@ -1,0 +1,35 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | STAGE 2A PROBES - the expected results, written from GNU cpp BEFORE stage 2A was built. probe | want | GNU (gcc -E -P -undef -nostdinc -std=c99 -ffreestanding -funsigned-char -D__x86_64__=1 -D__LP64__=1, then m2 | m0 | hex2 and run; also gcc compiling the same preprocessed text)
+p01_glibc_use | exit 2 | cpp 0, via m2 2, via gcc 2
+p02_gnuc_prereq_off | exit 7 | cpp 0, via m2 7, via gcc 7
+p03_gnuc_prereq_on | exit 47 | cpp 0, via m2 47, via gcc 47
+p04_nested | exit 21 | cpp 0, via m2 21, via gcc 21
+p05_parens_commas | exit 56 | cpp 0, via m2 56, via gcc 56
+p06_empty_args | exit 73 | cpp 0, via m2 73, via gcc 73
+p07_paste_names | exit 42 | cpp 0, via m2 42, via gcc 42
+p08_variadic_count | exit 35 | cpp 0, via m2 35, via gcc 35
+p09_rescan_f29 | exit 11 | cpp 0, via m2 11, via gcc 11
+p10_self_reference | exit 4 | cpp 0, via m2 4, via gcc 4
+p11_paint_through_argument | exit 10 | cpp 0, via m2 10, via gcc 10
+p12_object_to_function | exit 42 | cpp 0, via m2 42, via gcc 42
+p13_name_without_paren | exit 3 | cpp 0, via m2 3, via gcc 3
+p14_args_expanded_first | exit 99 | cpp 0, via m2 99, via gcc 99
+p15_variadic_empty | exit 56 | cpp 0, via m2 56, via gcc 56
+p16_deep_same_macro | exit 4 | cpp 0, via m2 4, via gcc 4
+p17_spliced_call | exit 6 | cpp 0, via m2 6, via gcc 6
+p18_unused_argument | exit 7 | cpp 0, via m2 7, via gcc 7
+p19_line_in_call | exit 4 | cpp 0, via m2 4, via gcc 4
+p20_defined_beside_call | exit 34 | cpp 0, via m2 34, via gcc 34
+r70_call_not_closed | refused 70 | GNU: error: unterminated argument list invoking macro "F"
+r71_argument_count | refused 71 | GNU: error: macro "F" requires 2 arguments, but only 1 given
+r71b_variadic_too_few | refused 71 | GNU: GNU cpp ACCEPTS
+r72_hash_without_parameter | refused 72 | GNU: error: '#' is not followed by a macro parameter
+r73_paste_at_start | refused 73 | GNU: error: '##' cannot appear at either end of a macro expansion
+r74_va_args_not_variadic | refused 74 | GNU: GNU cpp ACCEPTS
+r75_named_variadic | refused 75 | GNU: GNU cpp ACCEPTS
+r75b_comma_paste_va_args | refused 75 | GNU: GNU cpp ACCEPTS
+r75c_va_opt | refused 75 | GNU: GNU cpp ACCEPTS
+r76_duplicate_parameter | refused 76 | GNU: error: duplicate macro parameter "a"
+r77_paste_not_one_token | refused 77 | GNU: error: pasting "+" and "-" does not give a valid preprocessing token
+k41_text_use_still_refused | refused 41 | GNU: GNU cpp ACCEPTS
+k45_defined_from_macro | refused 45 | GNU: error: operator "defined" requires an identifier
+k45b_defined_in_arguments | refused 45 | GNU: error: operator "defined" requires an identifier

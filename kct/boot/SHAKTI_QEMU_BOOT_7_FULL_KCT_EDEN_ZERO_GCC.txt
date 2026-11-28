@@ -1,0 +1,37 @@
+# NOTE 101 | KCT | SHAKTI OS, BOOT 7 - THE FULL EDEN, BUILT BY OUR CHAIN, ON BARE METAL, NO GCC EDEN - the record. Claude, 2026-11-25 12:52 UTC. A TEST: nothing adopted.
+PACKAGE: 2026_11_25_shakti_boot7_full_kct_eden_zero_gcc.tar.gz, 129604 bytes, sha256 2d59f7468f65495816fa6d426f358cc6aeccf6c00743967b11e1c445e1bea9f7; no unsafe paths, no links; MANIFEST OK.
+CHECKED HERE, each with Claude's own steps:
+  BUILT BY OUR CHAIN: kct_atoms/kct_eden_full_boot7.c with his headers as kct_ copies in Team Kit 1's library:
+    KCT lane -> m0 -> hex2_gen2 = 0/0/0.
+  The embedded bytes (.byte lines of arch/x86_64/kct_eden_full_bin.S): 53,162 bytes, FNV-1a 64 0x321D07B325024B7F (= his);
+    they occur INTACT inside the program built here by the lane (at byte 191) - seed-chain bytes.
+  No 0f 05 (syscall) pair. In the function region (60 functions): 897 references, ALL relative ('@'), ZERO fixed ('$'),
+    every target inside the region. Option 2 (words outside) worked: the 99 fixed text addresses of Boot 5 are gone.
+  Coverage: Boot 5's Eden functions are present, the four that held text renamed with _w (garden_init, zone_exec_cmd,
+    sol_speed_replay, format_view_xml) and taking the word table; boot_info_validate and diag_format_panic left out.
+  NO GCC EDEN: nm on his Boot 7 kernel shows only g_eden_boot7_wtab (read-only words), shakti_eden_boot7_report (the caller)
+    and shakti_kct_eden_full_boot7 (the KCT bytes). The 53,162 bytes are inside the kernel ELF.
+  THE PASS IS EARNED AT RUN TIME: kernel/eden_boot7_report.c invokes the KCT bytes, requires 606 bytes out, and computes
+    the FNV-1a of that live output against 0x3B1BE364EC89A75E - which is the FNV-1a of Sol's ORIGINAL transcript (checked here).
+BOOT: grub 0 both; qemu (timeout 30s) 124 both; Boot 3's grub.cfg.
+
+NORMAL KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HSHAKTI_HOME: boot=OK arch=x86_64 kernel_start=0x0000000000100000 kernel_end=0x000000000013E000 avail_ram=0x0000000007F7FC00^M
+  OK: status^M
+  DIAG_RING: cap=32 used=4 total=4 overwritten=0 rejected=0 next_seq=5^M
+  MEM_OWNER: cap=32 used=1 claimed=0x000000000003E000 rejected=0^M
+  TICK_CLOCK: seq=4 epoch=0 frame=4 reg=0 sat=0 events=4/64 dropped=0^M
+  FILE_QUARANTINE: cap=16 used=0 quar=0 recon=0 rej=0 exec_den=0^M
+  MOTHERSHIP: epoch=2 beat=1 ratio=1:64:32 page_cap=1 shapes=3 stopped=0 goal=welcome to Eden^M
+  TOOLCALL_BOOT_1: strlen("welcome to Eden")=15 toupper('s')=S isdigit('7')=1^M
+  TOOLCALL_BOOT_2: hex64=16 ctz=3 strcspn=6 memrchr_off=4 bswap_ok=1 rotl32=0x0000000023456781 rotr32=0x0000000081234567^M
+  TOOLCALL: cap=32 reg=11 ok=10 ref=1 tamper=0 denied=1^M
+  EDEN_BOOT7_FULL_1: bytes=53162 hash=0x321D07B325024B7F fixed_refs=0 syscalls=0 tamper_refused=1^M
+  EDEN_BOOT7_FULL_2: sol_speed_bytes=606 transcript_fnv64=0x3B1BE364EC89A75E gcc_eden_objs=0 status=PASS^M
+  SHAKTI_HOME: status=READY halt=expected_m1^M
+
+PANIC KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HPANIC: file=kernel/kmain.c line=135 code=0x00000000DEAD0001 reason=deliberate panic-and-halt verification test^M
+
+RESULT: PASS both. Claude's Boot 6 prediction 3 ('no gcc-built Eden code linked') is MET in Boot 7.
+  Note: the line's 'gcc_eden_objs=0' is printed text; nm is the measured proof above. The rest of Shakti is still gcc-built.

@@ -1,0 +1,66 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.0 | runtime prelude, M0 language (uses macros.m0)
+# Every compiled program carries this. It has no ELF header: the compiler
+# writes the header itself, with sizes it has counted (CALLING_CONVENTION.txt).
+#   rt_start   the entry point: calls fn_main, exits with its return value
+#   sys_read(fd, buf, n)   sys_write(fd, buf, n)   sys_open(path, flags, mode)
+#   sys_close(fd)          sys_exit(code)
+# Builtins follow the calling convention: arguments pushed left to right,
+# so with three arguments the first is at [rbp+32], the second at [rbp+24],
+# the third at [rbp+16]; with one argument it is at [rbp+16].
+# Each returns the syscall's result in rax (negative on error).
+# Syscalls used: 0, 1, 2, 3, 60 - the A-14 set.
+
+:rt_start
+call_rel32 @fn_main
+mov_rdi_rax                         # exit code = main's return value
+mov_eax_imm32 %60
+syscall
+
+:sys_read
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 20                # fd
+mov_rsi_rbp_disp8 18                # buf
+mov_rdx_rbp_disp8 10                # n
+mov_eax_imm32 %0
+syscall
+pop_rbp
+ret
+
+:sys_write
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 20                # fd
+mov_rsi_rbp_disp8 18                # buf
+mov_rdx_rbp_disp8 10                # n
+mov_eax_imm32 %1
+syscall
+pop_rbp
+ret
+
+:sys_open
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 20                # path (zero-terminated)
+mov_rsi_rbp_disp8 18                # flags
+mov_rdx_rbp_disp8 10                # mode
+mov_eax_imm32 %2
+syscall
+pop_rbp
+ret
+
+:sys_close
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 10                # fd
+mov_eax_imm32 %3
+syscall
+pop_rbp
+ret
+
+:sys_exit
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 10                # code
+mov_eax_imm32 %60
+syscall

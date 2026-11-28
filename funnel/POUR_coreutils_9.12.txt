@@ -1,0 +1,210 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | THE FUNNEL | first pour: every .c file of coreutils 9.12 through gate_scan (repaired K3 draft), two passes
+Source: coreutils-9.12.tar.xz sha256 a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210 (GNU signature good). Discovery results, not lineage (A-13 draft).
+Pass 1 (as shipped): ATOMS 1  DERIVED 111  REFUSED 89  WORKFLOW 1131  
+Pass 2 (non-atoms with #include lines stripped): ATOMS 111  REFUSED 89  WORKFLOW 1131  
+ATOMS total: 112 (pass1 = clean as shipped; pass2 = clean once includes are stripped)
+
+== ATOMS (pass, path) ==
+pass2 gl/lib/root-dev-ino.c
+pass2 gl/tests/test-fadvise.c
+pass1 gnulib-tests/from-glibc/support/test-driver.c
+pass2 gnulib-tests/test-arpa_inet-h.c
+pass2 gnulib-tests/test-c-strtod.c
+pass2 gnulib-tests/test-c-strtold.c
+pass2 gnulib-tests/test-c32_apply_type_test.c
+pass2 gnulib-tests/test-closein.c
+pass2 gnulib-tests/test-cpu-supports.c
+pass2 gnulib-tests/test-ctype-h.c
+pass2 gnulib-tests/test-di-set.c
+pass2 gnulib-tests/test-environ.c
+pass2 gnulib-tests/test-fadvise.c
+pass2 gnulib-tests/test-fnmatch-h.c
+pass2 gnulib-tests/test-fpending.c
+pass2 gnulib-tests/test-fseterr.c
+pass2 gnulib-tests/test-fstat.c
+pass2 gnulib-tests/test-getrandom.c
+pass2 gnulib-tests/test-i-ring.c
+pass2 gnulib-tests/test-isblank.c
+pass2 gnulib-tests/test-isnand-nolibm.c
+pass2 gnulib-tests/test-isnanf-nolibm.c
+pass2 gnulib-tests/test-isnanl-nolibm.c
+pass2 gnulib-tests/test-iswblank.c
+pass2 gnulib-tests/test-iswctype.c
+pass2 gnulib-tests/test-langinfo-h.c
+pass2 gnulib-tests/test-largefile.c
+pass2 gnulib-tests/test-localcharset.c
+pass2 gnulib-tests/test-locale-h.c
+pass2 gnulib-tests/test-mbrtoc32-regular.c
+pass2 gnulib-tests/test-mbs_endswith1.c
+pass2 gnulib-tests/test-mbs_endswith3.c
+pass2 gnulib-tests/test-memcasecmp.c
+pass2 gnulib-tests/test-memcoll.c
+pass2 gnulib-tests/test-netdb-h.c
+pass2 gnulib-tests/test-netinet_in-h.c
+pass2 gnulib-tests/test-next-prime.c
+pass2 gnulib-tests/test-random.c
+pass2 gnulib-tests/test-sd-dlopen.c
+pass2 gnulib-tests/test-select-stdin.c
+pass2 gnulib-tests/test-selinux-context-h.c
+pass2 gnulib-tests/test-selinux-label-h.c
+pass2 gnulib-tests/test-selinux-selinux-h.c
+pass2 gnulib-tests/test-setlocale2.c
+pass2 gnulib-tests/test-snprintf-posix.c
+pass2 gnulib-tests/test-sockets.c
+pass2 gnulib-tests/test-str_endswith.c
+pass2 gnulib-tests/test-str_startswith.c
+pass2 gnulib-tests/test-string-h.c
+pass2 gnulib-tests/test-sys_ioctl-h.c
+pass2 gnulib-tests/test-sys_random-h.c
+pass2 gnulib-tests/test-sys_uio-h.c
+pass2 gnulib-tests/test-sys_utsname-h.c
+pass2 gnulib-tests/test-termios-h.c
+pass2 gnulib-tests/test-u64.c
+pass2 gnulib-tests/test-uname.c
+pass2 gnulib-tests/test-usleep.c
+pass2 gnulib-tests/test-utime-h.c
+pass2 gnulib-tests/test-verify-try.c
+pass2 gnulib-tests/test-wchar-h.c
+pass2 gnulib-tests/test-wctype-h.c
+pass2 gnulib-tests/test-xalloc-die.c
+pass2 gnulib-tests/test-year2038.c
+pass2 gnulib-tests/unicase/test-unicase-h.c
+pass2 gnulib-tests/unictype/test-unictype-h.c
+pass2 gnulib-tests/uninorm/test-uninorm-h.c
+pass2 gnulib-tests/unistr/test-unistr-h.c
+pass2 gnulib-tests/uniwidth/test-uc_width.c
+pass2 gnulib-tests/uniwidth/test-uniwidth-h.c
+pass2 gnulib-tests/wctob.c
+pass2 gnulib-tests/wctomb.c
+pass2 gnulib-tests/xgetcwd.c
+pass2 lib/dup-safer.c
+pass2 lib/fchown-stub.c
+pass2 lib/fd-safer-flag.c
+pass2 lib/fd-safer.c
+pass2 lib/fdatasync.c
+pass2 lib/fseek.c
+pass2 lib/ftell.c
+pass2 lib/getline.c
+pass2 lib/isblank.c
+pass2 lib/isnand.c
+pass2 lib/iswblank.c
+pass2 lib/iswdigit.c
+pass2 lib/mbtowc.c
+pass2 lib/pipe-safer.c
+pass2 lib/pipe2-safer.c
+pass2 lib/root-dev-ino.c
+pass2 lib/spawnattr_destroy.c
+pass2 lib/spawnattr_init.c
+pass2 lib/time.c
+pass2 lib/waitpid.c
+pass2 lib/wctype.c
+pass2 lib/windows-mutex.c
+pass2 lib/windows-once.c
+pass2 lib/windows-recmutex.c
+pass2 lib/windows-spin.c
+pass2 lib/wmemchr.c
+pass2 lib/xalignalloc.c
+pass2 lib/xgetcwd.c
+pass2 src/coreutils-arch.c
+pass2 src/coreutils-chgrp.c
+pass2 src/coreutils-dir.c
+pass2 src/coreutils-false.c
+pass2 src/coreutils-lbracket.c
+pass2 src/coreutils-md5sum.c
+pass2 src/coreutils-sha1sum.c
+pass2 src/coreutils-sha224sum.c
+pass2 src/coreutils-sha256sum.c
+pass2 src/coreutils-sha384sum.c
+pass2 src/coreutils-sha512sum.c
+pass2 src/coreutils-vdir.c
+
+== REFUSED (pass 1: FLOAT or ASM found) ==
+gl/lib/cl-strtod.c
+gnulib-tests/frexp.c
+gnulib-tests/frexpl.c
+gnulib-tests/randomd.c
+gnulib-tests/randoml.c
+gnulib-tests/test-alignasof.c
+gnulib-tests/test-array-mergesort.c
+gnulib-tests/test-bool.c
+gnulib-tests/test-byteswap.c
+gnulib-tests/test-c-strtod-mt.c
+gnulib-tests/test-c-strtod1.c
+gnulib-tests/test-c-strtold-mt.c
+gnulib-tests/test-c-strtold1.c
+gnulib-tests/test-endian.c
+gnulib-tests/test-float-h.c
+gnulib-tests/test-frexp.c
+gnulib-tests/test-frexpl.c
+gnulib-tests/test-getloadavg.c
+gnulib-tests/test-hash.c
+gnulib-tests/test-htonl.c
+gnulib-tests/test-intprops.c
+gnulib-tests/test-isinf.c
+gnulib-tests/test-math-h.c
+gnulib-tests/test-physmem.c
+gnulib-tests/test-printf-frexp.c
+gnulib-tests/test-printf-frexpl.c
+gnulib-tests/test-printf-posix2.c
+gnulib-tests/test-signbit.c
+gnulib-tests/test-stdc_memreverse8u.c
+gnulib-tests/test-stddef-h.c
+gnulib-tests/test-stdio-h.c
+gnulib-tests/test-strtod.c
+gnulib-tests/test-strtod1.c
+gnulib-tests/test-strtold.c
+gnulib-tests/test-strtold1.c
+gnulib-tests/test-trunc1.c
+gnulib-tests/test-trunc2.c
+gnulib-tests/test-truncl.c
+gnulib-tests/test-vasnprintf.c
+gnulib-tests/test-vasprintf-posix.c
+gnulib-tests/test-xstrtod.c
+gnulib-tests/test-xstrtold.c
+gnulib-tests/trunc.c
+gnulib-tests/truncl.c
+lib/alloca.c
+lib/c-strtod.c
+lib/cl-strtod.c
+lib/dtotimespec.c
+lib/frexp.c
+lib/frexpl.c
+lib/ftoastr.c
+lib/getgroups.c
+lib/getloadavg.c
+lib/hash.c
+lib/human.c
+lib/isinf.c
+lib/isnan.c
+lib/itold.c
+lib/memset_explicit.c
+lib/mini-gmp.c
+lib/mini-mpq.c
+lib/nanosleep.c
+lib/nproc.c
+lib/physmem.c
+lib/printf-args.c
+lib/printf-frexp.c
+lib/printf-frexpl.c
+lib/set-permissions.c
+lib/signbitd.c
+lib/signbitf.c
+lib/signbitl.c
+lib/strtod.c
+lib/strtold.c
+lib/vasnprintf.c
+lib/xnanosleep.c
+lib/xstrtod.c
+src/dd.c
+src/df.c
+src/getlimits.c
+src/numfmt.c
+src/od.c
+src/printf.c
+src/seq.c
+src/sleep.c
+src/sort.c
+src/stat.c
+src/tail.c
+src/timeout.c
+src/uptime.c

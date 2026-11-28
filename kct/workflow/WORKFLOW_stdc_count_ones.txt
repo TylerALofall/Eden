@@ -1,0 +1,120 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | WORKFLOW 1: the stdc_count_ones family (5 glibc 2.44 files) modified to pass our compiler; originals to REFUSED
+Written 2026-11-19 17:58 UTC by a Claude session in the cutter's seat, on the Architect's
+words (chat): make sure you put the original file in the reject stack
+once you modify the file to pass our tests ! And you're modifying the
+file not whitelisting a problem | If we need to make a new rule that we
+can talk about . But this suggestion you gave seems simple I'm trusting
+your opinion
+
+WHY THESE FIVE
+  The blocker ranking (kct/BLOCKERS_glibc_2.44.txt) put <stdbit.h> first:
+  65 stdlib files wait on it alone. All 65 have one shape:
+    #include <stdbit.h>
+    unsigned int
+    (NAME) (TYPE x)
+    {
+      return NAME (x);
+    }
+  In GNU's build NAME(x) in the body is a stdbit.h macro. Our compiler
+  has no preprocessor: the body would call the function itself, forever
+  (recursion, A-8). Measured probes: m2 refuses the (NAME) declarator
+  (error 20) and unsigned long long (error 20); takes unsigned long.
+  So freeing stdbit.h alone frees 0 of the 65; each file must change.
+
+THE ORIGINALS (glibc-2.44.tar.xz sha256 37f600f2...c667), path bytes sha256
+  stdlib/stdc_count_ones_uc.c 933 726f574a8466853b9ca7a1163377bfbade89f75faed307ba343d58532030d6d6
+  stdlib/stdc_count_ones_us.c 935 5efb76bc6ed03bf7d8eaef681d2d3530806c4e5d639c54f867eee776ea6aa443
+  stdlib/stdc_count_ones_ui.c 931 fa3c98ab1a86bfa4eed0e7d6c4dd8634d7cfb820b4c2c2990c72e66c89cded27
+  stdlib/stdc_count_ones_ul.c 941 f2cdaad9e7f9deb96b821de01465b0c18c263b40a550d4cf9ee80ec2511e6038
+  stdlib/stdc_count_ones_ull.c 953 fa9c5c2f4827289ab4fbe52fd98d0e056e38500097185aaf371a03494298f97c
+
+THE MODIFICATION, exactly, in every copy
+  - New line 1: a NOTE 101 comment naming this record.
+  - GNU's license comment (original lines 1-17) kept verbatim.
+  - A comment stating what was modified and why.
+  - Removed: the #include <stdbit.h> line (the copy needs nothing).
+  - The declarator written plainly: NAME (TYPE x) instead of (NAME) (TYPE x).
+  - ull only: unsigned long long int written as unsigned long (64 bits on
+    this machine; our compiler has no long long).
+  - The body: instead of calling the stdbit.h macro, it counts the one
+    bits itself: while x is not 0, add x & 1, shift x right by 1.
+  Copies: kct/workflow/glibc-2.44/stdlib/stdc_count_ones_XX.c (+ .txt
+  twins). License: GNU LGPL 2.1 or later, as the originals.
+
+HOW THEY ARE JUDGED (no exception anywhere: the same gate as every file)
+  GATE: each copy alone, with the harness line, through m2 | m0 |
+  hex2-gen2; every attempt written to the chained gate log
+  (kct/GATE_LOG_glibc_2.44.txt).
+  BEHAVIOR: one driver of ours (kct/workflow/tests/count_ones_driver.c)
+  prints the count for every unsigned char (256), every unsigned short
+  (65536), and 100000 xorshift64 values for unsigned int (low 32 bits),
+  unsigned long and the ull copy, plus 2^k, 2^k-1 and ~2^k for k 0-63.
+  Three builds: m2 (copies + driver), gcc + shim (copies + driver), and
+  gcc + shim with a REFERENCE in place of the copies
+  (kct/workflow/tests/count_ones_reference.c, test equipment: gcc's
+  __builtin_popcount, __builtin_popcountl, __builtin_popcountll).
+  EVIDENCE FOR THE ORIGINALS: each original given to m2 as gate 2 would
+  (its include line blanked) - before its move to REFUSED.
+
+PREDICTIONS (before any copy is written)
+  W1 each copy passes the gate alone: m2 m0 hex2-gen2 0 0 0.
+  W2 the three builds print byte-identical output, exit 0.
+  W3 each original (include line blanked) is refused by m2 with error 20,
+     on the (NAME) line.
+  W4 the m2-built driver calls write and exit only (sites: the prelude).
+  W5 every copy is 7-bit, holds no # line, and no include.
+
+ADDENDUM 1 (2026-11-19 17:59 UTC, before any copy was written)
+  Probe R4: m2 refuses the spelling unsigned long int (error 20). So the
+  ul copy also writes its type as unsigned long - the same change as the
+  ull copy, for the same reason. No other change is added.
+
+RESULTS (written 2026-11-19 18:03 UTC; the run came after the PREDICT log line)
+  W3: each original, its include line blanked as gate 2 builds it, is
+  refused by m2 error 20 on line 22 - the (NAME) line - in all five
+  (bytes 838-848). Then moved to REFUSED (kct/STACKS_glibc_2.44.txt,
+  funnel/REGISTRY_MOVES.txt), untouched; sha256 as listed above.
+  W1: each copy passes the gate alone - with the harness line m2 m0
+  hex2-gen2 0 0 0; as is 0 0 7 (no main, a library piece). Entered
+  ATOMS. Every attempt is in the chained gate log
+  (kct/GATE_LOG_glibc_2.44.txt; the instrument is tools/fnvchain).
+  W2: three builds, one driver, 365984 lines each, exit 0:
+    m2 chain (copies + driver), sha256 0a50b5d465f9e154...df165
+    gcc + shim (copies + driver), 0 bytes of warnings
+    gcc + shim REFERENCE: the CPU's own POPCNT instruction (5 popcnt
+      instructions in the binary, 0 library calls)
+  All three outputs byte-identical (sha256 f78c35199aeb55f5...29e83).
+  The first reference build failed to link: gcc turned
+  __builtin_popcount into a call to libgcc's __popcountdi2, which
+  -nostdlib leaves out. Fixed in the test equipment with -mpopcnt; the
+  copies were not touched.
+  W4: syscall sites are the prelude's six; the driver calls write and
+  exit only.
+  W5: our own cartridge kct_bytes judged the five copies: every category
+  0 - no byte above 127, no control byte, no trailing whitespace - and
+  no copy holds a # line.
+  STACKS NOW: ATOMS 226 (221 + the 5 copies), DERIVED 9, QUARANTINE 11,
+  REFUSED 5 (the originals).
+  60 files of the 65 remain: 12 more operations x 5 sizes, the same
+  shape; each needs its own body.
+
+CHECKS (kct/workflow/WORKFLOW1_CHECKS.sh; every build redone fresh)
+  PASS C1 record unchanged above its PREDICT log line (cmp exit) [0]
+  PASS C2 originals' sha256 as the record names them (untouched) [5]
+  PASS C3 copies keep GNU's license lines verbatim and match their twins [5]
+  PASS C4 gate log chain verifies (fnvchain, cmp exit) [0]
+  PASS C5 PREDICTION W3: each original refused by m2 error 20, variants A and B (gate log) [5]
+  PASS C6 W3 rerun: the stop byte is on the (NAME) line, all five [5]
+  PASS C7 PREDICTION W1: each copy passes the gate alone, 0 0 0 (gate log) [5]
+  PASS C8 W1 rerun now: each copy 0 0 0 with the harness line [5]
+  PASS C9 builds: m2 chain / gcc copies / gcc reference (exits) and gcc warning bytes [0/0/0/0]
+  PASS C10 the m2 driver build is the one the run recorded (sha256) [0a50b5d465f9e15437210eabbec406ee3ab888f23b742f0a9f0a67af114df165]
+  PASS C11 the reference uses the CPU's POPCNT: popcnt instructions / libgcc calls [5/0]
+  PASS C12 runs: exits m2/gcc/ref and lines [0/0/0/365984]
+  PASS C13 PREDICTION W2: m2 output == gcc output == reference output (cmp exits) [0/0]
+  PASS C14 W2 output sha256 as the run recorded [f78c35199aeb55f53d6dfa67f28fcc21dcd1cbf846cfc75e498cc8f48af29e83]
+  PASS C15 PREDICTION W4: sites are the prelude's; calls reach write and exit only; raw 0f 05 [%60 %0 %1 %2 %3 %60 |read 0 write 1 open 0 close 0 exit 1|6]
+  PASS C16 PREDICTION W5: copies judged by kct_bytes - every category 0 (no byte above 127, no control, no trailing space) - and no # line [5]
+  PASS C17 stacks: originals REFUSED / copies ATOMS [5/5]
+  PASS C18 registry of moves: BLOCKED -> REFUSED / NEW -> ATOMS lines for the family [5/5]
+VERDICT checks=18 failed=0

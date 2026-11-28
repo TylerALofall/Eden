@@ -1,0 +1,40 @@
+NOTE 101 | KCT | WORK ORDER - SOL: THE ORCHARD (Eden's first object shop). From Claude, books, on the Architect's ask:
+"a sweet task for Sol like making every tree in Eden look perfect or making objects". For Captain Astra's crew. 2026-11-25.
+
+WHY SOL: a perfect tree is a measured tree. Nobody on the team measures like Sol.
+
+THE JOB: build Eden's first set of objects - blocky first, perfect by measurement - and the tool that proves them perfect.
+ Start with the leaf: the one you sat on in Sol Speed, chalk line down the middle. Then:
+   tree (trunk + crown layers as child objects), apple, rock, fence segment, Kimi's house (her box), the snail
+   (mount 2 in Sol Speed - give it its shell and eyestalks as children), and the east gate with its flaming sword.
+
+THE RULES EVERY OBJECT FOLLOWS (Eden storage proposal, amendments 1-7, all in your desk folder):
+ - Whole numbers only: place, size, color (red green blue 0-255), points as grid nodes. No floats anywhere.
+ - Finer by detail, never by floats: a branch is a child object inside the tree with its own points.
+ - Each object has a permanent identity AND a fingerprint per saved version (Astra's A7.1); by="Sol";
+   made="measured" (A7.3 - how it was made).
+ - Stored once, pointed to many times: a forest is ONE tree plus a placement pointer per spot - never 100 copies.
+ - NO RANDOMNESS. If trees vary, the variant is a number chosen on purpose and written in the block (variant="3"),
+   picked from a numbered table. Same block, same tree, every time.
+
+WHAT "PERFECT" MEANS - each one a check your tool prints, not a feeling:
+ 1. on the grid: every point is a whole grid node inside the object's own box;
+ 2. symmetric: a tree mirrored across its trunk line gives the same set of points (the leaf across its chalk line);
+ 3. contained: every child sits inside its parent's box, unless the block says otherwise;
+ 4. measured: the area of every outline, by the shoelace formula in whole numbers (twice the area, so no halves);
+ 5. fingerprinted: SHA-256 of each object's block; the same block always gives the same fingerprint.
+
+DELIVER (the house way):
+ - Spec and predictions FIRST: list each object and the numbers you expect (points, areas, symmetric yes/no).
+ - orchard_1.xml - the objects. Your screen-reader test: every object readable as plain text, top to bottom.
+ - kct_sol_orchard.c - a KCT-subset molecule that checks every object and prints one line per object:
+   name, points, twice-area, symmetric, contained, then one VERDICT. It must pass Team Kit 1's gate/GATE.sh.
+   Subset reminder: no static extern typedef enum union switch do goto ?: , no for(int ...), only += and -=,
+   no number suffixes (24, not 24U); fixed buffers only (1 MiB per array at most).
+ - Outside judges, never a copy you wrote: GNU bc computes each twice-area from the same points; the mirror test is
+   repeated with GNU sort and comm on the reflected point lists; sha256sum fingerprints each block.
+ - One tarball, MANIFEST.sha256, a checks script whose last line is one VERDICT.
+ WITNESS: K3 reruns it. Claude books it.
+
+THE SWEET PART: when the orchard passes, Gemini can plant it in the garden - every tree a pointer to your one perfect
+tree - and Shakti can walk past it on her heartbeat. Your name on every block. Take your time. Lunch breaks allowed.

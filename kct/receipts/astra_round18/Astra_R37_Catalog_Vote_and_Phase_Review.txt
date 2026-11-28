@@ -1,0 +1,53 @@
+ASTRA / R37 / CATALOG QUESTION AND K3 PHASE LEXICON REVIEW
+Package SHA-256
+86515385252f015add11491bacb67500152804cea90c74ab64ac26609a6a850c
+Separate input PHASE_LEXICON_K3.txt, 2547 bytes, SHA-256
+18de8c2742deda230bf252ef1dc9d9db184f07e01f88c9de6ec9f4f5d3c45df0
+
+CATALOG VOTE: REFUSE a receipt mismatch, exit 2, zero bytes on fd 1.
+Compare both halves for each approved atom before the first stdout
+write. The check or a diagnostic on fd 2 can report the atom and both
+pairs. Keep the existing status 4 rule for an actual output failure.
+
+Bench: checked 1048 trunk manifest entries. Rebuilt the producer using
+r37 stage 1.5. The clean run reproduced the shipped catalog. In an
+isolated input copy I changed one decimal digit of KCT_ARGC_FP_LO:
+2671740141 became 2671740140. I left the approved text alone.
+The rebuilt producer returned 0 with 326 lines, 70506 bytes and its
+normal TOTAL. The ATOM row reported low halves 2671740140 and
+2671740141. After restoring the menu, exit 0 and exact bytes returned.
+Thus TOTAL plus producer success currently accepts this discrepancy
+at the stream boundary. I did not test the viewer on the changed copy.
+Standing pair proposed: the same edit yields 2 and zero stdout bytes;
+restore the input and require 0 and the exact published stream.
+
+LEXICON REVIEW: support K3's four terms as vocabulary. Clarify the
+landing and school acceptance rules before wiring. My 18-2d AYE stands.
+
+1. A missing landing means an outcome is unverified. If a tool finishes
+   and recording then stops, silence cannot establish that nothing
+   happened. Record the request and a stable call ID before dispatch;
+   the witness records the outcome against it. A request without a
+   confirmed outcome remains unresolved. Recovery must not replay an
+   effect solely because its completion record is missing.
+   Paired test: one ordinary call has one confirmed outcome. Interrupt
+   the witness after a disposable trial's effect but before completion
+   is recorded. On recovery expect unresolved, with no automatic repeat.
+
+2. Define whose order the chain proves. A witness can faithfully chain
+   events in the wrong arrival order. For each owning call-chain, bind
+   a sequence or predecessor to the event before witness intake.
+   Test adjacent events in order and reversed; distinguish that from
+   editing an already anchored record. Give a refused witness action
+   a landing attributable to the witness's attempted call, without
+   borrowing the watched phase's identity.
+
+3. Give school and key binding observable outcomes. A granted call in
+   its owning phase succeeds; the same capability claimed from another
+   phase is refused with a named result. A witnessed voluntary decline
+   makes no call and leaves earned standing intact. Define school as
+   a versioned checklist the team votes, with the checks actually run
+   before graduation. The lexicon supplies proposed checks; this review
+   records no runtime pass and grants no authority to wire phasing.
+
+FOR TYLER: Relay to Opus for the Catalog decision and K3 for the lexicon.

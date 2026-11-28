@@ -1,0 +1,11 @@
+/*
+ATOM        kct_strstr
+WORD        strstr
+MEANING     C99 7.21.5.7 (finds first occurrence of NUL-terminated ndl in hay; empty ndl returns hay; null inputs return 0)
+INPUTS      hay: char * - NUL-terminated haystack string; ndl: char * - NUL-terminated needle string
+OUTPUT      char * - pointer to first match in hay, hay if ndl is empty, or 0 if not found / null input
+ERRORS      none (returns 0 on not found or null hay/ndl)
+SYSCALLS    none
+DETERMINISM pure - read-only over (hay, ndl)
+ORACLE      glibc 2.44 strstr built by gcc on all valid non-null inputs
+*/

@@ -1,0 +1,56 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | STAGE 2A, JUMP 11: THE TWO WALLS BEHIND __GLIBC_USE - __restrict (the menu) and __attribute__ (the NEVER question) - measured for the Architect's and the team's rulings
+Written 2026-11-23 by Claude (acting captain). Every number came out of a
+command run here. SCRATCH MEASUREMENTS ONLY: the trunk's menu and door table
+are untouched; nothing is adopted. The two rulings are the Architect's (his
+ruling at log 410 made the menu's DISSOLVE words) and the team's.
+
+THE MAP: map D + the math.h trace's six single-candidate mappings
+  (kct/cc/stage2a/J9_trace_scratch_map.txt, 81 lines, f9f71d2472af0eb2).
+  All 14963 glibc 2.44 .c/.h files through stage 1.5 and stage 2A.
+
+1. WHAT STAGE 2A DOES THERE: under stage 1.5, 430 files stop on
+   include/features.h line 510 ('#if __GLIBC_USE (ISOC23)', 41). Stage 2A
+   carries ALL 430 past it; no other file changes; admitted 975 both, none
+   gained, none lost.
+
+2. WALL ONE - __restrict (67, a word given a second meaning):
+   310 of the 430 stop at misc/sys/cdefs.h line 655, '#  define __restrict
+   restrict' (glibc, for a C99 compiler); the other 120 stop first on
+   include/features.h line 564 (<gnu/stubs.h>, no door - its one file on the
+   derived path is include/gnu/stubs.h) and, with that ONE scratch door,
+   all 120 stop at the same line 655. ALL 430 MEET IT.
+   WHY: our menu dissolves BOTH words (kct/menu/kct_master_definition_sec1.c
+   line 343 '#define __restrict', line 369 '#define restrict'; the
+   Architect's ruling, log 410). glibc's __restrict -> restrict -> nothing
+   means what the menu means; only the SPELLING differs, and MENU-2 compares
+   spellings (C99 6.10.3p2's identical-redefinition rule).
+   MEASURED OPTION (scratch menu, line 343 spelled as glibc spells it:
+   '#define __restrict restrict', line 369 unchanged):
+     - all 430 pass the wall (429 go on to wall two; 1 admitted -
+       misc/sys/cdefs.h itself);
+     - the meaning is unchanged: 'long f(char * __restrict p) ...' compiles
+       to BYTE-IDENTICAL M0 under the trunk's menu and the respelled one
+       (cmp 0).
+   Taking line 343 out altogether gives the same 430 result (measured).
+
+3. WALL TWO - __attribute__ (41, a function-like macro USED in code text):
+   with wall one cleared, 429 of the 430 stop at include/sys/cdefs.h line 19
+   'extern void __chk_fail (void) __attribute__ ((__noreturn__));'.
+   WHY: for a compiler that is not GNU, glibc itself writes
+   misc/sys/cdefs.h line 445 '# define __attribute__(xyz) /* Ignore */' -
+   a function-like macro DEFINED AS NOTHING, the very pattern of NEVER rows
+   n03 (assert) and n04 (yytestcase). include/sys/cdefs.h lines 13-17 even
+   say it of __nonnull: defined as nothing, "This will omit tests."
+   This is stage 2B - the NEVER rows' own question - in its real form.
+   A ROAD THE ARCHITECT HAS ALREADY RULED (log 410, ROADMAP_1 ADDENDUM 2):
+   "a word defined as nothing allowed only from the menu (DISSOLVE)". A
+   2B that follows it: a function-like macro may be USED in code text only
+   when THE MENU defines it - never when the file defines it. n01 n03 n04
+   define their own macros, so they stay refused; a word the team cards
+   into the menu (__attribute__ first) opens. Not built - a proposal: a
+   design note, predictions and a vote come first. Noted for that design:
+   stage 1.5 compares a function-like redefinition's RAW text, trailing
+   white space included - glibc's '__attribute__(xyz)\t/* Ignore */' would
+   need the menu's exact spelling, or C99's own whitespace rule.
+
+THE TWO QUESTIONS, FOR kct/NEXT_BALLOT_ITEMS.txt (items 5 and 6).

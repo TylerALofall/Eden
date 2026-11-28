@@ -1,0 +1,43 @@
+/* NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | kct_elf.h: answers #include for elf.h (47). 7-bit ASCII, A-21 subset, zero heap, zero float, deterministic. */
+
+#define KCT_HDR_KCT_ELF_H 1
+/* ELF64 x86-64 constants (deterministic binary format) */
+#define EI_NIDENT 16
+#define ELFMAG0 127
+#define ELFMAG1 69
+#define ELFMAG2 76
+#define ELFMAG3 70
+#define ELFCLASSNONE 0
+#define ELFCLASS32 1
+#define ELFCLASS64 2
+#define ELFDATANONE 0
+#define ELFDATA2LSB 1
+#define ELFDATA2MSB 2
+#define EV_NONE 0
+#define EV_CURRENT 1
+#define ET_NONE 0
+#define ET_REL 1
+#define ET_EXEC 2
+#define ET_DYN 3
+#define ET_CORE 4
+#define EM_X86_64 62
+#define PT_NULL 0
+#define PT_LOAD 1
+#define PT_DYNAMIC 2
+#define PT_INTERP 3
+#define PT_NOTE 4
+#define PT_PHDR 6
+#define PT_TLS 7
+#define PT_GNU_STACK 1685382481
+#define PF_X 1
+#define PF_W 2
+#define PF_R 4
+#define SHT_NULL 0
+#define SHT_PROGBITS 1
+#define SHT_SYMTAB 2
+#define SHT_STRTAB 3
+#define SHT_RELA 4
+#define SHT_NOBITS 8
+#define SHF_WRITE 1
+#define SHF_ALLOC 2
+#define SHF_EXECINSTR 4

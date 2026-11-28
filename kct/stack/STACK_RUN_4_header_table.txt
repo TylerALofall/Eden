@@ -1,0 +1,35 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the header table (call table for include lines): for each GNU header name - HEADER: its kind and name as an include line writes it; REJECTED: each GNU file that name really reaches (glibc 2.44 path, sha256, our compiler's refusal and its line); FORWARD: the one file of ours, by our own name, the include line forwards to (declarations only); OURS: every file of ours, by its own name, that answers it. Read left to right only, by the one-way translator (kct/KCT_LIB_PLAN.txt ADDENDA 4 and 5). Every OURS file is a line of kct/lib/KCT_TABLE.txt
+HEADER angle string.h
+REJECTED string.h include/string.h sha256=f6ab0d35854778214921a43ecb16f24907c667bb6fd1ee1fae6c622c9f9703a4 m2=1 line=1
+REJECTED string.h string/string.h sha256=6284f89702acd61ff489bc6d20b38f6a942c438783076b9b64633d073be3337d m2=1 line=22
+FORWARD string.h kct/lib/kct_string.h
+OURS string.h kct/lib/kct_memset.c kct/lib/kct_memcpy.c kct/lib/kct_memmove.c kct/lib/kct_memcmp.c kct/lib/kct_strlen.c kct/lib/kct_strcmp.c kct/lib/kct_strchr.c kct/lib/kct_strncmp.c
+HEADER angle ctype.h
+REJECTED ctype.h include/ctype.h sha256=cb0c6ed84ddf74dc211c37cb72035599df37191f2c36b815c198a1047b382249 m2=1 line=1
+REJECTED ctype.h ctype/ctype.h sha256=e0efaf66349e83de92c289c5c67198ff042422fb84814fc9aa633c4f26ab3696 m2=1 line=22
+FORWARD ctype.h kct/lib/kct_ctype.h
+OURS ctype.h kct/lib/kct_isspace.c kct/lib/kct_isdigit.c kct/lib/kct_tolower.c kct/lib/kct_toupper.c
+HEADER angle stdio.h
+FORWARD stdio.h kct_atoms/headers/kct_stdio.h
+OURS stdio.h kct_atoms/kct_bgetc.c kct_atoms/kct_bpeek.c kct_atoms/kct_bputc.c
+HEADER angle stdlib.h
+FORWARD stdlib.h kct_atoms/headers/kct_stdlib.h
+OURS stdlib.h kct_atoms/kct_parse_u64.c kct_atoms/kct_abs.c
+HEADER angle stdbit.h
+FORWARD stdbit.h kct_atoms/headers/kct_stdbit.h
+OURS stdbit.h kct_atoms/kct_popcount_u64.c kct_atoms/kct_clz_u64.c
+HEADER angle errno.h
+FORWARD errno.h kct_atoms/headers/kct_errno.h
+OURS errno.h kct_atoms/kct_errno_is_err.c
+HEADER angle stdint.h
+FORWARD stdint.h kct_atoms/headers/kct_stdint.h
+OURS stdint.h kct_atoms/kct_u32_mask.c
+HEADER angle stddef.h
+FORWARD stddef.h kct_atoms/headers/kct_stddef.h
+OURS stddef.h kct_atoms/kct_ptrdiff.c
+HEADER angle stdbool.h
+FORWARD stdbool.h kct_atoms/headers/kct_stdbool.h
+OURS stdbool.h kct_atoms/kct_bool.c
+HEADER angle limits.h
+FORWARD limits.h kct_atoms/headers/kct_limits.h
+OURS limits.h kct_atoms/kct_u64_max.c

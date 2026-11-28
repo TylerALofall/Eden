@@ -1,0 +1,1 @@
+#define cat a ## b

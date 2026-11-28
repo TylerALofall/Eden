@@ -1,0 +1,94 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 5 M0 | design draft for review, NO CODE YET
+Status: DRAFT, written by the cutter for the Architect and Momma. Nothing here
+is decided until ruled. Written 2026-11-17 (after the Layer 4 package).
+
+==========================================================================
+1. WHAT THE MAP SAYS (v1.1, unchanged in v1.2)
+==========================================================================
+"LAYER 5 - M0 (symbolic assembler with macros), ~4KB.
+  Spec: full two-pass symbolic assembler for x86_64 subset; macros as
+  simple text substitution with fixed 32-macro pool; symbols in fixed
+  256-entry pool. THIS is the layer the C-subset compiler is written in."
+"LAYER 6 - M2-Planet (C-subset compiler), ~30KB, written in M0. ...
+  Emits M0 assembly."
+
+So M0's language matters twice: M2-Planet is WRITTEN in it, and M2-Planet's
+OUTPUT is in it. Whatever M0 accepts, a compiler must be able to produce.
+
+==========================================================================
+2. THE BIG CHOICE: what does M0 output?  (architecture - yours, not mine)
+==========================================================================
+Option A - M0 is a macro translator that outputs hex2 text.
+  M0 replaces macro names with their hex, turns strings and numbers into
+  hex, passes labels and & @ $ references straight through. hex2 (Layer 3,
+  VERIFIED) then does the labels and writes the binary.
+  + small; reuses proven label code instead of writing it a second time
+  + every M0 output is human-readable hex2 text, checkable by eye-voice
+  - it is not "two-pass" in itself: hex2 does the label work
+  - hex2's limits then bind M0 programs: 1024 labels, 1024 forward
+    references, 1 MiB output
+Option B - M0 is a full assembler that outputs the binary itself.
+  Matches the map's wording ("full two-pass symbolic assembler").
+  + one tool, one pass over source text to collect labels, one to emit
+  - duplicates hex2's label logic in a new, larger program
+  - two passes need the whole source in memory (no seek): a fixed
+    source buffer, another limit to choose
+Recommendation: A, because it reuses a VERIFIED layer and keeps every
+  stage's output readable. But A changes the map's words, so it would be
+  an amendment proposal, not my call.
+
+==========================================================================
+3. PROPOSED M0 SYNTAX (either option)
+==========================================================================
+  # comment to end of line          (as in every layer so far)
+  DEFINE name hexbytes              a macro: name becomes those bytes
+  name                              use of a macro: replaced by its bytes
+  :label   &label   @label   $label (as hex2, A-9)
+  hex pairs                         raw bytes, as hex2
+  "text"                            the bytes of the text, no terminator
+  %123  %-5                         a 32-bit little-endian decimal number
+Macros are plain substitution, no parameters (the map says "simple text
+substitution"). A macro used before it is defined is an error.
+
+==========================================================================
+4. LIMITS - a real risk, with numbers I could NOT count
+==========================================================================
+The map fixes 32 macros and 256 symbols. My worry: a C compiler's output
+uses one macro per instruction form it emits, and M2-Planet (~30KB) will
+have many functions and jump labels. From memory only (NOT checked this
+session): compilers of this kind emit on the order of a hundred distinct
+instruction forms, and a 30KB program has well over 256 labels. If that
+is right, 32 and 256 are too small and M2-Planet will not fit.
+I cannot count this yet: M2-Planet does not exist. Options:
+  a) raise the pools now (Law 1 only needs them FIXED, not small), e.g.
+     1024 macros, 4096 symbols; or
+  b) keep 32/256 for M0 itself and size the limits when Layer 6's needs
+     can be counted.
+Under Option A the label limit is hex2's (1024), which may also need to
+grow for Layer 6. That would mean a new hex2 generation, not editing the
+verified one.
+
+==========================================================================
+5. VERIFICATION PLAN (same discipline as Layers 0-4)
+==========================================================================
+- M0 written in hex2's language, built by hex2.
+- Oracle: GNU as twin of M0's own code (R3 dual encoding), byte-identical.
+- Test programs written in M0 with a GNU as twin each; byte-identical
+  output required, and the programs must run.
+- Stamp: M0 is an assembler, so self-host is meaningful IF M0's own source
+  is in M0's language. Under the map, M0's source is hex2 language; hex2
+  language is NOT automatically valid M0 input (DEFINE, strings, numbers
+  are additions; but bare words would be read as macro names). Decide:
+  should M0 accept all of hex2 as a subset, so it can rebuild itself?
+  Recommendation: yes - then self-host is defined exactly as for hex1/hex2.
+- Syscall audit: expected set 0, 1, 60 (plus 2/3 only if M0 opens files;
+  this design reads stdin and writes stdout, so it should not need them).
+
+==========================================================================
+6. QUESTIONS FOR RULING
+==========================================================================
+Q-M0-1  Option A (outputs hex2 text) or Option B (outputs binary)?
+Q-M0-2  Pools: raise now, or keep 32/256 and resize at Layer 6?
+Q-M0-3  Must M0 accept all of hex2's language, so self-host is defined?
+Q-M0-4  The syntax in section 3: accepted, or changes?
+Still open from Layer 4: the self-host definition for tool layers (catm).

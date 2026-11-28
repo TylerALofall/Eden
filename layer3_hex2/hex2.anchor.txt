@@ -1,0 +1,23 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 3 HEX2 | hash anchor for binary (R4)
+binary:        layer3_hex2/hex2
+sha256:        68ecc4905c9fcf5a9863099e3bf9547446bced1473a3b1e37f2f8553d7f0d7e6
+size:          1062 bytes
+source:        layer3_hex2/hex2.hex1       sha256 6af866e4e604a6657df47cb02a7c0c35125b6d8ee0d3bd5124b2f4bac4011ae6
+oracle source: layer3_hex2/hex2_oracle.s   sha256 0f62816abcf245e0da2c686573aa1a8ecfa4e0e11680b871b7dd244bdf8115cb
+built by:      layer2_hex1/hex1 (sha256 fde452ab...0edd) from hex2.hex1
+               (the entry field comes from the hex1 label $start)
+how it was checked:
+  1. GNU as 2.42 + objcopy on hex2_oracle.s gives the same 1062 bytes,
+     including every jump and call distance (the assembler computed them)
+  2. hex2 run on hex2.hex1 gives the same 1062 bytes (self-host)
+  3. that output run on hex2.hex1 gives the same 1062 bytes again
+  4. hex2 rebuilds the seed, hex1 and hex1's hello test, byte for byte
+  5. relative-reference test: hex2 on tests/loop.hex2 == GNU as on
+     tests/loop_oracle.s (181 bytes; &, @ and $ forward and backward),
+     and the result runs: prints "hex2" three times, exit 0
+  6. 8-bit range edges: -128 and +127 accepted; -129 and +128 exit 11, 0 bytes
+  7. syscall audit (objdump): 3 syscall instructions, numbers 1, 60, 0 only
+assembler-computed header fields (from labels): e_entry, e_phoff, e_ehsize,
+  e_phentsize, code p_filesz, code p_memsz. All other header bytes are author data (R3).
+note: hex2's own source is in hex1's language (no & or @), so self-host does
+  not exercise relative references; tests 5 and 6 do.

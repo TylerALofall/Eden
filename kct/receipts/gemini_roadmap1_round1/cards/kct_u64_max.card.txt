@@ -1,0 +1,11 @@
+/*
+ATOM        kct_u64_max
+WORD        INTERNAL
+MEANING     Returns UINT64_MAX via unsigned underflow (0UL - 1UL) without a 64-bit literal; NOT a C99 standard library function
+INPUTS      none (void)
+OUTPUT      unsigned long - 18446744073709551615 (0xFFFFFFFFFFFFFFFF)
+ERRORS      none
+SYSCALLS    none
+DETERMINISM pure - constant
+ORACLE      ((unsigned long)-1) under gcc -std=c99
+*/

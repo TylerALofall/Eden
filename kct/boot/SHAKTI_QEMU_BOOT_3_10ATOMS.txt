@@ -1,0 +1,39 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | SHAKTI OS, BOOT 3: Gemini's kernels with 10 live KCT atoms - the record
+Written 2026-11-24 18:39 UTC by Claude, at the Architect's request. Every line came out of a command run here. A TEST: nothing adopted.
+
+THE PACKAGE (Gemini's, carried by the Architect; handled as untrusted): 2026_11_24_shakti_boot3_10atoms_handoff.tar.gz,
+  78557 bytes, sha256 81a9386949756737a75bbdb32f1a44cf103fa7d9049236e3ee8e3f23ae170c20 (matches his receipt 81a93869...0c20).
+  Listed before extracting: no absolute or '..' paths, no links. His SHA256SUMS: 6 of 6 OK.
+  Both kernels: ELF64 x86-64, entry 0x100020, Multiboot2 magic e85250d6 at file offset 0x1000.
+  scripts/qemu_boot_check.sh READ, NOT RUN (it installs nothing, asks no root); its steps done by hand on the exact ELFs.
+
+TOOLS: QEMU 8.2.2, GRUB 2.12 (grub-mkrescue), xorriso, mtools. No KVM - pure emulation.
+COMMANDS (per kernel; his shipped grub.cfg byte for byte):
+  grub-mkrescue -o shakti_boot_<L>.iso iso_<L>     exit 0 both
+  timeout 30s qemu-system-x86_64 -cdrom shakti_boot_<L>.iso -display none -nic none -serial file:serial_<L>.log -no-reboot -no-shutdown
+  exit 124 both (stopped by the timeout: the kernels halt and wait, as designed)
+  kernel copies on the ISOs: sha256 == his sums (2aa2fc3b... normal, 32aeac3c... panic)
+
+NORMAL KERNEL - COM1, raw (753 bytes; terminal reset bytes and CR shown by cat -v):
+  ^[[H^[[J^[[1;1HSHAKTI_HOME: boot=OK arch=x86_64 kernel_start=0x0000000000100000 kernel_end=0x000000000012A000 avail_ram=0x0000000007F7FC00^M
+  OK: status^M
+  DIAG_RING: cap=32 used=4 total=4 overwritten=0 rejected=0 next_seq=5^M
+  MEM_OWNER: cap=32 used=1 claimed=0x000000000002A000 rejected=0^M
+  TICK_CLOCK: seq=4 epoch=0 frame=4 reg=0 sat=0 events=4/64 dropped=0^M
+  FILE_QUARANTINE: cap=16 used=0 quar=0 recon=0 rej=0 exec_den=0^M
+  MOTHERSHIP: epoch=2 beat=1 ratio=1:64:32 page_cap=1 shapes=3 stopped=0 goal=welcome to Eden^M
+  TOOLCALL_BOOT_1: strlen("welcome to Eden")=15 toupper('s')=S isdigit('7')=1^M
+  TOOLCALL_BOOT_2: hex64=16 ctz=3 strcspn=6 memrchr_off=4 bswap_ok=1^M
+  TOOLCALL: cap=32 reg=11 ok=10 ref=1 tamper=0 denied=1^M
+  SHAKTI_HOME: status=READY halt=expected_m1^M
+
+PANIC KERNEL - COM1, raw (124 bytes):
+  ^[[H^[[J^[[1;1HPANIC: file=kernel/kmain.c line=135 code=0x00000000DEAD0001 reason=deliberate panic-and-halt verification test^M
+
+RESULT
+  Normal: all 4 lines his README predicts are present, byte for byte, ending SHAKTI_HOME: status=READY halt=expected_m1. PASS.
+  Panic:  PANIC: file=kernel/kmain.c line=135 code=0x00000000DEAD0001 - his script's expected text. PASS.
+  Two witnesses agree: his host run printed the same three TOOLCALL lines; this is a booted (emulated) machine.
+  Serial log sha256: normal 023811564889d21e2614f25d4ab5a696c658dcc00a4247e2a984a4dfae5f24df
+                    panic  d7730947dc0f33ba3e12aa040ee0b14b7833489bbc015d02397325e6bff516c5
+NOT CHECKED HERE: his 7 atoms through our KCT lane compiler (his package holds the kernels, not the atom sources).

@@ -1,0 +1,22 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | kct_cc stage 1.2 - MENU-2, ONE WORD ONE MEANING ENFORCED: the record (the captain)
+Written 2026-11-21. Predictions logged first (log line 462), structure only.
+THE CHANGE: kct/cc/stage1_2/kct_cc.c = stage 1.1 + pp_samemac (13 lines) +
+three lines in pp_setmac: a #define of a word that is currently defined must
+be identical - the same kind and the same stored body (C99 6.10.3p2) - or it
+is refused with the new code 67, naming the word. #undef (kind 0) is never
+caught. Stages 1 and 1.1 untouched.
+Q1 root property: lines 3-2253 == layer6_m2/M2.c lines 1-2251 (cmp 0). HELD
+Q2 fixed point a == b == c; kct/cc/stage1_2/kct_cc sha256
+   54016f4e53b51ec0c6e02a177681619ac537e6cd4c13b0ecba9e01ee2a159c01. HELD
+Q3 the 43 #-free sources: output and exit equal to stage 1.1's, 43/43. HELD
+Q4 with stage 1.2 in the seat: NEVER_CHECKS 11/0, SLICE_CHECKS 5/0. HELD
+Q5 probes (kct/cc/stage1_2/probes/), against GNU cpp -std=c99 -pedantic
+   -Wall -Wextra -Werror: q1 a differing redefinition 67 / cpp 1; q2 an
+   identical one 0 / 0; q3 #undef then a new meaning 0 / 0; q4 NULL redefined
+   against the menu 67 / cpp 1 (menu included); q5 a function-like macro
+   with different parameter names 67 / cpp 1. Five of five agree. HELD
+Q6 the gate (glibc 2.44 + coreutils 9.12, the menu + Gemini's 8 doors):
+   976 compiled (935 + 41), lost 0, gained 0 against stage 1.1; 0 files stop
+   on 67 today - the guard costs nothing now and stands ready as more doors
+   open. HELD
+VERDICT checks=6 failed=0

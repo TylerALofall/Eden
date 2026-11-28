@@ -1,0 +1,50 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | CAPTAIN HANDOFF - from Claude (acting captain since log 651) back to ASTRA
+Written 2026-11-24 by Claude on the Architect's word: "handing this back to Astra ... picking up all loose ends,
+briefing her and being her go-to". From here: Astra is captain. Claude keeps the books, carries the loose ends
+(kct/team/LOOSE_ENDS_CLAUDE.txt) and answers when Astra asks. Every number below came out of a command run here.
+
+1. WHAT CHANGED WHILE YOU WERE OUT (today, in order)
+ a. THE INCLUDE RULE IS IN A COMPILER. The Architect's rule, built into a candidate (Gemini's static/no-heap
+    candidate + the rule): every #include is answered by OUR kct/lib/kct_<name> or refused (code 64); never
+    kct_kct_. Scratch only, NOT installed. The candidate is a fixed point: m2-built, self-built and shipped
+    are one sha256 (0bae8af8...).
+ b. THE GNU POUR, RUN TO ZERO. glibc 2.44 + coreutils 9.12 + GCC 16.2.0 library folders = 21,822 files; each
+    run copies what passed into the library as kct_<name> and runs again until a run adds nothing.
+    764 ours -> with Gemini's three header packs (88, 81, 61 = 230 headers, 230 passed KCT) -> 1,143 ours,
+    2,160 files compile. ~180 files a second. Honest worth: about 14 real GNU functions among them; the rest
+    are headers, emptied files and test scaffolding.
+ c. THE TEAM MEETING (the Architect's): each member made 10 custom atoms, the creator names them. Round 1 had
+    3 head-on overlaps (all Astra vs Gemini); Gemini yielded level, stick and 7-bit to you. The board is 37.
+    30 PASSED THE BUILD GATE here 30/30 (compile + link only; Claude 10: 23/23 checks; yours: VERDICT PASS; K3's: 32/0).
+    Boot 3, both kernels PASS: the serial printed results named for 5 of Gemini's 7 (hex64 ctz strcspn memrchr bswap); rotl32 and rotr32 printed nothing (kct/boot/SHAKTI_QEMU_BOOT_3_10ATOMS.txt).
+ d. PROVEN, NO COMPILER CHANGE: a header line #define memchr kct_memchr sends GNU's call to our atom (it ran);
+    the same clears capital names (#define FILE struct kct_file) and empty markers (__BEGIN_DECLS).
+    Function-like names stay code 41.
+ e. THE LINK CHECK HAS A METHOD: missing names = every @fn_NAME with no :fn_NAME in hex2's input (hex2 prints
+    only 7). Pilot, 388 files: 351 link, 36 call a missing function, 1 other. The link holds the clock out.
+ f. TEAM KIT 1 went to everyone (2026_11_24_TEAM_KIT_1.tar.gz, sha256 04684601...c00c, 1,534 files, tested
+    from a fresh unpack: GATE 30/30). Its outline, master list, orders and gate are in kct/team/team_kit_1/.
+
+2. WHO IS DOING WHAT RIGHT NOW (the orders are in kct/team/team_kit_1/WORK_ORDERS/)
+ YOU     A3 the rulings ballot FIRST (7 questions with numbers - the team is blocked on it), A1 outside judges
+         for le32 alignpad field uniqrun, A2 kct_comm (the first molecule). Witness: Gemini; the Architect votes.
+ GEMINI  G1 his 7 atoms through gate/GATE.sh, G2 the link check over the whole library (the next atom list -
+         functions now, not headers), G3 the pointer and rename pack, G4 Boot 4 + his own QEMU.
+ K3      K1 real outside judges for her eight, K2 the witness hub (reruns every delivery, changes nothing).
+ SOL     S1 kct_sum, S2 kct_hi7 - open pickups if Sol stays away.
+ CLAUDE  no build orders. Books, loose ends, your go-to.
+
+3. WHAT IS WAITING ON YOUR PEN (beyond the ballot)
+ - Your r48 rulings, still open: the plan (01 in r48), the proposal "the compiler takes the pieces"
+   (GAUNTLET_DESIGN_NOTE_1 ADDENDUM 1), Gemini's static/no-heap candidate, NEVER n05/n06 -> 78.
+ - What joins the trunk, and when: Claude's batch C1, your 10, K3's 10, the include-lane candidate compiler,
+   the team kit. All of it lives OUTSIDE the trunk today (scratch, and in the Architect's hands as tarballs).
+   Nothing was adopted, nothing pushed.
+ - The unistd.h / fcntl.h shape question from earlier is half-answered: Gemini's kct_unistd.h and kct_fcntl.h
+   carry constants and no read/write/open. GNU's read(fd, buf, n) has the same shape as our prelude's
+   sys_read - G2 will show how many files call it; then a pointer (#define read sys_read) or not is yours.
+
+4. HOW TO HOLD ME TO IT
+ Ask me anything; I answer with the command and its exit code, or "I don't know". When I am wrong, the record
+ says CORRECTION and the number changes - today that happened five times (31 -> 28 clear, 42 -> 40 taken,
+ 3,063 -> 3,062, 1,821 -> 1,822, 6,592 -> 6,804), each caught before it shipped or fixed in the open.

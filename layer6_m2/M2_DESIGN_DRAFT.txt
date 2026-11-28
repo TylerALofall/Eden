@@ -1,0 +1,160 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 M2-PLANET | design draft for review, NO CODE YET
+Status: DRAFT by the cutter for the Architect and Momma. Nothing here is
+decided until ruled. Written 2026-11-17, after Layer 5 (M0) VERIFIED.
+
+==========================================================================
+1. WHAT THE MAP SAYS (v1.1, unchanged in v1.2)
+==========================================================================
+"LAYER 6 - M2-Planet (C-subset compiler), ~30KB, written in M0.
+  Spec: compiles a frozen C subset: char/short/int/long, pointers,
+  arrays of literal size, structs, functions, if/while/for/return,
+  no floats, no varargs, no setjmp. Emits M0 assembly.
+  Deliverable: M2-Planet + a hello.c compiled to a working freestanding
+  binary. Oracle: host gcc is NOT an oracle here (different codegen) -
+  oracle is BEHAVIORAL: compiled hello prints exact bytes and exits 0,
+  on both host-compiled (via gcc where source is valid C) and
+  M2-compiled builds. Self-host: M2 compiles its own source under M0."
+
+Two things in that text pull against each other:
+  "written in M0"            -> the compiler is hand-written assembly
+  "M2 compiles its own source" -> the compiler's source is C
+A compiler can only compile its own source if that source is C. So
+there must be C source AND a first binary that did not come from gcc.
+
+==========================================================================
+2. THE BIG CHOICE: how does the first compiler come to exist?
+==========================================================================
+Option 6A - the whole compiler written twice, as the map reads literally.
+  ~30KB of hand-written M0 assembly (the first binary), PLUS the same
+  compiler written in C (for self-host). Two full compilers that must
+  agree forever.
+  - The largest hand-encoding by far: Layers 0-5 together are 5,185
+    machine bytes; this would be several times that, by hand.
+  - Every change must be made twice, in assembly and in C.
+Option 6B - a small seed compiler, then the real one (recommended).
+  cc0: a deliberately small compiler, hand-written in M0, that compiles
+       only "C0", a tight subset (section 3).
+  M2:  the real compiler, written in C0, compiling the full frozen subset.
+  Build: cc0 compiles M2.c -> M2a. M2a compiles M2.c -> M2b.
+         M2b compiles M2.c -> M2c. Fixed point: M2b == M2c, byte for byte.
+  + the hand-written part is as small as it can be; the big part is
+    readable C that the compiler itself rebuilds
+  + only one full compiler to maintain; cc0 is frozen once M2 stands
+  - it is a reading of "written in M0", so it would be an amendment
+  From memory only, NOT checked this session: the existing bootstrap
+  projects use this same shape (a small hand-written compiler first).
+Option 6C - compile M2.c with host gcc to get the first binary. REJECTED
+  by the cutter: it puts a GNU-built binary inside the lineage, which the
+  map exists to prevent (A-13 tenancy is only drafted for Layers 8-9).
+Recommendation: 6B. The architecture is yours.
+
+==========================================================================
+3. THE C SUBSET (the map's list, made exact - for ruling)
+==========================================================================
+Full subset (what M2 compiles):
+  types:      char (1 byte), short (2), int (4), long (8); unsigned versions;
+              pointers; arrays with a literal size; struct; void for functions
+  statements: if/else, while, for, return, break, continue, blocks
+  operators:  + - * / % << >> & | ^ ~ ! - (unary) * & (address)
+              == != < <= > >= && || = += -= ++ -- (prefix and postfix)
+              [] . -> sizeof(type) casts
+  literals:   decimal, 0x hex, 'c' with \n \t \\ \' \0, "strings"
+  globals:    zero-initialized only (no initializers); string literals allowed
+  NOT included: floats, varargs, setjmp (map), goto, switch, do-while,
+              unions, enums, typedef, function pointers, initializers,
+              the ?: operator, and the preprocessor (no #include, no #define)
+C0 (what cc0 compiles; M2.c is written in it):
+  char, int, long, pointers, arrays of literal size, functions, globals,
+  if/else, while, return, + - * / % == != < > <= >= && || ! = [] * &,
+  decimal and 'c' literals, "strings". No structs, no for, no unsigned.
+  M2.c is written to stay inside C0, so cc0 can stay small.
+Question: is "unsigned" wanted? Byte values over 127 need it (or masking).
+
+==========================================================================
+4. HOW C PROGRAMS TALK TO THE SYSTEM (no libc - Law: freestanding)
+==========================================================================
+The compiler supplies five built-in functions, implemented in its runtime
+prelude (M0, hand-written, small):
+  sys_read(fd, buf, n)  sys_write(fd, buf, n)  sys_open(path, flags, mode)
+  sys_close(fd)         sys_exit(code)
+Syscalls 0, 1, 2, 3, 60 - the A-14 set. M2 itself reads its C source from
+stdin and writes M0 text to stdout, so it should need only 0, 1, 60.
+For the host-gcc behavioral oracle, a small host-side C file (the "shim")
+defines the same five functions with inline syscalls, compiled freestanding
+like tools/fnvchain.c. The shim is test equipment, never part of the lineage.
+
+==========================================================================
+5. WHAT THE COMPILER EMITS
+==========================================================================
+One complete program as M0 text: ELF header, runtime prelude, compiled
+functions, string literals. Pipeline:  m2 < prog.c | m0 | hex2 > prog
+  - Two segments, as Layers 2-5: code (read+execute) and data (read+write,
+    zero-filled). Global variables live in the data segment at addresses
+    the compiler assigns itself and writes as %numbers - not labels - so
+    globals cost hex2 nothing.
+  - Code: a simple stack machine. Expression results in rax; temporaries
+    pushed and popped; locals addressed from rbp; arguments pushed by the
+    caller; return value in rax. Plain, slow, easy to audit.
+  - Labels: one per function, one or two per if/while/for, one per string.
+RISK, uncountable today: M2's own output may need more than hex2's 1024
+  labels or 1024 forward references (A-17 foresaw this). If so, A-17's
+  path: a new hex2 generation with larger pools, built and VERIFIED
+  through the chain like any layer. The count will exist once M2.c exists.
+Note: catm (Layer 4) is not used here. Its length headers make its output
+  unsuitable as M0 input. If multi-file C programs are ever wanted, that
+  needs a header-free concatenation tool or ruling.
+
+==========================================================================
+6. VERIFICATION PLAN
+==========================================================================
+cc0 (hand-written M0):
+  - MACRO-TABLE ORACLE (new, proposed): cc0's instructions are M0 macros.
+    For every DEFINE, the GNU assembler assembles the same mnemonic and
+    the bytes must match. Labels are already computed by the verified
+    hex2. So encoding correctness reduces to the macro table - one GNU
+    twin per macro, not a 10KB twin of the whole program.
+    0 relocations rule applies.
+  - Behavior: C0 test programs compiled by cc0 run and match the same
+    programs compiled by host gcc + shim (output bytes and exit code).
+M2:
+  - Self-host fixed point: M2b == M2c, byte for byte (section 2).
+  - Behavioral oracle (the map's): a test corpus, hello.c first; every
+    program compiled by M2 and by gcc + shim must print identical bytes
+    and exit with identical codes.
+  - Diverse double-compiling check (proposed; the technique's name is
+    from memory, NOT checked this session): build M2.c with gcc + shim
+    into M2gcc. M2gcc and M2b are different binaries, but they run the
+    same C, so for every input they must print identical M0 text -
+    including M2.c itself. Any difference means a bug in one of the
+    compilers that built them. gcc is only compared against, never used
+    in the lineage.
+  - Syscall audit of every compiled program and of M2: only the A-14 set.
+Stamps: cc0 and M2 are compilers, so self-host has its A-6 meaning for
+  M2 (fixed point). cc0 does not compile itself (it is assembly); it
+  would stamp under A-15's tool-layer rule: oracle (macro table) + built
+  identically by m0/hex2 + behavior check.
+
+==========================================================================
+7. SCALE - honest
+==========================================================================
+Not countable yet: cc0's size, M2.c's size, M2's label count. The map's
+"~30KB" is the map's estimate. Layers 0-5 total 5,185 bytes. cc0 alone will
+likely be larger than all of them together; M2.c will be thousands of lines
+of C. This is weeks of careful work at this discipline, not one sitting.
+I will not promise a date. Suggested order, each with its own package:
+  6.0 runtime prelude + calling convention + macro table (with oracle)
+  6.1 cc0, in pieces: lexer, expressions, statements, functions
+  6.2 M2.c, growing feature by feature, each step compiled by cc0
+  6.3 the fixed point, the corpus oracle, the double-compile check
+
+==========================================================================
+8. QUESTIONS FOR RULING
+==========================================================================
+Q6-1  Option 6B (seed compiler cc0 in M0, real compiler M2 in C0) - adopt?
+Q6-2  The full subset and C0 in section 3 - accept, or change? unsigned?
+Q6-3  Built-in sys_* functions + host shim for the gcc oracle - accept?
+Q6-4  Globals zero-initialized only, at compiler-assigned addresses - accept?
+Q6-5  Macro-table oracle and the double-compile check - adopt as oracles?
+Q6-6  If M2 overflows hex2's 1024 labels: confirm A-17's path (a new hex2
+      generation, built and verified through the chain).
+Still a draft: A-13 (tenancy), needed before Layers 8-9, not before 6.

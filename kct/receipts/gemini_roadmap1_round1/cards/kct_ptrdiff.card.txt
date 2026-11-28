@@ -1,0 +1,11 @@
+/*
+ATOM        kct_ptrdiff
+WORD        INTERNAL
+MEANING     Unsigned byte distance (hi - lo) via unsigned long casts (avoids m2 signed pointer compare); NOT a C99 standard library function
+INPUTS      hi: char * - upper pointer; lo: char * - lower pointer
+OUTPUT      unsigned long - (unsigned long)hi - (unsigned long)lo if hi > lo, else 0
+ERRORS      none (returns 0 when (unsigned long)hi <= (unsigned long)lo)
+SYSCALLS    none
+DETERMINISM pure - output depends only on (hi, lo)
+ORACLE      ((unsigned long)hi > (unsigned long)lo) ? ((unsigned long)hi - (unsigned long)lo) : 0UL under gcc -std=c99
+*/

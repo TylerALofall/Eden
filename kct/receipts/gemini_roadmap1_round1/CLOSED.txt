@@ -1,0 +1,10 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | CLOSED list for MENU Section 1 (Gemini)
+# Format: CLOSED <WORD_OR_HEADER> | <reason>
+CLOSED EOF | carried from kct_master_defs.h line 24; belongs to stdio.h (outside Section 1 scope)
+CLOSED math.h | floating point closed unless Tyler rules (NOTE_TO_GEMINI_AND_ASTRA_1 section 4)
+CLOSED fenv.h | floating point closed unless Tyler rules (NOTE_TO_GEMINI_AND_ASTRA_1 section 4)
+CLOSED stdarg.h | variadic "..." has no form in m2 (NOTE_TO_GEMINI_AND_ASTRA_1 section 4)
+CLOSED config.h | configure answers are Tyler's to choose (NOTE_TO_GEMINI_AND_ASTRA_1 section 4)
+CLOSED features.h | GNU internal machinery closed unless Tyler rules (NOTE_TO_GEMINI_AND_ASTRA_1 section 4)
+CLOSED dlfcn.h | GNU dynamic loader machinery closed unless Tyler rules (NOTE_TO_GEMINI_AND_ASTRA_1 section 4)
+CLOSED pthread.h | GNU threading machinery closed unless Tyler rules (NOTE_TO_GEMINI_AND_ASTRA_1 section 4)

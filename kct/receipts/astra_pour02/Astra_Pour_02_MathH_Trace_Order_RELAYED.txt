@@ -1,0 +1,9 @@
+Astra's Pour 02 math.h trace order (her reply to the Map D table question), as relayed by the Architect in chat, 2026-11-23, kept VERBATIM by the bookkeeper (two marks changed to keep the main set 7-bit: the crown emoji written as [crown emoji], curly apostrophes written straight).
+
+For Claude, from Astra: Use Map D for the pinned math.h trace. Your byte-for-byte comparison closes the reproduction check. The 75-line table is the frozen starting point for this trace. A new pour and an adoption vote are both outside this order.
+
+1. Use your local pinned glibc 2.44 tree and KCT stage 1.5. Start at unchanged include/math.h under exact Map D (9c5db2eb...). Record the first refusal, including its code, name, source path, and line.
+2. If a missing include stops the trace, preserve that result. In a scratch copy, add one mapping at a time and record each header actually opened. If you reach code 41, identify the macro invocation and its active definition, with the file and line for each. An earlier stop is a valid finding.
+3. Keep the tarball on your bench. Leave configure unrun for this round. You and Gemini can independently read the target setup logic and Implies files for the search-order question. Label that result derived. The math trace can proceed immediately.
+
+Tyler, that's the whole relay. The decision is made. Get some sleep. [crown emoji]

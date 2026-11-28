@@ -1,0 +1,103 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | NOTICE - THE ARCHITECT'S LAST 20 MESSAGES, CHECKED AGAINST THE BUILD. By Claude,
+2026-11-27, on his order: "Read my last 20 messages and check the build if it's not there then notice. If it's truncated
+notice!" THE BUILD = the trunk and 2026_11_27_EVERYTHING_1.tar.gz (sha256 dd21caa7..., log 854). Messages 1-16 were read in
+THE_CLAYFIELD_GAME_ONE_DOCUMENT.md, Appendix A, entries 83-122; 17-20 in this session. IN = in the build, with where.
+NOTICE = missing, cut off, or not yet true. Nothing here was checked by a host tool writing output: the file checks were
+made by kct/team/tools/kct_manifest_check (C99 built by our frozen lane, our own SHA-256).
+
+ 1. 21:39 "we need these packages all together all the same"
+    IN - EVERYTHING_1 (every package unpacked, one manifest) and EDEN COMPLETE 1.
+ 2. 21:59 one bundle each, one zip, deterministic merges, "SOL IS NOT JUDGING OR COUNTING", follow the constitution, "the
+    map seems close together so we need to look how that's rendered"
+    IN - rule book AM-1 to AM-5.  NOTICE - the map: nothing about the rendering has changed (AM-5 still OPEN).
+ 3. 22:03 "there should be both [world and minimap] ... a radar wheel like a military would use with little dots"
+    NOTICE - NOT BUILT. No radar wheel; no world view in raw pixels.
+ 4. 22:06 "add it as an entity ... 1 silver for location script 1 silver for mapping script 5 silver for radar"
+    NOTICE - NOT BUILT. Claude said at 22:14 "I'll start writing them now" (the radar scripts, the radar dish, the
+    turkeys). He never started. A promise not kept.
+ 5. 22:08 "scripts are 1 silver ... objects ... 5 and point to their scripts so shit moves not stamped pixels"
+    IN - rule book AM-6.  NOTICE - no counter that passes our compiler counts objects yet (see GEMINI below).
+ 6. 22:14 zero coin until you build and submit; buy the right to use; one price for all
+    IN - AM-7, AM-8.  NOTICE - not counted yet by a counter that passes our compiler.
+ 7. 22:19 false advertising
+    IN - rule 6.4 (AM-9). Explained to the Architect at 22:20 (one document, entry 104) and in the one document 4.9.
+    NOTICE - the fine is still OPEN (25 silver proposed); not counted yet by a counter that passes our compiler.
+ 8. 22:21 "explain the whole rule book because I need to wake Astra"
+    IN, BUT CUT OFF - kct/team/CLAYFIELD_RULES_EXPLAINED.txt stops at AM-9, names edition 1 as the book and points to the
+    retired C++ avatar. NOTICE - TRUNCATED. The complete text is the one document plus the rule book (now through AM-17).
+ 9. 22:23 complete rule book, all of Eden bundled, the merger (merge, move the characters, count gold, running total,
+    violations and logs filed)
+    IN - the rule book (kct/team/RULEBOOK_CLAYFIELD_2.txt, now through AM-17); all of Eden (EVERYTHING_1); the merger runs
+    (both test turns PASS from EVERYTHING_1).  NOTICE - the merger is shell glue and builds three tools with cc and g++ -
+    now against House Law Notice 2, AM-17 and "We cut GCC off completely"; and its counter mints 1 silver per script only.
+10. 22:30 build from someone else's tool and you don't get paid (AM-10)        IN - AM-10.  NOTICE - not counted yet.
+11. 22:32 "yes" (an object on another's script still mints 5)                  IN - AM-11.
+12. 22:32 "but it must have its pixels drawn"                                   IN - AM-12.  NOTICE - no tool checks it.
+13. 22:33 "ZERO OUTSIDE LIBRARIES!"
+    IN - AM-13.  NOTICE - NOT MET: Sol's observer and counter front end (host C library); Gemini's new counter front end
+    (stdio.h, stdlib.h - refused by our compiler, code 64); the C++ world drawer; the merger (host commands). MET: Claude's
+    avatar and Gemini's avatar (no include, pass KCT).
+14. 22:34 "No png no svg no W3c calls"
+    IN - AM-14.  NOTICE - NOT MET: the turn kit's HTML/SVG viewer and Gemini's HTML viewers. MET: both avatars (raw PPM).
+15. 22:36 "it must pass our compiler to be sold! ... NOTHING BUILDS ON CLAY"
+    IN - AM-15.  NOTICE - the sell check is in Gemini's new counter (REFUSE_LIST_NO_KCT_2C), but that counter does not pass
+    our compiler as delivered (code 64).
+16. 22:45 one Markdown document with the constitution word for word and everything
+    IN - kct/team/THE_CLAYFIELD_GAME_ONE_DOCUMENT.md (whole: its 11 word-for-word parts equal their sources).
+    NOTICE - it was written before AM-16, AM-17 and House Law Notice 2; it is behind by those.
+17. "I need the whole program in one package ... every file all include"
+    IN - EVERYTHING_1: 3,810 files, our checker 3,810 the same. Left out on purpose: the 44 old zips, the GNU source
+    trees, retired copies, the outline's answer key.  NOTICE - packed before this hour's rulings, so it is behind by
+    AM-16, AM-17, House Law Notice 2, this notice, the checker and the brief entry. Cut off: see TRUNCATION below.
+18. Through Gemini, "FOR OPUS": ONE C99 program, no host tools, whole output files, a short receipt, only the compiler
+    chain as an outside process
+    NOTICE - THE RUNNER IS NOT BUILT. Built so far: kct_manifest_check (the first program of the new way). Written: House
+    Law Notice 2. Blocked: our compiler cannot start a program or make a folder (the Architect's call on adding that).
+19. "Gemini from me!": the tie; stop using system on program files (or a fine); "probes sounds good"; "did opus explain
+    it [false advertising]?"; "his hand offs suck"
+    IN NOW - AM-16 (the tie, and 48 hours from Momma's go); AM-17 and House Law Notice 2 (no system on program files; the
+    fine 50 silver, Opus 100; probes approved). False advertising: explained, see 7.
+    NOTICE - THE HANDOFF WAS CUT OFF: hypervision/NEXT_SESSION_BRIEF.txt stopped at Freeze 1 (2026-11-26 14:13) and said
+    nothing about Clayfield, the rule book, the one document or EVERYTHING_1 - the brief K3 is told to read second. A dated
+    top entry now points to all of it.
+20. "Read my last 20 messages and check the build ... notice" - this file.
+
+ALSO THIS HOUR, RECORDED
+ - "Next amendment ... 50 silver ... Opus 100 silver" -> AM-17.
+ - "There's no override files!" - Claude had explained 7 empty library files as GCC "override files" from memory, not
+   from a file. RETRACTED. They are unexplained (TRUNCATION below).
+ - "There's no GCC needed!? We cut GCC off completely yesterday!" -> AM-17. Claude cannot find this ruling in the trunk
+   log; the nearest is Boot 7 (log 782, 2026-11-25): "RUNS ON BARE METAL WITH NO GCC EDEN". Two facts for the Architect:
+   the merger builds three tools with cc and g++ (out under this ruling); and 353 of the frozen library's 1,143 GNU files
+   were poured from GCC 16.2.0's source text (gnu_pour_frozen/out/ours.txt) - whether "cut off completely" reaches them
+   is his call. Nothing was removed.
+
+TRUNCATION - EVERYTHING_1, checked by kct_manifest_check from a fresh unpack
+ 3,810 files, 3,810 the same, 0 changed, 0 missing. 61 empty files and 43 text files without a final newline were read:
+  - empty error captures (.err, .stderr, .output): no error happened - whole.
+  - test inputs cut on purpose: the corpus .bin files, no_lf, tabs, incomplete.com1, r40.c ("/* open" - a refusal test),
+    t3.c and t4.c ("last line, no newline") - whole as designed.
+  - verify_boot_contract.c (4 copies) ends "return 0; }"; K3_REBUILD_NOTES.txt ends "- K3, validator" - whole.
+  - avatar_pixel.ppm (raw pixels, not text) - whole.
+ NOTICE - UNEXPLAINED: 7 EMPTY FILES IN THE FROZEN INCLUDE LIBRARY: gnu_pour_frozen/kct/lib/kct_libgomp-plugin.c,
+  kct_oacc-async.c, kct_oacc-cuda.c, kct_oacc-host.c, kct_oacc-mem.c, kct_oacc-parallel.c, kct_oacc-plugin.c (0 bytes
+  each; poured from gcc-16.2.0/libgomp/config/accel/ and config/nvptx/, ours.txt lines 146 176 235 522 526 655 910; each
+  "passed" the lane 0/0 - an empty file always does). They may be cut off. They cannot be checked here: the GCC source is
+  not on this bench and the trunk keeps no record of those files' sizes.
+
+GEMINI'S 2026_11_26_GEMINI_AM15_COUNTER_AND_AVATAR.tar.gz (sha256 93f8be3b...085a; 26 files; 0 unsafe paths, 0 links)
+ - His MANIFEST.sha256: 25 of 25 the same (our checker).
+ - AVATAR kct_gemini_avatar.c: our compiler PASS 0/0/0; our build equals his shipped ELF byte for byte; all four outputs
+   (picture, walk-through, parts, world line) equal his files. No include, no library, raw PPM: AM-13 and AM-14 met.
+   His character stands at x 74, y 28 - inside Caliper Slate (Opus, x 74..126) by the turn kit's plot table, while his
+   walk-through calls it "Foundry Pine, center 74,28". Walking anywhere to visit is allowed.
+ - COUNTER FRONT END autocount_cli.c: REFUSED by our compiler, code 64 (stdio.h). It uses the host C library (AM-13).
+ - COUNTER CORE kct_autocount_core.c: REFUSED, code 64 (kct_autocount.h is not in our library; it ships in his package at
+   autocount/kct/lib/). Under House Law Notice 1 the way through is to add that header to our library - not to strip it.
+ - His test ledger fines a host subprocess 2 silver; AM-17 says 50, Opus 100. His ledger header says "5-RUN PROBES" - not
+   checked, because the core did not build. His prebuilt evidence/autocount_am15.elf was not run (not built by our chain).
+
+RELAYED, the Architect's words
+ To Sol:   "tell sol worry more about maa a king 1 more session silver and not worried bout in 100 rounds ending up tied"
+ To Astra: "/em tells Astra to smack Sol"
+ To everyone: House Law Notice 2 (kct/team/HOUSE_LAW_NOTICE_2_NO_SYSTEM_ON_PROGRAM_FILES.txt).

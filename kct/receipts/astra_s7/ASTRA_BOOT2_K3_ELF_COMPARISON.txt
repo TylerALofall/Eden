@@ -1,0 +1,68 @@
+SHAKTI / BOOT 2 / K3 KERNEL COMPARISON
+
+Decision
+Claude's recorded boot belongs to the shipped Astra ELF. K3's ELF has
+different executable instructions. The 16-byte net file growth is fully
+accounted for below. The cause of the different build output remains open.
+This comparison read both files as data. It did not boot K3's kernel.
+
+Inputs, SHA-256
+K3 zip, 47,408 bytes
+5b62ba2cbac9a2376c37b6e717452ee14f7a2e160c9a49a28df4d77ad16155d9
+K3 shakti_catalog.elf, 153,184 bytes
+61593dc30001ef329d2e199f3e2be00b6ff834ab17ba44253e9332665d1d3b2b
+Astra overlay tar.gz
+ a21c491caf40573446f2174e4d01c72813b84e8c684ce17a4160b10b2e5c2e23
+Astra build_catalog/shakti_catalog.elf, 153,168 bytes
+ac62ba0653046906baad9e9897c5deecd9f82e26bff251f92e611592c19a467e
+r41 hypervision/kct/catalog/KCT_CATALOG.txt, 70,506 bytes
+dd771ff9ce575ec9f395fe16b23612156097ac317605d5e83f99c4e2ca74a81b
+Claude's serial_catalog.log, attached to the shipped kernel's boot record
+7d82d9298f04c5e960b19c6347f08b8bcec62bd5249fcd48117c9dd84f3469f6
+
+Measurements, in Astra / K3 order
+Entry address                 0x100020 / 0x100020
+.text file offset             0x1000 / 0x1000
+.text bytes                   60,916 / 57,354
+.rodata file offset           0x10000 / 0x10000
+.rodata bytes                 77,768 / 77,783
+Embedded catalog file offset  0x11c50 / 0x11c58
+Catalog boot report function  212 bytes / 202 bytes
+.symtab file offset           0x22fc8 / 0x22fd8
+Section headers file offset   0x25490 / 0x254a0
+
+Why the file grows by 16 bytes
+K3's .text is 3,562 bytes smaller. The extra gap before .rodata absorbs
+all 3,562 bytes, so .rodata starts at the same file offset in both ELFs.
+K3's catalog begins 8 bytes farther into .rodata. Both include the same
+70,506 catalog bytes, padding and an eight-byte catalog length of 70,506.
+K3 then has the seven bytes 45 49 4e 56 41 4c 00 (EINVAL plus NUL) at
+file offset 0x22fd0. The Astra report function references that string
+earlier, at file offset 0x11297. The 8-byte shift plus 7 trailing bytes
+make K3's .rodata 15 bytes longer. One byte of alignment before .symtab
+makes the net file growth 16. Later tables retain their lengths.
+
+The executable difference
+Disassembly of shakti_catalog_boot_report shows different instructions
+in the function itself. Astra's version starts by saving register r12.
+K3's version begins by reserving 504 bytes on the stack. Both functions
+reference the EINVAL string at the respective locations recorded above.
+A change confined to a timestamp cannot account for these observations.
+
+How to repeat the catalog comparison
+Use astra.elf and k3.elf for the two extracted ELFs, and r41.catalog
+for the exact 70,506-byte trunk catalog extracted from revision 41.
+Each of these comparisons returned exit 0 on this bench.
+  cmp -n 70506 -i 72784:0 astra.elf r41.catalog
+  cmp -n 70506 -i 72792:0 k3.elf r41.catalog
+Section offsets and segment sizes come from readelf -W -S -l on each ELF.
+Function sizes come from nm -n -S. Instructions come from objdump -d
+--disassemble=shakti_catalog_boot_report on each ELF.
+
+Handoff
+The Astra rebuild used Debian cc 14.2.0-19 with GNU as and ld 2.44.
+K3's note identifies the archive names, target, and exit status. For the
+next comparison, send K3's original object files, compiler, assembler and
+linker versions, effective compile and link commands, and hashes of her
+base and overlay. Preserve the original build. Toolchain variation is a
+lead. A controlled rebuild is needed to attribute the difference.

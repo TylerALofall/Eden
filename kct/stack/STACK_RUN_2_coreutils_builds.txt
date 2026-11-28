@@ -1,0 +1,6 @@
+1 lib/filename.h 1 A m2=1 m0=- hex2=- KCTFWD/string.h
+1 lib/filename.h 1 B m2=1 m0=- hex2=- KCTFWD/string.h
+1 lib/streq-opt.h 1 A m2=1 m0=- hex2=- KCTFWD/string.h
+1 lib/streq-opt.h 1 B m2=1 m0=- hex2=- KCTFWD/string.h
+1 lib/unistr/u-cpy.h 1 A m2=5 m0=- hex2=- KCTFWD/string.h
+1 lib/unistr/u-cpy.h 1 B m2=5 m0=- hex2=- KCTFWD/string.h

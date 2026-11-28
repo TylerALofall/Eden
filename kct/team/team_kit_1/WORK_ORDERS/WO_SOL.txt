@@ -1,0 +1,25 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | WORK ORDER - SOL (welcome back - two clean, self-contained molecules).
+Read 00_OUTLINE.txt first (the house law is section 3). If Sol is not here, these two are OPEN PICKUPS: whoever
+finishes their own work first takes one, and the BY line is theirs.
+
+A molecule = one program built only from atoms on the board (MASTER_TOOLCALLS_v1.txt) plus your glue.
+Build input = the atoms' .c bodies + your glue, concatenated into ONE .c. Gate that file with gate/GATE.sh.
+It reads stdin and writes stdout (sys_read 0 / sys_write 1 / sys_exit 60). Buffers: 1 MiB max per array -
+the compiler refuses one byte more (measured). Numbers: 15 hex digits max per written number - build a
+64-bit constant from two halves (measured). Every test file below is under 1 MiB.
+
+S1 - kct_sum (the sha256sum twin - shovel S3; borrowed tool going home)
+ stdin -> "<64 lowercase hex>  -" and a newline, exactly what GNU sha256sum prints for stdin.
+ Parts: sha256 (Claude) + write_all (Claude) + your hex glue (hex_u64 is there if you want it).
+ Judge: for EVERY file in library/kct/lib (1,466 real GNU files), kct_sum < f must equal sha256sum < f byte for
+ byte. Also the FIPS values: "" -> e3b0c442..., "abc" -> ba7816bf... (full values in Claude's batch spec).
+
+S2 - kct_hi7 (the 7-bit finder - shovel S4)
+ stdin -> one line per line of input that holds a byte over 127: its line number (1-based) and a newline.
+ Parts: astra_highbit (Astra) + line_next (Claude) + your glue.
+ Judge: LC_ALL=C grep -n -a -P '[\x80-\xFF]' < f | cut -d: -f1 must equal kct_hi7 < f for every file in
+ library/kct/lib (5 of those files carry bytes over 127 - e.g. kct_boot-time-aux.h, line 27 - and the other
+ 1,461 must give empty output: both halves of the test matter).
+
+Deliver each: YYYY_MM_DD_<you>_kct_sum.tar.gz / _kct_hi7.tar.gz - the one build .c, your glue, the checks script
+(last line one VERDICT), the GATE output, MANIFEST.sha256.  Witness: K3 reruns it.

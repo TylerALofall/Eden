@@ -1,0 +1,32 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the UTF-8 branch: files that hold any byte above 127 are kept here, never in the main set (ATOMS, DERIVED)
+Written 2026-11-19 17:21 UTC by a Claude session in the cutter's seat, on the Architect's
+words (chat): don't let UTF-F touch the main set branch it
+(read as UTF-8; the rule below covers every byte above 127, whatever
+the encoding, in line with A-29: text stays 7-bit).
+
+THE RULE (a standing gate, for every round from now on)
+  Before a file can enter ATOMS or DERIVED, every byte is read. A file
+  holding any byte 128-255 goes to this branch instead, with its count.
+  The compiler skips comments, so this gate is separate from the
+  compiler: it catches what a comment would hide.
+
+TODAY'S MEASUREMENT (glibc 2.44 main set, kct/STACKS_glibc_2.44.txt)
+  230 files read byte by byte (221 ATOMS, 9 DERIVED): 0 hold a byte
+  above 127, 0 hold a control byte. Nothing moved.
+  Positive control, same check: coreutils po/ar.po 169189 bytes above
+  127; glibc localedata/locales/fa_IR 1223; localedata/C.UTF-8.in 146
+  and 27 control lines - the check sees them.
+
+BRANCH LIST (path, bytes above 127)
+  (empty)
+
+The translation records (kct/TRANSLATIONS_GNU.txt and its tools) are
+discovery, not the main set, and they write every non-ASCII byte as a
+7-bit \ooo code. Measured: no text file of this package (.txt .sh .awk
+.c .s .m0 .hex*) holds a byte above 127; the chain's binaries hold
+machine code, exempt by kind (A-29).
+
+BRANCH LIST ADDITION (2026-11-19 20:18 UTC)
+  kct/branch_utf8/receipts/GEMINI_L0_REVIEW_1_AS_RELAYED.txt 20
+  (Gemini's review of L0 DESIGN NOTE 1 as relayed in chat; a document,
+  not code; counted by kct_bytes and by od, both 20)

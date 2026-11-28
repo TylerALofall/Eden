@@ -1,0 +1,27 @@
+SPEC.txt: OK
+PASS standalone kct_astra_alignpad.c
+PASS standalone kct_astra_commstep.c
+PASS standalone kct_astra_field.c
+PASS standalone kct_astra_fnname.c
+PASS standalone kct_astra_hexbyte.c
+PASS standalone kct_astra_highbit.c
+PASS standalone kct_astra_le32.c
+PASS standalone kct_astra_level.c
+PASS standalone kct_astra_stick.c
+PASS standalone kct_astra_uniqrun.c
+PASS m2 cases
+PASS lane cases
+PASS gcc cases
+PASS libc witness 65536 byte pairs and 256 single bytes
+Outside programs: od bc uniq cut gawk
+PASS four outside comparisons blank
+PASS four outside comparisons empty
+PASS four outside comparisons fragment
+PASS four outside comparisons high
+PASS four outside comparisons nul
+PASS four outside comparisons repeats
+PASS four outside comparisons short
+PASS four outside comparisons kct_ftruncate.c
+PASS four outside comparisons kct_errno.h
+PASS four outside comparisons kct_byteswap.h
+VERDICT PASS outside_mode=named

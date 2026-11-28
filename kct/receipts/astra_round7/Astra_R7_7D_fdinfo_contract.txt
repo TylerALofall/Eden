@@ -1,0 +1,85 @@
+SHAKTI KCT / ROUND 7 / TASK 7-D
+kct_fdinfo contract draft for the captain to publish
+Basis: r14, adopted vote 6-A. Target: native Linux x86-64 LP64.
+Status: specification for review and independent tests.
+
+ATOM        kct_fdinfo
+WORD        INTERNAL
+SIGNATURE   long kct_fdinfo(int fd, struct kct_obj *dst)
+MEANING     Snapshot the kind and regular-file size of an open descriptor.
+INPUTS      fd is a signed 32-bit descriptor number. dst is null or points
+            to a valid descriptor with char *base and unsigned long cap.
+            A non-null base designates cap writable bytes, disjoint from
+            the descriptor itself. The caller owns that storage.
+OUTPUT      On success return the kernel's 0. Store one nine-byte record
+            at base[0..8]. Byte 0 encodes regular=1, pipe=2, other=3.
+            Pipe includes named FIFOs (S_IFIFO). Regular means S_IFREG.
+            Other covers every remaining file type, including character
+            devices and sockets. For regular files bytes 1..8 are the
+            little-endian 64-bit bit pattern of kernel st_size. For pipe
+            and other all eight size bytes are zero. No alignment is
+            required at base. cap and all bytes beyond index 8 are preserved.
+ERRORS      Proposed new codes: -4101 for absent output; -4102 for too
+            little room. Check in order: (1) dst null or base null,
+            (2) cap below the required record length. First failed check
+            returns its code immediately. Treat every int fd, including
+            -1, as kernel input after these checks.
+SYSCALLS    Zero on pre-check failure. Otherwise exactly one fstat (5).
+            Pass the descriptor and private kernel-sized scratch storage.
+            Return its result unchanged, including negative errno. No retry.
+DETERMINISM Output reflects the descriptor binding and metadata observed
+            by that call. Changing a file's size can change the next result.
+BOUND       KCT_FDINFO_CAP = 9 is the public capacity word for the minimum
+            result array and its handle.cap. A larger caller buffer uses
+            its own declaring capacity word for both. The atom checks the
+            public record length before any effect. Its private kernel
+            stat buffer has its own fixed native-ABI capacity and alignment.
+            The nine-byte output must never serve as the kernel stat buffer.
+FAILS LEAVE Every failure preserves all caller bytes and both handle fields.
+            The atom consumes no data and never changes the file position.
+ORACLE      Independently call native fstat on the same stable descriptor,
+            classify st_mode, encode the specified size, and compare return
+            and every destination byte. For a hosted libc witness translate
+            its -1/errno convention to the corresponding raw negative errno.
+
+WHY THREE KINDS / GNU WC 9.4
+GNU coreutils v9.4 src/wc.c lines 724-776, Git blob
+29114c874fa06a08765f77f813a195127eb6512c, checks stdin with fstat.
+For a single regular file the minimum field width is the decimal digit
+count of total stat size, with width 1 for zero. For a pipe or any other
+successful nonregular stat it is 7. A failed stat leaves width 1 and wc
+still attempts its read. Width is a minimum: larger counts print in full.
+This accounts for /dev/null as OTHER. A fourth kind for character devices
+would yield exactly the same wc action. PIPE retains the ballot's distinct
+FIFO classification. The 64-bit size is metadata at query time; wc counts
+bytes actually read starting at its existing position.
+
+R13 captain's GNU 9.4 record: all 87 mismatches were pipe padding.
+Separate GNU 9.7 local observation in LC_ALL=C: a 100-byte regular file
+containing 99 zero digits followed by X was advanced to offset 99.
+wc emitted "  0   1   1" plus LF (minimum width 3). A pipe containing
+only X emitted the same counts at width 7. /dev/null gave three zeros
+at width 7; closed fd 0 gave three zeros at width 1 and diagnostics.
+The positioned-file observation was made on 9.7; the 9.4 rule above is
+from the tagged source.
+
+BLIND JUDGE / EXPECTATIONS BEFORE IMPLEMENTATION
+Use stable fixtures. Fill the output area and its guard bytes with A5 hex
+before each call. Verify return, handle fields, output bytes and guards.
+For every success expect 0; check both the nine decoded bytes and guards.
+1. Regular file of 258 bytes. Kind 01 and size 02 01 00 00 00 00 00 00.
+2. Empty regular file. Kind 01, eight zeros.
+3. Anonymous pipe with X queued. Kind 02, eight zeros. Next read yields X.
+4. /dev/null. Kind 03, eight zeros. Next read returns EOF.
+5. Closed fd with valid output. Expect -9, all bytes A5.
+6. The 100-byte fixture above, positioned at 99. Kind 01 and size
+   64 00 00 00 00 00 00 00 hex. Next read yields X and then EOF.
+7. Closed fd with null handle, then null base plus zero cap. Expect -4101
+   in both. Closed fd with a real base and cap 8 gives -4102. Every
+   pre-check makes zero syscalls. Include cap 0 with real base.
+8. Exercise cap 9 exactly and a larger buffer with its base displaced by
+   one byte. Only the designated nine bytes may change on success.
+9. In host test equipment count syscalls across the atom invocation:
+   one fstat even on EBADF, zero on each pre-check. Check the whitelist
+   delta and confirm only this atom has the new entry.
+The builder and blind judge can work independently after publication.

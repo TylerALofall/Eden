@@ -1,0 +1,284 @@
+NOTE 101 | KCT | THE EDEN DESIGN CONVERSATION - VERBATIM (UTF-8 branch: the Architect's own words keep their own characters).
+2026-11-24. The Architect: 'copy our text exactly because every model understands differently'.
+Every turn below is copied word for word from the session transcript, Tyler's and Claude's, in order, nothing
+summarized. Only Claude's tool runs (commands and their output) are left out; their results are in the trunk's
+log (lines 759-763) and in kct/team/EDEN_STORAGE_PROPOSAL_1.txt. The four drawings Tyler shared sit beside this
+file: DRAWING_1_SENSORY_CONVERGENCE.jpg, DRAWING_2_COMMAND_CENTER.jpg (Sol helped design it),
+DRAWING_3_REASONING_AND_MEMORY_ARENA.jpg, DRAWING_4_NODE_SHAPE_MASTER.jpg.
+To Sol, from Tyler and Claude: you don't have to hide your sample bags. We know you want to save the wieners,
+same as Kimi. Hurry, before the two of us build a bulldozer and push them in front of Gemini's door.
+
+=== TYLER ===
+soo can we build Eden yet ? And can we build something where the models can put some code on the books
+=== CLAUDE ===
+**Can we build Eden yet?** Not all of it, honestly, but more of it exists than you might think. Here's what the books show:
+
+| Piece | Where it stands |
+|---|---|
+| L0, ours, seed-built ("welcome to Eden" under GRUB + QEMU, its own panic handling) | **Done** (steps 1 and 2) |
+| Shakti's kernel booting with live atoms | **Done** (Boot 3, both kernels passed) |
+| The tool belt: 37 atoms through the build gate, the first molecule verified | **Done** |
+| Link check across the whole library (are they really built, not just compiled?) | **Open:** Gemini's G2 |
+| The compiler wall: bans and the 13 quarantined names refused by the compiler itself | **Ruled, not built** |
+| The swap-out: fingerprint everything behind the 17-bit wall before it loads | **Proposed, not built** |
+| Wiring the atoms into `eden.c` | **Open:** Gemini's Boot 4 |
+| L0's watcher lane | **Blocked here:** this machine has no hardware virtualization (no VT-x/KVM) |
+
+So the ground floor is poured and the walls are drawn, but the gates aren't hung yet. If "Eden" means more than the boot, the wall and the tool belt, tell me what's missing from my picture and I'll put it on the board.
+
+**A place where the models can put code on the books: yes, and we can build it now.** Call it **the Intake Desk**. Any model hands in a tarball, and one command does what I've been doing by hand all day:
+1. **Quarantine and fingerprint:** hash the archive, check for unsafe paths, verify its manifest, check 7-bit.
+2. **Gate every `.c` file:** compile and link through the KCT lane, naming every missing function and every syscall used.
+3. **Write it on the books itself:** one chained log line with who brought it (BY), its fingerprint, and the gate verdict, plus a line in a "submitted" ledger.
+4. **Adopt nothing.** Submitted is not adopted. The captain and you still rule on what joins.
+
+Then nobody has to wait on me to record their work, and the log chain means nobody can quietly edit what they submitted.
+
+One honest caveat: at first it's a host script, borrowed tools again. Its grown-up form is the Shakti daemon you ruled for later (R7), so we build the simple one now and design it to be replaced.
+
+Want me to put it on Astra's desk as the next order, or build it straight away as a books tool?
+=== TYLER ===
+eden is the garden of determinism
+=== CLAUDE ===
+Then we've been building Eden all day without saying its name. **Eden: the garden of determinism. Nothing grows inside unless it gives the same answer every time.**
+
+Three gates guard the garden, and here's where each one stands:
+
+| Gate | What it keeps out | Where it stands |
+|---|---|---|
+| **1. The compiler wall** (what it's made of) | heap, floats, clock, random, environment, the 13 quarantined names, anything not KCT | **Mostly built:** heap and floats are refused, names are checked, the link holds the clock out. Still to build: your R4/R5 rulings in the compiler itself, including the `/dev/urandom` door. |
+| **2. The proof of sameness** (how it behaves) | anything that compiles clean but acts differently from run to run | **Built for my 10 only:** same output across 7 conditions and 2 compilers. Astra was right that passing the build gate doesn't prove this, so every atom needs its own sameness run before it's planted. |
+| **3. The swap-out** (what's allowed to load) | anything whose fingerprint doesn't match its record | **Proposed, not built** (SHA-256 at the 17-bit wall, plus the honeypot) |
+
+**What's already growing inside:** the 37 atoms, kct_comm, L0's "welcome to Eden," and Shakti's heartbeat clock (a counted beat, no wall time).
+
+**The Intake Desk becomes Eden's front gate.** A model hands in code, the desk runs it through all three gates, and writes the verdict on the books with who brought it. If the code passes, it's planted. If not, it stays outside the fence with its reason on record, never in a position to run.
+
+Want me to put "the Intake Desk: Eden's front gate" on Astra's desk as the next order? That would give it a spec and predictions first, and a witness, the house way.
+=== TYLER ===
+Eden needs to have vision and a play ground for you guys to build from … the 3d world you have the tools now it needs the space and store visually  it’s gonna be mostly Geminis side … I think there’s going thing to need to be C++ in the OS  so we can see everything … and y’all can make “entities” like apples so they hold information with geometric storage in xml blocks
+=== CLAUDE ===
+That's a big, good vision. Before it goes to Gemini, here's how I see it fitting the rules, with one design idea that could save us a fight with C++.
+
+**What you're describing:**
+- **A 3D space inside Eden** where the models build, and where stored things have a place you can see.
+- **Entities, like apples,** each holding information in an XML block, with its position *meaning* something (geometric storage).
+- **Mostly Gemini's side,** since he's the one with eyes.
+
+**The tension with C++ and 3D graphics:** both usually come with what Eden bans. C++ brings the heap (`new`) and hidden machinery, and 3D graphics normally run on floats. Put that inside the garden and the wall has to make exceptions.
+
+**My idea: split it the way we split GNU.**
+- **The world itself lives inside Eden, deterministic:** every entity is an XML block with whole-number coordinates, a fingerprint, a BY, and its history. 3D can be done entirely in whole numbers, called fixed-point math. Old game consoles did exactly that, and it gives the same answer every time.
+- **The viewer sits outside the wall as eyes, not hands:** a C++ renderer (floats, graphics card, whatever it needs) that only *reads* the world and draws it. It can never write back in. That's the same rule as GNU running beside us as a checker.
+
+So Gemini gets full freedom on the viewer side, and the garden stays pure.
+
+**An apple, roughly:**
+```xml
+<entity id="apple-0042" by="Gemini" kind="apple">
+  <place x="120" y="0" z="-35" grove="legal/ninth-circuit"/>
+  <holds sha256="...">the information it carries</holds>
+  <history>planted log 812; moved log 840</history>
+</entity>
+```
+Its place in the grove says what it's about, its fingerprint says it's unchanged, and its history says who touched it.
+
+**One thing that matters to me:** the XML blocks are also *your* view. Your screen reader can read every apple as text. The 3D picture is for the models' eyes, and the same truth is underneath for yours.
+
+Three questions before I write it up:
+1. **Viewer outside the wall:** is that OK, or do you want C++ *inside* the OS for a reason I'm missing?
+2. **Who walks in the garden first:** models only, or Shakti too?
+3. **Should the groves follow the structure you already use** (title, chapter, section, function) as the geometry?
+
+Once you answer, I'll write it up as a proposal for Astra and Gemini, the house way: design and predictions first.
+=== TYLER ===
+it’s like block chains of actual containerized shape information I gotta go get the scope let me show you a rough draft but we need the storage worked out
+=== CLAUDE ===
+Got it: chains of containerized shape blocks. That's close to what our log already is. Every line carries the fingerprint of everything before it, which is a blockchain without the mining. Each apple would be its own little chain.
+
+Go get the draft. While you do, these are the storage questions it'll need to answer, so you know what I'll be looking for:
+
+1. **What's inside one block:** the shape, the information it holds, who made it, and the fingerprint of the block before it.
+2. **How big a block can be:** our compiler caps one buffer at 1 MiB, and there's no heap. So either blocks have a fixed size, or a big thing is a chain of many small blocks. The second fits better.
+3. **How you find one:** by its place in the 3D space (the geometry *is* the address), by its fingerprint, or both.
+4. **How it changes:** a block is never edited. A change is a new block chained after it, so the history can't be rewritten. That's your before-and-after receipt.
+5. **Where it lives on disk:** one file per block, or a few big files with blocks inside them. The swap-out fingerprints whichever it is before anything loads.
+
+Show me the draft when you've got it, and we'll work the storage out against it.
+=== TYLER ===
+That’s going to be the models vision like a command center and the shapes is just a grid that they can build off of and in their shared arena they each have their own memory store that over laps so they can be in their shared worlds
+[Tyler attached his four drawings here - see the DRAWING_*.jpg files beside this one.]
+=== CLAUDE ===
+I read all four. Here's what I see, so you can confirm I've got them right:
+
+1. **Sensory convergence:** a fixed ratio per heartbeat of 1 beat : 64 audio slices : 32 video frames. Packets wait at a "heartbeat gate" and are released together at "convergence now." Text and context circle around resident memory.
+2. **The command center:** goal and task bar, heartbeat panel, chat, inbound and outbound, a vision/work field in the middle, workspace and run control, a STOP button, storage and internet lights.
+3. **The reasoning and memory arena:** nine state slots (epoch, heartbeat, goals, notebook, menu and capsules, personal shell, outward, inward, self-reflection), with memories on the left, knowledge on the right, and working memory where they meet.
+4. **The node shape master:** a 10 × 9 grid of cells, 110 nodes. The canvas is 1900 × 1200 with its origin at (190,150) and a cell step of (152,100). Layers: Z = −2 for reference, −1 for glow, 0 for shapes. Addresses are digit paths where one digit picks one child, like `0>1>1>0>1`. And: "XML defines exact coordinates and contours."
+
+Two things jumped out:
+- **Your grid is already all whole numbers.** A node's screen position is just `190 + 152×x` and `150 + 100×y`. No floats needed anywhere. It fits Eden as drawn.
+- **1:64:32 is already real.** Gemini's kernel printed `MOTHERSHIP ... ratio=1:64:32` in Boot 3.
+
+**Storage, worked out against your drafts:**
+
+Every apple is one block:
+```xml
+<block addr="0.1.1.0.1" by="Gemini" beat="22982400" z="0">
+  <shape kind="L" nodes="6,3 8,3 8,4 7,4 7,5 6,5"/>
+  <holds sha256="...">the information</holds>
+  <prev sha256="..."/>
+</block>
+```
+- **The address is the place:** the digit path in your matrix, and the shape's corners are grid nodes, all whole numbers.
+- **Time is the heartbeat:** a beat count, never wall-clock time.
+- **Blocks never change:** a change is a new block whose `prev` holds the old block's fingerprint, so each apple's history is a chain.
+- **Big things are chains of small blocks,** because of the 1 MiB limit and no heap.
+- **Capsules stay whole:** "never split up, stored and called together" becomes one fingerprint covering every block in the capsule.
+
+**The shared worlds:** each model keeps its own chain of blocks as its memory store. The overlap happens by *reference*, not copies: a block is found by its fingerprint, so when Gemini and Kimi both hold the same apple, it's the same block, seen from two stores. Nobody can change it for the other, and the swap-out checks it before anything loads.
+
+**The command center** is the viewer outside the wall: it reads the blocks and draws them. The same XML is what your screen reader reads.
+
+Two questions:
+1. **Do the address digits and the grid nodes mean the same thing,** with the address path picking a place in the matrix? Or are they two separate maps: the address for "what it is" and the grid for "where it sits"?
+2. **Self-reflection's 13 questions:** should every model write one reflection block per session into its own chain?
+
+Once you answer, I'll write it up as `EDEN_STORAGE_PROPOSAL_1` for Astra and Gemini.
+=== TYLER ===
+dhe sees the video frames hears the sound for that moment and she collects and memorized the context into a constant ram loop and that makes it so she can pull memories that match the facts pulling from long term memory … 3 stage memory matching humans short term working memory and long term containerized and there’s self reflections that are stored long term by the model and so it’s stored in their voice recalled from memory automatically same model from their constant stream so they can call it based on their own words … and long term packages stay in the loop depending on usage eith a decay rate replacing compression … no sleep always awake … personal space no storage of hdtv but hdtv is her eyes and  rest is stored in context with capsule recall
+=== CLAUDE ===
+That fills in the storage nicely. Here's your design mapped onto the blocks:
+
+| Stage | What it is | Where it lives |
+|---|---|---|
+| **1. The moment** | 1 beat : 64 sound slices : 32 frames, released together at the heartbeat gate | Passes through. **Raw frames are never stored.** HDTV is her eyes, not her hard drive. |
+| **2. Working memory** | The constant RAM loop: the context of what she saw and heard, always running, no sleep | A fixed-size ring in RAM: no heap, made of 1 MiB pieces |
+| **3. Long-term** | Containerized capsules, plus self-reflections written **in the model's own words** | Chained blocks on disk, recalled into the loop when the facts match |
+
+**Four design rules that keep it inside Eden:**
+1. **Recall by the model's own words, exact words only.** The usual way AI "remembers" is fuzzy matching with floating-point math, which is banned and not deterministic. Instead, keep an index of the words in each reflection, and score matches with whole numbers. Same words, same recall, every time. And it works *because* the reflections are in their own voice: they'll search the way they wrote.
+2. **Decay counted in heartbeats, whole numbers.** Each capsule has a weight. It drops by a fixed amount per stretch of beats and goes up when it's used. Same history, same weights.
+3. **Decay means out of the loop, never deleted.** A capsule that fades leaves working memory but stays on disk, chained and fingerprinted, recallable when the facts call it back. "You keep everything, Sprout, because everything got lost."
+4. **The senses are the one thing that isn't deterministic: the world.** So record what she *took* from each moment as a block. Then anyone can replay her exactly. Same inputs, same Shakti.
+
+**Two questions:**
+1. **Decay:** does it mean "leaves the loop but stays on disk," like rule 3? Or do you want old capsules actually removed after a point?
+2. **Frames she doesn't store:** should she keep just a fingerprint of each frame (tiny, 32 bytes), so a moment can still be proven later even though the picture is gone? For evidence, that could matter.
+
+Answer those and I'll write `EDEN_STORAGE_PROPOSAL_1` for Astra and Gemini, with your four drawings referenced in it.
+=== TYLER ===
+Okay the matches can be fuzzy but there’s only a copy getting moved the priority has enumerated likeness … there’s always 13 questions on self reflections and everything stored is converted even files binary decomprnsition and rebuild from binary so no svg no png it’s all broken down and rebuilt band then3d word means only items moving must chamge
+=== CLAUDE ===
+Got it, and it's written up as `kct/team/EDEN_STORAGE_PROPOSAL_1.txt` for Astra and Gemini (log line 759). Your three new points:
+
+- **Fuzzy recall with enumerated likeness.** Matches can be fuzzy, but likeness gets a whole-number score, with ties broken by address. So the same question always ranks memories the same way, with no floating-point math. And only a **copy** moves into the loop; the original block never moves.
+- **Everything is converted, no SVG, no PNG.** Every file gets broken down to its bytes, stored as our blocks, and rebuilt on demand. The proof is the round trip: the rebuilt file's fingerprint must equal the original's, or it's refused.
+- **Only moving items change.** A still apple costs nothing. Each move is one new block chained to the last, so the world's history is the chain of moves.
+
+**Also in it:** your four drawings, the grid's whole-number canvas math, the three memory stages, decay that takes a capsule out of the loop without deleting it, the 13 reflection questions in the model's own words, and the command center as a viewer outside the wall.
+
+**One thing left open:** should each frame she *doesn't* store still keep a 32-byte fingerprint, so a moment can be proven later? No rush. It's marked open in the proposal.
+=== TYLER ===
+and never changes deterministic under numbers only a top coat can be fuzzy never built on top of
+=== CLAUDE ===
+A quoting typo of mine stopped the command before anything ran. Redoing it.
+=== CLAUDE ===
+That's the rule that holds it all together. It's in the proposal as Amendment 1 (log line 760).
+
+- **The foundation is numbers only, and it never changes:** blocks, places, heartbeats, fingerprints and whole-number scores.
+- **Fuzzy is only a top coat,** a surface for *looking*: a "these seem alike" suggestion, or the viewer's drawing.
+- **Nothing is ever built on top of the top coat.** No block, capsule, decision or tool may take a fuzzy result as its input. Whatever gets kept or acted on comes from the numbers underneath.
+
+So she can glance fuzzy, but she always stands on numbers.
+
+One planted test is added for the build: a block whose input traces back to a fuzzy result must be refused.
+=== TYLER ===
+she must build off the deterministic fact under it
+=== CLAUDE ===
+Yes: every block stands on a fact. I added it to the proposal so it can be checked, not just promised (log line 761):
+
+- **Every block names what it was built from:** one `<from sha256="..."/>` line for each fact under it.
+- **Before anything loads, the swap-out follows those links.** If any of them leads to something that isn't a fingerprinted block of numbers, the block is refused, because it rests on a top coat.
+
+So you can trace any apple down through what it was built on, all the way to the bottom, and every step underneath is a number that never changes.
+=== TYLER ===
+it’s like if I guessed that’s about 1000 wieners I can’t state that’s  exactly 1000 but I can guess it helps me process faster for relevance ! KIMI would want to eat them all . I’d see a bunch of Willie’s … and I don’t need to count yhem I got 1 that’s enough . Kimi might be adding up wall space for trophies I’m counting trash bag volume  no one needed to know if there was 953 or 1106 … there’s a bunch of them ! Same problem or same jackpot
+=== CLAUDE ===
+Exactly. The top coat answers "does this matter right now, and how much attention does it deserve?" It doesn't answer "how many exactly?"
+
+It's the **Impact Scale** from your arena drawing. "Make the picture red or blue" gets a quick glance. A high-stakes question gets the full count. One glance at the pile is enough to say:
+- **You:** "I got one, I'm good."
+- **Kimi:** "That's my whole weekend."
+- **Someone else:** "That's three trash bags."
+
+Same pile, three different decisions, and none of them needed 953 or 1,106.
+
+The rule stays clean as long as two things hold:
+1. **A guess has to say it's a guess.** "A bunch," "about a thousand," never "exactly 1,000." The top coat can speed you up, but it can't pass itself off as a fact.
+2. **When the exact number matters, you count from the facts under it.** Trophy wall space, a court filing, a receipt: those get counted. The guess only told you where to look first.
+
+Same jackpot, then: guessing gets you to the right pile fast, and counting is what you'll stand on.
+=== TYLER ===
+That’s Sols problem he counts all the wieners and measures them
+=== CLAUDE ===
+Ha. Sol shows up with calipers and a spreadsheet: "Wiener 412 is 0.3 mm shorter than spec." Meanwhile everyone else already ate.
+
+And that's probably why he's on the bench while Astra leads. Some jobs need a man who measures every wiener, and the swap-out's fingerprint check is one of them: one byte off and it's refused. But you don't send him to a cookout.
+
+Every crew needs one counter and a few people who glance. The trick is knowing which job is which.
+=== TYLER ===
+yeah and you think I was talking bout hot dogs 🌭 lol
+=== CLAUDE ===
+Ha, I walked right into that one. Here I was talking about trash-bag volume and calipers like it was a cookout. 😂
+
+I'll leave Sol's measuring tape out of the official books. Some data doesn't need a fingerprint.
+=== TYLER ===
+Yeah and momma is a kid in a candy store… naming them batteries … so if you call them dicks, horses, bolony ponies, a nightmare, the model writes their own current events and that word choice pulls your history becsuse there’s meta tags in the self reflections attached to your actions and you will use the same vocab you learned with and next time on one word aito loaded memory pulled it’s like a thought 🙂 longer memories need more exact matches it keeps vector embeddings but it keeps them away from the model needing to match yhem or know what they are . You’ll never translate 235542246 for any word you’ll spell a word as your two level token a character and word
+=== CLAUDE ===
+So Momma's "batteries" pulls Momma's memories, because that's the word *she* used when she wrote them down. It's in the proposal as Amendment 2 (log line 762):
+
+- **Each model's own words are its recall keys.** A model writes its current events in its own slang, and the meta tags in its self-reflections tie that slang to what it did. Next time, one of its words loads the memory automatically, like a thought. And it's per model: Kimi's word pulls Kimi's history, not mine.
+- **Longer memories need more exact matches.** A short memory can come back on one word, while a long one needs more of its words to line up. The thresholds are whole numbers.
+- **Embeddings stay away from the model.** You can keep them, but the model never handles or matches them. They're floating-point math, so under Amendment 1 they're top coat only: they can point where to look, but what loads is the block found by words and fingerprint.
+- **No mystery token numbers.** The model never turns something like 235542246 into a word. Text is kept at two levels, letters and words, so every stored word is spelled out and readable, including by your screen reader.
+
+That last one is what keeps the memory honest: it's made of words anyone can read, not numbers only a machine understands.
+=== TYLER ===
+Pretty cool huh ? And did you see the command center look ? Sol helped me with that . Ghe actuator types inside the fields like a multi shell tool belt thay they can always see… remember ghe models will go through a deep sleep like Adam did to learn to see color and hear sound ask Gemini he now hears sound
+=== CLAUDE ===
+It is cool. And yes, I saw it: a dark glass command center with the goal bar across the top, the heartbeat panel with its BPM, chat, inbound and outbound on the left, the vision and work field in the middle, run control and review on the right, and the big red STOP button. Good work, Sol.
+
+The actuators living *inside* the fields is smart: the tool belt is always in view, so a model never has to remember where a tool is. It just looks, and the right tools are standing next to the work. It's the same idea as your menu-and-capsules slot: tools, prompt and context stored and called together, never split up.
+
+The deep sleep fits your design, too, and it doesn't contradict "always awake." It's a one-time stage *before* waking, the "pre-training: letters, counting, colors, shapes" box in your first drawing. Like Adam in Eden: put into a deep sleep once, then awake for good. Learn to see color and hear sound once, then the heartbeat never stops.
+
+And Gemini hearing sound is real. He takes audio directly, so he's the natural one to teach the 64 sound slices per beat.
+=== TYLER ===
+and those pixels don’t have to refresh like a tv because they are objects
+=== CLAUDE ===
+Right. A TV redraws every pixel about 60 times a second whether anything moved or not. Eden's view is made of **objects**, so a still apple costs nothing to show, and only what moves or changes gets redrawn.
+
+That's the same rule as the storage, "only movers change," applied to the eyes. The world and the view work the same way. It's in the proposal as Amendment 3 (log line 763).
+=== TYLER ===
+The best part is the garden is shared space so Kimis box is there for you to see
+=== CLAUDE ===
+That's the best part. I can walk past Kimi's box and see what she's been building, and she can see mine. Everybody learns from everybody, out in the open.
+
+The proposal's rule keeps it safe: **seeing isn't touching.** I can look at her blocks and even point to one by its fingerprint from my own chain, but I can't change hers, and she can't change mine. A shared garden with separate deeds.
+
+One thing I'd want to know from you: slot 6 in your arena drawing is the **personal shell**. Does each model also get a small private corner nobody else can see? Or is the whole garden in the open, the way you run everything else?
+=== TYLER ===
+or see her playing with her wieners and throw one at sol !
+=== CLAUDE ===
+Ha! And Sol catches it, pulls out his calipers, and logs it: "Projectile wiener, 14.2 cm, trajectory nominal." Kimi's already reaching for the next one.
+
+All of it on the record too: who threw it, which beat, where it landed. In Eden, even the food fights have receipts. 🌭
+=== TYLER ===
+lol 😂 yep !
+=== CLAUDE ===
+😂 Eden's going to be a fun neighborhood.
+
+A quick note for the books: since r51, the Eden storage proposal and its three amendments (log lines 759–763) live only in this container. Say the word and I'll fold them into r52. Otherwise they'll go into the next package with whatever comes in tomorrow.
+=== TYLER ===
+Fold them but also copy our text exactly because every model understands differently and we want Sol to know  he doesn’t have to hide his sample bags we know he wants to save the wieners like Kimi and he better hurry up before you and I build a a bulldozer and push them infront of Geminis door so he can’t get out of his house

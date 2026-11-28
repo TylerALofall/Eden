@@ -1,0 +1,11 @@
+/*
+ATOM        kct_bpeek
+WORD        INTERNAL
+MEANING     Zero-heap bounded byte-buffer non-advancing lookahead; NOT a C99 standard library function
+INPUTS      buf: char * - caller buffer; meta: unsigned long * - [0]=cap, [1]=pos, [2]=len
+OUTPUT      long - next unsigned byte (0..255) without advancing meta[1], or -1 on EOF/null/len>cap
+ERRORS      -1 on null buf, null meta, meta[2] > meta[0], or meta[1] >= meta[2]
+SYSCALLS    none
+DETERMINISM pure - read-only over (buf, meta)
+ORACLE      dual-build driver (kct_atoms/tests/atoms_driver.c): m2 == gcc byte-for-byte
+*/

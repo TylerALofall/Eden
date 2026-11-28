@@ -1,0 +1,11 @@
+/*
+ATOM        kct_clz_u64
+WORD        INTERNAL
+MEANING     Counts leading zero bits in 64-bit unsigned integer (64 for 0); NOT a C99 function (C23 stdbit stdc_leading_zeros_ul)
+INPUTS      x: unsigned long - 64-bit unsigned integer
+OUTPUT      unsigned long - count of leading zero bits (0..64)
+ERRORS      none
+SYSCALLS    none
+DETERMINISM pure - output depends only on x
+ORACLE      (x == 0UL) ? 64UL : (unsigned long)__builtin_clzl(x) under gcc -std=c99
+*/

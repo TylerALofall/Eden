@@ -1,0 +1,102 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | KCT_CC STAGE 2A - FUNCTION-LIKE MACROS INSIDE #if: the verify record (Claude, acting captain - ten jumps)
+Written 2026-11-23 by Claude while Astra rests, at the Architect's go.
+Every number below came out of a command run here and watched. A CANDIDATE:
+the installed compiler is unchanged (kct/cc/kct_cc; stage 1.5 at
+kct/cc/stage1_5/); nothing is adopted - K3 validates, Astra rules.
+Design (written and logged BEFORE any code, log 669-671):
+kct/cc/stage2a/STAGE2A_DESIGN_NOTE.txt with ADDENDA 1-2.
+
+WHY INSIDE #if ONLY: three NEVER rows (n01 n03 n04) are refused 41 BECAUSE
+they use a function-like macro in code text; NEVER rows never move. Inside
+#if a function-like macro only chooses a branch. Code text stays 41: 2B is
+the team's decision.
+
+THE BUILD
+  kct/cc/stage2a/kct_cc.c: 5495 lines (stage 1.5: 4805; +690 - P9 said 500
+  to 900), sha256 3f56d319a24184b4...; only pp_eval's expansion step
+  changed - a new engine (px_ functions: tokens, contexts, disabling,
+  painting, '(' looked for across used-up contexts, arguments replaced
+  first, # and ## with placemarkers, variadic); stage 1.5's pre-pass helper
+  pp_tput and its buffer pp_tmp retired (no dead code).
+  kct/cc/stage2a/kct_cc: 155889 bytes, sha256
+  e7b95f524e69b2da563877c5d2bc7fa8f6de34d7947e5a3a871f1fcb74686233.
+  FIRST BUILD REFUSED by m2, error 22: the spelling table was declared at
+  2 MiB; m2 takes no array over 1048576 elements (M2.c line 857). Cut to
+  1 MiB; then m2, m0, hex2 all exit 0.
+
+THE CHECKS (kct/cc/stage2a/STAGE2A_CHECKS.sh: VERDICT checks=10 failed=0)
+  P1 root property: lines 3-2253 == layer6_m2/M2.c lines 1-2251.
+  P2 m2 builds stage 2A == the shipped binary; stage 2A builds itself ==
+     the shipped binary (the fixed point); header size == length.
+  P5 THE PROBES, 34 of 34 (kct/cc/stage2a/tests/, answers written from GNU
+     cpp BEFORE the build: EXPECTED.txt):
+     20 accepted - each builds and exits with GCC's code, and its M0 ==
+     stage 1.5 compiling GNU cpp's output, byte for byte. Among them:
+     C99's own f(2)(9) = 11 (GCC's model; the other reading is a syntax
+     error); painting through an argument = 10 (without painting, 20);
+     include/features.h's __GLIBC_USE form = 2; __GNUC_PREREQ with no
+     __GNUC__ = 7, with it = 47; the argument-counting idiom = 35.
+     14 refused, each with its own code: 70 71 71 72 73 74 75 75 75 76 77,
+     41 kept for code text, 45 kept twice. GCC itself ACCEPTS six of them
+     (r71b r74 r75 r75b r75c k41) - each a place KCT holds C99 or its own
+     rule; written down before the build.
+  ORACLE CORRECTED (ADDENDUM 2, Claude's error): the design note's O2 -
+     M0 == m2(GNU cpp(file)) - has not held since stage 1.5 (helpers
+     blanked: none.c, no macro, differs from plain m2, cmp 1). Run as:
+     stage 2A's M0 == stage 1.5 compiling GNU cpp's output.
+  P3 every trunk .c outside the 2A probes (360 .c files in kct and
+     layer6_m2): the same verdict from 1.5 and 2A; 185 both accept, M0
+     byte-identical. The only verdicts that move are the 2A probes'.
+  P4 NEVER guard with stage 2A installed (a scratch copy): 11 rows, 0
+     failed, line for line the same as with stage 1.5; n01 n03 n04 still
+     41. Slice 1 beside it: 5 of 5.
+  THE TWELVE STANDING CHECKS on the trunk: 175 checks, 0 failed.
+
+J6 - STAGE 1.5 AS THE REFERENCE ON EVERY GNU FILE (map D, 9c5db2eb;
+  kct/cc/stage2a/J6_REGRESSION_ROWS_MAP_D.txt): 16825 files (glibc 2.44 and
+  coreutils 9.12, .c and .h), both compilers: 1016 both accept - M0
+  byte-identical, all 1016; 15808 refused with the same code by both;
+  EXACTLY ONE verdict moved: include/features.h, 41 (line 510, __GLIBC_USE)
+  -> 64 (line 518, stdc-predef.h - an include with no door). P6 predicted
+  that one file and that code; it named sys/cdefs.h near line 540 - wrong
+  header and line (stdc-predef.h comes first).
+
+J9 - THE PINNED math.h TRACE WITH STAGE 2A (scratch map 1c769b9f, then
+  one mapping at a time, each name taken at the FIRST file on the derived
+  search order - kct/pour/POUR_02_DERIVED_SEARCH_ORDER_CLAUDE.txt; every
+  name had a single candidate on that path; files opened read by strace;
+  kct/cc/stage2a/J9_MATHH_TRACE_STEPS.txt, J9_trace_scratch_map.txt)
+  - Past include/features.h line 510 (stage 1.5's wall).
+  - mapping 4 <stdc-predef.h> -> include/stdc-predef.h (64 at features.h 518)
+  - mapping 5 <sys/cdefs.h> -> include/sys/cdefs.h (64 at features.h 540)
+  - mapping 6 <misc/sys/cdefs.h> -> misc/sys/cdefs.h (64 at
+    include/sys/cdefs.h line 10)
+  - STOP: 67 at misc/sys/cdefs.h line 655 - '#  define __restrict
+    restrict' (glibc, for a C99 compiler) against OUR MENU's DISSOLVE of
+    __restrict (kct/menu/kct_master_definition_sec1.c line 343; catalog row
+    171; the Architect's ruling, log line 410). One word, two meanings:
+    MENU-2 refuses it, as built. A decision for the Architect and the team,
+    not this stage.
+  - On the way, the #if lines that call a function-like macro lie in the
+    path before the stop (some inside skipped groups): __GNUC_PREREQ 27,
+    __glibc_has_attribute 15, __glibc_clang_prereq 2, __GLIBC_USE 1.
+  P7 predicted 42 at include/sys/cdefs.h line 26 (IS_IN), where GCC stops.
+  NOT HELD: KCT stops earlier, inside misc/sys/cdefs.h, on the menu - GCC
+  has no menu.
+
+J10 - POUR 03 (kct/pour/TOOL_pour.sh unchanged; stage 2A as the copy's
+  compiler; map D exact; kct/cc/stage2a/J10_POUR03_PASSES.txt): pass 0
+  tried 14963, admitted 975, no new door - stop; the zero-gain pass: 13988
+  tried, 0 admitted. Against map D's 975: GAINED 0, LOST 0 (P8 held). The
+  count is held by the doors, not by the compiler; the compiler change is
+  measured to lose nothing.
+
+THE PREDICTIONS, SCORED: P1 held. P2 held. P3 held. P4 held. P5 held (with
+  the oracle's wording corrected). P6 held on the file and the code, not on
+  the header and line. P7 NOT held (the menu stops it first). P8 held. P9
+  held (+690).
+
+WAITING: Gemini's blind probes (O5) and his cold reading of the search
+  order; K3's validation and her Implies audit; the __restrict decision
+  (the menu's DISSOLVE against glibc's own C99 definition); 2B (code-text
+  uses: the NEVER rows' own question); adoption - the team's.

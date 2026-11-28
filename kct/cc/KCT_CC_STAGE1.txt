@@ -1,0 +1,47 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | kct_cc stage 1 - the compiler takes the # lines (Kimi, Claude and Tyler)
+Written 2026-11-20 04:37 UTC by a Claude session in the cutter's seat. Spec and predictions:
+kct/cpp/KCT_CPP_DESIGN_NOTE_1.txt ADDENDA 2-3 (logged before any code).
+
+THE SOURCE: kct/cc/kct_cc.c, 4261 lines, sha256 f3c2755f091147654f3a24652c7de7ade821a9d251b388f67f3e94b3ac7f3b07.
+  Lines 3-2253 == layer6_m2/M2.c lines 1-2251 (cmp exit 0): m2's lexer,
+  parser and code generator, unchanged. m2 itself is untouched (sha256
+  5ef17b1a...269f). New: the directive reader (2006 lines) and a main.
+  P4 MISSED: predicted 1000 to 1600 new lines; it is 2006.
+THE BINARY: kct/cc/kct_cc, built by m2 | m0 | hex2-gen2 (exits 0 0 0),
+  sha256 6f578ef703d5f88e8d1635e3269e02d7f9ef7e805a7ba56450f51f64c6c93042.
+
+FIRST BUILD, ONE BUG FOUND BY THE ORACLE (fixed before any record):
+  O2 probe p03 differed: "#if defined(A)" was false. The reader measured
+  the name after stepping past ")" - it looked up "A)". One line fixed
+  (pp_eval); every check below is on the fixed source.
+
+ORACLES (none written by kct_cc)
+  O1 m2 not broken: 62 sources with no # line (M2.c, kct_bytes.c,
+     kct_fnvchain.c, kct_cc.c itself, kct/lib/*.c, kct/l0/*.c, m2's tests
+     t1-t41): kct_cc's m0 == m2's m0 in 62 of 62. (The first run, with the
+     two gcc-only reference files: both compilers refused them with the
+     same code 20.) P1 HELD.
+     Fixed point: kct_cc built by kct_cc == kct_cc built by m2 (cmp 0).
+  O2 the # lines right, against GNU cpp (gcc -E -P -undef -nostdinc
+     -std=c99 -ffreestanding -funsigned-char -D__x86_64__=1 -D__LP64__=1,
+     SOURCE_DATE_EPOCH=0) with m2 compiling GNU's text: 15 probes
+     (kct/cc/tests/probes/) - object-like macros, self-reference,
+     conditionals, 45 #if expressions (signed and unsigned, shifts,
+     division, ?:, short-circuit over 1/0, suffixes, octal, hex,
+     character constants), __LINE__ __FILE__ __DATE__ __TIME__ and #line,
+     splices, comments in and around directives, literals holding /* //
+     and #, trigraphs, #undef, rescanning, 20-deep nesting, an unused
+     function-like macro, a quoted include twice behind its guard,
+     token spacing: 13 m0 identical, 2 refused by m2 with the same code
+     on both sides (p11: a name undeclared; p15: unary plus), 0 different.
+     P2 HELD.
+     Refusals (kct/cc/tests/refusals/): 22 probes, each refused with its
+     named code (40-65): 22 of 22. #pragma, #ident, #warning accepted
+     (warning text on standard error).
+  O3 gcc + shim build (-std=c99 -pedantic -Wall -Wextra -Werror
+     -funsigned-char): exit 0, 0 warning bytes; on all 38 probes the m2
+     build and the gcc build agree on exit code, standard output and
+     standard error: 38 of 38. P3 HELD.
+
+WHAT STAGE 1 STILL REFUSES (temporary, counted): a function-like macro
+  USED (41) - stage 2; ## (56); a computed include (65).

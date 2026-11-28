@@ -1,0 +1,45 @@
+========================================================================
+REVIEW_PROTOCOL v1.2 - MOMMA'S BATTING ORDER (the reviewer's checks)
+Every checkpoint faces these, in order, on the reviewer's machine.
+Nothing implied; everything named; counts enumerated from the real
+tree; the spec's own check run verbatim, not a nearby variant.
+========================================================================
+1. MANIFEST FIRST - hash every file; enumerate the tree; no counts by
+   assumption; no paths by memory.
+2. BEHAVIOR SUITE - run the binary; every exit-code path; edge and
+   torture inputs. Spec claims are hypotheses until run.
+3. THE SPEC'S OWN CHECK, VERBATIM - exactly what the note defines as
+   acceptance, not a stronger-looking cousin.
+4. REASONS MUST FIT - every justification must match the artifact's
+   actual anatomy; no templated praise.
+5. COUNTS ENUMERATED - no number leaves the desk that wasn't counted.
+6. ORACLE INDEPENDENCE - re-encode from the independent source;
+   byte-compare. SUB-CHECK (from the `word`-label catch): the oracle
+   object must carry ZERO relocations.
+7. SYSCALL AUDIT - disassemble; every syscall site's number must be in
+   the frozen whitelist for its layer (0/1/60 at Layers 0-3; +2/3 from
+   Layer 4 per A-14). Distinguish syscall numbers from data immediates;
+   say which is which.
+8. STAMP DISCIPLINE - name what ran and what didn't; CLAIMED or
+   VERIFIED truthfully (A-6). Untested paths are named untested.
+
+STANDING ADDENDA:
+- A-28: all gcc-side oracle builds compile with -funsigned-char
+  (matches A-21b: plain char is unsigned). Without it, char tests
+  diverge by specification, not by defect (t11: 7 vs 5, proven).
+- Cross-lineage rule: my hands first, the team's word second - every
+  load-bearing stamp re-run where it matters.
+- The protocol applies to the reviewer's own output too. It has caught
+  the scribe twice; it is not a one-way instrument.
+========================================================================
+
+9. HARNESS VERDICT - every check runs as a subprocess whose return code
+   is asserted (0 = pass; distinct nonzero = a NAMED failure). The
+   harness itself must become a stamped artifact (a C tool in the
+   lineage, cc0-compiled): the Watcher's checks become self-reproducing
+   and a blind builder can run one command and hear one number.
+   (Added 2026-11-17 at the Architect's catch: "no checks passed a
+   subprocess check." Until the C tool exists, protocol runs must state
+   which intermediate return codes were asserted and which were only
+   implied by output comparison.)
+

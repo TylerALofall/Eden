@@ -1,0 +1,380 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 3 HEX2 | source, written in hex1's language
+#
+# What it does: everything hex1 does, plus relative references (ruling A-9):
+#   :name   defines a label at the current output position
+#   $name   4 bytes, absolute: 0x400000 + the label's position
+#   &name   1 byte, relative:  target - (address just after this byte)
+#           must fit -128..+127, otherwise exit 11 (never a silent wrap)
+#   @name   4 bytes, relative: target - (address just after these 4 bytes)
+# "Just after the field" is what x86-64 jumps and calls expect when the
+# displacement is the last part of the instruction.
+# Names: a-z, 0-9, '_', 1 to 31 characters, ended by space, tab, LF, CR or end of input.
+# Output is held in memory and written only when every reference resolved:
+# a failed run writes nothing.
+# Exit codes: 0 ok | 1 bad character | 2 odd number of hex digits | 3 read failed
+#   4 write failed | 5 bad name | 6 duplicate label | 7 undefined label
+#   8 symbol table full (1024) | 9 reference table full (1024)
+#   10 output buffer full (1 MiB) | 11 '&' target out of range
+# Syscalls: 0 read, 1 write, 60 exit. No others.
+# Memory (Law 1), all fixed, no malloc:
+#   code segment 0x400000, 1062 bytes, read+execute
+#   data segment 0x600000, 0x121000 bytes, read+write, zero-filled, no file bytes:
+#     0x600000 name buffer (32)        0x600020 input byte (1)
+#     0x601000 symbol table, 1024 x 64 (name 32, address 4)
+#     0x611000 reference table, 1024 x 64 (name 32, position 4, kind 4)
+#     0x621000 output buffer, 1 MiB
+# Kinds: 0 = '$' absolute 32 | 1 = '&' relative 8 | 2 = '@' relative 32
+# Registers: ebp high nibble waiting | ebx high nibble, or the reference kind
+#   r12d inside comment | r13d output length | r14d symbols | r15d references
+#   r8d a name hit end of input (getc then returns -1 without reading)
+# This file uses one hex1 label, :start, so the header's entry field is
+# computed by hex1 ($start). Every jump and call below is hand-encoded.
+
+## ---- ELF header (author data, per R3; entry computed by hex1) ----
+7f 45 4c 46 02 01 01 00     # 0x00 magic, 64-bit, little-endian, version 1, System V
+00 00 00 00 00 00 00 00     # 0x08 padding
+02 00 3e 00 01 00 00 00     # 0x10 executable, x86-64, version 1
+$start 00 00 00 00          # 0x18 entry: hex1 writes 0x4000b0 here
+40 00 00 00 00 00 00 00     # 0x20 program headers at 64
+00 00 00 00 00 00 00 00     # 0x28 no section table
+00 00 00 00                 # 0x30 flags
+40 00 38 00 02 00           # 0x34 header 64, program header 56, two program headers
+00 00 00 00 00 00           # 0x3a no sections
+
+## ---- program header 1: code ----
+01 00 00 00 05 00 00 00     # 0x40 LOAD, read+execute
+00 00 00 00 00 00 00 00     # 0x48 file offset 0
+00 00 40 00 00 00 00 00     # 0x50 address 0x400000
+00 00 40 00 00 00 00 00     # 0x58 physical 0x400000
+26 04 00 00 00 00 00 00     # 0x60 file size 1062
+26 04 00 00 00 00 00 00     # 0x68 memory size 1062
+00 10 00 00 00 00 00 00     # 0x70 align 4096
+
+## ---- program header 2: data ----
+01 00 00 00 06 00 00 00     # 0x78 LOAD, read+write
+00 00 00 00 00 00 00 00     # 0x80 file offset 0
+00 00 60 00 00 00 00 00     # 0x88 address 0x600000
+00 00 60 00 00 00 00 00     # 0x90 physical 0x600000
+00 00 00 00 00 00 00 00     # 0x98 file size 0
+00 10 12 00 00 00 00 00     # 0xa0 memory size 0x121000
+00 10 00 00 00 00 00 00     # 0xa8 align 4096
+
+## ---- _start (0xb0) ----
+:start
+31 ed                       # 0xb0 xor ebp,ebp
+31 db                       # 0xb2 xor ebx,ebx
+45 31 e4                    # 0xb4 xor r12d,r12d
+45 31 ed                    # 0xb7 xor r13d,r13d
+45 31 f6                    # 0xba xor r14d,r14d
+45 31 ff                    # 0xbd xor r15d,r15d
+45 31 c0                    # 0xc0 xor r8d,r8d
+
+## ---- main_loop (0xc3) ----
+e8 fd 01 00 00              # 0xc3 call getc          (0x2c5)
+85 c0                       # 0xc8 test eax,eax
+78 7f                       # 0xca js at_eof          (0x14b)
+45 85 e4                    # 0xcc test r12d,r12d
+74 09                       # 0xcf jz not_comment     (0xda)
+3c 0a                       # 0xd1 cmp al,10
+75 ee                       # 0xd3 jne main_loop
+45 31 e4                    # 0xd5 xor r12d,r12d
+eb e9                       # 0xd8 jmp main_loop
+## not_comment (0xda)
+3c 23                       # 0xda cmp al,'#'
+75 05                       # 0xdc jne not_hash       (0xe3)
+41 ff c4                    # 0xde inc r12d
+eb e0                       # 0xe1 jmp main_loop
+## not_hash (0xe3)
+3c 20                       # 0xe3 cmp al,32
+74 dc                       # 0xe5 je main_loop
+3c 09                       # 0xe7 cmp al,9
+74 d8                       # 0xe9 je main_loop
+3c 0a                       # 0xeb cmp al,10
+74 d4                       # 0xed je main_loop
+3c 0d                       # 0xef cmp al,13
+74 d0                       # 0xf1 je main_loop
+3c 3a                       # 0xf3 cmp al,':'
+0f 84 11 01 00 00           # 0xf5 je label_def       (0x20c)
+3c 24                       # 0xfb cmp al,'$'
+0f 84 4d 01 00 00           # 0xfd je ref_abs         (0x250)
+3c 26                       # 0x103 cmp al,'&'
+0f 84 49 01 00 00           # 0x105 je ref_rel8       (0x254)
+3c 40                       # 0x10b cmp al,'@'
+0f 84 48 01 00 00           # 0x10d je ref_rel32      (0x25b)
+89 c1                       # 0x113 mov ecx,eax
+83 e9 30                    # 0x115 sub ecx,48
+83 f9 09                    # 0x118 cmp ecx,9
+76 11                       # 0x11b jbe have_nibble   (0x12e)
+89 c1                       # 0x11d mov ecx,eax
+83 e9 61                    # 0x11f sub ecx,97
+83 f9 05                    # 0x122 cmp ecx,5
+0f 87 8f 00 00 00           # 0x125 ja err_char       (0x1ba)
+83 c1 0a                    # 0x12b add ecx,10
+## have_nibble (0x12e)
+85 ed                       # 0x12e test ebp,ebp
+75 06                       # 0x130 jnz second        (0x138)
+89 cb                       # 0x132 mov ebx,ecx
+ff c5                       # 0x134 inc ebp
+eb 8b                       # 0x136 jmp main_loop
+## second (0x138)
+c1 e3 04                    # 0x138 shl ebx,4
+09 cb                       # 0x13b or ebx,ecx
+89 d8                       # 0x13d mov eax,ebx
+e8 7f 02 00 00              # 0x13f call put_byte     (0x3c3)
+31 ed                       # 0x144 xor ebp,ebp
+e9 78 ff ff ff              # 0x146 jmp main_loop
+
+## ---- at_eof (0x14b): fill in forward references, then write ----
+85 ed                       # 0x14b test ebp,ebp
+75 72                       # 0x14d jnz err_odd       (0x1c1)
+45 31 c9                    # 0x14f xor r9d,r9d
+## fix_loop (0x152)
+45 39 f9                    # 0x152 cmp r9d,r15d
+73 3c                       # 0x155 jae flush         (0x193)
+44 89 ce                    # 0x157 mov esi,r9d
+c1 e6 06                    # 0x15a shl esi,6
+81 c6 00 10 61 00           # 0x15d add esi,0x611000  reference entry
+e8 fa 01 00 00              # 0x163 call lookup       (0x362)
+48 85 c0                    # 0x168 test rax,rax
+74 77                       # 0x16b jz err_undef      (0x1e4)
+8b 40 20                    # 0x16d mov eax,[rax+32]  target address
+8b 56 20                    # 0x170 mov edx,[rsi+32]  field position
+8b 5e 24                    # 0x173 mov ebx,[rsi+36]  kind
+e8 7e 02 00 00              # 0x176 call compute      (0x3f9)
+83 fb 01                    # 0x17b cmp ebx,1
+75 08                       # 0x17e jne patch4        (0x188)
+88 82 00 10 62 00           # 0x180 mov [rdx+0x621000],al
+eb 06                       # 0x186 jmp fix_next      (0x18e)
+## patch4 (0x188)
+89 82 00 10 62 00           # 0x188 mov [rdx+0x621000],eax
+## fix_next (0x18e)
+41 ff c1                    # 0x18e inc r9d
+eb bf                       # 0x191 jmp fix_loop
+## flush (0x193)
+be 00 10 62 00              # 0x193 mov esi,0x621000
+44 89 ea                    # 0x198 mov edx,r13d
+## fl_loop (0x19b)
+48 85 d2                    # 0x19b test rdx,rdx
+74 16                       # 0x19e jz exit_ok        (0x1b6)
+b8 01 00 00 00              # 0x1a0 mov eax,1         write
+89 c7                       # 0x1a5 mov edi,eax       stdout
+0f 05                       # 0x1a7 syscall
+48 85 c0                    # 0x1a9 test rax,rax
+7e 21                       # 0x1ac jle err_write     (0x1cf)
+48 01 c6                    # 0x1ae add rsi,rax
+48 29 c2                    # 0x1b1 sub rdx,rax
+eb e5                       # 0x1b4 jmp fl_loop
+## exit_ok (0x1b6)
+31 ff                       # 0x1b6 xor edi,edi
+eb 4b                       # 0x1b8 jmp do_exit       (0x205)
+
+## ---- error exits (0x1ba) ----
+bf 01 00 00 00 eb 44        # 0x1ba err_char:    exit 1
+bf 02 00 00 00 eb 3d        # 0x1c1 err_odd:     exit 2
+bf 03 00 00 00 eb 36        # 0x1c8 err_read:    exit 3
+bf 04 00 00 00 eb 2f        # 0x1cf err_write:   exit 4
+bf 05 00 00 00 eb 28        # 0x1d6 err_name:    exit 5
+bf 06 00 00 00 eb 21        # 0x1dd err_dup:     exit 6
+bf 07 00 00 00 eb 1a        # 0x1e4 err_undef:   exit 7
+bf 08 00 00 00 eb 13        # 0x1eb err_symfull: exit 8
+bf 09 00 00 00 eb 0c        # 0x1f2 err_fixfull: exit 9
+bf 0a 00 00 00 eb 05        # 0x1f9 err_outfull: exit 10
+bf 0b 00 00 00              # 0x200 err_range:   exit 11, falls into do_exit
+## do_exit (0x205)
+b8 3c 00 00 00              # 0x205 mov eax,60
+0f 05                       # 0x20a syscall
+
+## ---- label_def (0x20c) ----
+85 ed                       # 0x20c test ebp,ebp
+75 b1                       # 0x20e jnz err_odd
+e8 d8 00 00 00              # 0x210 call read_name    (0x2ed)
+be 00 00 60 00              # 0x215 mov esi,0x600000
+e8 43 01 00 00              # 0x21a call lookup       (0x362)
+48 85 c0                    # 0x21f test rax,rax
+75 b9                       # 0x222 jnz err_dup
+41 81 fe 00 04 00 00        # 0x224 cmp r14d,1024
+73 be                       # 0x22b jae err_symfull
+44 89 f7                    # 0x22d mov edi,r14d
+c1 e7 06                    # 0x230 shl edi,6
+81 c7 00 10 60 00           # 0x233 add edi,0x601000  new symbol entry
+e8 61 01 00 00              # 0x239 call copy_name    (0x39f)
+41 8d 85 00 00 40 00        # 0x23e lea eax,[r13+0x400000]
+89 47 20                    # 0x245 mov [rdi+32],eax
+41 ff c6                    # 0x248 inc r14d
+e9 73 fe ff ff              # 0x24b jmp main_loop
+
+## ---- reference kinds (0x250) ----
+31 db                       # 0x250 ref_abs:   xor ebx,ebx   kind 0
+eb 0c                       # 0x252 jmp ref_common    (0x260)
+bb 01 00 00 00              # 0x254 ref_rel8:  mov ebx,1     kind 1
+eb 05                       # 0x259 jmp ref_common
+bb 02 00 00 00              # 0x25b ref_rel32: mov ebx,2     kind 2, falls into ref_common
+
+## ---- ref_common (0x260) ----
+85 ed                       # 0x260 test ebp,ebp
+0f 85 59 ff ff ff           # 0x262 jnz err_odd
+e8 80 00 00 00              # 0x268 call read_name    (0x2ed)
+be 00 00 60 00              # 0x26d mov esi,0x600000
+e8 eb 00 00 00              # 0x272 call lookup       (0x362)
+48 85 c0                    # 0x277 test rax,rax
+74 15                       # 0x27a jz ref_forward    (0x291)
+8b 40 20                    # 0x27c mov eax,[rax+32]  label already defined
+44 89 ea                    # 0x27f mov edx,r13d      field position
+e8 72 01 00 00              # 0x282 call compute      (0x3f9)
+e8 93 01 00 00              # 0x287 call emit         (0x41f)
+e9 32 fe ff ff              # 0x28c jmp main_loop
+## ref_forward (0x291): remember it, write a placeholder of the right size
+41 81 ff 00 04 00 00        # 0x291 cmp r15d,1024
+0f 83 54 ff ff ff           # 0x298 jae err_fixfull
+44 89 ff                    # 0x29e mov edi,r15d
+c1 e7 06                    # 0x2a1 shl edi,6
+81 c7 00 10 61 00           # 0x2a4 add edi,0x611000  new reference entry
+e8 f0 00 00 00              # 0x2aa call copy_name    (0x39f)
+44 89 6f 20                 # 0x2af mov [rdi+32],r13d position
+89 5f 24                    # 0x2b3 mov [rdi+36],ebx  kind
+41 ff c7                    # 0x2b6 inc r15d
+31 c0                       # 0x2b9 xor eax,eax       placeholder value 0
+e8 5f 01 00 00              # 0x2bb call emit         (0x41f)
+e9 fe fd ff ff              # 0x2c0 jmp main_loop
+
+## ---- getc (0x2c5): eax = next byte, or -1 at end of input ----
+45 85 c0                    # 0x2c5 test r8d,r8d      a name already hit end of input?
+75 1f                       # 0x2c8 jnz gc_eof        (0x2e9)
+31 c0                       # 0x2ca xor eax,eax       read
+31 ff                       # 0x2cc xor edi,edi       stdin
+be 20 00 60 00              # 0x2ce mov esi,0x600020
+ba 01 00 00 00              # 0x2d3 mov edx,1
+0f 05                       # 0x2d8 syscall
+48 85 c0                    # 0x2da test rax,rax
+0f 88 e5 fe ff ff           # 0x2dd js err_read
+74 04                       # 0x2e3 jz gc_eof
+0f b6 06                    # 0x2e5 movzx eax,byte [rsi]
+c3                          # 0x2e8 ret
+## gc_eof (0x2e9)
+83 c8 ff                    # 0x2e9 or eax,-1
+c3                          # 0x2ec ret
+
+## ---- read_name (0x2ed) ----
+31 c0                       # 0x2ed xor eax,eax
+be 00 00 60 00              # 0x2ef mov esi,0x600000
+48 89 06                    # 0x2f4 mov [rsi],rax     clear 32 bytes
+48 89 46 08                 # 0x2f7 mov [rsi+8],rax
+48 89 46 10                 # 0x2fb mov [rsi+16],rax
+48 89 46 18                 # 0x2ff mov [rsi+24],rax
+45 31 d2                    # 0x303 xor r10d,r10d     length
+45 31 c0                    # 0x306 xor r8d,r8d
+## rn_loop (0x309)
+e8 b7 ff ff ff              # 0x309 call getc
+85 c0                       # 0x30e test eax,eax
+78 43                       # 0x310 js rn_eof         (0x355)
+3c 5f                       # 0x312 cmp al,'_'
+74 29                       # 0x314 je rn_store       (0x33f)
+89 c1                       # 0x316 mov ecx,eax
+83 e9 30                    # 0x318 sub ecx,48
+83 f9 09                    # 0x31b cmp ecx,9
+76 1f                       # 0x31e jbe rn_store
+89 c1                       # 0x320 mov ecx,eax
+83 e9 61                    # 0x322 sub ecx,97
+83 f9 19                    # 0x325 cmp ecx,25
+76 15                       # 0x328 jbe rn_store
+3c 20                       # 0x32a cmp al,32
+74 2a                       # 0x32c je rn_end         (0x358)
+3c 09                       # 0x32e cmp al,9
+74 26                       # 0x330 je rn_end
+3c 0a                       # 0x332 cmp al,10
+74 22                       # 0x334 je rn_end
+3c 0d                       # 0x336 cmp al,13
+74 1e                       # 0x338 je rn_end
+e9 7b fe ff ff              # 0x33a jmp err_char
+## rn_store (0x33f)
+41 83 fa 1f                 # 0x33f cmp r10d,31
+0f 83 8d fe ff ff           # 0x343 jae err_name
+41 88 82 00 00 60 00        # 0x349 mov [r10+0x600000],al
+41 ff c2                    # 0x350 inc r10d
+eb b4                       # 0x353 jmp rn_loop
+## rn_eof (0x355)
+41 ff c0                    # 0x355 inc r8d
+## rn_end (0x358)
+45 85 d2                    # 0x358 test r10d,r10d
+0f 84 75 fe ff ff           # 0x35b jz err_name
+c3                          # 0x361 ret
+
+## ---- lookup (0x362): rsi = 32-byte name; rax = symbol entry or 0 ----
+31 c9                       # 0x362 xor ecx,ecx
+b8 00 10 60 00              # 0x364 mov eax,0x601000
+## lk_loop (0x369)
+44 39 f1                    # 0x369 cmp ecx,r14d
+73 2e                       # 0x36c jae lk_none       (0x39c)
+48 8b 16                    # 0x36e mov rdx,[rsi]
+48 3b 10                    # 0x371 cmp rdx,[rax]
+75 1f                       # 0x374 jne lk_next       (0x395)
+48 8b 56 08                 # 0x376 mov rdx,[rsi+8]
+48 3b 50 08                 # 0x37a cmp rdx,[rax+8]
+75 15                       # 0x37e jne lk_next
+48 8b 56 10                 # 0x380 mov rdx,[rsi+16]
+48 3b 50 10                 # 0x384 cmp rdx,[rax+16]
+75 0b                       # 0x388 jne lk_next
+48 8b 56 18                 # 0x38a mov rdx,[rsi+24]
+48 3b 50 18                 # 0x38e cmp rdx,[rax+24]
+75 01                       # 0x392 jne lk_next
+c3                          # 0x394 ret
+## lk_next (0x395)
+83 c0 40                    # 0x395 add eax,64
+ff c1                       # 0x398 inc ecx
+eb cd                       # 0x39a jmp lk_loop
+## lk_none (0x39c)
+31 c0                       # 0x39c xor eax,eax
+c3                          # 0x39e ret
+
+## ---- copy_name (0x39f): 32 bytes from 0x600000 to rdi ----
+be 00 00 60 00              # 0x39f mov esi,0x600000
+48 8b 06                    # 0x3a4 mov rax,[rsi]
+48 89 07                    # 0x3a7 mov [rdi],rax
+48 8b 46 08                 # 0x3aa mov rax,[rsi+8]
+48 89 47 08                 # 0x3ae mov [rdi+8],rax
+48 8b 46 10                 # 0x3b2 mov rax,[rsi+16]
+48 89 47 10                 # 0x3b6 mov [rdi+16],rax
+48 8b 46 18                 # 0x3ba mov rax,[rsi+24]
+48 89 47 18                 # 0x3be mov [rdi+24],rax
+c3                          # 0x3c2 ret
+
+## ---- put_byte (0x3c3) ----
+41 81 fd 00 00 10 00        # 0x3c3 cmp r13d,0x100000
+0f 83 29 fe ff ff           # 0x3ca jae err_outfull
+41 88 85 00 10 62 00        # 0x3d0 mov [r13+0x621000],al
+41 ff c5                    # 0x3d7 inc r13d
+c3                          # 0x3da ret
+
+## ---- put_dword (0x3db) ----
+e8 e3 ff ff ff              # 0x3db call put_byte
+c1 e8 08                    # 0x3e0 shr eax,8
+e8 db ff ff ff              # 0x3e3 call put_byte
+c1 e8 08                    # 0x3e8 shr eax,8
+e8 d3 ff ff ff              # 0x3eb call put_byte
+c1 e8 08                    # 0x3f0 shr eax,8
+e8 cb ff ff ff              # 0x3f3 call put_byte
+c3                          # 0x3f8 ret
+
+## ---- compute (0x3f9): eax = target address, edx = field position, ebx = kind
+## ----   returns eax = the value to write; exits 11 if '&' is out of range
+85 db                       # 0x3f9 test ebx,ebx
+74 21                       # 0x3fb jz cp_ret         absolute: value is the address (0x41e)
+83 fb 01                    # 0x3fd cmp ebx,1
+74 09                       # 0x400 je cp_rel8        (0x40b)
+8d 8a 04 00 40 00           # 0x402 lea ecx,[rdx+0x400004]   address just after 4 bytes
+29 c8                       # 0x408 sub eax,ecx
+c3                          # 0x40a ret
+## cp_rel8 (0x40b)
+8d 8a 01 00 40 00           # 0x40b lea ecx,[rdx+0x400001]   address just after 1 byte
+29 c8                       # 0x411 sub eax,ecx
+0f be c8                    # 0x413 movsx ecx,al      sign-extend the low byte
+39 c1                       # 0x416 cmp ecx,eax       same value? then it fits
+0f 85 e2 fd ff ff           # 0x418 jne err_range
+## cp_ret (0x41e)
+c3                          # 0x41e ret
+
+## ---- emit (0x41f): eax, 1 byte if kind is '&', else 4 bytes ----
+83 fb 01                    # 0x41f cmp ebx,1
+74 9f                       # 0x422 je put_byte       (0x3c3)
+eb b5                       # 0x424 jmp put_dword     (0x3db)
+## end of file: 0x426 = 1062 bytes

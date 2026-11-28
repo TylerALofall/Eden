@@ -1,0 +1,21 @@
+[limit 1] glibc pass 0: guarded files with no include 498, admitted as generation 0: 16
+[limit 1] glibc pass 1: candidates 492, admitted 11, held by the generation limit 0
+[limit 1] glibc pass 2: candidates 483, admitted 0, held by the generation limit 22
+[limit 1] glibc accepted at the end: 258 (virtual 10, seed 221, guard gen 0 16, derived 11); by generation: gen0=247 gen1=11 
+[limit 1] glibc self-check: accepted paths naming our own files 0, duplicates 0
+[limit 1] coreutils pass 0: guarded files with no include 39, admitted as generation 0: 0
+[limit 1] coreutils pass 1: candidates 92, admitted 0, held by the generation limit 0
+[limit 1] coreutils accepted at the end: 10 (virtual 10, seed 0, guard gen 0 0, derived 0); by generation: gen0=10 
+[limit 1] coreutils self-check: accepted paths naming our own files 0, duplicates 0
+[limit none] glibc pass 0: guarded files with no include 498, admitted as generation 0: 16
+[limit none] glibc pass 1: candidates 492, admitted 11, held by the generation limit 0
+[limit none] glibc pass 2: candidates 483, admitted 2, held by the generation limit 0
+[limit none] glibc pass 3: candidates 481, admitted 0, held by the generation limit 0
+[limit none] glibc accepted at the end: 260 (virtual 10, seed 221, guard gen 0 16, derived 13); by generation: gen0=247 gen1=11 gen2=2 
+[limit none] glibc self-check: accepted paths naming our own files 0, duplicates 0
+[limit none] coreutils pass 0: guarded files with no include 39, admitted as generation 0: 0
+[limit none] coreutils pass 1: candidates 92, admitted 0, held by the generation limit 0
+[limit none] coreutils accepted at the end: 10 (virtual 10, seed 0, guard gen 0 0, derived 0); by generation: gen0=10 
+[limit none] coreutils self-check: accepted paths naming our own files 0, duplicates 0
+done in 151 s
+error lines (must be 0): 0

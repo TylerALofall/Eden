@@ -1,0 +1,46 @@
+:fn_kct_argc
+push_rbp
+mov_rbp_rsp
+sub_rsp_imm32 %0000000016
+lea_rax_rbp_disp32 %-8
+push_rax
+call_rel32 @sys_argp
+add_rsp_imm32 %0
+pop_rbx
+store_64
+lea_rax_rbp_disp32 %-16
+push_rax
+lea_rax_rbp_disp32 %-8
+load_64
+push_rax
+mov_rax_imm32 %0
+imul_rax_imm32 %8
+pop_rbx
+add_rax_rbx
+load_64
+pop_rbx
+store_64
+lea_rax_rbp_disp32 %-16
+load_64
+push_rax
+mov_rax_imm32 %0
+pop_rbx
+cmp_rbx_rax
+setl_al
+zext_8
+test_rax_rax
+je_rel32 @l_1
+mov_rax_imm32 %0
+mov_rsp_rbp
+pop_rbp
+ret
+:l_1
+lea_rax_rbp_disp32 %-16
+load_64
+mov_rsp_rbp
+pop_rbp
+ret
+mov_rax_imm32 %0
+mov_rsp_rbp
+pop_rbp
+ret

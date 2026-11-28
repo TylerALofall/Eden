@@ -1,0 +1,45 @@
+K3 BUILD FOLDER - S7 catalog kernel rebuild - toolchain comparison
+================================================================
+ELF: build/shakti_catalog.elf 153184B
+     sha256 61593dc30001ef329d2e199f3e2be00b6ff834ab17ba44253e9332665d1d3b2b
+
+TOOLCHAIN (this bench):
+  gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+  GNU assembler (GNU Binutils for Debian) 2.40
+  GNU ld (GNU Binutils for Debian) 2.40
+  (Astra recorded: Debian cc 14.2.0-19, GNU as/ld 2.44)
+
+TREE: Gemini boot-handoff base (sha256 e7a2dd35...) +
+      Astra S7 overlay (sha256 a21c491c...), merged; no other edits.
+BUILD: fresh `make catalog-boot` (after removing prior outputs), rc 0.
+
+EFFECTIVE SETTINGS / RECIPE (from the shipped Makefile):
+
+CC      ?= gcc
+AS      ?= as
+LD      ?= ld
+LDFLAGS := -nostdlib -z max-page-size=0x1000 -T arch/x86_64/kernel.ld
+BUILD_DIR        := build
+KERNEL_ELF       := $(BUILD_DIR)/shakti_kernel.elf
+KERNEL_PANIC_ELF := $(BUILD_DIR)/shakti_kernel_panic.elf
+KERNEL_NORMAL_OBJS := $(COMMON_KERNEL_OBJS) $(BUILD_DIR)/kmain.o
+KERNEL_PANIC_OBJS  := $(COMMON_KERNEL_OBJS) $(BUILD_DIR)/kmain_panic.o
+
+--- catalog-boot target and rules ---
+catalog-boot
+catalog-boot: $(BUILD_DIR)/shakti_catalog.elf
+
+$(BUILD_DIR)/catalog_data.o: arch/x86_64/catalog_data.S KCT_CATALOG.txt | $(BUILD_DIR)
+	$(CC) $(KCFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/catalog_boot_report.o: kernel/catalog_boot_report.c include/kct_catalog_view.h include/diag_fmt.h include/serial.h | $(BUILD_DIR)
+	$(CC) $(KCFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/kmain_catalog.o: kernel/kmain.c $(wildcard include/*.h) | $(BUILD_DIR)
+	$(CC) $(KCFLAGS) -DSHAKTI_CATALOG_BOOT -c $< -o $@
+
+$(BUILD_DIR)/shakti_catalog.elf: $(COMMON_KERNEL_OBJS) $(BUILD_DIR)/kmain_catalog.o $(BUILD_DIR)/catalog_data.o $(BUILD_DIR)/catalog_boot_report.o arch/x86_64/kernel.ld
+	$(LD) $(LDFLAGS) $(filter %.o,$^) -o $@
+
+
+K3, validator

@@ -1,0 +1,66 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | stack run 3: include guards blanked (a measurement, no rule) and the Architect's generation rule - plan and predictions, written and logged before the run
+Written 2026-11-20 00:25 UTC by a Claude session in the cutter's seat.
+
+WHY: run 2 stopped at 230 because GNU's headers stop at m2 (2987 of 3523
+glibc .h at error 1; 1513 open with an include guard). A guard means
+"include me once" - nothing to KCT (forward files are harmless twice).
+
+THE GUARD, strictly (kct/stack/TOOL_guard_lines.awk, tested on real headers
+and four edge cases): the first # line that is not an include is
+"#ifndef X"; the next is "#define X" with nothing or 1 after it; the #endif
+closing that #ifndef is the file's last # line; no #else or #elif at its
+level. Those three lines are blanked; nothing else. 1509 of 3523 glibc .h
+carry one. Blanking them is a MEASUREMENT: no rule admits a file through it
+until the Architect rules on it.
+
+THE GENERATION RULE (the Architect, for now): generation 0 = the ATOMS, our
+forward files, and any file with no include line that passes alone once its
+guard is blanked; a file built only on generation 0 is generation 1 and is
+admitted; generation 2 and up is HELD, recorded with its generation.
+
+THE RUN (kct/stack/TOOL_stack_run3.sh: kct/stack/TOOL_stack_run2.sh plus the
+guard, generation 0 by guard, the generation of every admitted file, a
+generation limit): each tree twice - limit 1 (the rule) and no limit (what
+lies beyond, measured, never admitted).
+
+PREDICTIONS (low confidence - how many headers hide other # lines inside
+their guards is unknown)
+  T1 The 230 accepted in run 2 are all accepted again (gen 0 or 1, except
+     include/syscall.h, gen 2, held under the rule).
+  T2 New generation 0 from guards: about 60 files.
+  T3 glibc accepted under the rule (limit 1): about 320.
+  T4 glibc accepted with no limit: about 340; the fixed point within 5
+     passes.
+  T5 coreutils: 0 accepted (no coreutils file has passed yet).
+  The Architect's guess (logged before): 500+.
+
+RESULTS (2026-11-20 00:29 UTC; the lines above are as logged before the run)
+  ATTEMPT 1 WAS INVALID (CORRECTION logged): build() set IFS=',' around
+  blank(), so a virtual forward's file list was not split (432 error
+  lines). Fixed; rerun from scratch: 0 error lines, 0 paths naming our
+  own files, 0 duplicates. 49 s for both trees in both modes.
+  glibc, under the Architect's rule (limit 1): pass 0 - 498 guarded files
+  with no include line, 16 pass once their guard is blanked (generation
+  0); pass 1 - 73 candidates, 10 admitted (generation 1); pass 2 - 64
+  candidates, 0 admitted, 1 held (generation 2). Accepted: 221 + 16 + 10
+  = 247 files. Unlimited: the same plus include/syscall.h (generation 2):
+  248. coreutils: 39 guarded, 0 pass; 0 accepted.
+  T1 PASS  run 2's 230 accepted again, but include/syscall.h - held by the
+           generation rule, as predicted.
+  T2 FAIL  16 new generation 0, not about 60.
+  T3 FAIL  247 under the rule, not about 320.
+  T4 FAIL  248 unlimited, not about 340 (the fixed point in 3 passes -
+           within 5, as predicted).
+  T5 PASS  coreutils 0.
+  The Architect's 500+: 247 under his rule, 248 without it.
+  COMPOUNDING, SEEN: the 2 new generation-1 files lean on headers the
+  guard opened (include/sys/ttychars.h on termios/sys/ttychars.h,
+  include/bits/types/struct_sigstack.h on
+  signal/bits/types/struct_sigstack.h) - the chain moves, one step.
+  WHAT HOLDS THE OTHER 482 GUARDED HEADERS (measured): the first # line
+  after the guard is #define in 222, #ifndef 63, #if 58, #ifdef 32,
+  #undef 2, #error 2; by m2's stop: error 1 (a # line) 318, error 20
+  (syntax) 136, error 5 (names) 28. The wall is macros - #define carries
+  meaning the code uses, so it cannot be blanked like a guard.
+  Kept: STACK_RUN_3_glibc_accepted_rule.txt and _unlimited.txt, the
+  summary lines.

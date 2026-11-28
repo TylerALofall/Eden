@@ -1,0 +1,208 @@
+blkcnt_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+blksize_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+clock_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+clockid_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+dev_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+fsblkcnt_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+fsfilcnt_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+gid_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+id_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+ino_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+int16_t | sys/types.h | ALREADY-IN-SECTION-1 | 
+int32_t | sys/types.h | ALREADY-IN-SECTION-1 | 
+int64_t | sys/types.h | ALREADY-IN-SECTION-1 | 
+int8_t | sys/types.h | REFUSED | Signed 1-byte type; R8 signed-char probe.
+mode_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+nlink_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+off_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+pid_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+pthread_attr_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_barrier_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_barrierattr_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_cond_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_condattr_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_key_t | sys/types.h | CLOSED | Threading facility deferred; preserve opaque or qualified semantics.
+pthread_mutex_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_mutexattr_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_once_t | sys/types.h | CLOSED | Threading facility deferred; preserve opaque or qualified semantics.
+pthread_rwlock_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_rwlockattr_t | sys/types.h | REFUSED | Aggregate threading ABI; R8 excludes struct and union types.
+pthread_spinlock_t | sys/types.h | CLOSED | Threading facility deferred; preserve opaque or qualified semantics.
+pthread_t | sys/types.h | CLOSED | Threading facility deferred; preserve opaque or qualified semantics.
+register_t | sys/types.h | CLOSED | Non-POSIX spelling; exact glibc 2.44 typedef provenance pending.
+size_t | sys/types.h | ALREADY-IN-SECTION-1 | 
+ssize_t | sys/types.h | ALREADY-IN-SECTION-1 | 
+time_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+timer_t | sys/types.h | REFUSED | Host timer_t is a pointer; integer alias would change its interface.
+u_int16_t | sys/types.h | CLOSED | Non-POSIX spelling; exact glibc 2.44 typedef provenance pending.
+u_int32_t | sys/types.h | CLOSED | Non-POSIX spelling; exact glibc 2.44 typedef provenance pending.
+u_int64_t | sys/types.h | CLOSED | Non-POSIX spelling; exact glibc 2.44 typedef provenance pending.
+u_int8_t | sys/types.h | CLOSED | Non-POSIX spelling; exact glibc 2.44 typedef provenance pending.
+uid_t | sys/types.h | MENU | POSIX.1-2008 Issue 7 sys/types.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+AT_EACCESS | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fcntl.h:146 AT_EACCESS sha256 0d7d57e2b9f9ede1461d1f63f687bed72c710a9e3fbe03e4cd4191829b77e269
+AT_FDCWD | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fcntl.h:93 AT_FDCWD sha256 0d7d57e2b9f9ede1461d1f63f687bed72c710a9e3fbe03e4cd4191829b77e269
+AT_REMOVEDIR | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fcntl.h:149 AT_REMOVEDIR sha256 0d7d57e2b9f9ede1461d1f63f687bed72c710a9e3fbe03e4cd4191829b77e269
+AT_SYMLINK_FOLLOW | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fcntl.h:104 AT_SYMLINK_FOLLOW sha256 0d7d57e2b9f9ede1461d1f63f687bed72c710a9e3fbe03e4cd4191829b77e269
+AT_SYMLINK_NOFOLLOW | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fcntl.h:101 AT_SYMLINK_NOFOLLOW sha256 0d7d57e2b9f9ede1461d1f63f687bed72c710a9e3fbe03e4cd4191829b77e269
+FD_CLOEXEC | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:161 FD_CLOEXEC sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_DUPFD | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:99 F_DUPFD sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_DUPFD_CLOEXEC | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fcntl.h:29 F_DUPFD_CLOEXEC sha256 0d7d57e2b9f9ede1461d1f63f687bed72c710a9e3fbe03e4cd4191829b77e269
+F_EXLCK | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:172 F_EXLCK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_GETFD | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:100 F_GETFD sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_GETFL | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:102 F_GETFL sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_GETLK | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:105 F_GETLK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_GETLK64 | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:105 F_GETLK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_GETOWN | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:111 F_GETOWN sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_RDLCK | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:165 F_RDLCK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_SETFD | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:101 F_SETFD sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_SETFL | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:103 F_SETFL sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_SETLK | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:106 F_SETLK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_SETLK64 | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:106 F_SETLK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_SETLKW | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:107 F_SETLKW sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_SETLKW64 | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:107 F_SETLKW sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_SETOWN | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:110 F_SETOWN sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_SHLCK | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:173 F_SHLCK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_UNLCK | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:167 F_UNLCK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+F_WRLCK | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:166 F_WRLCK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_ACCMODE | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:19 O_ACCMODE sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_APPEND | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:36 O_APPEND sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_ASYNC | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:45 FASYNC sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_CLOEXEC | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:63 O_CLOEXEC sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_CREAT | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:24 O_CREAT sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_DIRECTORY | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:54 O_DIRECTORY sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_DSYNC | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:42 O_DSYNC sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_EXCL | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:27 O_EXCL sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_FSYNC | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:81 O_SYNC sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_NDELAY | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:96 O_NDELAY sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_NOCTTY | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:30 O_NOCTTY sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_NOFOLLOW | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:57 O_NOFOLLOW sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_NONBLOCK | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:39 O_NONBLOCK sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_RDONLY | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:20 O_RDONLY sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_RDWR | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:22 O_RDWR sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_RSYNC | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:81 O_SYNC sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_SYNC | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:81 O_SYNC sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_TRUNC | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:33 O_TRUNC sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+O_WRONLY | fcntl.h | MENU | Linux UAPI 6.12.117 asm-generic/fcntl.h:21 O_WRONLY sha256 0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515
+POSIX_FADV_DONTNEED | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fadvise.h:18 POSIX_FADV_DONTNEED sha256 222f9d0ce45ce75c51926b56259258d78254b17d5e6a87b6dddf082f22865100
+POSIX_FADV_NOREUSE | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fadvise.h:19 POSIX_FADV_NOREUSE sha256 222f9d0ce45ce75c51926b56259258d78254b17d5e6a87b6dddf082f22865100
+POSIX_FADV_NORMAL | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fadvise.h:5 POSIX_FADV_NORMAL sha256 222f9d0ce45ce75c51926b56259258d78254b17d5e6a87b6dddf082f22865100
+POSIX_FADV_RANDOM | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fadvise.h:6 POSIX_FADV_RANDOM sha256 222f9d0ce45ce75c51926b56259258d78254b17d5e6a87b6dddf082f22865100
+POSIX_FADV_SEQUENTIAL | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fadvise.h:7 POSIX_FADV_SEQUENTIAL sha256 222f9d0ce45ce75c51926b56259258d78254b17d5e6a87b6dddf082f22865100
+POSIX_FADV_WILLNEED | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fadvise.h:8 POSIX_FADV_WILLNEED sha256 222f9d0ce45ce75c51926b56259258d78254b17d5e6a87b6dddf082f22865100
+SEEK_CUR | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fs.h:40 SEEK_CUR sha256 40bbfb639152e1a5b523816411556d35178731f20ee971f585bd82edd43fc53a
+SEEK_END | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fs.h:41 SEEK_END sha256 40bbfb639152e1a5b523816411556d35178731f20ee971f585bd82edd43fc53a
+SEEK_SET | fcntl.h | MENU | Linux UAPI 6.12.117 linux/fs.h:39 SEEK_SET sha256 40bbfb639152e1a5b523816411556d35178731f20ee971f585bd82edd43fc53a
+S_IFBLK | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:13 S_IFBLK sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IFCHR | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:15 S_IFCHR sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IFDIR | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:14 S_IFDIR sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IFIFO | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:16 S_IFIFO sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IFLNK | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:11 S_IFLNK sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IFMT | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:9 S_IFMT sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IFREG | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:12 S_IFREG sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IFSOCK | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:10 S_IFSOCK sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IRGRP | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:35 S_IRGRP sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IROTH | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:40 S_IROTH sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IRUSR | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:30 S_IRUSR sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IRWXG | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:34 S_IRWXG sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IRWXO | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:39 S_IRWXO sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IRWXU | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:29 S_IRWXU sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_ISGID | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:18 S_ISGID sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_ISUID | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:17 S_ISUID sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IWGRP | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:36 S_IWGRP sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IWOTH | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:41 S_IWOTH sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IWUSR | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:31 S_IWUSR sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IXGRP | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:37 S_IXGRP sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IXOTH | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:42 S_IXOTH sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+S_IXUSR | fcntl.h | MENU | Linux UAPI 6.12.117 linux/stat.h:32 S_IXUSR sha256 ede923fe967c5bf5b5e81239236f1c326e50fb573ce58f55ab12f311fa3840bb
+UTIME_NOW | fcntl.h | CLOSED | Host value 1073741823; pinned public ABI numeric source pending.
+UTIME_OMIT | fcntl.h | CLOSED | Host value 1073741822; pinned public ABI numeric source pending.
+st_atime | fcntl.h | REFUSED | struct stat member path; no standalone constant for #if.
+st_ctime | fcntl.h | REFUSED | struct stat member path; no standalone constant for #if.
+st_mtime | fcntl.h | REFUSED | struct stat member path; no standalone constant for #if.
+creat | fcntl.h | FUNCTION | 
+fcntl | fcntl.h | FUNCTION | 
+open | fcntl.h | FUNCTION | 
+openat | fcntl.h | FUNCTION | 
+posix_fadvise | fcntl.h | FUNCTION | 
+posix_fallocate | fcntl.h | FUNCTION | 
+F_OK | unistd.h | CLOSED | Host value 0; pinned public ABI numeric source pending.
+NULL | unistd.h | ALREADY-IN-SECTION-1 | 
+R_OK | unistd.h | CLOSED | Host value 4; pinned public ABI numeric source pending.
+STDERR_FILENO | unistd.h | MENU | POSIX.1-2008 Issue 7 unistd.h, file numbers for standard streams
+STDIN_FILENO | unistd.h | MENU | POSIX.1-2008 Issue 7 unistd.h, file numbers for standard streams
+STDOUT_FILENO | unistd.h | MENU | POSIX.1-2008 Issue 7 unistd.h, file numbers for standard streams
+W_OK | unistd.h | CLOSED | Host value 2; pinned public ABI numeric source pending.
+X_OK | unistd.h | CLOSED | Host value 1; pinned public ABI numeric source pending.
+intptr_t | unistd.h | ALREADY-IN-SECTION-1 | 
+useconds_t | unistd.h | MENU | POSIX.1-2008 Issue 7 unistd.h DESCRIPTION; x86-64 ABI measured in host_measurements.txt
+access | unistd.h | FUNCTION | 
+alarm | unistd.h | FUNCTION | 
+chdir | unistd.h | FUNCTION | 
+chown | unistd.h | FUNCTION | 
+close | unistd.h | FUNCTION | 
+confstr | unistd.h | FUNCTION | 
+dup | unistd.h | FUNCTION | 
+dup2 | unistd.h | FUNCTION | 
+execl | unistd.h | FUNCTION | 
+execle | unistd.h | FUNCTION | 
+execlp | unistd.h | FUNCTION | 
+execv | unistd.h | FUNCTION | 
+execve | unistd.h | FUNCTION | 
+execvp | unistd.h | FUNCTION | 
+faccessat | unistd.h | FUNCTION | 
+fchdir | unistd.h | FUNCTION | 
+fchown | unistd.h | FUNCTION | 
+fchownat | unistd.h | FUNCTION | 
+fdatasync | unistd.h | FUNCTION | 
+fexecve | unistd.h | FUNCTION | 
+fork | unistd.h | FUNCTION | 
+fpathconf | unistd.h | FUNCTION | 
+fsync | unistd.h | FUNCTION | 
+ftruncate | unistd.h | FUNCTION | 
+getcwd | unistd.h | FUNCTION | 
+getegid | unistd.h | FUNCTION | 
+geteuid | unistd.h | FUNCTION | 
+getgid | unistd.h | FUNCTION | 
+getgroups | unistd.h | FUNCTION | 
+gethostname | unistd.h | FUNCTION | 
+getlogin | unistd.h | FUNCTION | 
+getlogin_r | unistd.h | FUNCTION | 
+getopt | unistd.h | FUNCTION | 
+getpgid | unistd.h | FUNCTION | 
+getpgrp | unistd.h | FUNCTION | 
+getpid | unistd.h | FUNCTION | 
+getppid | unistd.h | FUNCTION | 
+getsid | unistd.h | FUNCTION | 
+getuid | unistd.h | FUNCTION | 
+isatty | unistd.h | FUNCTION | 
+lchown | unistd.h | FUNCTION | 
+link | unistd.h | FUNCTION | 
+linkat | unistd.h | FUNCTION | 
+lseek | unistd.h | FUNCTION | 
+pathconf | unistd.h | FUNCTION | 
+pause | unistd.h | FUNCTION | 
+pipe | unistd.h | FUNCTION | 
+pread | unistd.h | FUNCTION | 
+pwrite | unistd.h | FUNCTION | 
+read | unistd.h | FUNCTION | 
+readlink | unistd.h | FUNCTION | 
+readlinkat | unistd.h | FUNCTION | 
+rmdir | unistd.h | FUNCTION | 
+setegid | unistd.h | FUNCTION | 
+seteuid | unistd.h | FUNCTION | 
+setgid | unistd.h | FUNCTION | 
+setpgid | unistd.h | FUNCTION | 
+setsid | unistd.h | FUNCTION | 
+setuid | unistd.h | FUNCTION | 
+sleep | unistd.h | FUNCTION | 
+symlink | unistd.h | FUNCTION | 
+symlinkat | unistd.h | FUNCTION | 
+sysconf | unistd.h | FUNCTION | 
+tcgetpgrp | unistd.h | FUNCTION | 
+tcsetpgrp | unistd.h | FUNCTION | 
+truncate | unistd.h | FUNCTION | 
+ttyname | unistd.h | FUNCTION | 
+ttyname_r | unistd.h | FUNCTION | 
+unlink | unistd.h | FUNCTION | 
+unlinkat | unistd.h | FUNCTION | 
+write | unistd.h | FUNCTION |

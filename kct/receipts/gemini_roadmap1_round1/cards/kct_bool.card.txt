@@ -1,0 +1,11 @@
+/*
+ATOM        kct_bool
+WORD        INTERNAL
+MEANING     Normalizes unsigned long to 0 or 1; NOT a C99 standard library function
+INPUTS      x: unsigned long - any 64-bit unsigned integer
+OUTPUT      unsigned long - 0 if x == 0, else 1
+ERRORS      none
+SYSCALLS    none
+DETERMINISM pure - output depends only on x
+ORACLE      (x != 0UL) ? 1UL : 0UL under gcc -std=c99
+*/

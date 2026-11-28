@@ -1,0 +1,48 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 3 HEX2 | relative-reference test program, hex2 language
+# Prints "hex2" and a line feed three times, then exits 0.
+# Uses every reference kind:
+#   &begin   forward 8-bit  (jump over two trap bytes)
+#   &loop    backward 8-bit (the loop)
+#   @finish  forward 32-bit (a call)
+#   $msg     absolute 32-bit
+#   table at the end: $start (absolute), @start (backward 32-bit), &table (8-bit, value -9)
+
+## ELF header
+7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+02 00 3e 00 01 00 00 00
+$start 00 00 00 00          # entry
+40 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00
+00 00 00 00 40 00 38 00 01 00 00 00 00 00 00 00
+## program header
+01 00 00 00 05 00 00 00
+00 00 00 00 00 00 00 00
+00 00 40 00 00 00 00 00
+00 00 40 00 00 00 00 00
+b5 00 00 00 00 00 00 00     # file size 181
+b5 00 00 00 00 00 00 00     # memory size 181
+00 10 00 00 00 00 00 00
+
+:start
+eb &begin                   # jmp short begin (forward 8-bit)
+cc cc                       # trap bytes, never run
+:begin
+bb 03 00 00 00              # mov ebx,3
+:loop
+b8 01 00 00 00              # mov eax,1   write
+89 c7                       # mov edi,eax stdout
+be $msg                     # mov esi,msg
+ba 05 00 00 00              # mov edx,5
+0f 05                       # syscall
+ff cb                       # dec ebx
+75 &loop                    # jnz loop (backward 8-bit)
+e8 @finish                  # call finish (forward 32-bit)
+cc                          # trap byte, never run
+:finish
+b8 3c 00 00 00              # mov eax,60  exit
+31 ff                       # xor edi,edi
+0f 05                       # syscall
+:msg
+68 65 78 32 0a              # "hex2" and line feed
+:table
+$start @start &table        # absolute, backward 32-bit, 8-bit to its own label

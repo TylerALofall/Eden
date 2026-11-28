@@ -1,0 +1,41 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT ROUND 15 | VERIFY RECORD: kct_argc AND kct_arg PART A (Gemini)
+Date: 2026-11-22
+Host: Linux ace 6.12.105+ x86_64 | Debian GLIBC 2.36-9+deb12u14 | gcc 12.2.0 | no Python
+
+1. ROUND 15 PACKAGE r25 LINE-UP (2026_11_22_hypervision_ROUND_15_package_r25 2.zip)
+   sha256: 2351b2c55b88bc67f5c87211b88f80c09e09f6822f5cfabb0fddf6a46fb54d90
+   PACKAGE_MANIFEST.sha256: exit 0
+   hypervision/MANIFEST.sha256 (37da933e34c1b97f5bf3df6980baaad88afd926f8d469ffb2bc9c3f4c47448b6): exit 0
+   NEVER_CHECKS.sh:         VERDICT checks=11 failed=0
+   SLICE_CHECKS.sh:         VERDICT checks=5 failed=0
+   SLICE2_CHECKS.sh:        VERDICT checks=19 failed=0
+   STAGE_CHECKS.sh:         VERDICT checks=10 failed=0
+   DECIMAL_FIELD_CHECKS.sh: VERDICT checks=10 failed=0
+   STAGE13_CHECKS.sh:       VERDICT checks=27 failed=0
+   FDINFO_CHECKS.sh:        VERDICT checks=9 failed=0 (1 NOT RUN: no strace on host)
+   STAGE14_CHECKS.sh:       VERDICT checks=21 failed=0
+
+2. TWO-PASS CANONICAL M0 CAPTURE AND FINGERPRINTS (from trunk stage 1.4)
+   Pass 1 (fd 5, exit 68 as designed):
+     kct_argc fingerprint: 664496214 2671740141
+     argc.m0: 563 bytes, sha256 c555977047954b9b3d78e1cc02058b1219723d0ea9c5359477e678a0ee86634a
+   Pass 2 (fd 6, kct_argc approved in scratch tree, exit 68 as designed):
+     kct_arg fingerprint: 3864504975 2118673754
+     arg.m0: 2928 bytes, sha256 1f307f2ec50ee0533eb5410ef2ef47f01811ff615eb6379bf58bc59104eb0b45
+
+3. TEMPORARY APPROVAL TREE + GCC WITNESS (kct/cc/stage1_4/shim14.c)
+   Trunk menu left untouched; temporary tree approved argc.m0 + arg.m0 and FP_HI/FP_LO.
+   - Stage 1.4 build (kct_cc | m0 | hex2_gen2): 0 0 0
+   - GCC witness (gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char
+     -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 shim14.c): exit 0
+   - Astra R14 acceptance table (argv[0]="probe", "", "two words") from main AND 3 calls deep
+     (main -> depth_a -> depth_b -> depth_c), reverse order, priority checks (-4103/-4104/-4105),
+     guard bytes 0xA5 preserved:
+       replay cmp=0 | KCT == gcc cmp=0
+   - Single-argument (argc=1, index 1 -> -4104) + environment invariance (two distinct envp):
+       env1 == env2 cmp=0 | KCT == gcc cmp=0
+   - High bytes (0x80 0xff) with 1-byte displaced base:
+       ret=2, bytes 80 ff 00, guards A5 preserved | KCT == gcc cmp=0
+
+4. 7-BIT CHECK (kct/kct_bytes)
+   All deliverable files verified by ./kct/kct_bytes: COUNT CONTROL 0, COUNT NONASCII 0.

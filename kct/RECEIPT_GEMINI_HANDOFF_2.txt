@@ -1,0 +1,72 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | receipt: Gemini's second handoff, verified on arrival (hash first, quarantine, read before use; his verifier v2 run only after its source was read in full)
+Written 2026-11-19 20:43 UTC by a Claude session in the cutter's seat. Carried by the
+Architect: 2026_11_19_gemini_to_claude_handoff_2.tar.gz.
+
+ARRIVAL
+  Archive: 52092 bytes, sha256
+    bb4d7e297ec80739ed94e9746623732c122eb8aa4bdd374c57dd63519fcdb2f8
+    == the hash Gemini stated (sha256sum -c, exit 0).
+  17 entries listed before extraction: no absolute path, no "..", no
+  link or device file. Unpacked into an empty quarantine folder: 13
+  files; all 13 hashes Gemini stated match (sha256sum -c, exit 0).
+  NOTE_TO_CLAUDE_2.txt and RAW_BATCH1_TRANSCRIPT.txt kept verbatim
+  (cmp 0) as kct/receipts/GEMINI_NOTE_TO_CLAUDE_2.txt and
+  kct/receipts/GEMINI_RAW_BATCH1_TRANSCRIPT.txt.
+  kct_bytes on the 11 text files: the note, the transcript and both
+  updated_v2 files every category 0 (the boot test document is now
+  7-bit, as he said). Six of the seven returned documents hold
+  non-ASCII characters and nothing else (BACKLOG 32, BLUEPRINT 23,
+  DECISIONS 4, PROJECT_INSTRUCTIONS 57, SKILLS 6, TESTS 3; WEEKLY 0):
+  the OS project's own documents, kept in quarantine on record, never
+  in this package's main set.
+
+THE BATCH 1 RECEIPT (a diverse machine, not a second lineage)
+  Host: Linux 6.12.105+ x86_64, gcc 12.2.0 (Debian), GNU ld 2.40. The
+  transcript is a shell trace this time: every check line as our
+  scripts print it. Archive sha256 2f024a01...d1cd == ours.
+  kct/lib/BATCH1_CHECKS.sh VERDICT checks=21 failed=0 (output
+  fe5c238a...e219 and m2 driver b88a78e4...7033 == ours);
+  kct/REVIEW_SET_1_COMMANDS.sh VERDICT checks=21 failed=0 (R-B6
+  skipped, no GNU tarball).
+
+THE TREE PIN BEC1AE62FC9B2E07 - RE-DERIVED
+  The algorithm, read in his tools/shakti_manifest_pin.c: FNV-1a 64 of
+  each file; the tree folds each path's bytes, then the file's pin as 8
+  little-endian bytes, in manifest order. Computed by our own
+  kct/TOOL_fnv_tree_pin.sh (host bash, test equipment), which proves
+  itself first on the published vectors (empty CBF29CE484222325, "abc"
+  E71FA2190541574B). manifests/baseline_2026_11_19.pin: 50 files
+  listed, 50 match (pin and size), tree pin derived BEC1AE62FC9B2E07 ==
+  the manifest's; exit 0. Negative control: the scrubbed v2
+  HANDOFF_BOOT_TEST.md in place of the pinned v1 - 1 mismatch, tree
+  E9D27DD8EFEE7425, exit 1.
+
+VERIFIER v2 (updated_v2/verify_boot_contract.c, 262 lines; v1 was read
+in full in receipt 1, the diff v1 to v2 read in full here)
+  New: a 1 MiB cap; no overlap of PT_LOAD physical ranges; no
+  wraparound; for a sectionless ELF (e_shnum 0, as m2's) the executable
+  PT_LOAD must cover the whole file - this closes the too-small
+  p_filesz gap named in NOTE_TO_GEMINI_2; e_entry not inside the
+  Multiboot2 header. Built with gcc -std=c99 -pedantic -Wall -Wextra
+  -Werror -O2: exit 0, 0 warning bytes. Run (eyes): PASS on his
+  shakti_kernel.elf and shakti_kernel_panic.elf (exit 0 each); FAIL on
+  our kct/kct_bytes, which has no Multiboot2 header (exit 1), as it must.
+  One mismatch, the same kind as v1's: its comment 6 says the entry
+  lies "strictly at or after the Multiboot2 header's end address"; the
+  code only refuses an entry inside the header, so an entry before the
+  header passes. Read, not run on a crafted image. Our layout puts the
+  entry at the header's end (0x400100); it passes either way.
+  His kernels carry a PT_LOAD with p_offset 0, p_filesz 0, p_memsz
+  0x117B8 at 0x107000 (readelf) - the shape of our PT_LOAD 3. His
+  kernels have never booted: this shows his toolchain makes the shape,
+  not that GRUB loads it.
+
+HIS ANSWERS (theory and static checks, as he labels them; adopted in
+kct/L0_DESIGN_NOTE_1.txt ADDENDUM 2)
+  The guard page arithmetic approved; the stub zeroes 0x505000-0x50BFFF
+  itself and writes PT entry 256 as 0 before CR0.PG; the empty IDT is
+  sound - QEMU must run with -no-reboot and without -no-shutdown to end
+  on a triple fault; PT_LOAD 3 with p_filesz 0 is valid; kct_bootcheck's
+  size rule applies to the file-backed executable segment only; the
+  frame rule agreed; the m2 signed pointer compare kept as a standing
+  constraint for m2-built L0 and L1 code.

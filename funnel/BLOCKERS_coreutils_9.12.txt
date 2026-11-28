@@ -1,0 +1,94 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | THE FUNNEL | why the rest did not build: m2's FIRST stop in each coreutils 9.12 file (includes stripped)
+1309 files stop in m2 (4 more compile but call names defined nowhere). Only each file's first stop is counted: fixing one reveals the next.
+== by error code (count, code) ==
+    745 1
+    313 20
+    209 5
+     42 25
+== every first stop (count, code, word or char at the stop) ==
+    743 1 #
+    172 5 /
+     60 20 static
+     29 20 *
+     20 20 const
+     20 20 bool
+     19 5 (
+     19 20 size_t
+     19 20 [
+     16 20 enum
+     15 20 =
+     14 25 const
+     14 20 {
+     10 20 extern
+      9 20 (
+      8 20 wint_t
+      6 25 cksum_algorithm
+      6 20 static_assert
+      6 20 ]
+      5 20 pid_t
+      4 5 {
+      4 20 posix_spawnattr_t
+      4 20 off_t
+      4 20 ;
+      3 5 int
+      3 20 wchar_t
+      3 20 typedef
+      3 20 ptrdiff_t
+      2 5 struct
+      2 5 ;
+      2 5 ,
+      2 25 ucs4_t
+      2 25 stdin
+      2 25 static
+      2 25 ls_mode
+      2 20 uid_t
+      2 20 ucs4_t
+      2 20 statbuf
+      2 20 idx_t
+      2 20 double
+      2 1 
+      1 5 void
+      1 5 return
+      1 5 posix_spawnattr_setsigdefault
+      1 5 extended_
+      1 5 &
+      1 25 uname_mode
+      1 25 u64
+      1 25 true_mode
+      1 25 time_t
+      1 25 test_mode
+      1 25 stdout
+      1 25 size_t
+      1 25 hwcap_allowed_nocache
+      1 25 false
+      1 25 enum
+      1 25 close_stdin
+      1 25 chown_mode
+      1 25 c_strtold
+      1 25 c_strtod
+      1 20 verify
+      1 20 uint_fast32_t
+      1 20 uint8_t
+      1 20 uint16_t
+      1 20 time_t
+      1 20 ssize_t
+      1 20 res
+      1 20 pthread_t
+      1 20 mode_t
+      1 20 mbstate_t
+      1 20 ino_t
+      1 20 iconv_t
+      1 20 glwthread_tls_key_t
+      1 20 glwthread_spinlock_t
+      1 20 glwthread_recmutex_t
+      1 20 glwthread_once_t
+      1 20 glwthread_mutex_t
+      1 20 gl_thread_t
+      1 20 gl_once_define
+      1 20 exit_failure
+      1 20 error_t
+      1 20 errno_iterate_callback_fn
+      1 20 context_t
+      1 20 buf
+      1 20 before
+      1 20 acl_t

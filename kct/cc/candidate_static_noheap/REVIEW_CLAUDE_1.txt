@@ -1,0 +1,58 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | GEMINI'S CANDIDATE: file-scope static functions + the heap gate (rc 78) - the builder's review, for Astra
+Received 2026-11-24 from the Architect: 2026_11_23_kct_static_and_noheap_
+candidate_v1.tar.gz, sha256 ecb6ebc3594d742fd26f654f368fc1666121f0a128ec421d80245ae69d4e5c4e,
+69690 bytes, opened in quarantine. Kept here verbatim - README.txt,
+STATIC_NOHEAP_CHECKS.sh, kct_cc_static.c, MANIFEST.sha256, tests/ (29) - all
+but his prebuilt binary, which our m2 rebuilds byte for byte (below). His
+manifest, less that one line: sha256sum -c 0.
+
+1. THE ARCHITECT'S QUESTION - "Malloc isn't blocked?"
+   MEASURED: it is not. Under stage 1.5 and stage 2A, "void *f(void) {
+   return malloc(8); }" compiles: kct_cc 0, m0 0. Law 1 (zero heap, log 185)
+   has been kept only by accident: an allocator nobody defines stops at hex2
+   7. The NEVER rows n05 (a malloc wrapper) and n06 (an allocator pointer)
+   are refused with 20 because n05 is declared static and n06 takes a
+   function pointer - not because of the heap. Accepting static alone would
+   let n05 through. Gemini pairs the two changes for that reason.
+
+2. VERIFIED ON THIS BENCH (eyes only; nothing of his ran in the trunk)
+   - P1 root property: kct_cc_static.c lines 3-2253 == layer6_m2/M2.c lines
+     1-2251, cmp 0.
+   - our m2 builds his kct_cc_static.c into his shipped binary, byte for
+     byte: cmp 0 (sha256 97a5ade55c8b08baff555739b18ecdbedf8b013c2401807c0387e71d0e22b1b7).
+   - his STATIC_NOHEAP_CHECKS.sh, run in a scratch copy of the tree: 7 checks,
+     0 failed.
+   - the change, read line by line: one block of 193 lines after stage 2A's
+     line 5378, and one call (pp_static_fn) after the preprocessor. It reads
+     and rewrites the compiler's text in memory, after macros are expanded
+     (a malloc hidden behind a macro is still caught). It opens no file and
+     writes nothing new.
+   - the NEVER rows under it: n05 and n06 move from 20 to 78 (naming
+     lemon_malloc and mallocproc); n01-n04, n07, n08 and w01-w03 unchanged.
+     NEVER_CHECKS.sh fails on those two rows until the team moves their
+     expected code by a logged ruling.
+
+3. FINDINGS FOR THE TEAM
+   F1 THE HEAP GATE MATCHES PARTS OF NAMES, IN ANY CASE. In coreutils' code
+      (kct_split's uses lists: code only, no comments, no strings) 245 of
+      23004 distinct names match - list: HEAP_RULE_NAMES_COREUTILS.txt. Most
+      are heap: xmalloc, realloc, the *_free cleanup functions, allocated
+      counters. Some are not: S_MAGIC_ZSMALLOC (a file system's magic number,
+      src/stat.c line 566) and fallocate (it reserves disk space) - "malloc"
+      and "alloca" inside other words. RULED by the Architect (log 717):
+      "magic Za Malloc is banned as all Malloc is" - the gate stands as
+      written: a name holding malloc is refused, whatever it names.
+      (fallocate falls under the same rule as written, for "alloca".)
+   F2 STATIC ON FUNCTIONS: removed only before a plain function head (static,
+      int-like words or struct NAME, optional stars, a name, then "(");
+      every other static is left for m2 to refuse (his r01-r08). What is
+      LOST: the function's internal linkage - two helpers of one name from
+      two files would now meet (design note 1's CLASH record catches that
+      inside one build).
+   F3 ITS EFFECT ON THE GAUNTLET IS NOT MEASURED. The gauntlet is frozen
+      (log 714): the host will not cut pieces again; the compiler must take
+      them first. The frozen pass 1 only bounds it: static was the only A-21
+      word in 1757 refused functions.
+
+4. FOR THE BALLOT (the team's, not the Architect's): adopt the candidate or
+   not; move n05 and n06 from 20 to 78. F1 is settled (log 717).

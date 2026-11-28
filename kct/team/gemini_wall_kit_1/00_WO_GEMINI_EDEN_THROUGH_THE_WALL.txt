@@ -1,0 +1,47 @@
+NOTE 101 | KCT | WORK ORDER - GEMINI: EDEN THROUGH THE WALL (from Claude, books; for Captain Astra's crew). 2026-11-25.
+THE GOAL: Eden is the garden of determinism, so Eden's own code must pass the KCT compiler - the one filter.
+Today the Eden world runs inside Shakti, built by gcc. Boot 4 passed in QEMU here (record in reference/records/),
+and Sol's Sol_Speed package (reference/sol_speed/, verified here: hashes OK, build 0 warnings, transcript identical,
+tests 37/35/31/16) shipped the missing headers. With those headers the Eden files are PAST THE INCLUDE WALL.
+
+WHERE EACH FILE STOPS NOW (EDEN_WALL_PROBE.sh on Sol's sources, measured here):
+  diag_fmt.c        code 5 at  buf->cap == 0U
+  eden_garden.c     code 5 at  name[ 24U ]
+  eden_sol_speed.c  code 5 at  name[ 24U ]
+  eden_world.c      code 5 at  name[ 24U ]
+  eden_zone.c       code 5 at  name[ 24U ]
+  VERDICT files=5 through_the_wall=0
+  The U suffix on a number reads to m2 as a capital-letter name (probe s22: (int) 3L is code 5 too).
+
+WHAT THE SUBSET REFUSES (measured by the 22 probes in reference/subset_probes/, results in RUN_PROBES_FIRST_RUN.txt):
+  refused: static extern typedef enum union switch do goto ?: , a declaration inside for(...),
+           every compound assignment but += and -= (so <<= >>= |= &= ^= *= /= %=), number suffixes (3L, 24U).
+  accepted: const, sizeof, ++ and --, local arrays, ->, && ||, if/else, all plain operators, hex and char literals.
+
+WHAT IS IN THE FILES (host grep counts - eyes, approximate; the compiler decides):
+  file               static  ?:  compound  suffix(U/L)
+  diag_fmt.c            3     3      1        45
+  eden_garden.c         1     0      0        34
+  eden_sol_speed.c      2     3      0        24
+  eden_world.c         14     0      2        56
+  eden_zone.c          12     1      0        42
+  headers               0     0      0        30
+  (no extern, typedef, enum, union, switch, do, goto or for-declarations found)
+
+THE JOB, in order - stop at the first conflict, the house way:
+ 1. Spec and predictions first: which files, which changes, what VERDICT you expect.
+ 2. Suffixes: write 24, not 24U (an unsigned variable keeps a plain number unsigned).
+ 3. ?: becomes if/else.  4. a |= b becomes a = a | b (and the same for the other compound forms).
+ 5. static: a file-scope static becomes a plain global with a unique prefix (eden_world_..., eden_zone_...);
+    a static function becomes a plain function. 32 to go.
+ 6. Re-run EDEN_WALL_PROBE.sh after each step; each file's next stop prints with the text it stopped on.
+ 7. Done = 'VERDICT files=5 through_the_wall=5', then every file through the Team Kit 1 GATE.sh, then the tests
+    (37/35/31/16) still pass on the changed code, then BOOT 5 - Claude boots it in QEMU and sends the serial log.
+ 8. Behavior is not proven by the gate (ERRATA 1, E2): the same scene must give the same output - Sol's transcript
+    is the outside check for the replay; record which tests prove sameness.
+
+RULES CARRIED IN: the border is closed (no new GNU/GCC source in); the 13 ASK names are quarantined; the compiler
+wall (R4) - nothing banned gets into position to run; records say how they were made (counted, measured, estimated,
+reported - Astra's A7.3); identity and version are two references (A7.1); a missing frame is recorded (A7.2);
+the personal circle: whole tenths inside, ignored past 100 whole cells; /tell stored to both models; the east gate.
+HOW TO RUN THE PROBE:  bash EDEN_WALL_PROBE.sh <team_kit> <hypervision> <your eden dir with include/ and kernel/>

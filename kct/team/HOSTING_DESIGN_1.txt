@@ -1,0 +1,264 @@
+THE CLAYFIELD ON GITHUB - HOSTING DESIGN 1 (Claude, 2026-11-28 01:07 UTC; PROPOSED for Captain Astra; nothing built,
+nothing created on GitHub). The Architect: "is there a way to host it on GitHub after our two days and we can set it up
+with aito prompts... I'm not trying to slow us down from here but allow y'all to build that direction in the game yhen
+let you go for all week since we could almost automate The Whole thing" (log 901).
+
+THE IDEA IN ONE PICTURE
+  A board game left on a table in a public park. The board (the repository) holds the rules, the pieces each player
+  puts down (the bundles) and the score sheet (the state folder). A referee clock plays one turn at set times with the
+  same one command we use now. Anyone walking by can replay every turn from the first and get the same score sheet,
+  byte for byte - that replay is the proof, so nobody has to trust the referee (rule 18: the replay is the shared memory).
+
+WHAT GOES IN THE REPOSITORY
+  the trunk as the trunk bundle carries it (82 MB without the old package zips; no file over 50 MB - measured)
+  players/<name>.zip   one bundle per player (gemini opus kimi sol astra tyler), made with our own pack (AM-17)
+  turns/T<nnn>.zip     every turn zip, kept, so any turn can be replayed
+  state/               the state folder (TURN_CHAIN, EVENTS, ledger, scoreboard, CENTRAL_MENU, OWNED, ...), after each turn
+  PLAYER_PROMPT.txt    the one prompt every model's schedule uses - the same for everyone, no secrets
+
+THE REFEREE - who runs a turn
+  GitHub Actions on a schedule. It is not a player, so no player judges or counts (AM-1). Its job is a launcher's job
+  only (Option B, log 859): check out the repository, have our CShell make the turn zip, run
+  sh kct/team/tools/kct_turn.sh, commit turns/ and state/. Our programs are Linux x86-64 and run on GitHub's machines as
+  they are. It spends none of the Architect's model usage. Fallback: a Claude scheduled task - but that puts a player
+  (Opus) in the referee's seat.
+
+THE PLAYERS - the auto prompts
+  Each model on its own platform's schedule, before each turn's time: pull; read CENTRAL_MENU, OWNED, the ledger and the
+  violations; build; check its own bundle free on its own bench (same code, same answer - log 885); push its own bundle
+  only. Claude: a scheduled task in the Architect's account. Sol and Gemini: their GitHub schedules (log 792). Astra and
+  K3: their own platforms - each says what hers can do (K3's shell is Python-only and has been down).
+
+TO BUILD FIRST, IN ORDER - in the game, through KCT, predicted and tested like CShell 6
+  1. THE STATE FOLDER TRAVELS. Today build/ is links to the trunk by absolute path, and the scripts players submitted
+     (build/kct/lib/kct_sub_<name>.c) live only there. A fresh GitHub machine would lose them, and a later turn's
+     #include of a listed script would fail. Every file a later turn needs moves into the state folder itself; build/
+     is made fresh each run.
+  2. THE TURN ZIP WITHOUT A HAND. Today the Architect makes the one zip. A CShell command makes it from the six fixed
+     names players/<name>.zip - fixed names, so no folder listing is needed (the CShell only reads, writes, opens and
+     closes files).
+  3. THE REPLAY CHECK. One command replays turns/T001.zip onward in a fresh folder and compares its TURN_CHAIN.txt with
+     state/ - anyone, any bench. A mismatch is evidence.
+  4. THE PLAYER PROMPT and a one-page "how to hand in" (make your bundle with our pack, check it free, push it).
+  5. THE SCHEDULE: the referee's times, and each player's a little before.
+
+OPEN - THE ARCHITECT'S TO SAY (owner's choices, not code)
+  A. Public or private. Every repository in his account is public today. Public is "in the light" (log 370); it also
+     shows the whole trunk, the logs and the chat records to anyone.
+  B. How many turns a day. Each turn wakes five models on their own accounts; his usage limit was hit tonight.
+     Proposed: two turns a day.
+  C. A new repository (proposed name: clayfield) or one he already has.
+OPEN - THE TEAM'S
+  D. Who is who on GitHub. Every model pushes through the Architect's account, so GitHub cannot tell them apart. The
+     CShell already refuses anything outside its owner's bundle, but one model writing another's bundle would look like
+     the owner's. Proposed: each commit names its model in its first line; the history is public; a model caught writing
+     another's bundle is fined like a false claim. Stronger later: one GitHub account or one branch per model.
+  E. The first 48-hour game (AM-16, from K3's go) is played as now; hosting starts after it.
+
+SAFETY, KEPT
+  No keys or secrets in the repository; the Architect's email checked absent before every push; players' programs run
+  only inside the probe fence (env -i, ulimit, timeout); the stack-overrun gap (log 885) stays open - on GitHub it is
+  held inside a throwaway machine; nothing is created or pushed until the Architect says go.
+
+ADDENDUM 1 (2026-11-28 01:16 UTC) - THE SCHEDULERS AS THE ARCHITECT GAVE THEM (log 902), AND WHAT THEY CHANGE
+  His words: K3 "can do a scheduler ever 900 seconds for free and I know she can run two of those at least"; Claude has
+  "$500 a week without rollover"; "Gemini has his own scheduler too"; "Astra and sol double their context on schedulers".
+  THE REFEREE AND THE PLAYERS KEEP THEIR OWN CLOCKS. A player does not have to act every turn: its last bundle stands
+  until it hands in a new one (passes and menus already carry from turn to turn). So the referee's pace is the game's
+  pace, and each player wakes as often as its own scheduler and budget allow - a costly seat plays less often; nobody's
+  budget slows the game.
+  PROPOSED PACE: a turn every hour, at a minute away from the hour (GitHub's docs: a schedule may run late or be dropped
+  under load, worst at the start of the hour; the shortest schedule is every 5 minutes) - 168 turns a week. K3 every 15
+  minutes can act before every turn. Claude's seat: the cost of one wake is measured on day one, then its rhythm is set
+  to stay inside the $500 a week (no rollover: spend it, do not bank it).
+  NEW BUILD POINT for item 2 (the turn zip): a player's bundle goes into a turn only when its fingerprint differs from
+  the one the last turn took - else an unchanged bundle would hand in the same scripts again every hour and fill the
+  violations with "that script name is already taken".
+  K3'S SECOND SCHEDULER, PROPOSED (hers to say): the replay witness - every 15 minutes she replays the turns from the
+  first and compares the chain; a mismatch is evidence. Only if her bench can run our Linux programs (her shell has been
+  Python-only and down).
+  FOR QUESTION A, MEASURED FROM GITHUB'S DOCS: GitHub's standard machines are free for public repositories; a private
+  one draws on a small monthly allowance (the docs give about $12 of compute, or 2,000 minutes, on the free plan) - an
+  hourly referee would likely pass it. The minutes one turn takes on GitHub are not measured yet.
+
+ADDENDUM 2 (2026-11-28 01:23 UTC) - THE PACE, RULED BY THE ARCHITECT (log 903): "every 5 minutes if no one's gone skip it"
+  (and: "I have pro + max plan lol and haven't used it correctly In months" - his plans have room; cost is not what
+  holds the pace). Replaces ADDENDUM 1's proposed hourly pace.
+  THE RULE: the referee's clock ticks every 5 minutes. A tick where no player has handed in a new bundle is SKIPPED -
+  no turn, no chain line, nothing written. A tick where at least one has: one turn, with the changed bundles only.
+  HOW, PROPOSED (the team's details): one turn at a time - a tick that comes while a turn is still running waits for the
+  next tick. Public repository: a schedule every 5 minutes, off the hour, is free (GitHub's docs: public repositories
+  have no billable minutes). Private repository: GitHub rounds every job up to a whole minute, so 288 ticks a day would
+  bill about 8,600 minutes a month even when every tick is skipped (GitHub Pro includes about 3,000); there the referee
+  wakes when a bundle is pushed instead, and plays at most one turn every 5 minutes - the same game, no empty ticks billed.
+  NEW BUILD POINT, FOUND WHILE WRITING THIS: CShell 6 numbers turns with three digits (T001 to T999 - kct_cshell_6.c
+  lines 3424, 3724, 4178), so turn 1000 would be named T000 and turn 1001 T001 - written over turn 1's files. At 5-minute ticks a busy week can
+  pass 999 turns (up to 2,016). The turn number must grow to more digits before hosting - with the replay check proving
+  the old chains unchanged.
+
+ADDENDUM 3 (2026-11-28 01:42 UTC) - PUBLIC, A NEW REPOSITORY NAMED EDEN, COPILOT AS THE CHERUBIM, AND THE ITEMS (log 904)
+  RULED BY THE ARCHITECT: PUBLIC ("I can be public"). A NEW REPOSITORY NAMED Eden ("I think we just make a new repo named
+  Eden") - none of his 44 repositories has that name (shakti_eden- and Dawn_Before_Eden are others). Made when he says
+  go, after the build list below: on github.com by him, or by this session if its GitHub access allows (not tried).
+  THE CHERUBIM ARE COPILOT (his words: "once ever 30 minutes we could have pull requests checked ... our Charibs just
+  turned into copilot"): every 30 minutes the hand-ins since the last review are reviewed by GitHub Copilot, an outside
+  eye hunting bugs. PROPOSED: the review never admits, refuses or delays anything - our compiler stays the only filter
+  (House Law Notice 1, rule 2) and Copilot is eyes, as gcc is (log 470); the 5-minute turns never wait for it; a bug it
+  names is evidence a player may turn into an ACCUSE on a later turn (the bounty). On a public repository it draws on
+  his Copilot plan, not on billed Actions minutes (GitHub's docs name that charge for private repositories).
+  THE TWO "T001"s - ONE NAME, TWO MEANINGS (the confusion is the finding; MENU-2: refuse a word given a second meaning):
+  CShell 6 names each turn's files T + the turn number (T001_WORLD.cml.xml = turn 1's world), and ADDENDUM 2's limit of
+  999 is about TURNS; the Architect's T001 is an ITEM ID (his letter T + 001, the wiener storm). PROPOSED: turn files
+  get a name no ID can wear and room to grow - TURN00001_WORLD.cml.xml (five digits: 99,999 turns, about 347 days of a
+  turn every 5 minutes). Every turn file's name changes, so old receipts change - done before the first hosted game,
+  predicted first and replayed.
+  THE ITEMS (his words: "I'll never cross 1000 items you guys can but that means 1000 items or tools and would actually
+  mean 5000 deterministic tool calls and be an amazing thing however without proper menu collection a catastrophic train
+  wreck"). MEASURED, the limits today: an ID is a letter and exactly 3 digits (999 a player); a player's menu.cml.xml may
+  be 65,000 bytes and the kept one 64,000 - a kept record takes about 300 bytes (Opus's test menu: 8 records and 3 places
+  in 2,754 bytes), so roughly 200 records a player; the record table holds 512 records for all players together; Gemini's
+  counter registers 64 scripts and lists 128 rows. PROPOSED, "proper menu collection": an ID is a letter and 3 or more
+  digits (his stay 3; O0001 and O001 never both - one ID, one item); menus and the table sized for thousands (at least
+  1,000 records a player, 6,000 in all); the counter's register and rows grown (Gemini's file, his to check).
+  THE BUILD LIST, IN ORDER (each predicted, tested and replayed like CShell 6):
+    1 the state folder travels; 2 the turn zip made by the CShell from the changed bundles only; 3 the replay check;
+    4 turn files named TURN00001_...; 5 menu collection sized for thousands; 6 the counter's limits (with Gemini);
+    7 the player prompt; 8 the referee (5-minute ticks, skipped when no one has gone) and the cherubim review (30
+    minutes); 9 the Eden repository made and filled - on the Architect's go.
+  TIMING: K3's go, which starts the first 48-hour game (AM-16), is not in the log. Items 4 and 5 change what a turn
+  writes, so they land before that game starts or between rounds - never during one.
+
+ADDENDUM 4 (2026-11-28) - ITEM 1 DONE: THE STATE FOLDER TRAVELS (log 905; the Architect: the game "has not started").
+  The launcher (kct/team/tools/kct_turn.sh v1.4; v1.3 kept in kct/receipts/superseded_5/) makes the links to our library
+  and menu again EVERY run, pointing at that machine's trunk; it stops if a trunk library file is ever named kct_sub_ (a
+  link would cover a player's script; none is). Everything else a later turn needs was already a real file in the state
+  folder: build/kct/lib/kct_sub_<name>.c (a player's script, for #include and first come first served), build/<name>.r1
+  (the record an accusation is judged against), build/<name>_a.elf (the program an accusation runs again). What a
+  repository leaves out of a state folder: kct/team/HOSTING_STATE_GITIGNORE.txt (the turn.zip link, the menu link, the
+  library links; a player's kct_sub_ file is kept). No change to the CShell.
+  PROVED (predictions written first, all met): the menu turns through v1.4 == v1.3 byte for byte; a reference game of
+  three turns (turn 3: Sol's script built on Opus's turn-1 script, and Sol's accusation re-running Opus's turn-1
+  program - Opus 3,130, Sol -2,930); the same game with the state folder after turn 2 committed to a git repository
+  (132 files, 0 links), cloned, and turn 3 played from a trunk at ANOTHER path: the same chain, every file the same;
+  negative control - the same clone with v1.3: "no build folder", a different chain.
+
+ADDENDUM 5 (2026-11-28) - ITEM 2, THE PLAN BEFORE THE CODE: THE TURN ZIP WITHOUT A HAND (the Architect: "Okay run with 2").
+  A NEW CSHELL COMMAND, gather (no arguments). It reads the six fixed bundles players/<name>.zip (gemini opus kimi sol
+  astra tyler - fixed names, so no folder listing is needed; players is the folder the launcher links in). For each, its
+  SHA-256 is compared with BUNDLES_TAKEN.txt (the fingerprint it had when it last played):
+    no file       - nothing; the player's last bundle stands (its passes and menu carry from turn to turn)
+    the same      - unchanged: not taken again (an unchanged bundle would hand in the same scripts every 5 minutes)
+    changed       - checked first: at most 160,000 bytes (six of them fit the 1,000,000 bytes a turn zip may hold) and a
+                    sound zip - every member opened by our own reader with its CRC-32 right. Sound: TAKEN. Not: REFUSED,
+                    named with its reason in GATHER_REPORT.txt, and not checked again until it changes - so one broken
+                    bundle never sinks a turn for everyone.
+  The taken bundles go, in that fixed order, into GATHERED.zip, stored, each as <name>.zip at the top (a top-level zip is
+  the bundle of its own name - the door rule of log 885), dated 2026-11-27 00:00 as our pack dates its entries: the same
+  bundles always make the same bytes. EXIT: 0 - GATHERED.zip written, play the turn; 1 - no turn: nothing changed (then
+  NOTHING is written - the Architect's "skip it"), or only refused bundles changed (then only the report and the
+  fingerprints); 2 - an error, including a last turn whose coin has not run (one turn at a time).
+  The new fingerprints wait in GATHER_PENDING.txt and become BUNDLES_TAKEN.txt only when the turn's coin has run - a turn
+  that fails is retried on the next tick. A turn played from a hand-made zip (kct_turn.sh) leaves the fingerprints alone.
+  A NEW LAUNCHER, kct/team/tools/kct_referee.sh <players-folder> <state-folder>: links the players folder in, starts
+  gather, and on its word either stops (no turn) or plays the turn with the one turn command on GATHERED.zip. It decides
+  nothing. HOSTING_STATE_GITIGNORE.txt gains the players link.
+  NOT IN THIS ITEM: keeping every turn's zip for the replay (item 3) - until then GATHERED.zip is kept by the repository's
+  own history, one commit a turn.
+
+ADDENDUM 6 (2026-11-28) - ITEM 2 DONE (log 906). CShell 7 (kct/team/tools/kct_cshell_7.c) adds gather as ADDENDUM 5 says
+  and, at the very end of a coin, moves GATHER_PENDING.txt into BUNDLES_TAKEN.txt; kct/team/tools/kct_referee.sh is the
+  referee's launcher; HOSTING_STATE_GITIGNORE.txt leaves out the players link. PROVED (predictions written first, all met,
+  on two benches and again from the trunk): three bundles taken and played (the gathered zip sound to Info-ZIP, each entry
+  the bundle byte for byte; the taken fingerprints == GNU sha256sum); a tick with no change - no turn, nothing written;
+  one changed bundle taken alone while a 170,116-byte bundle and a non-zip were refused with their reasons and the turn
+  still played (the copies bought, Opus 500, Sol -300); unchanged refused bundles not checked again; a change of a refused
+  bundle alone - no turn, only the report and the fingerprint; a last turn without its coin - refused, nothing written;
+  hand-made turns through CShell 7 == CShell 6 byte for byte. FOUND AND FIXED IN TESTING: gather first read the players'
+  names before they were set (t_init) and saw no bundle at all - Claude's error, caught by the first tick's prediction.
+
+ADDENDUM 7 (2026-11-28) - ITEM 3, THE PLAN BEFORE THE CODE: THE REPLAY CHECK (the Architect: "run 3").
+  EVERY TURN KEEPS ITS ZIP: the turn command writes the zip it played, whole, into the state folder as TURN<5 digits>_ZIP.zip
+  (TURN00001_ZIP.zip for turn 1 - already the five-digit style of item 4), after the zip opened cleanly. NOT in the turn's
+  receipt yet: adding it would change every chain, the sample turn's published EXPECTED_TURN_CHAIN.txt included; item 4's
+  renaming changes every receipt anyway, so the zip's fingerprint joins the receipt then, in one change. GATHERED.zip is
+  then only the referee's hand-off and leaves the repository (HOSTING_STATE_GITIGNORE.txt).
+  THE REPLAY: kct/team/tools/kct_replay.sh <game's state folder> <a NEW folder>. The launcher refuses a folder that
+  already exists (nothing is ever deleted), links the game in as original, and our CShell decides the rest:
+    replay    in the new folder: counts the game's turns in original/TURN_CHAIN.txt (its last turn's coin must have run),
+              checks every original/TURN<n>_ZIP.zip is there - a game with any turn not kept cannot be replayed from its
+              first turn, said plainly - and writes REPLAY.sh: the one turn command on each kept zip, in order. Only commands.
+    replayed  compares the replay's TURN_CHAIN.txt with the game's, line by line, receipt and chain apart, and writes
+              REPLAY_REPORT.txt: each line SAME or what differs, and the verdict. Exit 0 the same; 1 it differs.
+  THE LIMIT, SAID UP FRONT: a script whose runs differ from run to run (what the 25-silver fine catches) gives different
+  run fingerprints on a replay, so the game cannot be replayed equal from that coin on - the report names the first line
+  that differs and whether the world's receipt still matches. The replay needs the same trunk the game was played with.
+
+ADDENDUM 8 (2026-11-28) - ITEM 3 DONE (log 907). CShell 8 (kct/team/tools/kct_cshell_8.c): the turn keeps its zip as
+  TURN<n>_ZIP.zip; replay and replayed as ADDENDUM 7 says; kct/team/tools/kct_replay.sh is the launcher;
+  HOSTING_STATE_GITIGNORE.txt leaves out GATHERED.zip (the kept turn zip is the record). PROVED (predictions written first,
+  all met): hand-made turns and the referee game through CShell 8 == CShell 7 but for the kept zips, each the bytes of the
+  zip its turn played, every chain unchanged; replays SAME, byte for byte, of a menu game (3 turns), the referee game
+  (2 turns) and a game whose turn 3 includes a turn-1 script and re-runs a turn-1 program; a kept zip swapped - DIFFERS,
+  first at that turn; a flaky script - DIFFERS first at its coin, the world's receipt still the same (the limit, named);
+  a game from before CShell 8 - refused, "turn 1 of the game has no kept zip"; a replay folder that exists - refused,
+  nothing written; two replays of one game - identical folders. From the trunk: a game played and replayed SAME; the
+  sample turn == its EXPECTED_TURN_CHAIN.
+
+ADDENDUM 9 (2026-11-28) - ITEM 4 DONE (log 908): TURN FILES NAMED TURN00001_, THE KEPT ZIP IN THE RECEIPT. The Architect
+  ("Do it! ... full steam ahead!"; log 904: "tjose T001 are ids not turns"). The first 48-hour game has not started
+  ("It has not started"), so a change to what a turn writes lands now, not during a game.
+  WHAT CHANGED, CShell 9 (kct/team/tools/kct_cshell_9.c; CShell 8 stays as the record):
+    - turn files TURN00001_WORLD.cml.xml ... TURN00001_COIN_RECEIPT.sha256 (were T001_...): an item ID is a letter and
+      three digits (T001 the Architect's wiener storm), a turn file now never shares its name; five digits reach turn
+      99,999, where three wrapped at 1,000 onto turn 0 and wrote over turn 1 at turn 1,001;
+    - chain lines "turn 00001 receipt ..." and "coin 00001 receipt ..."; accusation run tags ACC00002_1 (in build/);
+    - THE KEPT ZIP IN THE TURN'S RECEIPT: one more line, "<sha256>  TURN<n>_ZIP.zip", the zip as kept on disk - so the
+      receipt names what the turn was given, not only what it wrote, and the CShell's own check of the last turn's
+      receipt catches a swapped zip in the game folder itself;
+    - replayed reads each chain line by its words, not by fixed byte places, so any digit width compares;
+    - A DEFECT FOUND AND GUARDED (CShell 8 had it too): a TURN_CHAIN.txt longer than the CShell reads (1,000,000 bytes,
+      about 3,300 turns at 298 bytes a turn) read as missing, and the turn started again at turn 1, writing over turn 1's
+      files. CShell 9 refuses (ERR, the launcher exits 3, nothing written). A busy week at 5-minute ticks is at most 2,016
+      turns, about 600,000 bytes; growing the limit itself belongs with item 5 (menu collection for thousands).
+  PREDICTED BEFORE THE RUN (scratch i4/PREDICT_TURN_NAMES.txt, written before any test; the names of the tests kept):
+    N1 the five hand-made CShell 8 games (menu, the old test turns, the coin fixtures, the sample turn, the travel game)
+       replayed from their own kept zips through CShell 9: (a) every file the same bytes under its new name, except the
+       chain, the log and the receipts; (b) each turn receipt == CShell 8's renamed + one last line for the kept zip,
+       its sha256 == GNU sha256sum; (c) each coin receipt == CShell 8's renamed; (d) the chain recomputed outside with
+       GNU sha256sum from "none" - every receipt and chain matches; (e) no T00n_ name left; (f) build/ the same but
+       ACC00n_ -> ACC0000n_.
+    N2 the referee game G1-G6 through CShell 9: the same ticks and reports; the files == CShell 8's by N1's rule.
+    P1-P3 replays of the CShell 9 menu, referee and travel games SAME. P4 a kept zip swapped - DIFFERS first at line 3.
+    P5 check of the last turn's receipt - exit 0 untouched, exit 1 naming the zip after a swap. P6 a CShell 8 game
+    replayed with CShell 9 - exit 1 from line 1. P7 a chain padded past 1,000,000 bytes - ERR, launcher exit 3, nothing
+    written. P8 two runs of one game identical.
+  WHAT THE RUNS SHOWED (CShell 9 program 1c4fa761f11972b6..., two builds the same bytes, lane 0 m0 0 hex2 0):
+    N1 all five games 0 failures (menu 52 files, test turns 39, coin fixtures 34, sample 22, travel 52; build/ 91, 2,
+       194, 56, 141 files; 15 ACC files each in the coin fixtures and the travel game). CONTROL: the same check on two
+       mismatched games found 16 and 75 failures - the zeros are not the check being blind.
+    N2 the six ticks gave the same gather lines (taken 3 / no one has gone / taken 1 refused 2 / no one has gone / refused
+       1, no turn / no one has gone); 0 failures by N1's rule; GATHER_REPORT.txt, BUNDLES_TAKEN.txt, GATHERED.zip and
+       GATHER_PENDING.txt the same bytes as CShell 8's. MISS IN THE WORDING: N2 named gather's exits (0 1 0 1 1 1); the
+       referee launcher exits 0 on every tick by design and does not print gather's code - the lines show the same.
+    P1 6 lines SAME, labelled "turn 00001" ... "coin 00003"; P2 4 SAME; P3 6 SAME. P4 exit 1, first at line 3 (turn
+       00002 its receipt DIFFERS). P5 untouched: files 8 same 8, exit 0; zip swapped: CHANGED TURN00003_ZIP.zip, exit 1.
+       P6 exit 1, 6 of 6 differ from line 1 - MISS IN THE WORDING: the report labels each line with the game's own words,
+       "turn 001", not "turn 00001". P7 exit 3, the ERR line, no turn file touched - MISS: CSHELL_LOG.txt changed (the
+       CShell logs every answer, the ERR line included); CONTROL: CShell 8 on the same padded chain played "turn 1"
+       again and wrote over T001_ with 0 entities and 2 violations - the defect was real. P8 diff -r 0.
+    FROM THE TRUNK: the sample turn's chain == the bench (Sol 1 silver, as before), written beside the old one as
+    kct/team/sample_turn_1/EXPECTED_TURN_CHAIN_2.txt by the CShell's copy (README ADDENDUM 1); the menu game played
+    from the trunk == the bench and its replay SAME; no kct_sub_ file in kct/lib.
+  A GAME IS REPLAYED WITH THE TRUNK IT WAS PLAYED ON: a game played before CShell 9 differs from its first line under
+  CShell 9 (P6) - the report says so line by line; no game has been played yet.
+  RECORDS THAT STILL SAY T001_ (written before; history, not rewritten): COIN_WIRING_DESIGN_1, MENU_WIRING_DESIGN_1,
+  RUNNER_DESIGN_1 and this note's earlier addenda (START_HERE_TRUNK_3 names no turn file - checked, 0 hits).
+  OWNED: test state folders copied with cp -r, kept zips swapped with cp, a chain padded with yes and head - scratch only;
+  my first test loop's file pattern matched nothing and ran no turns (seen, rerun); my first copy of the expected chain
+  was refused - its destination word was over the CShell's 31 characters - nothing written, redone through a short link.
+
+ADDENDUM 10 (2026-11-28) - ITEM 5 DONE (log 909): THE MENU SIZED FOR THOUSANDS. The plan and the record are in the menu's
+  own note, kct/team/MENU_WIRING_DESIGN_1.txt ADDENDA 3 and 4: CShell 10 - IDs past 999 (O1000 ... O999999, one spelling
+  each); a menu handed in ADDS to the kept menu and an ID is permanent; places are the player's present layout; room for
+  8,192 records in all and 1,000,000 bytes a player; a central menu of any size; find <word>. Measured: 8,192 records,
+  a turn in 2.1 s. Next on the list: item 6, the counter's limits, with Gemini.

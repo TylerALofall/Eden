@@ -1,0 +1,38 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 3 HEX2-GEN2 (A-34) | hash anchor for binary (R4)
+binary:        layer3_hex2_gen2/hex2_gen2
+sha256:        55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0
+size:          1062 bytes (measured with wc; the same code size as gen1)
+stamp:         none given by the cutter - a new generation of the stamped Layer 3
+               (A-25, A-34); its stamp is the second lineage's call
+source:        layer3_hex2_gen2/hex2_gen2.hex1 sha256 38254e89a14a32799cad945c7f3c9bfd4573e2fc78e4bf8dd1a3d80dfdeb80bf
+oracle:        layer3_hex2_gen2/hex2_gen2_oracle.s sha256 3397ebc3c90c26a596c0d1b13fce7d3a65a9475378029adc907756f461ae55f4
+what it is:    hex2 with 16384-entry tables (gen1: 1024). Same language, same
+               exit codes, same 1 MiB output limit. For the upper chain only:
+               the root (cc0.m0 -> m0 -> hex2-gen1) keeps gen1 forever (A-34).
+how it was made: hex2.hex1 copied; 9 four-byte constants changed and their
+               comments (diffs in the record): data size 0x121000 -> 0x301000;
+               reference table 0x611000 -> 0x701000 (2 sites); output buffer
+               0x621000 -> 0x801000 (4 sites); limits 1024 -> 16384 (2 sites).
+               No instruction changed length, so no jump moved. The GNU twin
+               was changed at the same 9 sites.
+receipts (VERIFY_hex2_gen2.txt: "VERDICT checks=62 failed=0"):
+  1. built by hex1, by hex2-gen1 and by itself: identical. GNU oracle: 0
+     relocations, byte-identical (oracle.bin sha256 = the binary's).
+  2. exactly 9 bytes differ from gen1, as predicted (cmp -l in the record).
+  3. behavior: on every hex2 input of the project - loop test, hex2 and gen2
+     sources, catm, m0, M0's macro test, cc0, m2, and t1-t35 compiled by m2
+     - gen2 gives gen1's exit code and gen1's bytes (43 of 43); 7 bad inputs
+     give gen1's error codes (1 2 5 6 7 10 11) with nothing written.
+  4. limits: 16384 labels exit 0, 16385 exit 8; 16384 forward references
+     exit 0 (65536 bytes), 16385 exit 9. gen1 stops at 1024 (exit 8).
+  5. syscall audit (oracle/hex2_gen2_disasm.txt sha256 97617c19...b6ae):
+     3 sites, raw 0f 05 count 3, the same as gen1: 0x1a7 write (eax 1),
+     0x20a exit (eax 60), 0x2d8 read (xor eax,eax at 0x2ca). Data values
+     beside them, not syscall numbers: 0x600020 (input byte address), edx 1
+     (count), edi 0xb (exit code 11). Whitelist {0,1,60} (A-14) holds.
+A-41 grace: the record's header declares every host tool and its purpose;
+  oracle and disassembly outputs are hashed here and in the log.
+STAMP (second lineage, 2026-11-18 15:38 PT = 23:38 UTC): HEX2-GEN2 | VERIFIED |
+  55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0 - the
+  second generation of Layer 3, serving the upper chain; generations stamp
+  (A-34), steps do not (A-26). The root keeps gen1 forever.

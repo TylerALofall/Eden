@@ -1,0 +1,11 @@
+/*
+ATOM        kct_popcount_u64
+WORD        INTERNAL
+MEANING     Counts 1-bits in 64-bit unsigned integer via Kernighan loop; NOT a C99 function (C23 stdbit stdc_count_ones_ul)
+INPUTS      x: unsigned long - 64-bit unsigned integer
+OUTPUT      unsigned long - number of set bits (0..64)
+ERRORS      none
+SYSCALLS    none
+DETERMINISM pure - output depends only on x
+ORACLE      (unsigned long)__builtin_popcountl(x) / CPU POPCNT under gcc -std=c99
+*/

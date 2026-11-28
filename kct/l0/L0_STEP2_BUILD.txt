@@ -1,0 +1,79 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | L0 step two, the build: every fault says PANIC on COM1 - an IDT, a TSS with its own fault stack (IST1), kct_front2; design and predictions, written and logged before any code
+Written 2026-11-20 00:34 UTC by a Claude session in the cutter's seat, under the Architect's
+delegation; step 6 of kct/L0_DESIGN_NOTE_1.txt section 10, with ADDENDA 1-2.
+Step one stays as shipped (kct/l0/kct_front, its 23 checks); step two is a
+new cartridge, kct/l0/kct_front2.c.
+
+WHAT CHANGES FROM STEP ONE (everything else byte for byte the same)
+  PT_LOAD 3 memsz 0xD000 -> 0xE000: 0x50D000-0x50DFFF is the fault stack
+  (IST1 = 0x50E000, its top). In the slot page: the IDT at 0x50C100 (32
+  gates x 16 bytes), the TSS at 0x50C400 (104 bytes); the EAX/EBX slot at
+  0x50C000 is untouched. The 32-bit stub is unchanged in its instructions.
+  kf_long, after the stack is set and before call fn_main: zero
+  0x50C100-0x50C4FF; TSS.IST1 = 0x50E000; TSS I/O map base = 0x68; build
+  32 interrupt gates from a table of 32 handler addresses (offset, selector
+  0x08, IST 1, type 0x8E); lidt (limit 0x1FF, base 0x50C100); ltr 0x18.
+  The GDT gains a 64-bit TSS descriptor (selector 0x18, base 0x50C400,
+  limit 0x67, type 0x89); its limit becomes 39.
+  32 stubs: mov al, vector; jmp kf_panic. kf_panic prints "PANIC ", the
+  vector as two lowercase hex digits, CR, LF on COM1 (polling bit 5 of
+  0x3FD), then cli; hlt forever. Every gate uses IST1, so a fault that
+  comes from an overflowed stack still runs on a good one.
+  The front: 1216 bytes (code size = m2's - 298 + 1216); section header
+  at 0x480 (e_shoff 1152). Every new instruction byte judged by GNU as + ld
+  at the same addresses (kct/l0/tests/front2_oracle.S), as in step one.
+
+PROGRAMS
+  hello_bm.c and guard_bm.c unchanged; new kct/l0/panic_bm.c: sets up
+  COM1, says "divide test" CR LF, divides by zero (a #DE, vector 0).
+
+PREDICTIONS
+  Q1 kct_front2 builds by m2 0/0/0 and by gcc + shim (0 warnings); both
+     give the same output on the three programs; it refuses a changed
+     front (5) and a call to sys_write (8), as kct_front does.
+  Q2 The three images: code p_filesz == file length (m2's size - 298 +
+     1216); entry 0x400100; PT_LOAD 3 memsz 0xE000; one section header at
+     1152; verify_boot_contract v3 PASS; 0 raw 0f 05.
+  Q3 The front's bytes 0x100-0x4BF == GNU as + ld's, call fn_main's
+     target masked.
+  Q4 hello_bm: COM1 exactly "welcome to Eden" CR LF; QEMU alive at the
+     timeout (124); no exception in the log.
+  Q5 guard_bm: COM1 exactly "guard test" CR LF "PANIC 0e" CR LF; QEMU
+     alive at the timeout (124 - halted by the handler, no triple fault);
+     the log: v=0e with CR2 in the guard page, and no "Triple fault".
+  Q6 panic_bm: COM1 exactly "divide test" CR LF "PANIC 00" CR LF; QEMU
+     alive at the timeout; the log's first exception v=00.
+  Q7 kct_bytes clean, no # line, in kct_front2.c and panic_bm.c.
+
+RESULTS (2026-11-20 00:41 UTC; the 46 lines above are as logged before any code)
+  EVERY FAULT NOW SPEAKS. Under GRUB 2.12 + QEMU 8.2.2:
+    hello_bm  "welcome to Eden" CR LF; alive and halted; 0 exceptions.
+    guard_bm  "guard test" CR LF "PANIC 0e" CR LF; alive and halted - the
+              page fault (error 2, CR2 0x500FF8, SP 0x501000: the stack
+              spent) ran on the fault stack and printed instead of the
+              step-one triple fault; 0 triple faults.
+    panic_bm  "divide test" CR LF "PANIC 00" CR LF; alive and halted; the
+              divide error (vector 0); 0 triple faults.
+  Before writing our hex, the oracle (kct/l0/tests/front2_oracle.S) put
+  every label at its planned address (15 checked) and came to 960 bytes,
+  as planned.
+  WHAT WENT WRONG FIRST: my first Q3 mask sat at 0x254 - I placed the call
+  at 0x253; it is at 0x250 (0x1D6 + 122). Unmasked, exactly 2 bytes
+  differed (0x251-0x252), both inside the call's target. The same kind of
+  slip as step one; the checks file now names 0x251-0x254 and first checks
+  that 0x250 holds e8.
+  Q1 PASS  kct_front2 by m2 0/0/0 (11604 bytes, sha256
+           9c29e093b31a1ce00929ba3c4a844b738ef2cd6e8906db7d730751047bb1ae34); by gcc + shim, 0 warnings; the same
+           output on the three programs; refuses a changed front (5) and
+           sys_write (8). The M2.c template is kct_front's, unchanged.
+  Q2 PASS  p_filesz == file length == m2's size - 298 + 1216 (hello 1880,
+           guard 2049, panic 1971); entry 0x400100; the section header at
+           1152; PT_LOAD 3 memsz 0xE000; verify_boot_contract v3 PASS; 0
+           raw 0f 05.
+  Q3 PASS  all 960 front bytes 0x100-0x4BF == GNU as + ld (call target
+           masked); each call lands on its program's main.
+  Q4 Q5 Q6 PASS  as above.
+  Q7 PASS  kct_bytes clean; no # line.
+  Checks: kct/l0/L0_STEP2_CHECKS.sh - VERDICT checks=18 failed=0 (the log
+  chain checked with the KCT-built kct_fnvchain).
+  Shipped: kct/l0/kct_front2, kct/l0/step2/{hello_bm,guard_bm,panic_bm}.elf.

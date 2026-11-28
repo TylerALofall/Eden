@@ -1,0 +1,2097 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.2a | verification record, captured by bash xtrace (lines starting + are the commands run)
+# captured 2026-11-18 07:29:49 UTC; gcc/clang/shim/awk/seq/objdump/od are test equipment, never lineage
+++ cd /home/user/hypervision
+++ head -1 layer6_m2/M2.c
+/* NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.2a | M2.c: the real compiler, written in C0 (A-20, A-33). v0 reproduces cc0's output byte for byte (A-32). */
+++ cmp layer6_m2/M2.c layer6_m2/M2.c.txt
+++ echo 'M2.c twin identical exit=0'
+M2.c twin identical exit=0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ cmp - layer6_m2/cc0
+++ echo 'cc0 rebuilt identically by m0 + hex2 exit=0'
+cc0 rebuilt identically by m0 + hex2 exit=0
+++ echo '== 1. build m2a = cc0(M2.c) | m0 | hex2 =='
+== 1. build m2a = cc0(M2.c) | m0 | hex2 ==
+++ ./layer6_m2/cc0
+++ echo 'cc0(M2.c) exit=0'
+cc0(M2.c) exit=0
+++ wc -c
+134746
+++ grep -c '^:' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a.m0
+563
+++ awk '/^DEFINE/{next} /^:/{d[substr($1,2)]=1; next} {for(i=1;i<=NF;i++){c=substr($i,1,1); if(c=="@"||c=="$"||c=="&"){n=substr($i,2); if(!(n in d)) f++}}} END{print "forward references: " f+0}' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a.m0
+forward references: 479
+++ ./layer5_m0/m0
+++ echo 'm0 exit=0'
+m0 exit=0
+++ ./layer3_hex2/hex2
+++ echo 'hex2 exit=0'
+hex2 exit=0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ wc -c
+36773
+++ grep -m2 '^%00' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a.m0
+%0000036773 %0
+%0000036773 %0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a layer6_m2/m2
+++ echo 'rebuilt m2a == stored layer6_m2/m2 exit=0'
+rebuilt m2a == stored layer6_m2/m2 exit=0
+++ echo '== 2. A-32: cc0(X) == m2a(X) byte for byte, t1-t30 and M2.c =='
+== 2. A-32: cc0(X) == m2a(X) byte for byte, t1-t30 and M2.c ==
++++ seq 1 30
+++ for n in $(seq 1 30) M2
+++ '[' 1 = M2 ']'
+++ f=layer6_m2/tests/c/t1.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_1.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t1.c cc0=0 m2a=0 bytes=2790 identical exit=0'
+layer6_m2/tests/c/t1.c cc0=0 m2a=0 bytes=2790 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 2 = M2 ']'
+++ f=layer6_m2/tests/c/t2.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_2.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t2.c cc0=0 m2a=0 bytes=2789 identical exit=0'
+layer6_m2/tests/c/t2.c cc0=0 m2a=0 bytes=2789 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 3 = M2 ']'
+++ f=layer6_m2/tests/c/t3.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_3.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t3.c cc0=0 m2a=0 bytes=2789 identical exit=0'
+layer6_m2/tests/c/t3.c cc0=0 m2a=0 bytes=2789 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 4 = M2 ']'
+++ f=layer6_m2/tests/c/t4.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_4.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t4.c cc0=0 m2a=0 bytes=2791 identical exit=0'
+layer6_m2/tests/c/t4.c cc0=0 m2a=0 bytes=2791 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 5 = M2 ']'
+++ f=layer6_m2/tests/c/t5.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_5.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t5.c cc0=0 m2a=0 bytes=2798 identical exit=0'
+layer6_m2/tests/c/t5.c cc0=0 m2a=0 bytes=2798 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 6 = M2 ']'
+++ f=layer6_m2/tests/c/t6.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_6.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t6.c cc0=0 m2a=0 bytes=3408 identical exit=0'
+layer6_m2/tests/c/t6.c cc0=0 m2a=0 bytes=3408 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 7 = M2 ']'
+++ f=layer6_m2/tests/c/t7.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_7.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t7.c cc0=0 m2a=0 bytes=4293 identical exit=0'
+layer6_m2/tests/c/t7.c cc0=0 m2a=0 bytes=4293 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 8 = M2 ']'
+++ f=layer6_m2/tests/c/t8.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_8.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t8.c cc0=0 m2a=0 bytes=3089 identical exit=0'
+layer6_m2/tests/c/t8.c cc0=0 m2a=0 bytes=3089 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 9 = M2 ']'
+++ f=layer6_m2/tests/c/t9.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_9.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t9.c cc0=0 m2a=0 bytes=3368 identical exit=0'
+layer6_m2/tests/c/t9.c cc0=0 m2a=0 bytes=3368 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 10 = M2 ']'
+++ f=layer6_m2/tests/c/t10.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_10.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t10.c cc0=0 m2a=0 bytes=3210 identical exit=0'
+layer6_m2/tests/c/t10.c cc0=0 m2a=0 bytes=3210 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 11 = M2 ']'
+++ f=layer6_m2/tests/c/t11.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_11.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t11.c cc0=0 m2a=0 bytes=3515 identical exit=0'
+layer6_m2/tests/c/t11.c cc0=0 m2a=0 bytes=3515 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 12 = M2 ']'
+++ f=layer6_m2/tests/c/t12.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_12.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t12.c cc0=0 m2a=0 bytes=3459 identical exit=0'
+layer6_m2/tests/c/t12.c cc0=0 m2a=0 bytes=3459 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 13 = M2 ']'
+++ f=layer6_m2/tests/c/t13.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_13.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t13.c cc0=0 m2a=0 bytes=3351 identical exit=0'
+layer6_m2/tests/c/t13.c cc0=0 m2a=0 bytes=3351 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 14 = M2 ']'
+++ f=layer6_m2/tests/c/t14.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_14.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t14.c cc0=0 m2a=0 bytes=4205 identical exit=0'
+layer6_m2/tests/c/t14.c cc0=0 m2a=0 bytes=4205 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 15 = M2 ']'
+++ f=layer6_m2/tests/c/t15.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_15.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t15.c cc0=0 m2a=0 bytes=3751 identical exit=0'
+layer6_m2/tests/c/t15.c cc0=0 m2a=0 bytes=3751 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 16 = M2 ']'
+++ f=layer6_m2/tests/c/t16.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_16.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t16.c cc0=0 m2a=0 bytes=3584 identical exit=0'
+layer6_m2/tests/c/t16.c cc0=0 m2a=0 bytes=3584 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 17 = M2 ']'
+++ f=layer6_m2/tests/c/t17.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_17.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t17.c cc0=0 m2a=0 bytes=3431 identical exit=0'
+layer6_m2/tests/c/t17.c cc0=0 m2a=0 bytes=3431 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 18 = M2 ']'
+++ f=layer6_m2/tests/c/t18.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_18.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t18.c cc0=0 m2a=0 bytes=3501 identical exit=0'
+layer6_m2/tests/c/t18.c cc0=0 m2a=0 bytes=3501 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 19 = M2 ']'
+++ f=layer6_m2/tests/c/t19.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_19.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t19.c cc0=0 m2a=0 bytes=2964 identical exit=0'
+layer6_m2/tests/c/t19.c cc0=0 m2a=0 bytes=2964 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 20 = M2 ']'
+++ f=layer6_m2/tests/c/t20.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_20.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t20.c cc0=0 m2a=0 bytes=3902 identical exit=0'
+layer6_m2/tests/c/t20.c cc0=0 m2a=0 bytes=3902 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 21 = M2 ']'
+++ f=layer6_m2/tests/c/t21.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_21.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t21.c cc0=0 m2a=0 bytes=4146 identical exit=0'
+layer6_m2/tests/c/t21.c cc0=0 m2a=0 bytes=4146 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 22 = M2 ']'
+++ f=layer6_m2/tests/c/t22.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_22.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t22.c cc0=0 m2a=0 bytes=4523 identical exit=0'
+layer6_m2/tests/c/t22.c cc0=0 m2a=0 bytes=4523 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 23 = M2 ']'
+++ f=layer6_m2/tests/c/t23.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_23.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t23.c cc0=0 m2a=0 bytes=4062 identical exit=0'
+layer6_m2/tests/c/t23.c cc0=0 m2a=0 bytes=4062 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 24 = M2 ']'
+++ f=layer6_m2/tests/c/t24.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_24.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t24.c cc0=0 m2a=0 bytes=4810 identical exit=0'
+layer6_m2/tests/c/t24.c cc0=0 m2a=0 bytes=4810 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 25 = M2 ']'
+++ f=layer6_m2/tests/c/t25.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_25.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t25.c cc0=0 m2a=0 bytes=3615 identical exit=0'
+layer6_m2/tests/c/t25.c cc0=0 m2a=0 bytes=3615 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 26 = M2 ']'
+++ f=layer6_m2/tests/c/t26.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_26.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t26.c cc0=0 m2a=0 bytes=3719 identical exit=0'
+layer6_m2/tests/c/t26.c cc0=0 m2a=0 bytes=3719 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 27 = M2 ']'
+++ f=layer6_m2/tests/c/t27.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_27.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t27.c cc0=0 m2a=0 bytes=8212 identical exit=0'
+layer6_m2/tests/c/t27.c cc0=0 m2a=0 bytes=8212 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 28 = M2 ']'
+++ f=layer6_m2/tests/c/t28.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_28.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t28.c cc0=0 m2a=0 bytes=5868 identical exit=0'
+layer6_m2/tests/c/t28.c cc0=0 m2a=0 bytes=5868 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 29 = M2 ']'
+++ f=layer6_m2/tests/c/t29.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_29.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t29.c cc0=0 m2a=0 bytes=3391 identical exit=0'
+layer6_m2/tests/c/t29.c cc0=0 m2a=0 bytes=3391 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' 30 = M2 ']'
+++ f=layer6_m2/tests/c/t30.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_30.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/tests/c/t30.c cc0=0 m2a=0 bytes=3204 identical exit=0'
+layer6_m2/tests/c/t30.c cc0=0 m2a=0 bytes=3204 identical exit=0
+++ for n in $(seq 1 30) M2
+++ '[' M2 = M2 ']'
+++ f=layer6_m2/M2.c
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_M2.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'layer6_m2/M2.c cc0=0 m2a=0 bytes=134746 identical exit=0'
+layer6_m2/M2.c cc0=0 m2a=0 bytes=134746 identical exit=0
+++ echo '== 3. limits, accepted side: both compile, outputs identical =='
+== 3. limits, accepted side: both compile, outputs identical ==
+++ printf 'long abcdefghijklmnopqrstuvwxyzab; long main() { return abcdefghijklmnopqrstuvwxyzab; }'
+++ printf 'long main() { return 7; }'
+++ head -c 1048550 /dev/zero
+++ tr '\0' ' '
+++ printf 'long main() {\n    long x;\n    x = 1;\n'
+++ yes 'x=x+x;'
+++ head -n 119816
+++ tr -d '\n'
+++ printf '11111111;11111111;11111111;11111111;111111111;'
+++ printf '\n    return 0;\n}\n'
+++ printf 'long main() {'
+++ seq -f ' long v%g;' 1 256
+++ tr -d '\n'
+++ printf ' return 0; }\n'
+++ printf 'long main() {'
+++ seq -f ' "s%g";' 1 1024
+++ tr -d '\n'
+++ printf ' return 0; }\n'
+++ seq -f 'long g%g;' 1 1024
+++ printf 'long main() { return 0; }\n'
+++ wc -c /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok9.c
+1048575 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok9.c
+++ for t in ok5 ok9 ok10 ok24 ok27 ok28
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok5.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'ok5 cc0=0 m2a=0 bytes=2803 identical exit=0'
+ok5 cc0=0 m2a=0 bytes=2803 identical exit=0
+++ for t in ok5 ok9 ok10 ok24 ok27 ok28
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok9.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'ok9 cc0=0 m2a=0 bytes=2789 identical exit=0'
+ok9 cc0=0 m2a=0 bytes=2789 identical exit=0
+++ for t in ok5 ok9 ok10 ok24 ok27 ok28
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok10.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'ok10 cc0=0 m2a=0 bytes=16777216 identical exit=0'
+ok10 cc0=0 m2a=0 bytes=16777216 identical exit=0
+++ for t in ok5 ok9 ok10 ok24 ok27 ok28
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok24.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'ok24 cc0=0 m2a=0 bytes=2789 identical exit=0'
+ok24 cc0=0 m2a=0 bytes=2789 identical exit=0
+++ for t in ok5 ok9 ok10 ok24 ok27 ok28
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok27.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'ok27 cc0=0 m2a=0 bytes=50502 identical exit=0'
+ok27 cc0=0 m2a=0 bytes=50502 identical exit=0
+++ for t in ok5 ok9 ok10 ok24 ok27 ok28
+++ ./layer6_m2/cc0
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok28.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.m0
+++ c=0
++++ wc -c
+++ echo 'ok28 cc0=0 m2a=0 bytes=2789 identical exit=0'
+ok28 cc0=0 m2a=0 bytes=2789 identical exit=0
+++ echo '== 4. errors: same exit code, empty stdout, same '\''error E at byte P'\'' =='
+== 4. errors: same exit code, empty stdout, same 'error E at byte P' ==
+++ printf 'long main() { return 1; } @'
+++ printf 'long Main() { return 1; }'
+++ printf 'long abcdefghijklmnopqrstuvwxyzabc; long main() { return 0; }'
+++ printf 'long main() { return 7; }'
+++ head -c 1048551 /dev/zero
+++ tr '\0' ' '
+++ printf 'long main() {\n    long x;\n    x = 1;\n'
+++ yes 'x=x+x;'
+++ head -n 119816
+++ tr -d '\n'
+++ printf '11111111;11111111;11111111;11111111;1111111111;'
+++ printf '\n    return 0;\n}\n'
+++ printf 'long main() { return 1 }'
+++ printf 'long main() { return 1; } /*'
+++ printf 'long main() { return 2147483648; }'
+++ printf 'long a[1048577]; long main() { return 0; }'
+++ printf 'long main() { return 1234567890123456789; }'
+++ printf 'long main() { long a; long a; return 0; }'
+++ printf 'long main() {'
+++ seq -f ' long v%g;' 1 257
+++ tr -d '\n'
+++ printf ' return 0; }\n'
+++ printf 'long main() { return b; }'
+++ printf 'long main() { return '\''ab'\''; }'
+++ printf 'long main() {'
+++ seq -f ' "s%g";' 1 1025
+++ tr -d '\n'
+++ printf ' return 0; }\n'
+++ seq -f 'long g%g;' 1 1025
+++ printf 'long main() { return 0; }\n'
+++ wc -c /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/e9.c
+1048576 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/e9.c
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=1
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 1 at byte 26
+m2: error 1 at byte 26
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e1 cc0 exit=1 m2a exit=1 stdout bytes=0/0 messages identical exit=0'
+e1 cc0 exit=1 m2a exit=1 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=5
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=5
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 5 at byte 5
+m2: error 5 at byte 5
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e5 cc0 exit=5 m2a exit=5 stdout bytes=0/0 messages identical exit=0'
+e5 cc0 exit=5 m2a exit=5 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=5
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=5
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 5 at byte 34
+m2: error 5 at byte 34
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e5b cc0 exit=5 m2a exit=5 stdout bytes=0/0 messages identical exit=0'
+e5b cc0 exit=5 m2a exit=5 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=9
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=9
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 9 at byte 0
+m2: error 9 at byte 0
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e9 cc0 exit=9 m2a exit=9 stdout bytes=0/0 messages identical exit=0'
+e9 cc0 exit=9 m2a exit=9 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=10
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=10
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 10 at byte 718997
+m2: error 10 at byte 718997
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e10 cc0 exit=10 m2a exit=10 stdout bytes=0/0 messages identical exit=0'
+e10 cc0 exit=10 m2a exit=10 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=20
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=20
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 20 at byte 24
+m2: error 20 at byte 24
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e20 cc0 exit=20 m2a exit=20 stdout bytes=0/0 messages identical exit=0'
+e20 cc0 exit=20 m2a exit=20 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=21
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=21
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 21 at byte 28
+m2: error 21 at byte 28
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e21 cc0 exit=21 m2a exit=21 stdout bytes=0/0 messages identical exit=0'
+e21 cc0 exit=21 m2a exit=21 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=22
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=22
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 22 at byte 31
+m2: error 22 at byte 31
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e22 cc0 exit=22 m2a exit=22 stdout bytes=0/0 messages identical exit=0'
+e22 cc0 exit=22 m2a exit=22 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=22
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=22
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 22 at byte 14
+m2: error 22 at byte 14
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e22b cc0 exit=22 m2a exit=22 stdout bytes=0/0 messages identical exit=0'
+e22b cc0 exit=22 m2a exit=22 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=22
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=22
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 22 at byte 40
+m2: error 22 at byte 40
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e22c cc0 exit=22 m2a exit=22 stdout bytes=0/0 messages identical exit=0'
+e22c cc0 exit=22 m2a exit=22 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=23
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=23
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 23 at byte 28
+m2: error 23 at byte 28
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e23 cc0 exit=23 m2a exit=23 stdout bytes=0/0 messages identical exit=0'
+e23 cc0 exit=23 m2a exit=23 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=24
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=24
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 24 at byte 2731
+m2: error 24 at byte 2731
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e24 cc0 exit=24 m2a exit=24 stdout bytes=0/0 messages identical exit=0'
+e24 cc0 exit=24 m2a exit=24 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=25
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=25
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 25 at byte 22
+m2: error 25 at byte 22
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e25 cc0 exit=25 m2a exit=25 stdout bytes=0/0 messages identical exit=0'
+e25 cc0 exit=25 m2a exit=25 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=26
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=26
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 26 at byte 23
+m2: error 26 at byte 23
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e26 cc0 exit=26 m2a exit=26 stdout bytes=0/0 messages identical exit=0'
+e26 cc0 exit=26 m2a exit=26 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=27
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=27
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 27 at byte 8124
+m2: error 27 at byte 8124
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e27 cc0 exit=27 m2a exit=27 stdout bytes=0/0 messages identical exit=0'
+e27 cc0 exit=27 m2a exit=27 stdout bytes=0/0 messages identical exit=0
+++ for t in e1 e5 e5b e9 e10 e20 e21 e22 e22b e22c e23 e24 e25 e26 e27 e28
+++ ./layer6_m2/cc0
+++ x=28
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=28
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 28 at byte 11197
+m2: error 28 at byte 11197
+++ sed 's/^cc0: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err
+++ sed 's/^m2: //' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.msg /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.msg
+++ z=0
++++ wc -c
++++ wc -c
+++ echo 'e28 cc0 exit=28 m2a exit=28 stdout bytes=0/0 messages identical exit=0'
+e28 cc0 exit=28 m2a exit=28 stdout bytes=0/0 messages identical exit=0
+++ ./layer6_m2/cc0
+++ x=3
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=3
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 3 at byte 0
+m2: error 3 at byte 0
++++ wc -c
++++ wc -c
+++ echo 'e3 (stdin closed) cc0 exit=3 m2a exit=3 stdout bytes=0/0'
+e3 (stdin closed) cc0 exit=3 m2a exit=3 stdout bytes=0/0
+++ ./layer6_m2/cc0
+++ x=4
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ y=4
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/a.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/b.err
+cc0: error 4 at byte 87
+m2: error 4 at byte 87
+++ echo 'e4 (stdout /dev/full) cc0 exit=4 m2a exit=4'
+e4 (stdout /dev/full) cc0 exit=4 m2a exit=4
+++ echo '== 5. fixed point: m2b = m2a(M2.c), m2c = m2b(M2.c) =='
+== 5. fixed point: m2b = m2a(M2.c), m2c = m2b(M2.c) ==
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ echo 'm2a(M2.c) exit=0'
+m2a(M2.c) exit=0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ echo 'm0 hex2 exit=0 0'
+m0 hex2 exit=0 0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2b
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2b
+++ echo 'm2b(M2.c) exit=0'
+m2b(M2.c) exit=0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ echo 'm0 hex2 exit=0 0'
+m0 hex2 exit=0 0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2b
+++ echo 'm2a == m2b exit=0'
+m2a == m2b exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2b /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2c
+++ echo 'm2b == m2c exit=0'
+m2b == m2c exit=0
+++ sha256sum /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2b /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2c
+701a4af3150eb1fc6915bc74da27aaf2bdc8a431b5d9d7c5280397e1c81d748f  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+701a4af3150eb1fc6915bc74da27aaf2bdc8a431b5d9d7c5280397e1c81d748f  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2b
+701a4af3150eb1fc6915bc74da27aaf2bdc8a431b5d9d7c5280397e1c81d748f  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2c
+++ echo '== 6. syscall audit of m2a: in-sync disassembly of the code, raw 0f 05 count of the whole file =='
+== 6. syscall audit of m2a: in-sync disassembly of the code, raw 0f 05 count of the whole file ==
++++ sed -n '/^:str_1$/,$p' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a.m0
++++ grep -v '^:'
++++ wc -w
+++ P=3637
++++ wc -c
+++ E=33136
+++ printf 'string pool %d bytes, code ends at file offset 0x%x\n' 3637 33136
+string pool 3637 bytes, code ends at file offset 0x8170
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0xb0 --stop-address=33136 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ grep -B1 syscall
+      b8:	b8 3c 00 00 00       	mov    eax,0x3c
+      bd:	0f 05                	syscall
+--
+      cf:	b8 00 00 00 00       	mov    eax,0x0
+      d4:	0f 05                	syscall
+--
+      e8:	b8 01 00 00 00       	mov    eax,0x1
+      ed:	0f 05                	syscall
+--
+     101:	b8 02 00 00 00       	mov    eax,0x2
+     106:	0f 05                	syscall
+--
+     112:	b8 03 00 00 00       	mov    eax,0x3
+     117:	0f 05                	syscall
+--
+     123:	b8 3c 00 00 00       	mov    eax,0x3c
+     128:	0f 05                	syscall
+++ grep -c syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0xb0 --stop-address=33136 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+6
+++ od -An -v -tx1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/m2a
+++ tr -d '\n'
+++ grep -o '0f 05'
+++ wc -l
+6
+++ echo '== 7. preview of 6.3 (not the DDC stamp): M2.c as strict C, four outside builds, same output as cc0 =='
+== 7. preview of 6.3 (not the DDC stamp): M2.c as strict C, four outside builds, same output as cc0 ==
+++ F='-std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static'
+++ gcc --version
+++ head -1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+++ clang --version
+++ head -1
+Ubuntu clang version 18.1.3 (1ubuntu1)
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0 layer6_m2/tests/shim.c layer6_m2/M2.c
+++ echo 'gcc -O0 exit=0'
+gcc -O0 exit=0
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O2 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2 layer6_m2/tests/shim.c layer6_m2/M2.c
+++ echo 'gcc -O2 exit=0'
+gcc -O2 exit=0
+++ clang -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -Wno-strict-prototypes -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0 layer6_m2/tests/shim.c layer6_m2/M2.c
+++ echo 'clang -O0 exit=0'
+clang -O0 exit=0
+++ clang -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -Wno-strict-prototypes -O2 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2 layer6_m2/tests/shim.c layer6_m2/M2.c
+++ echo 'clang -O2 exit=0'
+clang -O2 exit=0
+++ for g in g_gcc_O0 g_gcc_O2 g_clang_O0 g_clang_O2
+++ ok=0
+++ all=0
++++ seq 1 30
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 1 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t1.c
+++ all=1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_1.m0
+++ ok=1
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 2 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t2.c
+++ all=2
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_2.m0
+++ ok=2
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 3 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t3.c
+++ all=3
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_3.m0
+++ ok=3
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 4 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t4.c
+++ all=4
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_4.m0
+++ ok=4
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 5 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t5.c
+++ all=5
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_5.m0
+++ ok=5
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 6 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t6.c
+++ all=6
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_6.m0
+++ ok=6
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 7 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t7.c
+++ all=7
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_7.m0
+++ ok=7
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 8 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t8.c
+++ all=8
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_8.m0
+++ ok=8
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 9 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t9.c
+++ all=9
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_9.m0
+++ ok=9
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 10 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t10.c
+++ all=10
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_10.m0
+++ ok=10
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 11 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t11.c
+++ all=11
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_11.m0
+++ ok=11
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 12 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t12.c
+++ all=12
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_12.m0
+++ ok=12
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 13 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t13.c
+++ all=13
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_13.m0
+++ ok=13
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 14 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t14.c
+++ all=14
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_14.m0
+++ ok=14
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 15 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t15.c
+++ all=15
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_15.m0
+++ ok=15
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 16 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t16.c
+++ all=16
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_16.m0
+++ ok=16
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 17 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t17.c
+++ all=17
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_17.m0
+++ ok=17
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 18 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t18.c
+++ all=18
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_18.m0
+++ ok=18
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 19 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t19.c
+++ all=19
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_19.m0
+++ ok=19
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 20 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t20.c
+++ all=20
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_20.m0
+++ ok=20
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 21 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t21.c
+++ all=21
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_21.m0
+++ ok=21
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 22 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t22.c
+++ all=22
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_22.m0
+++ ok=22
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 23 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t23.c
+++ all=23
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_23.m0
+++ ok=23
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 24 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t24.c
+++ all=24
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_24.m0
+++ ok=24
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 25 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t25.c
+++ all=25
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_25.m0
+++ ok=25
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 26 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t26.c
+++ all=26
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_26.m0
+++ ok=26
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 27 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t27.c
+++ all=27
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_27.m0
+++ ok=27
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 28 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t28.c
+++ all=28
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_28.m0
+++ ok=28
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 29 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t29.c
+++ all=29
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_29.m0
+++ ok=29
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 30 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t30.c
+++ all=30
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_30.m0
+++ ok=30
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' M2 = M2 ']'
+++ f=layer6_m2/M2.c
+++ all=31
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_M2.m0
+++ ok=31
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok5 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok5.c
+++ all=32
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok5.m0
+++ ok=32
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok9 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok9.c
+++ all=33
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok9.m0
+++ ok=33
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok10 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok10.c
+++ all=34
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok10.m0
+++ ok=34
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok24 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok24.c
+++ all=35
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok24.m0
+++ ok=35
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok27 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok27.c
+++ all=36
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok27.m0
+++ ok=36
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok28 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok28.c
+++ all=37
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok28.m0
+++ ok=37
+++ echo 'g_gcc_O0 identical to cc0 on 37 of 37'
+g_gcc_O0 identical to cc0 on 37 of 37
+++ for g in g_gcc_O0 g_gcc_O2 g_clang_O0 g_clang_O2
+++ ok=0
+++ all=0
++++ seq 1 30
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 1 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t1.c
+++ all=1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_1.m0
+++ ok=1
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 2 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t2.c
+++ all=2
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_2.m0
+++ ok=2
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 3 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t3.c
+++ all=3
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_3.m0
+++ ok=3
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 4 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t4.c
+++ all=4
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_4.m0
+++ ok=4
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 5 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t5.c
+++ all=5
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_5.m0
+++ ok=5
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 6 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t6.c
+++ all=6
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_6.m0
+++ ok=6
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 7 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t7.c
+++ all=7
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_7.m0
+++ ok=7
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 8 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t8.c
+++ all=8
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_8.m0
+++ ok=8
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 9 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t9.c
+++ all=9
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_9.m0
+++ ok=9
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 10 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t10.c
+++ all=10
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_10.m0
+++ ok=10
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 11 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t11.c
+++ all=11
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_11.m0
+++ ok=11
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 12 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t12.c
+++ all=12
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_12.m0
+++ ok=12
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 13 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t13.c
+++ all=13
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_13.m0
+++ ok=13
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 14 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t14.c
+++ all=14
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_14.m0
+++ ok=14
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 15 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t15.c
+++ all=15
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_15.m0
+++ ok=15
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 16 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t16.c
+++ all=16
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_16.m0
+++ ok=16
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 17 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t17.c
+++ all=17
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_17.m0
+++ ok=17
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 18 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t18.c
+++ all=18
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_18.m0
+++ ok=18
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 19 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t19.c
+++ all=19
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_19.m0
+++ ok=19
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 20 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t20.c
+++ all=20
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_20.m0
+++ ok=20
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 21 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t21.c
+++ all=21
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_21.m0
+++ ok=21
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 22 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t22.c
+++ all=22
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_22.m0
+++ ok=22
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 23 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t23.c
+++ all=23
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_23.m0
+++ ok=23
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 24 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t24.c
+++ all=24
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_24.m0
+++ ok=24
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 25 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t25.c
+++ all=25
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_25.m0
+++ ok=25
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 26 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t26.c
+++ all=26
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_26.m0
+++ ok=26
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 27 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t27.c
+++ all=27
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_27.m0
+++ ok=27
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 28 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t28.c
+++ all=28
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_28.m0
+++ ok=28
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 29 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t29.c
+++ all=29
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_29.m0
+++ ok=29
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 30 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t30.c
+++ all=30
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_30.m0
+++ ok=30
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' M2 = M2 ']'
+++ f=layer6_m2/M2.c
+++ all=31
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_M2.m0
+++ ok=31
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok5 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok5.c
+++ all=32
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok5.m0
+++ ok=32
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok9 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok9.c
+++ all=33
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok9.m0
+++ ok=33
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok10 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok10.c
+++ all=34
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok10.m0
+++ ok=34
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok24 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok24.c
+++ all=35
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok24.m0
+++ ok=35
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok27 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok27.c
+++ all=36
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok27.m0
+++ ok=36
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok28 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok28.c
+++ all=37
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_gcc_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok28.m0
+++ ok=37
+++ echo 'g_gcc_O2 identical to cc0 on 37 of 37'
+g_gcc_O2 identical to cc0 on 37 of 37
+++ for g in g_gcc_O0 g_gcc_O2 g_clang_O0 g_clang_O2
+++ ok=0
+++ all=0
++++ seq 1 30
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 1 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t1.c
+++ all=1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_1.m0
+++ ok=1
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 2 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t2.c
+++ all=2
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_2.m0
+++ ok=2
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 3 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t3.c
+++ all=3
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_3.m0
+++ ok=3
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 4 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t4.c
+++ all=4
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_4.m0
+++ ok=4
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 5 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t5.c
+++ all=5
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_5.m0
+++ ok=5
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 6 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t6.c
+++ all=6
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_6.m0
+++ ok=6
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 7 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t7.c
+++ all=7
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_7.m0
+++ ok=7
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 8 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t8.c
+++ all=8
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_8.m0
+++ ok=8
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 9 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t9.c
+++ all=9
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_9.m0
+++ ok=9
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 10 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t10.c
+++ all=10
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_10.m0
+++ ok=10
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 11 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t11.c
+++ all=11
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_11.m0
+++ ok=11
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 12 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t12.c
+++ all=12
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_12.m0
+++ ok=12
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 13 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t13.c
+++ all=13
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_13.m0
+++ ok=13
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 14 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t14.c
+++ all=14
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_14.m0
+++ ok=14
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 15 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t15.c
+++ all=15
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_15.m0
+++ ok=15
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 16 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t16.c
+++ all=16
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_16.m0
+++ ok=16
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 17 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t17.c
+++ all=17
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_17.m0
+++ ok=17
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 18 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t18.c
+++ all=18
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_18.m0
+++ ok=18
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 19 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t19.c
+++ all=19
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_19.m0
+++ ok=19
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 20 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t20.c
+++ all=20
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_20.m0
+++ ok=20
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 21 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t21.c
+++ all=21
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_21.m0
+++ ok=21
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 22 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t22.c
+++ all=22
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_22.m0
+++ ok=22
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 23 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t23.c
+++ all=23
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_23.m0
+++ ok=23
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 24 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t24.c
+++ all=24
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_24.m0
+++ ok=24
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 25 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t25.c
+++ all=25
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_25.m0
+++ ok=25
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 26 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t26.c
+++ all=26
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_26.m0
+++ ok=26
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 27 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t27.c
+++ all=27
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_27.m0
+++ ok=27
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 28 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t28.c
+++ all=28
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_28.m0
+++ ok=28
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 29 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t29.c
+++ all=29
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_29.m0
+++ ok=29
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 30 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t30.c
+++ all=30
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_30.m0
+++ ok=30
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' M2 = M2 ']'
+++ f=layer6_m2/M2.c
+++ all=31
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_M2.m0
+++ ok=31
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok5 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok5.c
+++ all=32
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok5.m0
+++ ok=32
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok9 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok9.c
+++ all=33
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok9.m0
+++ ok=33
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok10 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok10.c
+++ all=34
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok10.m0
+++ ok=34
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok24 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok24.c
+++ all=35
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok24.m0
+++ ok=35
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok27 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok27.c
+++ all=36
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok27.m0
+++ ok=36
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok28 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok28.c
+++ all=37
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok28.m0
+++ ok=37
+++ echo 'g_clang_O0 identical to cc0 on 37 of 37'
+g_clang_O0 identical to cc0 on 37 of 37
+++ for g in g_gcc_O0 g_gcc_O2 g_clang_O0 g_clang_O2
+++ ok=0
+++ all=0
++++ seq 1 30
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 1 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t1.c
+++ all=1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_1.m0
+++ ok=1
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 2 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t2.c
+++ all=2
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_2.m0
+++ ok=2
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 3 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t3.c
+++ all=3
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_3.m0
+++ ok=3
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 4 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t4.c
+++ all=4
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_4.m0
+++ ok=4
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 5 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t5.c
+++ all=5
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_5.m0
+++ ok=5
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 6 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t6.c
+++ all=6
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_6.m0
+++ ok=6
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 7 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t7.c
+++ all=7
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_7.m0
+++ ok=7
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 8 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t8.c
+++ all=8
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_8.m0
+++ ok=8
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 9 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t9.c
+++ all=9
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_9.m0
+++ ok=9
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 10 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t10.c
+++ all=10
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_10.m0
+++ ok=10
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 11 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t11.c
+++ all=11
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_11.m0
+++ ok=11
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 12 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t12.c
+++ all=12
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_12.m0
+++ ok=12
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 13 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t13.c
+++ all=13
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_13.m0
+++ ok=13
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 14 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t14.c
+++ all=14
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_14.m0
+++ ok=14
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 15 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t15.c
+++ all=15
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_15.m0
+++ ok=15
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 16 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t16.c
+++ all=16
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_16.m0
+++ ok=16
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 17 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t17.c
+++ all=17
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_17.m0
+++ ok=17
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 18 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t18.c
+++ all=18
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_18.m0
+++ ok=18
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 19 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t19.c
+++ all=19
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_19.m0
+++ ok=19
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 20 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t20.c
+++ all=20
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_20.m0
+++ ok=20
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 21 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t21.c
+++ all=21
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_21.m0
+++ ok=21
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 22 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t22.c
+++ all=22
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_22.m0
+++ ok=22
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 23 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t23.c
+++ all=23
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_23.m0
+++ ok=23
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 24 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t24.c
+++ all=24
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_24.m0
+++ ok=24
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 25 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t25.c
+++ all=25
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_25.m0
+++ ok=25
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 26 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t26.c
+++ all=26
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_26.m0
+++ ok=26
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 27 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t27.c
+++ all=27
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_27.m0
+++ ok=27
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 28 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t28.c
+++ all=28
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_28.m0
+++ ok=28
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 29 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t29.c
+++ all=29
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_29.m0
+++ ok=29
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' 30 = M2 ']'
+++ case "$n" in
+++ f=layer6_m2/tests/c/t30.c
+++ all=30
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_30.m0
+++ ok=30
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' M2 = M2 ']'
+++ f=layer6_m2/M2.c
+++ all=31
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_M2.m0
+++ ok=31
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok5 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok5.c
+++ all=32
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok5.m0
+++ ok=32
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok9 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok9.c
+++ all=33
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok9.m0
+++ ok=33
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok10 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok10.c
+++ all=34
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok10.m0
+++ ok=34
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok24 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok24.c
+++ all=35
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok24.m0
+++ ok=35
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok27 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok27.c
+++ all=36
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok27.m0
+++ ok=36
+++ for n in $(seq 1 30) M2 ok5 ok9 ok10 ok24 ok27 ok28
+++ '[' ok28 = M2 ']'
+++ case "$n" in
+++ f=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ok28.c
+++ all=37
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g_clang_O2
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/g.m0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62a/ref_ok28.m0
+++ ok=37
+++ echo 'g_clang_O2 identical to cc0 on 37 of 37'
+g_clang_O2 identical to cc0 on 37 of 37

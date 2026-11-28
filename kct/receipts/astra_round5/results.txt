@@ -1,0 +1,689 @@
+true (GNU coreutils) 9.7
+build stage1 true 0 0 0
+build stage12 true 0 0 0
+build gcc true 0
+cat (GNU coreutils) 9.7
+build stage1 cat 0 0 0
+build stage12 cat 0 0 0
+build gcc cat 0
+wc (GNU coreutils) 9.7
+build stage1 wc 0 0 0
+build stage12 wc 0 0 0
+build gcc wc 0
+mib.bin: OK
+true all.bin regular stage1 gnu=0 tool=0 cmp=0
+true all.bin regular stage12 gnu=0 tool=0 cmp=0
+true all.bin regular gcc gnu=0 tool=0 cmp=0
+true all.bin pipe stage1 gnu=0 tool=0 cmp=0
+true all.bin pipe stage12 gnu=0 tool=0 cmp=0
+true all.bin pipe gcc gnu=0 tool=0 cmp=0
+true all.bin full stage1 gnu=0 tool=0 cmp=0
+true all.bin full stage12 gnu=0 tool=0 cmp=0
+true all.bin full gcc gnu=0 tool=0 cmp=0
+true all.bin shutout stage1 gnu=0 tool=0 cmp=0
+true all.bin shutout stage12 gnu=0 tool=0 cmp=0
+true all.bin shutout gcc gnu=0 tool=0 cmp=0
+true all.bin shutin stage1 gnu=0 tool=0 cmp=0
+true all.bin shutin stage12 gnu=0 tool=0 cmp=0
+true all.bin shutin gcc gnu=0 tool=0 cmp=0
+true crlf.bin regular stage1 gnu=0 tool=0 cmp=0
+true crlf.bin regular stage12 gnu=0 tool=0 cmp=0
+true crlf.bin regular gcc gnu=0 tool=0 cmp=0
+true crlf.bin pipe stage1 gnu=0 tool=0 cmp=0
+true crlf.bin pipe stage12 gnu=0 tool=0 cmp=0
+true crlf.bin pipe gcc gnu=0 tool=0 cmp=0
+true crlf.bin full stage1 gnu=0 tool=0 cmp=0
+true crlf.bin full stage12 gnu=0 tool=0 cmp=0
+true crlf.bin full gcc gnu=0 tool=0 cmp=0
+true crlf.bin shutout stage1 gnu=0 tool=0 cmp=0
+true crlf.bin shutout stage12 gnu=0 tool=0 cmp=0
+true crlf.bin shutout gcc gnu=0 tool=0 cmp=0
+true crlf.bin shutin stage1 gnu=0 tool=0 cmp=0
+true crlf.bin shutin stage12 gnu=0 tool=0 cmp=0
+true crlf.bin shutin gcc gnu=0 tool=0 cmp=0
+true empty.bin regular stage1 gnu=0 tool=0 cmp=0
+true empty.bin regular stage12 gnu=0 tool=0 cmp=0
+true empty.bin regular gcc gnu=0 tool=0 cmp=0
+true empty.bin pipe stage1 gnu=0 tool=0 cmp=0
+true empty.bin pipe stage12 gnu=0 tool=0 cmp=0
+true empty.bin pipe gcc gnu=0 tool=0 cmp=0
+true empty.bin full stage1 gnu=0 tool=0 cmp=0
+true empty.bin full stage12 gnu=0 tool=0 cmp=0
+true empty.bin full gcc gnu=0 tool=0 cmp=0
+true empty.bin shutout stage1 gnu=0 tool=0 cmp=0
+true empty.bin shutout stage12 gnu=0 tool=0 cmp=0
+true empty.bin shutout gcc gnu=0 tool=0 cmp=0
+true empty.bin shutin stage1 gnu=0 tool=0 cmp=0
+true empty.bin shutin stage12 gnu=0 tool=0 cmp=0
+true empty.bin shutin gcc gnu=0 tool=0 cmp=0
+true exact.bin regular stage1 gnu=0 tool=0 cmp=0
+true exact.bin regular stage12 gnu=0 tool=0 cmp=0
+true exact.bin regular gcc gnu=0 tool=0 cmp=0
+true exact.bin pipe stage1 gnu=0 tool=0 cmp=0
+true exact.bin pipe stage12 gnu=0 tool=0 cmp=0
+true exact.bin pipe gcc gnu=0 tool=0 cmp=0
+true exact.bin full stage1 gnu=0 tool=0 cmp=0
+true exact.bin full stage12 gnu=0 tool=0 cmp=0
+true exact.bin full gcc gnu=0 tool=0 cmp=0
+true exact.bin shutout stage1 gnu=0 tool=0 cmp=0
+true exact.bin shutout stage12 gnu=0 tool=0 cmp=0
+true exact.bin shutout gcc gnu=0 tool=0 cmp=0
+true exact.bin shutin stage1 gnu=0 tool=0 cmp=0
+true exact.bin shutin stage12 gnu=0 tool=0 cmp=0
+true exact.bin shutin gcc gnu=0 tool=0 cmp=0
+true high.bin regular stage1 gnu=0 tool=0 cmp=0
+true high.bin regular stage12 gnu=0 tool=0 cmp=0
+true high.bin regular gcc gnu=0 tool=0 cmp=0
+true high.bin pipe stage1 gnu=0 tool=0 cmp=0
+true high.bin pipe stage12 gnu=0 tool=0 cmp=0
+true high.bin pipe gcc gnu=0 tool=0 cmp=0
+true high.bin full stage1 gnu=0 tool=0 cmp=0
+true high.bin full stage12 gnu=0 tool=0 cmp=0
+true high.bin full gcc gnu=0 tool=0 cmp=0
+true high.bin shutout stage1 gnu=0 tool=0 cmp=0
+true high.bin shutout stage12 gnu=0 tool=0 cmp=0
+true high.bin shutout gcc gnu=0 tool=0 cmp=0
+true high.bin shutin stage1 gnu=0 tool=0 cmp=0
+true high.bin shutin stage12 gnu=0 tool=0 cmp=0
+true high.bin shutin gcc gnu=0 tool=0 cmp=0
+true long.bin regular stage1 gnu=0 tool=0 cmp=0
+true long.bin regular stage12 gnu=0 tool=0 cmp=0
+true long.bin regular gcc gnu=0 tool=0 cmp=0
+true long.bin pipe stage1 gnu=0 tool=0 cmp=0
+true long.bin pipe stage12 gnu=0 tool=0 cmp=0
+true long.bin pipe gcc gnu=0 tool=0 cmp=0
+true long.bin full stage1 gnu=0 tool=0 cmp=0
+true long.bin full stage12 gnu=0 tool=0 cmp=0
+true long.bin full gcc gnu=0 tool=0 cmp=0
+true long.bin shutout stage1 gnu=0 tool=0 cmp=0
+true long.bin shutout stage12 gnu=0 tool=0 cmp=0
+true long.bin shutout gcc gnu=0 tool=0 cmp=0
+true long.bin shutin stage1 gnu=0 tool=0 cmp=0
+true long.bin shutin stage12 gnu=0 tool=0 cmp=0
+true long.bin shutin gcc gnu=0 tool=0 cmp=0
+true minus.bin regular stage1 gnu=0 tool=0 cmp=0
+true minus.bin regular stage12 gnu=0 tool=0 cmp=0
+true minus.bin regular gcc gnu=0 tool=0 cmp=0
+true minus.bin pipe stage1 gnu=0 tool=0 cmp=0
+true minus.bin pipe stage12 gnu=0 tool=0 cmp=0
+true minus.bin pipe gcc gnu=0 tool=0 cmp=0
+true minus.bin full stage1 gnu=0 tool=0 cmp=0
+true minus.bin full stage12 gnu=0 tool=0 cmp=0
+true minus.bin full gcc gnu=0 tool=0 cmp=0
+true minus.bin shutout stage1 gnu=0 tool=0 cmp=0
+true minus.bin shutout stage12 gnu=0 tool=0 cmp=0
+true minus.bin shutout gcc gnu=0 tool=0 cmp=0
+true minus.bin shutin stage1 gnu=0 tool=0 cmp=0
+true minus.bin shutin stage12 gnu=0 tool=0 cmp=0
+true minus.bin shutin gcc gnu=0 tool=0 cmp=0
+true newlines.bin regular stage1 gnu=0 tool=0 cmp=0
+true newlines.bin regular stage12 gnu=0 tool=0 cmp=0
+true newlines.bin regular gcc gnu=0 tool=0 cmp=0
+true newlines.bin pipe stage1 gnu=0 tool=0 cmp=0
+true newlines.bin pipe stage12 gnu=0 tool=0 cmp=0
+true newlines.bin pipe gcc gnu=0 tool=0 cmp=0
+true newlines.bin full stage1 gnu=0 tool=0 cmp=0
+true newlines.bin full stage12 gnu=0 tool=0 cmp=0
+true newlines.bin full gcc gnu=0 tool=0 cmp=0
+true newlines.bin shutout stage1 gnu=0 tool=0 cmp=0
+true newlines.bin shutout stage12 gnu=0 tool=0 cmp=0
+true newlines.bin shutout gcc gnu=0 tool=0 cmp=0
+true newlines.bin shutin stage1 gnu=0 tool=0 cmp=0
+true newlines.bin shutin stage12 gnu=0 tool=0 cmp=0
+true newlines.bin shutin gcc gnu=0 tool=0 cmp=0
+true no_lf.bin regular stage1 gnu=0 tool=0 cmp=0
+true no_lf.bin regular stage12 gnu=0 tool=0 cmp=0
+true no_lf.bin regular gcc gnu=0 tool=0 cmp=0
+true no_lf.bin pipe stage1 gnu=0 tool=0 cmp=0
+true no_lf.bin pipe stage12 gnu=0 tool=0 cmp=0
+true no_lf.bin pipe gcc gnu=0 tool=0 cmp=0
+true no_lf.bin full stage1 gnu=0 tool=0 cmp=0
+true no_lf.bin full stage12 gnu=0 tool=0 cmp=0
+true no_lf.bin full gcc gnu=0 tool=0 cmp=0
+true no_lf.bin shutout stage1 gnu=0 tool=0 cmp=0
+true no_lf.bin shutout stage12 gnu=0 tool=0 cmp=0
+true no_lf.bin shutout gcc gnu=0 tool=0 cmp=0
+true no_lf.bin shutin stage1 gnu=0 tool=0 cmp=0
+true no_lf.bin shutin stage12 gnu=0 tool=0 cmp=0
+true no_lf.bin shutin gcc gnu=0 tool=0 cmp=0
+true nul.bin regular stage1 gnu=0 tool=0 cmp=0
+true nul.bin regular stage12 gnu=0 tool=0 cmp=0
+true nul.bin regular gcc gnu=0 tool=0 cmp=0
+true nul.bin pipe stage1 gnu=0 tool=0 cmp=0
+true nul.bin pipe stage12 gnu=0 tool=0 cmp=0
+true nul.bin pipe gcc gnu=0 tool=0 cmp=0
+true nul.bin full stage1 gnu=0 tool=0 cmp=0
+true nul.bin full stage12 gnu=0 tool=0 cmp=0
+true nul.bin full gcc gnu=0 tool=0 cmp=0
+true nul.bin shutout stage1 gnu=0 tool=0 cmp=0
+true nul.bin shutout stage12 gnu=0 tool=0 cmp=0
+true nul.bin shutout gcc gnu=0 tool=0 cmp=0
+true nul.bin shutin stage1 gnu=0 tool=0 cmp=0
+true nul.bin shutin stage12 gnu=0 tool=0 cmp=0
+true nul.bin shutin gcc gnu=0 tool=0 cmp=0
+true one.bin regular stage1 gnu=0 tool=0 cmp=0
+true one.bin regular stage12 gnu=0 tool=0 cmp=0
+true one.bin regular gcc gnu=0 tool=0 cmp=0
+true one.bin pipe stage1 gnu=0 tool=0 cmp=0
+true one.bin pipe stage12 gnu=0 tool=0 cmp=0
+true one.bin pipe gcc gnu=0 tool=0 cmp=0
+true one.bin full stage1 gnu=0 tool=0 cmp=0
+true one.bin full stage12 gnu=0 tool=0 cmp=0
+true one.bin full gcc gnu=0 tool=0 cmp=0
+true one.bin shutout stage1 gnu=0 tool=0 cmp=0
+true one.bin shutout stage12 gnu=0 tool=0 cmp=0
+true one.bin shutout gcc gnu=0 tool=0 cmp=0
+true one.bin shutin stage1 gnu=0 tool=0 cmp=0
+true one.bin shutin stage12 gnu=0 tool=0 cmp=0
+true one.bin shutin gcc gnu=0 tool=0 cmp=0
+true plus.bin regular stage1 gnu=0 tool=0 cmp=0
+true plus.bin regular stage12 gnu=0 tool=0 cmp=0
+true plus.bin regular gcc gnu=0 tool=0 cmp=0
+true plus.bin pipe stage1 gnu=0 tool=0 cmp=0
+true plus.bin pipe stage12 gnu=0 tool=0 cmp=0
+true plus.bin pipe gcc gnu=0 tool=0 cmp=0
+true plus.bin full stage1 gnu=0 tool=0 cmp=0
+true plus.bin full stage12 gnu=0 tool=0 cmp=0
+true plus.bin full gcc gnu=0 tool=0 cmp=0
+true plus.bin shutout stage1 gnu=0 tool=0 cmp=0
+true plus.bin shutout stage12 gnu=0 tool=0 cmp=0
+true plus.bin shutout gcc gnu=0 tool=0 cmp=0
+true plus.bin shutin stage1 gnu=0 tool=0 cmp=0
+true plus.bin shutin stage12 gnu=0 tool=0 cmp=0
+true plus.bin shutin gcc gnu=0 tool=0 cmp=0
+true tabs.bin regular stage1 gnu=0 tool=0 cmp=0
+true tabs.bin regular stage12 gnu=0 tool=0 cmp=0
+true tabs.bin regular gcc gnu=0 tool=0 cmp=0
+true tabs.bin pipe stage1 gnu=0 tool=0 cmp=0
+true tabs.bin pipe stage12 gnu=0 tool=0 cmp=0
+true tabs.bin pipe gcc gnu=0 tool=0 cmp=0
+true tabs.bin full stage1 gnu=0 tool=0 cmp=0
+true tabs.bin full stage12 gnu=0 tool=0 cmp=0
+true tabs.bin full gcc gnu=0 tool=0 cmp=0
+true tabs.bin shutout stage1 gnu=0 tool=0 cmp=0
+true tabs.bin shutout stage12 gnu=0 tool=0 cmp=0
+true tabs.bin shutout gcc gnu=0 tool=0 cmp=0
+true tabs.bin shutin stage1 gnu=0 tool=0 cmp=0
+true tabs.bin shutin stage12 gnu=0 tool=0 cmp=0
+true tabs.bin shutin gcc gnu=0 tool=0 cmp=0
+true vt_ff.bin regular stage1 gnu=0 tool=0 cmp=0
+true vt_ff.bin regular stage12 gnu=0 tool=0 cmp=0
+true vt_ff.bin regular gcc gnu=0 tool=0 cmp=0
+true vt_ff.bin pipe stage1 gnu=0 tool=0 cmp=0
+true vt_ff.bin pipe stage12 gnu=0 tool=0 cmp=0
+true vt_ff.bin pipe gcc gnu=0 tool=0 cmp=0
+true vt_ff.bin full stage1 gnu=0 tool=0 cmp=0
+true vt_ff.bin full stage12 gnu=0 tool=0 cmp=0
+true vt_ff.bin full gcc gnu=0 tool=0 cmp=0
+true vt_ff.bin shutout stage1 gnu=0 tool=0 cmp=0
+true vt_ff.bin shutout stage12 gnu=0 tool=0 cmp=0
+true vt_ff.bin shutout gcc gnu=0 tool=0 cmp=0
+true vt_ff.bin shutin stage1 gnu=0 tool=0 cmp=0
+true vt_ff.bin shutin stage12 gnu=0 tool=0 cmp=0
+true vt_ff.bin shutin gcc gnu=0 tool=0 cmp=0
+true mib.bin regular stage1 gnu=0 tool=0 cmp=0
+true mib.bin regular stage12 gnu=0 tool=0 cmp=0
+true mib.bin regular gcc gnu=0 tool=0 cmp=0
+true mib.bin pipe stage1 gnu=0 tool=0 cmp=0
+true mib.bin pipe stage12 gnu=0 tool=0 cmp=0
+true mib.bin pipe gcc gnu=0 tool=0 cmp=0
+true mib.bin full stage1 gnu=0 tool=0 cmp=0
+true mib.bin full stage12 gnu=0 tool=0 cmp=0
+true mib.bin full gcc gnu=0 tool=0 cmp=0
+true mib.bin shutout stage1 gnu=0 tool=0 cmp=0
+true mib.bin shutout stage12 gnu=0 tool=0 cmp=0
+true mib.bin shutout gcc gnu=0 tool=0 cmp=0
+true mib.bin shutin stage1 gnu=0 tool=0 cmp=0
+true mib.bin shutin stage12 gnu=0 tool=0 cmp=0
+true mib.bin shutin gcc gnu=0 tool=0 cmp=0
+cat all.bin regular stage1 gnu=0 tool=0 cmp=0
+cat all.bin regular stage12 gnu=0 tool=0 cmp=0
+cat all.bin regular gcc gnu=0 tool=0 cmp=0
+cat all.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat all.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat all.bin pipe gcc gnu=0 tool=0 cmp=0
+cat all.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat all.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat all.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat all.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat all.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat all.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat all.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat all.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat all.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat crlf.bin regular stage1 gnu=0 tool=0 cmp=0
+cat crlf.bin regular stage12 gnu=0 tool=0 cmp=0
+cat crlf.bin regular gcc gnu=0 tool=0 cmp=0
+cat crlf.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat crlf.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat crlf.bin pipe gcc gnu=0 tool=0 cmp=0
+cat crlf.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat crlf.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat crlf.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat crlf.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat crlf.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat crlf.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat crlf.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat crlf.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat crlf.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat empty.bin regular stage1 gnu=0 tool=0 cmp=0
+cat empty.bin regular stage12 gnu=0 tool=0 cmp=0
+cat empty.bin regular gcc gnu=0 tool=0 cmp=0
+cat empty.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat empty.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat empty.bin pipe gcc gnu=0 tool=0 cmp=0
+cat empty.bin full stage1 gnu=0 tool=0 cmp=0
+cat empty.bin full stage12 gnu=0 tool=0 cmp=0
+cat empty.bin full gcc gnu=0 tool=0 cmp=0
+cat empty.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat empty.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat empty.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat empty.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat empty.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat empty.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat exact.bin regular stage1 gnu=0 tool=0 cmp=0
+cat exact.bin regular stage12 gnu=0 tool=0 cmp=0
+cat exact.bin regular gcc gnu=0 tool=0 cmp=0
+cat exact.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat exact.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat exact.bin pipe gcc gnu=0 tool=0 cmp=0
+cat exact.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat exact.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat exact.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat exact.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat exact.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat exact.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat exact.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat exact.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat exact.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat high.bin regular stage1 gnu=0 tool=0 cmp=0
+cat high.bin regular stage12 gnu=0 tool=0 cmp=0
+cat high.bin regular gcc gnu=0 tool=0 cmp=0
+cat high.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat high.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat high.bin pipe gcc gnu=0 tool=0 cmp=0
+cat high.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat high.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat high.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat high.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat high.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat high.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat high.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat high.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat high.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat long.bin regular stage1 gnu=0 tool=0 cmp=0
+cat long.bin regular stage12 gnu=0 tool=0 cmp=0
+cat long.bin regular gcc gnu=0 tool=0 cmp=0
+cat long.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat long.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat long.bin pipe gcc gnu=0 tool=0 cmp=0
+cat long.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat long.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat long.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat long.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat long.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat long.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat long.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat long.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat long.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat minus.bin regular stage1 gnu=0 tool=0 cmp=0
+cat minus.bin regular stage12 gnu=0 tool=0 cmp=0
+cat minus.bin regular gcc gnu=0 tool=0 cmp=0
+cat minus.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat minus.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat minus.bin pipe gcc gnu=0 tool=0 cmp=0
+cat minus.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat minus.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat minus.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat minus.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat minus.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat minus.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat minus.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat minus.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat minus.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat newlines.bin regular stage1 gnu=0 tool=0 cmp=0
+cat newlines.bin regular stage12 gnu=0 tool=0 cmp=0
+cat newlines.bin regular gcc gnu=0 tool=0 cmp=0
+cat newlines.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat newlines.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat newlines.bin pipe gcc gnu=0 tool=0 cmp=0
+cat newlines.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat newlines.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat newlines.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat newlines.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat newlines.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat newlines.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat newlines.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat newlines.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat newlines.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat no_lf.bin regular stage1 gnu=0 tool=0 cmp=0
+cat no_lf.bin regular stage12 gnu=0 tool=0 cmp=0
+cat no_lf.bin regular gcc gnu=0 tool=0 cmp=0
+cat no_lf.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat no_lf.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat no_lf.bin pipe gcc gnu=0 tool=0 cmp=0
+cat no_lf.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat no_lf.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat no_lf.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat no_lf.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat no_lf.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat no_lf.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat no_lf.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat no_lf.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat no_lf.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat nul.bin regular stage1 gnu=0 tool=0 cmp=0
+cat nul.bin regular stage12 gnu=0 tool=0 cmp=0
+cat nul.bin regular gcc gnu=0 tool=0 cmp=0
+cat nul.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat nul.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat nul.bin pipe gcc gnu=0 tool=0 cmp=0
+cat nul.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat nul.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat nul.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat nul.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat nul.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat nul.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat nul.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat nul.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat nul.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat one.bin regular stage1 gnu=0 tool=0 cmp=0
+cat one.bin regular stage12 gnu=0 tool=0 cmp=0
+cat one.bin regular gcc gnu=0 tool=0 cmp=0
+cat one.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat one.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat one.bin pipe gcc gnu=0 tool=0 cmp=0
+cat one.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat one.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat one.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat one.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat one.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat one.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat one.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat one.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat one.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat plus.bin regular stage1 gnu=0 tool=0 cmp=0
+cat plus.bin regular stage12 gnu=0 tool=0 cmp=0
+cat plus.bin regular gcc gnu=0 tool=0 cmp=0
+cat plus.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat plus.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat plus.bin pipe gcc gnu=0 tool=0 cmp=0
+cat plus.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat plus.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat plus.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat plus.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat plus.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat plus.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat plus.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat plus.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat plus.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat tabs.bin regular stage1 gnu=0 tool=0 cmp=0
+cat tabs.bin regular stage12 gnu=0 tool=0 cmp=0
+cat tabs.bin regular gcc gnu=0 tool=0 cmp=0
+cat tabs.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat tabs.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat tabs.bin pipe gcc gnu=0 tool=0 cmp=0
+cat tabs.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat tabs.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat tabs.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat tabs.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat tabs.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat tabs.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat tabs.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat tabs.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat tabs.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat vt_ff.bin regular stage1 gnu=0 tool=0 cmp=0
+cat vt_ff.bin regular stage12 gnu=0 tool=0 cmp=0
+cat vt_ff.bin regular gcc gnu=0 tool=0 cmp=0
+cat vt_ff.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat vt_ff.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat vt_ff.bin pipe gcc gnu=0 tool=0 cmp=0
+cat vt_ff.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat vt_ff.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat vt_ff.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat vt_ff.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat vt_ff.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat vt_ff.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat vt_ff.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat vt_ff.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat vt_ff.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat mib.bin regular stage1 gnu=0 tool=0 cmp=0
+cat mib.bin regular stage12 gnu=0 tool=0 cmp=0
+cat mib.bin regular gcc gnu=0 tool=0 cmp=0
+cat mib.bin pipe stage1 gnu=0 tool=0 cmp=0
+cat mib.bin pipe stage12 gnu=0 tool=0 cmp=0
+cat mib.bin pipe gcc gnu=0 tool=0 cmp=0
+cat mib.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat mib.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat mib.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ write\ error:\ No\ space\ left\ on\ device
+cat mib.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat mib.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat mib.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=cat:\ standard\ output:\ Bad\ file\ descriptor
+cat mib.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat mib.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+cat mib.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'cat: -: Bad file descriptor\ncat: closing standard input: Bad file descriptor'
+wc all.bin regular stage1 gnu=0 tool=0 cmp=1
+wc all.bin regular stage12 gnu=0 tool=0 cmp=1
+wc all.bin regular gcc gnu=0 tool=0 cmp=1
+wc all.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc all.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc all.bin pipe gcc gnu=0 tool=0 cmp=1
+wc all.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc all.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc all.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc all.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc all.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc all.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc all.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc all.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc all.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc crlf.bin regular stage1 gnu=0 tool=0 cmp=0
+wc crlf.bin regular stage12 gnu=0 tool=0 cmp=0
+wc crlf.bin regular gcc gnu=0 tool=0 cmp=0
+wc crlf.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc crlf.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc crlf.bin pipe gcc gnu=0 tool=0 cmp=1
+wc crlf.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc crlf.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc crlf.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc crlf.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc crlf.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc crlf.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc crlf.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc crlf.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc crlf.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc empty.bin regular stage1 gnu=0 tool=0 cmp=0
+wc empty.bin regular stage12 gnu=0 tool=0 cmp=0
+wc empty.bin regular gcc gnu=0 tool=0 cmp=0
+wc empty.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc empty.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc empty.bin pipe gcc gnu=0 tool=0 cmp=1
+wc empty.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc empty.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc empty.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc empty.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc empty.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc empty.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc empty.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc empty.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc empty.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc exact.bin regular stage1 gnu=0 tool=0 cmp=0
+wc exact.bin regular stage12 gnu=0 tool=0 cmp=0
+wc exact.bin regular gcc gnu=0 tool=0 cmp=0
+wc exact.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc exact.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc exact.bin pipe gcc gnu=0 tool=0 cmp=1
+wc exact.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc exact.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc exact.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc exact.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc exact.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc exact.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc exact.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc exact.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc exact.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc high.bin regular stage1 gnu=0 tool=0 cmp=1
+wc high.bin regular stage12 gnu=0 tool=0 cmp=1
+wc high.bin regular gcc gnu=0 tool=0 cmp=1
+wc high.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc high.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc high.bin pipe gcc gnu=0 tool=0 cmp=1
+wc high.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc high.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc high.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc high.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc high.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc high.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc high.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc high.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc high.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc long.bin regular stage1 gnu=0 tool=0 cmp=0
+wc long.bin regular stage12 gnu=0 tool=0 cmp=0
+wc long.bin regular gcc gnu=0 tool=0 cmp=0
+wc long.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc long.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc long.bin pipe gcc gnu=0 tool=0 cmp=1
+wc long.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc long.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc long.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc long.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc long.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc long.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc long.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc long.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc long.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc minus.bin regular stage1 gnu=0 tool=0 cmp=0
+wc minus.bin regular stage12 gnu=0 tool=0 cmp=0
+wc minus.bin regular gcc gnu=0 tool=0 cmp=0
+wc minus.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc minus.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc minus.bin pipe gcc gnu=0 tool=0 cmp=1
+wc minus.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc minus.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc minus.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc minus.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc minus.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc minus.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc minus.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc minus.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc minus.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc newlines.bin regular stage1 gnu=0 tool=0 cmp=0
+wc newlines.bin regular stage12 gnu=0 tool=0 cmp=0
+wc newlines.bin regular gcc gnu=0 tool=0 cmp=0
+wc newlines.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc newlines.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc newlines.bin pipe gcc gnu=0 tool=0 cmp=1
+wc newlines.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc newlines.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc newlines.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc newlines.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc newlines.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc newlines.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc newlines.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc newlines.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc newlines.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc no_lf.bin regular stage1 gnu=0 tool=0 cmp=0
+wc no_lf.bin regular stage12 gnu=0 tool=0 cmp=0
+wc no_lf.bin regular gcc gnu=0 tool=0 cmp=0
+wc no_lf.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc no_lf.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc no_lf.bin pipe gcc gnu=0 tool=0 cmp=1
+wc no_lf.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc no_lf.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc no_lf.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc no_lf.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc no_lf.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc no_lf.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc no_lf.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc no_lf.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc no_lf.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc nul.bin regular stage1 gnu=0 tool=0 cmp=1
+wc nul.bin regular stage12 gnu=0 tool=0 cmp=1
+wc nul.bin regular gcc gnu=0 tool=0 cmp=1
+wc nul.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc nul.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc nul.bin pipe gcc gnu=0 tool=0 cmp=1
+wc nul.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc nul.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc nul.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc nul.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc nul.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc nul.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc nul.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc nul.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc nul.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc one.bin regular stage1 gnu=0 tool=0 cmp=0
+wc one.bin regular stage12 gnu=0 tool=0 cmp=0
+wc one.bin regular gcc gnu=0 tool=0 cmp=0
+wc one.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc one.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc one.bin pipe gcc gnu=0 tool=0 cmp=1
+wc one.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc one.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc one.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc one.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc one.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc one.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc one.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc one.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc one.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc plus.bin regular stage1 gnu=0 tool=0 cmp=0
+wc plus.bin regular stage12 gnu=0 tool=0 cmp=0
+wc plus.bin regular gcc gnu=0 tool=0 cmp=0
+wc plus.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc plus.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc plus.bin pipe gcc gnu=0 tool=0 cmp=1
+wc plus.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc plus.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc plus.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc plus.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc plus.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc plus.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc plus.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc plus.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc plus.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc tabs.bin regular stage1 gnu=0 tool=0 cmp=0
+wc tabs.bin regular stage12 gnu=0 tool=0 cmp=0
+wc tabs.bin regular gcc gnu=0 tool=0 cmp=0
+wc tabs.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc tabs.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc tabs.bin pipe gcc gnu=0 tool=0 cmp=1
+wc tabs.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc tabs.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc tabs.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc tabs.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc tabs.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc tabs.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc tabs.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc tabs.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc tabs.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc vt_ff.bin regular stage1 gnu=0 tool=0 cmp=0
+wc vt_ff.bin regular stage12 gnu=0 tool=0 cmp=0
+wc vt_ff.bin regular gcc gnu=0 tool=0 cmp=0
+wc vt_ff.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc vt_ff.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc vt_ff.bin pipe gcc gnu=0 tool=0 cmp=1
+wc vt_ff.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc vt_ff.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc vt_ff.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc vt_ff.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc vt_ff.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc vt_ff.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc vt_ff.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc vt_ff.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc vt_ff.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc mib.bin regular stage1 gnu=0 tool=0 cmp=1
+wc mib.bin regular stage12 gnu=0 tool=0 cmp=1
+wc mib.bin regular gcc gnu=0 tool=0 cmp=1
+wc mib.bin pipe stage1 gnu=0 tool=0 cmp=1
+wc mib.bin pipe stage12 gnu=0 tool=0 cmp=1
+wc mib.bin pipe gcc gnu=0 tool=0 cmp=1
+wc mib.bin full stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc mib.bin full stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc mib.bin full gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error
+wc mib.bin shutout stage1 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc mib.bin shutout stage12 gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc mib.bin shutout gcc gnu=1 tool=1 cmp=0 gnu_stderr=wc:\ write\ error:\ Bad\ file\ descriptor
+wc mib.bin shutin stage1 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc mib.bin shutin stage12 gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+wc mib.bin shutin gcc gnu=1 tool=1 cmp=0 gnu_stderr=$'wc: \'standard input\': Bad file descriptor\nwc: -: Bad file descriptor'
+comparisons=675 differences=57

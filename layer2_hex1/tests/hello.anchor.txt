@@ -1,0 +1,12 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 2 HEX1 | hash anchor for test binary (R4)
+binary:        layer2_hex1/tests/hello
+sha256:        47b3f415a447b1ad3bba4d66257aedb746f0feca1c85d5ca69db293a90300607
+size:          172 bytes
+source:        layer2_hex1/tests/hello.hex1      sha256 9a4bc265e5bffcef3d3a0d15a5ce512222bbebef739b22a34732b2af9b6028f4
+oracle source: layer2_hex1/tests/hello_oracle.s  sha256 b64224bcdbbbfc32dac3de985c2f674f3a28798e2cf6de45ae8aa1390d0cf50a
+built by:      layer2_hex1/hex1 (sha256 fde452ab...0edd) from hello.hex1
+purpose:       test only, not a layer. Proves hex1's labels: forward references
+               ($start in the header, $msg in the code) and backward references
+               (the table at the end) give the same bytes as GNU as computes.
+behavior:      prints "Hello, hex1" and a line feed, exit 0
+label values:  start 0x400078, msg 0x400094, table 0x4000a0 (bytes 160-171 of the file)

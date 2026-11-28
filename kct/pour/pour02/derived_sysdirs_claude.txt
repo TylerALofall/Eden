@@ -1,0 +1,30 @@
+ 1 sysdeps/unix/sysv/linux/x86_64/64
+ 2 sysdeps/x86_64/64/nptl
+ 3 sysdeps/unix/sysv/linux/x86_64
+ 4 sysdeps/unix/sysv/linux/x86
+ 5 sysdeps/x86/nptl
+ 6 sysdeps/unix/sysv/linux/wordsize-64
+ 7 sysdeps/x86_64/nptl
+ 8 sysdeps/unix/sysv/linux
+ 9 sysdeps/nptl
+10 sysdeps/pthread
+11 sysdeps/gnu
+12 sysdeps/unix/inet
+13 sysdeps/unix/sysv
+14 sysdeps/unix/x86_64
+15 sysdeps/unix
+16 sysdeps/posix
+17 sysdeps/x86_64/64
+18 sysdeps/x86_64/fpu/multiarch
+19 sysdeps/x86_64/fpu
+20 sysdeps/x86/fpu
+21 sysdeps/x86_64/multiarch
+22 sysdeps/x86_64
+23 sysdeps/x86
+24 sysdeps/ieee754/float128
+25 sysdeps/ieee754/ldbl-96
+26 sysdeps/ieee754/dbl-64
+27 sysdeps/ieee754/flt-32
+28 sysdeps/wordsize-64
+29 sysdeps/ieee754
+30 sysdeps/generic

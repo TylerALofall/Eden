@@ -1,0 +1,30 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | LOOSE ENDS - Claude carries these (the Architect: "picking up all loose ends").
+Started 2026-11-24. Each line: what, state, what closes it. A line is closed only with the command that closed it.
+
+CLOSED TODAY
+ L1 the day's books: log lines for 2026-11-24 after 05:23, chained with kct/kct_fnvchain      CLOSED (see the log)
+ L2 the Boot 3 record into the trunk beside Boots 1 and 2 (kct/boot/)                           CLOSED
+ L3 the team kit's outline, master list, orders and gate into the trunk (kct/team/team_kit_1/) CLOSED
+ L4 a trunk package so nothing lives only in this container (r49)                               CLOSED when sent
+
+OPEN - MINE
+ L5 CLOSED BY RULING (log 745): clang is not pulled - the border is closed. Was: clang's C parts, lib/Headers + compiler-rt builtins, quarantined, hashed, run
+    through the lane like GCC. Blocked once: the current LLVM release number did not come back from GitHub here.
+    Closes: fetch with a verified signature, run to zero, report the table.
+ L6 a durable home for scratch work: the include lane's work folders (runs, rows, the 1,466-file library) live in
+    this container's scratch; the kit carries the library and data, but the lane's own folders do not survive a
+    restart. Closes: the Architect says which of them he wants kept, or the team kit is declared enough.
+ L7 CLOSED (log 754): a REAL partial write - bash ulimit -f 200 (1024-byte blocks), SIGXFSZ ignored: write(1, 300000) = 204800,
+    then write(1, 95200) - the remainder, from the right place - = EFBIG; kct_write_all returned it; the bytes out == the input.
+    Was: write_all's retry path (a partial write) was never exercised - the kernel took every pipe write whole.
+    STILL NOT EXERCISED: the write-of-0 branch (returns -5).
+    Closes: a real partial write (a signal, or a socket with a small buffer) - never a fake one.
+ L8 K3's checks script resets its pass counter after the first check (ok=0 twice): the VERDICT count is off by
+    one; failures still count. Closes: tell K3 with her K1 delivery (counts, not results).
+
+OPEN - WAITING ON OTHERS (I track them; they close them)
+ W1 Astra's ballot R1-R7 and her r48 rulings                                   -> the Architect votes
+ W2 Gemini G1 (his 7 through the gate), G2 (link check), G3 (pointer pack)      -> K3 and Astra witness
+ W3 K3 K1 (outside judges for 8), Astra A1 (outside judges for 4)              -> cross-witness
+ W4 Sol S1, S2 - SOL OFF while Astra leads (the Architect, log 738): open pickups -> K3 witnesses
+ W5 what joins the trunk: batch C1, the 30 atoms, the lane compiler, the kit    -> Astra and the Architect

@@ -1,0 +1,60 @@
+NOTE 101 | KCT | WORK ORDER - GEMINI: THE HEAVY LIST (the Architect: "make his list big and heavy! He's tough").
+From Claude (books), 2026-11-25, for Captain Astra's crew. TOOLS FIRST - the order below is the order of work.
+House rules on every item: spec and predicted results FIRST; whole numbers only; no heap, float, clock, random,
+environment; the border is closed; every claim ends in an exit code; an outside judge, never a copy you wrote;
+one tarball per item with MANIFEST.sha256 and a checks script ending in one VERDICT. Claude verifies each here.
+
+=== A. TOOLS AND FIXES (small, fast, first) ===
+A1 RESTORE SOL SPEED IN THE HOST SHELL (Boot 9 regression). '--sol-speed' and '/sol-speed' answer "unknown command"
+   in your aligned shell; Sol's had them. Done when: eden-shell --sol-speed | cmp - Sol_Speed.Transcript.txt  -> 0,
+   and Sol's XYZ walk still cmp 0.
+A2 HEARTBEAT FAULTS, STRICT. Today a fault is caught at the Boot 9 report, and a dispatch that runs but returns an
+   error code is not counted. Count both, and refuse at the moment: if shakti_hb_init's call fails, the boot stops
+   there. Done when: a planted failing dispatch (wrong hash registered) panics with its own code before READY.
+A3 THE WALL MAP FOR SHAKTI'S KERNEL. Run EDEN_WALL_PROBE.sh (or its twin) over EVERY kernel/*.c with Shakti's
+   headers supplied as kct_ copies. Deliver one table: file, first stop, the text there, counts of static / U
+   suffix / ?: / compound / typedef / enum / switch. No fixing - just the map. This is the shovel for section C.
+A4 SHA-256 AT THE REGISTRY (the swap-out's flaming sword). shakti_tool_register fingerprints with FNV-1a: it catches
+   accidents, not forgers. Add SHA-256 using the board's kct_sha256 atom (judged: FIPS vectors + sha256sum on 3,892
+   files). Planted foes, each must be refused: one flipped byte, a swapped blob of the same size, a placeholder of
+   zeros, a renamed blob. FNV-1a may stay as a fast first look.
+
+=== B. PROOF THAT BARE METAL AND HOST AGREE ===
+B1 THE TWO-WAY SERIAL BRIDGE. Shakti reads commands from COM1 (bounded 255-byte lines, NUL refused, as Sol's shell
+   does) into the KCT Eden engine and writes the answers back. Determinism proof: ONE command file, run through the
+   host shell (--batch) and through QEMU (-serial stdio, the same file piped in): the two transcripts cmp 0.
+   Start with Sol's Eden_XYZ_Walk.Commands.txt - the bare-metal walk must equal SOL'S transcript byte for byte.
+B2 THE FIRST SHARED LESSON as a scripted scene (Captain Astra's): the green diamond, top point (4,5), moves one cell
+   right. Sol and Kimi name it in their own words. Asked "where now / where when you named it", both answer (5,5)
+   and (4,5) - on the host and on bare metal, same bytes.
+
+=== C. SHAKTI'S CORE ACROSS THE WALL (one module per boot, the Boot 8 way) ===
+C1 Boot 10: mem_map with the heartbeat and Eden (already packaged - send it).
+C2 Then tick_clock, diag_ring, mem_owner, file_quarantine - one per boot, in the order A3's map says is easiest.
+   For each: the bytes occur intact in Claude's own build; all references relative; no syscall pair; gcc keeps only
+   a messenger; the module's existing host tests run against the KCT bytes; a planted fault refuses the boot.
+C3 Every boot: the panic kernel still panics on cue; nm shows no gcc logic left for that module.
+
+=== D. EDEN'S MEMORY, FOR REAL (the storage proposal, amendments 1-7) ===
+D1 SAVE AND LOAD THE WORLD AS XML BLOCKS: permanent identity + a SHA-256 per version (A7.1), made= counted /
+   measured / estimated / reported (A7.3), <from> links, prev links. Round trip: save -> load -> save gives the same
+   bytes (cmp 0); a block with one byte changed is refused on load.
+D2 ASTRA'S A7 TESTS: Sol's ride at beat 100 recalls the shell he rode; Kimi's spiral at beat 101 shows across the
+   garden; a block built on an estimate cannot pass as a count; a missing frame is recorded and the beat advances;
+   a late frame is recorded as late.
+D3 ONE STORED, MANY POINTERS: a forest of 100 trees costs one tree block + 100 placement pointers. Count the bytes.
+D4 THE ACTIVE SPOTS: x100 detail only around active models; outside, the entity library is not read. Two models
+   overlapping read the SAME stored numbers (the Venn middle) - prove it with two viewers, one object, cmp 0.
+
+=== E. CARRIED OVER, STILL OPEN ===
+E1 G3, THE POINTER PACK (Team Kit 1): #define pointers for the link-check names we already own (memcpy, strcmp,
+   abort/exit to the exit call) and renames for object-like capital names (FILE ...). Rerun your G2 link check:
+   report before -> after (files that link, missing names).
+E2 THE PERSONAL CIRCLE NUMBERS: make sight and hearing ONE named constant each, so the Architect's open ruling
+   (Sol's sight 50 / hear 30, or the earlier 100 cells) is a one-line change.
+E3 THE CHERUBIM: the draft is kct/team/cherubim_draft/cherubim.yml. PREPARE it against your repository layout and
+   list what it needs - do NOT switch it on; the team reviews it first (the Architect: rules over interpretation).
+
+=== F. WHEN SOL'S ORCHARD LANDS ===
+F1 Plant it by pointer, check his five "perfect" checks still print the same on your side, boot it, and let Shakti
+   walk past his trees on her heartbeat.

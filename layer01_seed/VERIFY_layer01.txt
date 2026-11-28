@@ -1,0 +1,184 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 0+1 | verification record, captured by bash xtrace (lines starting + are the commands run)
+# captured 2026-11-17 22:24:24 UTC on x86_64, GNU assembler (GNU Binutils for Ubuntu) 2.42
+++ printf abc
+++ sha256sum
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  -
+++ as --64 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/o.o layer01_seed/seed_oracle.s
+++ echo exit=0
+exit=0
+++ objcopy -O binary -j .text /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/o.o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/oracle.bin
+++ echo exit=0
+exit=0
+++ cmp layer01_seed/seed /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/oracle.bin
+++ echo exit=0
+exit=0
+++ ./layer01_seed/seed
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/gen1 layer01_seed/seed
+++ echo exit=0
+exit=0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/gen1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/gen1
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/gen2 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/gen1
+++ echo exit=0
+exit=0
+++ ./layer01_seed/seed
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/from_listing layer01_seed/seed
+++ echo exit=0
+exit=0
+++ grep -cE '^[0-9a-f]{2} ' layer01_seed/seed_listing.hex0
+298
+++ for f in seed.hex0 seed_listing.hex0 seed_oracle.s
+++ cmp layer01_seed/seed.hex0 layer01_seed/seed.hex0.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in seed.hex0 seed_listing.hex0 seed_oracle.s
+++ cmp layer01_seed/seed_listing.hex0 layer01_seed/seed_listing.hex0.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in seed.hex0 seed_listing.hex0 seed_oracle.s
+++ cmp layer01_seed/seed_oracle.s layer01_seed/seed_oracle.s.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ cmp tools/fnvchain.c tools/fnvchain.c.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ printf 4f4b0a
+++ ./layer01_seed/seed
+++ od -An -tx1
+ 4f 4b 0a
+++ echo exit=0
+exit=0
+++ printf 4F
+++ ./layer01_seed/seed
+++ echo 'uppercase exit=1'
+uppercase exit=1
+++ printf 4g
+++ ./layer01_seed/seed
+++ echo 'bad char exit=1'
+bad char exit=1
+++ printf 4
+++ ./layer01_seed/seed
+++ echo 'odd digits exit=2'
+odd digits exit=2
+++ printf 41
+++ ./layer01_seed/seed
+++ echo 'stdin closed exit=3'
+stdin closed exit=3
+++ printf 41
+++ ./layer01_seed/seed
+++ echo 'stdout full exit=4'
+stdout full exit=4
+++ head -c 1048576 /dev/urandom
+++ od -An -tx1 -v /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/rnd.bin
+++ ./layer01_seed/seed
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/rnd.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/rnd.bin
+++ echo '1MB random round trip exit=0'
+1MB random round trip exit=0
+++ for cc in gcc clang
+++ for o in O0 O2
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -O0 -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O0 tools/fnvchain.c
+++ echo 'build exit=0'
+build exit=0
+++ nm --undefined-only /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O0
+++ wc -l
+0
+++ printf '\na\nfoobar\n'
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O0
+ | fnv64=cbf29ce484222325
+a | fnv64=af63dc4c8601ec8c
+foobar | fnv64=66bcfebbdb34e221
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O0
+++ printf 'foobar\n'
+foobar | fnv64=85944171f73967e8
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O0
+++ cmp - hypervision_log.txt
+++ echo 'log chain exit=0'
+log chain exit=0
+++ for o in O0 O2
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -O2 -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O2 tools/fnvchain.c
+++ echo 'build exit=0'
+build exit=0
+++ nm --undefined-only /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O2
+++ wc -l
+0
+++ printf '\na\nfoobar\n'
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O2
+ | fnv64=cbf29ce484222325
+a | fnv64=af63dc4c8601ec8c
+foobar | fnv64=66bcfebbdb34e221
+++ printf 'foobar\n'
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O2
+foobar | fnv64=85944171f73967e8
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_gcc_O2
+++ cmp - hypervision_log.txt
+++ echo 'log chain exit=0'
+log chain exit=0
+++ for cc in gcc clang
+++ for o in O0 O2
+++ clang -std=c99 -pedantic -Wall -Wextra -Werror -O0 -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O0 tools/fnvchain.c
+++ echo 'build exit=0'
+build exit=0
+++ nm --undefined-only /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O0
+++ wc -l
+0
+++ printf '\na\nfoobar\n'
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O0
+ | fnv64=cbf29ce484222325
+a | fnv64=af63dc4c8601ec8c
+foobar | fnv64=66bcfebbdb34e221
+++ printf 'foobar\n'
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O0
+foobar | fnv64=85944171f73967e8
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O0
+++ cmp - hypervision_log.txt
+++ echo 'log chain exit=0'
+log chain exit=0
+++ for o in O0 O2
+++ clang -std=c99 -pedantic -Wall -Wextra -Werror -O2 -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O2 tools/fnvchain.c
+++ echo 'build exit=0'
+build exit=0
+++ nm --undefined-only /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O2
+++ wc -l
+0
+++ printf '\na\nfoobar\n'
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O2
+ | fnv64=cbf29ce484222325
+a | fnv64=af63dc4c8601ec8c
+foobar | fnv64=66bcfebbdb34e221
+++ printf 'foobar\n'
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O2
+foobar | fnv64=85944171f73967e8
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify/fnv_clang_O2
+++ cmp - hypervision_log.txt
+++ echo 'log chain exit=0'
+log chain exit=0
+# ADDENDUM 2026-11-17 22:48:41 UTC: syscall audit (review protocol item 7), run after the original record; disassembler objdump, not mine
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x78 layer01_seed/seed
+++ grep -c syscall
+3
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x8a --stop-address=0x98 layer01_seed/seed
+++ grep -E '^ +[0-9a-f]+:'
+  8a:	b8 01 00 00 00       	mov    eax,0x1
+  8f:	89 c7                	mov    edi,eax
+  91:	48 89 e6             	mov    rsi,rsp
+  94:	89 c2                	mov    edx,eax
+  96:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0xa0 --stop-address=0xae layer01_seed/seed
+++ grep -E '^ +[0-9a-f]+:'
+  a0:	31 c0                	xor    eax,eax
+  a2:	31 ff                	xor    edi,edi
+  a4:	48 89 e6             	mov    rsi,rsp
+  a7:	ba 01 00 00 00       	mov    edx,0x1
+  ac:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x123 --stop-address=0x12a layer01_seed/seed
+++ grep -E '^ +[0-9a-f]+:'
+ 123:	b8 3c 00 00 00       	mov    eax,0x3c
+ 128:	0f 05                	syscall

@@ -1,0 +1,8 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | hash anchor for binary (R4)
+binary:        kct/kct_bytes
+sha256:        8276cc051e60680f5b0a4eb754f25c99c21150369f6032e2d400bf64134a0aba
+size:          7866 bytes
+source:        kct/kct_bytes.c   sha256 2521b79a4d982e8b9f4def01bd8b28e98e0abb05a2275d91379dcec29d7bf81b (twin kct/kct_bytes.c.txt)
+built by:      layer6_m2/m2 (5ef17b1a...269f) | layer5_m0/m0 | layer3_hex2_gen2/hex2_gen2; exit codes 0 0 0
+how checked:   3 probes made by the seed from hex text (kct/probes_kct_bytes/): m2 build == gcc + shim build == hand-written expected output; exit 3 on a failed read and 4 on a failed write, both builds; syscall sites 6 (the prelude: 60 0 1 2 3 60), calls only to read, write, exit; raw 0f 05 pairs 6
+not tested:    files larger than 5822482 bytes (the largest scanned: glibc-2.44/math/auto-libm-test-out-narrow-fma, exit 0)

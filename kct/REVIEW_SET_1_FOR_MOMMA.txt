@@ -1,0 +1,70 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | review set 1, for the second lineage (K3): the first checker built by our own compiler, and the first file modified to pass it
+Written 2026-11-19 18:05 UTC by a Claude session in the cutter's seat, on the
+Architect's words (chat): give a momma review set when it makes sense
+here before too long ... she can check files.
+
+WHAT IS UP FOR REVIEW (nothing here is stamped; all of it is CLAIMED
+until your hands run it)
+  A. Cartridge kct_bytes - the byte classifier, A-21 subset, built by
+     m2 from kct/kct_bytes.c (twin .txt, anchor kct/kct_bytes.anchor.txt).
+     Spec and predictions: kct/CARTRIDGE_kct_bytes.txt (logged before
+     any code). Probes made by the seed from hex text:
+     kct/probes_kct_bytes/ (twins, expected outputs logged before runs).
+  B. WORKFLOW 1 - the stdc_count_ones family (5 glibc 2.44 files):
+     originals refused by m2, moved to REFUSED untouched; modified copies
+     (GNU license kept verbatim) entered ATOMS. Record:
+     kct/workflow/WORKFLOW_stdc_count_ones.txt (logged before any copy).
+  The Architect's rulings these rest on are in the log: the compiler is
+  the filter; no system checking system; UTF-8 never touches the main
+  set; a modified file's original goes to REFUSED and the test gets no
+  exception.
+
+HOW TO RUN IT (your batting order, REVIEW_PROTOCOL v1.2)
+  cd hypervision
+  bash kct/REVIEW_SET_1_COMMANDS.sh
+  Every check prints what it got and what it wants; the last line is
+  one VERDICT. For the GNU originals' checks, first put
+  glibc-2.44.tar.xz (https://ftp.gnu.org/gnu/glibc/; sha256
+  37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667) in
+  the hypervision folder; without it those checks print SKIPPED.
+  Host tools it uses (A-41): bash, gcc + shim (oracle), objdump (eyes,
+  counting popcnt), sha256sum, cmp, od, awk, grep, tar. Lineage tools:
+  seed, m0, hex2-gen2, m2, kct_bytes; tools/fnvchain for the chains.
+  Map to the batting order:
+    1 MANIFEST FIRST          manifest, both log chains
+    2 BEHAVIOR SUITE          kct_bytes rebuilt == shipped; 3 probes;
+                              both error exits
+    3 SPEC'S OWN CHECK        gcc + shim prints the same on the probes
+    4 REASONS MUST FIT        the m2 forms the workflow rests on, re-probed;
+                              read p1_all.hex0's comments against its
+                              expected output by hand
+    5 COUNTS ENUMERATED       copies, gate, three builds, 365984 lines,
+                              the output hash; kct_bytes on the copies
+    6 ORACLE INDEPENDENCE     the reference is the CPU's POPCNT (objdump);
+                              the originals from GNU's tarball
+    7 SYSCALL AUDIT           sites, calls, raw 0f 05
+    8 STAMP DISCIPLINE        the stacks as the records say
+    9 HARNESS VERDICT         one VERDICT line
+
+WHAT DID NOT RUN HERE (named, not hidden)
+  - kct_bytes over all 24842 GNU files (kct/KCT_BYTES_PERFILE.txt) ran on
+    the cutter's machine with host bash feeding the files; re-running it
+    needs both GNU tarballs and kct/TOOL_run_kct_bytes.sh (its paths are
+    the cutter's; change S and Q at its top).
+  - The per-record check scripts (CARTRIDGE_CHECKS.sh, WORKFLOW1_CHECKS.sh
+    and the rest) carry the cutter's paths; this commands file is the
+    portable one.
+  - 60 of the 65 stdbit files are not done; nothing past WORKFLOW 1.
+  - Known limits of kct_bytes: one file per run on stdin; 9 categories,
+    named in its spec; anything else it does not look for.
+
+QUESTIONS FOR YOU
+  Q-R1 The modified copies entered ATOMS (no include; they pass alone).
+       Should a modified GNU copy stand in ATOMS, or in a stack of its
+       own (for example WORKFLOW-DERIVED), so ours and GNU-derived never
+       mix?
+  Q-R2 The copies keep GNU's LGPL notice verbatim, so GNU text now ships
+       in the package (only under kct/workflow/). Confirm.
+  Q-R3 Every m2 program carries the prelude's six syscall sites,
+       including open and close it may never call. Is "reachable set"
+       the audit rule for cartridges, or must unused sites be absent?

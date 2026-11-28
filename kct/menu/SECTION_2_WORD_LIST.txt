@@ -1,0 +1,214 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT MENU | SECTION 2 WORD LIST, published BEFORE anyone builds (round 1 lesson): sys/types.h, fcntl.h, unistd.h - measured by the compilers, not by memory
+# Measured 2026-11-21 18:06 UTC on Ubuntu glibc 2.39 headers: sys/types.h 049fc3ed84e81073..., fcntl.h 0a8ec5ef69559544..., unistd.h b7c94e0f780fccf2...; -std=c99 -D_POSIX_C_SOURCE=200809L (POSIX.1-2008, no GNU extensions).
+# MACROS: GNU cpp -dM on the headers minus on an empty file. TYPES and FUNCTIONS: clang -Xclang -ast-dump (TypedefDecl, FunctionDecl) minus an empty file.
+# Each word credited to the FIRST header (in the order above) that brings it. Names starting with _ are the implementation's (C99 7.1.3) and are not listed.
+# Builders: every word below gets a fate - MENU (value cited from an outside source: glibc 2.44 or Linux UAPI, file, line, sha256), REFUSED (reason measured), or CLOSED (reason).
+# Columns: WORD | header | kind | note
+blkcnt_t | sys/types.h | TYPE | 
+blksize_t | sys/types.h | TYPE | 
+clock_t | sys/types.h | TYPE | 
+clockid_t | sys/types.h | TYPE | 
+dev_t | sys/types.h | TYPE | 
+fsblkcnt_t | sys/types.h | TYPE | 
+fsfilcnt_t | sys/types.h | TYPE | 
+gid_t | sys/types.h | TYPE | 
+id_t | sys/types.h | TYPE | 
+ino_t | sys/types.h | TYPE | 
+int16_t | sys/types.h | TYPE | already in section 1
+int32_t | sys/types.h | TYPE | already in section 1
+int64_t | sys/types.h | TYPE | already in section 1
+int8_t | sys/types.h | TYPE | 
+mode_t | sys/types.h | TYPE | 
+nlink_t | sys/types.h | TYPE | 
+off_t | sys/types.h | TYPE | 
+pid_t | sys/types.h | TYPE | 
+pthread_attr_t | sys/types.h | TYPE | 
+pthread_barrier_t | sys/types.h | TYPE | 
+pthread_barrierattr_t | sys/types.h | TYPE | 
+pthread_cond_t | sys/types.h | TYPE | 
+pthread_condattr_t | sys/types.h | TYPE | 
+pthread_key_t | sys/types.h | TYPE | 
+pthread_mutex_t | sys/types.h | TYPE | 
+pthread_mutexattr_t | sys/types.h | TYPE | 
+pthread_once_t | sys/types.h | TYPE | 
+pthread_rwlock_t | sys/types.h | TYPE | 
+pthread_rwlockattr_t | sys/types.h | TYPE | 
+pthread_spinlock_t | sys/types.h | TYPE | 
+pthread_t | sys/types.h | TYPE | 
+register_t | sys/types.h | TYPE | 
+size_t | sys/types.h | TYPE | already in section 1
+ssize_t | sys/types.h | TYPE | already in section 1
+time_t | sys/types.h | TYPE | 
+timer_t | sys/types.h | TYPE | 
+u_int16_t | sys/types.h | TYPE | 
+u_int32_t | sys/types.h | TYPE | 
+u_int64_t | sys/types.h | TYPE | 
+u_int8_t | sys/types.h | TYPE | 
+uid_t | sys/types.h | TYPE | 
+AT_EACCESS | fcntl.h | MACRO | 
+AT_FDCWD | fcntl.h | MACRO | 
+AT_REMOVEDIR | fcntl.h | MACRO | 
+AT_SYMLINK_FOLLOW | fcntl.h | MACRO | 
+AT_SYMLINK_NOFOLLOW | fcntl.h | MACRO | 
+FD_CLOEXEC | fcntl.h | MACRO | 
+F_DUPFD | fcntl.h | MACRO | 
+F_DUPFD_CLOEXEC | fcntl.h | MACRO | 
+F_EXLCK | fcntl.h | MACRO | 
+F_GETFD | fcntl.h | MACRO | 
+F_GETFL | fcntl.h | MACRO | 
+F_GETLK | fcntl.h | MACRO | 
+F_GETLK64 | fcntl.h | MACRO | 
+F_GETOWN | fcntl.h | MACRO | 
+F_RDLCK | fcntl.h | MACRO | 
+F_SETFD | fcntl.h | MACRO | 
+F_SETFL | fcntl.h | MACRO | 
+F_SETLK | fcntl.h | MACRO | 
+F_SETLK64 | fcntl.h | MACRO | 
+F_SETLKW | fcntl.h | MACRO | 
+F_SETLKW64 | fcntl.h | MACRO | 
+F_SETOWN | fcntl.h | MACRO | 
+F_SHLCK | fcntl.h | MACRO | 
+F_UNLCK | fcntl.h | MACRO | 
+F_WRLCK | fcntl.h | MACRO | 
+O_ACCMODE | fcntl.h | MACRO | 
+O_APPEND | fcntl.h | MACRO | 
+O_ASYNC | fcntl.h | MACRO | 
+O_CLOEXEC | fcntl.h | MACRO | 
+O_CREAT | fcntl.h | MACRO | 
+O_DIRECTORY | fcntl.h | MACRO | 
+O_DSYNC | fcntl.h | MACRO | 
+O_EXCL | fcntl.h | MACRO | 
+O_FSYNC | fcntl.h | MACRO | 
+O_NDELAY | fcntl.h | MACRO | 
+O_NOCTTY | fcntl.h | MACRO | 
+O_NOFOLLOW | fcntl.h | MACRO | 
+O_NONBLOCK | fcntl.h | MACRO | 
+O_RDONLY | fcntl.h | MACRO | 
+O_RDWR | fcntl.h | MACRO | 
+O_RSYNC | fcntl.h | MACRO | 
+O_SYNC | fcntl.h | MACRO | 
+O_TRUNC | fcntl.h | MACRO | 
+O_WRONLY | fcntl.h | MACRO | 
+POSIX_FADV_DONTNEED | fcntl.h | MACRO | 
+POSIX_FADV_NOREUSE | fcntl.h | MACRO | 
+POSIX_FADV_NORMAL | fcntl.h | MACRO | 
+POSIX_FADV_RANDOM | fcntl.h | MACRO | 
+POSIX_FADV_SEQUENTIAL | fcntl.h | MACRO | 
+POSIX_FADV_WILLNEED | fcntl.h | MACRO | 
+SEEK_CUR | fcntl.h | MACRO | 
+SEEK_END | fcntl.h | MACRO | 
+SEEK_SET | fcntl.h | MACRO | 
+S_IFBLK | fcntl.h | MACRO | 
+S_IFCHR | fcntl.h | MACRO | 
+S_IFDIR | fcntl.h | MACRO | 
+S_IFIFO | fcntl.h | MACRO | 
+S_IFLNK | fcntl.h | MACRO | 
+S_IFMT | fcntl.h | MACRO | 
+S_IFREG | fcntl.h | MACRO | 
+S_IFSOCK | fcntl.h | MACRO | 
+S_IRGRP | fcntl.h | MACRO | 
+S_IROTH | fcntl.h | MACRO | 
+S_IRUSR | fcntl.h | MACRO | 
+S_IRWXG | fcntl.h | MACRO | 
+S_IRWXO | fcntl.h | MACRO | 
+S_IRWXU | fcntl.h | MACRO | 
+S_ISGID | fcntl.h | MACRO | 
+S_ISUID | fcntl.h | MACRO | 
+S_IWGRP | fcntl.h | MACRO | 
+S_IWOTH | fcntl.h | MACRO | 
+S_IWUSR | fcntl.h | MACRO | 
+S_IXGRP | fcntl.h | MACRO | 
+S_IXOTH | fcntl.h | MACRO | 
+S_IXUSR | fcntl.h | MACRO | 
+UTIME_NOW | fcntl.h | MACRO | 
+UTIME_OMIT | fcntl.h | MACRO | 
+st_atime | fcntl.h | MACRO | 
+st_ctime | fcntl.h | MACRO | 
+st_mtime | fcntl.h | MACRO | 
+creat | fcntl.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fcntl | fcntl.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+open | fcntl.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+openat | fcntl.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+posix_fadvise | fcntl.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+posix_fallocate | fcntl.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+F_OK | unistd.h | MACRO | 
+NULL | unistd.h | MACRO | already in section 1
+R_OK | unistd.h | MACRO | 
+STDERR_FILENO | unistd.h | MACRO | 
+STDIN_FILENO | unistd.h | MACRO | 
+STDOUT_FILENO | unistd.h | MACRO | 
+W_OK | unistd.h | MACRO | 
+X_OK | unistd.h | MACRO | 
+intptr_t | unistd.h | TYPE | already in section 1
+useconds_t | unistd.h | TYPE | 
+access | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+alarm | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+chdir | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+chown | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+close | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+confstr | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+dup | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+dup2 | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+execl | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+execle | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+execlp | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+execv | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+execve | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+execvp | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+faccessat | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fchdir | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fchown | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fchownat | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fdatasync | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fexecve | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fork | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fpathconf | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+fsync | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+ftruncate | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getcwd | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getegid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+geteuid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getgid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getgroups | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+gethostname | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getlogin | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getlogin_r | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getopt | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getpgid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getpgrp | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getpid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getppid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getsid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+getuid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+isatty | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+lchown | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+link | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+linkat | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+lseek | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+pathconf | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+pause | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+pipe | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+pread | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+pwrite | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+read | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+readlink | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+readlinkat | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+rmdir | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+setegid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+seteuid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+setgid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+setpgid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+setsid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+setuid | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+sleep | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+symlink | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+symlinkat | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+sysconf | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+tcgetpgrp | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+tcsetpgrp | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+truncate | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+ttyname | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+ttyname_r | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+unlink | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+unlinkat | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |
+write | unistd.h | FUNCTION (an ACTION - a later round, atoms with their system calls) |

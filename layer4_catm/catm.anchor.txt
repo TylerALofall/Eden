@@ -1,0 +1,27 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 4 CATM | hash anchor for binary (R4)
+binary:        layer4_catm/catm
+sha256:        741a651aa7e7624f2d375ec4d8e8669638ca43e7ac9d76f153684b2f60637498
+size:          520 bytes
+stamp:         CLAIMED (oracle agreement). VERIFIED awaits a ruling on what
+               "self-host" means for a layer that is not an assembler.
+               UPDATE 2026-11-17 23:23 UTC: VERIFIED under ruling A-15 (oracle +
+               rebuilt identically by hex2 + self-application vs printf+cat);
+               second lineage reproduced all three legs. Binary unchanged.
+source:        layer4_catm/catm.hex2       sha256 6ae4dba84317c00396806d64c3e2665da34634196d0a136947bb622c0df55c75
+oracle source: layer4_catm/catm_oracle.s   sha256 8342841a7448b8aca8cb980ec6494c56301e70005ac9b53d9b28e6074331ac0b
+built by:      layer3_hex2/hex2 (sha256 68ecc490...d7e6) from catm.hex2
+               First layer whose jumps and calls are labels: hex2 computed
+               every distance; the author chose only short or near.
+how it was checked:
+  1. GNU as 2.42 + objcopy on catm_oracle.s gives the same 520 bytes
+     (the assembler chose short/near and computed every distance itself)
+  2. hex2 rebuilds catm identically from catm.hex2
+  3. behavior oracle: catm's output for 4 files == printf headers + cat bodies
+     (619 bytes); catm applied to its own source and binary == printf + cat
+  4. 15 behavior tests: every exit code except 13 (close failed), all edges
+  5. syscall audit (objdump): 7 syscall instructions; numbers 0 (3 times),
+     1, 2, 3, 60, all inside the A-14 set
+not tested: exit 13 (close failed) - no clean way found to make close fail.
+assembler-computed header fields (from labels): e_entry, e_phoff, e_ehsize,
+  e_phentsize, code p_filesz, code p_memsz. All other header bytes are author data (R3).
+history: p_filesz/p_memsz were first typed as 544; the oracle said 520 and was right.

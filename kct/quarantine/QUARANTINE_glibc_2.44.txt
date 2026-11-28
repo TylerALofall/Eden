@@ -1,0 +1,19 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | QUARANTINE, glibc 2.44: files taken out of ATOMS and DERIVED by the Architect's order - held, not refused; nothing deleted; reversible by his word
+Written 2026-11-19 16:31 UTC by a Claude session in the cutter's seat.
+His words (chat; curly apostrophe and ellipsis written as 7-bit, A-29): as far as the elf and Foobar thing I don't know Linux enough to know what tjose scripts do I say make a quarentine folder and move them there
+Earlier, same chat: "foo", and "bar" by definition is the chaos I want to avoid so if that's just opening garbage I want it removed manually to the refuse
+What went in: the 10 ATOMS that define foo or bar, and the 1 DERIVED file built on the bar file. Other test-module ATOMS stay where they are until he names them (dlfcn/modstatic3.c defines getfoo and setfoo: asked).
+GNU text is not shipped (LGPL); each file is named by path and sha256 in glibc-2.44.tar.xz sha256 37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667.
+Byte-identical pairs among them: elf/liborigin-mod.c == elf/tst-non-directory-mod.c; elf/reldep4mod1.c == elf/reldep4mod3.c. No other DERIVED file leans on any of the 11.
+Columns: from-stack path bytes sha256
+ATOMS elf/liborigin-mod.c 19 2b13c5038182df0ec2cda941254eebe764aecd7169de27e4b067c6dd336904ca
+ATOMS elf/reldep4mod1.c 49 f7fee298c7f519ff74814a3f8d9878a9cacabda04273c81e01e4284699a6e649
+ATOMS elf/reldep4mod3.c 49 f7fee298c7f519ff74814a3f8d9878a9cacabda04273c81e01e4284699a6e649
+ATOMS elf/reldep6mod4.c 100 269f440d3551cb32e8d4f1d78fdcb26376c3b6565ff1fdfec6c0a5762b10cc7d
+ATOMS elf/tst-audit18mod.c 854 e08b351bb552b47897a3eb01fa3d372682f57e684716156a21efd31cc2efa99e
+ATOMS elf/tst-audit23mod.c 853 ecb8c7e2d264cebb99d21f993a70f04aea140e823e75d3c8e8f7e3b641da5bce
+ATOMS elf/tst-non-directory-mod.c 19 2b13c5038182df0ec2cda941254eebe764aecd7169de27e4b067c6dd336904ca
+ATOMS elf/tst-null-argv-lib.c 943 ab40f4f65c0d24543ff97a33e012a57635ae51c6dcfe2aac4a55095a62372c6c
+ATOMS elf/tst-pie1.c 32 48db731269460106b8bd42ebb6e810ddabd1f99e70437b1663437bded4917bea
+ATOMS elf/tst-relr-mod3b.c 870 c3bd89f28f6c04902927f1cc89df57efc53a8ef72b1fb335806ddd8adcfc7407
+DERIVED elf/tst-relr-mod4b.c 888 98b03f2330a1620e54eb58fdbb5c4515a1757298b43311f289aa263925a1e66d

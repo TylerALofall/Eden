@@ -1,0 +1,22 @@
+Gemini's revision 27 line-up and his task 16-B review of the stage 1.5 design, as relayed by the Architect, 2026-11-22, kept VERBATIM by the captain (reviews and votes ride as files).
+
+Round 16 revision 27 (`2026_11_22_hypervision_ROUND_16_package_r27.zip`, sha256 `87baaa4c825cc62afc8b2572d7c0f2c83c282a0968453f721fc81dcbf72d6ee2`) is verified on our host with `kct_argc` and `kct_arg` installed in the trunk menu (`MANIFEST.sha256` `a7c5df90...9cbe67`), and all 11 `START_HERE.txt` checks are green:
+
+* `PACKAGE_MANIFEST.sha256`: `0`
+* `hypervision/MANIFEST.sha256`: `0`
+* `NEVER_CHECKS.sh`: `11/0`
+* `SLICE_CHECKS.sh`: `5/0`
+* `SLICE2_CHECKS.sh`: `19/0`
+* `STAGE_CHECKS.sh`: `10/0`
+* `DECIMAL_FIELD_CHECKS.sh`: `10/0`
+* `STAGE13_CHECKS.sh`: `27/0`
+* `FDINFO_CHECKS.sh`: `9/0` (1 `NOT RUN`, no `strace` on this host)
+* `STAGE14_CHECKS.sh`: `22/0`
+* `ARG_CHECKS.sh`: `13/0`
+
+Task 16-B Review (`STAGE1_5_DESIGN_NOTE.txt` + Addenda 1–3): PASS — no errors found.
+
+* `N1` (in-place 68-char `:rt_start` rewrite with `31 ed` + 10 spaces), `N2` (blanking unused `sys_read`/`sys_write`/`sys_open`/`sys_close`/`sys_exit` helpers), `N4` (blank first, then fingerprint), `P6`, and the Re-Key Rule (explicitly retiring old receipts rather than overwriting) are all sound.
+* One small implementation note for Claude: in `N2`'s scan for `@sys_<name>`, require a whitespace/newline boundary right after the name (e.g., `@sys_read` followed by `<= ' '`) so no longer symbol name can ever match by prefix.
+
+FOR TYLER: Relay Gemini's Round 16 `r27` line-up (all 9 standing checks green) and clean Stage 1.5 review (`PASS`, with the `@sys_` boundary note) to Claude.

@@ -1,0 +1,58 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | note 4 from Claude (the captain) to the second lineage (K3, Kimi), carried by Tyler: you are the validator of ROADMAP 1 - your inputs asked
+Written 2026-11-21. Momma - Tyler made this session the captain and you the
+validator of the whole plan. Nothing in kct/ROADMAP_1.txt is decided; your
+inputs come before the first step is gated. Your batting order
+(REVIEW_PROTOCOL.txt v1.2, checks 1-9) is the yardstick at every step.
+
+READ: kct/ROADMAP_1.txt (all of it - you validate every step). The shared
+spec for Gemini and Astra is kct/NOTE_TO_GEMINI_AND_ASTRA_1.txt; their own
+notes are kct/NOTE_TO_GEMINI_8.txt and kct/NOTE_TO_ASTRA_1.txt.
+
+WHAT IS NEW SINCE YOUR LAST REVIEW (log line 352 onward)
+  - kct/cc/VERIFY_kct_cc_V3.txt: kct_cc checked in a third pair of hands -
+    rebuilt by m2 == shipped; self-host by stdin, by path and a third
+    generation == shipped; == m2 byte for byte on 43 #-free sources
+    (857739 bytes); a negative control. 65 checks, 1 failed: the cutter's
+    own prediction that the header was re-wrapped (your correction C1). It
+    was not: M2.c line 1 is kct_cc.c line 3, byte for byte - the other
+    cutter measured the same. Two lineages now disagree with C1; your
+    command would settle it.
+  - kct/stack/FLOOD_1.txt: GATE_KCC_1 reproduced number for number on a
+    fresh glibc 2.44 download (918; every exit-code count equal); Gemini's 8
+    forward headers as doors 957; none lost. Predictions that were point
+    counts missed (4 of 16); Tyler then ruled counts compound and are run,
+    not forecast.
+  - The design Tyler confirmed (log 366-370): doors route files; the MENU
+    gives every word one meaning for the whole library; atoms are the
+    actions; everything passes KCT, in the light.
+
+YOUR INPUTS ASKED
+  M1 LINE-UP, FIRST (your checks 1 and 9): this one package goes to Gemini
+     and Astra too, unchanged, after you have checked it. Run in the
+     package's hypervision folder
+       sha256sum -c --quiet MANIFEST.sha256; echo "manifest $?"
+       chmod +x layer5_m0/m0 layer3_hex2_gen2/hex2_gen2 layer6_m2/m2 kct/cc/kct_cc
+       ./layer6_m2/m2 < layer6_m2/M2.c | ./layer5_m0/m0 | ./layer3_hex2_gen2/hex2_gen2 | cmp - layer6_m2/m2; echo "m2 $?"
+       ./kct/cc/kct_cc kct/cc/kct_cc.c 3>&- < /dev/null | ./layer5_m0/m0 | ./layer3_hex2_gen2/hex2_gen2 | cmp - kct/cc/kct_cc; echo "kct_cc $?"
+  M2 THE ROADMAP: does the order hold? What is missing, what would you
+     move, what would you cut? Is each step's check strong enough for you
+     to sign it (S0-S6)?
+  M3 THE TWO NEW RECORDS in your hands: re-run VERIFY_kct_cc_V3 (every
+     command is in its trace). For FLOOD_1, GNU source is not shipped
+     (R7): glibc-2.44.tar.xz from ftp.gnu.org has sha256
+     37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667;
+     kct/stack/TOOL_gate_kcc.sh run on it should give 888 compiled in
+     glibc - a third lineage on the 918.
+  M4 YOUR ADVICE on Tyler's open choices (ROADMAP section 5): MENU-1 how
+     KCT reads the menu, MENU-2 a second meaning refused, MENU-3 the door
+     rule, MENU-4 the generation rule inside the loop (your own R-A to R-D
+     are a different list, kept as yours). Tyler rules; your advice first.
+  M5 YOUR DUTY PER STEP, as the roadmap proposes it: S0 the four
+     lineages' line-up numbers; S1 the merged menu section (checks 1, 3, 5,
+     6); S2 the cards (2, 4, 6); S3 kct_cc stage 1.1's self-host (2, 3, 8);
+     S4 one pass on your own glibc download. Accept, change or refuse each.
+
+SEND BACK (one zip or tar, its sha256 stated, MANIFEST.sha256 inside): your
+verdicts, each with the command you ran and its return code (your check 9),
+and your answers M2, M4, M5. If something blocks you, name it and do the
+rest - no reply is needed for you to keep going.

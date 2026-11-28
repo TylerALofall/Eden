@@ -1,0 +1,51 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | cartridge kct_fnvchain: the log chain instrument rebuilt under KCT - spec and predictions, written and logged before any code
+Written 2026-11-20 00:05 UTC by a Claude session in the cutter's seat, on the Architect's ruling
+(chat): KCT is not wrong it's the new right way ! Remember this all new files
+should build under KCT if not they are old.
+
+WHY
+  The census (this session): every file of ours builds under KCT in its
+  real build - 60 alone; the drivers with their blocks; hello_bm and
+  guard_bm through kct_front - except tools/fnvchain.c, the instrument
+  that chains our own log, written 2026-11-17 before m2 existed (log line
+  6): #define, typedef, static, const, inline asm, unsigned long long. It
+  is ours, so it is rebuilt under KCT. tools/fnvchain.c stays on record,
+  untouched. Outside judges stay outside KCT on purpose (no system
+  checking system): the gcc references, GNU as, verify_boot_contract,
+  the bench controls, the gcc shim.
+
+THE SPEC (the same as tools/fnvchain.c)
+  Reads lines on stdin; writes each line back with " | fnv64=" and 16
+  lowercase hex digits. Line 1 is FNV-1a 64 from the offset basis
+  0xcbf29ce484222325 (prime 0x100000001b3) over its bytes, newline
+  excluded; every later line starts from the previous line's value.
+  Exit 0 ok; 2 a line over 4096 bytes; 3 read failed; 4 the last line
+  has no newline; 5 write failed. Syscalls: read 0, write 1, exit 60.
+  The 16-hex-digit constant is built from two 8-digit halves (m2 takes at
+  most 15 digits in a literal - M2.c line 538).
+
+PREDICTIONS
+  K1 kct/kct_fnvchain.c builds by m2 | m0 | hex2-gen2 (0/0/0); kct_bytes
+     clean; no # line; calls read, write, exit only; frames under 4096.
+  K2 The published FNV-1a 64 vectors: the line "abc" gives
+     e71fa2190541574b; the empty line gives cbf29ce484222325.
+  K3 On the whole of hypervision_log_body.txt and of
+     kct/GATE_LOG_glibc_2.44.body.txt its output == the shipped chained
+     logs (cmp 0) and == tools/fnvchain's output (cmp 0).
+  K4 Exit codes equal tools/fnvchain's: no final newline 4; a 4097-byte
+     line 2; a 4096-byte line 0; stdin a directory 3; stdout closed 5.
+
+RESULTS (2026-11-20 00:06 UTC; the 36 lines above are as logged before any code)
+  K1 PASS  m2 | m0 | hex2-gen2 0/0/0; 1947 bytes, sha256
+           56ec4fa0c0217b586adf593f2581a9a204d4bd45624828e503fc1b8132bdee4b; kct_bytes clean; no # line; calls read and
+           write (it ends by returning from main - m2's prelude makes the exit
+           call); frame 80 bytes.
+  K2 PASS  "abc" -> e71fa2190541574b; the empty line -> cbf29ce484222325 -
+           the published FNV-1a 64 vectors.
+  K3 PASS  both shipped chained logs re-derived (291 and the gate log's
+           lines, cmp 0); == the old gcc-built tool on the whole log.
+  K4 PASS  exit codes equal the old tool's: 4, 2, 0, 3, 5.
+  From the next log line on, the log is chained by this KCT build. The old
+  tools/fnvchain.c stays on record; the checks shipped before today still
+  build it, as they were logged.
+  Checks: kct/KFNV_CHECKS.sh.

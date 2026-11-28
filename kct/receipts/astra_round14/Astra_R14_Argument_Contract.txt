@@ -1,0 +1,106 @@
+SHAKTI KCT / ROUND 14 / ASTRA
+Argument contract for publication and independent testing
+
+Base r23, SHA-256
+bb09f6450a12088a9cfc868c64995e295322aea758587677ad6ca172e118f2ec
+Authority: 13-A adopted option C with amendments M1-M3.
+Status: specification. The expected results below precede implementation.
+Target: the KCT Linux x86-64 LP64 startup and its freestanding gcc witness.
+
+PUBLIC INTERFACE
+
+    long kct_argc(void);
+    long kct_arg(long i, struct kct_obj *dst);
+
+kct_argc returns the nonnegative count supplied at process entry, including
+slot zero when present. It returns the count for the whole invocation on
+every call. It writes nothing. A count of zero has no valid index.
+
+kct_arg copies one argument by zero-based index. Slot zero is exactly the
+invocation's argv[0], even if empty or different from the executable path.
+Spaces, high bytes and every other nonzero byte are opaque data. The first
+zero terminates the argument. There is no decoding, quoting or splitting.
+
+SUCCESS AND OWNERSHIP
+
+For a payload of length n, success returns n and copies its n bytes and one
+terminating NUL into dst->base starting at offset zero. All bytes after the
+terminator are preserved. An empty argument succeeds with return 0 and one
+zero byte written. Its minimum capacity is one. The length returned can be
+passed directly to an output atom to emit only the payload.
+
+The caller supplies either a null handle or a valid struct kct_obj with
+char *base and unsigned long cap. A non-null base denotes caller-owned
+storage writable for cap bytes. The destination storage is disjoint from
+the handle and process startup data. The argument vector and its strings
+are intact and stable during the call. Both functions are read-only with
+respect to process startup data. Neither returns an address, changes the
+handle fields, allocates memory, performs I/O or makes a system call.
+
+FIRST FAILED CHECK WINS
+
+1. Missing destination: if dst is null, or dst->base is null, return -4103.
+   Stop before reading the count or an argument.
+2. Invalid index: if i is negative or i >= argc, return -4104. Establish
+   the index bound before fetching an argv slot. Index argc is invalid,
+   even though the startup vector has a null sentinel there.
+3. Insufficient room: with a valid index, cap zero returns -4105 before
+   reading a payload byte. Otherwise scan only the selected argument, up
+   to cap bytes, stopping at the first NUL. If all cap bytes are nonzero,
+   return -4105. This also covers a buffer that fits just the payload.
+4. Only after a NUL is found at offset n < cap may copying begin. Copy
+   through that NUL and return n. Use the bound n < cap directly so the
+   room test needs no addition. There is no fixed argument-size buffer.
+
+Every error preserves the entire destination, its guards and both handle
+fields. No truncation, partial copy, clearing or added terminator on error.
+There is no cursor: indices may be repeated or requested in any order.
+Environment entries, the sentinel and the auxiliary vector are outside
+both public operations. No environment entry is inspected or returned.
+
+STARTUP AND SIDE VOTE
+
+The same C atom source serves both builds. KCT supplies the explicit
+entry-frame anchor for programs using sys_argp (M1). The gcc shim captures
+the incoming stack pointer before alignment (M2). The compiler design
+owns both mechanisms. Public results are independent of caller depth.
+Astra's 14-A vote remains AYE. The r23 tally is open. Both outcomes use
+this same public contract, error order and byte-level oracle.
+
+BLIND ACCEPTANCE / EXPECTED BEFORE BUILD
+
+Set argv[0] explicitly to the five ASCII bytes "probe" on both launches.
+Supply an empty argument and the single argument "two words" in that order.
+Use a fresh destination for each call, prefilled with A5 hex, including a
+guard on each side. Compare return, both handle fields, every byte and
+both guards. Record lengths separately from byte content. Expected values
+come from the literal launch vector, independently of either atom build.
+
+Index    Cap    Return    Bytes written (hex)
+  0        6       5      70 72 6f 62 65 00
+  1        1       0      00
+  2       10       9      74 77 6f 20 77 6f 72 64 73 00
+  2       12       9      same ten bytes, then A5 A5 preserved
+  2        9   -4105      none
+  1        0   -4105      none (non-null base)
+ -1       12   -4104      none
+  3        0   -4104      none (non-null base)
+
+M3: run kct_argc and the copy cases directly from main and again from a
+third nested caller (main -> a -> b -> c; c calls the public interface).
+Expect argc = 3 throughout. Match all four paths: direct and nested on
+KCT, direct and nested on gcc. Compare each with the literal expectation
+as well as with its peers. Include repeated indices in reverse order.
+
+Additional cases for an independent judge:
+* Supply a null handle with i = -1, then a null base with cap = 0 and
+  i = argc. Both return -4103. A valid handle with i = -1 and cap = 0
+  returns -4104. These cases distinguish all three priorities.
+* Launch with argv[0] alone; count = 1 and index 1 returns -4104.
+  Set a recognizable environment entry and repeat with a different value.
+  The same index is refused and all public results stay identical.
+* Supply a payload consisting of bytes 80 ff. With cap = 3 expect return
+  2 and bytes 80 ff 00. Use a base displaced one byte inside the buffer.
+* Negative control for the judge: change the expected 00 for the empty
+  argument to A5. The comparison must report a mismatch even though the
+  expected and actual return values are both zero.

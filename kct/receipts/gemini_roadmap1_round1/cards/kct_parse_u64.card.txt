@@ -1,0 +1,11 @@
+/*
+ATOM        kct_parse_u64
+WORD        INTERNAL
+MEANING     Strict unsigned decimal string parser with overflow check; NOT C99 7.20.1.4 strtoul (no base/endptr/whitespace/sign)
+INPUTS      s: char * - NUL-terminated ASCII decimal digits; out: unsigned long * - destination for parsed value
+OUTPUT      long - 0 on success (writes *out), 22 on invalid/empty/null, 34 on uint64 overflow
+ERRORS      22 (EINVAL) on null s, null out, empty string, or non-digit byte; 34 (ERANGE) on value > UINT64_MAX
+SYSCALLS    none
+DETERMINISM pure over (s, out)
+ORACLE      dual-build driver (kct_atoms/tests/atoms_driver.c): m2 == gcc byte-for-byte
+*/

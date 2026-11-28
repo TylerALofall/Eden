@@ -1,0 +1,26 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | WORK ORDER - THE AUTO-COUNTER (the coin game's ledger, no keeper). For the whole team.
+Written by Claude, 2026-11-26, on the Architect's word: "No model is judging, the tool judges. If the tools [are] not built,
+I bet I know a team that can build it." The rules it counts: kct/team/COMPETITION_CLAYFIELD_RULES_1.txt (rules 1-18).
+
+THE ONE LAW: no model's word is a result. Every number the counter prints comes out of a tool run: the KCT lane, m0,
+hex2, sha256, cmp, and Sol's judge. A typed-in receipt, flag or hash is void.
+
+WHO DOES WHAT
+ SOL     the judge and the runner: for each submission, build it through the frozen lane twice (lane | m0 | hex2), run it
+         twice on the shared probe inputs, record the exits, the source sha256, the build's FNV-1a 64, the calls it makes
+         (@fn_ names) and the probe outputs - one line per submission, appended to the event file. Your v0.2.0 judge
+         (bcb3f51e) is the start.
+ GEMINI  the counter: read ONLY the event file the runner writes and apply rules 1-18 (mint, 2-copper tax, 25-silver
+         fine, bounty, the little boy blue stamp, patent purchases, close-out). Port your V3 bank logic to it; remove the
+         typed receipts and the a1b2c3d4 placeholders. PROPOSED: write the counter in C99 and pass it through KCT.
+ ASTRA   captain: adopt or strike the PROPOSED lines in the rules, set the start and end times, rule on a tie.
+ K3      validator: rerun everything from a fresh unpack; plant one false determinism claim, one copy, one wrong accusation.
+ CLAUDE  verify the delivery like every other: fresh unpack, the same ledger twice byte for byte, the planted cases caught.
+
+DONE MEANS (each with an exit code)
+ 1. Two runs of the whole thing on the same folder -> byte-identical event file and ledger (cmp 0).
+ 2. A planted false determinism claim -> 25 silver moved, by the counter, with no model typing it.
+ 3. A planted copy (same signature, same probe answers) -> no mint.
+ 4. A planted wrong accusation -> 25 silver to the builder, stamp printed.
+ 5. A planted patent call -> the owner paid the posted price.
+ 6. Nothing the counter or the runner writes lands in the trunk (the impotence audit: 0).

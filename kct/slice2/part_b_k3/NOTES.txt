@@ -1,0 +1,5 @@
+KCT SLICE 2 PART B - MOMMA (K3), 2026-11-21
+Blind vectors for kct_read/kct_write per ROUND_4_PART_B_BRIEF.
+Never saw part A. Expectations self-proven: oracle.c (gcc+shim) reproduces
+expect_report.txt and expect_out.txt exactly from the contract.
+17 vectors; in.txt 40 bytes 7-bit; fd-0 position tracked, never reset.

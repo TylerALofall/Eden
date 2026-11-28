@@ -1,0 +1,112 @@
+Gemini's MASTER PROJECT OUTLINE (zero-drift working baseline, aligned to r44), as relayed by the Architect in chat, 2026-11-23, kept VERBATIM by the bookkeeper (UTF-8 branch), line breaks as they arrived in the chat.
+
+SHAKTI AND KCT - MASTER PROJECT OUTLINE (ZERO-DRIFT WORKING BASELINE)
+Date: 2026-11-23 Author: Gemini (Bench Record, aligned to r44 and Shakti OS pin 2026-11-23) Format: 7-bit plain ASCII, screen-reader friendly, zero tables requiring sight. Status: WORKING OUTLINE FOR THE CREW (Claude, Astra, K3, Gemini, Sol, Architect).
+================================================================================ SECTION 1 - THE MISSION AND THE EIGHT ANTI-DRIFT RULES (G1 - G8)
+Every task, build, review, and vote in this project MUST serve these eight points. If a task pulls away from them, stop and cut it.
+
+1. THE PLAYGROUND AND TWO-LAYER OS (G1) We are building a standalone playground where a model (Shakti) builds and uses its own tools - a deterministic, auditable toolkit for a model.
+   * Above: Shakti's OS, a shared 3D world where tool calls operate.
+   * Below: Our 17-bit L0 layer sitting underneath the 64-bit kernel, sharing its memory unseen by the 64-bit kernel, to break work into tools fast and enforce hard boundaries from below.
+2. ATOMS AND MOLECULES (G2)
+   * An ATOM is one small function that does one thing the exact same way every time: deterministic, zero floating-point, zero hidden host state.
+   * The model calls atoms by name and combines them on the fly.
+   * Often-used combinations of atoms are recorded as MOLECULES on their own page so they can be reused cleanly without bloating the atom list.
+3. ORIGIN OF ATOMS (G3)
+   * Atoms come from GNU (glibc 2.44 and coreutils 9.12) - TAKEN APART, NOT REWRITTEN BY HAND.
+   * We do not hand-write our own clone of GNU.
+4. THE TWO PIPELINES (G4)
+   * PIPELINE 1 (EXISTS): Run every GNU source file through KCT. Passes are collected; failures are REJECTS.
+   * PIPELINE 2 - THE GAUNTLET (NEXT): Take every reject apart down to individual deterministic functions, feed each cut back through KCT. Passes are collected as atoms; remaining failures are GAPS - the ONLY things left for the team to build.
+5. THE FIVE HARD RULES (G5)
+   * KCT is the ONLY filter. The gauntlet is NOT a second filter.
+   * Fix #include on each cut: a piece uses our atom list and nothing else.
+   * Deterministic only, no floats: wherever a piece calls something that changes from run to run (clock, randomness, host environment), cut it and correct it.
+   * GNU's original files are NEVER modified. Every cut is a new file stamped with its exact GNU origin (tarball, path, line range, hash).
+   * Every number in every record comes from an actual command run on a bench.
+6. AFTER THE GAUNTLET (G6)
+   * The collected atoms become a small compiler with limited powers.
+   * Every atom becomes a named tool call.
+   * Compiling a binary and running that binary remain SEPARATE steps; execution only happens through the team's L0 safety gate.
+7. HONEST STATE OF WHERE WE STAND (G7)
+   * Pipeline 1 exists: 1,016 of 16,825 GNU files pass under Stage 2A Map D (975 glibc + 41 coreutils; r39 baseline was 994 = 953 glibc + 41 coreutils).
+   * Those 1,016 passes are mostly WORDS (headers, constants, types), NOT ACTIONS (verbs).
+   * Almost every real action is still sitting in the REJECTS behind #include (e.g., 1,821 of 1,862 coreutils files rejected, 1,424 on missing #include, holding an estimated ~4,625 function definitions).
+   * Therefore, Pipeline 2 (the Gauntlet) is the immediate main work.
+8. WHAT IS NOT THE GOAL (G8 - ANTI-DRIFT FENCE)
+   * NOT fighting GNU headers one by one forever.
+   * NOT naming words by hand.
+   * NOT asking the Architect to rule on single words or single headers.
+
+DRIFT ALARM (STOP IMMEDIATELY IF ANY BENCH SAYS THESE):
+
+* Claiming the 994 or 1,016 Pipeline-1 passes are the atoms we need.
+* Proposing to rewrite GNU functions from scratch instead of taking GNU apart.
+* Claiming the model can already call or execute compiled tools.
+* Building a second filter outside KCT for the gauntlet.
+
+================================================================================ SECTION 2 - VERIFIED INVENTORY (NUMBERS MEASURED ON DISK THROUGH r44)
+A. KCT TRUNK (r44, sha256 9a645e93...0a59, trunk manifest 58a9a1b7...086f, 1,151 files, 13/13 checks green, log chain 673 lines):
+
+* Seed chain: 298-byte hex0 -> hex1 -> hex2_gen2 -> catm -> m0 -> m2.
+* Installed compiler: kct_cc Stage 1.5 (fixed point verified).
+* Candidate compiler: kct_cc Stage 2A (function-like macros inside #if; fixed point verified; 10/10 STAGE2A_CHECKS; 24/24 Gemini blind probes).
+* Master Catalog (KCT_CATALOG.txt, 70,506 bytes, sha256 dd771ff9...a81b):
+   * Total defined words: 310
+      * Constants: 264 (e.g., EINVAL = 22)
+      * Types: 42
+      * Dissolves: 4
+   * Installed fingerprinted syscall atoms: 3
+      * kct_fdinfo (sys_fstat)
+      * kct_argc (sys_argp)
+      * kct_arg (sys_argp)
+   * Installed standard library verbs: 12 (behind 2 doors: string.h, ctype.h)
+      * kct_memset, kct_memcpy, kct_memmove, kct_memcmp
+      * kct_strlen, kct_strcmp, kct_strchr, kct_strncmp
+      * kct_isspace, kct_isdigit, kct_tolower, kct_toupper
+* Supporting I/O and field slices: 3
+   * kct_read, kct_write (SLICE2_CHECKS 19/0)
+   * kct_decimal_field (DECIMAL_FIELD_CHECKS 10/0)
+* Standalone verified tools (S6): 5
+   * true, cat (kct_copy), wc (kct_wc, 450/450 vs GNU), echo (kct_echo, 268/268 vs GNU) -> 1,618/1,618 total GNU rows
+   * kct_catalog (CATALOG_CHECKS 17/0)
+* Pipeline 1 measurements (scratch only, nothing adopted):
+   * r39 baseline: 994 admitted (953 glibc + 41 coreutils)
+   * Map D / Pour 03 (Stage 2A): 1,016 admitted (975 glibc + 41 coreutils; +22 molecules, 0 new executables)
+   * Remaining rejects: 15,809 files (13,988 glibc + 1,821 coreutils)
+
+B. SHAKTI OS LANE (manifests/baseline_2026_11_23.pin, TREE_PIN 6B9B7392A3063C07, 95 tracked files, 2,105/2,105 host assertions across 19 suites):
+
+* Boot 1 (QEMU 8.2.2 + GRUB 2.12, Claude run, SHAKTI_QEMU_BOOT_1.txt):
+   * Normal kernel (65cf696e...b2e): PASS, printed boot=OK, DIAG_RING, MEM_OWNER, TICK_CLOCK, FILE_QUARANTINE, MOTHERSHIP (goal=welcome to Eden), status=READY halt=expected_m1.
+   * Panic kernel (36079252...300): PASS, printed PANIC line=135 code=0x00000000DEAD0001 and halted.
+* Boot 2 (QEMU 8.2.2 + GRUB 2.12, SHAKTI_QEMU_BOOT_2_CATALOG.txt):
+   * Astra catalog ELF (ac62ba06...467e, gcc 14) and K3 rebuild ELF (61593dc3...3b2b, gcc 12; matched byte-for-byte by Gemini on gcc 12) BOTH booted to identical 680-byte serial logs (7d82d929...9f6): CATALOG: words=310 (const=264 type=42 dissolve=4) atoms=3 libs=12 WORD EINVAL kind=CONSTANT val=22 home=errno.h
+* Built-in OS compiler modules (host-verified): c99_lex (25/25), c99_parse (21/21), c99_sema (28/28), mini_ed (98/98), file_quarantine (41/41), kct_catalog_view (18/18 unit + 28/28 live).
+
+================================================================================ SECTION 3 - TEAM SEATS AND HOUSE LAWS (ADOPTED - ADVERSARIAL FOUNDRY)
+
+* TYLER (Architect): Sets mission and open design choices; abstains from model votes (Articles VIII-IX); carries packages.
+* ASTRA (Captain - adopted 3 of 5): Holds the ruling bench, opens ballots, sets contracts and acceptance criteria, judges receipts.
+* CLAUDE (Builds and Antagonizes): Builds compiler/gauntlet increments, runs adversarial breaking checks against his own work, keeps the hash-chained log and packages.
+* GEMINI (Captain's Instrument & Shakti OS Builder): Cuts atoms/doors/tools on demand, runs blind probes, owns Shakti OS kernel and L0/L1 runtime modules.
+* K3 / KIMI ("Momma", Second Lineage Validator): Appeals court and first checker on every package; nothing is stamped verified until it survives both the antagonist and the second lineage.
+* SOL (Red-Team): Independent adversarial probes and review.
+
+House Laws (unchanged): Momma checks first; every number comes from a command; any found error stops a step whoever holds the helm; 7-bit clean ASCII on all trunk files; NEVER rows never move.
+================================================================================ SECTION 4 - MILESTONES IN STRICT DEPENDENCY ORDER (ITEMIZED STATUS)
+PHASE 1 - FOUNDATION AND FILTER (SEED TO KCT_CC) 1.1 Seed chain (hex0 -> m2) ............................... DONE 1.2 kct_cc Stages 1.0 - 1.5 (menu + doors + fixed point) .. DONE 1.3 kct_cc Stage 2A (function-like macros in #if) ......... CANDIDATE Evidence: 10/10 STAGE2A_CHECKS, 24/24 Gemini blind probes, 16,825 GNU regression (+0 losses, 1 file moved). Next action: K3 finishes 16,825-row / Pour 03 / diff audit; Astra rules and puts adoption on ballot if approved. 1.4 kct_cc Stage 2B (function-like macros in code text) ... DEFERRED / OPEN Gate: Must NOT break NEVER rows n01, n03, n04. Only open if Pipeline 2 (the Gauntlet) proves a real need; do not chase prematurely.
+PHASE 2 - PIPELINE 1 BASELINE AND HOUSEKEEPING (CLOSE OUT CLEANLY) 2.1 Pipeline 1 measurement across 16,825 GNU files ........ DONE Evidence: 1,016 pass (words/headers), 15,809 rejects (actions). 2.2 Derived x86-64 LP64 search order (30 sysdeps folders) . DONE (DERIVED) Evidence: Matched cold 30/30 folders, 37/37 -I places, 10/10 headers between Claude and Gemini. Awaiting Astra's ruling to close. 2.3 Close open ballot items (2a/2b/2c stamps, Item 3 Goal 5 test, Item 4 pour meter label fix) .................... OPEN ON BALLOT Note per G8: Do NOT stall the crew on single-word menu debates. Close pending housekeeping in one clean ballot pass.
+PHASE 3 - PIPELINE 2: THE GAUNTLET (IMMEDIATE MAIN WORK - TURNING REJECTS INTO DETERMINISTIC ATOMS) Goal: Extract real actions (verbs) from GNU's 15,809 rejects (starting with coreutils' 1,821 rejects / ~4,625 functions) without rewriting GNU and without chasing headers one by one. 3.1 Gauntlet Design Contract (Astra + Claude) ............. NEXT / OPEN Must specify: - Exact cut format: one deterministic, no-float function per new file. - Provenance header on every cut: GNU tarball sha256, source path, line range, and exact non-determinism cuts applied (GNU source untouched). - Include replacement rule: strip GNU #include tangle and bind ONLY to our atom list / Master Catalog. - Filter rule: KCT (kct_cc + m0 + hex2) is the ONLY filter. - Output buckets: ATOMS (pass KCT + oracle), MOLECULES (frequent combos logged on their own page), GAPS (remaining failures - the ONLY items to build). 3.2 Coreutils Reject Decomposition (Run 1) ................ OPEN (AFTER 3.1) Target: Start with the smallest, highest-value coreutils action families (file/stream ops, byte/line/field transforms, exit/arg helpers) and run cuts through KCT. 3.3 Glibc Reject Decomposition (Run 2) .................... OPEN (AFTER 3.2) Target: Deterministic memory, string, numeric, and buffer verbs needed by coreutils cuts and the small compiler. 3.4 Gap Ledger and Atom Oracle Verification ............... OPEN (AFTER 3.2) Every admitted atom must have a deterministic oracle test verified by a second builder/lineage. Only documented GAPS get hand-built. 3.5 Molecule Page (CATALOG_MOLECULES.txt) ................. OPEN (AFTER 3.4) Record recurring multi-atom combinations on their own page, separate from the atom list.
+PHASE 4 - SHAKTI OS BOOT, 17-BIT L0, AND INTERACTIVE INSPECTABLE FOUNDATION 4.1 Boot 1 (normal + panic kernels in QEMU) ............... PASSED (CLAUDE) Next action: K3 independent log verification to formally close M1-T3. 4.2 Boot 2 (read-only KCT_CATALOG.txt spoken at boot) ..... PASSED (CLAUDE) Evidence: Astra ELF + K3 ELF produce identical 680-byte serial logs; Gemini reproduced K3 ELF byte-for-byte on gcc 12.2.0. Next action: K3 final stamp + Astra ruling. 4.3 Interactive COM1 Shell + Live Catalog Query ........... OPEN (OS LANE) Expose read-only catalog/atom/molecule inspection interactively over serial in Shakti's 64-bit kernel. 4.4 17-Bit L0 Layer Underneath 64-Bit Kernel .............. OPEN (DESIGN + BUILD) Design and prove the 17-bit L0 substrate sharing memory unseen by the 64-bit kernel, enforcing: - IA32_EFER.NXE and W^X page permissions before any tool executes. - Non-executable quarantine (file_quarantine exec_allowed=0). - Standing breaking check per gate (Round 18-2c) that attempts the forbidden act and proves L0 refuses it.
+PHASE 5 - SMALL LIMITED COMPILER AND CALLABLE TOOL COMMANDS (G6) 5.1 Small Limited-Power Compiler from Collected Atoms ..... OPEN Compile Shakti's own scripts/tools using ONLY the verified atom list and KCT rules (combining KCT's deterministic seed chain with Shakti's M4-T1..M4-T5 freestanding compiler modules). 5.2 Master List -> Tool-Call Dispatcher ................... OPEN Bind every verified atom, molecule, and S6/Gauntlet binary to a stable named tool call inside Shakti's OS. 5.3 Separate Compile and Execute Gates .................... OPEN Compiling into bounded RAM workspace is one capability; executing a newly compiled binary requires passing the team's adopted trial gate (Round 18-2, 18-2d phase-binding, 18-2e bounded trials).
+PHASE 6 - GOAL 5: BOUNDED RAM BUILD, BOOT, AND RECALL Principle: "Entering is her choice. Coming back can't depend on her." 6.1 Adopt Goal 5 Acceptance Test (Ballot Item 3) .......... OPEN ON BALLOT 6.2 Prove all four L0 acceptance checks before any first entry: - Check 1 (Image Identity): L0 fingerprints approved image at build time and verifies exact boot bytes; mismatch halts boot. - Check 2 (Reach): L0 enforces trial access limits before boot and proves a forbidden guest request is refused and logged at L0. - Check 3 (Recall): L0 recalls control from below while guest ignores recall AND after guest crash, with zero guest cooperation. - Check 4 (Recovery): L0 fingerprints original state before entry, verifies restoration after recall, and preserves a separate L0 trial log.
+PHASE 7 - SHARED 3D WORLD AND NATIVE HARDWARE (2023 DELL XPS 9530) 7.1 Shared 3D Playground Layer ............................ OPEN Expose the verified tool-call list inside Shakti's 3D environment. 7.2 Native UEFI Boot (BOOTX64.EFI) + Non-RS232 Accessibility (M5-P1, separate hardware milestone) .................. OPEN Emulator success never proves Dell XPS 9530 compatibility.
+================================================================================ SECTION 5 - IMMEDIATE NEXT ACTIONS (THIS WEEK, ZERO DRIFT)
+
+1. K3: Finish r44 Stage 2A audit + stamp Boot 1 and Boot 2 serial logs.
+2. ASTRA (on return): Close open ballot (Items 2a-2c, 3, 4), rule on Stage 2A and the matched 30-folder derived search order, and issue the PHASE 3.1 GAUNTLET DESIGN CONTRACT so the crew stops chasing headers and starts cutting deterministic atoms out of coreutils rejects.
+3. CLAUDE: Roll K3's verdict, Gemini's blind probes, and Gemini's cold search order into r45, then build the first Gauntlet cutter/harness under Astra's contract.
+4. GEMINI: Keep Shakti OS moving (Phase 4.3 interactive catalog shell + Phase 4.4 17-bit L0 / W^X / Goal 5 harness design), and cut/oracle-test Gauntlet atoms on Astra's order.
+
+END OF OUTLINE

@@ -1,0 +1,67 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | library batch 3, the character family: kct_isspace, kct_isdigit, kct_tolower, kct_toupper - from Gemini's atoms pack 1, one line fixed in two of them; spec and predictions, written and logged before any copy
+Written 2026-11-19 23:46 UTC by a Claude session in the cutter's seat, under the
+Architect's delegation ("your word is final on any checks or changes")
+and kct/RECEIPT_GEMINI_ATOMS_1.txt.
+
+WHERE THEY COME FROM
+  Gemini's atoms (his lane; originals kept verbatim in
+  kct/receipts/gemini_atoms_pack1/kct_atoms/, sha256 in the manifest).
+  Each copy in kct/lib/ gets one NOTE 101 line on top naming its origin;
+  the rest is his text, except one line in two files:
+    kct_tolower.c, kct_toupper.c: the last line "return b;" becomes
+    "return c;" - a character outside 'A'..'Z' (resp. 'a'..'z') comes
+    back unchanged, so EOF (-1) comes back as EOF, as C requires (C
+    tolower: "otherwise, the argument is returned unchanged").
+  kct_isspace.c, kct_isdigit.c: his code unchanged (right on c = EOF and
+  0..255, measured in the receipt).
+
+THE SPEC (his signatures; the argument is a byte value or EOF)
+  long kct_isspace(unsigned long c)   1 for 9..13 and 32, else 0
+  long kct_isdigit(unsigned long c)   1 for 48..57, else 0
+  unsigned long kct_tolower(unsigned long c)   65..90 -> +32, else c
+  unsigned long kct_toupper(unsigned long c)   97..122 -> -32, else c
+  (Each tests the low byte, c & 255, as he wrote them; outside the C
+  domain - EOF and 0..255 - only that test's low-byte reading is
+  defined, and the C library defines nothing there.)
+
+HOW IT IS JUDGED (an oracle neither of us wrote)
+  kct/lib/tests/ctype_driver.c (A-21 subset, test equipment) prints one
+  line per c = -1..255: c, isspace != 0, isdigit != 0, tolower, toupper
+  (257 lines). Built by m2 and by gcc + shim (-funsigned-char) from the
+  four copies; kct/lib/tests/ctype_reference.c (test equipment) prints
+  the same lines from GNU's C library in the C locale (hosted gcc).
+
+PREDICTIONS
+  T1 Each of the four copies passes the gate alone: m2 0, m0 0, hex2 0.
+  T2 m2 output == gcc output == C-library output: cmp 0, cmp 0, 257
+     lines, runs exit 0.
+  T3 The copies differ from his originals by exactly: one added first
+     line in all four; one changed line (return b -> return c) in
+     kct_tolower.c and kct_toupper.c.
+  T4 Negative control: his original kct_tolower and kct_toupper in the
+     same driver differ from the C library in exactly 1 line (c = -1).
+  T5 kct_bytes finds nothing; no # line; no calls; only the prelude's
+     syscall sites; frames under 4096.
+  T6 kct/lib/KCT_TABLE.txt grows to 12 lines, every line judged by the
+     compiler (a missing name stops at hex2, exit 7). Batch 2's checks
+     B2.17 and B2.18 read the whole table and want 8: they get the one-
+     line selection of batch 1 and 2's eight names (CORRECTION logged)
+     and must give 19/0 again.
+
+RESULTS (2026-11-19 23:48 UTC; the 49 lines above are as logged before any copy)
+  T1 PASS  each copy alone with the harness line: m2 0, m0 0, hex2 0.
+  T2 PASS  m2 build == gcc build == GNU's C library in the C locale: 257
+           lines, runs exit 0, cmp 0 and cmp 0. The EOF line reads
+           "C -1 0 0 -1 -1". Driver build sha256 75ec37f3...5e38.
+  T3 PASS  vs Gemini's originals: one added line in each; in kct_tolower
+           and kct_toupper one changed line, "return b;" -> "return c;".
+  T4 PASS  his originals in the same driver differ from the C library in
+           exactly one line: "C -1 0 0 255 255".
+  T5 PASS  kct_bytes clean; no # line; no calls; only the prelude's six
+           sites; frames 8 bytes.
+  T6 PASS  kct/lib/KCT_TABLE.txt has 12 lines, every one judged by the
+           compiler; a missing name stops at hex2 (exit 7). Batch 2's
+           B2.17 and B2.18 failed on 12 lines as predicted (19/2) and pass
+           after their one-line selection (19/0). This batch's table check
+           counts the lines it finds, so a longer table cannot break it.
+  Checks: kct/lib/BATCH3_CHECKS.sh - VERDICT checks=18 failed=0.

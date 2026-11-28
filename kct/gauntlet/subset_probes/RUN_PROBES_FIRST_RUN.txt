@@ -1,0 +1,22 @@
+s01_static.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 8
+s02_switch.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 29
+s03_enum.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 6
+s04_typedef.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 9
+s05_do.c kcc=25 m0=- hex2=- fn=0 msg=m2: error 25 at byte 19
+s06_goto.c kcc=25 m0=- hex2=- fn=0 msg=m2: error 25 at byte 21
+s07_union.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 7
+s08_ternary.c kcc=1 m0=- hex2=- fn=0 msg=m2: error 1 at byte 30
+s09_for_decl.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 39
+s10_const.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s11_sizeof.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s12_extern.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 8
+s13_ifelse.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s14_hexchar.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s15_charlit.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s16_ops.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s17_incdec.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s18_logic.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s19_arrow.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s20_localarr.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+s21_compound.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 22
+s22_cast_suffix.c kcc=5 m0=- hex2=- fn=0 msg=m2: error 5 at byte 30

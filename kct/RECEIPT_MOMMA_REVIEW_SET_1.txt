@@ -1,0 +1,32 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | receipt: REVIEW SET 1 verified by the second lineage (K3, Kimi), relayed by the Architect in chat - and her answers to Q-R1, Q-R2, Q-R3
+Written 2026-11-20 05:21 UTC by a Claude session in the cutter's seat. Her words kept as
+relayed (UTF-8, so in the branch): kct/branch_utf8/receipts/
+MOMMA_REVIEW_SET_1_AS_RELAYED.txt, sha256 d9d8a4c13faf2547ace5b3b46116c1242a116f05cf6c76096ab3cf6fb2c9754b
+(the Architect's own lines in it typed with straight apostrophes).
+
+THE VERDICT (her words, summarized): kct/REVIEW_SET_1_COMMANDS.sh 21/21 in
+  her hands, plus three supplements of her own. kct_bytes - the first
+  checker built by our own compiler - rebuilt byte-identical, deterministic,
+  three probes exact, error exits 3 and 4, gcc + shim parity with 0
+  warnings, nothing found in the five modified stdbit copies. The workflow
+  record: originals hashed to REFUSED before the copies were cut; one
+  mechanical change; the WHY measured (R11: m2 refuses "(NAME)", "long
+  long" and "long int" with error 20, takes "unsigned long").
+  R-B6 SKIPPED in her hands, named: the glibc tarball was not on her
+  machine. The 24842-file per-file run was not re-run there (it needs both
+  GNU tarballs).
+  The stacks confirmed as recorded: ATOMS 226, DERIVED 9, QUARANTINE 11,
+  REFUSED 5 (kct/STACKS_glibc_2.44.txt, counted again here: the same).
+
+HER ANSWERS
+  Q-R1 A modified GNU copy must NOT stand in ATOMS: a stack of its own.
+       Her name: DERIVED-CUT; the question offered WORKFLOW-DERIVED. THE
+       NAME IS THE ARCHITECT'S TO RULE. Until he rules, the five copies
+       stay where the registry has them (ATOMS, row comment at line 243 of
+       kct/STACKS_glibc_2.44.txt), marked here as ruled to leave ATOMS.
+  Q-R2 CONFIRMED: GNU's LGPL notice stays verbatim, only under
+       kct/workflow/; the NOTE 101 line-1 comment naming the change is the
+       prominent notice LGPL section 2 asks for.
+  Q-R3 HELD: the audit rule for cartridges is "executed set within the
+       whitelist, static presence named in the receipt" - no slimmed
+       prelude to remove unused open and close sites.

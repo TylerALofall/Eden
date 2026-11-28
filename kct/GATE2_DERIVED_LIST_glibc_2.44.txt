@@ -1,0 +1,11 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | glibc 2.44 the DERIVED list (kept apart from the ATOMS): path, pass entered, the accepted files it leans on in build order, functions it adds itself
+elf/tst-relr-mod4b.c pass=1 leans_on=elf/tst-relr-mod3b.c own_functions=[]
+elf/tst-version-hash-zero-linkmod.c pass=1 leans_on=elf/tst-version-hash-zero-mod.c own_functions=[]
+sysdeps/mach/hurd/init-posix.c pass=1 leans_on=posix/init-posix.c own_functions=[]
+sysdeps/sparc/sparc32/sparcv9/pthread_spin_init.c pass=1 leans_on=sysdeps/sparc/sparc64/pthread_spin_init.c own_functions=[]
+sysdeps/unix/sysv/linux/powerpc/rt-sysdep.c pass=1 leans_on=csu/sysdep.c own_functions=[]
+sysdeps/unix/sysv/linux/sparc/rt-sysdep.c pass=1 leans_on=csu/sysdep.c own_functions=[]
+sysdeps/x86_64/nptl/pthread_spin_init.c pass=1 leans_on=sysdeps/i386/nptl/pthread_spin_init.c own_functions=[]
+include/features-time64.h pass=1 leans_on=sysdeps/generic/features-time64.h own_functions=[]
+misc/syscall.h pass=1 leans_on=sysdeps/generic/sys/syscall.h own_functions=[]
+include/syscall.h pass=2 leans_on=sysdeps/generic/sys/syscall.h,misc/syscall.h own_functions=[]

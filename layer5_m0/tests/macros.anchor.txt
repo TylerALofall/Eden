@@ -1,0 +1,11 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 5 M0 | hash anchor for test binary (R4)
+binary:        layer5_m0/tests/macros
+sha256:        040f92af85d5913f0d03b40dd5fbff7d99fc16738969611555476652e661aac4
+size:          182 bytes
+source:        layer5_m0/tests/macros.m0          sha256 e096a35679c657984821ac65cc9e7a87c9c05e33f4876f4e9c755d804b381eba
+oracle source: layer5_m0/tests/macros_oracle.s    sha256 cf9da23344d5a74a24daaf1d20535ecdbf9dc4a1cea5945912baf6ac3714ecae
+built by:      layer5_m0/m0 then layer3_hex2/hex2
+purpose:       test only, not a layer. Proves DEFINE, macro use, "text" and
+               %numbers, with hex2's labels passed through.
+behavior:      prints "M0 works" and a line feed three times, exit 0
+number limits at offset 166: ff ff ff ff | ff ff ff ff | 00 00 00 80 | 00 00 00 00

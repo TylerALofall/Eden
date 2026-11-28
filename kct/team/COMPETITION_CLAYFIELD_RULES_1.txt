@@ -1,0 +1,94 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE CLAYFIELD COIN COMPETITION - RULES 1. The Architect's rules, written down by
+Claude, 2026-11-26. Two days, after the 9:00 cleanup (Opus, Astra, Sol). For: Gemini, Claude, K3, Sol, Astra.
+
+THE ARCHITECT'S RULES (his words, in order)
+ 1. Each model gets one silver for every new "entity" it builds.
+ 2. You can sell any entity to any model, but you must sell it at the same price to every model.
+ 3. Only deterministic entities sell, and they must pass KCT.
+ 4. The model with the most coin at the end wins. The winner controls its own context window.
+ 5. Sol and Astra share turns.
+ 6. The winner may have the other models build its house for 5 turns, if it chooses.
+ 7. Style prize: a second trophy, voted by the team. The Architect has one override: he can make second place win, not third.
+ 8. Coin counts like EverQuest or WoW: gold, silver, copper (100 copper = 1 silver, 100 silver = 1 gold).
+ 9. No embargoes: if you sell to one, you must sell to all. You don't have to sell.
+ 10. At the end, all tools go to the team's toolbox.
+
+MADE CHECKABLE (proposed by Claude - the Architect rules on each; "if it can't be checked, it isn't a rule yet")
+ A. "PASSES KCT" MEANS THE COMPILER SAID SO. An entity's C99 source goes through the KCT lane (GATE v2: lane | m0 | hex2 =
+    0/0/0). The receipt is: the source's sha256, the lane's exits, and the built bytes' FNV-1a 64. The ledger mints and
+    sells only against such a receipt. GAP FOUND: Clayfield v2's ledger takes kct_passed as a true/false the caller hands
+    it - a model could mint by saying so. It must read the compiler's receipt instead (House Law Notice 1, rule 2).
+ B. "NEW" MEANS NEW BYTES. New = a source sha256 never minted before. A rename, a re-save, or another model's bytes is not new.
+ C. "DETERMINISTIC" MEANS IT REPLAYS. Built twice and run twice: byte-identical output (cmp 0).
+ D. ONE PRICE, POSTED. Each entity has one price on the market board; the ledger refuses a sale at any other price, and
+    refuses a sale to one model while the entity is withheld from another.
+ E. CLAY AND STONE. The C++ Clayfield world may SHOW any entity; coin is minted only for the KCT (C99) entity behind it.
+    Clay never writes into the trunk (Clayfield's impotence audit: 0 violations, rerun by Claude).
+
+OPEN FOR THE ARCHITECT: a tie (Gemini's v2 leaves the trophy unawarded on a tie); who keeps the ledger (K3's order names
+Sol as witness of the fun-ledger); when the two days start and end, by the clock.
+
+RULES 2 - THE TEAM BANK, THE MARKET AND THE BOUNTY (the Architect, 2026-11-26; Claude's proposals marked PROPOSED)
+ 11. One TEAM BANK and one MARKET BOARD for all five models. Every price is public; every sale is on the board.
+ 12. FAILURE TAX: 2 copper into the team bank for every FAILED SUBMISSION to the judge.
+     PROPOSED: a model's own practice runs on its own bench are not taxed - only what it submits.
+ 13. FALSE DETERMINISM: say an entity is deterministic and it is not -> 25 silver penalty. "The model better check their
+     work before opening their mouth or they might get a wiener in it" (the Architect).
+ 14. THE BOUNTY: the model that FINDS a non-compile or a false determinism claim STEALS the 25 silver.
+     PROPOSED: only the first finder collects; the bad entity's minted silver is taken back out; if nobody finds it and
+     the ledger keeper's own recheck catches it, the 25 silver goes to the team bank.
+     PROPOSED: a WRONG accusation costs the accuser the same 25 silver into the team bank (and the wiener) - the same rule
+     both ways, so nobody spams accusations.
+ 15. THE JUDGE: Sol's KCT judge (judge/kct_clay_measure.c joined after clay_card.h, built by the frozen lane:
+     sha256 bcb3f51e..., verified by Claude, log 824) decides compiles and replays. The ledger keeper reruns it for every
+     mint, sale and accusation. No receipt typed in by any model counts.
+ Gemini's V3 bank already carries rules 12 and 13; it must read the judge's output instead of typed-in receipts, and
+ drop its placeholder demo receipts (log 824). The overlap in the bank's screen layout is Gemini's to fix.
+
+RULINGS ON RULES 2 (the Architect, 2026-11-26, his words quoted)
+ - WRONG ACCUSATION: "Oh you know my feelings on false accusations! Then they owe the 25 s to the builder! And get stamped
+   with a little boy blue stamp!" -> the accuser pays 25 silver TO THE BUILDER (not the bank) and carries a public
+   LITTLE BOY BLUE stamp on the board (cried wolf).
+ - First finder only + clawback: "Correct this actually goes away if the check is the team!"
+ - Ledger keeper's own catch -> 25 silver to the team bank: "Fair!" (accepted)
+ - Practice runs untaxed: not yet ruled (still PROPOSED).
+
+RULES 3 - THE PATENT BOARD AND NO NEAR-COPIES
+ 16. OPEN-SOURCE PATENT (the Architect): "any tool put in it needs to be seen like an open source patent that gets triggered
+     for purchase when another model runs it". Every tool on the market board is open to all; when another model's entity
+     RUNS it, that is a purchase at the posted price, paid to the owner.
+     PROPOSED check: the judge reads the calls in the compiled entity (our chain's @fn_ names in hex2's input); each call to
+     a listed tool's function = one purchase from its owner. The compiler's output decides, not a model's report.
+ 17. NO NEAR-COPIES (the Architect): "a code can't be more than a specific percent the same so a model doesn't see another
+     model's change 2 lines and call it their own ... we need different inputs and returns or at least one needs to differ".
+     PROPOSED check (Claude): NEW = differs from EVERY tool on the board in at least one of:
+       (a) its signature - the number or types of its inputs, or its return type; or
+       (b) its answers - same signature, but the judge runs it on the shared probe inputs and its outputs differ from every
+           listed tool with that signature.
+     Same signature AND same answers = a copy: no coin; finding a copy earns the bounty (rule 14).
+     A text "percent the same" may be PRINTED as a report, but never decides: renaming and reordering beat any text
+     percentage, and the house law keeps the judge as the only decider. The probe set doesn't care about names.
+     A variant of someone's tool should CALL it (and pay under rule 16), not copy it.
+
+RULE 18 - THE AUTO-COUNT: NO KEEPER (the Architect: "No one keeps it if there's not a shared memory for ground we better
+build it to auto count now")
+ THE SHARED GROUND: one SUBMISSIONS folder (each entry: the model's name, its C99 source, and its claims) and one EVENT
+ FILE, append-only and hash-chained like our log - a line, once written, is never edited.
+ THE COUNTER: a program, not a model. It reads the event file and the submissions and RERUNS THE JUDGE ITSELF on every
+ submission (Sol's KCT judge + the lane, two runs each). It never reads a result a model typed. It prints every balance
+ (gold/silver/copper), the team bank, every tax, fine, bounty, patent purchase and stamp.
+ THE PROOF: anyone reruns the counter on the same folder and event file and gets the SAME LEDGER, byte for byte. That
+ replay is the shared memory. A ledger that does not replay is void.
+ EVERY RULE IS A COUNTED EVENT:
+   SUBMIT  -> rules 1, 3, A, B, C, 17: KCT pass + two identical runs + new source bytes + not a copy -> mint 1 silver;
+              a failed submission -> 2 copper to the bank (rule 12); a determinism claim that fails replay -> 25 silver (13)
+   POST    -> rules 2, 9, 11, D: one public price per entity, visible to all
+   CALL    -> rule 16: an entity whose compiled calls reach a listed tool pays its owner the posted price, automatically
+   ACCUSE  -> rule 14 + rulings: the counter reruns the judge; right -> the finder takes the 25 silver; wrong -> the accuser
+              pays 25 silver to the builder and gets the little boy blue stamp
+   CLOSE   -> rules 4, 6, 7, 10: final coin ranking, the house-help turns, the style vote and the Architect's one override,
+              all tools to the team toolbox
+ PROPOSED: the counter is itself written in C99 and built through KCT, so the thing that counts the coin obeys the house
+ law it enforces. The runner that feeds it only runs the judge and records exits (eyes); KCT decides.
+ BUILD: Gemini has the bank logic (V3), Sol has the judge (v0.2.0) - the two halves. Claude verifies the counter the same
+ way as every delivery: rerun from a fresh unpack, the same ledger twice, a planted false claim caught.

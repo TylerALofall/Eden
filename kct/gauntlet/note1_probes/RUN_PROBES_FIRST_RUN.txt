@@ -1,0 +1,19 @@
+p01_call_missing.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+p02_call_missing_main.c kcc=0 m0=0 hex2=7 fn=2 msg=-
+p03_call_defined_main.c kcc=0 m0=0 hex2=0 fn=3 msg=-
+p04_macro_alone.c kcc=0 m0=0 hex2=7 fn=0 msg=-
+p05_macro_used.c kcc=41 m0=- hex2=- fn=0 msg=kct_cc: TWICE
+p06_caps_undefined.c kcc=5 m0=- hex2=- fn=0 msg=m2: error 5 at byte 27
+p07_lower_undefined.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+p08_type_undefined.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 11
+p09_struct_alone.c kcc=0 m0=0 hex2=7 fn=0 msg=-
+p10_tag_undefined.c kcc=20 m0=- hex2=- fn=0 msg=m2: error 20 at byte 27
+p11_ifdef_config.c kcc=0 m0=0 hex2=7 fn=0 msg=-
+p12_include_top.c kcc=64 m0=- hex2=- fn=0 msg=kct_cc: names.def
+p13_include_in_table.c kcc=64 m0=- hex2=- fn=0 msg=kct_cc: names.def
+p14_var_undefined.c kcc=25 m0=- hex2=- fn=0 msg=m2: error 25 at byte 34
+p15_menu_same.c kcc=0 m0=0 hex2=7 fn=0 msg=-
+p16_menu_other.c kcc=67 m0=- hex2=- fn=0 msg=kct_cc: CHAR_BIT
+p17_leading_underscore.c kcc=5 m0=- hex2=- fn=0 msg=m2: error 5 at byte 6
+p18_name_28.c kcc=0 m0=0 hex2=7 fn=1 msg=-
+p19_name_29.c kcc=5 m0=- hex2=- fn=0 msg=m2: error 5 at byte 35

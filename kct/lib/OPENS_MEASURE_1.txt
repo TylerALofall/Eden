@@ -1,0 +1,34 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | measurement: how many GNU files the 12 library blocks open today - the Architect's question (chat): This should open up some Atoms for us I hope that's the idea when we built upon it
+Written 2026-11-19 23:50 UTC by a Claude session in the cutter's seat. A measurement, not the translator: the one-way
+translator is not built; its job was imitated in scratch (include lines blanked, the 12 table names
+renamed whole-word by sed, our 12 blocks joined in front, a one-line main) and the compiler judged.
+
+ROUND ONE ATOMS: 4 files passed m2 and m0 and stopped at hex2 exit 7 with a main added; each lacks a
+test-module function, not a library one (elf/tst-audit24bmod1.c tst_audit24bmod2_func1,
+elf/tst-audit25mod1.c tst_audit25mod3_func1, elf/tst-audit25mod2.c tst_audit25mod4_func1,
+elf/tst-tls20mod-bad.c missing_symbol). The library opens 0 of them.
+
+FILES WHOSE EVERY INCLUDE IS <string.h> OR <ctype.h> (kct/GATE2_INCLUDES_glibc_2.44.txt): 38.
+  19 stop at m2 error 1 - a # line other than an include (#define, #if, #undef) remains
+   9 stop at m2 error 5 - a name with a capital or a leading _ (GNU's __name style)
+   9 stop at m2 error 20 - syntax m2 does not take (const, size_t and the like)
+   1 compiles and links all but one function: ctype/tst-ctype-tls-mod.c lacks isalpha
+   0 pass all three today.
+A first run of this measurement had a broken rename (a doubled backslash: sed looked for a literal
+\\b); found because the one linking file still lacked tolower and toupper, which the library has;
+rerun with a sed script (checked on a sample line first). The counts above are the rerun's.
+
+WHAT IT SAYS: the library is needed but not enough. One more block (isalpha) opens one file. The
+larger doors are in the compiler's subset and the # lines: capitals and leading _ in names (9 here),
+#define and #if (19 here). Every row: kct/lib/OPENS_MEASURE_1_rows.txt.
+
+CHECKED AFTERWARDS (2026-11-19 23:54 UTC, on the Architect's question about include names)
+  The error-1 wording above was written before each stop line was read.
+  Read now, file by file: the 19 stop at #undef 11, #define 6, #ifdef 1,
+  #ifndef 1 - no include line among them. Two findings for the
+  translator: the rename also rewrote a name inside a # line
+  (string/strchr.c: "#undef kct_strchr"), and GNU's string/strchr.c is
+  the definition of strchr - renamed, it collides with ours (the loud
+  stop the design expects). Includes were handled here by blanking every
+  include line and joining all 12 blocks in front of every file - a
+  generous stand-in for a header table; no file stopped on a header.

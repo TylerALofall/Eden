@@ -1,0 +1,18 @@
+Astra independent Round 3 return, November 21, 2026
+
+208 published rows = 95 MENU + 14 REFUSED + 15 CLOSED + 7 ALREADY-IN-SECTION-1 + 77 FUNCTION.
+MENU contains 78 constants and 17 integer types. fates.txt preserves the exact order of the published list. The 77 function names remain reserved for the actions round.
+
+Input R8 ZIP SHA-256 dc1e0b27b6592d25c53575ef1efbb5fb00f2d08c25d9f2c4af0be4b464cdad13.
+Published word list SHA-256 4f15b145060fa2c5c38bad0c2a014d214c23d4c25aba95928412f6518c2dd66d.
+Both R8 manifests verified locally. Gemini's Section 2 tar remained unopened.
+
+Evidence scope. The public headers used for measurement are x86-64 LP64 glibc 2.41 with POSIX_C_SOURCE 200809L. The installed Linux UAPI version is 6.12.117. Numeric UAPI sources carry the header path, exact line, underlying name and header hash on each card. POSIX supplies the standard stream numbers and the listed type contracts. The observed integer representation is target-specific. type_identity.c verifies each admitted type by redeclaring a function with its measured C return type; an incompatible pair would require a diagnostic. No glibc 2.44 equivalence claim is made.
+
+Public constants and kernel constants were measured in separate translation units. The F_*LK64 names on this target use the corresponding native LP64 commands. The inactive 32-bit branch in asm-generic/fcntl.h is inappropriate here. O_RSYNC and O_FSYNC share O_SYNC; O_ASYNC uses the FASYNC bit. The decimal replacements avoid m2 interpreting C octal literals differently. Source-line names were checked against the local headers.
+
+Checks, all on x86-64. Both the section alone and the combined source passed GNU cpp -Werror, kct_cc, and m0. For the combined source concatenate R8 kct/menu/kct_master_definition_sec1.c, kct_master_definition_sec2.c, and use.c in that order. hex2_gen2 linked it and the executable returned 0. Binary SHA-256 dee4d9e60cc12960f63c78e49a01518c5d39259b8821f8095095f23a80df002e.
+
+The driver tests every constant numerically in #if and in C. For each type it tests macro presence in preprocessing, then size and signedness in compiled C. Type names do not have a numeric value in a preprocessing expression. Host identity check: cc -std=c99 -pedantic-errors -fsyntax-only type_identity.c returned 0. The signature signed char small(signed char x) was rejected by R8 kct_cc with m2 error 20 at byte 6. An initial driver reused the local x in separate blocks; m2 returned 23. Unique fixture names resolved it.
+
+The closed numeric spellings retain their measured host values in fates.txt for the captain to revisit against a pinned source. No KCT rejection is inferred from a missing citation.

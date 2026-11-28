@@ -1,0 +1,1283 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | V3: kct_cc stage 1 checked by the second Opus branch - rebuild, self-host fixed point, m2 identity, the carry-over from M2.c, a negative control - captured by bash xtrace
+# captured 2026-11-20 20:45:44 UTC. A-41 grace - host tools: bash (xtrace, the loop), cmp, diff, sed, head, tail, wc, sort, ls, tr, basename, cat, printf, chmod, sha256sum; grep only to show diff's hunk lines and to list m2's own :fn_ labels (the compiler's names). No compiler but m2 and kct_cc; no gcc, no clang.
+# predictions chained before the first run: log line 353 (2026-11-20 19:41 UTC), P1-P5. P4 was stated before the cutter read kct/cc/KCT_CC_STAGE1.txt and carried the second lineage's correction C1 (the header re-wrapped).
+# the first run was by hand (19:42-19:48 UTC), every result as below; this capture re-runs every check in a fresh work folder. Per the Architect (log line 359) the P3 grep for # lines is gone: m2 exit 0 on each row is the proof.
+# A-40: every check adds to ck; a failed check adds to bad and prints FAILED and its name; the last line is the verdict. Expected from the hand run: one FAILED, P4c - the cutter's prediction, not a fault in kct_cc.
++ cd /home/user/hypervision
++ W=/tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap
++ ck=0
++ bad=0
++ echo '== 0. the instruments, against their anchors and records =='
+== 0. the instruments, against their anchors and records ==
+++ sha256sum
++ '[' '5ef17b1a8259768998833e28111cdb32cc5cec97b7c3e03e1f3a6ccb0e0b269f  -' = '5ef17b1a8259768998833e28111cdb32cc5cec97b7c3e03e1f3a6ccb0e0b269f  -' ']'
++ rec 'm2 is the stamped binary (LAYER 6, m2.anchor.txt)' 0
++ ck=1
++ '[' 0 -eq 0 ']'
++ echo 'PASS m2 is the stamped binary (LAYER 6, m2.anchor.txt)'
+PASS m2 is the stamped binary (LAYER 6, m2.anchor.txt)
+++ sha256sum
++ '[' 'c3d3f50154a79939c2ebc036c85e7fd5e67ca5f454c0948de1295b24a2972bee  -' = 'c3d3f50154a79939c2ebc036c85e7fd5e67ca5f454c0948de1295b24a2972bee  -' ']'
++ rec 'm0 is the anchored binary (m0.anchor.txt)' 0
++ ck=2
++ '[' 0 -eq 0 ']'
++ echo 'PASS m0 is the anchored binary (m0.anchor.txt)'
+PASS m0 is the anchored binary (m0.anchor.txt)
+++ sha256sum
++ '[' '55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0  -' = '55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0  -' ']'
++ rec 'hex2-gen2 is the anchored binary (hex2_gen2.anchor.txt)' 0
++ ck=3
++ '[' 0 -eq 0 ']'
++ echo 'PASS hex2-gen2 is the anchored binary (hex2_gen2.anchor.txt)'
+PASS hex2-gen2 is the anchored binary (hex2_gen2.anchor.txt)
+++ sha256sum
++ '[' '323390dd2ae8df0a0acad96035d36093e2c3d6399639825fed0a9660cbb125b0  -' = '323390dd2ae8df0a0acad96035d36093e2c3d6399639825fed0a9660cbb125b0  -' ']'
++ rec 'M2.c is version 9 (6.2j)' 0
++ ck=4
++ '[' 0 -eq 0 ']'
++ echo 'PASS M2.c is version 9 (6.2j)'
+PASS M2.c is version 9 (6.2j)
+++ sha256sum
++ '[' 'f3c2755f091147654f3a24652c7de7ade821a9d251b388f67f3e94b3ac7f3b07  -' = 'f3c2755f091147654f3a24652c7de7ade821a9d251b388f67f3e94b3ac7f3b07  -' ']'
++ rec 'kct_cc.c is the source KCT_CC_STAGE1.txt names' 0
++ ck=5
++ '[' 0 -eq 0 ']'
++ echo 'PASS kct_cc.c is the source KCT_CC_STAGE1.txt names'
+PASS kct_cc.c is the source KCT_CC_STAGE1.txt names
+++ sha256sum
++ '[' '6f578ef703d5f88e8d1635e3269e02d7f9ef7e805a7ba56450f51f64c6c93042  -' = '6f578ef703d5f88e8d1635e3269e02d7f9ef7e805a7ba56450f51f64c6c93042  -' ']'
++ rec 'kct_cc is the binary KCT_CC_STAGE1.txt names' 0
++ ck=6
++ '[' 0 -eq 0 ']'
++ echo 'PASS kct_cc is the binary KCT_CC_STAGE1.txt names'
+PASS kct_cc is the binary KCT_CC_STAGE1.txt names
++ echo '== 1. P1: m2 builds kct_cc from its source =='
+== 1. P1: m2 builds kct_cc from its source ==
++ ./layer6_m2/m2
++ ./layer5_m0/m0
++ ./layer3_hex2_gen2/hex2_gen2
++ e='0 0 0'
++ '[' '0 0 0' = '0 0 0' ']'
++ rec 'P1 m2 | m0 | hex2-gen2 on kct_cc.c, exits 0 0 0' 0
++ ck=7
++ '[' 0 -eq 0 ']'
++ echo 'PASS P1 m2 | m0 | hex2-gen2 on kct_cc.c, exits 0 0 0'
+PASS P1 m2 | m0 | hex2-gen2 on kct_cc.c, exits 0 0 0
++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_a kct/cc/kct_cc
++ rec 'P1 kcc_a == the shipped kct/cc/kct_cc' 0
++ ck=8
++ '[' 0 -eq 0 ']'
++ echo 'PASS P1 kcc_a == the shipped kct/cc/kct_cc'
+PASS P1 kcc_a == the shipped kct/cc/kct_cc
++ echo '== 2. P2: self-host - the compiler built in section 1 compiles itself, then once more =='
+== 2. P2: self-host - the compiler built in section 1 compiles itself, then once more ==
++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_a
++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_a
++ ./layer5_m0/m0
++ ./layer3_hex2_gen2/hex2_gen2
++ e='0 0 0'
++ '[' '0 0 0' = '0 0 0' ']'
++ rec 'P2 kcc_a on its own source by stdin, exits 0 0 0' 0
++ ck=9
++ '[' 0 -eq 0 ']'
++ echo 'PASS P2 kcc_a on its own source by stdin, exits 0 0 0'
+PASS P2 kcc_a on its own source by stdin, exits 0 0 0
++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_b_stdin kct/cc/kct_cc
++ rec 'P2 kcc_b (by stdin) == the shipped kct_cc' 0
++ ck=10
++ '[' 0 -eq 0 ']'
++ echo 'PASS P2 kcc_b (by stdin) == the shipped kct_cc'
+PASS P2 kcc_b (by stdin) == the shipped kct_cc
++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_a kct/cc/kct_cc.c
++ ./layer5_m0/m0
++ ./layer3_hex2_gen2/hex2_gen2
++ e='0 0 0'
++ '[' '0 0 0' = '0 0 0' ']'
++ rec 'P2 kcc_a on its own source by path, exits 0 0 0' 0
++ ck=11
++ '[' 0 -eq 0 ']'
++ echo 'PASS P2 kcc_a on its own source by path, exits 0 0 0'
+PASS P2 kcc_a on its own source by path, exits 0 0 0
++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_b_path kct/cc/kct_cc
++ rec 'P2 kcc_b (by path) == the shipped kct_cc' 0
++ ck=12
++ '[' 0 -eq 0 ']'
++ echo 'PASS P2 kcc_b (by path) == the shipped kct_cc'
+PASS P2 kcc_b (by path) == the shipped kct_cc
++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_b_path
++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_b_path kct/cc/kct_cc.c
++ ./layer5_m0/m0
++ ./layer3_hex2_gen2/hex2_gen2
++ e='0 0 0'
++ '[' '0 0 0' = '0 0 0' ']'
++ rec 'P2 kcc_b on its own source (generation c), exits 0 0 0' 0
++ ck=13
++ '[' 0 -eq 0 ']'
++ echo 'PASS P2 kcc_b on its own source (generation c), exits 0 0 0'
+PASS P2 kcc_b on its own source (generation c), exits 0 0 0
++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_c kct/cc/kct_cc
++ rec 'P2 kcc_c == the shipped kct_cc: m2 -> a -> b -> c, the fixed point' 0
++ ck=14
++ '[' 0 -eq 0 ']'
++ echo 'PASS P2 kcc_c == the shipped kct_cc: m2 -> a -> b -> c, the fixed point'
+PASS P2 kcc_c == the shipped kct_cc: m2 -> a -> b -> c, the fixed point
++ echo '== 3. P3: kct_cc and m2 on the 43 sources with no # line =='
+== 3. P3: kct_cc and m2 on the 43 sources with no # line ==
+++ sort -V
+++ tr '\n' ' '
+++ ls layer6_m2/tests/c/t1.c layer6_m2/tests/c/t10.c layer6_m2/tests/c/t11.c layer6_m2/tests/c/t12.c layer6_m2/tests/c/t13.c layer6_m2/tests/c/t14.c layer6_m2/tests/c/t15.c layer6_m2/tests/c/t16.c layer6_m2/tests/c/t17.c layer6_m2/tests/c/t18.c layer6_m2/tests/c/t19.c layer6_m2/tests/c/t2.c layer6_m2/tests/c/t20.c layer6_m2/tests/c/t21.c layer6_m2/tests/c/t22.c layer6_m2/tests/c/t23.c layer6_m2/tests/c/t24.c layer6_m2/tests/c/t25.c layer6_m2/tests/c/t26.c layer6_m2/tests/c/t27.c layer6_m2/tests/c/t28.c layer6_m2/tests/c/t29.c layer6_m2/tests/c/t3.c layer6_m2/tests/c/t30.c layer6_m2/tests/c/t31.c layer6_m2/tests/c/t32.c layer6_m2/tests/c/t33.c layer6_m2/tests/c/t34.c layer6_m2/tests/c/t35.c layer6_m2/tests/c/t36.c layer6_m2/tests/c/t37.c layer6_m2/tests/c/t38.c layer6_m2/tests/c/t39.c layer6_m2/tests/c/t4.c layer6_m2/tests/c/t40.c layer6_m2/tests/c/t41.c layer6_m2/tests/c/t5.c layer6_m2/tests/c/t6.c layer6_m2/tests/c/t7.c layer6_m2/tests/c/t8.c layer6_m2/tests/c/t9.c
++ L='layer6_m2/M2.c kct/cc/kct_cc.c layer6_m2/tests/c/t1.c layer6_m2/tests/c/t2.c layer6_m2/tests/c/t3.c layer6_m2/tests/c/t4.c layer6_m2/tests/c/t5.c layer6_m2/tests/c/t6.c layer6_m2/tests/c/t7.c layer6_m2/tests/c/t8.c layer6_m2/tests/c/t9.c layer6_m2/tests/c/t10.c layer6_m2/tests/c/t11.c layer6_m2/tests/c/t12.c layer6_m2/tests/c/t13.c layer6_m2/tests/c/t14.c layer6_m2/tests/c/t15.c layer6_m2/tests/c/t16.c layer6_m2/tests/c/t17.c layer6_m2/tests/c/t18.c layer6_m2/tests/c/t19.c layer6_m2/tests/c/t20.c layer6_m2/tests/c/t21.c layer6_m2/tests/c/t22.c layer6_m2/tests/c/t23.c layer6_m2/tests/c/t24.c layer6_m2/tests/c/t25.c layer6_m2/tests/c/t26.c layer6_m2/tests/c/t27.c layer6_m2/tests/c/t28.c layer6_m2/tests/c/t29.c layer6_m2/tests/c/t30.c layer6_m2/tests/c/t31.c layer6_m2/tests/c/t32.c layer6_m2/tests/c/t33.c layer6_m2/tests/c/t34.c layer6_m2/tests/c/t35.c layer6_m2/tests/c/t36.c layer6_m2/tests/c/t37.c layer6_m2/tests/c/t38.c layer6_m2/tests/c/t39.c layer6_m2/tests/c/t40.c layer6_m2/tests/c/t41.c '
++ echo 'P3 fair inputs: m2 refuses any # with error 1, so m2 exit 0 on a row is the compiler'\''s own proof the source has no # line (the Architect: filter with the compiler, not the shell)'
+P3 fair inputs: m2 refuses any # with error 1, so m2 exit 0 on a row is the compiler's own proof the source has no # line (the Architect: filter with the compiler, not the shell)
++ n=0
++ tot=0
++ for f in $L
++ n=1
+++ basename layer6_m2/M2.c .c
++ b=M2
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/M2.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/M2.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/M2.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/M2.kcc.err
++ c2=0
+++ wc -c
++ by=230243
++ tot=230243
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/M2.c: exit m2 0 kct_cc 0, stdout cmp 0 (230243 bytes), stderr cmp 0' 0
++ ck=15
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/M2.c: exit m2 0 kct_cc 0, stdout cmp 0 (230243 bytes), stderr cmp 0'
+PASS P3 layer6_m2/M2.c: exit m2 0 kct_cc 0, stdout cmp 0 (230243 bytes), stderr cmp 0
++ for f in $L
++ n=2
+++ basename kct/cc/kct_cc.c .c
++ b=kct_cc
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/kct_cc.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/kct_cc.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/kct_cc.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/kct_cc.kcc.err
++ c2=0
+++ wc -c
++ by=431521
++ tot=661764
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 kct/cc/kct_cc.c: exit m2 0 kct_cc 0, stdout cmp 0 (431521 bytes), stderr cmp 0' 0
++ ck=16
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 kct/cc/kct_cc.c: exit m2 0 kct_cc 0, stdout cmp 0 (431521 bytes), stderr cmp 0'
+PASS P3 kct/cc/kct_cc.c: exit m2 0 kct_cc 0, stdout cmp 0 (431521 bytes), stderr cmp 0
++ for f in $L
++ n=3
+++ basename layer6_m2/tests/c/t1.c .c
++ b=t1
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t1.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t1.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t1.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t1.kcc.err
++ c2=0
+++ wc -c
++ by=2790
++ tot=664554
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t1.c: exit m2 0 kct_cc 0, stdout cmp 0 (2790 bytes), stderr cmp 0' 0
++ ck=17
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t1.c: exit m2 0 kct_cc 0, stdout cmp 0 (2790 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t1.c: exit m2 0 kct_cc 0, stdout cmp 0 (2790 bytes), stderr cmp 0
++ for f in $L
++ n=4
+++ basename layer6_m2/tests/c/t2.c .c
++ b=t2
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t2.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t2.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t2.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t2.kcc.err
++ c2=0
+++ wc -c
++ by=2789
++ tot=667343
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t2.c: exit m2 0 kct_cc 0, stdout cmp 0 (2789 bytes), stderr cmp 0' 0
++ ck=18
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t2.c: exit m2 0 kct_cc 0, stdout cmp 0 (2789 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t2.c: exit m2 0 kct_cc 0, stdout cmp 0 (2789 bytes), stderr cmp 0
++ for f in $L
++ n=5
+++ basename layer6_m2/tests/c/t3.c .c
++ b=t3
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t3.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t3.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t3.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t3.kcc.err
++ c2=0
+++ wc -c
++ by=2789
++ tot=670132
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t3.c: exit m2 0 kct_cc 0, stdout cmp 0 (2789 bytes), stderr cmp 0' 0
++ ck=19
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t3.c: exit m2 0 kct_cc 0, stdout cmp 0 (2789 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t3.c: exit m2 0 kct_cc 0, stdout cmp 0 (2789 bytes), stderr cmp 0
++ for f in $L
++ n=6
+++ basename layer6_m2/tests/c/t4.c .c
++ b=t4
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t4.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t4.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t4.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t4.kcc.err
++ c2=0
+++ wc -c
++ by=2791
++ tot=672923
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t4.c: exit m2 0 kct_cc 0, stdout cmp 0 (2791 bytes), stderr cmp 0' 0
++ ck=20
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t4.c: exit m2 0 kct_cc 0, stdout cmp 0 (2791 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t4.c: exit m2 0 kct_cc 0, stdout cmp 0 (2791 bytes), stderr cmp 0
++ for f in $L
++ n=7
+++ basename layer6_m2/tests/c/t5.c .c
++ b=t5
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t5.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t5.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t5.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t5.kcc.err
++ c2=0
+++ wc -c
++ by=2798
++ tot=675721
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t5.c: exit m2 0 kct_cc 0, stdout cmp 0 (2798 bytes), stderr cmp 0' 0
++ ck=21
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t5.c: exit m2 0 kct_cc 0, stdout cmp 0 (2798 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t5.c: exit m2 0 kct_cc 0, stdout cmp 0 (2798 bytes), stderr cmp 0
++ for f in $L
++ n=8
+++ basename layer6_m2/tests/c/t6.c .c
++ b=t6
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t6.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t6.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t6.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t6.kcc.err
++ c2=0
+++ wc -c
++ by=3408
++ tot=679129
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t6.c: exit m2 0 kct_cc 0, stdout cmp 0 (3408 bytes), stderr cmp 0' 0
++ ck=22
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t6.c: exit m2 0 kct_cc 0, stdout cmp 0 (3408 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t6.c: exit m2 0 kct_cc 0, stdout cmp 0 (3408 bytes), stderr cmp 0
++ for f in $L
++ n=9
+++ basename layer6_m2/tests/c/t7.c .c
++ b=t7
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t7.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t7.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t7.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t7.kcc.err
++ c2=0
+++ wc -c
++ by=4293
++ tot=683422
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t7.c: exit m2 0 kct_cc 0, stdout cmp 0 (4293 bytes), stderr cmp 0' 0
++ ck=23
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t7.c: exit m2 0 kct_cc 0, stdout cmp 0 (4293 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t7.c: exit m2 0 kct_cc 0, stdout cmp 0 (4293 bytes), stderr cmp 0
++ for f in $L
++ n=10
+++ basename layer6_m2/tests/c/t8.c .c
++ b=t8
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t8.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t8.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t8.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t8.kcc.err
++ c2=0
+++ wc -c
++ by=3089
++ tot=686511
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t8.c: exit m2 0 kct_cc 0, stdout cmp 0 (3089 bytes), stderr cmp 0' 0
++ ck=24
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t8.c: exit m2 0 kct_cc 0, stdout cmp 0 (3089 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t8.c: exit m2 0 kct_cc 0, stdout cmp 0 (3089 bytes), stderr cmp 0
++ for f in $L
++ n=11
+++ basename layer6_m2/tests/c/t9.c .c
++ b=t9
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t9.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t9.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t9.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t9.kcc.err
++ c2=0
+++ wc -c
++ by=3368
++ tot=689879
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t9.c: exit m2 0 kct_cc 0, stdout cmp 0 (3368 bytes), stderr cmp 0' 0
++ ck=25
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t9.c: exit m2 0 kct_cc 0, stdout cmp 0 (3368 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t9.c: exit m2 0 kct_cc 0, stdout cmp 0 (3368 bytes), stderr cmp 0
++ for f in $L
++ n=12
+++ basename layer6_m2/tests/c/t10.c .c
++ b=t10
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t10.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t10.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t10.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t10.kcc.err
++ c2=0
+++ wc -c
++ by=3210
++ tot=693089
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t10.c: exit m2 0 kct_cc 0, stdout cmp 0 (3210 bytes), stderr cmp 0' 0
++ ck=26
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t10.c: exit m2 0 kct_cc 0, stdout cmp 0 (3210 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t10.c: exit m2 0 kct_cc 0, stdout cmp 0 (3210 bytes), stderr cmp 0
++ for f in $L
++ n=13
+++ basename layer6_m2/tests/c/t11.c .c
++ b=t11
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t11.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t11.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t11.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t11.kcc.err
++ c2=0
+++ wc -c
++ by=3515
++ tot=696604
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t11.c: exit m2 0 kct_cc 0, stdout cmp 0 (3515 bytes), stderr cmp 0' 0
++ ck=27
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t11.c: exit m2 0 kct_cc 0, stdout cmp 0 (3515 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t11.c: exit m2 0 kct_cc 0, stdout cmp 0 (3515 bytes), stderr cmp 0
++ for f in $L
++ n=14
+++ basename layer6_m2/tests/c/t12.c .c
++ b=t12
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t12.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t12.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t12.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t12.kcc.err
++ c2=0
+++ wc -c
++ by=3459
++ tot=700063
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t12.c: exit m2 0 kct_cc 0, stdout cmp 0 (3459 bytes), stderr cmp 0' 0
++ ck=28
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t12.c: exit m2 0 kct_cc 0, stdout cmp 0 (3459 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t12.c: exit m2 0 kct_cc 0, stdout cmp 0 (3459 bytes), stderr cmp 0
++ for f in $L
++ n=15
+++ basename layer6_m2/tests/c/t13.c .c
++ b=t13
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t13.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t13.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t13.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t13.kcc.err
++ c2=0
+++ wc -c
++ by=3351
++ tot=703414
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t13.c: exit m2 0 kct_cc 0, stdout cmp 0 (3351 bytes), stderr cmp 0' 0
++ ck=29
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t13.c: exit m2 0 kct_cc 0, stdout cmp 0 (3351 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t13.c: exit m2 0 kct_cc 0, stdout cmp 0 (3351 bytes), stderr cmp 0
++ for f in $L
++ n=16
+++ basename layer6_m2/tests/c/t14.c .c
++ b=t14
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t14.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t14.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t14.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t14.kcc.err
++ c2=0
+++ wc -c
++ by=4205
++ tot=707619
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t14.c: exit m2 0 kct_cc 0, stdout cmp 0 (4205 bytes), stderr cmp 0' 0
++ ck=30
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t14.c: exit m2 0 kct_cc 0, stdout cmp 0 (4205 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t14.c: exit m2 0 kct_cc 0, stdout cmp 0 (4205 bytes), stderr cmp 0
++ for f in $L
++ n=17
+++ basename layer6_m2/tests/c/t15.c .c
++ b=t15
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t15.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t15.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t15.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t15.kcc.err
++ c2=0
+++ wc -c
++ by=3751
++ tot=711370
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t15.c: exit m2 0 kct_cc 0, stdout cmp 0 (3751 bytes), stderr cmp 0' 0
++ ck=31
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t15.c: exit m2 0 kct_cc 0, stdout cmp 0 (3751 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t15.c: exit m2 0 kct_cc 0, stdout cmp 0 (3751 bytes), stderr cmp 0
++ for f in $L
++ n=18
+++ basename layer6_m2/tests/c/t16.c .c
++ b=t16
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t16.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t16.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t16.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t16.kcc.err
++ c2=0
+++ wc -c
++ by=3584
++ tot=714954
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t16.c: exit m2 0 kct_cc 0, stdout cmp 0 (3584 bytes), stderr cmp 0' 0
++ ck=32
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t16.c: exit m2 0 kct_cc 0, stdout cmp 0 (3584 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t16.c: exit m2 0 kct_cc 0, stdout cmp 0 (3584 bytes), stderr cmp 0
++ for f in $L
++ n=19
+++ basename layer6_m2/tests/c/t17.c .c
++ b=t17
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t17.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t17.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t17.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t17.kcc.err
++ c2=0
+++ wc -c
++ by=3431
++ tot=718385
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t17.c: exit m2 0 kct_cc 0, stdout cmp 0 (3431 bytes), stderr cmp 0' 0
++ ck=33
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t17.c: exit m2 0 kct_cc 0, stdout cmp 0 (3431 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t17.c: exit m2 0 kct_cc 0, stdout cmp 0 (3431 bytes), stderr cmp 0
++ for f in $L
++ n=20
+++ basename layer6_m2/tests/c/t18.c .c
++ b=t18
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t18.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t18.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t18.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t18.kcc.err
++ c2=0
+++ wc -c
++ by=3501
++ tot=721886
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t18.c: exit m2 0 kct_cc 0, stdout cmp 0 (3501 bytes), stderr cmp 0' 0
++ ck=34
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t18.c: exit m2 0 kct_cc 0, stdout cmp 0 (3501 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t18.c: exit m2 0 kct_cc 0, stdout cmp 0 (3501 bytes), stderr cmp 0
++ for f in $L
++ n=21
+++ basename layer6_m2/tests/c/t19.c .c
++ b=t19
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t19.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t19.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t19.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t19.kcc.err
++ c2=0
+++ wc -c
++ by=2964
++ tot=724850
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t19.c: exit m2 0 kct_cc 0, stdout cmp 0 (2964 bytes), stderr cmp 0' 0
++ ck=35
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t19.c: exit m2 0 kct_cc 0, stdout cmp 0 (2964 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t19.c: exit m2 0 kct_cc 0, stdout cmp 0 (2964 bytes), stderr cmp 0
++ for f in $L
++ n=22
+++ basename layer6_m2/tests/c/t20.c .c
++ b=t20
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t20.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t20.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t20.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t20.kcc.err
++ c2=0
+++ wc -c
++ by=3902
++ tot=728752
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t20.c: exit m2 0 kct_cc 0, stdout cmp 0 (3902 bytes), stderr cmp 0' 0
++ ck=36
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t20.c: exit m2 0 kct_cc 0, stdout cmp 0 (3902 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t20.c: exit m2 0 kct_cc 0, stdout cmp 0 (3902 bytes), stderr cmp 0
++ for f in $L
++ n=23
+++ basename layer6_m2/tests/c/t21.c .c
++ b=t21
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t21.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t21.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t21.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t21.kcc.err
++ c2=0
+++ wc -c
++ by=4146
++ tot=732898
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t21.c: exit m2 0 kct_cc 0, stdout cmp 0 (4146 bytes), stderr cmp 0' 0
++ ck=37
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t21.c: exit m2 0 kct_cc 0, stdout cmp 0 (4146 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t21.c: exit m2 0 kct_cc 0, stdout cmp 0 (4146 bytes), stderr cmp 0
++ for f in $L
++ n=24
+++ basename layer6_m2/tests/c/t22.c .c
++ b=t22
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t22.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t22.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t22.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t22.kcc.err
++ c2=0
+++ wc -c
++ by=4523
++ tot=737421
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t22.c: exit m2 0 kct_cc 0, stdout cmp 0 (4523 bytes), stderr cmp 0' 0
++ ck=38
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t22.c: exit m2 0 kct_cc 0, stdout cmp 0 (4523 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t22.c: exit m2 0 kct_cc 0, stdout cmp 0 (4523 bytes), stderr cmp 0
++ for f in $L
++ n=25
+++ basename layer6_m2/tests/c/t23.c .c
++ b=t23
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t23.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t23.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t23.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t23.kcc.err
++ c2=0
+++ wc -c
++ by=4062
++ tot=741483
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t23.c: exit m2 0 kct_cc 0, stdout cmp 0 (4062 bytes), stderr cmp 0' 0
++ ck=39
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t23.c: exit m2 0 kct_cc 0, stdout cmp 0 (4062 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t23.c: exit m2 0 kct_cc 0, stdout cmp 0 (4062 bytes), stderr cmp 0
++ for f in $L
++ n=26
+++ basename layer6_m2/tests/c/t24.c .c
++ b=t24
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t24.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t24.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t24.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t24.kcc.err
++ c2=0
+++ wc -c
++ by=4810
++ tot=746293
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t24.c: exit m2 0 kct_cc 0, stdout cmp 0 (4810 bytes), stderr cmp 0' 0
++ ck=40
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t24.c: exit m2 0 kct_cc 0, stdout cmp 0 (4810 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t24.c: exit m2 0 kct_cc 0, stdout cmp 0 (4810 bytes), stderr cmp 0
++ for f in $L
++ n=27
+++ basename layer6_m2/tests/c/t25.c .c
++ b=t25
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t25.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t25.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t25.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t25.kcc.err
++ c2=0
+++ wc -c
++ by=3615
++ tot=749908
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t25.c: exit m2 0 kct_cc 0, stdout cmp 0 (3615 bytes), stderr cmp 0' 0
++ ck=41
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t25.c: exit m2 0 kct_cc 0, stdout cmp 0 (3615 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t25.c: exit m2 0 kct_cc 0, stdout cmp 0 (3615 bytes), stderr cmp 0
++ for f in $L
++ n=28
+++ basename layer6_m2/tests/c/t26.c .c
++ b=t26
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t26.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t26.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t26.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t26.kcc.err
++ c2=0
+++ wc -c
++ by=3719
++ tot=753627
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t26.c: exit m2 0 kct_cc 0, stdout cmp 0 (3719 bytes), stderr cmp 0' 0
++ ck=42
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t26.c: exit m2 0 kct_cc 0, stdout cmp 0 (3719 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t26.c: exit m2 0 kct_cc 0, stdout cmp 0 (3719 bytes), stderr cmp 0
++ for f in $L
++ n=29
+++ basename layer6_m2/tests/c/t27.c .c
++ b=t27
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t27.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t27.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t27.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t27.kcc.err
++ c2=0
+++ wc -c
++ by=8212
++ tot=761839
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t27.c: exit m2 0 kct_cc 0, stdout cmp 0 (8212 bytes), stderr cmp 0' 0
++ ck=43
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t27.c: exit m2 0 kct_cc 0, stdout cmp 0 (8212 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t27.c: exit m2 0 kct_cc 0, stdout cmp 0 (8212 bytes), stderr cmp 0
++ for f in $L
++ n=30
+++ basename layer6_m2/tests/c/t28.c .c
++ b=t28
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t28.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t28.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t28.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t28.kcc.err
++ c2=0
+++ wc -c
++ by=5868
++ tot=767707
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t28.c: exit m2 0 kct_cc 0, stdout cmp 0 (5868 bytes), stderr cmp 0' 0
++ ck=44
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t28.c: exit m2 0 kct_cc 0, stdout cmp 0 (5868 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t28.c: exit m2 0 kct_cc 0, stdout cmp 0 (5868 bytes), stderr cmp 0
++ for f in $L
++ n=31
+++ basename layer6_m2/tests/c/t29.c .c
++ b=t29
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t29.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t29.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t29.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t29.kcc.err
++ c2=0
+++ wc -c
++ by=3391
++ tot=771098
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t29.c: exit m2 0 kct_cc 0, stdout cmp 0 (3391 bytes), stderr cmp 0' 0
++ ck=45
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t29.c: exit m2 0 kct_cc 0, stdout cmp 0 (3391 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t29.c: exit m2 0 kct_cc 0, stdout cmp 0 (3391 bytes), stderr cmp 0
++ for f in $L
++ n=32
+++ basename layer6_m2/tests/c/t30.c .c
++ b=t30
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t30.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t30.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t30.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t30.kcc.err
++ c2=0
+++ wc -c
++ by=3204
++ tot=774302
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t30.c: exit m2 0 kct_cc 0, stdout cmp 0 (3204 bytes), stderr cmp 0' 0
++ ck=46
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t30.c: exit m2 0 kct_cc 0, stdout cmp 0 (3204 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t30.c: exit m2 0 kct_cc 0, stdout cmp 0 (3204 bytes), stderr cmp 0
++ for f in $L
++ n=33
+++ basename layer6_m2/tests/c/t31.c .c
++ b=t31
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t31.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t31.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t31.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t31.kcc.err
++ c2=0
+++ wc -c
++ by=4972
++ tot=779274
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t31.c: exit m2 0 kct_cc 0, stdout cmp 0 (4972 bytes), stderr cmp 0' 0
++ ck=47
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t31.c: exit m2 0 kct_cc 0, stdout cmp 0 (4972 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t31.c: exit m2 0 kct_cc 0, stdout cmp 0 (4972 bytes), stderr cmp 0
++ for f in $L
++ n=34
+++ basename layer6_m2/tests/c/t32.c .c
++ b=t32
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t32.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t32.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t32.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t32.kcc.err
++ c2=0
+++ wc -c
++ by=11074
++ tot=790348
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t32.c: exit m2 0 kct_cc 0, stdout cmp 0 (11074 bytes), stderr cmp 0' 0
++ ck=48
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t32.c: exit m2 0 kct_cc 0, stdout cmp 0 (11074 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t32.c: exit m2 0 kct_cc 0, stdout cmp 0 (11074 bytes), stderr cmp 0
++ for f in $L
++ n=35
+++ basename layer6_m2/tests/c/t33.c .c
++ b=t33
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t33.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t33.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t33.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t33.kcc.err
++ c2=0
+++ wc -c
++ by=11718
++ tot=802066
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t33.c: exit m2 0 kct_cc 0, stdout cmp 0 (11718 bytes), stderr cmp 0' 0
++ ck=49
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t33.c: exit m2 0 kct_cc 0, stdout cmp 0 (11718 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t33.c: exit m2 0 kct_cc 0, stdout cmp 0 (11718 bytes), stderr cmp 0
++ for f in $L
++ n=36
+++ basename layer6_m2/tests/c/t34.c .c
++ b=t34
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t34.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t34.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t34.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t34.kcc.err
++ c2=0
+++ wc -c
++ by=4658
++ tot=806724
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t34.c: exit m2 0 kct_cc 0, stdout cmp 0 (4658 bytes), stderr cmp 0' 0
++ ck=50
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t34.c: exit m2 0 kct_cc 0, stdout cmp 0 (4658 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t34.c: exit m2 0 kct_cc 0, stdout cmp 0 (4658 bytes), stderr cmp 0
++ for f in $L
++ n=37
+++ basename layer6_m2/tests/c/t35.c .c
++ b=t35
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t35.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t35.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t35.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t35.kcc.err
++ c2=0
+++ wc -c
++ by=7844
++ tot=814568
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t35.c: exit m2 0 kct_cc 0, stdout cmp 0 (7844 bytes), stderr cmp 0' 0
++ ck=51
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t35.c: exit m2 0 kct_cc 0, stdout cmp 0 (7844 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t35.c: exit m2 0 kct_cc 0, stdout cmp 0 (7844 bytes), stderr cmp 0
++ for f in $L
++ n=38
+++ basename layer6_m2/tests/c/t36.c .c
++ b=t36
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t36.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t36.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t36.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t36.kcc.err
++ c2=0
+++ wc -c
++ by=8962
++ tot=823530
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t36.c: exit m2 0 kct_cc 0, stdout cmp 0 (8962 bytes), stderr cmp 0' 0
++ ck=52
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t36.c: exit m2 0 kct_cc 0, stdout cmp 0 (8962 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t36.c: exit m2 0 kct_cc 0, stdout cmp 0 (8962 bytes), stderr cmp 0
++ for f in $L
++ n=39
+++ basename layer6_m2/tests/c/t37.c .c
++ b=t37
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t37.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t37.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t37.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t37.kcc.err
++ c2=0
+++ wc -c
++ by=5235
++ tot=828765
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t37.c: exit m2 0 kct_cc 0, stdout cmp 0 (5235 bytes), stderr cmp 0' 0
++ ck=53
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t37.c: exit m2 0 kct_cc 0, stdout cmp 0 (5235 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t37.c: exit m2 0 kct_cc 0, stdout cmp 0 (5235 bytes), stderr cmp 0
++ for f in $L
++ n=40
+++ basename layer6_m2/tests/c/t38.c .c
++ b=t38
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t38.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t38.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t38.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t38.kcc.err
++ c2=0
+++ wc -c
++ by=5607
++ tot=834372
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t38.c: exit m2 0 kct_cc 0, stdout cmp 0 (5607 bytes), stderr cmp 0' 0
++ ck=54
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t38.c: exit m2 0 kct_cc 0, stdout cmp 0 (5607 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t38.c: exit m2 0 kct_cc 0, stdout cmp 0 (5607 bytes), stderr cmp 0
++ for f in $L
++ n=41
+++ basename layer6_m2/tests/c/t39.c .c
++ b=t39
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t39.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t39.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t39.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t39.kcc.err
++ c2=0
+++ wc -c
++ by=4744
++ tot=839116
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t39.c: exit m2 0 kct_cc 0, stdout cmp 0 (4744 bytes), stderr cmp 0' 0
++ ck=55
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t39.c: exit m2 0 kct_cc 0, stdout cmp 0 (4744 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t39.c: exit m2 0 kct_cc 0, stdout cmp 0 (4744 bytes), stderr cmp 0
++ for f in $L
++ n=42
+++ basename layer6_m2/tests/c/t40.c .c
++ b=t40
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t40.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t40.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t40.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t40.kcc.err
++ c2=0
+++ wc -c
++ by=7735
++ tot=846851
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t40.c: exit m2 0 kct_cc 0, stdout cmp 0 (7735 bytes), stderr cmp 0' 0
++ ck=56
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t40.c: exit m2 0 kct_cc 0, stdout cmp 0 (7735 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t40.c: exit m2 0 kct_cc 0, stdout cmp 0 (7735 bytes), stderr cmp 0
++ for f in $L
++ n=43
+++ basename layer6_m2/tests/c/t41.c .c
++ b=t41
++ ./layer6_m2/m2
++ e1=0
++ ./kct/cc/kct_cc
++ e2=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t41.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t41.kcc.out
++ c1=0
++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t41.m2.err /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t41.kcc.err
++ c2=0
+++ wc -c
++ by=10888
++ tot=857739
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ '[' 0 -eq 0 ']'
++ rec 'P3 layer6_m2/tests/c/t41.c: exit m2 0 kct_cc 0, stdout cmp 0 (10888 bytes), stderr cmp 0' 0
++ ck=57
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 layer6_m2/tests/c/t41.c: exit m2 0 kct_cc 0, stdout cmp 0 (10888 bytes), stderr cmp 0'
+PASS P3 layer6_m2/tests/c/t41.c: exit m2 0 kct_cc 0, stdout cmp 0 (10888 bytes), stderr cmp 0
++ '[' 43 -eq 43 ']'
++ rec 'P3 every one of the 43 sources has a row (rows: 43)' 0
++ ck=58
++ '[' 0 -eq 0 ']'
++ echo 'PASS P3 every one of the 43 sources has a row (rows: 43)'
+PASS P3 every one of the 43 sources has a row (rows: 43)
++ echo 'P3 stdout bytes compared: 857739'
+P3 stdout bytes compared: 857739
++ echo '== 4. P4: what kct_cc.c carries from M2.c =='
+== 4. P4: what kct_cc.c carries from M2.c ==
++ wc -l layer6_m2/M2.c kct/cc/kct_cc.c
+  2311 layer6_m2/M2.c
+  4261 kct/cc/kct_cc.c
+  6572 total
++ sed -n 3,2253p kct/cc/kct_cc.c
++ cmp - /dev/fd/63
+++ head -n 2251 layer6_m2/M2.c
++ rec 'P4a kct_cc.c lines 3-2253 == M2.c lines 1-2251, byte for byte' 0
++ ck=59
++ '[' 0 -eq 0 ']'
++ echo 'PASS P4a kct_cc.c lines 3-2253 == M2.c lines 1-2251, byte for byte'
+PASS P4a kct_cc.c lines 3-2253 == M2.c lines 1-2251, byte for byte
++ diff layer6_m2/M2.c kct/cc/kct_cc.c
++ grep -E '^[0-9]'
++ head -n 2
+0a1,2
+2252c2254,2525
++ sed -n 2252p layer6_m2/M2.c
+long main() {
++ grep '^:fn_' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/M2.m2.out
++ grep '^:fn_' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/kct_cc.m2.out
++ wc -l
+100
++ wc -l
+177
++ tail -n 1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_M2
+:fn_main
++ tail -n 1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_kcc
+:fn_main
++ grep -v -x :fn_main /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_M2
+++ wc -l
++ k=99
+++ tail -n 1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_M2
++ '[' :fn_main = :fn_main ']'
++ head -n 99 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_kcc
++ cmp - /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_M2_nomain
++ rec 'P4b by m2'\''s own function labels: M2.c ends with main; kct_cc.c'\''s first 99 functions are M2.c'\''s other 99, in order' 0
++ ck=60
++ '[' 0 -eq 0 ']'
++ echo 'PASS P4b by m2'\''s own function labels: M2.c ends with main; kct_cc.c'\''s first 99 functions are M2.c'\''s other 99, in order'
+PASS P4b by m2's own function labels: M2.c ends with main; kct_cc.c's first 99 functions are M2.c's other 99, in order
++ cmp -s /dev/fd/63 /dev/fd/62
+++ sed -n 1p layer6_m2/M2.c
+++ sed -n 3p kct/cc/kct_cc.c
++ s=0
++ '[' 0 -ne 0 ']'
++ rec 'P4c the header comment re-wrapped (as predicted, from the second lineage'\''s correction C1): M2.c line 1 vs kct_cc.c line 3, cmp 0' 1
++ ck=61
++ '[' 1 -eq 0 ']'
++ bad=1
++ echo 'FAILED P4c the header comment re-wrapped (as predicted, from the second lineage'\''s correction C1): M2.c line 1 vs kct_cc.c line 3, cmp 0 (code 1)'
+FAILED P4c the header comment re-wrapped (as predicted, from the second lineage's correction C1): M2.c line 1 vs kct_cc.c line 3, cmp 0 (code 1)
++ echo 'P4c reading: cmp 0 means M2.c line 1 is kct_cc.c line 3 byte for byte - not re-wrapped. kct_cc.c lines 1-2 are new (its own header line, a blank line): the diff hunk 0a1,2. The prediction missed; kct_cc.c is as KCT_CC_STAGE1.txt says.'
+P4c reading: cmp 0 means M2.c line 1 is kct_cc.c line 3 byte for byte - not re-wrapped. kct_cc.c lines 1-2 are new (its own header line, a blank line): the diff hunk 0a1,2. The prediction missed; kct_cc.c is as KCT_CC_STAGE1.txt says.
++ echo '== 5. P5: negative control - a # line =='
+== 5. P5: negative control - a # line ==
++ printf '#if 1\n'
++ cat layer6_m2/tests/c/t1.c
++ printf '#endif\n'
++ ./layer6_m2/m2
++ e=1
++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p5.m2.err
+m2: error 1 at byte 0
++ '[' 1 -eq 1 ']'
++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p5.m2.out ']'
++ rec 'P5a m2 refuses the wrapped file: exit 1 (1 = bad character), no stdout' 0
++ ck=62
++ '[' 0 -eq 0 ']'
++ echo 'PASS P5a m2 refuses the wrapped file: exit 1 (1 = bad character), no stdout'
+PASS P5a m2 refuses the wrapped file: exit 1 (1 = bad character), no stdout
++ ./kct/cc/kct_cc
++ e=0
++ '[' 0 -eq 0 ']'
++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p5.kcc.err ']'
++ rec 'P5b kct_cc takes the wrapped file: exit 0, no stderr' 0
++ ck=63
++ '[' 0 -eq 0 ']'
++ echo 'PASS P5b kct_cc takes the wrapped file: exit 0, no stderr'
+PASS P5b kct_cc takes the wrapped file: exit 0, no stderr
++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p5.kcc.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/t1.m2.out
++ rec 'P5c kct_cc on the wrapped file == m2 on t1.c, byte for byte' 0
++ ck=64
++ '[' 0 -eq 0 ']'
++ echo 'PASS P5c kct_cc on the wrapped file == m2 on t1.c, byte for byte'
+PASS P5c kct_cc on the wrapped file == m2 on t1.c, byte for byte
++ cmp -s kct/cc/kct_cc layer6_m2/m2
++ s=1
++ '[' 1 -ne 0 ']'
++ rec 'P5d kct_cc and m2 are different binaries (cmp 1), so P3 is two programs agreeing' 0
++ ck=65
++ '[' 0 -eq 0 ']'
++ echo 'PASS P5d kct_cc and m2 are different binaries (cmp 1), so P3 is two programs agreeing'
+PASS P5d kct_cc and m2 are different binaries (cmp 1), so P3 is two programs agreeing
++ echo '== 6. hashes of what the instruments printed (A-39) =='
+== 6. hashes of what the instruments printed (A-39) ==
++ sha256sum /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_a /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_b_stdin /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_b_path /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_c /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/M2.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/kct_cc.m2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_M2 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_kcc /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p5_t1_wrapped.c /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p5.kcc.out
+6f578ef703d5f88e8d1635e3269e02d7f9ef7e805a7ba56450f51f64c6c93042  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_a
+6f578ef703d5f88e8d1635e3269e02d7f9ef7e805a7ba56450f51f64c6c93042  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_b_stdin
+6f578ef703d5f88e8d1635e3269e02d7f9ef7e805a7ba56450f51f64c6c93042  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_b_path
+6f578ef703d5f88e8d1635e3269e02d7f9ef7e805a7ba56450f51f64c6c93042  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/kcc_c
+934146c821337aaef072724a31cf1836afbb26977857b7ddf9272a007da3a2f0  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/M2.m2.out
+85fcde61f29bb91107aa494a5f60dec25d6b61957de8710c4a1984792ea2bdd4  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p3/kct_cc.m2.out
+c2572cb35ebc39df73d55182c7ee18d967b73e4a56c969f4163886529b6f9124  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_M2
+0c2f8bae336868285ae1b29f08727495370497a44c1d8d794cc3b6aaf8aa05f5  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/fn_kcc
+39fb5600ad6cc5fab486e041780bbf9d97971c5ceb38b9cff74ae87a6d6f3823  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p5_t1_wrapped.c
+9593715fcab723e21a36817037a00831db02c0fccfc1c6b69c730d8d22186b82  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/v3cap/p5.kcc.out
++ echo 'VERDICT checks=65 failed=1'
+VERDICT checks=65 failed=1

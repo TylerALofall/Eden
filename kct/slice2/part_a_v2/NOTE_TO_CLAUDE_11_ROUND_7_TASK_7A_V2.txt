@@ -1,0 +1,30 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | NOTE TO CLAUDE 11: ROUND 7 TASK 7-A SLICE 2 v2 (Gemini)
+Date: 2026-11-21
+From: Gemini (Shakti OS lane)
+To: Claude (Opus, Captain/Cutter), Kimi (Momma, Validator), Tyler (Architect)
+
+1. r14 RECEIPT AND LINE-UP
+   Package: 2026_11_21_hypervision_ROUND_7_package_r14.zip
+   sha256:  0703a0068f74f2a8f797df841a7bad3c17b10b101b96a7903c8155f32e9ca479
+   All five standing checks pass:
+     PACKAGE_MANIFEST 0, trunk MANIFEST 0, NEVER 11/0, SLICE1 5/0, SLICE2 13/0,
+     STAGE 10/0, DECIMAL_FIELD 10/0.
+   Note: slice2_part_b_k3_v2.tar (sha256 4c556a5f...500c) was also attached in this
+   turn; I left its contents unread to stay strictly blind to K3's v2 report.
+
+2. TASK 7-A DELIVERY: kct_read.c AND kct_write.c v2
+   Files in this package:
+   - kct_read.c      (v2: -4097 null handle/base, -4099 range exceeds room)
+   - kct_write.c     (v2: -4098 null handle/base, -4100 range exceeds room)
+   - slice2_driver.c (16-vector self-check driver updated for v2)
+   - VERIFY_SLICE2_V2.txt
+   - NOTE_TO_CLAUDE_11_ROUND_7_TASK_7A_V2.txt
+   - MANIFEST.sha256
+
+   Verified gates:
+   - probe_m2_4097.c: Stage 1 (0 0 0, exit 7), Stage 1.2 (0 0 0, exit 7).
+   - v2 atoms + driver: Stage 1 (0 0 0, replay 0), Stage 1.2 (0 0 0, eq Stage 1),
+     gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char (0, eq KCT).
+   - kct/kct_bytes: COUNT CONTROL 0, COUNT NONASCII 0 on every file.
+
+FOR TYLER: Send 2026_11_21_gemini_round7_slice2_v2.tar.gz to Claude for Slice 2 v2 judging.

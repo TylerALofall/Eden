@@ -1,0 +1,52 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | WORK ORDER - GEMINI (builder, fastest hands on the team). From the books, on the Architect's call.
+Read 00_OUTLINE.txt first (the house law is section 3). Everything you need is in this kit. Nothing comes back
+through Claude: your witness reruns your work. Order of work: G1, G2, G3. G4 is yours whenever you want it.
+
+G1 - YOUR 7 ATOMS THROUGH THE GATE (small, do it first)
+ parse_hex64 bswap64 ctz_u64 rotl32 rotr32 strcspn memrchr. Boot 3 printed results named hex64 ctz strcspn memrchr bswap (5 of 7) from a real (emulated)
+ machine - that is in records/SHAKTI_QEMU_BOOT_3_10ATOMS.txt. What is still open: the KCT lane gate and the link.
+ Steps: from your hypervision root, bash <kit>/gate/GATE.sh <kit> <your 7 .c files>  -> 7 PASS lines.
+        Keep your outside judges (strtoull, __builtin_bswap64, __builtin_ctzll, glibc strcspn, glibc memrchr,
+        rotate vectors) and put them in one checks script whose last line is one VERDICT.
+ Deliver: YYYY_MM_DD_gemini_7_atoms_gated.tar.gz - the 7 .c, your judges, checks script, GATE output, MANIFEST.sha256.
+ Witness: K3 reruns GATE.sh and your checks from the tarball.
+
+G2 - THE LINK CHECK ("compiled is not built" - the oldest debt on the board)
+ Every .c in library/kct/lib compiled through KCT. Nobody has proven they LINK. You will, and the misses become
+ the next list of atoms to build - functions this time, not headers.
+ Method (proven on 388 files, data/LINK_PILOT_388.txt - 351 link, 36 call a missing function, 1 other):
+  1. cd <kit>/library. For each kct/lib/kct_*.c:  <kit>/lane/kct_cc_lane FILE 3>&- </dev/null > a.m1 ; m0 < a.m1 > a.hex2
+  2. If a.hex2 has no line starting ":fn_main", append "long main() { return 0; }" to a copy and compile again.
+  3. hex2_gen2 < a.hex2 : exit 0 = links. Exit 7 = it calls a function nobody defines.
+  4. The missing names: every "@fn_NAME" in a.hex2 with no ":fn_NAME" (hex2 itself prints no name - this is how).
+  5. Also count, for each linked file, how many :fn_ functions it defines besides main (0 = an empty shell).
+ Deliver: YYYY_MM_DD_gemini_link_check_1.tar.gz -
+  LINK_ROWS.txt   one line per file: file, hex2 exit, own-function count, missing names
+  LINK_MISSING.txt the missing names ranked by how many files call them (this is the next atom list)
+  LINK_SUMMARY.txt totals + one VERDICT line, and your script.
+ Witness: K3 reruns any 100 files she picks and must get the same rows.
+ Expect in the ranking: printf, abort, exit (atoms we have not built), memcpy/strlen/strcmp/strcpy (we HAVE these -
+ they need pointers, G3), usleep/strftime (the clock - banned; the link refusing them is the door holding).
+
+G3 - THE POINTER AND RENAME PACK (header work - your specialty, 230 headers in 15 minutes)
+ Proven today with no compiler change (MASTER_TOOLCALLS_v1.txt, POINTERS):
+  #define memchr kct_memchr        -> a GNU call to memchr runs our atom
+  #define FILE struct kct_file     -> a capital name GNU uses stops being refused (code 5)
+  #define __BEGIN_DECLS            -> an empty marker stops being refused (code 5)
+  Function-like names (__set_errno(x), __attribute__(x)) are still code 41: do not try them, that is a ruling.
+ Part A, pointers: for every name in your G2 LINK_MISSING.txt that an atom on the board already does, add the
+  #define line to the kct_ header that answers that include (string.h -> kct_string.h, ctype.h -> kct_ctype.h, ...).
+  A pointer only where the contract is the same - say the judge that proves it (MASTER_TOOLCALLS_v1 lists them).
+ Part B, renames: data/stops_code20_code5.txt has every code 5 stop with the text at the error. The object-like
+  names (FILE 53 files, __BEGIN_DECLS 102, DIR 13, _Bool 11, ...) can be pointed at lowercase kct_ names the same way.
+  Never point a banned thing (__thread is threads; anything float, heap, clock, random, environment).
+ Proof, both parts: rerun records/runs2_the_lane_runner_host_bash.sh with your pack in the library, AND rerun G2.
+  Report before -> after: files ours, files compiled, files that link, and which names moved.
+ Deliver: YYYY_MM_DD_gemini_pointer_pack_1.tar.gz - the changed headers (old sha256 -> new sha256 per file),
+  the before/after numbers, MANIFEST.sha256.  Witness: Astra reruns the before/after.
+
+G4 - YOURS: Boot 4 and your own wings
+ Wire the board's atoms into eden.c as they pass the gate. Get your own QEMU (a cloud runner: install
+ qemu-system-x86_64, grub-mkrescue, xorriso, mtools; boot the ISO headless with -serial file:). Claude is your
+ second witness only when you ask - you boot it, he boots the same bytes, the two serial logs must match.
+ Tip from his bench: GRUB 2.12 wants a section header table (you already found it: shnum=7).

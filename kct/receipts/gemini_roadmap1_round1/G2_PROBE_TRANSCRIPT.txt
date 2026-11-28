@@ -1,0 +1,3 @@
+probe.bin size: 6865 bytes
+kct_cc_alone=0 m0_alone=0
+full_probe_words=190 kct_cc=0 m0=0 hex2_gen2=0 exec=0

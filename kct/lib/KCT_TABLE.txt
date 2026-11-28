@@ -1,0 +1,13 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the translation table: one line per block - their name, our name, our file - read left to right only; the one-way translator reads it, nothing reads it backward. Lines starting with # are notes. Every line is checked by the compiler in the newest kct/lib/BATCH<n>_CHECKS.sh
+memset kct_memset kct/lib/kct_memset.c
+memcpy kct_memcpy kct/lib/kct_memcpy.c
+memmove kct_memmove kct/lib/kct_memmove.c
+memcmp kct_memcmp kct/lib/kct_memcmp.c
+strlen kct_strlen kct/lib/kct_strlen.c
+strcmp kct_strcmp kct/lib/kct_strcmp.c
+strchr kct_strchr kct/lib/kct_strchr.c
+strncmp kct_strncmp kct/lib/kct_strncmp.c
+isspace kct_isspace kct/lib/kct_isspace.c
+isdigit kct_isdigit kct/lib/kct_isdigit.c
+tolower kct_tolower kct/lib/kct_tolower.c
+toupper kct_toupper kct/lib/kct_toupper.c

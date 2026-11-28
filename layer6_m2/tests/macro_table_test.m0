@@ -1,0 +1,84 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.0 | macro-table oracle test (A-24), M0 language
+# Every macro in macros.m0, used once, in table order, with distinctive
+# operands. Built as: cat macros.m0 tests/macro_table_test.m0 | m0 | hex2
+# The bytes must equal GNU as on tests/macro_table_oracle.s (0 relocations).
+# Branches come first and target the label at the far end, so the GNU
+# assembler is forced to its near (4-byte) form, as the macros are.
+:t_begin
+jmp_rel32 @t_far
+je_rel32 @t_far
+jne_rel32 @t_far
+call_rel32 @t_far
+push_rax
+push_rbx
+pop_rax
+pop_rbx
+push_rbp
+pop_rbp
+mov_rbp_rsp
+mov_rsp_rbp
+sub_rsp_imm32 %305419896
+add_rsp_imm32 %305419896
+ret
+mov_rax_imm32 %305419896
+mov_rax_imm32 %-2
+mov_eax_imm32 %305419896
+mov_eax_imm32 $t_far
+movabs_rax_imm64 %1432778632 %287454020
+lea_rax_rbp_disp32 %-74565
+load_u8
+load_s16
+load_u16
+load_s32
+load_u32
+load_64
+store_8
+store_16
+store_32
+store_64
+add_rax_rbx
+sub_rbx_rax
+mov_rax_rbx
+mov_rbx_rax
+imul_rax_rbx
+xchg_rax_rbx
+cqo
+idiv_rbx
+div_rbx
+xor_edx_edx
+mov_rax_rdx
+and_rax_rbx
+or_rax_rbx
+xor_rax_rbx
+not_rax
+neg_rax
+mov_rcx_rax
+shl_rbx_cl
+sar_rbx_cl
+shr_rbx_cl
+add_rax_imm32 %305419896
+imul_rax_imm32 %305419896
+cmp_rbx_rax
+test_rax_rax
+sete_al
+setne_al
+setl_al
+setle_al
+setg_al
+setge_al
+setb_al
+setbe_al
+seta_al
+setae_al
+zext_8
+zext_16
+zext_32
+sext_8
+sext_16
+sext_32
+syscall
+mov_rdi_rbp_disp8 20
+mov_rsi_rbp_disp8 18
+mov_rdx_rbp_disp8 10
+mov_rdi_rax
+:t_far

@@ -1,0 +1,1 @@
+No Section 1 word assigned CLOSED. Outside this count, ROADMAP 1 defers math.h, fenv.h, stdarg.h, config.h, features.h, dlfcn.h and pthread.h.

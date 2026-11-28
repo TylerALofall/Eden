@@ -1,0 +1,74 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | gate 1 and gate 2 through kct_cc - the compiler is the only filter (the Architect: "run the tools through gate 1 and then gate 2 (3x) and see were we end up")
+Written 2026-11-20 by a Claude session in the cutter's seat, AFTER the run. The
+guesses below are copied from the PREDICT log line, chained before the run.
+
+THE METHOD (kct/cpp/KCT_CPP_DESIGN_NOTE_1.txt ADDENDUM 3): every .c and .h
+of glibc 2.44 (14963) and coreutils 9.12 (1862) handed to kct/cc/kct_cc AS
+WRITTEN, by its path, from the hypervision root. The host only records
+(kct/stack/TOOL_gate_kcc.sh, eyes): what kct_cc, m0 and hex2-gen2 answer,
+and the tree files kct_cc says it opened. Nothing picked, blanked, joined,
+renamed or added. The admission passes read those rows
+(kct/stack/TOOL_gate_admit.awk, eyes).
+  COMPILED = kct_cc exit 0 and m0 exit 0.  LINKED = hex2-gen2 exit 0 too.
+  Gate 1 = compiled, no tree file opened (generation 0).
+  Gate 2 pass k = compiled, every tree file it opened admitted earlier.
+  The KCT table offered only what is adopted: string.h and ctype.h.
+
+THE GUESSES (logged before the run)
+  The Architect, his words (chat): 1000+.
+  The cutter: about 600 compiled in both trees, range 350 to 1000; gate 2
+  adding under 100.
+
+RESULTS
+  glibc:     14963 files; compiled 888 (630 .h, 258 .c); linked 5
+             (elf/tst-auditmany.c, elf/tst-dst-static.c, elf/tst-nodeps1.c,
+             elf/tst-tls-allocation-failure-static.c,
+             support/true-container.c).
+             Gate 1: 873. Gate 2 pass 1: 10 (generation 1). Pass 2: 0 - the
+             fixed point; pass 3 has nothing to do. Admitted: 883.
+             Compiled but never admitted: 5 (x86-64 multiarch headers whose
+             x86-vec-macros.h or x86-evex-vecs-common.h does not compile
+             alone).
+  coreutils: 1862 files; compiled 30 (every earlier run: 0); linked 0.
+             Gate 1: 30. Gate 2: 0. Admitted: 30.
+  BOTH TREES: compiled 918, admitted 913.
+
+  AGAINST THE GUESSES: the Architect's 1000+ -> 918 compiled, 913
+  admitted. The cutter's 600 -> 918: inside his range, well above his
+  number. Gate 2 added 10: under 100, as guessed.
+  Against run 4's method (248 real glibc files under the rule): kct_cc
+  compiles 238 of those 248 as written. The other 10 all stop at code 64:
+  they include another tree file by an angle path (<posix/init-posix.c>,
+  <sysdeps/sparc/sparc64/pthread_spin_init.c>, <errno.h> through Gemini's
+  unadopted pack 2, ...), which glibc's own build finds through its -I
+  search folders and run 4's host resolver found for them. kct_cc takes
+  angle includes from the KCT table only.
+
+WHAT STOPS THE REST (kct_cc's exit code, first stop only)
+  glibc:     64 include not found 12582; 61 #error by the file's author 558;
+             20 m2 syntax 472; 42 #if syntax 287; 5 m2 name rule 139;
+             41 function-like macro used 19; 63 file over 512 KiB 13 (the
+             iconv tables); 50 division by zero in #if 2; 1 m2 character 2;
+             46 character constant 1.
+  coreutils: 64 1489; 61 142; 20 132; 42 37; 5 11; 62 9; 41 7; 25 5.
+  The first include kct_cc could not find, glibc (files): errno.h 1485,
+  math.h 882, stdio.h 734, stdint.h 400, fenv.h 354, stddef.h 319,
+  features.h 296, stdlib.h 278, dlfcn.h 258, argp.h 254, pthread.h 252,
+  assert.h 236, init-arch.h 194, stdarg.h 164, unistd.h 159,
+  support/check.h 155, sys/types.h 143, stdbool.h 138, sys/cdefs.h 106,
+  sfp-machine.h 104.
+  coreutils: config.h 1283 (written by GNU's configure, not in the
+  tarball), stddef.h 34, libc-config.h 19, stdio.h 17, sys/types.h 15.
+  Checked, not kct_cc's fault: code 42 in glibc is "#if IS_IN (libc)" and
+  "#if __GNUC_PREREQ (N, N)" - function-like macros glibc's build defines
+  through its config header, absent here (C99: a syntax error; GNU cpp says
+  the same without them); code 42 and 62 in coreutils are configure
+  templates ("#if @HAVE_FEATURES_H@", "#@INCLUDE_NEXT@ @NEXT_STDLIB_H@") -
+  not C until configure fills them; code 61 is the authors' own stop
+  ("Please include config.h first.", "Never include <bits/byteswap.h>
+  directly").
+
+KEPT: GATE_KCC_1_glibc_rows.txt, GATE_KCC_1_coreutils_rows.txt (paths made
+tree-relative; message text cut at 240 characters by the tool),
+GATE_KCC_1_glibc_admitted.txt, GATE_KCC_1_coreutils_admitted.txt
+("ADMIT generation path").

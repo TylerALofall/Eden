@@ -1,0 +1,7 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | GAUNTLET MEASURE 2 (plan step P1): coreutils 9.12's rejects - what the gauntlet will break down (Claude, 2026-11-23; measured before any gauntlet code)
+SOURCE: the J6 rows (kct/cc/stage2a/J6_REGRESSION_ROWS_MAP_D.txt) - every coreutils 9.12 .c and .h through kct_cc stage 1.5 under map D (9c5db2eb).
+FILES: 1862; passed (atoms collected): 41; REJECTS: 1821 - 1331 .c, 490 .h.
+REJECTS BY FIRST REFUSAL CODE: 1424 code 64; 160 code 20; 144 code 61; 37 code 42; 28 code 5; 15 code 41; 9 code 62; 4 code 25; 
+  (64 = an include not found: the #include wall; 20, 5, 25 = m2's C subset; 61 = #error; 42 = #if syntax; 41 = a function-like macro used in code text; 62 = an unknown directive)
+THE #include WALL: 9537 #include lines in the rejects, naming 773 distinct headers.
+THE PIECES TO COME: about 4625 function definitions in the rejects - a TEXT COUNT, an approximation (a line starting with a name and '(' followed by a line starting with '{', GNU's own style); the gauntlet's own count will replace it.

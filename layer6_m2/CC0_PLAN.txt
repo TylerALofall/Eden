@@ -1,0 +1,137 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.1 | cc0 build plan (implementation, mission command)
+Written 2026-11-18 before any cc0 code, so the plan survives context
+compression. Rulings in force: A-20..A-27. Not a request for rulings,
+except where marked [RULING NEEDED].
+
+==========================================================================
+1. WHAT cc0 IS
+==========================================================================
+The seed compiler (A-20): hand-written in M0, compiles C0 (A-21), reads C
+source on stdin, writes M0 text on stdout:
+    cc0 < prog.c | m0 | hex2 > prog
+Its output = macros.m0 text + ELF header + prelude.m0 text + compiled code
++ string literals, following CALLING_CONVENTION.txt exactly.
+cc0 is frozen once M2 stands (A-20). Small and plain beats clever.
+
+C0, from A-21 (exact): char, int, long, pointers, arrays of literal size,
+functions, globals; if/else, while, return; + - * / % == != < > <= >=
+&& || ! = [] * & (unary minus too); decimal and 'c' literals (with \n \t
+\\ \' \0); "strings". No structs, no for, no unsigned.
+Two additions C0 needs to be valid C for gcc (the oracle), reported:
+  - function declarations without a body (prototypes), e.g.
+      long sys_write(long fd, char *buf, long n);
+    cc0 accepts and ignores them (the call resolves by label in hex2).
+  - comments /* ... */ and // to end of line.
+
+==========================================================================
+2. HOW cc0 WORKS
+==========================================================================
+- Reads all of stdin into a source buffer (1 MiB, fixed) first.
+- One pass: a lexer gives the next token on demand; a recursive-descent
+  parser emits M0 text for each construct as it is recognised.
+- All output held in a 16 MiB buffer, written once at the end; on any
+  error nothing is written (same rule as Layers 2-5).
+- Header sizes (CALLING_CONVENTION 4): cc0 counts the bytes of everything
+  it emits. Every emitted macro has a known byte length (kept beside its
+  name in cc0's table); operands add 4 (%n, @l, $l) or 1 (disp8); string
+  bytes add their length; prelude and header add fixed counts. At the end
+  cc0 writes the count into the ten-digit %0000000000 placeholders.
+  CHECK FOR EVERY TEST: header code size == wc -c of the built program.
+- Types: a type is (base size 1/4/8, pointer depth, array count). Loads,
+  stores and pointer arithmetic scaling follow CALLING_CONVENTION 6.
+- Tables (fixed, Law 1): globals (name, type, address), locals of the
+  current function (name, type, rbp offset). No function table: calls go
+  to labels fn_<name>; a call to a missing function fails in hex2 (exit 7).
+- cc0's OWN instructions are M0 macros too, in a cc0 macro table, checked
+  by the A-24 macro-table oracle exactly like step 6.0.
+
+==========================================================================
+3. PIECES (A-20 build order; each piece: own receipts, own package, A-26)
+==========================================================================
+6.1a skeleton: read input, lexer, emit macros + prelude + header with
+     counted sizes, compile  long main() { return <number>; }  and skip
+     prototypes.
+6.1b expressions: literals, locals, + - * / % comparisons && || ! unary -,
+     parentheses, assignment.
+6.1c statements: if/else, while, return, blocks, local declarations.
+6.1d functions with arguments, calls, globals, pointers, arrays, [] * &,
+     'c' literals, "strings", the sys_* builtins.
+6.1e errors and limits, full regression; cc0 receipts for its stamp under
+     A-15 at Layer 6's end (A-26: the layer stamps, not the step).
+
+==========================================================================
+4. ORACLES PER PIECE
+==========================================================================
+- cc0 macro table: one test using every cc0 macro, GNU twin, 0 relocations.
+- cc0 rebuilt identically by m0 + hex2.
+- Behavior, independent (A-22): every C0 test program is compiled twice -
+  by cc0 (through m0 and hex2) and by gcc with the host shim (test
+  equipment) - and both programs must write identical bytes and exit with
+  identical codes.
+- The header-size check above, on every program.
+- Syscall audit of cc0 and of compiled programs: disassemble from each
+  entry point + raw 0f 05 count (rule from step 6.0).
+Honest limit: cc0 computes every value at 64 bits and narrows only on
+  store. Where C's int arithmetic would overflow 32 bits, gcc and cc0 can
+  differ. Test programs avoid int overflow; this is documented, not hidden.
+
+==========================================================================
+4b. 6.1d DESIGN (written by the 6.1c cutter, 2026-11-18, before any 6.1d code)
+==========================================================================
+These are the decisions worked out while building 6.1a-c. Follow them
+unless a test proves one wrong; report any change.
+1. TYPE TRACKING. Every expression routine leaves the type of its result
+   in two cc0 variables: base size (1/4/8) and pointer depth. Numbers and
+   comparisons are long (8, 0). A variable has its declared type. An array
+   name is a pointer to its element (depth + 1) and is NOT loaded.
+2. ASSIGNMENT BY "UNDO THE LAST LOAD". Replace peek_is_eq. Parse the left
+   side as a normal expression. Every load is emitted through one routine
+   that records (output position before the load line, code bytes of the
+   load, the store macro matching its width) and the output position after
+   it. When '=' follows and nothing was emitted since that load, rewind
+   outlen and the code count to before the load: rax now holds the
+   ADDRESS. Emit push_rax; parse the right side (recursively, right-assoc);
+   emit pop_rbx and the matching store_8/32/64. One mechanism covers
+   x = ..., *p = ..., a[i] = ..., g = ... . If '=' follows anything else:
+   error 20 (not assignable).
+3. PARAMETERS. Add an offset array for the locals table (do not derive the
+   offset from the index any more). Locals: offset -8*(slot+1), with a
+   slot counter separate from the entry counter (arrays use several slots).
+   Parameters of a definition with N parameters: param i at
+   +16 + 8*(N-1-i) (CALLING_CONVENTION 5). Frame size = 8 x slots.
+4. CALLS. In primary: an identifier followed by '(' is a call. Save the
+   callee's name position on cc0's stack (nested calls f(g(x)) must work).
+   For each argument: expr, then push_rax; count them. Then emit
+   call_rel32 @fn_<name> (or @<name> if the name starts with "sys_" - the
+   five builtins of A-22; names starting sys_ are reserved), then
+   add_rsp_imm32 %(8 x count). Result type: long.
+5. GLOBALS. A top-level declaration without '(' is a global: type name;
+   or type name[N]; . Table in bss: name (32), size, depth, element count,
+   address. Addresses by CALLING_CONVENTION 3: from 0x600000, each at the
+   next multiple of 8. Access: mov_rax_imm32 %address, then load (or not,
+   for arrays). Lookup order: locals, then globals. At the end, the data
+   size placeholder gets the total, rounded up to 8, at least 8.
+6. POINTERS AND ARRAYS. *e: depth - 1, then load by the new type (64 if
+   still a pointer, else the base size). &name: address of a local or
+   global, depth + 1, no load (& only on names in C0). a[i] = *(a + i).
+   pointer + integer and pointer - integer: scale the integer side with
+   imul_rax_imm32 %(element size) (element size = 8 if depth > 1, else
+   base). Local arrays: ceil(N x element / 8) slots; address = lowest slot.
+7. LITERALS. 'c' with \n \t \\ \' \0 -> a number token. "strings" with the
+   same escapes -> kept in a pool in bss; the expression emits
+   mov_eax_imm32 $str_<N> (type char*, i.e. 1 and depth 1). After the
+   last function, emit each pool string as ":str_<N>" + its bytes as hex
+   pairs + 00, and add those bytes to the code count.
+8. TESTS FOR 6.1d. hello.c (sys_write of a string) - the first program
+   whose OUTPUT the oracle compares, not just its exit code. Then
+   recursion (factorial), arguments order, globals, pointer swap, arrays
+   with index loops, char arrays, strings walked with a pointer. All
+   valid C for the strict gcc command; expected values worked out by hand.
+   Codegen macros needed already exist in macros.m0 and are verified.
+
+==========================================================================
+5. CONTINUITY
+==========================================================================
+If the session is compressed or replaced: unpack the latest package,
+check its manifest, read HANDOFF.txt section 1 and this file, then
+continue with the first piece that has no receipts in the log.

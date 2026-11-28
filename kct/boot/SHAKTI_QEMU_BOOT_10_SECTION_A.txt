@@ -1,0 +1,36 @@
+# NOTE 101 | KCT | GEMINI'S HEAVY LIST SECTION A + THE BOOT 10 KERNEL IN IT - the record. Claude, 2026-11-25 16:02 UTC. A TEST: nothing adopted.
+PACKAGE: 2026_11_25_gemini_heavy_list_section_a.tar.gz, 108784 bytes, sha256 9e76f39dd8b752b1f6ea00ba9fd7df1b70551300fd5a0c41447c0fb8ff9b2add; no unsafe paths, no links; MANIFEST OK.
+A1 SOL SPEED BACK IN THE HOST SHELL - VERIFIED: his eden_shell.c built here with Boot 9's Eden files (0 warnings):
+   --sol-speed == Sol's ORIGINAL transcript (cmp 0); /sol-speed plays to 'Lunch break'; Sol's XYZ walk still == Sol's transcript.
+A2 STRICT HEARTBEAT FAULTS - READ, NOT RUN: the bridge now counts an error return as a fault as well as a failed invoke; kmain
+   panics (0x4B484201) right after the mothership boots if any fault was counted. A planted fault needs Shakti's full tree.
+A3 THE WALL MAP - RECEIVED: 31 kernel files; 1 through (diag_fmt), 4 Eden files compile and call each other, the rest stop -
+   mostly code 5 on U suffixes (24U, 96U), some code 20 (static, switch, int8_t), kmain code 41 (the SHAKTI_PANIC macro).
+A4 SHA-256 AT THE REGISTRY - BYTES VERIFIED, TEST NOT RUN HERE: the 7,071 embedded bytes (FNV-1a 0x899C2DF22300D937, no
+   syscall pair) occur intact in the program built here from CLAUDE'S OWN kct_sha256.c (batch C1) by the KCT lane - the
+   registry's new sword is the board atom judged against FIPS vectors and sha256sum on 3,892 files. His test (19/19, the 4
+   planted foes) does not build here: it needs Shakti's call thunk and other atom files not in the package. His report.
+THE BOOT 10 KERNEL (in this package): the SHA-256 bytes and Boot 9's Eden bytes are both inside it; the heartbeat functions
+   are 0x55-0x6d bytes long - messengers, not logic. The KCT mem_map bytes (5,282, 0x586628FA5BB1DFF0) could NOT be checked
+   against our chain here: the Boot 10 archive with their source has not reached this bench.
+
+NORMAL KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HSHAKTI_HOME: boot=OK arch=x86_64 kernel_start=0x0000000000100000 kernel_end=0x0000000000146000 avail_ram=0x0000000007F7FC00^M
+  OK: status^M
+  DIAG_RING: cap=32 used=4 total=4 overwritten=0 rejected=0 next_seq=5^M
+  MEM_OWNER: cap=32 used=1 claimed=0x0000000000046000 rejected=0^M
+  TICK_CLOCK: seq=4 epoch=0 frame=4 reg=0 sat=0 events=4/64 dropped=0^M
+  FILE_QUARANTINE: cap=16 used=0 quar=0 recon=0 rej=0 exec_den=0^M
+  MOTHERSHIP: epoch=2 beat=1 ratio=1:64:32 page_cap=1 shapes=3 stopped=0 goal=welcome to Eden^M
+  TOOLCALL_BOOT_1: strlen("welcome to Eden")=15 toupper('s')=S isdigit('7')=1^M
+  TOOLCALL_BOOT_2: hex64=16 ctz=3 strcspn=6 memrchr_off=4 bswap_ok=1 rotl32=0x0000000023456781 rotr32=0x0000000081234567^M
+  TOOLCALL: cap=32 reg=11 ok=10 ref=1 tamper=0 denied=1^M
+  EDEN_BOOT9_XYZ_1: bytes=57349 hash=0x8691EB95D563A410 substeps=100 tamper_refused=1^M
+  EDEN_BOOT9_XYZ_2: sol_speed_bytes=606 tr_fnv64=0x3B1BE364EC89A75E hb_faults=0 status=PASS^M
+  SHAKTI_BOOT10_KCT_MMAP: bytes=5282 hash=0x586628FA5BB1DFF0 faults=0 gcc_mmap_objs=0 status=PASS^M
+  SHAKTI_HOME: status=READY halt=expected_m1^M
+
+PANIC KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HPANIC: file=kernel/kmain.c line=135 code=0x00000000DEAD0001 reason=deliberate panic-and-halt verification test^M
+
+RESULT: Boot 10 PASS both. Note: no boot line exercises the SHA-256 registry on bare metal yet - the foes are refused only in his host test.

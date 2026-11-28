@@ -1,0 +1,15 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 0+1 THE SEED / HEX0 | hash anchor for binary (R4)
+binary:        layer01_seed/seed
+sha256:        ea216a62724852ebcd8b51633f14421ca485c4ba6a1f392da1a31fbe4634b607
+size:          298 bytes
+source:        layer01_seed/seed.hex0          sha256 76baf8331e90ddca1fde183755546df0bcdb2a9809eccecd667a40d5f6644814
+listing:       layer01_seed/seed_listing.hex0  sha256 c7f2c0e3e2ae1e4973ec3cb4419582145cf6ed5c6d6ad6250d1d87a3ecfab67e
+oracle source: layer01_seed/seed_oracle.s      sha256 fe168c20c0f1fab5e82c1fd4a906480ecd77ed38de972140af401a415248f07c
+how it was made: typed by hand as 298 escaped bytes (the act of faith), independent of the source file
+how it was checked:
+  1. GNU as 2.42 + objcopy on seed_oracle.s gives the same 298 bytes
+  2. seed run on seed.hex0 gives the same 298 bytes
+  3. that output run on seed.hex0 gives the same 298 bytes again
+  4. seed run on seed_listing.hex0 gives the same 298 bytes
+not checked by any outside tool: the 120 header bytes (0x00-0x77), except e_entry,
+  p_filesz and p_memsz, which the assembler computed from labels (R3)

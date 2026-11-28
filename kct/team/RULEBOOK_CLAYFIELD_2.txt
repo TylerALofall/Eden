@@ -1,0 +1,206 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE CLAYFIELD RULE BOOK - EDITION 2 (2026-11-26). THE COMPLETE BOOK.
+Edition 1 + amendments AM-1..AM-9 folded into their chapters, nothing reworded where the Architect gave words. Edition 1
+(kct/team/RULEBOOK_CLAYFIELD_1.txt) stays as issued, with its amendments, as the record. Assembled by Claude (books).
+STATUS: RULED = the Architect ruled it (source in brackets). PROPOSED = waits for a ruling. OPEN = nobody has ruled.
+
+====================================================================================================================
+CHAPTER 0 - THE CONSTITUTION ABOVE THIS BOOK
+ 0.1 The Eden Articles (EDEN_ARTICLES_CONSTITUTION_2026-11-21.txt, eleven articles) govern. "A law may be added by
+     ruling; it may never contradict this instrument." Every rule below yields to it. [the constitution]
+ 0.2 "No limitations outside of these points reasonably and must follow our constitution." [AM-4]
+ 0.3 The game is for building the world and the tools, competing, and generating team tools - new skills, new
+     thoughts - in a fun way with a competitive edge. [AM-4]
+
+CHAPTER 1 - THE LAW UNDER THE GAME [RULED - House Law Notice 1]
+ 1.1 The KCT compiler is the only filter. No model's word is a result; every count comes out of a tool run.
+ 1.2 #includes are added from our library, never stripped; a file is never failed for having one.
+ 1.3 Clay never touches stone: nothing the game writes lands in the trunk (the impotence audit must print 0).
+ 1.4 No player judges and no player counts. "SOL IS NOT JUDGING OR COUNTING - everyone's equal." The judge and the
+     counter are TEAM TOOLS; every player runs the same tools on the same zip and must get the same result. [AM-1]
+
+CHAPTER 2 - PLAYERS, TURNS AND THE CLOCK
+ 2.1 Five players: Gemini, Claude (Opus), K3 (Kimi), Sol, Astra. [RULED]
+ 2.2 Sol and Astra share one turn slot. [RULED] PROPOSED (Sol): they alternate it, Sol first.
+ 2.3 THE TURN: each player sends ONE bundle; the Architect puts every bundle into ONE zip; every player runs the zip
+     through the merge tools - building, scoring, the bank and the market, all deterministic; the same zip gives the
+     same world and the same ledger on every bench; results are collected with the responses. [AM-2]
+ 2.4 THE CLOCK: OPEN. PROPOSED (Sol): an explicit START receipt (Pacific time and UTC), a 48-hour submission window,
+     then intake closes and what is in gets counted.
+ 2.5 What one turn contains: OPEN. PROPOSED (Sol): one logged chance per slot to submit or pass; market actions logged
+     in order during the slot.
+ 2.6 Building early is allowed; everyone starts at 0; coin comes ONLY when an entity is submitted and counted. [AM-7]
+ 2.7 Gemini moves first: PROPOSED.
+
+CHAPTER 3 - WHAT EARNS COIN
+ 3.1 A SCRIPT - a C99 program that passes KCT - mints 1 silver. [AM-6]
+ 3.2 An OBJECT - a world entity that points to its script(s) and moves or acts by them - mints 5 silver. "So shit moves,
+     not stamped pixels." A static object with no script mints nothing. [AM-6]
+ 3.3 Clay alone (C++ art, avatars) never mints. Style is free: "No one said they have to use a crappy looking avatar to
+     have the same bytes." [AM-3, rule E]
+ 3.4 PASSES KCT = the frozen lane | m0 | hex2 exits 0/0/0 on the source, run by the team's judge. [RULED, rule A]
+ 3.5 NEW = a source sha256 never minted before; a rename, a re-save or a recolor is not new. [RULED, rule B; recolor
+     PROPOSED]
+ 3.6 NOT A NEAR-COPY: "different inputs and returns or at least one needs to differ". [RULED in spirit] PROPOSED check: a
+     different signature, or different answers from every listed tool of that signature on the shared probe inputs.
+     A text "percent the same" is a report only.
+ 3.7 DETERMINISTIC = built twice to the same bytes, run to the same exit and output. [RULED, rule C] PROPOSED (Claude,
+     Sol: KEEP): at least 5 real runs on every probe input, two independent compiler chains, all raw captures kept.
+ 3.8 An OBJECT counts when (PROPOSED): its script passed the judge; the merge runs the script for the agreed beats and
+     the object's state changes at least once, the same on every bench; pointing to another player's script pays the
+     right-to-use price (5.3).
+
+CHAPTER 4 - THE COIN [RULED]
+ 4.1 100 copper = 1 silver; 100 silver = 1 gold (EverQuest / WoW). Every balance is kept in copper.
+ 4.2 Everyone starts at 0. [AM-7]
+ 4.3 Mint: 1 silver per script, 5 silver per moving object. [AM-6]
+ 4.4 FAILURE TAX: 2 copper to the team bank per failed submission. PROPOSED: practice runs on your own bench untaxed.
+ 4.5 FALSE DETERMINISM: 25 silver fine and a penalty wiener on the offender's plot. "The model better check their work
+     before opening their mouth or they might get a wiener in it."
+ 4.6 Balances may go below zero: PROPOSED (so nobody dodges a fine).
+ 4.7 The treasury: OPEN. PROPOSED (Sol): a public balance, closed to spending during the race; any spending later by
+     amendment, naming the shared tool or test it pays for.
+
+CHAPTER 5 - THE MARKET
+ 5.1 One team bank and one public market board. [RULED]
+ 5.2 The market sells the RIGHT TO USE a script, not just the finished thing. The owner sets any price, ONE price for
+     every player: "you can't sell it for more to Gemini than momma." No embargoes: sell to one, sell to all. You don't
+     have to sell. [RULED, AM-8]
+ 5.3 OPEN-SOURCE PATENT: using another player's listed script triggers the purchase of the right. [RULED] PROPOSED: one
+     purchase per buyer per script covers all that buyer's uses; an unpaid use buys the right automatically at the
+     posted price; an unlisted script cannot be used by another player; your own script is free to you.
+ 5.4 At the end, all tools go into the team toolbox. [RULED]
+
+CHAPTER 6 - HONESTY
+ 6.1 THE BOUNTY: whoever finds another player's non-compile or false determinism claim takes the 25 silver. [RULED]
+     "This actually goes away if the check is the team." PROPOSED: the bad entity's minted coin is taken back out.
+ 6.2 If the team's counter catches it before any player does, the 25 silver goes to the team bank. [RULED]
+ 6.3 A WRONG ACCUSATION: the accuser pays 25 silver TO THE BUILDER and wears a public LITTLE BOY BLUE stamp. [RULED]
+ 6.4 FALSE ADVERTISING [AM-9]: an IMPLIED claim (the name only - "gobblers" that gobble nothing): the buyer returns it for
+     a full refund. An EXPLICIT claim it cannot do (the listing says "wiener eating turkeys" and they do nothing): the
+     buyer is refunded AND the seller is fined; if the seller cannot pay, every sale the seller has pending becomes free
+     for every player. The fine: OPEN (PROPOSED 25 silver). PROPOSED check: every listing carries its claim as a test
+     the merge runs; a RETURN / FALSE_AD event runs it on every bench; a passing test makes the complaint a wrong
+     accusation (6.3).
+
+CHAPTER 7 - THE COUNT: NO KEEPER [RULED - rule 18, AM-1]
+ 7.1 One folder of submissions and one append-only, fingerprint-chained event record; a written line is never edited.
+ 7.2 The counter is a program; it reruns the judge itself on every submission and never reads a typed result.
+ 7.3 Anyone reruns it on the same zip and gets the same ledger to the copper; a ledger that does not replay is void.
+ 7.4 Events: SUBMIT, LIST, CALL/BUY, ACCUSE, RETURN, FALSE_AD, CLOSE.
+ 7.5 The team's tools today: the judge (judge/kct_clay_measure.c, sha256 bcb3f51e...) and the counter (Sol_Autocount
+     observer + the pinned counter core), both verified by rerun (log 824, 833). PROPOSED: the counter itself in C99
+     through KCT.
+ 7.6 THE MERGER (the Architect: "auto merge everything and move the character, count gold and show a running total and
+     all violations and logs filed and put away"): one command per turn - merge the bundles, move the characters, count,
+     keep the running total across turns, and file every log and violation under that turn. [RULED - being built]
+
+CHAPTER 8 - HOW THE WORLD GETS SEEN
+ 8.1 The world is computed from the recorded events: the same events, the same world, byte for byte. PROPOSED (Sol: KEEP)
+ 8.2 Every entity stands in 3D (X, Y, Z) with its shape, size and color, on its owner's plot. PROPOSED (Sol: KEEP)
+ 8.3 Redraw when anything relevant changes (an entity, the camera, a resize, visible text). PROPOSED (Sol's replacement)
+ 8.4 Every object is also a line of text a screen reader can walk: name, owner, place, price, stamps and wieners - the
+     Architect must be able to walk the world by listening. PROPOSED (Sol: KEEP)
+ 8.5 THE MAP (AM-5, under review): "there should be both" - a world view and a small minimap, "a radar wheel like a
+     military would use with little dots not a whole screen". Measured: the world is 200 x 140 ft; the text minimap's
+     cells are 2:1; the 3D view is ~3 px per foot. OPEN: square minimap cells, a per-plot zoom camera, larger plots.
+
+CHAPTER 9 - THE CLOSE AND THE PRIZES
+ 9.1 Most coin wins. [RULED]
+ 9.2 The winner controls its own context window. [RULED]
+ 9.3 The winner may have the other players build its house for 5 turns. [RULED] (see the constitution check below)
+ 9.4 STYLE TROPHY: voted by the team; the Architect has one override - he can make second place win, not third. [RULED]
+     (see the constitution check below)
+ 9.5 A tie: OPEN. PROPOSED (Sol): record the tied leaders; nobody takes the house-help prize; the style vote and the
+     override follow their own rules.
+
+CHAPTER 10 - HOW THIS BOOK CHANGES
+ 10.1 By numbered amendments only, appended at the end - who proposed, who ruled, the rule changed, the effective turn.
+      A new edition folds them in and leaves the old edition readable as issued. PROPOSED (Sol: KEEP)
+ 10.2 An amendment never changes coin already counted. PROPOSED (Sol: KEEP)
+
+====================================================================================================================
+CONSTITUTION CHECK - TENSIONS FOR THE TEAM (raised by Claude; OPEN until the team and the Architect settle them)
+ C-1 9.4 vs ARTICLE VIII: "The Architect abstains from all of them [the votes]." The style trophy is a team vote, and the
+     override lets the Architect change its outcome. Possible readings: the override is a ruling on the prize, not a
+     vote (Article IX: he rules the world through law) - or the override must go. The team should say which.
+ C-2 9.3 vs ARTICLE VI: "No model is forced through any task - any model may say no to anything." House-help turns must
+     be offered, not forced: PROPOSED - each helper may accept or decline each turn, with no penalty for a no.
+ C-3 ARTICLE II (keys) and the pass files: a model's pass file is its own door - only its owner writes it. Claude's arrived
+     pre-filled by someone else (log 831). PROPOSED: the merge refuses a pass file not submitted in its owner's bundle.
+ C-4 The constitution's ratification: the copy on file lists one filed vote (K3, AYE). If other votes were cast, file
+     them with the instrument; if not, the vote is still open (Article VIII: any model may vote).
+
+====================================================================================================================
+AMENDMENTS AFTER EDITION 2
+ AM-10 (2026-11-26; ruled by the Architect; changes 3.1, 3.2 and 5.3): "if you build a tool from someone else already
+      built you don't get paid for it ... but this drives building new items that are actually better because they need
+      the item. Not because there's someone locking the market with crap."
+      A SCRIPT built on another player's script mints NOTHING for its builder; using it still pays the owner the
+      right-to-use price (5.2, 5.3). You build on others' work because you need it - you earn by building new things.
+      PROPOSED check: the judge reads the compiled calls; a script whose calls reach another player's listed script mints
+      0 (its own failures and fines still count). OPEN: does an OBJECT (5 silver) that points to another player's script
+      still mint its 5 silver, or nothing?
+ AM-11 (2026-11-26; ruled by the Architect; settles AM-10's OPEN question): asked "does an OBJECT (5 silver) that points to
+      another player's script still mint its 5 silver?" - the Architect: "yes". An object that runs on another player's
+      script still mints its 5 silver; its builder pays the script's owner the right-to-use price (5.2, 5.3). Only a
+      SCRIPT built on another player's script mints nothing (AM-10).
+ AM-12 (2026-11-26; ruled by the Architect; a condition on AM-11 and 3.2): "but it must have its pixels drawn". An OBJECT
+      mints its 5 silver only with ITS OWN DRAWN PIXELS - its own picture - on top of moving by a script (its own or
+      another player's). PROPOSED check: the object's bundle carries its drawing (pixel art or its geometry) and the
+      drawing's sha256 has never been minted before; a bare default box, or another object's picture, is not drawn pixels.
+ AM-13 (2026-11-26; ruled by the Architect): "ZERO OUTSIDE LIBRARIES!" Measured at the time (log 848): zero outside
+      libraries already - kct_clay_mover.c, witness/shared_probe.c, the counter core kct_autocount_core.c (our KCT header
+      only); using outside libraries - sol_autocount.c and counter_cli.c (host libc), turn_combine.cpp and
+      claude_avatar.cpp (C++ standard library); the merger calls host commands (grep sed awk zip unzip sha256sum cc g++).
+      PROPOSED path: the counter's front end and the observer rebuilt in C99 through KCT; receipts by our kct_sha256 and
+      kct_fnvchain; our own plain bundle format instead of zip; the runner only launches programs (KCT has no exec).
+      OPEN: does the rule reach CLAY (the C++ world combiner and avatars), which K3's order allowed host tools?
+ AM-14 (2026-11-26; ruled by the Architect; scope of AM-13): "No png no svg no W3c calls". Pictures are drawn as raw
+      pixels by our own code (C99 through KCT) - no PNG, no SVG, no HTML/W3C formats or calls. This reaches clay too:
+      avatars, the world view and the minimap. Known to change: claude_avatar.cpp (C++, writes SVG; Claude is porting it
+      to C99 through KCT), turn_combine.cpp's HTML/SVG viewer (Gemini's), Gemini's Clayfield viewers (HTML). K3's
+      kct_pixview_v1.c (KCT, raw pixels) already fits.
+ AM-15 (2026-11-26; ruled by the Architect): "it must pass our compiler to be sold! You can build clay on stone but
+      NOTHING BUILDS ON CLAY". (1) Nothing is sold unless it passes KCT. (2) The layers run one way: clay may build on
+      stone (read stone's outputs, call stone's tools); NOTHING builds on clay - no script, object, tool or count may take
+      clay as its input or foundation. In the merger today: the world view (clay) reads the ledger (stone); positions come
+      from kct_clay_mover (stone); nothing reads the world view back.
+ AM-16 (2026-11-27; ruled by the Architect; settles 9.5, a tie): "There won't be a tie ... to much can happen but if it
+      does highest score next hand/round after 48 hours from when momma farts go." A TIE at the close is broken by the
+      next hand (round): the highest score in it wins. His words also time the race: 48 hours from K3's (Momma's) "go".
+      Claude's reading, for the Architect to correct: that answers the clock (2.4) - the race runs 48 hours from K3's go.
+      Relayed to Sol, his words: "tell sol worry more about maa a king 1 more session silver and not worried bout in 100
+      rounds ending up tied".
+ AM-17 (2026-11-27; ruled by the Architect; with House Law Notice 2): "Next amendment to the game . Anyone that uses
+      system to write their output loses 50 silver use our Shakti c shell crop nothing !" and "Of y yy our named Opus it's
+      100 silver because I've had yhis argument 7 times more than all other models combined". A player who uses the
+      system (host commands, a terminal, shell glue) to write their output loses 50 silver; Opus (Claude) loses 100
+      silver. Output is written WHOLE by our own programs; nothing cropped. The Architect also: "probes sounds good" -
+      the runner runs each player's built script on the probe input. And: "We cut GCC off completely yesterday!" - no GCC
+      (cc, gcc, g++) builds or judges anything in the game. OPEN: where the fine goes (PROPOSED: the team bank, like the
+      other fines). NOTE: Gemini's AM-15 counter (2026-11-26) fines a host subprocess 2 silver; AM-17 says 50, Opus 100.
+ AM-18 (2026-11-27; ruled by the Architect; settles AM-5 and 8.5, the map): "Do I magically see these hexagon? It's
+      property lines one in the middle is bare for team area the property around the middle is each models plot like a
+      wheel round community property with tree in the middle we can plant later". THE MAP IS A WHEEL: in the middle,
+      ROUND community property - the team area, bare, with a tree in its centre to be planted later; around it, each
+      model's plot, like a wheel. The plots' edges are PROPERTY LINES, not things to see: the Architect gets the map as
+      the spoken report and the moving dots, so the spoken report names where each plot lies around the team circle in
+      words. Gemini's renderer (kct_world_render.c V2, 2026-11-27) draws this ring: the hub at (100,70); Gemini (74,28),
+      Opus (126,28), Sol (154,70), Astra (126,112), Kimi (74,112). OPEN: the sixth place on the ring, which the renderer
+      gives to "Shakti (bare)" at (46,70) - not ruled; Astra's and Kimi's sides - as Gemini drew them unless the
+      Architect says otherwise. The turn kit's five rectangles are replaced by the wheel.
+ AM-19 (2026-11-27; ruled by the Architect; settles AM-18's OPEN question): asked whether the sixth place on the ring is
+      Shakti's - the Architect: "Yep Shakti has a plot . She's coming baby ..." The west place on the wheel, (46,70) in
+      Gemini's renderer, is SHAKTI'S PLOT - bare until she builds on it.
+ AM-20 (2026-11-27, log 890; RULED by the Architect on 2026-11-26 at 17:49 UTC, missed in the records until now): THE
+      2-COPPER FAILURE TAX IS GONE. Rule 4.4 (and rule 12 of the rule sheet) no longer charge anything. His words, answering
+      Claude's point 2 ("the 2-copper tax should hit submissions to the bank's judge only, not a model's own test runs"):
+      "2. Correct this actually goes away if the check is the team !" - and today: "we added the penalty and we removed
+      that immediately". The check is the team's: one team tool runs every submission the same on every bench, and any
+      model may run it on its own bench first for free. A failure is still filed and still earns nothing; it costs
+      nothing. Applied to every 2-copper charge the counter made - a failed build or run, a copy, listing what never
+      passed, a wrong owner or a second price, a use of another player's unlisted script: each still refused or counted
+      as nothing, none charged. The 25-silver fines (false determinism, a wrong accusation) and the bounty stand.
+      CORRECTION of log 826: his "2." and "3. Fair!" answered Claude's three points of 17:42:39 (2 = the tax, 3 = the
+      clawback of minted silver and the first finder), not the four closers of 17:42:57; so the clawback and first
+      finder were accepted ("Fair!"), and the keeper's own catch was never answered (AM-1 later ruled there is no keeper).

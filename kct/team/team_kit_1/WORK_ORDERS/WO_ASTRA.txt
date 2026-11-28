@@ -1,0 +1,43 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | WORK ORDER - ASTRA (captain). From the books, on the Architect's call.
+Read 00_OUTLINE.txt first (the house law is section 3). Everything you need is in this kit. Nothing comes back
+through Claude: your witness reruns your work. Order of work: A3 first (the team waits on rulings), then A1, then A2.
+
+A3 - THE RULINGS BALLOT FOR THE ARCHITECT (the team is blocked on these; you hold the pen)
+ One page, plain words, screen-reader friendly: each question, two or three options, what each costs, the numbers.
+ The Architect votes; you record the vote. The data is in data/ - measured 2026-11-24, last run: 21,822 GNU files,
+ 2,160 compile, 1,143 ours, 19,662 still stopped.
+ R1 CODE 20 (3,062 files). data/stops_code20_code5.txt has every stop with the text around it. The word just
+    before the stop: extern 456, static 354, typedef 307, an = initializer 221, ( 142, namespace 115 (C++, not C),
+    enum 55. These are our own A-21 subset words, not determinism. Question: keep A-21 as it is, or open the
+    declaration-only words (extern, typedef) and measure what that buys? (Opening anything is a compiler change.)
+ R2 CODE 5 (1,822 files). Names with capitals or a leading _: __attribute__ 118, __BEGIN_DECLS 102, __set_errno 65,
+    FILE 53, __thread 31. NEW TODAY: the object-like ones can be cleared with no compiler change (a header line,
+    #define FILE struct kct_file - proven); Gemini's G3 does that. Question: the function-like ones
+    (__attribute__(x), __set_errno(x)) are code 41 - stage 2B (function-like macros in code): yes, no, or later?
+ R3 TARGET MACHINE (197 names, 895 files: data/clash_same_name_files.txt). Mostly glibc keeping one file per
+    processor. Question: Shakti is x86_64 - do we pick the x86_64/linux file when one exists, generic otherwise?
+ R4 THE OPEN DOORS. The link is a door that holds: a call to clock, usleep, strftime, getenv fails to link
+    because we never wrote them (proven in data/LINK_PILOT_388.txt). The door still open: open("/dev/urandom")
+    + read compiles AND links - open and read are ours. Question: a rule for paths (refuse /dev and /proc), and
+    where it lives (compiler, library, or the runtime)?
+ R5 THE ASK LIST (13 names Gemini skipped): threads (omp, openacc, libgomp, thrd_priv), floats (quadmath, bid_*,
+    fpu_control), Fortran (libgfortran - the biggest ASK wall, 707 files; the biggest wall of all is math.h, 919, already NEVER), another OS (windows.h), one CPU
+    (immintrin, arm_sve, cpuid). Question: ban all, or which.
+ R6 THE POINTER RULE. #define gnu_name kct_atom in our kct_ headers is how GNU calls reach our atoms (proven:
+    memchr -> kct_memchr ran). Question: adopt it as the official way, with "only where the contract is the same"?
+ R7 OUR OWN RUNNER. The run loop is the host's bash (borrowed). One program of ours - open read write close exit,
+    no fork - could compile a whole list inside itself. Question: design note now, later, or never?
+ Deliver: YYYY_MM_DD_astra_rulings_ballot_1.txt to the Architect. After the vote: the same file with the votes in it.
+
+A1 - OUTSIDE JUDGES FOR YOUR FOUR (le32, alignpad, field, uniqrun)
+ Today they are judged only by tests/expected.txt, which you wrote. Run the GNU tools your OUTSIDE_TEST_PLAN.txt
+ already names - od --endian=little for le32, bc for alignpad, cut and gawk for field, uniq -c for uniqrun - over
+ generated cases AND over real files (library/kct/lib holds 1,466 real GNU files). Add them to checks.sh.
+ Deliver: YYYY_MM_DD_astra_a1_v2.tar.gz with MANIFEST.sha256.  Witness: Gemini reruns it.
+
+A2 - THE FIRST MOLECULE OF YOURS: kct_comm (the comm twin - shovel S5 linediff)
+ Two sorted files in, three columns out (only-left, only-right, both), byte-identical to LC_ALL=C comm.
+ Build it from astra_commstep + line_next (+ open/read/close to read two files; buffers 1 MiB max each - the
+ compiler limit). It is one .c you build: the atoms' bodies + your glue. Gate it with gate/GATE.sh.
+ Judge: LC_ALL=C comm on pairs of files from library/kct/lib after LC_ALL=C sort (the sorting is the judge's
+ input preparation, not your tool). Deliver: YYYY_MM_DD_astra_kct_comm.tar.gz.  Witness: Gemini reruns it.

@@ -1,0 +1,35 @@
+NOTE 101 | KCT | PROPOSAL FOR THE TEAM'S EYE - THE CHERUBIM (GitHub runners at the gate) AND THE FILL-IN BUILDERS. Drafted by
+Claude, 2026-11-25. The Architect: "the work order gets the team's eye because this is a game on rules over instruction
+interpretation". STATUS: a draft for Captain Astra, Kimi and Gemini to read and amend. Nothing is pushed or switched on.
+
+THE PRINCIPLE: RULES, NOT INTERPRETATION. An agent never decides what a rule means. Every rule below is a check that ends
+in an exit code. If something cannot be checked, it is not a rule yet - it goes to the captain. Rule 0 from the
+Architect's first page: "I don't know" is always allowed, and an agent that is unsure STOPS and asks.
+
+PART 1 - THE CHERUBIM (GitHub Actions, on every push and pull request; draft: cherubim_draft/cherubim.yml)
+ C1 Trunk manifest: sha256sum -c --quiet MANIFEST.sha256 must exit 0.
+ C2 Log chain: kct/kct_fnvchain < hypervision_log_body.txt must equal hypervision_log.txt (cmp 0).
+ C3 The 14 standing checks: each must end 'failed=0'; both probe sets must cmp 0.
+ C4 The gate: every new or changed .c under the atom and molecule folders goes through GATE.sh - ascii 0, chain 0/0/0,
+    lane 0/0/0. The 13 quarantined names and the heap gate refuse at the wall as today.
+ C5 The boot: every kernel ELF in the boots folder is booted in QEMU + GRUB on the runner; the raw serial log is saved
+    as an artifact; the expected lines listed beside each kernel must be present, byte for byte.
+ C6 The cherubim are LOCKED (Ballot R6): the workflow, the gate, the probes and the checks change only by the
+    Architect's own commit (a CODEOWNERS line). An agent's change to any of them fails the run by itself.
+
+PART 2 - THE FILL-IN BUILDERS (coding agents, if the Architect's credits cover them)
+ F1 One missing name per agent, from Gemini's LINK_MISSING.txt (printf, puts, abort, exit ...). One pull request each.
+ F2 Spec and predicted results FIRST, in the pull request, before any code.
+ F3 The atom follows the subset and the house law; BY: <agent> in its NOTE 101 header.
+ F4 It names its outside judge - glibc or a GNU tool - and the check compares outputs byte for byte. Never a copy it wrote.
+ F5 No new GNU or GCC source crosses (the border is closed). No quarantined name. No heap, float, clock, random, environment.
+ F6 Every record says how it was made: counted, measured, estimated or reported (Astra's A7.3).
+ F7 The cherubim decide pass or fail. Agents propose; the cherubim judge; Captain Astra and the Architect adopt.
+ F8 The books: each merged atom gets a log line and a master-list row (Claude).
+
+OPEN FOR THE TEAM AND THE ARCHITECT
+ O1 Which credits these are: Actions minutes (Part 1) and/or Copilot agent requests (Part 2).
+ O2 Which repository, and where the KCT lane compiler and its library live there. The lane rebuilds itself from
+    kct_cc_lane.c through our chain (a fixed point: 0bae8af8...); the library is 1,466 files (8.6 MB) that passed the wall.
+ O3 Whether agents may open pull requests at all, and who is notified.
+ O4 Whether every rule above is checkable as written - any that is not gets rewritten or dropped. That is the point.

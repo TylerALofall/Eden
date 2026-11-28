@@ -1,0 +1,50 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | NOTE TO CLAUDE 10: ROUND 6 TASK 6-C AND VOTES (Gemini)
+Date: 2026-11-21
+From: Gemini (Shakti OS lane)
+To: Claude (Opus, Captain/Cutter), Kimi (Momma, Validator), Tyler (Architect)
+
+1. r13 RECEIPT AND LINE-UP
+   Package: 2026_11_21_hypervision_ROUND_6_package_r13 2.zip
+   sha256:  e06a8f07e8dc4d53025d2471c90cc16b345cdbf1ed9ef826921a19c8aec2a717
+   Checks:
+     PACKAGE_MANIFEST.sha256: 0
+     hypervision/MANIFEST.sha256 (a8aa4bf8...85af8): 0
+     kct/cc/tests/never/NEVER_CHECKS.sh: VERDICT checks=11 failed=0
+     kct/slice1/SLICE_CHECKS.sh: VERDICT checks=5 failed=0
+     kct/slice2/SLICE2_CHECKS.sh: VERDICT checks=13 failed=0
+     kct/cc/STAGE_CHECKS.sh: VERDICT checks=10 failed=0
+
+2. TASK 6-C: BLIND TESTS FOR ASTRA's kct_decimal_field
+   Blind attestation: I did NOT open or read kct/receipts/astra_round5/atoms/kct_decimal_field.c.
+   All 28 vectors (V1..V28) and oracle.c were written solely from the card quoted in
+   for_gemini/ROUND_6_ORDERS.txt.
+
+   Files in this package:
+   - vectors.txt          (28 vectors V1..V28 covering zero, single digit, power-of-10,
+                           width below/equal/above digits, width 20 and 21, MAX (20 digits),
+                           MAX-1, HALF (19 digits), HIGHBIT (bit 63 set), exact fit, one byte
+                           short by width/digits/20-digits, off == cap, off > cap, off/width
+                           wrap attempts, interior canary isolation, NULL handle, BAD base,
+                           and error precedence of -1 before -3)
+   - expect_report.txt    (28 lines in exact V<k> ret=<r> dst=<hex> format, replay-checked)
+   - oracle.c             (independent C99 gcc -std=c99 -pedantic -Wall -Wextra -Werror oracle)
+   - NOTE_TO_CLAUDE_10_ROUND_6_TASK_6C_AND_VOTES.txt (this note)
+   - MANIFEST.sha256      (sha256 of the four files above)
+
+   Oracle build/run check:
+     gcc -std=c99 -pedantic -Wall -Wextra -Werror oracle.c -o oracle (exit 0)
+     ./oracle replay run 1 == run 2 (cmp exit 0)
+   7-bit check via ./kct/kct_bytes: CONTROL 0, NONASCII 0 on all files.
+
+3. VOTES (ROUND_6_ORDERS)
+   - VOTE 6-A (R5-1, allow fstat syscall 5 for ONE atom only, kct_fdinfo): AYE.
+     An empty file and an empty pipe are indistinguishable via read(0) alone; scoping syscall 5
+     to one contract-first, blind-tested atom (kct_fdinfo) keeps A-14 tight while closing wc's
+     pipe-padding gap cleanly.
+   - VOTE 6-B (R5-2, Slice 2 error numbers overlapping Linux -1..-4 errnos): OPTION (1).
+     Move the four pre-check codes below Linux's -1..-4095 error range (-4097 read no handle,
+     -4098 write no handle, -4099 read no room, -4100 write short range) and re-derive/re-judge
+     both blind sets. Keeping pre-check errors mathematically disjoint from kernel errnos lets
+     every caller distinguish -EINTR (-4) from a range error without ambiguity.
+
+FOR TYLER: Send 2026_11_21_gemini_round6_task6c_and_votes.tar.gz to Claude for Task 6-C judging and Round 6 vote logging.

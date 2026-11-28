@@ -1,0 +1,180 @@
+=== HOST ENVIRONMENT ===
+Linux ace 6.12.105+ #1 SMP Sat Sep 19 19:37:41 UTC 2026 x86_64 GNU/Linux
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+GNU ld (GNU Binutils for Debian) 2.40
+GNU assembler (GNU Binutils for Debian) 2.40
+
+=== ARCHIVE & COM1 SHA256 ===
+14e9078aad62dababf041e1c891e0d3407776f7387c7dafdc1888bbc532d3bd7  user_uploaded_files/ttl=63d/user_uploaded/2026_11_20_hypervision_kct_L0_panic.zip
+f41d4253582e02adedc1dd7b49a1b33fa8df666efa95399952918b3eca2f9949  user_uploaded_files/ttl=63d/user_uploaded/com1_guard_bm.txt
+
+=== RUN: kct/l0/L0_STEP2_CHECKS.sh ===
+PASS L2.1 log chain verifies with the KCT-built kct_fnvchain (cmp exit) [0]
+PASS L2.2 record unchanged above its PREDICT log line (sha256 of its first 46 lines is in the log) [0]
+PASS L2.3 twins identical: kct_front2.c, panic_bm.c [00]
+PASS L2.4 Q7 kct_bytes finds nothing and no # line: kct_front2.c, panic_bm.c [2]
+PASS L2.5 kct_front2.c keeps kct_front.c's M2.c template exactly (diff exit) [0]
+PASS L2.6 Q1 kct_front2 by m2 (exit) / ELF magic / == the shipped kct/l0/kct_front2 (cmp) [0/177ELF/0]
+PASS L2.7 Q1 kct_front2 by gcc + shim (exit / warning bytes) [0/0]
+PASS L2.8 Q1 Q2 the three programs: m2, kct_front2 (m2 == gcc output), m0, hex2 all 0, image == the shipped kct/l0/step2/*.elf [3]
+PASS L2.9 Q1 refusals: one front byte changed / a call to sys_write (exits) [5/8]
+PASS L2.10 Q2 verify_boot_contract v3 PASS on the three images [3]
+PASS L2.11 Q2 hello_bm: entry / section headers at / count / PT_LOAD 3 memsz [0x400100/1152/1/0x00e000]
+PASS L2.12 Q2 code p_filesz == file length == m2's size - 298 + 1216, all three [3]
+PASS L2.13 Q2 raw 0f 05 pairs in the three images [0]
+PASS L2.14 Q3 the oracle builds (exit) / bytes / its call fn_main at 0x250 [0/960/e8]
+PASS L2.15 Q3 all 960 front bytes 0x100-0x4BF == GNU as + ld, call target 0x251-0x254 masked (three images) [3]
+SKIPPED boot checks: grub-mkrescue or qemu-system-x86_64 not installed
+VERDICT checks=15 failed=0
+EXIT=0
+
+=== RUN: kct/l0/L0_STEP1_CHECKS.sh ===
+PASS L1 record unchanged above its PREDICT log line (sha256 of its first 108 lines is in the log) [0]
+PASS L2 log chain verifies (fnvchain, cmp exit) [0]
+PASS L3 kct_front.c, hello_bm.c, guard_bm.c and their twins identical [3]
+PASS L4 F7 kct_bytes finds nothing and no # line: kct_front.c, hello_bm.c, guard_bm.c [3]
+PASS L5 F1 kct_front built by m2 (exit) / ELF magic / == the shipped kct/l0/kct_front (cmp) [0/177ELF/0]
+PASS L6 F1 kct_front built by gcc + shim (exit / warning bytes) [0/0]
+PASS L7 F1 F2 both programs: m2 0, kct_front 0 (both builds), outputs identical [2]
+PASS L8 F2 refusals: one front byte changed / a call to sys_write / empty input (exits) [5/8/5]
+PASS L9 F3 both images rebuilt == the shipped kct/l0/*.elf (cmp) [2]
+PASS L10 eyes: Gemini's verify_boot_contract v2 (sha256 / gcc exit / warning bytes) [f503cfd6859f2ae6/0/0]
+PASS L11 F3 verify_boot_contract v2 PASS on both images [2]
+PASS L12 F3 hello_bm: entry / section headers at / count [0x400100/576/1]
+PASS L13 F3 hello_bm: the three PT_LOADs (vaddr filesz memsz flags) [0x0000000000400000 0x000518 0x000518 R|0x0000000000600000 0x000000 0x000008 RW|0x0000000000500000 0x000000 0x00d000 RW|]
+PASS L14 F3 code p_filesz == file length, both images [2]
+PASS L15 F3 raw 0f 05 pairs in the two images [0]
+PASS L16 F3 largest stack frame in the two programs under 4096 [yes]
+PASS L17 F4 the oracle builds (exit) / bytes (0x100-0x27F) [0/384]
+PASS L18 F4 front bytes 0x100-0x27F == GNU as + ld, call fn_main's target masked (both images) [2]
+SKIPPED boot checks: grub-mkrescue or qemu-system-x86_64 not installed
+VERDICT checks=18 failed=0
+EXIT=0
+
+=== RUN: kct/KFNV_CHECKS.sh ===
+PASS K1 K1 built by m2 | m0 | hex2-gen2 (exit) / ELF magic / == the shipped kct/kct_fnvchain (cmp) / == its twin (cmp) [0/177ELF/0/0]
+PASS K2 record unchanged above its PREDICT log line (sha256 of its first 36 lines is in the log) [0]
+PASS K3 K1 kct_bytes nonzero categories / # lines / calls read, write, open, close / largest frame under 4096 [0/0/1100/yes]
+PASS K4 K2 published FNV-1a 64 vectors: abc / the empty line [abc | fnv64=e71fa2190541574b/ | fnv64=cbf29ce484222325]
+PASS K5 K3 both shipped chained logs re-derived by the KCT build (cmp exits) [0/0]
+PASS K6 K3 the KCT build == the old gcc-built tools/fnvchain on the whole log (cmp) [0]
+PASS K7 K4 exit codes, KCT build then old tool: no final newline / 4097-byte line / 4096-byte line / stdin a directory / stdout closed [44 22 00 33 55]
+VERDICT checks=7 failed=0
+EXIT=0
+
+=== RUN: kct/lib/FORWARD1_CHECKS.sh ===
+PASS F1 record unchanged above its PREDICT log line (sha256 of its first 35 lines is in the log) [0]
+PASS F2 log chain verifies (fnvchain, cmp exit) [0]
+PASS F3 W6 string.h: HEADER / REJECTED / FORWARD lines, forward file exists, OURS files that are KCT_TABLE lines [1/2/1/yes/8]
+PASS F4 W1 kct/lib/kct_string.h: kct_bytes clean and no # line (exit) / gate alone with the harness (exit) [0/0]
+PASS F5 W2 kct/lib/kct_string.h in front of each of its .c files: gcc -Werror builds with 0 warnings [8]
+PASS F6 W2 kct/lib/kct_string.h in front of all its .c files: m2 chain (exit) / gcc + shim (exit, warning bytes) [0/0/0]
+PASS F7 W3 kct/lib/kct_string.h forwarded twice: m2 chain (exit) / gcc + shim (exit, warning bytes) [0/0/0]
+PASS F8 W4 kct/lib/kct_string.h declares exactly what its OURS files define [kct_memcmp kct_memcpy kct_memmove kct_memset kct_strchr kct_strcmp kct_strlen kct_strncmp ]
+PASS F9 W5 kct/lib/kct_string.h with one declaration made wrong: the file changed / m2 builds it (its limit) / gcc refuses: conflicting types [1/0/1/1]
+PASS F10 W6 ctype.h: HEADER / REJECTED / FORWARD lines, forward file exists, OURS files that are KCT_TABLE lines [1/2/1/yes/4]
+PASS F11 W1 kct/lib/kct_ctype.h: kct_bytes clean and no # line (exit) / gate alone with the harness (exit) [0/0]
+PASS F12 W2 kct/lib/kct_ctype.h in front of each of its .c files: gcc -Werror builds with 0 warnings [4]
+PASS F13 W2 kct/lib/kct_ctype.h in front of all its .c files: m2 chain (exit) / gcc + shim (exit, warning bytes) [0/0/0]
+PASS F14 W3 kct/lib/kct_ctype.h forwarded twice: m2 chain (exit) / gcc + shim (exit, warning bytes) [0/0/0]
+PASS F15 W4 kct/lib/kct_ctype.h declares exactly what its OURS files define [kct_isdigit kct_isspace kct_tolower kct_toupper ]
+PASS F16 W5 kct/lib/kct_ctype.h with one declaration made wrong: the file changed / m2 builds it (its limit) / gcc refuses: conflicting types [1/0/1/1]
+VERDICT checks=16 failed=0
+EXIT=0
+
+=== RUN: kct/lib/BATCH3_CHECKS.sh ===
+PASS B3.1 record unchanged above its PREDICT log line (sha256 of its first 49 lines is in the log) [0]
+PASS B3.2 log chain verifies (fnvchain, cmp exit) [0]
+PASS B3.3 the four blocks and their twins identical [4]
+PASS B3.4 T3 lines removed+added per copy vs his original (isspace isdigit tolower toupper) [01 01 12 12 ]
+PASS B3.5 T3 the one changed line in tolower and toupper [< return b;|> return c;|< return b;|> return c;|]
+PASS B3.6 T1 each block passes the gate alone (m2 0, m0 0, hex2 0) [4]
+PASS B3.7 T5 no calls / only the prelude's syscall sites / largest frame under 4096 [4/4/yes]
+PASS B3.8 T5 kct_bytes finds nothing and no # line, all four [4]
+PASS B3.9 builds: m2 chain / gcc ours / C-library reference (exits) and warning bytes [0/0/0/0]
+PASS B3.10 the m2 driver build is the one the run recorded (sha256) [75ec37f3b6df93a222b7715e690c0518eb2480869374b4225e6eb2f64b685e38]
+PASS B3.11 T2 runs: exits m2/gcc/C library and lines [0/0/0/257]
+PASS B3.12 T2 m2 output == gcc output == GNU C library output (cmp exits) [0/0]
+PASS B3.13 T2 EOF comes back as EOF (the c = -1 line) [C -1 0 0 -1 -1]
+PASS B3.14 T4 his originals differ from the C library in exactly the EOF line [1/< C -1 0 0 255 255]
+PASS B3.15 T6 table: distinct their names / our name = kct_ + their name / file = kct/lib/<our>.c - each equal to the line count [12/12/12]
+PASS B3.16 T6 table holds batch 3's four names [4]
+PASS B3.17 T6 every table line's file defines its name (file + one call builds 0/0/0) [12]
+PASS B3.18 T6 negative control: a name the file lacks stops at hex2 (m2/m0/hex2 exits) [0/0/7]
+VERDICT checks=18 failed=0
+EXIT=0
+
+=== RUN: kct/lib/BATCH2_CHECKS.sh ===
+PASS B2.1 record unchanged above its PREDICT log line (sha256 of its first 88 lines is in the log) [0]
+PASS B2.2 log chain verifies (fnvchain, cmp exit) [0]
+PASS B2.3 the four blocks and their twins identical [4]
+PASS B2.4 S1 each block passes the gate alone (m2 0, m0 0, hex2 0) [4]
+PASS B2.5 builds: m2 chain / gcc ours / gcc CPU reference (exits) and gcc warning bytes [0/0/0/0]
+PASS B2.6 the m2 driver build is the one the run recorded (sha256) [8f0fad63c512d1836c6056c3134b0fc95d38791c469337164ebe67c8be17884f]
+PASS B2.7 runs: exits m2/gcc/reference and lines [0/0/0/44392]
+PASS B2.8 S2 m2 output == gcc output == CPU reference output (cmp exits) [0/0]
+PASS B2.9 S2 lines per section: C H L N [C=9051 H=2788 L=768 N=31785 ]
+PASS B2.10 S2 coverage: strchr found / not found / c == 0 lines; strcmp nonzero lines [1906/718/164/9030]
+PASS B2.11 S2 output sha256 as the run recorded [a117974114c03bd0ff2c67b19216dec9c3c22bb943ef9d7a0b8fdbbe90a442e9]
+PASS B2.12 S3 kct_bytes finds nothing (every COUNT 0) and no # line, all four [4]
+PASS B2.13 S4 each block calls nothing (1 call_rel32 line: the prelude's call to main) [4]
+PASS B2.14 S5 each block carries only the prelude's six syscall sites [4]
+PASS B2.15 S5 driver build: calls read/open/close/write/exit [0/0/0/1/1]
+PASS B2.16 S6 largest frame under 4096 / signed set instructions in the four blocks [yes/0]
+PASS B2.17 S8 table: lines / distinct their names / our name = kct_ + their name / file = kct/lib/<our>.c [8/8/8/8]
+PASS B2.18 S8 table: each named file defines our name (file + one call builds 0/0/0) [8]
+PASS B2.19 S8 table negative control: a name the file lacks stops at hex2 (m2/m0/hex2 exits) [0/0/7]
+VERDICT checks=19 failed=0
+EXIT=0
+
+=== RUN: kct/lib/BATCH1_CHECKS.sh ===
+PASS B1 record unchanged above its PREDICT log line (sha256 of its first 96 lines is in the log) [0]
+PASS B2 log chain verifies (fnvchain, cmp exit) [0]
+PASS B3 the four blocks and their twins identical [4]
+PASS B4 M1 each block passes the gate alone (m2 0, m0 0, hex2 0) [4]
+PASS B5 builds: m2 chain / gcc ours / gcc CPU reference (exits) and gcc warning bytes [0/0/0/0]
+PASS B6 the m2 driver build is the one the run recorded (sha256) [b88a78e47cb3702c494abac2e01cacd9558e3c37e0d3253530e69dff87817033]
+PASS B7 runs: exits m2/gcc/reference and lines [0/0/0/56553]
+PASS B8 M2 m2 output == gcc output == CPU reference output (cmp exits) [0/0]
+PASS B9 M2 lines per section: C M O P S [C=8704 M=41984 O=272 P=1785 S=3808 ]
+PASS B10 M2 every returned pointer == dst (lines with flag 0) [0]
+PASS B11 M3 the 272 memcpy overlap lines == rep movsb's (cmp exit / lines) [0/272]
+PASS B12 M2 output sha256 as the run recorded [fe5c238a498bd7c7f7c6f64f895dd5eef6361fbed2fdab703c1683713820e219]
+PASS B13 M4 kct_bytes finds nothing (every COUNT 0) and no # line, all four [4]
+PASS B14 M5 each block calls nothing (1 call_rel32 line: the prelude's call to main) [4]
+PASS B15 M6 each block carries only the prelude's six syscall sites [4]
+PASS B16 M6 driver build: calls read/open/close/write/exit [0/0/0/1/1]
+PASS B17 M7 largest stack frame in the four blocks under 4096 [yes]
+PASS B18 kct_memmove compares unsigned in m2's output (signed set instructions / setbe) [0/1]
+PASS B19 table: lines / distinct their names / our name = kct_ + their name / file = kct/lib/<our>.c [4/4/4/4]
+PASS B20 table: each named file defines our name (file + one call builds 0/0/0) [4]
+PASS B21 table negative control: a name the file lacks stops at hex2 (m2/m0/hex2 exits) [0/0/7]
+VERDICT checks=21 failed=0
+EXIT=0
+
+=== RUN: kct/REVIEW_SET_1_COMMANDS.sh ===
+PASS R1 1 manifest (exit / lines printed) [0/0]
+PASS R2 1 fnvchain builds (exit) [0]
+PASS R3 1 log chains: hypervision log / gate log (cmp exits) [0/0]
+PASS R4 2 kct_bytes rebuilt by m2 | m0 | hex2-gen2 (exit), == the shipped binary (cmp) [0/0]
+PASS R5 2 probe p1_all: seed exit / kct_bytes exit / output == expected (cmp) [0/0/0]
+PASS R6 2 probe p2_empty: seed exit / kct_bytes exit / output == expected (cmp) [0/0/0]
+PASS R7 2 probe p3_edge: seed exit / kct_bytes exit / output == expected (cmp) [0/0/0]
+PASS R8 2 error exits: failed read / failed write [3/4]
+PASS R9 3 gcc + shim builds kct_bytes (exit / warning bytes) [0/0]
+PASS R10 3 gcc build == expected on the three probes [3]
+PASS R11 4 m2 on (NAME) / long long / long int / unsigned long (exits) [20/20/20/0]
+PASS R12 5 the five copies and their twins identical [5]
+PASS R13 5 each copy passes the gate alone (harness line, 0 0 0) [5]
+PASS R14 5 three builds: m2 / gcc copies / gcc reference (exits) [0/0/0]
+PASS R15 5 lines / m2==gcc / m2==reference / output sha256 [365984/0/0/f78c35199aeb55f53d6dfa67f28fcc21dcd1cbf846cfc75e498cc8f48af29e83]
+PASS R16 5 kct_bytes finds nothing in any copy (every COUNT 0) [5]
+PASS R17 6 popcnt instructions in the reference / calls to libgcc __popcount [5/0]
+SKIPPED R-B6: glibc-2.44.tar.xz not in this folder (the originals' checks)
+PASS R18 7 kct_bytes: syscall sites (eax before each) [%60 %0 %1 %2 %3 %60 ]
+PASS R19 7 kct_bytes: calls to open or close / raw 0f 05 pairs [0/6]
+PASS R20 7 WORKFLOW 1 driver: calls read, open, close / write / exit [0/1/1]
+PASS R21 8 stacks [ATOMS=226 DERIVED=9 QUARANTINE=11 REFUSED=5 ]
+VERDICT checks=21 failed=0
+EXIT=0
+

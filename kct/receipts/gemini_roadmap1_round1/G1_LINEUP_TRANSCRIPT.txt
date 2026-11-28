@@ -1,0 +1,5 @@
+=== G1 LINE-UP (Debian x86_64 Linux, gcc 12.2.0) ===
+Linux ace 6.12.105+ #1 SMP Sat Sep 19 19:37:41 UTC 2026 x86_64 GNU/Linux
+manifest 0
+m2 0
+kct_cc 0

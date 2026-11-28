@@ -1,0 +1,141 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.2 | M2.c design note for review - NO M2 CODE YET
+Written 2026-11-18 by the cutter, after step 6.1 (cc0) completed. For Momma
+and Tyler. Decided items cite rulings; open items are marked [Q-n].
+
+==========================================================================
+1. WHAT M2 IS (A-20, A-21, A-24)
+==========================================================================
+M2 is the real compiler. It compiles the FULL A-21 subset:
+  char short int long, their unsigned forms (plain char unsigned), pointers,
+  arrays of literal size, struct, void functions; if/else while for return
+  break continue blocks; + - * / % << >> & | ^ ~ ! unary - * &, == != < <=
+  > >= && || = += -= ++ -- (prefix, postfix) [] . -> sizeof(type) casts;
+  decimal, 0x, 'c', "string" literals; zero-initialized globals; no
+  preprocessor (A-21 exact list).
+It is WRITTEN in C0 (A-20) so cc0 can always build it: cc0 is the root.
+It emits the same M0 text as cc0: macros.m0 + header + prelude.m0 +
+functions + strings, by CALLING_CONVENTION.txt. Same runtime, same oracles.
+Pipeline: m2 < prog.c | m0 | hex2 > prog
+
+==========================================================================
+2. HOW C0 SHAPES M2.c (constraints, all measured in 6.1)
+==========================================================================
+- No structs in C0: M2's own tables are parallel global arrays.
+- No for, no unsigned, no block scopes: while loops; unique local names
+  per function; masks where unsigned is needed.
+- & only on names; 256 locals per function; 1024 globals; 1024 string
+  literals; numbers up to 2147483647; identifiers lowercase, <= 28 chars;
+  no comment between a called function's name and its '('.
+- Source under 1 MiB; output under 16 MiB (cc0 limits 9, 10).
+- Fixed arrays only (Law 1): M2's input buffer, output buffer, symbol and
+  type tables are global arrays with printed sizes.
+M2.c will be one file (multi-file is deferred, addendum to A-25).
+
+==========================================================================
+3. STRUCTURE OF M2.c (one file, in this order)
+==========================================================================
+ a. Tables and buffers: input (1 MiB), output (16 MiB), tokens, types,
+    globals, locals, functions, structs and members, string pool.
+ b. Output helpers: emit text, emit a decimal, emit one macro line, count
+    code bytes (the header-size rule of CALLING_CONVENTION 4).
+ c. The character reader (lexer): cc0's token set plus 0x numbers and the
+    new operators (<< >> & | ^ ~ ++ -- += -= -> .) and keywords.
+ d. Types: a type is an INDEX into a type table (kind, size, element type,
+    array count, struct members) - needed because structs nest. C0-level
+    types (char int long, pointers) keep cc0's exact meaning.
+ e. Declarations: globals, locals, parameters, struct definitions.
+ f. Expressions and statements: recursive descent, the same stack machine,
+    the same "undo the last load" assignment, extended for += -= ++ --,
+    . and ->, sizeof, casts, unsigned comparisons and shifts.
+ g. Embedded texts: the macro table and prelude, as in cc0.
+Every codegen macro M2 emits must be in macros.m0 (74, verified in 6.0;
+the table was drawn for the full subset). If one is missing, it is added
+with its own oracle check first - never emitted unverified.
+
+==========================================================================
+4. GROWTH PLAN (feature by feature; each a checkpoint with receipts, A-26)
+==========================================================================
+6.2a M2 v0 = cc0's language and cc0's exact code choices, written in C0.
+     Build: cc0 < M2.c | m0 | hex2 > m2a.
+     [Q-1] Proposed oracle: for every C0 program X, cc0(X) and m2a(X) must
+     print BYTE-IDENTICAL M0 text. Two implementations written apart - one
+     hand-written M0, one C - one output: R3's "two encoders, one binary"
+     applied to compilers. Plus t1-t30 against gcc as always.
+     First fixed point: m2b = m2a(M2.c)|m0|hex2; m2c = m2b(M2.c)|...;
+     m2b == m2c byte for byte (A-6 self-host).
+6.2b-6.2k one feature per checkpoint, in this order (each needs the ones before):
+     hex literals | for, break, continue | unsigned and short (loads,
+     stores, unsigned compares, shifts) | bitwise & | ^ ~ << >> |
+     += -= ++ -- | void functions and "return;" | casts | sizeof |
+     struct with . and -> | global and local struct arrays.
+     Each checkpoint: new corpus tests (valid strict C, values predicted by
+     hand, compared with gcc + shim), the whole corpus still agrees, cc0 still
+     builds M2.c, and the fixed point is re-established (m2b == m2c).
+6.3  Full corpus, DDC (section 6), syscall audit, Layer 6 stamp (A-6/A-15).
+RULE [Q-2]: M2.c itself stays strictly in C0 forever, so the root
+(cc0 -> m2a) can always be rebuilt. New features serve other programs and
+the layers above, not M2.c.
+
+==========================================================================
+5. LABEL BUDGET MODEL (hex2 limits: 1024 labels, 1024 pending forward
+   references, 1 MiB of output - A-17, A-25)
+==========================================================================
+Labels per construct in the code cc0/M2 emit (from the 6.1 code):
+  function 1 | if 1, if/else 2 | while 2 | && or || 1 | string 1 | prelude 6
+Forward references: every if and while exit, every call to a function
+defined later, and EVERY string ($str_N: strings are emitted after the code).
+Measured sample: t27, 66 lines, 23 labels (6 prelude). One sample only.
+Model, to be replaced by measurement: a compiler of a few thousand lines
+with a few hundred functions, ifs and strings will most likely pass 1024
+labels and 1024 forward references.
+Plan: every checkpoint counts labels and forward references in
+cc0(M2.c) and logs them. When either passes 900, build hex2-gen2 per A-25
+BEFORE it is needed: hex2's source with larger tables (proposed 16384 each),
+built by hex2, verified like Layer 3 (oracle, self-host, edge tests).
+[Q-3] A-25 says "if M2 overflows". This plan builds it at 900 so the M2
+work never stalls on a failed build. Confirm, or keep strictly on overflow.
+The 1 MiB binary limit: M2's own binary is expected far below it; measured
+at every checkpoint.
+
+==========================================================================
+6. DDC CHECKPOINT DESIGN (A-24; Wheeler's Diverse Double-Compiling)
+==========================================================================
+Inputs: M2.c (strict C, valid for gcc -std=c99 -pedantic -funsigned-char
+-ffreestanding), the shim (test equipment, A-22).
+ 1. Lineage:   m2a = cc0(M2.c); m2b = m2a(M2.c); m2c = m2b(M2.c); require
+               m2b == m2c (the self-built compiler).
+ 2. Diverse:   G = gcc + shim compiling M2.c (host binary, test equipment).
+               Also G2 with gcc -O2, and C with clang - diverse compilers.
+ 3. Double:    D = G(M2.c) | m0 | hex2   (M2's own logic, run by a binary
+               gcc built, compiling M2.c).
+ 4. DDC check: D == m2b, byte for byte - and the same for G2 and C. If equal,
+               the self-built compiler is exactly what its source says,
+               unless the lineage AND gcc AND clang were all subverted alike.
+ 5. Wider:     for every corpus program X: G(X) == m2b(X), M0 text byte for
+               byte. Any difference is a compiler bug or undefined behaviour in
+               M2.c, and it is chased before any stamp.
+Precondition: M2.c must avoid every implementation-defined or undefined
+construct (no int overflow, no unsequenced writes, char unsigned via the
+flag) - the same discipline as the corpus.
+
+==========================================================================
+7. RECEIPTS EACH CHECKPOINT CARRIES
+==========================================================================
+m2 binary hash and measured size | label and forward-reference counts |
+corpus vs gcc (exit codes and output) | cc0(X) vs m2(X) identity (6.2a) |
+fixed point | syscall audit (M2 reads stdin, writes stdout: 0 1 60 only) |
+twins, citations, anchors, log lines, a tested package.
+
+==========================================================================
+8. QUESTIONS FOR RULING
+==========================================================================
+[Q-1] 6.2a: M2 v0 reproduces cc0's output byte for byte on C0 programs, as
+      a two-implementation oracle. Adopt?
+[Q-2] M2.c stays strictly in C0 forever (cc0 always rebuilds the root). Confirm?
+[Q-3] hex2-gen2 built when labels or forward references pass 900, rather
+      than on overflow. Confirm or keep A-25 as written?
+[Q-4] struct: members, pointers to structs, arrays of structs - but no
+      struct assignment, passing or returning by value. Accept?
+[Q-5] DDC with three diverse builders (gcc -O0, gcc -O2, clang). Accept?
+Uncountable today, said plainly: M2.c's size, its label count, its time.
+They are measured at each checkpoint and logged, not promised.

@@ -1,0 +1,126 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | POUR 02, CLAUDE'S BUILD (Astra's order + her DOOR 5 DECISION): scratch maps A/B/C, then D - the record
+Written 2026-11-23 03:42 UTC by Claude (builds and antagonizes). Every number
+here came out of a command run here and watched. Orders:
+kct/receipts/astra_pour02/Astra_Pour_02_Crew_Order.txt (51ac5be0...) and
+kct/receipts/astra_pour02/Astra_Pour_02_Door5_Decision.txt (615bf1cb...).
+A MEASUREMENT IN SCRATCH: no door, menu word or count is adopted. Adoption is
+the team's.
+
+BASE: r39 (2026_11_23_hypervision_ROUND_18_package_r39.zip, 7222cb5b...);
+  pinned glibc-2.44.tar.xz 37f600f2...c667 (== pinned); the ten file
+  hashes stamped from it at 03:22 UTC (log). Tool: kct/pour/TOOL_pour.sh,
+  UNCHANGED. Compiler: kct_cc stage 1.5 (the r39 meter's copy).
+
+THE MAPS (kct/lib/KCT_HEADERS.txt of each scratch copy; full sha256)
+  A  = the meter's table + r39's 37 doors (cmp == both, 0)
+       72 lines 4974 bytes a9670d2920a1cb45fcd943bb26312cbfaa901a0b56e763d5b3b9ad7252eda4ea
+  B  = A + 'FORWARD bits/wordsize.h glibc-2.44/sysdeps/x86/bits/wordsize.h'
+       (door 5, the generic bits/timesize.h, kept)
+       73 lines 5037 bytes 65feef6ea9cb184e802c14ef93727b350841fe27fd567632fb0d709463821b52
+  C  = B with ONLY door 5 replaced: line 40 'FORWARD bits/timesize.h
+       glibc-2.44/bits/timesize.h' -> 'FORWARD bits/timesize.h
+       glibc-2.44/sysdeps/unix/sysv/linux/x86/bits/timesize.h'
+       73 lines 5065 bytes 4de6ff24cc23754d417057f012cc23c99ef23458f9ee912ec827f96eb6f32415
+       after its run (one door the tool opened, posix/bits/posix1_lim.h):
+       74 lines 5132 bytes bbae4b33b9a85cdcb35ea04bd45ae004bf4d70859242bde43c709a871a1ea6d9
+  D  = C's final + 'FORWARD features-time64.h
+       glibc-2.44/sysdeps/unix/sysv/linux/features-time64.h' (the separate
+       delta, tested only after C)
+       75 lines 5211 bytes 9c5db2eb18f5bcb7017ca14d6b17c460732e672cb90a74f7519cc76c8e2554fa
+
+PATH SETS (glibc; exact paths in kct/pour/pour02/gained_vs_r39.txt;
+passes in kct/pour/pour02/passes_A_B_C_D.txt)
+  r39 -> A  replay: 953, gained 0, lost 0 (the same 953 paths).
+  A -> B    pass 0 (the wordsize door alone): gained 20, lost 0. The tool
+            then opened 1 door (posix/bits/posix1_lim.h, now admitted);
+            pass 1 gained 1 (include/bits/posix1_lim.h); stop. B = 974.
+  B -> C    pass 0: gained 0, lost 0; files whose kct_cc/m0 result changed:
+            0. Final: gained 0, lost 0. C = 974.
+  C ZERO-GAIN PASS (ordered): the final table bbae4b33 over all 13989 files
+            still outside - admitted 0.
+  C -> D    gained 1 (include/features-time64.h), lost 0. D = 975, one pass,
+            no new door, stopped (a second pass on D was not run).
+  r39 -> C  gained 21, lost 0. r39 -> D gained 22, lost 0.
+  coreutils was not re-run: these maps change glibc doors only; its 41 are
+  r39's.
+
+THE VALUE AND THE PATH (Astra: check both even when a set difference is
+empty). Probes kct/pour/pour02/probes/ (identical bytes in every map). Each
+ABI is GCC 13.3's OWN predefine set for that flag (gcc -dM -E):
+  -m64 __x86_64__ __LP64__; -mx32 __x86_64__ __ILP32__ (no __LP64__);
+  -m32 __i386__ __ILP32__ (no __x86_64__). kct_cc accepts #undef of its
+  predefines (measured, exit 0). Built kct_cc | m0 | hex2 (all 0), run, the
+  exit status read:
+                   __WORDSIZE LP64/x32/i386    __TIMESIZE LP64/x32/i386
+    map A          refused 64 (no door)        64 / 64 / 64
+    map B          64 / 32 / 32                64 / 64 / 64
+    map C          64 / 32 / 32                64 / 64 / 32
+  GNU WITNESS ON THE PINNED 2.44 FILES (gcc -E -P -H -nostdinc, real
+  -m64/-mx32/-m32; prints WORDSIZE TIMESIZE):
+    C's files: 64 64 / 32 64 / 32 32    B's files: 64 64 / 32 64 / 32 64
+  Astra's host-2.41 witness: 64 64 / 32 64 / 32 32. ONLY MAP C AGREES ON
+  i386. kct_cc and GCC agree on every value, both maps. FOUND: 2.44's
+  generic bits/timesize.h says '#define __TIMESIZE 64' outright, so LP64
+  and x32 can never tell door 5's two files apart; only the i386 control
+  does.
+  THE PATH, BY THE KERNEL (strace -e open,openat on kct_cc; GCC's -H list
+  agrees): map B opens glibc-2.44/bits/timesize.h; map C opens
+  glibc-2.44/sysdeps/unix/sysv/linux/x86/bits/timesize.h, and through it
+  sysdeps/x86/bits/wordsize.h. Map A's wordsize probe opens no header.
+
+THE UNCHANGED CALLERS (before/after, kct_cc | m0 | hex2)
+  sysdeps/unix/sysv/linux/x86/bits/timesize.h (A->B): A 64 'bits/wordsize.h';
+    B 0/0/7, opens sysdeps/x86/bits/wordsize.h. C the same.
+  sysdeps/unix/sysv/linux/features-time64.h (B->C): A 64 'bits/wordsize.h';
+    B 0/0/7 opening x86 wordsize + GENERIC timesize; C 0/0/7 opening x86
+    wordsize + LINUX/X86 timesize (+ x86 wordsize again, it has no guard).
+  include/features.h (C->D): C 64 'features-time64.h'; D 41 '__GLIBC_USE'
+    - the real features.h, its own definitions in scope, reaches the
+    function-like macro (stage 2). Gemini's stub-parent result is a separate
+    observation; this is the untouched parent.
+  include/features-time64.h (C->D), the #include_next self-wrapper: C 64;
+    D 0/0/7 - the door to the sysdeps file keeps it off Gemini's depth-12
+    trap (code 63).
+  hex2 7 is the expected end for a header: no main; hex2 prints nothing.
+
+THE VERDICTS, KEPT APART (atom/molecule by kct_cc's own include count -
+  'report includes N'; executable = m0 | hex2 exit 0, NOT RUN: the source
+  is downloaded code)
+    r39's 953 under A: GNU atoms 876, molecules 77, executable 5
+    C's 974:           GNU atoms 876, molecules 98, executable 5
+    D's 975:           GNU atoms 876, molecules 99, executable 5
+  All 22 gained are molecules (1 to 4 includes), none executable. The 5
+  executables are the same r39 files: elf/tst-auditmany.c,
+  elf/tst-dst-static.c, elf/tst-nodeps1.c,
+  elf/tst-tls-allocation-failure-static.c, support/true-container.c.
+  THE INITIATING GNU FILE (read as the unchanged caller that started the
+  chain, sysdeps/unix/sysv/linux/x86/bits/timesize.h): r39 refused 64
+  (bits/wordsize.h) -> C: admitted, GNU molecule (1 include), not
+  executable. The selected sysdeps/x86/bits/wordsize.h itself: a GNU atom
+  (0 includes) in r39 and still.
+
+CORRECTION TO THE CAPTAIN'S r39 RECORD (my error): TOOL_pour.sh labels a
+  file gnu_atom when kct_cc printed no 'opened' line - but kct_cc prints
+  'opened' only for quoted includes, never for an angle include served
+  through a door. 37 of r39's 913 'GNU atoms' process an include through
+  the meter's own forwards (stdio.h 21, string.h 6, stdlib.h 6, stddef.h 5,
+  stdint.h 4, ...): kct/pour/pour02/r39_label_correction_37.txt. By the
+  Architect's rule (needs #include = molecule) r39 is 876 atoms + 77
+  molecules, not 913 + 40. The membership (953) is unchanged. The tool is
+  NOT changed here (Astra's order: rerun the existing meter); the fix -
+  label by the include count - goes to the team.
+
+WHAT IS STILL OPEN
+  THE CONFIGURED SEARCH ORDER: running glibc 2.44's own configure (in a
+    separate build folder, source fingerprinted first: 20947 files,
+    17152dcf...) was REFUSED by this session's safety check - it runs
+    code from the downloaded archive. Not worked around; the Architect
+    decides. Without it, the claim that sysdeps/x86 outranks
+    sysdeps/wordsize-64, and linux/x86 outranks the root bits/, rests on
+    Gemini's web-cited order, not a generated trace. The tree holds 20
+    files named bits/wordsize.h and 12 named bits/timesize.h; exactly one
+    of each is x86.
+  OBSERVATION: 9 of the 21 gained are other machines' headers (hppa,
+    mips, powerpc, sparc, hurd; counted by command) - they pass because
+    KCT reads them under our x86-64 predefines. Admission is not target
+    relevance.

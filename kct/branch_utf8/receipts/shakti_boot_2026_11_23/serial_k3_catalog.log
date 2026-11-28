@@ -1,0 +1,10 @@
+[H[J[1;1HSHAKTI_HOME: boot=OK arch=x86_64 kernel_start=0x0000000000100000 kernel_end=0x000000000013A000 avail_ram=0x0000000007F7FC00
+OK: status
+DIAG_RING: cap=32 used=4 total=4 overwritten=0 rejected=0 next_seq=5
+MEM_OWNER: cap=32 used=1 claimed=0x000000000003A000 rejected=0
+TICK_CLOCK: seq=4 epoch=0 frame=4 reg=0 sat=0 events=4/64 dropped=0
+FILE_QUARANTINE: cap=16 used=0 quar=0 recon=0 rej=0 exec_den=0
+MOTHERSHIP: epoch=2 beat=1 ratio=1:64:32 page_cap=1 shapes=3 stopped=0 goal=welcome to Eden
+CATALOG: words=310 (const=264 type=42 dissolve=4) atoms=3 libs=12 max_line=382
+WORD EINVAL kind=CONSTANT val=22 home=errno.h
+SHAKTI_HOME: status=READY halt=expected_m1

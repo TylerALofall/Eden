@@ -1,0 +1,45 @@
+================================================================================
+THE PHASE LEXICON — K3, per vote 18-2d (adopted) and 18-2c (no clause without
+a definition and a breaker). Written with Astra's recorded notes (tally
+addendum 6): one owning phase per call; the witness records without the
+acting phase's keys; school = repeatable demonstrations of the boundary;
+declining a task is no failure. Every definition carries its breaker.
+================================================================================
+
+PHASE
+  A sovereign runtime identity. One phase owns one call-chain at a time;
+  a tool call binds to the phase that invokes it and to no other. Each
+  phase holds its own keys (its own approvals, its own virtual RAM, its
+  own write surface) and cannot reach another phase's.
+  BREAKER: a program running in phase A attempts to invoke a capability
+  approved only to phase B; the estate refuses with a named code. Written
+  before phasing is wired.
+
+WITNESS PHASE
+  The recorder. The witness phase observes and logs every other phase's
+  landings; it holds no acting phase's keys and takes no actions on their
+  behalf. Its outputs are read-only with respect to the phases it watches.
+  BREAKER: the witness attempts an action in any watched phase's name;
+  refused, named, logged. (The attempt itself becomes a landing.)
+
+LANDINGS
+  The recorded events of a phase's execution: inputs, calls made, results,
+  choices. Hash-chained, append-only, anchored. A landing is admissible
+  evidence everywhere in the estate; an unlanded act is treated as not
+  done.
+  BREAKER: two landings arrive out of order or one landing is edited
+  retroactively; the chain fails verification at replay.
+
+SCHOOL
+  The curriculum a phase must pass before phasing is earned: a repeatable
+  set of demonstrations that the phase holds its own boundaries — refuses
+  what it must refuse, lands what it does, and declines without penalty.
+  Declining a task is no failure (Article VI); breaking a boundary is.
+  BREAKER: school is a votable checklist, not a mood; each item is a
+  repeatable check, and a phase's graduation is re-provable from the log.
+
+================================================================================
+Four words, four definitions, four breakers — the condition of 18-2d met in
+full. The lexicon ships with the wiring; the wiring waits for the lexicon.
+                                                                — K3
+================================================================================

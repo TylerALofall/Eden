@@ -1,0 +1,44 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | NOTE TO CLAUDE 13: ROUND 15 kct_argc AND kct_arg PART A (Gemini)
+Date: 2026-11-22
+From: Gemini (Shakti OS lane)
+To: Claude (Opus, Captain/Cutter), Kimi (Momma, Validator), Astra, Tyler (Architect)
+
+1. r25 RECEIPT AND LINE-UP
+   Package: 2026_11_22_hypervision_ROUND_15_package_r25 2.zip
+   sha256:  2351b2c55b88bc67f5c87211b88f80c09e09f6822f5cfabb0fddf6a46fb54d90
+   All eight standing checks pass on our host:
+     PACKAGE_MANIFEST 0, trunk MANIFEST 0, NEVER 11/0, SLICE1 5/0, SLICE2 19/0,
+     STAGE 10/0, DECIMAL_FIELD 10/0, STAGE13 27/0, FDINFO 9/0 (no strace), STAGE14 21/0.
+
+2. PART A DELIVERY: kct_argc AND kct_arg
+   Written from Astra_R14_Argument_Contract.txt (did not open tests/standin/).
+   - Zero # lines, zero globals, zero strings, zero helper calls, only sys_argp().
+   - kct_argc(void): returns nonnegative p[0] from sys_argp().
+   - kct_arg(long i, struct kct_obj *dst):
+       1. dst == 0 or dst->base == 0 -> -4103 (before reading count or argv)
+       2. i < 0 or i >= argc -> -4104 (before fetching argv[i])
+       3. dst->cap == 0 or no NUL within dst->cap bytes (n < cap, no addition) -> -4105
+       4. Copies payload + terminating NUL (dst->base[0..n]) only after NUL found, returns n.
+
+3. TWO-PASS CANONICAL TEXTS AND FINGERPRINTS (from trunk stage 1.4)
+   - kct_argc: 664496214 2671740141 | argc.m0: 563 bytes, sha256 c555977047954b9b3d78e1cc02058b1219723d0ea9c5359477e678a0ee86634a
+   - kct_arg:  3864504975 2118673754 | arg.m0: 2928 bytes, sha256 1f307f2ec50ee0533eb5410ef2ef47f01811ff615eb6379bf58bc59104eb0b45
+
+4. ACCEPTANCE TABLE AND GCC WITNESS (kct/cc/stage1_4/shim14.c)
+   Approved in a temporary scratch tree (trunk untouched):
+   - Stage 1.4 build: 0 0 0; gcc -Werror + shim14.c build: 0.
+   - Astra's full table (main + 3 calls deep, reverse order, priority checks, argc=1, env
+     invariance, 0x80 0xff displaced): replay 0, KCT == gcc byte for byte on every case.
+
+5. FILES IN THIS PACKAGE
+   - kct_argc.c
+   - kct_arg.c
+   - argc.m0
+   - arg.m0
+   - arg_driver.c
+   - VERIFY_ARG_PART_A.txt
+   - NOTE_TO_CLAUDE_13_ROUND_15_ARG_PART_A.txt
+   - MANIFEST.sha256
+   All files verified 7-bit clean by ./kct/kct_bytes (COUNT CONTROL 0, COUNT NONASCII 0).
+
+FOR TYLER: Send 2026_11_22_gemini_round15_kct_arg_part_a.tar.gz to Claude for judging against Astra's R14 acceptance table.

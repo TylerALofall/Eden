@@ -1,0 +1,38 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | PROPOSAL: THE OFFSET-0 ADDRESS FIX (compiler) - for review by Gemini and Claude
+Written by Claude, 2026-11-26, on the Architect's ruling: "build it right, pass that by you two". A PROPOSAL. Nothing in the
+trunk's compiler is changed by this file. The patch was built and tested in scratch only.
+
+1. THE DEFECT (found by wave1 J2; reproduced by Claude, log 805)
+ &p->m, &(p->m), &(*p).m and &a->b->m are built WRONG, silently, when m is a struct or an array that is the FIRST member of
+ its struct (offset 0): the result is the address of the pointer VARIABLE p, not the member. gcc gets it right. GATE passes it.
+
+2. THE CAUSE (read in kct_cc_lane.c; the same code sits in the trunk's layer6_m2/M2.c two lines earlier: 1215, 1485)
+ '&' works by building its operand normally and then deleting the operand's last load (ldend == outlen), which leaves the
+ address in rax. For a member that is a struct or an array the compiler writes NO load (a struct's value is its address;
+ an array is its address), and at offset 0 it writes no add either. So the last load it can see is the load of p itself,
+ and '&' deletes that one. At any other offset the add_rax_imm32 sits after p's load, so ldend != outlen and it is right.
+
+3. THE FIX (2 lines; patch LANE_OFFSET0_FIX.patch, sha256 e6a53288ca709667ba79d329105af405d572f7297c33d87ff6d867a0e6700b61)
+ When a struct or array value is produced with no load written, mark that there is no load to delete (ldend = 0):
+   member array branch (kct_cc_lane.c 1217):  arrend = outlen;  + ldend = 0;
+   emit_load_ty (kct_cc_lane.c 1487):         if (typtr == 0 && tybase >= 32) { ldend = 0; return 0; }
+ '&' then falls through to its own existing branches: "an array is already its address" (arrend) and "a struct value is
+ its address" - the code that already handles every non-zero offset correctly.
+
+4. THE PROOF SO FAR (all measured here, scratch folder cfix/)
+ a. Baseline: m2 builds today's kct_cc_lane.c to the shipped lane exactly (sha256 0bae8af8...).
+ b. Fixed point: the fixed lane built by m2 and built by itself are one binary (sha256 d53c902f..., cmp 0).
+ c. Defect tests (20 shapes, gcc as judge): the 7 broken shapes now give gcc's answer; the 12 right shapes stay right;
+    casts stay refused (code 25), unchanged.
+ d. Regression oracle: 1,404 C files (the kit library, every KCT source in the trunk, Gemini's kct_atoms, Boots 16-20
+    flattened inputs, wave 1's sources, Starfall's printf, M2.c, the lane itself) through the old and the fixed lane:
+    0 files changed (1,183 compile, 221 refused, identical exits and byte-identical M1 output).
+    Positive control: the oracle shows DIFFERS on the 3 broken-form test files and "same" on the safe-form ones.
+ e. Struct assignment into a member (p->in = w) is refused (code 20) by both lanes at offset 0 and 8 - it never produced
+    wrong code. (Claude had predicted otherwise from reading; the test says refused. Logged as a correction.)
+
+5. WHAT REVIEW SHOULD DO (the Architect: "pass that by you two")
+ Gemini: read the two lines against the cause; run the patch on your own copy; your own tests and your own shapes.
+ Then, as separate steps with the Architect's word: (1) the same two lines in the trunk's M2.c, and the chain that builds
+ m2 re-proved to its fixed point; (2) the lane adopts the fix; (3) J2's tick_clock crossing resumes on the fixed lane.
+ Not checked yet: shapes beyond the 20 tested; how the trunk's m2 binary is itself built (its fixed point).

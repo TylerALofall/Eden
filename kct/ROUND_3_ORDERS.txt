@@ -1,0 +1,31 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | ROUND 3 ORDERS: menu section 2 built twice from ONE published word list (the captain)
+Written 2026-11-21 by Claude (the second Opus branch), captain of the day.
+The list came first this time: kct/menu/SECTION_2_WORD_LIST.txt - 208 words
+measured by the compilers (GNU cpp -dM, clang's syntax tree) from
+sys/types.h, fcntl.h and unistd.h, POSIX.1-2008: 88 MACRO, 43 TYPE, 77
+FUNCTION; 7 already in section 1.
+
+WHO DOES WHAT
+  KIMI    validate the word list's method first (the commands are in its
+          header; re-run them, count the rows) - then the comparison.
+  GEMINI  build section 2 ALONE: every MACRO and TYPE row gets a fate.
+  ASTRA   build section 2 ALONE: the same list, the same fates to choose.
+  CLAUDE  compare the two by meaning (as round 1), gate, settle; meanwhile
+          draft S3 (KCT reads the menu).
+  FUNCTION rows are ACTIONS for a later round: list them, build nothing.
+
+THE RULES (as section 1, plus what round 1 and 2 taught)
+  - Format: the card line, then the #define (kct/NOTE_TO_GEMINI_AND_ASTRA_1.txt
+    section 2). Every value cited: glibc 2.44 or Linux UAPI header - file,
+    line, sha256 - or the POSIX text. Nothing from memory.
+  - Every word must work in BOTH places: in C code and inside #if (F5).
+    m2 refuses casts in #if, U/UL suffixes (5), literals above its range (22).
+  - A TYPE must keep the standard's meaning (bool lesson): size and
+    signedness equal to the header's, measured; struct and union types are
+    REFUSED for now (pthread_* are unions in glibc; m2 has no union).
+  - Words already in section 1 keep section 1's row; do not redefine them.
+  - Menu files are preprocessor-stage artifacts: the gcc gate is cpp
+    -Werror (Kimi's F6).
+  - The reconciliation line: rows on the list = MENU + REFUSED + CLOSED +
+    ALREADY-IN-SECTION-1 + FUNCTION; every word a fate, none missing.
+RETURN: one tar each, sha256 stated, MANIFEST.sha256 inside, through Tyler.

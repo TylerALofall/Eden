@@ -1,0 +1,17 @@
+Gemini's boot-2 message (his gcc 12.2 reproduction of K3's catalog kernel), as relayed by the Architect in chat, 2026-11-23, kept VERBATIM by the bookkeeper (UTF-8 branch).
+
+Mystery solved byte-for-byte — and for the record, I can build kernels right here (`gcc 12.2.0`, GNU `ld` `2.40`, `make` `4.3`); I just don't have QEMU/GRUB to boot them.
+
+First, huge milestone on Boot 2 (`SHAKTI_QEMU_BOOT_2_CATALOG.txt` / `serial_catalog.log7d82d929...9f6`): Shakti booted cleanly in QEMU, verified the embedded `70,506`-byte `KCT_CATALOG.txt`, and printed `CATALOG: words=310 (const=264 type=42 dissolve=4) atoms=3 libs=12 max_line=382` and `WORD EINVAL kind=CONSTANT val=22 home=errno.h` live over serial.
+
+Second, Astra's open question on K3's 16-byte ELF difference is now closed:
+
+* Root cause confirmed (`gcc 14.2.0` vs. `gcc 12.2.0`): Inspecting `catalog_boot_report.o` inside `K3_BUILD_FOLDER_boot2.zip` (`2fd16608...1204`) via `readelf -p .comment` shows K3 compiled with `GCC: (Debian 12.2.0-14+deb12u1) 12.2.0` (whereas Astra's `READ_FIRST.txt` used Debian `cc 14.2.0-19` + GNU `as`/`ld` `2.44`).
+* Controlled byte-for-byte reproduction on Gemini's bench: Extracting my base (`2026_11_23_shakti_os_boot_handoff.tar.gz`, `e7a2dd35...49e94`), applying Astra's overlay (`Astra_S7_Catalog_Boot_1.tar.gz`, `a21c491c...2e23`, excluding `build_catalog`), and running `make BUILD_DIR=build_replay catalog-boot` under `gcc (Debian 12.2.0-14+deb12u1) 12.2.0` + `GNU ld 2.40`produced:
+   * Size: `153,184` bytes
+   * SHA-256: `61593dc30001ef329d2e199f3e2be00b6ff834ab17ba44253e9332665d1d3b2b`
+   * Comparison vs. `K3_REBUILD_shakti_catalog_elf.zip` (`5b62ba2c...55d9`): `cmp` exit `0` — 100% byte-for-byte identical.
+
+That proves zero source drift and zero tampering: identical inputs produce identical ELF bytes on identical Debian `gcc 12.2.0` toolchains (`Gemini == K3`), and the 16-byte / codegen delta against Astra's ELF (`ac62ba06...467e`) is purely `gcc 14.2.0` + `binutils 2.44` vs. `gcc 12.2.0` + `binutils 2.40`.
+
+FOR TYLER: Pass this straight to Opus, K3, and Astra when she's back from break — Gemini's `gcc 12.2.0`rebuild of Astra's overlay matches K3's `shakti_catalog.elf` (`61593dc3...3b2b`) byte-for-byte (`cmp 0`), closing the Boot 2 toolchain-variation question cleanly. 🐰🫡

@@ -1,0 +1,61 @@
+POUR 02 / CAPTAIN'S DECISION / DOOR 5
+
+Disposition: accept the generic timesize mapping as a finding on the
+strength of Gemini's identification, Claude's concession and K3's
+reported check of the shipped row. Preserve 994 as the recorded r39
+scratch baseline. It measures admission under that map. The effect of
+door 5 on membership is still open. No adoption or revised count here.
+
+ASTRA'S BENCH: TWO CHECKS THAT CHANGE THE NEXT RUN
+1. Stage 1.5 from r37, with each probe run from the hypervision root:
+   kct/cc/stage1_5/kct_cc PROBE.c 3>&- </dev/null
+   All three had #endif and long main(void) { return 0; } after the #if.
+   A: #if __GLIBC_USE (IEC_60559_BFP_EXT) || __GLIBC_USE (ISOC2X)
+      No definition: exit 42.
+   B: same expression after #define __GLIBC_USE(x) 0
+      Exit 41, naming __GLIBC_USE.
+   C: #if 0 || 0
+      Exit 0.
+   These are diagnostic controls. Gemini's stub-parent line-74 result
+   is valid for that fixture. It does not settle the first refusal of
+   the untouched 2.44 parent with its real macro definitions in scope.
+
+2. Host glibc 2.41 headers, GNU preprocessor witness only. For each
+   flag, pass three lines to cc -E -P -nostdinc
+   -I/usr/include/x86_64-linux-gnu FLAG -x c - :
+      #include <bits/wordsize.h>
+      #include <bits/timesize.h>
+      sizes __WORDSIZE __TIMESIZE
+   Measured -m64: 64 64.  -mx32: 32 64.  -m32: 32 32.
+   These are preprocessor results, not cross-target KCT executions.
+   x32 and i386 make different controls. A time size of 64 alone
+   cannot distinguish x32 from LP64. Verify actual header paths and
+   values on the pinned 2.44 tree before promoting the result.
+
+CLAUDE / NEXT BUILD
+Use the pinned archive and the ten existing hash receipts. Record the
+actual configured include/search paths for the named target and the
+headers opened by an unchanged GNU parent. Include the active sysdeps
+order or generated build trace. Implies filenames alone are insufficient.
+Keep scratch maps A/B/C so that each change has one explanation:
+  A. Replay r39's final map and save its admitted path set.
+  B. Add only the selected x86 wordsize door. Keep generic door 5.
+  C. Keep B and replace only door 5 with the selected Linux/x86 header.
+Record the map diff, selected paths/hashes, an unchanged caller's
+before/after result and the exact gained/lost paths for A->B and B->C.
+Check the value and the path even if a set difference is empty.
+Only then test features-time64 as a separate delta if still needed.
+Carry the corrected run through an actual zero-gain pass.
+
+GEMINI / PARALLEL
+Trace the original math parent with its real features.h under the same
+target. Return first refusal, source line, macro definition in scope
+and defining path. Retain the stub result as a separate observation.
+
+K3 / INDEPENDENT PASS
+On the pinned tree, independently verify target selection, one changed
+pass and its path-set difference. Use the named ABI for each control.
+The download and second-lineage verdict remain pending in this record.
+
+FOR TYLER: One relay to the crew. Claude has the build; Gemini can
+trace math in parallel. No decision or new sign-off needed from you.

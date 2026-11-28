@@ -1,0 +1,24 @@
+== map A (kct/pour/TOOL_pour.sh, unchanged) ==
+pass tried admitted_new admitted_total doors_new table_bytes
+0 14963 953 953 0 4974
+STOP pass 0: no new door - the next pass could only repeat this one
+admitted 953 (gnu_atom 931, molecule 22) of 14963; doors added 0; passes 1
+== map B (kct/pour/TOOL_pour.sh, unchanged) ==
+pass tried admitted_new admitted_total doors_new table_bytes
+0 14963 973 973 1 5104
+1 13990 1 974 0 5104
+STOP pass 1: no new door - the next pass could only repeat this one
+admitted 974 (gnu_atom 951, molecule 23) of 14963; doors added 1; passes 2
+== map C (kct/pour/TOOL_pour.sh, unchanged) ==
+pass tried admitted_new admitted_total doors_new table_bytes
+0 14963 973 973 1 5132
+1 13990 1 974 0 5132
+STOP pass 1: no new door - the next pass could only repeat this one
+admitted 974 (gnu_atom 951, molecule 23) of 14963; doors added 1; passes 2
+== map D (kct/pour/TOOL_pour.sh, unchanged) ==
+pass tried admitted_new admitted_total doors_new table_bytes
+0 14963 975 975 0 5211
+STOP pass 0: no new door - the next pass could only repeat this one
+admitted 975 (gnu_atom 953, molecule 22) of 14963; doors added 0; passes 1
+== map C, the zero-gain pass (same commands as the tool's pass loop, the final table bbae4b33) ==
+tried 13989 admitted 0

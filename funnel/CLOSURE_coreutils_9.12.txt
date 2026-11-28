@@ -1,0 +1,24 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | THE FUNNEL | closure run (the Architect's rule: the build is the gate) over all 1332 .c files of coreutils 9.12
+Method: includes stripped; round 1 each file alone; rounds 2-4 with the accepted library files concatenated in front. Accepted = m2 compiles AND m0 + hex2-gen2 assemble with every called name found (an empty main added to files without one). Programs (own main) are accepted but not put in front.
+Result: round 1 accepted 19; rounds 2, 3, 4 accepted 0 (fixed point). 10 library, 9 program. Discovery results, not lineage (A-13 draft).
+
+== ACCEPTED (index, round, kind, path) ==
+84 round1 program gnulib-tests/test-arpa_inet-h.c
+138 round1 program gnulib-tests/test-ctype-h.c
+248 round1 library gnulib-tests/test-isnand-nolibm.c
+249 round1 library gnulib-tests/test-isnanf-nolibm.c
+250 round1 library gnulib-tests/test-isnanl-nolibm.c
+322 round1 program gnulib-tests/test-netinet_in-h.c
+482 round1 program gnulib-tests/test-sys_ioctl-h.c
+522 round1 library gnulib-tests/test-verify-try.c
+561 round1 program gnulib-tests/unicase/test-unicase-h.c
+574 round1 program gnulib-tests/unictype/test-unictype-h.c
+575 round1 program gnulib-tests/uninorm/test-uninorm-h.c
+584 round1 program gnulib-tests/unistr/test-unistr-h.c
+588 round1 program gnulib-tests/uniwidth/test-uniwidth-h.c
+592 round1 library gnulib-tests/wctomb.c
+809 round1 library lib/isblank.c
+812 round1 library lib/isnand.c
+869 round1 library lib/mbtowc.c
+1136 round1 library lib/wctype.c
+1150 round1 library lib/wmemchr.c

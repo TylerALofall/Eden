@@ -1,0 +1,937 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 3 HEX2-GEN2 (A-34) | verification record, captured by bash xtrace (lines starting + are the commands run)
+# captured 2026-11-18 23:07:35 UTC. A-41 grace - declared host-tool dependencies (eyes, never limbs; none is in any build):
+#   as, objcopy, readelf: the GNU oracle limb (R3 dual encoding; 0 relocations) - output hashed below
+#   objdump, od: syscall audit eyes - disassembly hashed below | cmp: byte comparison of results
+#   seq, yes, head, tr, printf: generate test inputs | grep, wc: count lines and bytes | sha256sum: hashes | timeout: stop a hung run
+# A-40: every check adds to ck; a failed check adds to bad and prints its name; the last line is the verdict
+++ cd /home/user/hypervision
+++ ck=0
+++ bad=0
+++ for p in hex2_gen2.hex1 hex2_gen2_oracle.s
+++ cmp layer3_hex2_gen2/hex2_gen2.hex1 layer3_hex2_gen2/hex2_gen2.hex1.txt
+++ c=0
+++ ck=1
+++ '[' 0 -eq 0 ']'
+++ echo 'hex2_gen2.hex1 twin identical exit=0'
+hex2_gen2.hex1 twin identical exit=0
+++ for p in hex2_gen2.hex1 hex2_gen2_oracle.s
+++ cmp layer3_hex2_gen2/hex2_gen2_oracle.s layer3_hex2_gen2/hex2_gen2_oracle.s.txt
+++ c=0
+++ ck=2
+++ '[' 0 -eq 0 ']'
+++ echo 'hex2_gen2_oracle.s twin identical exit=0'
+hex2_gen2_oracle.s twin identical exit=0
+++ echo '== 1. build, three ways, and the oracle =='
+== 1. build, three ways, and the oracle ==
+++ ./layer2_hex1/hex1
+++ c=0
+++ ck=3
+++ '[' 0 -eq 0 ']'
+++ echo 'built by hex1 exit=0'
+built by hex1 exit=0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ wc -c
+1062
+++ sha256sum /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ ./layer3_hex2/hex2
+++ cmp - /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ c=0
+++ ck=4
+++ '[' 0 -eq 0 ']'
+++ echo 'built by hex2-gen1 identical exit=0'
+built by hex2-gen1 identical exit=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ cmp - /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ c=0
+++ ck=5
+++ '[' 0 -eq 0 ']'
+++ echo 'self-host: gen2 rebuilds itself identically exit=0'
+self-host: gen2 rebuilds itself identically exit=0
+++ as --64 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/o.o layer3_hex2_gen2/hex2_gen2_oracle.s
+++ c=0
++++ readelf -rW /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/o.o
++++ grep -cE '^[0-9a-f]{16}'
+++ r=0
+++ objcopy -O binary -j .text /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/o.o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/oracle.bin
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/oracle.bin /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ d=0
+++ ck=6
+++ '[' 0 -eq 0 ']'
+++ '[' 0 = 0 ']'
+++ '[' 0 -eq 0 ']'
+++ echo 'GNU oracle: as exit=0 relocations=0 identical exit=0'
+GNU oracle: as exit=0 relocations=0 identical exit=0
+++ sha256sum /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/oracle.bin
+55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/oracle.bin
++++ cmp -l layer3_hex2/hex2 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
++++ wc -l
+++ n=9
+++ ck=7
+++ '[' 9 = 9 ']'
+++ echo 'bytes differing from gen1: 9 (predicted 9)'
+bytes differing from gen1: 9 (predicted 9)
+++ cmp -l layer3_hex2/hex2 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+ 163  22  60
+ 354 141 160
+ 389 142 200
+ 397 142 200
+ 407 142 200
+ 553   4 100
+ 662   4 100
+ 681 141 160
+ 982 142 200
+++ echo '== 2. behavior: gen2(X) == gen1(X), output and exit code, on every hex2 input of the project =='
+== 2. behavior: gen2(X) == gen1(X), output and exit code, on every hex2 input of the project ==
+++ cp layer3_hex2/tests/loop.hex2 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/in_loop
+++ cp layer3_hex2/hex2.hex1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/in_hex2src
+++ cp layer3_hex2_gen2/hex2_gen2.hex1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/in_gen2src
+++ cp layer4_catm/catm.hex2 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/in_catm
+++ cp layer5_m0/m0.hex2 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/in_m0
+++ ./layer5_m0/m0
+++ ./layer5_m0/m0
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
++++ seq 1 35
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer5_m0/m0
+++ ./layer6_m2/m2
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer5_m0/m0
+++ ./layer6_m2/m2
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer5_m0/m0
+++ ./layer6_m2/m2
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer5_m0/m0
+++ ./layer6_m2/m2
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ for n in $(seq 1 35)
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
++++ seq -f t%g 1 35
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=8
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 'loop gen1=0 gen2=0 bytes=181 identical exit=0'
+loop gen1=0 gen2=0 bytes=181 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=9
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 'hex2src gen1=0 gen2=0 bytes=1062 identical exit=0'
+hex2src gen1=0 gen2=0 bytes=1062 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=10
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 'gen2src gen1=0 gen2=0 bytes=1062 identical exit=0'
+gen2src gen1=0 gen2=0 bytes=1062 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=11
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 'catm gen1=0 gen2=0 bytes=520 identical exit=0'
+catm gen1=0 gen2=0 bytes=520 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=12
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 'm0 gen1=0 gen2=0 bytes=1369 identical exit=0'
+m0 gen1=0 gen2=0 bytes=1369 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=13
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 'cc0 gen1=0 gen2=0 bytes=12102 identical exit=0'
+cc0 gen1=0 gen2=0 bytes=12102 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=14
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 'macros gen1=0 gen2=0 bytes=182 identical exit=0'
+macros gen1=0 gen2=0 bytes=182 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=15
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 'm2 gen1=0 gen2=0 bytes=49344 identical exit=0'
+m2 gen1=0 gen2=0 bytes=49344 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=16
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't1 gen1=0 gen2=0 bytes=333 identical exit=0'
+t1 gen1=0 gen2=0 bytes=333 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=17
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't2 gen1=0 gen2=0 bytes=333 identical exit=0'
+t2 gen1=0 gen2=0 bytes=333 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=18
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't3 gen1=0 gen2=0 bytes=333 identical exit=0'
+t3 gen1=0 gen2=0 bytes=333 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=19
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't4 gen1=0 gen2=0 bytes=333 identical exit=0'
+t4 gen1=0 gen2=0 bytes=333 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=20
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't5 gen1=0 gen2=0 bytes=333 identical exit=0'
+t5 gen1=0 gen2=0 bytes=333 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=21
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't6 gen1=0 gen2=0 bytes=495 identical exit=0'
+t6 gen1=0 gen2=0 bytes=495 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=22
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't7 gen1=0 gen2=0 bytes=746 identical exit=0'
+t7 gen1=0 gen2=0 bytes=746 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=23
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't8 gen1=0 gen2=0 bytes=412 identical exit=0'
+t8 gen1=0 gen2=0 bytes=412 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=24
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't9 gen1=0 gen2=0 bytes=486 identical exit=0'
+t9 gen1=0 gen2=0 bytes=486 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=25
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't10 gen1=0 gen2=0 bytes=445 identical exit=0'
+t10 gen1=0 gen2=0 bytes=445 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=26
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't11 gen1=0 gen2=0 bytes=526 identical exit=0'
+t11 gen1=0 gen2=0 bytes=526 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=27
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't12 gen1=0 gen2=0 bytes=519 identical exit=0'
+t12 gen1=0 gen2=0 bytes=519 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=28
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't13 gen1=0 gen2=0 bytes=487 identical exit=0'
+t13 gen1=0 gen2=0 bytes=487 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=29
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't14 gen1=0 gen2=0 bytes=723 identical exit=0'
+t14 gen1=0 gen2=0 bytes=723 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=30
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't15 gen1=0 gen2=0 bytes=598 identical exit=0'
+t15 gen1=0 gen2=0 bytes=598 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=31
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't16 gen1=0 gen2=0 bytes=553 identical exit=0'
+t16 gen1=0 gen2=0 bytes=553 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=32
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't17 gen1=0 gen2=0 bytes=510 identical exit=0'
+t17 gen1=0 gen2=0 bytes=510 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=33
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't18 gen1=0 gen2=0 bytes=525 identical exit=0'
+t18 gen1=0 gen2=0 bytes=525 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=34
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't19 gen1=0 gen2=0 bytes=382 identical exit=0'
+t19 gen1=0 gen2=0 bytes=382 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=35
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't20 gen1=0 gen2=0 bytes=630 identical exit=0'
+t20 gen1=0 gen2=0 bytes=630 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=36
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't21 gen1=0 gen2=0 bytes=709 identical exit=0'
+t21 gen1=0 gen2=0 bytes=709 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=37
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't22 gen1=0 gen2=0 bytes=808 identical exit=0'
+t22 gen1=0 gen2=0 bytes=808 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=38
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't23 gen1=0 gen2=0 bytes=680 identical exit=0'
+t23 gen1=0 gen2=0 bytes=680 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=39
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't24 gen1=0 gen2=0 bytes=888 identical exit=0'
+t24 gen1=0 gen2=0 bytes=888 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=40
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't25 gen1=0 gen2=0 bytes=554 identical exit=0'
+t25 gen1=0 gen2=0 bytes=554 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=41
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't26 gen1=0 gen2=0 bytes=588 identical exit=0'
+t26 gen1=0 gen2=0 bytes=588 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=42
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't27 gen1=0 gen2=0 bytes=1818 identical exit=0'
+t27 gen1=0 gen2=0 bytes=1818 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=43
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't28 gen1=0 gen2=0 bytes=1162 identical exit=0'
+t28 gen1=0 gen2=0 bytes=1162 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=44
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't29 gen1=0 gen2=0 bytes=489 identical exit=0'
+t29 gen1=0 gen2=0 bytes=489 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=45
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't30 gen1=0 gen2=0 bytes=445 identical exit=0'
+t30 gen1=0 gen2=0 bytes=445 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=46
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't31 gen1=0 gen2=0 bytes=950 identical exit=0'
+t31 gen1=0 gen2=0 bytes=950 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=47
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't32 gen1=0 gen2=0 bytes=2637 identical exit=0'
+t32 gen1=0 gen2=0 bytes=2637 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=48
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't33 gen1=0 gen2=0 bytes=2769 identical exit=0'
+t33 gen1=0 gen2=0 bytes=2769 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=49
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't34 gen1=0 gen2=0 bytes=854 identical exit=0'
+t34 gen1=0 gen2=0 bytes=854 identical exit=0
+++ for x in loop hex2src gen2src catm m0 cc0 macros m2 $(seq -f 't%g' 1 35)
+++ ./layer3_hex2/hex2
+++ a=0
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=0
+++ cmp -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/a.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out
+++ c=0
+++ ck=50
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ echo 't35 gen1=0 gen2=0 bytes=1748 identical exit=0'
+t35 gen1=0 gen2=0 bytes=1748 identical exit=0
+++ printf 'zz\n'
+++ printf '1\n'
+++ printf ':\n'
+++ printf ':a\n:a\n'
+++ printf '@nope\n'
+++ yes 00
+++ head -n 1048577
+++ printf '&x\n'
+++ yes 00
+++ head -n 200
+++ tr '\n' ' '
+++ printf '\n:x\n'
+++ for x in e1 e2 e5 e6 e7 e10 e11
+++ ./layer3_hex2/hex2
+++ a=1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=1
+++ ck=51
+++ '[' 1 -eq 1 ']'
+++ '[' 1 -ne 0 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
++++ wc -c
+++ echo 'e1 gen1 exit=1 gen2 exit=1 stdout bytes=0'
+e1 gen1 exit=1 gen2 exit=1 stdout bytes=0
+++ for x in e1 e2 e5 e6 e7 e10 e11
+++ ./layer3_hex2/hex2
+++ a=2
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=2
+++ ck=52
+++ '[' 2 -eq 2 ']'
+++ '[' 2 -ne 0 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
++++ wc -c
+++ echo 'e2 gen1 exit=2 gen2 exit=2 stdout bytes=0'
+e2 gen1 exit=2 gen2 exit=2 stdout bytes=0
+++ for x in e1 e2 e5 e6 e7 e10 e11
+++ ./layer3_hex2/hex2
+++ a=5
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=5
+++ ck=53
+++ '[' 5 -eq 5 ']'
+++ '[' 5 -ne 0 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
++++ wc -c
+++ echo 'e5 gen1 exit=5 gen2 exit=5 stdout bytes=0'
+e5 gen1 exit=5 gen2 exit=5 stdout bytes=0
+++ for x in e1 e2 e5 e6 e7 e10 e11
+++ ./layer3_hex2/hex2
+++ a=6
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=6
+++ ck=54
+++ '[' 6 -eq 6 ']'
+++ '[' 6 -ne 0 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
++++ wc -c
+++ echo 'e6 gen1 exit=6 gen2 exit=6 stdout bytes=0'
+e6 gen1 exit=6 gen2 exit=6 stdout bytes=0
+++ for x in e1 e2 e5 e6 e7 e10 e11
+++ ./layer3_hex2/hex2
+++ a=7
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=7
+++ ck=55
+++ '[' 7 -eq 7 ']'
+++ '[' 7 -ne 0 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
++++ wc -c
+++ echo 'e7 gen1 exit=7 gen2 exit=7 stdout bytes=0'
+e7 gen1 exit=7 gen2 exit=7 stdout bytes=0
+++ for x in e1 e2 e5 e6 e7 e10 e11
+++ ./layer3_hex2/hex2
+++ a=10
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=10
+++ ck=56
+++ '[' 10 -eq 10 ']'
+++ '[' 10 -ne 0 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
++++ wc -c
+++ echo 'e10 gen1 exit=10 gen2 exit=10 stdout bytes=0'
+e10 gen1 exit=10 gen2 exit=10 stdout bytes=0
+++ for x in e1 e2 e5 e6 e7 e10 e11
+++ ./layer3_hex2/hex2
+++ a=11
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ b=11
+++ ck=57
+++ '[' 11 -eq 11 ']'
+++ '[' 11 -ne 0 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
++++ wc -c
+++ echo 'e11 gen1 exit=11 gen2 exit=11 stdout bytes=0'
+e11 gen1 exit=11 gen2 exit=11 stdout bytes=0
+++ echo '== 3. the new limits: 16384 pass, 16385 fail =='
+== 3. the new limits: 16384 pass, 16385 fail ==
+++ seq -f :l%g 1 16384
+++ seq -f :l%g 1 16385
+++ seq -f @f%g 1 16384
+++ seq -f :f%g 1 16384
+++ seq -f @f%g 1 16385
+++ seq -f :f%g 1 16385
+++ timeout 300 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ a=0
+++ ck=58
+++ '[' 0 -eq 0 ']'
+++ echo '16384 labels gen2 exit=0'
+16384 labels gen2 exit=0
+++ timeout 300 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ a=8
+++ ck=59
+++ '[' 8 -eq 8 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
+++ echo '16385 labels gen2 exit=8 (8 = symbol table full)'
+16385 labels gen2 exit=8 (8 = symbol table full)
+++ timeout 300 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ a=0
+++ ck=60
+++ '[' 0 -eq 0 ']'
++++ wc -c
+++ '[' 65536 = 65536 ']'
++++ wc -c
+++ echo '16384 forward refs gen2 exit=0 bytes=65536'
+16384 forward refs gen2 exit=0 bytes=65536
+++ timeout 300 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ a=9
+++ ck=61
+++ '[' 9 -eq 9 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/b.out ']'
+++ echo '16385 forward refs gen2 exit=9 (9 = reference table full)'
+16385 forward refs gen2 exit=9 (9 = reference table full)
+++ ./layer3_hex2/hex2
+++ echo 'for contrast, gen1 on 16384 labels exit=8 (8: its limit is 1024)'
+for contrast, gen1 on 16384 labels exit=8 (8: its limit is 1024)
+++ echo '== 4. syscall audit =='
+== 4. syscall audit ==
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0xb0 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
+++ sha256sum /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/disasm.txt
+97617c1990387e41591687616f310a7a5df9eb786b2b634533a79abb0db9b6ae  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/disasm.txt
+++ grep -B1 syscall /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/disasm.txt
+++ grep -v syscall
+++ grep -o 'eax,0x[0-9a-f]*\|edi,0x[0-9a-f]*\|eax,DWORD.*\|eax,e[a-z][a-z]'
+++ tr '\n' ' '
+eax,0x3c ++ echo
+
++++ grep -c syscall /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/disasm.txt
+++ s1=3
++++ od -An -v -tx1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/g2
++++ tr -d '\n'
++++ grep -o '0f 05'
++++ wc -l
+++ s2=3
++++ od -An -v -tx1 layer3_hex2/hex2
++++ tr -d '\n'
++++ grep -o '0f 05'
++++ wc -l
+++ g1=3
+++ ck=62
+++ '[' 3 = 3 ']'
+++ '[' 3 = 3 ']'
+++ echo 'syscall sites in code=3 raw 0f 05 in gen2=3 in gen1=3'
+syscall sites in code=3 raw 0f 05 in gen2=3 in gen1=3
+++ grep -B2 syscall /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/vg2/disasm.txt
+++ grep -v '^--$'
+ 1a0:	b8 01 00 00 00       	mov    eax,0x1
+ 1a5:	89 c7                	mov    edi,eax
+ 1a7:	0f 05                	syscall
+ 200:	bf 0b 00 00 00       	mov    edi,0xb
+ 205:	b8 3c 00 00 00       	mov    eax,0x3c
+ 20a:	0f 05                	syscall
+ 2ce:	be 20 00 60 00       	mov    esi,0x600020
+ 2d3:	ba 01 00 00 00       	mov    edx,0x1
+ 2d8:	0f 05                	syscall
+++ echo 'VERDICT checks=62 failed=0'
+VERDICT checks=62 failed=0

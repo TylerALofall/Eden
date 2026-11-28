@@ -1,0 +1,114 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | THE FUNNEL | pilot plan and scanner spec, for the second lineage to draft and any session to resume
+Written 2026-11-19 by the cutter. Ordered by the Architect; shape ruled by the
+second lineage (four stacks; R7 stands; L1 = our block library). Nothing here
+is built yet. Every number in a record must be measured, never guessed.
+
+1. THE IDEA (the Architect's)
+The compiler is the filter. GNU source is poured through our chain; only what
+fits the Architect's model comes out. Their headers never enter: every
+#include is stopped. Their plumbing is replaced by OUR blocks (L1). What needs
+something not on our list cannot build, so it never exists in our world.
+
+2. THE FOUR STACKS (the second lineage's ruling)
+  ATOMS     no includes; survive naked on our blocks. The building blocks.
+  DERIVED   includes resolve only to atoms + our blocks (closure, pass 2).
+  WORKFLOW  disqualified but repairable: printed with evidence, sent to the
+            fix line, re-enter as candidates (3 -> 2 or 3 -> 1 after repair).
+  REFUSED   permanent: named, reason stamped, frozen for the record. Nothing
+            is ever silently deleted. 4 never moves.
+  A registry tracks every file's stack, hash-chained (like the log), resumable.
+
+3. RULES THAT BIND THE PILOT
+  - R7 stands: the pipe only; a repository may exist only as test equipment
+    (eyes, A-22, A-38); nothing load-bearing enters from it.
+  - No Python in the chain (the Architect's rule; Dragon = discovery only).
+    Codex/GPT drafts are discovery: nothing ships until it passes the gate.
+  - GNU source is DATA in quarantine (hashed, never executed). A-13 tenancy
+    is still a draft: pilot outputs are test results, not lineage, until the
+    Architect's read-aloud makes A-13 law.
+  - GNU code is GPL: cut copies stay GPL if ever shared.
+  - Every record: A-40 VERDICT last line, A-41 host tools declared,
+    predictions written before the run, A-29 7-bit text.
+
+4. THE PILOT TARGET: GNU coreutils true, echo, cat, wc (second lineage's
+   choice; wc has our lineage wc as the third judge). Source reachable from
+   the cutter's machine: https://ftp.gnu.org/gnu/coreutils/ answered HTTP 200
+   on 2026-11-19. Fetch one release tarball and its .sig; hash both; record.
+
+5. THE GATE SCANNER (cartridge 1) - the spec to draft
+  Written in the A-21 subset, compiled by m2 (not C0: only M2.c must stay C0).
+  Fixed arrays only (Law 1). Syscalls: read, write, exit only.
+  Input: one C source file on stdin. Over 1048575 bytes: exit 9.
+  It walks the bytes as a character reader. It skips comments, string
+  literals and character literals for matching (a word inside "..." or a
+  comment is not a finding), but counts their lines so positions stay true.
+  Output (stdout, 7-bit), one line per finding:
+      FIND <kind> <line> <column> <text>
+  then three summary lines:
+      COUNT <kind> <n>        (one per kind found)
+      STACK <ATOMS|DERIVED|WORKFLOW|REFUSED>
+      SCANNED <bytes> <lines>
+  Exit 0 when the scan completed (the verdict is the STACK line, A-41's
+  line-matcher rule); 3 read error, 4 write error, 9 input too big.
+  Kinds (a first list - THE ARCHITECT RULES WHICH ARE REFUSED vs WORKFLOW):
+      INCLUDE   a line starting (after blanks) with #include
+      PREPROC   any other line starting with # (#define #if #ifdef ...)
+      FLOAT     the words float or double; a number with . or e/E exponent
+      HEAP      the words malloc calloc realloc free alloca xmalloc xcalloc
+                xrealloc xzalloc xmemdup xstrdup strdup
+      ASM       the words asm __asm__ __asm
+      UNSUP     words m2 cannot compile today: switch case default enum union
+                typedef static extern const volatile register do goto inline
+                restrict _Bool bool; and the tokens ? ... (ellipsis)
+  Proposed stacks (for ruling): FLOAT, ASM -> REFUSED. HEAP, PREPROC, UNSUP
+  -> WORKFLOW. INCLUDE only -> DERIVED candidate. Nothing found -> ATOMS.
+  A file with any REFUSED kind is REFUSED; else any WORKFLOW kind makes it
+  WORKFLOW; else any INCLUDE makes it DERIVED; else ATOMS.
+  Not detected by this cartridge (named, untested): function pointers and
+  indirect calls (A-8), recursion (A-8) - they need the compiler's view.
+
+6. SCANNER ACCEPTANCE (the cutter builds and records it)
+  Hand-written test inputs with predicted output, one per kind, plus traps:
+  "malloc" inside a string, inside a // comment, inside a /* */ comment
+  (all must NOT be found); 1.5 and 1e3 (FLOAT); a.b (NOT a float); #include
+  after spaces; a file with nothing (ATOMS). Outside oracle: grep over the
+  same inputs with comments removed by hand, counts compared. Built by m2,
+  assembled by hex2-gen2; syscall audit; VERDICT.
+
+7. THE L1 BLOCK LIBRARY (kct/), only what the pilot needs
+  Written in the A-21 subset. Types as plain long/char (no stdint). Our
+  sys_read, sys_write, sys_exit. strlen, strcmp, memcmp. put_str(fd, s),
+  put_dec(fd, n). A tiny buffered stdout over sys_write. Each block a file
+  with a NOTE 101 line 1, a .txt twin and an oracle (gcc + shim, behavior).
+
+8. THE POUR (per target file)
+  1) scan -> stack, recorded.  2) strip #include lines by rule (mechanical,
+  recorded diff).  3) prepend the needed kct/ blocks into one file (catm -
+  ours), so no linker is needed yet.  4) compile with m2, assemble with
+  hex2-gen2.  5) judge side by side with GNU's own binary on the same inputs
+  (exit code and output bytes); wc also against our lineage wc.  6) move the
+  file between stacks only on evidence; log every move.
+  WORKFLOW repairs (e.g. malloc -> a fixed static array, Law 1) are real code
+  changes made one at a time from the scanner's printed evidence; the GNU
+  original stays hashed and untouched.
+
+9. PREDICTION RULE FOR THE PILOT
+  Before the first scan, write down which stack each of the four files is
+  expected to land in, then scan. GNU's cat and wc use gnulib heavily; the
+  cutter expects WORKFLOW for most, but the scanner measures - no guess goes
+  into a record.
+
+10. WHERE IT STANDS (2026-11-19)
+  Layer 6 VERIFIED (m2 5ef17b1a...). hex2-gen2 VERIFIED. Nothing of the
+  funnel is built. Next: the second lineage drafts the scanner from section
+  5; the cutter (or any session) builds, tests and records it per section 6;
+  then sections 7-8 on true, echo, cat, wc. Layer 7 design still waits for
+  NOTE 101's Layer 7 text.
+
+ADDENDUM 1 (2026-11-19, from the first discovery pass on coreutils 9.12):
+  Two traps found by measurement, both now part of the scanner spec:
+  - every pilot file has "free" on line 4 ("This program is free software",
+    a comment): comment skipping is required, not optional;
+  - wc.c line 36 is "# include <asm/hwcap.h>": a whole #include line is ONE
+    INCLUDE finding; the words inside it are not scanned for other kinds.
+    Note "# include" with a space after # must also count as INCLUDE.

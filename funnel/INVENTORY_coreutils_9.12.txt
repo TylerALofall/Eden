@@ -1,0 +1,29 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | THE FUNNEL | discovery inventory of the pilot source (eyes only, A-38; not the gate)
+Fetched 2026-11-19 from https://ftp.gnu.org/gnu/coreutils/ (newest release in
+GNU's listing): coreutils-9.12.tar.xz, 6704996 bytes,
+  sha256 a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210
+  .sig 833 bytes, sha256 e28e1ee5d29f88bd88bedf64bbbf033106eb28eb2efc9ffc4a0c3c92a80ac353
+Signature: gpgv with GNU's keyring (gnu-keyring.gpg from ftp.gnu.org):
+  "Good signature" from Padraig Brady (coreutils maintainer), RSA key
+  6C37DC12121A5006BC1DB804DF6FD971306037D9, gpgv exit 0.
+Held as DATA in quarantine on the cutter's machine (never built or run);
+not shipped in packages (GPL source; the hashes above identify it).
+
+The four pilot files (src/):
+  true.c   73 lines   2255 bytes  #include lines 5   other # lines 3
+  echo.c  286 lines   7951 bytes  #include lines 6   other # lines 4
+  cat.c   975 lines  29300 bytes  #include lines 16  other # lines 13
+  wc.c   1047 lines  30881 bytes  #include lines 18  other # lines 16
+  true.c includes: <config.h> <stdio.h> <sys/types.h> "system.h" "true.h"
+
+Rough grep counts over RAW text (comments and strings included - this is
+exactly what the gate must NOT do; kept to show why):
+  float/double: 0 in all four.
+  heap words: 1 in each file - line 4, "free software", a comment; wc.c also
+    has a real "free (fstatus);" at line 1041.
+  asm: wc.c line 36 "# include <asm/hwcap.h>" - an include path, not asm.
+  m2-unsupported words (switch case enum union typedef static extern const
+    volatile register do goto inline bool): true 1, echo 40, cat 63, wc 104
+    lines (comments included).
+First reading (to be measured by the scanner, not stamped from this): no
+floats anywhere; real heap use only in wc; much repairable syntax (WORKFLOW).

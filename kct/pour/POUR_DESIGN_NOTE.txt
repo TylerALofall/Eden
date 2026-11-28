@@ -1,0 +1,64 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE BIG POUR (ROADMAP_1 S4, the compounding gate): design, measured first (the captain)
+Written 2026-11-23 by Claude (the captain), on the Architect's word: "pour!
+Pass after pass till nothings left". A MEASUREMENT: nothing it admits enters
+the trunk's menu or door table; adopting anything is a later vote.
+
+THE ARCHITECT'S RULINGS (log)
+  MENU-4: no generation limit inside the loop - pass after pass until a pass
+    admits nothing new.
+  NAMES, his words: "gen 1 is atoms after that it's derivative and requires
+    #include those are molecules". In the pour's records: a GNU ATOM stands
+    alone (compiled with no other file opened); a MOLECULE needed #include
+    of another file. ("GNU atom", so it does not collide with our own
+    fingerprinted atoms - one word, one meaning.)
+  MENU-3, taken as proposed with his "pour!": an angle include finds an
+    admitted file by its EXACT path from the tree root, and nothing else.
+
+MEASURED (this machine; commands logged)
+  M1 glibc 2.44: 14963 .c and .h files; coreutils 9.12: 1862.
+  M2 glibc's angle includes name 2316 different files: 968 exist at exactly
+     that path from the tree root; 302 only under glibc's own include/
+     folder (errno.h among the most used); 1046 nowhere in the tree (kernel
+     and system headers). MENU-3 as written can open at most the 968.
+  M3 how kct_cc stage 1.5 finds an include: "name" next to the including
+     file (reported as "opened"); <name> only through a FORWARD line in
+     kct/lib/KCT_HEADERS.txt, which names a path from where the compiler
+     runs. The compiler reads at most 65535 bytes of that table.
+  M4 the standing meter (976 = glibc 935 + coreutils 41) runs with the
+     installed menu, stage 1.5, our 2 doors (string.h, ctype.h) and
+     Gemini's 8 forward headers (measured, never adopted). The pour starts
+     from that same tree.
+
+THE METHOD
+  - A copy tree in scratch, as the meter uses; the trunk is not touched.
+  - PASS 0 = the meter: every .c and .h of each tree through kct_cc, then m0.
+    ADMITTED = kct_cc 0 and m0 0 (the meter's "compiled").
+  - AFTER EACH PASS, NEW DOORS: for every admitted file whose path from its
+    tree root is a name some file in that tree includes with angle brackets,
+    and that has no door yet (ours come first), one line
+    "FORWARD <name> <tree>/<name>" is added to the COPY tree's table.
+  - PASS k: every file not yet admitted goes through kct_cc again. A file
+    once admitted stays admitted (its includes were already found).
+  - STOP when a pass admits nothing new - or, loudly, if the door table
+    would exceed 65535 bytes (the compiler's own limit): that is recorded as
+    a finding, never truncated.
+  - RECORDED, every pass: files tried, newly admitted, doors added, the
+    table's size. Every admitted file: its pass, and GNU atom or molecule.
+
+PREDICTIONS - structure only; the roadmap says "nothing forecast" for counts
+  P1 pass 0 reproduces the meter: 935 + 41 = 976, every row's verdict equal.
+  P2 every pass is recorded; the run ends on a pass with nothing new or on
+     the named table limit.
+  P3 coreutils gains little: 1283 of its files stop at config.h, which has
+     no door (an open item since round 1).
+K3: re-runs one pass on her own GNU download (ROADMAP_1 S4).
+
+ADDENDUM 1 (2026-11-23) - THE FILTER, IN THE ARCHITECT'S WORDS
+  "its the KCT compiler as the filter not GNU or GCC". A file is admitted
+  only by kct_cc stage 1.5 (exit 0) and m0, our own seed-built assembler
+  (exit 0). GCC takes no part in the pour; GNU's files are only data going
+  in. Host tools (find, sort, grep, awk) list files, find the names that
+  angle includes ask for, and count - eyes only; they admit nothing.
+  ONE CONSEQUENCE, written before the run: a file's result depends only on
+  the tree (unchanging) and the door table, so a pass that adds no new door
+  would only repeat itself - the run stops there.

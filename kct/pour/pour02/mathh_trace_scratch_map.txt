@@ -1,0 +1,78 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the header table (call table for include lines): for each GNU header name - HEADER: its kind and name as an include line writes it; REJECTED: each GNU file that name really reaches (glibc 2.44 path, sha256, our compiler's refusal and its line); FORWARD: the one file of ours, by our own name, the include line forwards to (declarations only); OURS: every file of ours, by its own name, that answers it. Read left to right only, by the one-way translator (kct/KCT_LIB_PLAN.txt ADDENDA 4 and 5). Every OURS file is a line of kct/lib/KCT_TABLE.txt
+HEADER angle string.h
+REJECTED string.h include/string.h sha256=f6ab0d35854778214921a43ecb16f24907c667bb6fd1ee1fae6c622c9f9703a4 m2=1 line=1
+REJECTED string.h string/string.h sha256=6284f89702acd61ff489bc6d20b38f6a942c438783076b9b64633d073be3337d m2=1 line=22
+FORWARD string.h kct/lib/kct_string.h
+OURS string.h kct/lib/kct_memset.c kct/lib/kct_memcpy.c kct/lib/kct_memmove.c kct/lib/kct_memcmp.c kct/lib/kct_strlen.c kct/lib/kct_strcmp.c kct/lib/kct_strchr.c kct/lib/kct_strncmp.c
+HEADER angle ctype.h
+REJECTED ctype.h include/ctype.h sha256=cb0c6ed84ddf74dc211c37cb72035599df37191f2c36b815c198a1047b382249 m2=1 line=1
+REJECTED ctype.h ctype/ctype.h sha256=e0efaf66349e83de92c289c5c67198ff042422fb84814fc9aa633c4f26ab3696 m2=1 line=22
+FORWARD ctype.h kct/lib/kct_ctype.h
+OURS ctype.h kct/lib/kct_isspace.c kct/lib/kct_isdigit.c kct/lib/kct_tolower.c kct/lib/kct_toupper.c
+HEADER angle stdio.h
+FORWARD stdio.h kct/kct_atoms/headers/kct_stdio.h
+OURS stdio.h kct/kct_atoms/kct_bgetc.c kct/kct_atoms/kct_bpeek.c kct/kct_atoms/kct_bputc.c
+HEADER angle stdlib.h
+FORWARD stdlib.h kct/kct_atoms/headers/kct_stdlib.h
+OURS stdlib.h kct/kct_atoms/kct_parse_u64.c kct/kct_atoms/kct_abs.c
+HEADER angle stdbit.h
+FORWARD stdbit.h kct/kct_atoms/headers/kct_stdbit.h
+OURS stdbit.h kct/kct_atoms/kct_popcount_u64.c kct/kct_atoms/kct_clz_u64.c
+HEADER angle errno.h
+FORWARD errno.h kct/kct_atoms/headers/kct_errno.h
+OURS errno.h kct/kct_atoms/kct_errno_is_err.c
+HEADER angle stdint.h
+FORWARD stdint.h kct/kct_atoms/headers/kct_stdint.h
+OURS stdint.h kct/kct_atoms/kct_u32_mask.c
+HEADER angle stddef.h
+FORWARD stddef.h kct/kct_atoms/headers/kct_stddef.h
+OURS stddef.h kct/kct_atoms/kct_ptrdiff.c
+HEADER angle stdbool.h
+FORWARD stdbool.h kct/kct_atoms/headers/kct_stdbool.h
+OURS stdbool.h kct/kct_atoms/kct_bool.c
+HEADER angle limits.h
+FORWARD limits.h kct/kct_atoms/headers/kct_limits.h
+OURS limits.h kct/kct_atoms/kct_u64_max.c
+FORWARD bits/local_lim.h glibc-2.44/bits/local_lim.h
+FORWARD bits/long-double.h glibc-2.44/bits/long-double.h
+FORWARD bits/posix_opt.h glibc-2.44/bits/posix_opt.h
+FORWARD bits/pthreadtypes.h glibc-2.44/bits/pthreadtypes.h
+FORWARD bits/timesize.h glibc-2.44/sysdeps/unix/sysv/linux/x86/bits/timesize.h
+FORWARD bits/types/struct_sched_param.h glibc-2.44/bits/types/struct_sched_param.h
+FORWARD bits/uio_lim.h glibc-2.44/bits/uio_lim.h
+FORWARD include/array_length.h glibc-2.44/include/array_length.h
+FORWARD include/libc-pointer-arith.h glibc-2.44/include/libc-pointer-arith.h
+FORWARD inet/arpa/ftp.h glibc-2.44/inet/arpa/ftp.h
+FORWARD math/bits/mathcalls-macros.h glibc-2.44/math/bits/mathcalls-macros.h
+FORWARD misc/bits/types/struct_iovec.h glibc-2.44/misc/bits/types/struct_iovec.h
+FORWARD misc/sys/queue.h glibc-2.44/misc/sys/queue.h
+FORWARD misc/sysexits.h glibc-2.44/misc/sysexits.h
+FORWARD nis/rpcsvc/nis_tags.h glibc-2.44/nis/rpcsvc/nis_tags.h
+FORWARD posix/bits/posix2_lim.h glibc-2.44/posix/bits/posix2_lim.h
+FORWARD posix/cpio.h glibc-2.44/posix/cpio.h
+FORWARD posix/init-posix.c glibc-2.44/posix/init-posix.c
+FORWARD signal/bits/types/struct_sigstack.h glibc-2.44/signal/bits/types/struct_sigstack.h
+FORWARD stdio-common/err_map.h glibc-2.44/stdio-common/err_map.h
+FORWARD stdlib/strtod_nan_wide.h glibc-2.44/stdlib/strtod_nan_wide.h
+FORWARD stdlib/sys/errno.h glibc-2.44/stdlib/sys/errno.h
+FORWARD support/run_diff.h glibc-2.44/support/run_diff.h
+FORWARD support/test-pointer.h glibc-2.44/support/test-pointer.h
+FORWARD sysdeps/generic/link_map.h glibc-2.44/sysdeps/generic/link_map.h
+FORWARD sysdeps/generic/math-tests-arch.h glibc-2.44/sysdeps/generic/math-tests-arch.h
+FORWARD sysdeps/i386/nptl/pthread_spin_init.c glibc-2.44/sysdeps/i386/nptl/pthread_spin_init.c
+FORWARD sysdeps/ieee754/dbl-64/w_exp.c glibc-2.44/sysdeps/ieee754/dbl-64/w_exp.c
+FORWARD sysdeps/ieee754/dbl-64/w_log.c glibc-2.44/sysdeps/ieee754/dbl-64/w_log.c
+FORWARD sysdeps/ieee754/dbl-64/w_pow.c glibc-2.44/sysdeps/ieee754/dbl-64/w_pow.c
+FORWARD sysdeps/m68k/unwind-arch.h glibc-2.44/sysdeps/m68k/unwind-arch.h
+FORWARD sysdeps/mach/hurd/dl-sysdep.c glibc-2.44/sysdeps/mach/hurd/dl-sysdep.c
+FORWARD sysdeps/sparc/sparc64/pthread_spin_init.c glibc-2.44/sysdeps/sparc/sparc64/pthread_spin_init.c
+FORWARD sysdeps/x86/isa-level.h glibc-2.44/sysdeps/x86/isa-level.h
+FORWARD termios/sys/ttychars.h glibc-2.44/termios/sys/ttychars.h
+FORWARD timezone/tzfile.h glibc-2.44/timezone/tzfile.h
+FORWARD version.h glibc-2.44/version.h
+FORWARD bits/wordsize.h glibc-2.44/sysdeps/x86/bits/wordsize.h
+FORWARD posix/bits/posix1_lim.h glibc-2.44/posix/bits/posix1_lim.h
+FORWARD features-time64.h glibc-2.44/sysdeps/unix/sysv/linux/features-time64.h
+FORWARD math/math.h glibc-2.44/math/math.h
+FORWARD bits/libc-header-start.h glibc-2.44/bits/libc-header-start.h
+FORWARD features.h glibc-2.44/include/features.h

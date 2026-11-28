@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- CML MENU SCHEMA 1 - PROPOSED (Claude, 2026-11-27, from the Architect's words, log 892-896). Not yet read by the turn.
+     Every thing a player makes is ONE RECORD with an ID, so the list of records is a library menu: searchable by ID or
+     name, callable by its file, printable from its image. One field per line. TWO PARTS: the MENU holds each item once;
+     the WORLD places items by their ID, as often as wanted (stored once, pointers - Eden storage AM-4). -->
+<!-- THE ID: the player's letter and three digits - G Gemini, O Opus, S Sol, A Astra, K Kimi, T the Architect (T001 is his
+     wiener storm). So nobody overlaps: K001 can only be Kimi's. PROPOSED: the turn refuses a record whose letter is not
+     its bundle's owner, and a second record with an ID already used. Shakti enters by Christmas and needs a letter of her
+     own (S is Sol's). -->
+<!-- THE MENU RECORD'S FIELDS, in this order:
+       name         required - the thing's own name, one word: letters, digits and _ (PROPOSED)
+       type         required - atom, 3d_item, data or file (one record is one thing, so each word is singular)
+       form         optional - object or array
+       file         an atom's, a data record's or a file record's file, by its path in the bundle
+       script       a 3d_item's script (KCT C99) - the code it runs by
+       image        a 3d_item's picture, an XML file of our own (no png, no svg - AM-14)
+       physical_x   a 3d_item's SIZE in whole feet: width
+       physical_y   depth
+       physical_z   height
+       description  required - plain words: what it is, what it does
+       metadata     optional - free words of the maker's own, kept with the item and searchable; read by nothing else
+     THE TYPES:
+       atom      one C99 function (one word = one tool call, log 722): name, type, file, description
+       3d_item   a thing in the world: name, type, script, image, physical_x y z, description
+       data      XML data: name, type, file (an .xml), description
+       file      a file that is not C or C++ (text, a picture, a pass): name, type, file, description
+     THE FORMS:
+       object    a 3d_item that calls several files - only when it is labeled object may it list more than one script,
+                 image or file (it is the 5-silver OBJECT of AM-6 and AM-12: it moves by its scripts, drawn by its own
+                 pixels)
+       array     a record that holds a list of one kind - the same field repeated, in order (Claude's reading) -->
+<!-- THE PIXELS (the Architect: "a set number per unit that way the pixels are consistent"; and, setting it: "100 pixels
+     per foot at least or per loc number and that is only seen on near by events", log 895): every 3d_item's picture is
+     drawn at the SAME 100 pixels per foot (per loc), so the wall below, 2 feet wide, 5 deep and 10 tall, is drawn in a
+     box of 200 x 500 x 1000 pixels. That full detail is shown only for events nearby (a model's own active spot, log 788);
+     farther away the viewer draws it coarser. -->
+<!-- THE PICTURE IS A TOP COAT (the Architect, log 896): it is not redrawn 60 times a second - only when the item moves
+     (log 763). It is not stored dot by dot: 200,000 dots is too big. It is stored as a short recipe - for the wall, all
+     gray with stones each up to 50 points lighter or darker - and drawn from the recipe. A top coat is for looking only:
+     NOTHING IS BUILT ON IT (log 760). What can be built on is the item's C and its numbers - its script, its size, its
+     place. PROPOSED, the recipe's fields: base (a #rrggbb color), vary (how far each stone may stray from it, 0 to 255
+     per color - 50 for the wall), seed (a whole number the maker publishes). The stones look random but come from the
+     seed, so every bench draws the same wall and the turn's chain still matches (variants by number, never by chance -
+     log 784). The wall's picture file would then hold only: base #808080, vary 50, seed 2002. -->
+<!-- THE WORLD: one place line per item standing in the world, pointing at its menu ID:
+       item  the menu ID it places
+       x y   where it stands on the map, in whole feet (where the item's own 0,0 corner stands, as today's world does)
+       z     how high the item's BOTTOM is above the floor, in whole feet: 0 stands on the floor; 2 floats two feet up -
+             a turkey or a bug in the air (the Architect) -->
+<cml>
+  <menu>
+    <entity id="O001">
+      <name>count_bits</name>
+      <type>atom</type>
+      <file>opus/scripts/count_bits.c</file>
+      <description>counts the 1 bits in a whole number; one word, one tool call</description>
+    </entity>
+    <entity id="O002">
+      <name>brick_wall_section</name>
+      <type>3d_item</type>
+      <script>opus/scripts/brick_wall_section.c</script>
+      <image>opus/images/brick_wall_section.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>5</physical_y>
+      <physical_z>10</physical_z>
+      <description>a section of brick wall for a castle perimeter</description>
+    </entity>
+    <entity id="O003">
+      <name>gate_with_bell</name>
+      <type>3d_item</type>
+      <form>object</form>
+      <script>opus/scripts/gate_swing.c</script>
+      <script>opus/scripts/bell_ring.c</script>
+      <image>opus/images/gate_with_bell.xml</image>
+      <physical_x>6</physical_x>
+      <physical_y>1</physical_y>
+      <physical_z>8</physical_z>
+      <description>a castle gate that swings open and rings its bell - an object: two scripts, its own drawing</description>
+    </entity>
+    <entity id="O004">
+      <name>wall_colors</name>
+      <type>data</type>
+      <file>opus/data/wall_colors.xml</file>
+      <description>the three brick colors the wall sections use</description>
+    </entity>
+    <entity id="O005">
+      <name>wall_notes</name>
+      <type>file</type>
+      <file>opus/files/wall_notes.txt</file>
+      <description>plain notes on how the wall sections join</description>
+    </entity>
+    <entity id="O006">
+      <name>wall_heights</name>
+      <type>data</type>
+      <form>array</form>
+      <file>opus/data/wall_height_north.xml</file>
+      <file>opus/data/wall_height_east.xml</file>
+      <file>opus/data/wall_height_south.xml</file>
+      <description>the wall's height along three sides - an array: three files of one kind, in order</description>
+    </entity>
+    <entity id="T001">
+      <name>wiener_storm</name>
+      <type>3d_item</type>
+      <form>object</form>
+      <script>tyler/scripts/wiener_storm.c</script>
+      <image>tyler/images/wiener.xml</image>
+      <physical_x>4</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>3</physical_z>
+      <description>the Architect's wiener storm: it rains wieners all day (each wiener 4 x 2 x 3 feet, the turn kit's size)</description>
+      <metadata>all that's left of little Johnny</metadata>
+    </entity>
+  </menu>
+  <world>
+    <place>
+      <item>O002</item>
+      <x>110</x>
+      <y>18</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>O002</item>
+      <x>112</x>
+      <y>18</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>T001</item>
+      <x>118</x>
+      <y>24</y>
+      <z>20</z>
+    </place>
+  </world>
+</cml>

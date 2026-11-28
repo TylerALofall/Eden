@@ -1,0 +1,101 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the translations, forward and backward: does each shipped binary catalog hold exactly its source, and does each translation keep the English printf codes
+Written 2026-11-19 17:16 UTC by a Claude session in the cutter's seat, on
+the Architect's words (chat): My dude ! You're right it won't be in
+English | Check forward and backwards. Read-only discovery (A-38 eyes):
+nothing in the compiler or any accepted list changes; GNU text stays in
+quarantine, hits are named by file and message, never copied whole.
+
+WHY HERE
+  The non-English text GNU turns into behavior is the translation
+  catalog: at run time gettext swaps a message for its translation, and
+  many messages are printf formats. A translation that adds %n or turns
+  %d into %s is a known attack class. coreutils also ships each catalog
+  twice: the source (.po, text) and the compiled binary (.gmo) beside
+  it - a binary next to its source, the xz pattern.
+
+SCOPE
+  coreutils 9.12 po/: 46 .po, 46 .gmo. glibc 2.44 po/: 40 .po, no
+  compiled catalog shipped (glibc builds its own).
+
+THE CHECKS
+  FORWARD   every entry of a .po that a compiler of catalogs must include
+            (not fuzzy, not obsolete, translation not empty) is in the
+            .gmo, with identical original and identical translation.
+  BACKWARD  every entry in the .gmo is in the .po as such an entry, with
+            identical text - nothing extra rides in the binary.
+  FORMAT    for every such entry marked c-format: the printf codes of the
+            translation match the English (forward: each English code is
+            in the translation; backward: each translation code is in the
+            English) - same argument, same kind (%d, %s, %lu, %n ...).
+  TWO LIMBS (A-39): the cutter's own reader (awk over od's byte dump of
+  the .gmo, written from the published .mo format and proven first on a
+  catalog built by hand, byte by byte) and GNU gettext 0.21 (msgunfmt,
+  msgfmt -c) as the outside oracle. They must agree.
+
+PREDICTIONS (written before any catalog is read)
+  The Architect: it won't be in English - if anything is hidden, it is
+  in the non-English side.
+  The cutter:
+    T1 FORWARD holds for 46 of 46 coreutils catalogs.
+    T2 BACKWARD holds for 46 of 46.
+    T3 FORMAT: 0 mismatches in coreutils' compiled entries (gettext's
+       build normally runs msgfmt with -c, which refuses a mismatch).
+    T4 FORMAT: fewer than 5 mismatches across glibc's 40 .po.
+    T5 the cutter's reader and gettext agree on every catalog.
+
+WHAT THIS CANNOT SHOW
+  A matching catalog can still carry a translation that is wrong in
+  meaning; only a reader of that language sees that. This checks bytes
+  and printf codes, not meaning.
+
+RESULTS, FORWARD AND BACKWARD (written 2026-11-19 17:25 UTC; run after the PREDICT log line)
+  46 pairs, both limbs (kct/TRANSLATIONS_PAIRS.txt); GNU tools wrote 0
+  bytes of errors.
+  FORWARD: every entry each .po requires is in its .gmo with identical
+  original and translation - except one line in each header: the
+  POT-Creation-Date line, which msgfmt leaves out of a compiled catalog
+  by design (46 of 46 headers equal once it is removed).
+  BACKWARD: 35 catalogs hold nothing else. 11 (ar fr hr ko nl pt ro sr
+  uk zh_CN zh_TW - the 11 of format revision 0.1) hold extra entries,
+  every one a pre-spelled copy of a system-dependent message: each
+  <PRIdMAX> message also written with %ld and with %lld (14 messages, 28
+  entries, in all 11 - the rule written before zh_TW was read); zh_TW
+  also holds 5 single copies spelled %llu, for its 5 messages whose
+  English says %ju and whose translation alone uses <PRIuMAX> (seen in
+  the file, not predicted). No other extra entry in any catalog.
+  GNU LIMB: msgunfmt of gettext 0.21's fresh compile equals msgunfmt of
+  the shipped .gmo for 35; for the 11 the shipped catalog differs only
+  by added entries (0 lines removed or changed). gettext 0.21 writes no
+  pre-spelled copies (probe_pri), so the shipped catalogs came from a
+  msgfmt that does; which one is not recorded in the tarball (coreutils
+  declares only a minimum gettext macro version, 0.19).
+  The two limbs agree on all 46 once the header line is accounted for.
+  ANSWER, this part: the shipped binary catalogs carry nothing their
+  sources do not explain.
+  PREDICTIONS as written: T1, T2 and T5 missed - the header line, the
+  pre-spelled copies, and the cutter's limb not knowing msgfmt drops
+  that line. T3 and T4 (printf codes) get their own record.
+  Flaws caught before use: flags leaking to the next entry (po reader);
+  terminating zero bytes kept in system-dependent strings (mo reader).
+  Caught during: the cutter's copy generator over-reached on zh_TW;
+  corrected from the file. Oracle flaw: msgunfmt drops undecodable
+  bytes and exits 0 when a catalog declares no charset.
+
+CHECKS (kct/TRANSLATIONS_CHECKS.sh; each value computed, then compared)
+  PASS C1 record header unchanged since its PREDICT log line (cmp exit) [0]
+  PASS C2 mo reader on the hand-built catalog: hello -> h\303\263la [hello	h\303\263la]
+  PASS C3 probe.po vs its msgfmt catalog: entries / forward / backward [7/0/0]
+  PASS C4 probe_pri.po (system-dependent) vs its catalog: forward / backward [0/0]
+  PASS C5 catalog pairs run / GNU msgfmt exit 0 on all [46/46]
+  PASS C6 GNU tools stderr bytes over all runs [0]
+  PASS C7 headers equal once the POT-Creation-Date line is removed [46]
+  PASS C8 FORWARD misses other than the header, all 46 [0]
+  PASS C9 BACKWARD extras other than the header, the 35 other catalogs [0]
+  PASS C10 BACKWARD extras in the 11 == the pre-spelled copies of their PRI messages, exactly [11]
+  PASS C11 GNU limb: 35 match / 11 differ / lines removed or changed in the 11 [35/11/0]
+  PASS C12 limbs agree once the header is normalized [46]
+  FAIL C13 PREDICTION T1 as written: FORWARD holds for 46 of 46 (catalogs with no forward miss, header included) [got 0, want 46]
+  FAIL C14 PREDICTION T2 as written: BACKWARD holds for 46 of 46 (catalogs with no backward extra, header included) [got 0, want 46]
+  FAIL C15 PREDICTION T5 as written: the two limbs agree on every catalog (raw verdicts) [got 11, want 46]
+  NOT RUN YET: T3 and T4 (printf codes); this VERDICT covers forward and backward only
+VERDICT checks=15 failed=3

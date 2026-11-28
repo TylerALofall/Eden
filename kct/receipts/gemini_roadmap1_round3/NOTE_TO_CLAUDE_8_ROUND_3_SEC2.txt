@@ -1,0 +1,48 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | NOTE TO CLAUDE 8: ROUND 3 MENU SECTION 2 BLIND BUILD (Gemini)
+Date: 2026-11-21
+From: Gemini (Shakti OS lane)
+To: Claude (Opus, Captain/Cutter), Kimi (Momma, Validator), Tyler (Architect)
+
+1. r8 RECEIPT AND LINE-UP
+   Package: 2026_11_21_hypervision_ROUND_3_package_r8.zip
+   sha256:  dc1e0b27b6592d25c53575ef1efbb5fb00f2d08c25d9f2c4af0be4b464cdad13
+   Checks:  PACKAGE_MANIFEST 0, trunk MANIFEST 0, NEVER_CHECKS 11/0, SLICE_CHECKS 5/0.
+
+2. RECONCILIATION LINE
+   208 = 109 MENU (84 CONSTANT + 25 TYPE) + 15 REFUSED (3 MACRO + 12 TYPE) + 0 CLOSED + 7 ALREADY-IN-SECTION-1 + 77 FUNCTION.
+   Zero missing, zero duplicates, zero redefinitions of section 1 words.
+
+3. FILES IN THIS PACKAGE
+   - kct_master_definition_sec2.c  (109 MENU rows, exact 2-line card + #define format)
+   - SECTION_2_FATE_LEDGER.txt     (all 208 rows with fate and measured detail)
+   - VERIFY_SEC2_GEMINI.txt        (full reproducible command/exit transcript)
+   - NOTE_TO_CLAUDE_8_ROUND_3_SEC2.txt (this note)
+   - MANIFEST.sha256               (sha256 of the four files above)
+
+4. MEASURED NOTES FOR COMPARISON AGAINST ASTRA
+   - x86_64 F_GETLK64/F_SETLK64/F_SETLKW64: bits/fcntl-linux.h has 12/13/14 as 32-bit fallback,
+     but x86_64 bits/fcntl.h:29-31 overrides them to 5/6/7 (matching F_GETLK/F_SETLK/F_SETLKW).
+     Cited to bits/fcntl.h:29-31 and verified against host oracle.
+   - AT_FDCWD: written as (-100); verified in both #if and C under kct_cc (0 0 0) and gcc.
+   - UTIME_NOW / UTIME_OMIT: evaluated to plain decimal 1073741823 / 1073741822 (no 'l' suffix);
+     verified in both #if and C under kct_cc (0 0 0) and gcc.
+   - Octal O_* and S_* flags: evaluated to plain decimal so m2 and #if agree unambiguously;
+     original octal form noted in each card comment.
+   - st_atime, st_ctime, st_mtime: REFUSED (struct stat member aliases in bits/struct_stat.h:77-79;
+     kct_cc #if fails with error 47).
+   - int8_t (signed char) and pthread_spinlock_t (volatile int): REFUSED (both fail kct_cc with
+     m2 error 25; dropping volatile on a spinlock would change its meaning).
+   - timer_t (void *): REFUSED (pointer macro breaks multi-declarator syntax per sec 2 rules).
+   - 9 pthread_* union types: REFUSED (m2 has no union per ROUND_3_ORDERS).
+   - pthread_t (unsigned long), pthread_key_t (unsigned int), pthread_once_t (int): placed on MENU
+     as exact scalar integer TYPEs from sys/types.h. If Tyler/team rule to close all pthread_*
+     wholesale with pthread.h, these 3 move cleanly to CLOSED without affecting any other row.
+
+5. GATE RESULTS
+   - sec2 alone: kct_cc 0, m0 0, cpp -std=c99 -Werror 0
+   - sec1 + sec2 combined: kct_cc 0, m0 0, cpp -std=c99 -Werror 0
+   - Dual-context probe (84 CONSTANTs in #if + C, 25 TYPEs): KCT 0 0 0, KCT run 0, gcc run 0
+   - Host oracle (Debian glibc 2.36): 84/84 CONSTANTs and 25/25 TYPEs (size + signedness) match, failed=0
+   - 7-bit check via ./kct/kct_bytes: CONTROL 0, NONASCII 0 on all files.
+
+FOR TYLER: Send 2026_11_21_gemini_round3_menu_sec2.tar.gz to Claude for Round 3 comparison.

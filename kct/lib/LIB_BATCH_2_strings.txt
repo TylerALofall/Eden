@@ -1,0 +1,120 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | library batch 2, the string family: kct_strlen, kct_strcmp, kct_strchr, kct_strncmp - spec and predictions, written and logged before any code
+Written 2026-11-19 20:51 UTC by a Claude session in the cutter's seat, under the
+Architect's delegation and kct/KCT_LIB_PLAN.txt ADDENDUM 3 (next blocks
+by demand: strlen 49, strcmp 26, strchr 12, strncmp 11 files of 11440 -
+a text count, not call edges).
+
+WHAT THESE ARE
+  Four blocks of our own library, written by us in the A-21 subset, one
+  function per file (kct/lib/<name>.c, each with a .c.txt twin). No
+  include, no # line, no call to anything outside the file, no syscall.
+  The pattern of batch 1 (kct/lib/LIB_BATCH_1_memory.txt), unchanged.
+
+THE FORMS m2 TAKES, probed before writing (scratch, run here)
+  A char local truncates (321 stored, 65 read back: exit 65); a pointer
+  difference through unsigned long casts (exit 5); a char pointer
+  function returning 0, compared with 0 (exit 9). kct_strchr still
+  masks c with & 255 into an unsigned long rather than lean on char
+  truncation. No block compares pointers (the m2 constraint of batch 1).
+
+THE SPEC (char is unsigned, A-21; a string ends at its first 0 byte)
+  unsigned long kct_strlen(char *s)
+    The number of bytes before the first 0.
+  int kct_strcmp(char *a, char *b)
+    Compares byte by byte from index 0 until the bytes differ or both
+    are 0. Returns 0 if the strings are equal; otherwise a[i] - b[i] at
+    the first difference (a value from -255 to 255; a terminator counts
+    as the byte 0). Never reads past the first 0 of either string.
+  char *kct_strchr(char *s, int c)
+    The address of the first byte of s equal to (c & 255), searching
+    the terminator too - so c == 0 finds the terminator. 0 if absent.
+  int kct_strncmp(char *a, char *b, unsigned long n)
+    kct_strcmp limited to the first n bytes; 0 when n == 0.
+
+HOW IT IS JUDGED (the oracle is the CPU, by the standard's own identities)
+  1. Test driver kct/lib/tests/str_driver.c (A-21 subset, test
+     equipment); one line per case.
+  2. Built three ways: (a) m2 | m0 | hex2-gen2 from our four files + the
+     driver; (b) gcc + shim from the same files; (c) gcc + shim from
+     kct/lib/tests/str_reference.c (test equipment, A-22), which uses
+     only the CPU's string instructions:
+       strlen     repne scasb for 0 (rcx from -1)
+       strcmp     repe cmpsb over min(len a, len b) + 1 bytes - the
+                  shorter string's terminator is inside the range, so
+                  this equals strcmp by definition
+       strncmp    the same over min(n, min(len a, len b) + 1) bytes
+       strchr     repne scasb for (c & 255) over len + 1 bytes
+                  (terminator included)
+  3. The three outputs compared byte for byte.
+  The cases (44392 lines):
+     strlen   768: start offset 0-15 x terminator 0-47 bytes after it,
+              in an 80-byte buffer of non-zero bytes 1-255
+     strcmp   9051: lengths 0-20 x 0-20; for each pair the plain case
+              and, at each position before the shorter end, the second
+              string's byte cycled +1, -1, +128 within 1-255; the bytes
+              after each terminator differ between the two buffers, so
+              a block that reads past a terminator shows; both orders
+              printed on each line
+     strncmp  31785: lengths 0-12 x 0-12, the same variations, x n 0-14
+     strchr   2788: start offset 0-3 x length 0-40 x 17 values of c (the
+              13 bytes the text uses - 10 ASCII, 3 above 127 - plus 0,
+              one byte never used, -1, and 256 + 0x61); printed as the
+              found index or -1
+
+PREDICTIONS (written before any code; this file is hashed into the log
+first)
+  S1 Each of the four files passes the gate alone with the harness line:
+     m2 0, m0 0, hex2 0.
+  S2 The m2 build, the gcc build and the CPU reference print the same
+     bytes: cmp 0 and cmp 0, 44392 lines, all three runs exit 0.
+  S3 kct_bytes finds nothing in the four files; no # line.
+  S4 The four files call nothing (1 call_rel32 line each with the
+     harness: the prelude's call to main).
+  S5 No syscall of their own (only the prelude's six sites); the driver
+     build reaches write and exit only.
+  S6 Every frame in the four files under 4096 bytes; no signed set
+     instruction (setl, setle, setg, setge) in any of the four files'
+     output - nothing in them compares signed.
+  S7 Negative controls (scratch only, never in the library): a strlen
+     that counts one too many, a strcmp that reads past the terminator,
+     a strchr that misses the terminator for c == 0, and a strncmp that
+     ignores n - each differs from the CPU reference (cmp exit 1).
+  S8 The table kct/lib/KCT_TABLE.txt grows to 8 lines; the compiler
+     check of batch 1 (each file defines its name; a missing name stops
+     at hex2, exit 7) covers all 8.
+     Batch 1's checks B19 and B20 were written for a table of exactly 4
+     lines (they want 4/4/4/4 and 4); with 8 lines they would fail
+     falsely. They get amended to select batch 1's four names - a
+     CORRECTION logged with the change - and must still pass 21/0.
+
+RESULTS (2026-11-19 20:54 UTC; the 88 lines above are as logged before any code)
+  S1 PASS  each block alone with the harness line: m2 0, m0 0, hex2 0
+           (4 of 4).
+  S2 PASS  the m2 build, the gcc build and the CPU reference: run exits
+           0/0/0; 44392 lines each (L 768, C 9051, N 31785, H 2788);
+           cmp 0 and cmp 0. Output sha256 a1179741...42e9; the m2 driver
+           build sha256 8f0fad63...884f. Coverage: strchr found 1906, not
+           found 718, searched for 0 164; strcmp non-zero 9030 of 9051.
+  S3 PASS  kct_bytes: every COUNT 0 in all four blocks; no # line.
+  S4 PASS  each block's output with the harness: 1 call_rel32 line.
+  S5 PASS  each block: only the prelude's six sites; the driver build
+           calls read 0, open 0, close 0, write 1, exit 1.
+  S6 PASS  largest frames: strlen 8, strcmp 8, strchr 16, strncmp 8; no
+           signed set instruction in any of the four.
+  S7 PASS  four broken blocks (scratch only, never in the library or this
+           package), each with the driver against the CPU, cmp exit 1:
+           strlen one too many - 768 lines differ; strcmp reading past
+           the end - 21 (exactly the 21 equal-string cases); strchr
+           missing the terminator - 164 (exactly the searches for 0);
+           strncmp ignoring n - 7826.
+  S8 PASS  kct/lib/KCT_TABLE.txt has 8 lines; each named file defines its
+           name (8 of 8 build 0/0/0); a missing name stops at hex2 (exit
+           7). Batch 1's B19 and B20 now select batch 1's four lines (one
+           line changed, CORRECTION logged); kct/lib/BATCH1_CHECKS.sh
+           gives 21/0 again; its old version gives 21/2 on the 8-line
+           table (B19 got 8/8/8/8, B20 got 8), as predicted.
+  Also measured: m2 builds a call with more arguments than the
+  definition (m2 0, m0 0, hex2 0) - the table check's one-line call with
+  three zeros is a build-only check; it is never run.
+  Checks: kct/lib/BATCH2_CHECKS.sh (portable: cd hypervision && bash
+  kct/lib/BATCH2_CHECKS.sh) - VERDICT checks=19 failed=0.

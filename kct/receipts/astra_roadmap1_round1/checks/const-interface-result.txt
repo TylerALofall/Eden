@@ -1,0 +1,20 @@
+astra/checks/const-interface-control.c: In function 'verify_calls':
+astra/checks/const-interface-control.c:6:21: error: passing argument 2 of 'kct_strcpy' discards 'const' qualifier from pointer target type [-Werror=discarded-qualifiers]
+    6 |     kct_strcpy(dst, hay);
+      |                     ^~~
+astra/checks/const-interface-control.c:2:35: note: expected 'char *' but argument is of type 'const char *'
+    2 | char *kct_strcpy(char *dst, char *src);
+      |                             ~~~~~~^~~
+astra/checks/const-interface-control.c:7:16: error: passing argument 1 of 'kct_strstr' discards 'const' qualifier from pointer target type [-Werror=discarded-qualifiers]
+    7 |     kct_strstr(hay, needle);
+      |                ^~~
+astra/checks/const-interface-control.c:3:24: note: expected 'char *' but argument is of type 'const char *'
+    3 | char *kct_strstr(char *hay, char *ndl);
+      |                  ~~~~~~^~~
+astra/checks/const-interface-control.c:7:21: error: passing argument 2 of 'kct_strstr' discards 'const' qualifier from pointer target type [-Werror=discarded-qualifiers]
+    7 |     kct_strstr(hay, needle);
+      |                     ^~~~~~
+astra/checks/const-interface-control.c:3:35: note: expected 'char *' but argument is of type 'const char *'
+    3 | char *kct_strstr(char *hay, char *ndl);
+      |                             ~~~~~~^~~
+cc1: some warnings being treated as errors

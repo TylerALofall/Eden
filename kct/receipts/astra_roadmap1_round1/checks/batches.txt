@@ -1,0 +1,9 @@
+mem KCT / GCC / packaged reference identical; lines and SHA-256:
+56553 work/mem.kct
+fe5c238a498bd7c7f7c6f64f895dd5eef6361fbed2fdab703c1683713820e219  work/mem.kct
+str KCT / GCC / packaged reference identical; lines and SHA-256:
+44392 work/str.kct
+a117974114c03bd0ff2c67b19216dec9c3c22bb943ef9d7a0b8fdbbe90a442e9  work/str.kct
+ctype KCT / GCC / packaged reference identical; lines and SHA-256:
+257 work/ctype.kct
+eef53d37a4887e46f99733cfa2b771124c99714815db2b4cbd70f10390ea72a6  work/ctype.kct

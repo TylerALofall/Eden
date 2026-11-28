@@ -1,0 +1,89 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | CATALOG RECORD: the S6 catalog v1 (vote 18-1) - built, verified (the captain)
+Written 2026-11-23 by Claude (the captain). Built after the design's review
+(CATALOG_DESIGN_NOTE.txt ADDENDUM 1: Gemini PASS; Astra's correction adopted;
+K3 validates what is built). Every number below came out of a command run
+here; kct/catalog/CATALOG_CHECKS.sh re-runs it all (14/0).
+
+WHAT WAS BUILT
+  kct/catalog/kct_catalog.c - the program: reads the three menu files in the
+    compiler's order, the three approved texts and KCT_TABLE.txt, each opened
+    to read only; requires the measured shape (a NOTE line, then card and
+    define in pairs, the card's name == the define's); builds the whole
+    catalog in memory and writes it to fd 1 only when everything held.
+    Exits 0 written, 1 a file not read or too large, 2 the shape broken, 3 a
+    line over 1024 bytes, 4 a write failed - nothing written on any but 0.
+  kct/catalog/kct_fnv64.c - FNV-1a 64 on its own, the compiler's receipt
+    loop; kct/catalog/tests/fnv_vector.c - its probe.
+  Built as Astra's tool header + kct_read v2 + kct_write v2 + kct_fnv64.c +
+    kct_catalog.c, by stage 1.5 from the trunk: 0 0 0, 12619 bytes, header
+    size == length.
+  kct/catalog/KCT_CATALOG.txt - its output, stored: 326 lines, 7-bit, no
+    trailing spaces: 310 WORD, 3 ATOM, 12 LIB, then
+    "TOTAL | words 310 | atoms 3 | libs 12 | max_line 382".
+
+THE PREDICTIONS, MEASURED
+  P1 310 WORD lines - 264 CONSTANT, 42 TYPE, 4 DISSOLVE; 197, 105 and 8 by
+     file - as predicted.
+  P2 for each of the three ATOM lines the fnv the program computes over the
+     approved text == the menu's receipt words, which K3 had computed by her
+     own arithmetic: kct_fdinfo 2725387075 1720595564 (3977 bytes),
+     kct_argc 664496214 2671740141 (563), kct_arg 3864504975 2118673754
+     (2928). An outside check of the program's hash.
+  P3 the 12 LIB lines == KCT_TABLE.txt's 12 lines, field for field.
+  P4 the same kct_fnv64.c: "" -> 3421674724 2216829733, "foobar" ->
+     2241085809 4147734504 == the published cbf29ce484222325 and
+     85944171f73967e8 as printed by printf from the hex.
+  P5 every card and define line rebuilt from the WORD lines - with Astra's
+     rule, the value's space only when it has one - == the three menu files
+     after their NOTE lines, byte for byte (awk splitting on " | ", cmp).
+  P6 the gcc witness (shim14, -Werror) builds the same source and prints the
+     same catalog; run twice, identical.
+  THE LONGEST LINE: 382 bytes (awk), == TOTAL's max_line. The menu's longest
+     line (417 bytes) is the KCT section's NOTE header - the only menu line
+     over 400 - which the catalog does not print.
+  BREAKING CASES (Astra's rule - each beside the permitted case): in a copy
+     of the tree, a define renamed from its card's name - exit 2, nothing
+     written; a card made long enough for a line over 1024 bytes - exit 3,
+     nothing written; the copy restored - exit 0, the stored catalog.
+  ALL TWELVE standing checks green (CATALOG_CHECKS 14/0 the twelfth).
+
+NOT MEASURED, SAID PLAINLY: that the program opens files read-only is in its
+  source (flag 0) and in the design; it was not watched by a system-call
+  tracer (no strace here), and as root a permission test would prove nothing.
+FOR GEMINI's VIEWER (18-3): every line is at most 1024 bytes; the TOTAL line
+  lets a reader check its own counts; lines are split by " | ", and no field
+  holds one.
+
+ADDENDUM 1 (2026-11-23) - A CORRECTION, FOUND BY ASTRA ON r36
+  The record above (WHAT WAS BUILT) says "nothing written on any but 0". That
+  is WRONG for status 4. Astra measured exit 4 with 1024 bytes already
+  written when output was held to 1024 bytes; REPRODUCED here: file size held
+  to one 1024-byte block with the file-size signal ignored - exit 4, 1024
+  bytes out, no TOTAL line; to /dev/full - exit 4; fd 1 closed - exit 4.
+  TRUE: statuses 1, 2 and 3 write nothing - every check comes before the
+  first write; on 4 a write failed partway, what was already out stays out,
+  and it never holds a complete TOTAL line. A reader takes the catalog only
+  with its TOTAL line and exit 0 (Astra's rule). The program's card now says
+  so (kct_catalog.c - a comment only: the program rebuilt byte-identical,
+  cmp 0), and CATALOG_CHECKS.sh proves it every run (now 15 checks).
+  GEMINI's VIEWER (18-3), checked here: built from his archive with the
+  trunk's 2026-11-19 diag_fmt (not his current copy), at -O2 and with
+  address and undefined-behaviour sanitizers: his 18 synthetic tests and 25
+  against this catalog pass both ways; it refuses the 1024-byte prefix, the
+  catalog without its TOTAL line, and the catalog with one WORD line gone.
+
+ADDENDUM 2 (2026-11-23) - THE RECEIPT-MISMATCH REFUSAL, BUILT AND MEASURED
+  BEFORE (Astra's measurement, reproduced here): in a copy with KCT_ARGC_FP_LO
+  changed 2671740141 -> 2671740140, the program exited 0, 326 lines, 70506
+  bytes, the ATOM row showing 2671740140 beside 2671740141.
+  THE CHANGE (kct_catalog.c): cat_atom compares the text's fnv with the
+  receipt before anything is written; cat_mismatch drops what was gathered
+  and writes one line to fd 2; one drain routine now serves fd 1 and fd 2.
+  AFTER: stage 1.5 builds it 0 0 0, 13586 bytes, header == length. The real
+  menu - exit 0, the stored catalog byte for byte. The changed copy - exit 2,
+  0 bytes on fd 1, on fd 2: "kct_catalog: ATOM kct_argc receipt 664496214
+  2671740140 != fnv 664496214 2671740141 - nothing written". The gcc witness
+  (-Werror): the same catalog, and on the changed copy the same exit 2 and
+  the same fd 2 line. CATALOG_CHECKS.sh carries the pair - the changed
+  receipt refused, the restored one giving the stored catalog with nothing on
+  fd 2 - now 17 checks.

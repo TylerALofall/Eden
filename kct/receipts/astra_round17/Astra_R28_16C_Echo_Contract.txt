@@ -1,0 +1,117 @@
+SHAKTI KCT / ROUND 17 / ASTRA / TASK 16-C
+kct_echo v1: contract for the builder and the independent GNU 9.4 judge
+
+Base r28: 4584731b2e654cf72b76985985d890ce71ff8d167dbd3421ef04bd4adb9821f4
+Status: acceptance specification frozen before tool implementation.
+Target: r28 Linux x86-64, 4 KiB pages. Reference: external GNU coreutils
+9.4 echo, LC_ALL=C, POSIXLY_CORRECT absent, default escapes off. Supply
+argv bytes directly. Shell builtins, shell quoting and terminal rendering
+are outside the oracle. Compare exact stdout and process status.
+
+SCOPE
+Include all three short options: -n controls the final LF; -e and -E set
+opposite values of one escape flag. Supporting the three together lets
+the judge distinguish option order, repeated options and grouped options.
+The two sole-argument GNU informational requests, --help and --version,
+are outside v1 and its parity claim. In other argument lists those strings
+are ordinary operands. Translated diagnostics and stderr wording are
+outside the byte comparison. The program takes no input from stdin.
+
+ARGUMENTS
+Use kct_argc, kct_arg and the v2 bounded kct_write. No direct kernel calls.
+Skip slot zero. Treat each subsequent slot as one byte string, including
+empty slots. Keep caller-owned fixed storage. One 131072-byte argument
+buffer fits a 131071-byte payload plus its terminator on the target. Count
+the payload by the atom's returned length. A zero read from kct_arg means
+a present empty operand. Any negative argument result ends with status 1.
+Use the same named capacity for the buffer declaration and its handle.
+
+OPTIONS
+Start with final LF on and escapes off. From the first user argument,
+consume each leading token that begins with '-' and has one or more
+following bytes ALL drawn from n, e, E. Validate the entire token before
+applying any letter. Process accepted letters left to right. n suppresses
+the final LF for the rest of the invocation; e enables escapes; E disables
+them. An empty token, bare '-', '--', or any invalid token ends option
+scanning. That token and everything after it are operands. '--' is data.
+
+OUTPUT
+Insert one ASCII space before each operand after the first, even when
+an adjacent operand is empty. With escapes off, emit payload bytes as
+received. With escapes on, decode within each separate operand:
+  \\ = 5c   \a = 07   \b = 08   \e = 1b   \f = 0c
+  \n = 0a   \r = 0d   \t = 09   \v = 0b
+  \c ends all output immediately, including the final LF. Bytes already
+  due, including a separator preceding this operand, must reach fd 1.
+  \0 consumes zero to three FOLLOWING octal digits; emit the low eight
+  bits. No digit means output byte 00. \x consumes one or two hex digits,
+  case-insensitive. With no hex digit, emit backslash and x literally.
+  Other escapes preserve both bytes. A trailing backslash stays literal.
+Append one LF unless suppressed by n or c. Decoded NUL is ordinary output
+and does not terminate it. With no operands the default output is one LF.
+
+WRITES AND STATUS
+Send output to fd 1 with bounded lengths. Drain positive short writes,
+retry raw EINTR (-4), and return 1 for a permanent error or zero progress
+on a nonempty write. Finish draining buffered output even on the \c path.
+No bytes due means success without writing. Normal completion returns 0.
+No requirement for a particular chunk size. Test pipes with a live reader;
+signal policies and output races are outside this first judgement.
+
+LITERAL JUDGE TABLE
+Each row gives ID, comma-separated hex operands AFTER argv[0], then stdout
+hex. '-' alone represents no arguments. '~' represents an empty argument
+or empty stdout in its own column. Expected status is 0 for every row
+on a writable fd. All backslashes in operands are actual byte 5c.
+
+01  -  0a
+02  ~  0a
+03  ~,~  200a
+04  41,~,42  412020420a
+05  74776f20776f726473  74776f20776f7264730a
+06  2d6e  ~
+07  2d6e6e,61  61
+08  2d6e6545,5c74  5c74
+09  2d456e,2d65,5c74  09
+10  2d656e51,5c6e  2d656e51205c6e0a
+11  2d6e,2d51,2d65  2d51202d65
+12  2d2d,2d6e  2d2d202d6e0a
+13  2d,2d6e  2d202d6e0a
+14  78,2d6e  78202d6e0a
+15  2d2d68656c70,78  2d2d68656c7020780a
+16  78,2d2d76657273696f6e  78202d2d76657273696f6e0a
+17  2d65,5c5c5c615c625c655c665c6e5c725c745c76  5c07081b0c0a0d090b0a
+18  2d65,5c305a5c303737375c303130315c3038  005aff4100380a
+19  2d65,5c78465c783431345c7867  0f41345c78670a
+20  2d65,5c715c455c  5c715c455c0a
+21  2d65,415c6342,5a  41
+22  2d65,58,5c63,59  5820
+23  2d65,5c63  ~
+24  2d65,5c,6e  5c206e0a
+25  2d45,5c30  5c300a
+26  2d65,2d45,2d65,5c78303058  00580a
+27  2d65,c3a9  c3a90a
+28  2d6e,~,78,~  207820
+29  2d65,5c7841665c3030303031  af00310a
+30  80ff  80ff0a
+
+ADDITIONAL JUDGE RUNS
+1. Use both file capture and a drained pipe. Run the full table on each
+   build, twice. Compare bytes and statuses against the literal table and
+   the captain's external 9.4 binary. Record the version and per-row results.
+2. Repeat with /dev/full and fd 1 closed. A case with nonempty expected
+   stdout must fail with status 1. Cases 06 and 23 produce zero bytes and
+   should succeed. Close fd 0 on a normal capture and compare with it open.
+3. Pass single arguments of 4095, 4096, 4097 and 131071 ASCII 'A' bytes.
+   Expect that many 'A' bytes followed by LF. With '-ne' and an operand
+   ending in backslash-c at the last two payload positions, expect just
+   the prefix. Invoke the actual binaries so a shell never expands data.
+4. Negative control: change row 26's expected first byte from 00 to 01.
+   Length and exit remain equal. The byte comparator must flag that row.
+5. Build the same tool source with KCT 1.5 and the freestanding gcc witness.
+   Check KCT's argc and arg canonical texts against the installed menu.
+   Report local version-labelled observations separately from 9.4 results.
+
+Source consulted: Ubuntu Noble echo(1), coreutils 9.4-3ubuntu6.3.
+The literal table is the pre-build prediction. A discrepancy on the 9.4
+bench is a finding to publish before changing a prediction or the tool.

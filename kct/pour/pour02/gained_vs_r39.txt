@@ -1,0 +1,23 @@
+path pass_in_C kcc m0 includes label executable (map D for include/features-time64.h; map C for the rest)
+include/bits/posix1_lim.h 1 kcc=0 m0=0 includes=3 molecule no_hex2=7
+posix/bits/posix1_lim.h 0 kcc=0 m0=0 includes=2 molecule no_hex2=7
+rt/aio_read64.c 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+rt/aio_write64.c 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+rt/lio_listio64.c 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/generic/gmp-mparam.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/mach/hurd/bits/timesize.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/nptl/bits/pthreadtypes-arch.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/nptl/pthread-offsets.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/powerpc/nptl/pthread-offsets.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/sparc/nptl/pthread-offsets.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/unix/sysv/linux/features-time64.h 0 kcc=0 m0=0 includes=3 molecule no_hex2=7
+sysdeps/unix/sysv/linux/hppa/bits/timesize.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/unix/sysv/linux/kernel-features.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/unix/sysv/linux/mips/bits/timesize.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/unix/sysv/linux/powerpc/bits/timesize.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/unix/sysv/linux/sparc/bits/timesize.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/unix/sysv/linux/sparc/sparc32/bits/long-double.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/unix/sysv/linux/sparc/sparc64/bits/long-double.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/unix/sysv/linux/x86/bits/timesize.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+sysdeps/x86/nptl/bits/pthreadtypes-arch.h 0 kcc=0 m0=0 includes=1 molecule no_hex2=7
+include/features-time64.h D0 kcc=0 m0=0 includes=4 molecule no_hex2=7

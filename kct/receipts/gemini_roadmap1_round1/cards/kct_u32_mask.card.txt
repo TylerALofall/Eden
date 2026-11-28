@@ -1,0 +1,11 @@
+/*
+ATOM        kct_u32_mask
+WORD        INTERNAL
+MEANING     Masks 64-bit unsigned long to its low 32 bits without a 64-bit literal; NOT a C99 standard library function
+INPUTS      x: unsigned long - 64-bit unsigned integer
+OUTPUT      unsigned long - x & 0xFFFFFFFFUL
+ERRORS      none
+SYSCALLS    none
+DETERMINISM pure - output depends only on x
+ORACLE      (x & 0xFFFFFFFFUL) under gcc -std=c99
+*/

@@ -1,0 +1,11 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | Reconciliation for Gemini ROADMAP 1 Delivery
+# Equation: words_asked + words_added = MENU_rows + REFUSED + CLOSED
+words_asked (from kct_master_defs.h) = 41 (accounted: 41/41, missing: 0)
+words_added (Section 1 expansion)    = 172
+LEFT_SIDE  (asked + added)           = 213
+MENU_rows  (kct_master_definition_sec1.c) = 190
+REFUSED    (REFUSED.txt)             = 15
+CLOSED     (CLOSED.txt)              = 8
+RIGHT_SIDE (MENU + REFUSED + CLOSED) = 213
+RECONCILE_STATUS = EXACT_MATCH (41 + 172 = 190 + 15 + 8 = 213)
+DEFINITION_CARDS (G3) = 14 (2 standard WORDs: strcpy, strstr; 12 INTERNAL)

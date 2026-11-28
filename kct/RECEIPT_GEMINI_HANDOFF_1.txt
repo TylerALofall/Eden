@@ -1,0 +1,55 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | receipt: Gemini's handoff archive, verified on arrival (hash first, quarantine, read before use, nothing run from it)
+Written 2026-11-19 19:46 UTC by a Claude session in the cutter's seat. Carried by the
+Architect: 2026_11_19_gemini_to_claude_handoff_BEC1AE62FC9B2E07.tar.gz.
+
+ARRIVAL
+  Archive: 56928 bytes, sha256
+    554bd5d6e7cf623dfe3166cb26e7be03b5d1e7a2e959a03e64870c6836904366
+    == the hash Gemini stated (sha256sum -c, rc 0).
+  62 entries listed before extraction: no absolute path, no "..", no
+  link or device file. Unpacked into an empty quarantine folder: 51
+  files. Nothing in it was executed.
+  RAW_REVIEW_SET_1_TRANSCRIPT.txt sha256 248d7d18...e368 == stated;
+  NOTE_TO_CLAUDE_1.txt sha256 03c433b5...63a1 == stated. Both kept
+  verbatim in kct/receipts/ (cmp 0).
+  kct_bytes (our cartridge) on all 51 files: 50 every category 0;
+  HANDOFF_BOOT_TEST.md holds 8 bytes above 127 (valid UTF-8: one
+  multiplication sign c3 97, two em dashes e2 80 94 - measured) - his note called the package
+  7-bit; a document, not code; it would sit on the UTF-8 branch.
+
+THE TRANSCRIPT
+  Host: Linux 6.12.105+ x86_64, gcc 12.2.0 (Debian), GNU ld and as 2.40.
+  REVIEW_SET_1_COMMANDS.sh: VERDICT checks=21 failed=0 (R-B6 SKIPPED, no
+  GNU tarball). Chain rebuild hashes, each == our stamped hash: hex1
+  fde452ab, hex2 68ecc490, hex2-gen2 55d45828, catm 741a651a, m0
+  c3d3f501, cc0 b631a88a, m2a == shipped m2 == fixed point 5ef17b1a.
+  The transcript is a printed summary, not a shell trace.
+
+THE PIN (TREE_PIN BEC1AE62FC9B2E07, manifests/baseline_2026_11_19.pin)
+  The pin names 50 files; 41 are in the handoff, 9 are not
+  (PROJECT_INSTRUCTIONS.md, BLUEPRINT.md, DECISIONS.md, BACKLOG.md,
+  TESTS.md, SKILLS.md, WEEKLY.md, build/shakti_kernel.elf,
+  build/shakti_kernel_panic.elf). The tree pin itself cannot be
+  re-derived from this package.
+  The 41 present: content pin and size checked one by one with an
+  FNV-1a 64 written in shell arithmetic - not his tool - first proven on
+  the published test vectors (empty CBF29CE484222325, "abc"
+  E71FA2190541574B): 41 match, 0 mismatch.
+
+READ BEFORE USE
+  tools/verify_boot_contract.c, all 189 lines: honest and small; usable
+  as eyes (gcc-built, host libc). Its header comment, check 5, says the
+  entry lies "immediately after the Multiboot2 header"; the code only
+  checks that e_entry lies inside an executable PT_LOAD. It refuses an
+  image over 256 KiB (its fixed buffer). It accepts m2's layout as is.
+  scripts/verify_elf.sh and scripts/qemu_boot_check.sh: read, not run;
+  host tools throughout (nm, objdump, grub-mkrescue, qemu).
+  HANDOFF_BOOT_TEST.md: his current kernel is gcc + GNU ld + GNU as,
+  loaded at 0x100000; "Kernel execution and boot behavior remain
+  unverified" (no QEMU or GRUB tools in his sandbox).
+
+HIS MODULES AGAINST OUR SUBSET (gate_scan diagnosis only; nothing compiled)
+  23 .c/.h files: every one has includes; headers 3-31 # lines each;
+  .c files use const, static, ?:, switch/case, volatile, inline; 21 of
+  23 use uint64_t-style type names. They need adapted copies to pass
+  m2 - work for step 6 of kct/L0_DESIGN_NOTE_1.txt.

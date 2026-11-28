@@ -1,0 +1,80 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the master define file (Gemini's "wardrobe", the Architect's "wardrobe" command) - thoughts for the Architect and Gemini; NO CODE
+Written 2026-11-20 by a Claude session in the cutter's seat, on the Architect's ask:
+"give me an enter point and thoughts on the master define file".
+
+1. WHAT CHANGED TODAY
+  The compiler takes #define (kct/cc/KCT_CC_STAGE1.txt). Until now a KCT
+  forward header could hold declarations only - no # line, because m2
+  stopped at the '#'. Now a KCT header can carry everything a C header
+  carries: constants, types, and the switches GNU's headers test.
+
+2. WHAT THE COMPILER SAYS IS WANTED (measured, kct/stack/GATE_KCC_1.txt)
+  The first include kct_cc could not find, by files stopped there -
+  glibc: errno.h 1485, math.h 882, stdio.h 734, stdint.h 400, fenv.h 354,
+  stddef.h 319, features.h 296, stdlib.h 278, dlfcn.h 258, argp.h 254,
+  pthread.h 252, assert.h 236, stdarg.h 164, unistd.h 159, sys/types.h
+  143, stdbool.h 138, sys/cdefs.h 106.  coreutils: config.h 1283.
+  (First stop only: a file opened by one door may stop at the next.)
+
+3. THE SHAPE I PROPOSE
+  a. ONE MASTER TABLE, kct/lib/KCT_MASTER_DEFS.txt - one row per name:
+       the name | the value | the standard header it belongs to | where the
+       value was measured (the Linux or C-standard source line and that
+       file's sha256) | the kind (below)
+     Found values are frozen as hashed constants (A-38), measured by an
+     outside eye, never typed from memory: EINVAL is 22 because the Linux
+     x86-64 header says so, not because we remember it.
+  b. THE FORWARD HEADERS ARE PRINTED FROM THE TABLE by a KCT cartridge
+     (kct_wardrobe, built by m2 or kct_cc): kct_errno.h gets only errno.h's
+     rows, kct_stddef.h only stddef.h's - C says what each header may
+     define, so one door must not hand a file every name in the closet.
+     The same cartridge lists the closet: the Architect's "wardrobe"
+     command - name, header, value, kind, one line each.
+  c. FOUR KINDS OF ROW
+     CONSTANT  #define EINVAL 22, EOF (-1), CHAR_BIT 8, INT_MAX 2147483647,
+               SEEK_SET 0, NULL 0 ...
+     TYPE      #define size_t unsigned long, uint64_t unsigned long,
+               int32_t int, ssize_t long, ptrdiff_t long ... - m2 has no
+               typedef; a macro stands in for a plain integer type in every
+               place a type name goes. Rule: integer types only (a macro
+               for a pointer type breaks "charp a, b;").
+     DISSOLVE  GNU's decorations that mean nothing to KCT become nothing:
+               __THROW, __BEGIN_DECLS, __END_DECLS, __restrict, __inline,
+               __extension__ -> empty. (__attribute__((x)) and other
+               function-like ones wait for stage 2.)
+     RENAME    the one-way translator as a #define: memset -> kct_memset.
+               The compiler renames, not the system (A-38) - this retires
+               the sed rename of runs 1-4.
+  d. config.h (coreutils, 1283 files) is a different closet: the answers
+     GNU's configure would give (HAVE_X 1 ...) - one per program, the
+     features KCT says it has. The Architect's decision: which answers.
+
+4. RISKS I SEE
+  - A DIFFERING REDEFINITION IS SILENT in stage 1 (kct_cc takes the newer
+    one, as GNU does after a warning). C99 6.10.3p2 forbids it. A GNU file
+    that defines its own EINVAL, MIN or true would silently win or lose
+    against the closet. Proposal: kct_cc stage 1.1 refuses a redefinition
+    that differs, with a named code - loud, never silent.
+  - One giant header hands every name to every file (pollution, clashes):
+    sections per header avoid it (3b).
+  - math.h (882) and fenv.h (354) are floating point. The funnel's first
+    kinds proposed FLOAT -> REFUSED (funnel/FUNNEL_PILOT_PLAN.txt section
+    5, for the Architect's ruling). Until he rules, they stay closed.
+  - features.h, sys/cdefs.h, dlfcn.h, pthread.h are GNU's own machinery,
+    not the C standard's: a closet for them means KCT answering GNU's
+    questions about itself. Later, and by ruling.
+
+5. THE ENTRY POINT (what the cutter would do first, in this order, each as
+   a library batch: spec and guesses logged, an oracle not ours, checks,
+   then the gate run again through kct_cc)
+  1) kct_cc stage 1.1: a differing redefinition refused (named code).
+  2) The master table with its first three sections - errno.h (1485),
+     stdint.h (400), stddef.h (319): constants and integer types only, no
+     float, no heap, every value measured from the Linux x86-64 headers.
+  3) kct_wardrobe: prints kct_errno.h, kct_stdint.h, kct_stddef.h from the
+     table and lists the closet. KCT_HEADERS.txt gains the three doors.
+  4) The gate through kct_cc again: the count it moves, against a guess
+     logged first.
+  Then stage 2 (function-like macros: 11714 defines in the trees), and
+  stdio.h's constants (EOF, SEEK_*, BUFSIZ) - its functions are a library
+  question, heap-free by law.

@@ -1,0 +1,133 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 0+1 THE SEED / HEX0 | source, written in the seed's own language
+#
+# What it does: reads hex digit pairs from standard input and writes the
+# decoded bytes to standard output. Nothing else.
+# Ignored: space, tab, line feed, carriage return, and '#' comments to end of line.
+# Accepted digits: 0-9 and a-f (lowercase only).
+# Exit codes: 0 success | 1 bad character | 2 odd number of hex digits
+#             3 read failed | 4 write failed
+# Layout: loads at 0x400000, entry 0x400078, file size 298 bytes (0x12a).
+# Syscalls used: 0 read, 1 write, 60 exit. No others.
+# Footprint: one read+execute segment of 298 bytes, 8 bytes of stack scratch.
+
+## ---- ELF header, 64 bytes (author data: no outside check, per R3) ----
+7f 45 4c 46                 # 0x00 magic: 0x7f then the letters E L F
+02                          # 0x04 class: 64-bit
+01                          # 0x05 data: little-endian
+01                          # 0x06 identity version 1
+00                          # 0x07 OS ABI: System V
+00 00 00 00 00 00 00 00     # 0x08 padding
+02 00                       # 0x10 e_type: executable file
+3e 00                       # 0x12 e_machine: x86-64
+01 00 00 00                 # 0x14 e_version 1
+78 00 40 00 00 00 00 00     # 0x18 e_entry: 0x400078
+40 00 00 00 00 00 00 00     # 0x20 e_phoff: program header at offset 64
+00 00 00 00 00 00 00 00     # 0x28 e_shoff: no section table
+00 00 00 00                 # 0x30 e_flags
+40 00                       # 0x34 e_ehsize: 64
+38 00                       # 0x36 e_phentsize: 56
+01 00                       # 0x38 e_phnum: 1
+00 00                       # 0x3a e_shentsize
+00 00                       # 0x3c e_shnum
+00 00                       # 0x3e e_shstrndx
+
+## ---- program header, 56 bytes (author data) ----
+01 00 00 00                 # 0x40 p_type: LOAD
+05 00 00 00                 # 0x44 p_flags: read + execute
+00 00 00 00 00 00 00 00     # 0x48 p_offset: 0
+00 00 40 00 00 00 00 00     # 0x50 p_vaddr: 0x400000
+00 00 40 00 00 00 00 00     # 0x58 p_paddr: 0x400000
+2a 01 00 00 00 00 00 00     # 0x60 p_filesz: 298
+2a 01 00 00 00 00 00 00     # 0x68 p_memsz: 298
+00 10 00 00 00 00 00 00     # 0x70 p_align: 4096
+
+## ---- _start (0x78) ----
+50                          # 0x78 push rax          reserve 8 bytes of scratch on the stack
+31 ed                       # 0x79 xor ebp,ebp       ebp = 0: no high nibble waiting
+31 db                       # 0x7b xor ebx,ebx       ebx = 0: high nibble value
+45 31 e4                    # 0x7d xor r12d,r12d     r12d = 0: not inside a comment
+eb 1e                       # 0x80 jmp read_char     (to 0xa0)
+
+## ---- second_nibble (0x82): combine and write one byte ----
+c1 e3 04                    # 0x82 shl ebx,4         high nibble into the top half
+09 cb                       # 0x85 or ebx,ecx        low nibble into the bottom half
+88 1c 24                    # 0x87 mov [rsp],bl      finished byte into scratch
+b8 01 00 00 00              # 0x8a mov eax,1         syscall 1 = write
+89 c7                       # 0x8f mov edi,eax       fd 1 = stdout
+48 89 e6                    # 0x91 mov rsi,rsp       buffer = scratch
+89 c2                       # 0x94 mov edx,eax       length 1
+0f 05                       # 0x96 syscall
+48 83 f8 01                 # 0x98 cmp rax,1         exactly one byte written?
+75 6b                       # 0x9c jne err_write     (to 0x109)
+31 ed                       # 0x9e xor ebp,ebp       no high nibble waiting; fall into read_char
+
+## ---- read_char (0xa0) ----
+31 c0                       # 0xa0 xor eax,eax       syscall 0 = read
+31 ff                       # 0xa2 xor edi,edi       fd 0 = stdin
+48 89 e6                    # 0xa4 mov rsi,rsp       buffer = scratch
+ba 01 00 00 00              # 0xa7 mov edx,1         length 1
+0f 05                       # 0xac syscall
+48 85 c0                    # 0xae test rax,rax
+78 5d                       # 0xb1 js err_read       negative = error (to 0x110)
+74 4c                       # 0xb3 jz at_eof         zero = end of input (to 0x101)
+0f b6 04 24                 # 0xb5 movzx eax,byte [rsp]   the character
+45 85 e4                    # 0xb9 test r12d,r12d    inside a comment?
+74 09                       # 0xbc jz not_comment    (to 0xc7)
+3c 0a                       # 0xbe cmp al,10         line feed ends the comment
+75 de                       # 0xc0 jne read_char     (to 0xa0)
+45 31 e4                    # 0xc2 xor r12d,r12d     comment over
+eb d9                       # 0xc5 jmp read_char     (to 0xa0)
+
+## ---- not_comment (0xc7) ----
+3c 23                       # 0xc7 cmp al,'#'
+75 05                       # 0xc9 jne not_hash      (to 0xd0)
+41 ff c4                    # 0xcb inc r12d          now inside a comment
+eb d0                       # 0xce jmp read_char     (to 0xa0)
+
+## ---- not_hash (0xd0): skip whitespace ----
+3c 20                       # 0xd0 cmp al,32         space
+74 cc                       # 0xd2 je read_char
+3c 09                       # 0xd4 cmp al,9          tab
+74 c8                       # 0xd6 je read_char
+3c 0a                       # 0xd8 cmp al,10         line feed
+74 c4                       # 0xda je read_char
+3c 0d                       # 0xdc cmp al,13         carriage return
+74 c0                       # 0xde je read_char
+
+## ---- decode one hex digit into ecx ----
+89 c1                       # 0xe0 mov ecx,eax
+83 e9 30                    # 0xe2 sub ecx,48        minus the code for 0
+83 f9 09                    # 0xe5 cmp ecx,9
+76 0d                       # 0xe8 jbe have_nibble   digit 0-9 (to 0xf7)
+89 c1                       # 0xea mov ecx,eax
+83 e9 61                    # 0xec sub ecx,97        minus the code for a
+83 f9 05                    # 0xef cmp ecx,5
+77 23                       # 0xf2 ja err_char       not a-f (to 0x117)
+83 c1 0a                    # 0xf4 add ecx,10        a-f are worth 10-15
+
+## ---- have_nibble (0xf7) ----
+85 ed                       # 0xf7 test ebp,ebp      high nibble already waiting?
+75 87                       # 0xf9 jnz second_nibble (to 0x82)
+89 cb                       # 0xfb mov ebx,ecx       keep as the high nibble
+ff c5                       # 0xfd inc ebp           mark it waiting
+eb 9f                       # 0xff jmp read_char     (to 0xa0)
+
+## ---- at_eof (0x101) ----
+85 ed                       # 0x101 test ebp,ebp     half a byte left over?
+75 19                       # 0x103 jnz err_odd      (to 0x11e)
+31 ff                       # 0x105 xor edi,edi      exit code 0
+eb 1a                       # 0x107 jmp do_exit      (to 0x123)
+
+## ---- error exits ----
+bf 04 00 00 00              # 0x109 err_write: mov edi,4
+eb 13                       # 0x10e jmp do_exit
+bf 03 00 00 00              # 0x110 err_read:  mov edi,3
+eb 0c                       # 0x115 jmp do_exit
+bf 01 00 00 00              # 0x117 err_char:  mov edi,1
+eb 05                       # 0x11c jmp do_exit
+bf 02 00 00 00              # 0x11e err_odd:   mov edi,2  (falls into do_exit)
+
+## ---- do_exit (0x123) ----
+b8 3c 00 00 00              # 0x123 mov eax,60       syscall 60 = exit
+0f 05                       # 0x128 syscall
+## end of file: 0x12a = 298 bytes

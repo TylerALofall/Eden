@@ -1,0 +1,1222 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.2k | verification record, captured by bash xtrace (lines starting + are the commands run)
+# captured 2026-11-19 00:01:34 UTC. A-41 grace - host tools: gcc + shim (behavior oracle, results hashed), cmp (byte comparison), sha256sum, wc, od, timeout, printf
+# 6.2k needs no code change: M2.c and m2 are those of 6.2j. Proven here by rebuilding m2 and comparing; a byte-identical binary carries 6.2j's
+#   conservation, syscall and outside-build receipts unchanged. New here: t41 and the full corpus t1-t41 against gcc, and two edges.
+# predictions written before the run: t41 exits 41; e1 (struct copy a[0] = a[1]) and e2 (struct pt a[0]) exit 20
+# A-40: every check adds to ck; a failed check adds to bad and prints its name; the last line is the verdict
+++ cd /home/user/hypervision
+++ ck=0
+++ bad=0
+++ G='-std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0'
+++ for p in M2.c tests/c/t41.c
+++ cmp layer6_m2/M2.c layer6_m2/M2.c.txt
+++ c=0
+++ ck=1
+++ '[' 0 -eq 0 ']'
+++ echo 'M2.c twin identical exit=0'
+M2.c twin identical exit=0
+++ for p in M2.c tests/c/t41.c
+++ cmp layer6_m2/tests/c/t41.c layer6_m2/tests/c/t41.c.txt
+++ c=0
+++ ck=2
+++ '[' 0 -eq 0 ']'
+++ echo 'tests/c/t41.c twin identical exit=0'
+tests/c/t41.c twin identical exit=0
+++ sha256sum layer6_m2/m2
+5ef17b1a8259768998833e28111cdb32cc5cec97b7c3e03e1f3a6ccb0e0b269f  layer6_m2/m2
+++ ./layer6_m2/cc0
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ cmp - layer6_m2/m2
+++ c=0
+++ ck=3
+++ '[' 0 -eq 0 ']'
+++ echo 'm2 rebuilt by cc0 + m0 + hex2-gen2 == stored (6.2j binary) exit=0'
+m2 rebuilt by cc0 + m0 + hex2-gen2 == stored (6.2j binary) exit=0
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ cmp - layer6_m2/m2
+++ c=0
+++ ck=4
+++ '[' 0 -eq 0 ']'
+++ echo 'fixed point exit=0'
+fixed point exit=0
+++ ./layer6_m2/cc0
+cc0: error 20 at byte 209
+++ echo 'cc0 on t41 exit=20'
+cc0 on t41 exit=20
+++ :
++++ seq 1 41
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t1.c
+++ ./layer6_m2/m2
+++ ./layer3_hex2_gen2/hex2_gen2
+++ ./layer5_m0/m0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t1
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t1
+++ a=42
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g1 layer6_m2/tests/shim.c layer6_m2/tests/c/t1.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g1
+++ b=42
++++ sha256sum
++++ cut -c1-64
+++ echo 't1 exit=42 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t1.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g1.out
+++ c=0
++++ wc -c
+++ sz=333
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t1
++++ tr -d ' '
+++ hd=333
+++ ck=5
+++ '[' 42 -eq 42 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 333 = 333 ']'
++++ wc -c
+++ echo 't1 exit m2=42 gcc=42 output_bytes=0 outputs identical exit=0 size=333 header=333'
+t1 exit m2=42 gcc=42 output_bytes=0 outputs identical exit=0 size=333 header=333
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t2.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t2
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t2
+++ a=7
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g2 layer6_m2/tests/shim.c layer6_m2/tests/c/t2.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g2
+++ b=7
++++ sha256sum
++++ cut -c1-64
+++ echo 't2 exit=7 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g2.out
+++ c=0
++++ wc -c
+++ sz=333
++++ tr -d ' '
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t2
+++ hd=333
+++ ck=6
+++ '[' 7 -eq 7 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 333 = 333 ']'
++++ wc -c
+++ echo 't2 exit m2=7 gcc=7 output_bytes=0 outputs identical exit=0 size=333 header=333'
+t2 exit m2=7 gcc=7 output_bytes=0 outputs identical exit=0 size=333 header=333
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t3.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t3
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t3
+++ a=0
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g3 layer6_m2/tests/shim.c layer6_m2/tests/c/t3.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g3
+++ b=0
++++ sha256sum
++++ cut -c1-64
+++ echo 't3 exit=0 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t3.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g3.out
+++ c=0
++++ wc -c
+++ sz=333
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t3
++++ tr -d ' '
+++ hd=333
+++ ck=7
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 333 = 333 ']'
++++ wc -c
+++ echo 't3 exit m2=0 gcc=0 output_bytes=0 outputs identical exit=0 size=333 header=333'
+t3 exit m2=0 gcc=0 output_bytes=0 outputs identical exit=0 size=333 header=333
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t4.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t4
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t4
+++ a=255
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g4 layer6_m2/tests/shim.c layer6_m2/tests/c/t4.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g4
+++ b=255
++++ sha256sum
++++ cut -c1-64
+++ echo 't4 exit=255 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t4.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g4.out
+++ c=0
++++ wc -c
+++ sz=333
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t4
++++ tr -d ' '
+++ hd=333
+++ ck=8
+++ '[' 255 -eq 255 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 333 = 333 ']'
++++ wc -c
+++ echo 't4 exit m2=255 gcc=255 output_bytes=0 outputs identical exit=0 size=333 header=333'
+t4 exit m2=255 gcc=255 output_bytes=0 outputs identical exit=0 size=333 header=333
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t5.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t5
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t5
+++ a=255
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g5 layer6_m2/tests/shim.c layer6_m2/tests/c/t5.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g5
+++ b=255
++++ sha256sum
++++ cut -c1-64
+++ echo 't5 exit=255 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t5.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g5.out
+++ c=0
++++ wc -c
+++ sz=333
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t5
++++ tr -d ' '
+++ hd=333
+++ ck=9
+++ '[' 255 -eq 255 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 333 = 333 ']'
++++ wc -c
+++ echo 't5 exit m2=255 gcc=255 output_bytes=0 outputs identical exit=0 size=333 header=333'
+t5 exit m2=255 gcc=255 output_bytes=0 outputs identical exit=0 size=333 header=333
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t6.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t6
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t6
+++ a=16
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g6 layer6_m2/tests/shim.c layer6_m2/tests/c/t6.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g6
+++ b=16
++++ sha256sum
++++ cut -c1-64
+++ echo 't6 exit=16 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t6.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g6.out
+++ c=0
++++ wc -c
+++ sz=495
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t6
++++ tr -d ' '
+++ hd=495
+++ ck=10
+++ '[' 16 -eq 16 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 495 = 495 ']'
++++ wc -c
+++ echo 't6 exit m2=16 gcc=16 output_bytes=0 outputs identical exit=0 size=495 header=495'
+t6 exit m2=16 gcc=16 output_bytes=0 outputs identical exit=0 size=495 header=495
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t7.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t7
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t7
+++ a=214
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g7 layer6_m2/tests/shim.c layer6_m2/tests/c/t7.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g7
+++ b=214
++++ sha256sum
++++ cut -c1-64
+++ echo 't7 exit=214 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t7.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g7.out
+++ c=0
++++ wc -c
+++ sz=746
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t7
++++ tr -d ' '
+++ hd=746
+++ ck=11
+++ '[' 214 -eq 214 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 746 = 746 ']'
++++ wc -c
+++ echo 't7 exit m2=214 gcc=214 output_bytes=0 outputs identical exit=0 size=746 header=746'
+t7 exit m2=214 gcc=214 output_bytes=0 outputs identical exit=0 size=746 header=746
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t8.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t8
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t8
+++ a=39
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g8 layer6_m2/tests/shim.c layer6_m2/tests/c/t8.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g8
+++ b=39
++++ sha256sum
++++ cut -c1-64
+++ echo 't8 exit=39 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t8.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g8.out
+++ c=0
++++ wc -c
+++ sz=412
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t8
++++ tr -d ' '
+++ hd=412
+++ ck=12
+++ '[' 39 -eq 39 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 412 = 412 ']'
++++ wc -c
+++ echo 't8 exit m2=39 gcc=39 output_bytes=0 outputs identical exit=0 size=412 header=412'
+t8 exit m2=39 gcc=39 output_bytes=0 outputs identical exit=0 size=412 header=412
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t9.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t9
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t9
+++ a=29
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g9 layer6_m2/tests/shim.c layer6_m2/tests/c/t9.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g9
+++ b=29
++++ sha256sum
++++ cut -c1-64
+++ echo 't9 exit=29 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t9.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g9.out
+++ c=0
++++ wc -c
+++ sz=486
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t9
++++ tr -d ' '
+++ hd=486
+++ ck=13
+++ '[' 29 -eq 29 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 486 = 486 ']'
++++ wc -c
+++ echo 't9 exit m2=29 gcc=29 output_bytes=0 outputs identical exit=0 size=486 header=486'
+t9 exit m2=29 gcc=29 output_bytes=0 outputs identical exit=0 size=486 header=486
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t10.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t10
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t10
+++ a=74
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g10 layer6_m2/tests/shim.c layer6_m2/tests/c/t10.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g10
+++ b=74
++++ sha256sum
++++ cut -c1-64
+++ echo 't10 exit=74 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t10.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g10.out
+++ c=0
++++ wc -c
+++ sz=445
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t10
++++ tr -d ' '
+++ hd=445
+++ ck=14
+++ '[' 74 -eq 74 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 445 = 445 ']'
++++ wc -c
+++ echo 't10 exit m2=74 gcc=74 output_bytes=0 outputs identical exit=0 size=445 header=445'
+t10 exit m2=74 gcc=74 output_bytes=0 outputs identical exit=0 size=445 header=445
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t11.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t11
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t11
+++ a=7
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g11 layer6_m2/tests/shim.c layer6_m2/tests/c/t11.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g11
+++ b=7
++++ sha256sum
++++ cut -c1-64
+++ echo 't11 exit=7 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t11.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g11.out
+++ c=0
++++ wc -c
+++ sz=526
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t11
++++ tr -d ' '
+++ hd=526
+++ ck=15
+++ '[' 7 -eq 7 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 526 = 526 ']'
++++ wc -c
+++ echo 't11 exit m2=7 gcc=7 output_bytes=0 outputs identical exit=0 size=526 header=526'
+t11 exit m2=7 gcc=7 output_bytes=0 outputs identical exit=0 size=526 header=526
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t12.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t12
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t12
+++ a=10
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g12 layer6_m2/tests/shim.c layer6_m2/tests/c/t12.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g12
+++ b=10
++++ sha256sum
++++ cut -c1-64
+++ echo 't12 exit=10 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t12.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g12.out
+++ c=0
++++ wc -c
+++ sz=519
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t12
++++ tr -d ' '
+++ hd=519
+++ ck=16
+++ '[' 10 -eq 10 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 519 = 519 ']'
++++ wc -c
+++ echo 't12 exit m2=10 gcc=10 output_bytes=0 outputs identical exit=0 size=519 header=519'
+t12 exit m2=10 gcc=10 output_bytes=0 outputs identical exit=0 size=519 header=519
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t13.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t13
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t13
+++ a=55
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g13 layer6_m2/tests/shim.c layer6_m2/tests/c/t13.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g13
+++ b=55
++++ sha256sum
++++ cut -c1-64
+++ echo 't13 exit=55 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t13.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g13.out
+++ c=0
++++ wc -c
+++ sz=487
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t13
++++ tr -d ' '
+++ hd=487
+++ ck=17
+++ '[' 55 -eq 55 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 487 = 487 ']'
++++ wc -c
+++ echo 't13 exit m2=55 gcc=55 output_bytes=0 outputs identical exit=0 size=487 header=487'
+t13 exit m2=55 gcc=55 output_bytes=0 outputs identical exit=0 size=487 header=487
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t14.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t14
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t14
+++ a=23
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g14 layer6_m2/tests/shim.c layer6_m2/tests/c/t14.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g14
+++ b=23
++++ sha256sum
++++ cut -c1-64
+++ echo 't14 exit=23 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t14.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g14.out
+++ c=0
++++ wc -c
+++ sz=723
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t14
++++ tr -d ' '
+++ hd=723
+++ ck=18
+++ '[' 23 -eq 23 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 723 = 723 ']'
++++ wc -c
+++ echo 't14 exit m2=23 gcc=23 output_bytes=0 outputs identical exit=0 size=723 header=723'
+t14 exit m2=23 gcc=23 output_bytes=0 outputs identical exit=0 size=723 header=723
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t15.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t15
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t15
+++ a=100
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g15 layer6_m2/tests/shim.c layer6_m2/tests/c/t15.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g15
+++ b=100
++++ sha256sum
++++ cut -c1-64
+++ echo 't15 exit=100 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t15.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g15.out
+++ c=0
++++ wc -c
+++ sz=598
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t15
++++ tr -d ' '
+++ hd=598
+++ ck=19
+++ '[' 100 -eq 100 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 598 = 598 ']'
++++ wc -c
+++ echo 't15 exit m2=100 gcc=100 output_bytes=0 outputs identical exit=0 size=598 header=598'
+t15 exit m2=100 gcc=100 output_bytes=0 outputs identical exit=0 size=598 header=598
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t16.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t16
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t16
+++ a=21
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g16 layer6_m2/tests/shim.c layer6_m2/tests/c/t16.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g16
+++ b=21
++++ sha256sum
++++ cut -c1-64
+++ echo 't16 exit=21 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t16.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g16.out
+++ c=0
++++ wc -c
+++ sz=553
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t16
++++ tr -d ' '
+++ hd=553
+++ ck=20
+++ '[' 21 -eq 21 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 553 = 553 ']'
++++ wc -c
+++ echo 't16 exit m2=21 gcc=21 output_bytes=0 outputs identical exit=0 size=553 header=553'
+t16 exit m2=21 gcc=21 output_bytes=0 outputs identical exit=0 size=553 header=553
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t17.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t17
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t17
+++ a=96
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g17 layer6_m2/tests/shim.c layer6_m2/tests/c/t17.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g17
+++ b=96
++++ sha256sum
++++ cut -c1-64
+++ echo 't17 exit=96 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t17.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g17.out
+++ c=0
++++ wc -c
+++ sz=510
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t17
++++ tr -d ' '
+++ hd=510
+++ ck=21
+++ '[' 96 -eq 96 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 510 = 510 ']'
++++ wc -c
+++ echo 't17 exit m2=96 gcc=96 output_bytes=0 outputs identical exit=0 size=510 header=510'
+t17 exit m2=96 gcc=96 output_bytes=0 outputs identical exit=0 size=510 header=510
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t18.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t18
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t18
+++ a=189
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g18 layer6_m2/tests/shim.c layer6_m2/tests/c/t18.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g18
+++ b=189
++++ sha256sum
++++ cut -c1-64
+++ echo 't18 exit=189 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t18.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g18.out
+++ c=0
++++ wc -c
+++ sz=525
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t18
++++ tr -d ' '
+++ hd=525
+++ ck=22
+++ '[' 189 -eq 189 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 525 = 525 ']'
++++ wc -c
+++ echo 't18 exit m2=189 gcc=189 output_bytes=0 outputs identical exit=0 size=525 header=525'
+t18 exit m2=189 gcc=189 output_bytes=0 outputs identical exit=0 size=525 header=525
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t19.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t19
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t19
+++ a=0
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g19 layer6_m2/tests/shim.c layer6_m2/tests/c/t19.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g19
+++ b=0
++++ sha256sum
++++ cut -c1-64
+++ echo 't19 exit=0 out_sha256=d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t19.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g19.out
+++ c=0
++++ wc -c
+++ sz=382
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t19
++++ tr -d ' '
+++ hd=382
+++ ck=23
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 382 = 382 ']'
++++ wc -c
+++ echo 't19 exit m2=0 gcc=0 output_bytes=14 outputs identical exit=0 size=382 header=382'
+t19 exit m2=0 gcc=0 output_bytes=14 outputs identical exit=0 size=382 header=382
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t20.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t20
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t20
+++ a=27
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g20 layer6_m2/tests/shim.c layer6_m2/tests/c/t20.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g20
+++ b=27
++++ sha256sum
++++ cut -c1-64
+++ echo 't20 exit=27 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t20.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g20.out
+++ c=0
++++ wc -c
+++ sz=630
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t20
++++ tr -d ' '
+++ hd=630
+++ ck=24
+++ '[' 27 -eq 27 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 630 = 630 ']'
++++ wc -c
+++ echo 't20 exit m2=27 gcc=27 output_bytes=0 outputs identical exit=0 size=630 header=630'
+t20 exit m2=27 gcc=27 output_bytes=0 outputs identical exit=0 size=630 header=630
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t21.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t21
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t21
+++ a=99
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g21 layer6_m2/tests/shim.c layer6_m2/tests/c/t21.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g21
+++ b=99
++++ sha256sum
++++ cut -c1-64
+++ echo 't21 exit=99 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t21.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g21.out
+++ c=0
++++ wc -c
+++ sz=709
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t21
++++ tr -d ' '
+++ hd=709
+++ ck=25
+++ '[' 99 -eq 99 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 709 = 709 ']'
++++ wc -c
+++ echo 't21 exit m2=99 gcc=99 output_bytes=0 outputs identical exit=0 size=709 header=709'
+t21 exit m2=99 gcc=99 output_bytes=0 outputs identical exit=0 size=709 header=709
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t22.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t22
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t22
+++ a=29
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g22 layer6_m2/tests/shim.c layer6_m2/tests/c/t22.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g22
+++ b=29
++++ sha256sum
++++ cut -c1-64
+++ echo 't22 exit=29 out_sha256=a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t22.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g22.out
+++ c=0
++++ wc -c
+++ sz=808
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t22
++++ tr -d ' '
+++ hd=808
+++ ck=26
+++ '[' 29 -eq 29 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 808 = 808 ']'
++++ wc -c
+++ echo 't22 exit m2=29 gcc=29 output_bytes=3 outputs identical exit=0 size=808 header=808'
+t22 exit m2=29 gcc=29 output_bytes=3 outputs identical exit=0 size=808 header=808
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t23.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t23
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t23
+++ a=3
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g23 layer6_m2/tests/shim.c layer6_m2/tests/c/t23.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g23
+++ b=3
++++ sha256sum
++++ cut -c1-64
+++ echo 't23 exit=3 out_sha256=4ceabff3ed0372609ae9535a47d0a408d7eedf931516a62211d27f5f05042681'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t23.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g23.out
+++ c=0
++++ wc -c
+++ sz=680
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t23
++++ tr -d ' '
+++ hd=680
+++ ck=27
+++ '[' 3 -eq 3 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 680 = 680 ']'
++++ wc -c
+++ echo 't23 exit m2=3 gcc=3 output_bytes=13 outputs identical exit=0 size=680 header=680'
+t23 exit m2=3 gcc=3 output_bytes=13 outputs identical exit=0 size=680 header=680
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t24.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t24
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t24
+++ a=91
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g24 layer6_m2/tests/shim.c layer6_m2/tests/c/t24.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g24
+++ b=91
++++ sha256sum
++++ cut -c1-64
+++ echo 't24 exit=91 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t24.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g24.out
+++ c=0
++++ wc -c
+++ sz=888
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t24
++++ tr -d ' '
+++ hd=888
+++ ck=28
+++ '[' 91 -eq 91 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 888 = 888 ']'
++++ wc -c
+++ echo 't24 exit m2=91 gcc=91 output_bytes=0 outputs identical exit=0 size=888 header=888'
+t24 exit m2=91 gcc=91 output_bytes=0 outputs identical exit=0 size=888 header=888
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t25.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t25
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t25
+++ a=12
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g25 layer6_m2/tests/shim.c layer6_m2/tests/c/t25.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g25
+++ b=12
++++ sha256sum
++++ cut -c1-64
+++ echo 't25 exit=12 out_sha256=cd4bb51f65b0651dfddb23f4482ebb3b99957eace6503dcb659dc04a6a28905d'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t25.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g25.out
+++ c=0
++++ wc -c
+++ sz=554
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t25
++++ tr -d ' '
+++ hd=554
+++ ck=29
+++ '[' 12 -eq 12 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 554 = 554 ']'
++++ wc -c
+++ echo 't25 exit m2=12 gcc=12 output_bytes=12 outputs identical exit=0 size=554 header=554'
+t25 exit m2=12 gcc=12 output_bytes=12 outputs identical exit=0 size=554 header=554
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t26.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t26
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t26
+++ a=48
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g26 layer6_m2/tests/shim.c layer6_m2/tests/c/t26.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g26
+++ b=48
++++ sha256sum
++++ cut -c1-64
+++ echo 't26 exit=48 out_sha256=ae138bac779c4062c36b5166e44dc4bc6354a98ea17f406946406ecfc6a9fa66'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t26.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g26.out
+++ c=0
++++ wc -c
+++ sz=588
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t26
++++ tr -d ' '
+++ hd=588
+++ ck=30
+++ '[' 48 -eq 48 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 588 = 588 ']'
++++ wc -c
+++ echo 't26 exit m2=48 gcc=48 output_bytes=53296 outputs identical exit=0 size=588 header=588'
+t26 exit m2=48 gcc=48 output_bytes=53296 outputs identical exit=0 size=588 header=588
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t27.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t27
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t27
+++ a=0
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g27 layer6_m2/tests/shim.c layer6_m2/tests/c/t27.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g27
+++ b=0
++++ sha256sum
++++ cut -c1-64
+++ echo 't27 exit=0 out_sha256=f5b627d8a4513cd8a802ea82002ab86e7abe36dfeb90b5b9f2338825cab1a034'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t27.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g27.out
+++ c=0
++++ wc -c
+++ sz=1818
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t27
++++ tr -d ' '
+++ hd=1818
+++ ck=31
+++ '[' 0 -eq 0 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 1818 = 1818 ']'
++++ wc -c
+++ echo 't27 exit m2=0 gcc=0 output_bytes=16 outputs identical exit=0 size=1818 header=1818'
+t27 exit m2=0 gcc=0 output_bytes=16 outputs identical exit=0 size=1818 header=1818
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t28.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t28
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t28
+++ a=109
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g28 layer6_m2/tests/shim.c layer6_m2/tests/c/t28.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g28
+++ b=109
++++ sha256sum
++++ cut -c1-64
+++ echo 't28 exit=109 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t28.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g28.out
+++ c=0
++++ wc -c
+++ sz=1162
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t28
++++ tr -d ' '
+++ hd=1162
+++ ck=32
+++ '[' 109 -eq 109 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 1162 = 1162 ']'
++++ wc -c
+++ echo 't28 exit m2=109 gcc=109 output_bytes=0 outputs identical exit=0 size=1162 header=1162'
+t28 exit m2=109 gcc=109 output_bytes=0 outputs identical exit=0 size=1162 header=1162
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t29.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t29
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t29
+++ a=9
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g29 layer6_m2/tests/shim.c layer6_m2/tests/c/t29.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g29
+++ b=9
++++ sha256sum
++++ cut -c1-64
+++ echo 't29 exit=9 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t29.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g29.out
+++ c=0
++++ wc -c
+++ sz=489
++++ tr -d ' '
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t29
+++ hd=489
+++ ck=33
+++ '[' 9 -eq 9 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 489 = 489 ']'
++++ wc -c
+++ echo 't29 exit m2=9 gcc=9 output_bytes=0 outputs identical exit=0 size=489 header=489'
+t29 exit m2=9 gcc=9 output_bytes=0 outputs identical exit=0 size=489 header=489
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t30.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t30
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t30
+++ a=98
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g30 layer6_m2/tests/shim.c layer6_m2/tests/c/t30.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g30
+++ b=98
++++ sha256sum
++++ cut -c1-64
+++ echo 't30 exit=98 out_sha256=bb55d244fd3ef167f3ad8a60ed9775aa9448ab4d87ba82bc452a4c0da9c3e75d'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t30.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g30.out
+++ c=0
++++ wc -c
+++ sz=445
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t30
++++ tr -d ' '
+++ hd=445
+++ ck=34
+++ '[' 98 -eq 98 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 445 = 445 ']'
++++ wc -c
+++ echo 't30 exit m2=98 gcc=98 output_bytes=7 outputs identical exit=0 size=445 header=445'
+t30 exit m2=98 gcc=98 output_bytes=7 outputs identical exit=0 size=445 header=445
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t31.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t31
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t31
+++ a=41
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g31 layer6_m2/tests/shim.c layer6_m2/tests/c/t31.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g31
+++ b=41
++++ sha256sum
++++ cut -c1-64
+++ echo 't31 exit=41 out_sha256=a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t31.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g31.out
+++ c=0
++++ wc -c
+++ sz=950
++++ tr -d ' '
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t31
+++ hd=950
+++ ck=35
+++ '[' 41 -eq 41 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 950 = 950 ']'
++++ wc -c
+++ echo 't31 exit m2=41 gcc=41 output_bytes=3 outputs identical exit=0 size=950 header=950'
+t31 exit m2=41 gcc=41 output_bytes=3 outputs identical exit=0 size=950 header=950
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t32.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t32
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t32
+++ a=66
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g32 layer6_m2/tests/shim.c layer6_m2/tests/c/t32.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g32
+++ b=66
++++ sha256sum
++++ cut -c1-64
+++ echo 't32 exit=66 out_sha256=fb599077f68975786911064cdb9179bf4a51cb9df4f852b7181763835b1306f3'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t32.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g32.out
+++ c=0
++++ wc -c
+++ sz=2637
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t32
++++ tr -d ' '
+++ hd=2637
+++ ck=36
+++ '[' 66 -eq 66 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 2637 = 2637 ']'
++++ wc -c
+++ echo 't32 exit m2=66 gcc=66 output_bytes=4 outputs identical exit=0 size=2637 header=2637'
+t32 exit m2=66 gcc=66 output_bytes=4 outputs identical exit=0 size=2637 header=2637
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t33.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t33
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t33
+++ a=33
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g33 layer6_m2/tests/shim.c layer6_m2/tests/c/t33.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g33
+++ b=33
++++ sha256sum
++++ cut -c1-64
+++ echo 't33 exit=33 out_sha256=50f72fe4b0518fbb2b949be0104c6baaf92c7c622e91e67c28bb1475dc7a470b'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t33.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g33.out
+++ c=0
++++ wc -c
+++ sz=2769
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t33
++++ tr -d ' '
+++ hd=2769
+++ ck=37
+++ '[' 33 -eq 33 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 2769 = 2769 ']'
++++ wc -c
+++ echo 't33 exit m2=33 gcc=33 output_bytes=3 outputs identical exit=0 size=2769 header=2769'
+t33 exit m2=33 gcc=33 output_bytes=3 outputs identical exit=0 size=2769 header=2769
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t34.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t34
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t34
+++ a=34
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g34 layer6_m2/tests/shim.c layer6_m2/tests/c/t34.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g34
+++ b=34
++++ sha256sum
++++ cut -c1-64
+++ echo 't34 exit=34 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t34.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g34.out
+++ c=0
++++ wc -c
+++ sz=854
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t34
++++ tr -d ' '
+++ hd=854
+++ ck=38
+++ '[' 34 -eq 34 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 854 = 854 ']'
++++ wc -c
+++ echo 't34 exit m2=34 gcc=34 output_bytes=0 outputs identical exit=0 size=854 header=854'
+t34 exit m2=34 gcc=34 output_bytes=0 outputs identical exit=0 size=854 header=854
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t35.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t35
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t35
+++ a=51
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g35 layer6_m2/tests/shim.c layer6_m2/tests/c/t35.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g35
+++ b=51
++++ sha256sum
++++ cut -c1-64
+++ echo 't35 exit=51 out_sha256=0751873a307be3a8a403c30ec18b23cd91b2fb1bd68ed9cb26a37a601df07713'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t35.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g35.out
+++ c=0
++++ wc -c
+++ sz=1748
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t35
++++ tr -d ' '
+++ hd=1748
+++ ck=39
+++ '[' 51 -eq 51 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 1748 = 1748 ']'
++++ wc -c
+++ echo 't35 exit m2=51 gcc=51 output_bytes=4 outputs identical exit=0 size=1748 header=1748'
+t35 exit m2=51 gcc=51 output_bytes=4 outputs identical exit=0 size=1748 header=1748
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t36.c
+++ ./layer6_m2/m2
+++ ./layer3_hex2_gen2/hex2_gen2
+++ ./layer5_m0/m0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t36
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t36
+++ a=36
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g36 layer6_m2/tests/shim.c layer6_m2/tests/c/t36.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g36
+++ b=36
++++ sha256sum
++++ cut -c1-64
+++ echo 't36 exit=36 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t36.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g36.out
+++ c=0
++++ wc -c
+++ sz=2066
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t36
++++ tr -d ' '
+++ hd=2066
+++ ck=40
+++ '[' 36 -eq 36 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 2066 = 2066 ']'
++++ wc -c
+++ echo 't36 exit m2=36 gcc=36 output_bytes=0 outputs identical exit=0 size=2066 header=2066'
+t36 exit m2=36 gcc=36 output_bytes=0 outputs identical exit=0 size=2066 header=2066
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t37.c
+++ ./layer6_m2/m2
+++ ./layer3_hex2_gen2/hex2_gen2
+++ ./layer5_m0/m0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t37
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t37
+++ a=37
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g37 layer6_m2/tests/shim.c layer6_m2/tests/c/t37.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g37
+++ b=37
++++ sha256sum
++++ cut -c1-64
+++ echo 't37 exit=37 out_sha256=4e821a07b8bb2a68fd4abfd3bff89ac52972a1b5350a5c015510248959c66f5b'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t37.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g37.out
+++ c=0
++++ wc -c
+++ sz=1015
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t37
++++ tr -d ' '
+++ hd=1015
+++ ck=41
+++ '[' 37 -eq 37 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 1015 = 1015 ']'
++++ wc -c
+++ echo 't37 exit m2=37 gcc=37 output_bytes=5 outputs identical exit=0 size=1015 header=1015'
+t37 exit m2=37 gcc=37 output_bytes=5 outputs identical exit=0 size=1015 header=1015
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t38.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t38
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t38
+++ a=38
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g38 layer6_m2/tests/shim.c layer6_m2/tests/c/t38.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g38
+++ b=38
++++ sha256sum
++++ cut -c1-64
+++ echo 't38 exit=38 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t38.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g38.out
+++ c=0
++++ wc -c
+++ sz=1138
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t38
++++ tr -d ' '
+++ hd=1138
+++ ck=42
+++ '[' 38 -eq 38 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 1138 = 1138 ']'
++++ wc -c
+++ echo 't38 exit m2=38 gcc=38 output_bytes=0 outputs identical exit=0 size=1138 header=1138'
+t38 exit m2=38 gcc=38 output_bytes=0 outputs identical exit=0 size=1138 header=1138
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t39.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t39
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t39
+++ a=39
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g39 layer6_m2/tests/shim.c layer6_m2/tests/c/t39.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g39
+++ b=39
++++ sha256sum
++++ cut -c1-64
+++ echo 't39 exit=39 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t39.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g39.out
+++ c=0
++++ wc -c
+++ sz=906
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t39
++++ tr -d ' '
+++ hd=906
+++ ck=43
+++ '[' 39 -eq 39 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 906 = 906 ']'
++++ wc -c
+++ echo 't39 exit m2=39 gcc=39 output_bytes=0 outputs identical exit=0 size=906 header=906'
+t39 exit m2=39 gcc=39 output_bytes=0 outputs identical exit=0 size=906 header=906
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t40.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t40
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t40
+++ a=40
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g40 layer6_m2/tests/shim.c layer6_m2/tests/c/t40.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g40
+++ b=40
++++ sha256sum
++++ cut -c1-64
+++ echo 't40 exit=40 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t40.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g40.out
+++ c=0
++++ wc -c
+++ sz=1760
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t40
++++ tr -d ' '
+++ hd=1760
+++ ck=44
+++ '[' 40 -eq 40 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 1760 = 1760 ']'
++++ wc -c
+++ echo 't40 exit m2=40 gcc=40 output_bytes=0 outputs identical exit=0 size=1760 header=1760'
+t40 exit m2=40 gcc=40 output_bytes=0 outputs identical exit=0 size=1760 header=1760
+++ for n in $(seq 1 41)
+++ f=layer6_m2/tests/c/t41.c
+++ ./layer6_m2/m2
+++ ./layer5_m0/m0
+++ ./layer3_hex2_gen2/hex2_gen2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t41
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t41
+++ a=41
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g41 layer6_m2/tests/shim.c layer6_m2/tests/c/t41.c
+++ timeout 10 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g41
+++ b=41
++++ sha256sum
++++ cut -c1-64
+++ echo 't41 exit=41 out_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t41.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/g41.out
+++ c=0
++++ wc -c
+++ sz=2615
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/t41
++++ tr -d ' '
+++ hd=2615
+++ ck=45
+++ '[' 41 -eq 41 ']'
+++ '[' 0 -eq 0 ']'
+++ '[' 2615 = 2615 ']'
++++ wc -c
+++ echo 't41 exit m2=41 gcc=41 output_bytes=0 outputs identical exit=0 size=2615 header=2615'
+t41 exit m2=41 gcc=41 output_bytes=0 outputs identical exit=0 size=2615 header=2615
+++ sha256sum /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/gcc_oracle.txt
+7140719cc41297b0e598bd8b4024457be45f5475d8984761a96d696876928b01  /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/gcc_oracle.txt
+++ printf 'struct pt { long x; }; long main() { struct pt a[2]; a[0] = a[1]; return 0; }'
+++ printf 'struct pt { long x; }; long main() { struct pt a[0]; return 0; }'
+++ for t in e1 e2
+++ ./layer6_m2/m2
+++ y=20
+++ ck=46
+++ '[' 20 -eq 20 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/b.out ']'
++++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/b.err
+++ echo 'e1 m2 exit=20 predicted 20 m2: error 20 at byte 59'
+e1 m2 exit=20 predicted 20 m2: error 20 at byte 59
+++ for t in e1 e2
+++ ./layer6_m2/m2
+++ y=20
+++ ck=47
+++ '[' 20 -eq 20 ']'
+++ '[' '!' -s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/b.out ']'
++++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify62k/b.err
+++ echo 'e2 m2 exit=20 predicted 20 m2: error 20 at byte 50'
+e2 m2 exit=20 predicted 20 m2: error 20 at byte 50
+++ echo 'VERDICT checks=47 failed=0'
+VERDICT checks=47 failed=0

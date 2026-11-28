@@ -1,0 +1,17 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | kct_bytes probe 1: every category, offsets in the comments (decimal)
+78 20 0a        # 0-2   line 1: x, space, newline -> TRAILWS 1 1 0x20
+09 0c 01 0a     # 3-6   line 2: tab, form feed (allowed), 0x01 -> CONTROL 2 5 0x01
+1b 7f 0a        # 7-9   line 3: ESC, DEL -> CONTROL 3 7 0x1B, CONTROL 3 8 0x7F
+e2 80 ae 7a 0a  # 10-14 line 4: U+202E then z -> BIDI 4 10 U+202E
+e2 80 8b 0a     # 15-18 line 5: U+200B -> ZERO_WIDTH 5 15 U+200B
+f3 a0 80 81 0a  # 19-23 line 6: U+E0001 -> TAG 6 19 U+E0001
+ef b8 8f 0a     # 24-27 line 7: U+FE0F -> VARSEL 7 24 U+FE0F
+c2 ad 0a        # 28-30 line 8: U+00AD -> INVISIBLE 8 28 U+00AD
+c2 85 0a        # 31-33 line 9: U+0085 -> C1CONTROL 9 31 U+0085
+c3 a9 0d 0a     # 34-37 line 10: e-acute, carriage return (allowed) -> nothing
+ff 0a           # 38-39 line 11: 0xFF -> BADUTF8 11 38 0xFF
+c3 71 0a        # 40-42 line 12: lead broken by q -> BADUTF8 12 40 0xC3
+e0 80 80 0a     # 43-46 line 13: overlong -> BADUTF8 13 43 0xE0
+ed a0 80 0a     # 47-50 line 14: surrogate U+D800 -> BADUTF8 14 47 0xED
+80 0a           # 51-52 line 15: stray continuation -> BADUTF8 15 51 0x80
+77 09           # 53-54 line 16: w, tab, end of file -> TRAILWS 16 54 0x09

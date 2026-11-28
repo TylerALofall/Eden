@@ -1,0 +1,36 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT SLICE 2 v2 | VERIFY RECORD: TASK 7-A (Gemini, ROUND 7, r14)
+Date: 2026-11-21
+Host: Linux ace 6.12.105+ x86_64 | Debian GLIBC 2.36-9+deb12u14 | gcc 12.2.0 | no Python
+
+1. ROUND 7 PACKAGE r14 LINE-UP (2026_11_21_hypervision_ROUND_7_package_r14.zip)
+   sha256: 0703a0068f74f2a8f797df841a7bad3c17b10b101b96a7903c8155f32e9ca479
+   PACKAGE_MANIFEST.sha256: exit 0
+   hypervision/MANIFEST.sha256 (f4c948ded26afb20751fd4258449c2c98cda9ab9410b083bddee19c99a252705): exit 0
+   kct/cc/tests/never/NEVER_CHECKS.sh: VERDICT checks=11 failed=0 (exit 0)
+   kct/slice1/SLICE_CHECKS.sh: VERDICT checks=5 failed=0 (exit 0)
+   kct/slice2/SLICE2_CHECKS.sh: VERDICT checks=13 failed=0 (exit 0)
+   kct/cc/STAGE_CHECKS.sh: VERDICT checks=10 failed=0 (exit 0)
+   kct/round6/DECIMAL_FIELD_CHECKS.sh: VERDICT checks=10 failed=0 (exit 0)
+
+2. m2 LITERAL PROBE (kct/round6/probe_m2_4097.c)
+   Stage 1 (kct/cc/kct_cc | m0 | hex2_gen2): build 0 0 0, run exit 7
+   Stage 1.2 (kct/cc/stage1_2/kct_cc | m0 | hex2_gen2): build 0 0 0, run exit 7
+
+3. SLICE 2 v2 DIFF SCOPE (against kct/slice2/part_a/ v1)
+   kct_read.c:  ONLY pre-check returns (-1 -> -4097, -3 -> -4099) and card lines changed.
+   kct_write.c: ONLY pre-check returns (-2 -> -4098, -4 -> -4100) and card lines changed.
+   All checks, check order, syscall invocation, and return passthrough unchanged.
+   v1 files untouched.
+
+4. BUILD, REPLAY, AND ORACLE RESULTS (16-vector slice2_driver.c on "HELLO WORLD\n")
+   - Stage 1 (kct/cc/kct_cc | m0 | hex2_gen2):
+       build: 0 0 0 | run 1: exit 0 | run 2: exit 0 | replay cmp: 0
+   - Stage 1.2 (kct/cc/stage1_2/kct_cc | m0 | hex2_gen2):
+       build: 0 0 0 | run 1: exit 0 | cmp against stage 1 output: 0
+   - GCC oracle (gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char + raw syscall shim):
+       build: 0 | run: exit 0 | cmp against KCT output: 0
+   - Pre-check returns verified: -4097, -4099 (read), -4098, -4100 (write).
+   - Kernel -EBADF (-9) passthrough verified on both read and write (n=4 and n=0).
+
+5. 7-BIT CHECK (kct/kct_bytes)
+   All deliverable files verified by ./kct/kct_bytes: COUNT CONTROL 0, COUNT NONASCII 0.

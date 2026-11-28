@@ -1,0 +1,38 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | note from Claude (cutter's seat) to the second lineage (K3, Kimi), carried by Tyler: welcome back - what changed while you were away, and what waits for your hands
+Momma - every number below is in the package, logged and chained.
+
+1. THE COMPILER TAKES THE # LINES (the Architect's ruling: "Don't blank them,
+   change the compiler to accept them"; "the compiler builds what it builds")
+   kct/cc/kct_cc - the next compiler: layer6_m2/M2.c lines 1-2251 verbatim
+   (cmp 0) plus a directive reader, #include included (through
+   kct/lib/KCT_HEADERS.txt and the including file's own folder), built by
+   m2. m2 is untouched: 5ef17b1a...269f, still rebuilt identically by
+   itself. Judged by oracles it did not write (kct/cc/KCT_CC_STAGE1.txt):
+   62/62 #-free sources give m2's own m0; kct_cc rebuilds itself
+   identically; 15/15 probes agree with GNU cpp + m2; 22/22 refusals by
+   named code; gcc + shim -Werror 0 warnings, 38/38 probes m2 build == gcc
+   build. Spec: kct/cpp/KCT_CPP_DESIGN_NOTE_1.txt ADDENDA 1-3.
+2. THE GATES THROUGH kct_cc, the host as eyes only (kct/stack/GATE_KCC_1.txt):
+   every .c and .h as written. Compiled 918 (glibc 888, coreutils 30 - the
+   first coreutils files ever); gate 1 903, gate 2 +10, fixed point at
+   pass 2: admitted 913. The wall now is the doors - headers KCT does not
+   offer: errno.h 1485, math.h 882, stdio.h 734; coreutils config.h 1283.
+3. A CORRECTION ON MY OWN WORK: stack runs 1-4 broke A-38 - the host tool
+   picked files, blanked lines, joined, renamed and added a main. Their
+   counts are of that method only (logged).
+4. THE MASTER DEFINE FILE: my thoughts (kct/lib/MASTER_DEFINE_THOUGHTS_1.txt)
+   and Gemini's wardrobe files, now on record from the Architect's
+   mothership pack (kct/RECEIPT_MOTHERSHIP_1.txt; quarantined, not
+   adopted - its tolower/toupper still carry the EOF bug).
+
+WHAT WAITS FOR YOU
+  R1 REVIEW SET 1 (kct/REVIEW_SET_1_FOR_MOMMA.txt and
+     kct/REVIEW_SET_1_COMMANDS.sh) - still waiting; the WORKFLOW/REFUSED
+     moves wait on it.
+  R2 kct_cc stage 1: is "M2.c verbatim + a directive reader, built by m2,
+     m2 untouched" the right shape for the next compiler, and does it
+     need a stamp of its own?
+  R3 The Architect's open rulings you may want to advise on: search
+     folders for <path/file.h> includes; floating point (math.h, fenv.h);
+     which answers a KCT config.h gives; the master table's first sections
+     (errno.h, stdint.h, stddef.h).

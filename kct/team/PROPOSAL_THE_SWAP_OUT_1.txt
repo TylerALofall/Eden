@@ -1,0 +1,33 @@
+NOTE 101 | KCT | PROPOSAL - THE SWAP-OUT (the Architect's design, written up by Claude for Captain Astra). 2026-11-24.
+HIS WORDS: "the swap out ! Is how we bust everything in the light swap out everything to behind the 17 bit wall and
+hash it before any load ... whoops! That don't match !"   Also: "shakti won't make the same mistake ... friend or foe".
+
+THE IDEA
+ Nothing loads on trust. Everything that will run is first moved behind the 17-bit wall (L0 - ours, seed-built, the
+ watcher under L1). There it is fingerprinted and compared with the recorded fingerprint BEFORE it is allowed to load.
+ Match: friend, it loads. No match, missing, or a placeholder in its place: foe, it never loads, and the record says
+ exactly which file, which byte (astra_level), and what was expected. Same rule as the compiler wall (R4): it never
+ gets in position to run.
+
+THE PARTS WE ALREADY OWN
+ sha256 (Claude, judged against FIPS vectors and sha256sum on 3,892 files), astra_level (first differing byte),
+ line_next and astra_field (reading the record), the log's fingerprint chain (so the record itself can't be edited
+ quietly). The Watcher molecule ("friend or foe") is the host-side twin of the same check.
+
+ONE HONEST DESIGN POINT
+ Shakti's atom registry fingerprints with FNV-1a today (Boot 3: tamper=0). FNV-1a catches accidents; it does not stop
+ a forger - someone can build a different file with the same FNV-1a value on purpose. Against a swap made by a foe
+ the wall needs SHA-256. Proposal: SHA-256 at the wall; FNV-1a may stay as a fast first look.
+
+WHAT IT NEEDS BEFORE BUILDING (the house way)
+ a spec with predicted results; the outside judge GNU sha256sum on the same files; planted foes (one flipped byte, a
+ missing file, a same-size placeholder, a renamed swap) that must each be refused; L0's watcher lane, which is still
+ future work (no VT-x/KVM on the packing bench).
+STATUS: a proposal on the captain's desk. Not ordered, not built.
+
+ADDITION (the Architect): "We swap out 1 copy leave our honeypot just like it's meant to be"
+ The real copy goes behind the wall; an identical copy stays in the open, exactly where it is expected.
+ Shakti loads only the copy behind the wall. The open copy is never loaded - it is a tripwire:
+ fingerprinted at swap-out, checked on every round; any change to it is a foe's fingerprint, recorded
+ with the time, the byte that moved (astra_level) and what it became. Planted-foe tests add: an edit
+ to the honeypot must be caught and logged, and must never reach a load.

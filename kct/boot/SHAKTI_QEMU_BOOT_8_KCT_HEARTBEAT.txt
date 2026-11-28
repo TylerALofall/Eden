@@ -1,0 +1,34 @@
+# NOTE 101 | KCT | SHAKTI OS, BOOT 8 - THE FIRST KERNEL CORE MODULE ON OUR CHAIN: THE 1:64:32 HEARTBEAT - the record. Claude, 2026-11-25 13:11 UTC. A TEST: nothing adopted.
+PACKAGE: 2026_11_25_shakti_boot8_kct_heartbeat_and_eden.tar.gz, 131290 bytes, sha256 e9277f2c416b038e1a30858fbaa6c9ee5947a3ecafcce7b0ad3f00010dd29a12; no unsafe paths, no links; MANIFEST OK.
+CHECKED HERE: kct_atoms/kct_shakti_heartbeat.c builds through the KCT lane 0/0/0 (his header as a kct_ copy); the embedded
+  4,394 bytes (FNV-1a 64 0xC3F35DE86AA3EC7F, = his) occur intact inside our own build; no syscall pair; 7 functions,
+  55 references, all relative, every target inside. The Eden bytes are unchanged from Boot 7 (same .S file). Both blobs sit
+  inside the Boot 8 kernel. nm: no gcc Eden. The gcc side of the heartbeat is now only a bridge (shakti_hb_kct_bridge.c):
+  it packs arguments and invokes the KCT bytes - no heartbeat logic left in gcc.
+BOOT: grub 0 both; qemu (timeout 30s) 124 both.
+
+NORMAL KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HSHAKTI_HOME: boot=OK arch=x86_64 kernel_start=0x0000000000100000 kernel_end=0x0000000000140000 avail_ram=0x0000000007F7FC00^M
+  OK: status^M
+  DIAG_RING: cap=32 used=4 total=4 overwritten=0 rejected=0 next_seq=5^M
+  MEM_OWNER: cap=32 used=1 claimed=0x0000000000040000 rejected=0^M
+  TICK_CLOCK: seq=4 epoch=0 frame=4 reg=0 sat=0 events=4/64 dropped=0^M
+  FILE_QUARANTINE: cap=16 used=0 quar=0 recon=0 rej=0 exec_den=0^M
+  MOTHERSHIP: epoch=2 beat=1 ratio=1:64:32 page_cap=1 shapes=3 stopped=0 goal=welcome to Eden^M
+  TOOLCALL_BOOT_1: strlen("welcome to Eden")=15 toupper('s')=S isdigit('7')=1^M
+  TOOLCALL_BOOT_2: hex64=16 ctz=3 strcspn=6 memrchr_off=4 bswap_ok=1 rotl32=0x0000000023456781 rotr32=0x0000000081234567^M
+  TOOLCALL: cap=32 reg=11 ok=10 ref=1 tamper=0 denied=1^M
+  EDEN_BOOT7_FULL_1: bytes=53162 hash=0x321D07B325024B7F fixed_refs=0 syscalls=0 tamper_refused=1^M
+  EDEN_BOOT7_FULL_2: sol_speed_bytes=606 transcript_fnv64=0x3B1BE364EC89A75E gcc_eden_objs=0 status=PASS^M
+  SHAKTI_BOOT8_KCT_HB: bytes=4394 hash=0xC3F35DE86AA3EC7F fixed_refs=0 syscalls=0 gcc_hb_objs=0 status=PASS^M
+  SHAKTI_HOME: status=READY halt=expected_m1^M
+
+PANIC KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HPANIC: file=kernel/kmain.c line=135 code=0x00000000DEAD0001 reason=deliberate panic-and-halt verification test^M
+
+RESULT: PASS both. Honest notes:
+  1. The SHAKTI_BOOT8_KCT_HB line proves the heartbeat BYTES are unchanged (it fingerprints them at run time); its
+     'fixed_refs=0 syscalls=0 gcc_hb_objs=0' is printed text (measured above). Evidence the heartbeat RUNS on those bytes:
+     the mothership boots through it (MOTHERSHIP ... beat=1 ratio=1:64:32), plus his 156 host assertions (his report).
+  2. A catch for Gemini: shakti_hb_init discards the KCT call's result ((void)kct_hb_call), so a failing heartbeat
+     dispatch would start silently. It should refuse to boot instead.

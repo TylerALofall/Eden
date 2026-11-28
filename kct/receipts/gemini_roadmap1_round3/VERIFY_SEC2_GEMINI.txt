@@ -1,0 +1,48 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT MENU | VERIFY RECORD: SECTION 2 BLIND BUILD (Gemini, ROUND 3, r8)
+Date: 2026-11-21
+Host: Linux ace 6.12.105+ x86_64 | Debian GLIBC 2.36-9+deb12u14 | gcc 12.2.0 | no Python
+
+1. ROUND 3 PACKAGE r8 LINE-UP (2026_11_21_hypervision_ROUND_3_package_r8.zip)
+   sha256: dc1e0b27b6592d25c53575ef1efbb5fb00f2d08c25d9f2c4af0be4b464cdad13
+   PACKAGE_MANIFEST.sha256: exit 0
+   hypervision/MANIFEST.sha256 (e0e07e1a890fab0bf7ee527d51a2c3d4e29ad8b5746c05ba54b6c0450126cb4c): exit 0
+   kct/cc/tests/never/NEVER_CHECKS.sh: VERDICT checks=11 failed=0 (exit 0)
+   kct/slice1/SLICE_CHECKS.sh: VERDICT checks=5 failed=0 (exit 0)
+
+2. RECONCILIATION AGAINST kct/menu/SECTION_2_WORD_LIST.txt
+   Total rows on list: 208 (88 MACRO, 43 TYPE, 77 FUNCTION)
+   MENU:                 109 (84 CONSTANT + 25 TYPE)
+   REFUSED:               15 (3 MACRO: st_atime, st_ctime, st_mtime;
+                              12 TYPE: int8_t, timer_t, pthread_spinlock_t,
+                              9 pthread_* union types)
+   CLOSED:                 0
+   ALREADY-IN-SECTION-1:   7 (1 MACRO: NULL; 6 TYPE: int16_t, int32_t, int64_t,
+                              size_t, ssize_t, intptr_t)
+   FUNCTION:              77 (6 fcntl.h + 71 unistd.h; ACTION for later round)
+   Check: 109 + 15 + 0 + 7 + 77 = 208 (unaccounted=0)
+
+3. MEASURED REFUSAL PROBES (kct_cc on r8 trunk)
+   signed char (int8_t):          kct_cc exit 25 (m2: error 25)
+   volatile int (pthread_spinlock_t): kct_cc exit 25 (m2: error 25)
+   st_atime in #if:               kct_cc exit 47 (struct member alias, not constant)
+   timer_t (void *):              refused per NOTE_TO_GEMINI_AND_ASTRA_1 sec 2 (pointer macro ban)
+   9 pthread_* unions:            refused per ROUND_3_ORDERS (m2 has no union)
+
+4. MENU GATES
+   kct_master_definition_sec2.c alone:
+     kct_cc: 0 | m0: 0 | cpp -std=c99 -Werror (F6): 0
+   kct_master_definition_sec1.c + kct_master_definition_sec2.c combined:
+     kct_cc: 0 | m0: 0 | cpp -std=c99 -Werror (F6): 0
+
+5. DUAL-CONTEXT PROBE (#if AND C CODE) + HOST ORACLE
+   All 84 CONSTANTs checked in #if AND in C expressions; all 25 TYPEs instantiated with sizeof():
+     KCT build (kct_cc | m0 | hex2_gen2): 0 0 0
+     KCT binary run: exit 0
+     gcc -std=c99 -Wall -Wextra -Werror build and run: exit 0
+   Host oracle (gcc -std=c99 -Wall -Wextra -Wno-type-limits -Werror against <sys/types.h>, <fcntl.h>, <unistd.h>):
+     ORACLE_VERDICT checked_consts=84 checked_types=25 failed=0 (exit 0)
+   Every CONSTANT value matches host header integer value identically.
+   Every TYPE matches host header sizeof() and signedness identically.
+
+6. 7-BIT CHECK (kct/kct_bytes)
+   Every deliverable file verified by ./kct/kct_bytes: COUNT CONTROL 0, COUNT NONASCII 0.

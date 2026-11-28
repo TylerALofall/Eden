@@ -1,0 +1,11 @@
+/*
+ATOM        kct_errno_is_err
+WORD        INTERNAL
+MEANING     Tests whether status code is non-zero; NOT a C99 standard library function
+INPUTS      code: long - signed status code
+OUTPUT      long - 1 if code != 0, else 0
+ERRORS      none
+SYSCALLS    none
+DETERMINISM pure - output depends only on code
+ORACLE      (code != 0L) ? 1L : 0L under gcc -std=c99
+*/

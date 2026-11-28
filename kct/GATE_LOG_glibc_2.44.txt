@@ -1,0 +1,21 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the gate log: every attempt of the gate tester, one line, chained by tools/fnvchain into GATE_LOG_glibc_2.44.txt | fnv64=a63c5d74d682e261
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_uc.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_839 | fnv64=d296c60c7e530c4e
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_uc.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_839 | fnv64=1f87eef02233f7c0
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_us.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_840 | fnv64=8f5cbf28108cc5b1
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_us.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_840 | fnv64=c2a23821e1e50f35
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ui.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_838 | fnv64=d8d4570efc44ce87
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ui.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_838 | fnv64=3de3e7c56b7c5a4a
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ul.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_843 | fnv64=ea63a044401d2f29
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ul.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_843 | fnv64=d18c67539f1f960b
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ull.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_848 | fnv64=ca449235d02eaf47
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ull.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_848 | fnv64=4747be0be390ca48
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_uc.c | A | m2=0 m0=0 hex2=7 | . | fnv64=98a45bc28c2b5818
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_uc.c | B | m2=0 m0=0 hex2=0 | . | fnv64=42c35a0d7fada8d2
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_us.c | A | m2=0 m0=0 hex2=7 | . | fnv64=6e0a8c7be5a8ddfe
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_us.c | B | m2=0 m0=0 hex2=0 | . | fnv64=29424cdb413df41c
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ui.c | A | m2=0 m0=0 hex2=7 | . | fnv64=cfb96c5ee2b886b6
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ui.c | B | m2=0 m0=0 hex2=0 | . | fnv64=218f8c4345294ec2
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ul.c | A | m2=0 m0=0 hex2=7 | . | fnv64=30acb38d616bc1f5
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ul.c | B | m2=0 m0=0 hex2=0 | . | fnv64=c23ff8ad25613b10
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ull.c | A | m2=0 m0=0 hex2=7 | . | fnv64=2597e1982989512b
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ull.c | B | m2=0 m0=0 hex2=0 | . | fnv64=eed41d5edf18f9fc

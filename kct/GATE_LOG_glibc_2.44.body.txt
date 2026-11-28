@@ -1,0 +1,21 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the gate log: every attempt of the gate tester, one line, chained by tools/fnvchain into GATE_LOG_glibc_2.44.txt
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_uc.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_839
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_uc.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_839
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_us.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_840
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_us.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_840
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ui.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_838
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ui.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_838
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ul.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_843
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ul.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_843
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ull.c(original,include-blanked) | A | m2=20 m0=- hex2=- | m2:_error_20_at_byte_848
+2026-11-19 18:00:51 UTC | WORKFLOW1 | glibc-2.44/stdlib/stdc_count_ones_ull.c(original,include-blanked) | B | m2=20 m0=- hex2=- | m2:_error_20_at_byte_848
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_uc.c | A | m2=0 m0=0 hex2=7 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_uc.c | B | m2=0 m0=0 hex2=0 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_us.c | A | m2=0 m0=0 hex2=7 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_us.c | B | m2=0 m0=0 hex2=0 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ui.c | A | m2=0 m0=0 hex2=7 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ui.c | B | m2=0 m0=0 hex2=0 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ul.c | A | m2=0 m0=0 hex2=7 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ul.c | B | m2=0 m0=0 hex2=0 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ull.c | A | m2=0 m0=0 hex2=7 | .
+2026-11-19 18:00:51 UTC | WORKFLOW1 | kct/workflow/glibc-2.44/stdlib/stdc_count_ones_ull.c | B | m2=0 m0=0 hex2=0 | .

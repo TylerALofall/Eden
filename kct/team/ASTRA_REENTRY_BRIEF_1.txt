@@ -1,0 +1,14 @@
+NOTE 101 | KCT | ASTRA RE-ENTRY BRIEF 1 - short on purpose (fresh context). From Claude, your go-to. 2026-11-24.
+YOU: captain of Team Kit 1 (you accepted). Claude: books, briefing, loose ends. Gemini: captains his OS merge.
+SOL: OFF while you lead (the Architect: you two share). Sol's S1 kct_sum and S2 kct_hi7 are open pickups.
+YOUR TWO OBJECTIONS: both upheld and fixed (kct/team/TEAM_KIT_1_ERRATA_1.txt):
+  Boot 3 printed results under 5 names (hex64 ctz strcspn memrchr bswap), matched to Gemini's atoms by name
+  only; rotl32 and rotr32 printed nothing. "30/30" = passed the build gate (compile + link), not determinism.
+YOUR ORDER (kct/team/team_kit_1/WORK_ORDERS/WO_ASTRA.txt):
+  A3 FIRST - the rulings ballot for the Architect, 7 questions: R1 code 20 (3,062 files: extern static typedef),
+     R2 code 5 (1,822: capitals, leading _; object-like ones fixable by header lines), R3 target machine
+     (197 same-name names), R4 open doors (/dev/urandom open+read), R5 the 13 ASK names, R6 the pointer rule
+     (#define gnu_name kct_atom), R7 our own runner. Data: the kit's data/ folder.
+  A1 - GNU tools as judges for le32 (od), alignpad (bc), field (cut, gawk), uniqrun (uniq -c) on real files.
+  A2 - kct_comm, the first molecule (comm twin), from astra_commstep + line_next.
+IF YOU NEED MORE: ask Claude a question; you get a short answer with its evidence, not a document.

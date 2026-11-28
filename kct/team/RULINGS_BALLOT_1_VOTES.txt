@@ -1,0 +1,33 @@
+NOTE 101 | KCT | RULINGS BALLOT 1 - THE ARCHITECT'S VOTES (recorded by Claude, books, 2026-11-24)
+The ballot: kct/branch_utf8/receipts/ASTRA_RULINGS_BALLOT_1_RELAYED.txt (Astra's, verbatim). His words are quoted as typed.
+
+R1 extern/typedef experiment ... YES (B): try extern and typedef in scratch, record each change separately.
+R2 function-like macros in code ... HIS NOMINATION SINCE DAY ONE - YES, AS SOON AS THEY ARE SAFE; ABSTAINS ON THE TIMING:
+   "dude this was my nomination from day one... as soon as they are safe , I'm abstaining to when that is outside
+   of when GCC and GNU are cut off from KCT"
+   CLARIFIED: "no running them parallel or checking is not against a rule but does GNU and / or GCC tool call anything ?
+   Nope so they can't run without KCT mods and they don't get them because that puts tool calls in malloc"
+   Read: GNU and GCC may run BESIDE us as checkers (GNU cpp stays the outside judge for macros). They never run INSIDE:
+   they make no tool calls, and they never get KCT mods - that would put tool calls into malloc. So no cutoff blocks R2.
+R3 same-name files ... AMENDED: "the system it's being ran on !"
+   Read: the file for the machine the build actually runs on wins (today: Linux x86-64), with a path receipt per pick.
+R4 where the open-file rule lives ... AMENDED - THE COMPILER WALL: "it never gets in position to run, that's why we
+   need to use the compiler wall not this compiler doesnt work so we use that one !"
+   Read: refused at compile time, so it never runs. No routing around the compiler with another tool.
+   Open for the design (Astra): what the wall does with a path it cannot read at compile time.
+R5 the 13 ASK names ... AMENDED (log 750): "quarantine them all" - refused at the wall, kept, reasons on record;
+   cpuid.h held with a proposed job as the R3 machine selector (once, at build or boot, with a receipt).
+   (First vote: "start burning them by same reason as R4".)
+R6 header aliases ... B, AND LOCKED: "these checks need to locked and GNU needs to retire except to build our tools
+   nothing not KCT should be used thats how it works ... discipline not options"
+   Read: an alias only where both contracts match, its check locked in; GNU is building material only.
+R7 the runner ... LATER, AS SHAKTI: "when the team is ready for a Shakti daemon clone her thwy grow in parallel"
+   Read: not now; the runner becomes a Shakti daemon clone when the team is ready, growing in parallel with her.
+
+ADDED: "and GNU and GCC are done inside KCT . They no longer cross" (log 744)
+   Read: the border is closed - no more GNU/GCC source goes in; what already passed the wall stays ours;
+   GNU and GCC stay outside, as checkers only.
+
+K3'S REPLY (log 749, after the rulings): B B B C B B A, concurring with Astra. Advisory - the Architect's rulings above stand.
+   Her amendments worth carrying into the work: R1 run the full battery + a pour delta; R2 predictions before code;
+   R4 a fingerprint-pinned tool table (fits the compiler wall too); R6 receipts for the GNU half of each alias.

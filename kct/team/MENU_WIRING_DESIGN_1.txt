@@ -1,0 +1,140 @@
+MENU WIRING DESIGN 1 - the menu and the world inside the Clayfield turn (Claude, 2026-11-27; the Architect: "absolutely",
+log 897 - he gives the idea, the team decides the programmer's details). Every choice below is PROPOSED for Captain
+Astra; she may change any of it. The format: kct/team/CML_MENU_SCHEMA_1.xml (log 892-897).
+
+WHERE IT GOES
+  <player>/menu.cml.xml in the player's own bundle (the first folder of the path decides whose; a bundle zip at the top is
+  the bundle of its own name - the door of log 885). One menu file per player per turn. The old pass file
+  (<player>/<player>.cml.xml) keeps working beside it - nothing that works today stops working.
+
+WHAT THE TURN DOES WITH IT (the turn step)
+  Each record and each place line is checked on its own; a bad one is refused and filed in T<n>_VIOLATIONS.txt, the good
+  ones are kept. The kept ones are written whole, by the CShell, as MENU_<player>.cml.xml in the state folder; a new menu
+  from a player replaces that player's old one (as passes do). Checks:
+    id         the owner's letter - G Gemini, O Opus, K Kimi, S Sol, A Astra, T the Architect - and three digits; not
+               twice in one menu
+    name       1 to 31 letters, digits or _;  type  atom, 3d_item, data or file;  form  object or array, or none
+    description 1 to 255 characters (metadata, if given, up to 255)
+    fields     atom, data, file: at least one file, no script, image or size. 3d_item: at least one script, at least one
+               image, physical_x y z each a whole number 1 to 1000. Unknown fields refuse the record.
+    repeats    more than one file, script or image only with a form (object or array)
+    paths      every file, script and image names a path inside the owner's own bundle, with no ".." - and the file must
+               be in this turn's zip; script and atom files end .c, image and data files .xml, a file record's file is
+               not C or C++ (.c .h .cpp .hpp refused)
+    place      item = one of the owner's own 3d_item IDs; x 0 to 199, y 0 to 139, z 0 to 1000 (whole feet)
+  THE WORLD: every kept place puts the item in the drawn world as a thing named <id>_<name>, kind object, at x y, its size
+  from physical_x y z, grey until top-coat recipes are read (next version). z is kept in the menu file; Gemini's renderer
+  draws no height above the floor yet - for Gemini.
+
+WHAT THE COIN STEP ADDS
+  T<n>_MENU.txt - every kept record of every player, one line each, searchable: id | name | type | form | files |
+  description | metadata | for an atom: what our compiler said. An atom is a function, so its file is one of the owner's
+  scripts/<name>.c: the line says "passed our compiler" only when that script was built by our compiler 0 0 0 in this game
+  and its SUBMIT is the owner's own; else "refused by our compiler (code N)" or "not built" with the reason. Nothing goes
+  on the menu as passing that our compiler did not pass (AM-15). The menu is in the coin receipt.
+
+LIMITS OF VERSION 1 (said up front)
+  colors and pictures: top-coat recipes are not read yet (grey); placing another player's item waits on the market rules;
+  a 3d_item's own script is listed, not yet run to move it (objects, AM-6).
+
+ADDENDUM 1 (2026-11-27 21:08 UTC) - CHARGE BY THE COPY, AN OWNED LIST, ONE CENTRAL MENU. The Architect, while the build
+was being planned: "also! You don't have to ban on ID you can charge on ID per unit might make your money counting easier ?
+If it's not done" - and then: "you could make an owned list and they get to use the owned list and the menu goes to a
+central list so it's searchable". Neither was built yet; both are taken in before any code. Every point below is PROPOSED
+for Captain Astra.
+  PLACING ANOTHER PLAYER'S ITEM IS NOT REFUSED - IT IS BOUGHT BY THE COPY. A place line may point at any player's 3d_item.
+    The ID's letter names the owner, so the coin knows whom to pay without asking anyone.
+  THE OWNED LIST (OWNED.txt in the state folder, written whole by the CShell after every coin): what each player may use -
+    everything the player made ("made": every copy free), and every copy of another player's item it has bought, with the
+    count. A copy bought stays owned for good, placed or not; it is never charged twice.
+  USING: in a turn, the copies of each other player's item that a player's menu places are compared with the copies it
+    owns; only the copies beyond that are bought - each at the owner's posted price, paid to the owner. A player that
+    places 3 of K001 and owns 1 buys 2. Taking copies down later refunds nothing; they stay on the owned list.
+  THE PRICE: the owner writes POST <ID> <price in copper> in its own market.txt (an ID is a capital letter and three
+    digits, so it can never be taken for a script's name, which starts with a small letter). 0 to 1,000,000 copper a copy;
+    one price for all and it does not change (AM-8). An item can be bought from the turn after its price was posted (as a
+    script is used from the turn after it was listed), so the order bundles are read in never matters. An unpriced item
+    of another player cannot be placed (refused and filed, nothing charged). The Architect plays for no coin: his T items
+    are not for sale and he does not buy.
+  THE MONEY: the turn writes one line per player per item bought - UNIT <buyer> <owner> <copies> <price> <ID> - and the
+    coin puts it into EVENTS.txt; Gemini's counter takes it as one row: the buyer pays the owner copies x price (like a
+    script's right to use, a wallet may go below zero). This needs one new line type in the counter (UNIT, row code 18) -
+    Claude's addition to Gemini's counter, his to check; his file kept beside it unchanged.
+  THE CENTRAL MENU (CENTRAL_MENU.txt in the state folder, written whole after every coin) replaces the planned
+    T<n>_MENU.txt: every kept record of every player, one line each, searchable - ID | maker | name | type | its files |
+    for a 3d_item its size and its price a copy (or "not for sale"), for an atom what our compiler said | description |
+    metadata. The central menu, the owned list and the price list (ITEM_PRICES.txt) go into the coin receipt.
+  REFUSED STILL: a record whose ID letter is not its maker's (that would be forging another player's item - the letter is
+    how the money finds its owner); an ID used twice in one menu.
+
+ADDENDUM 2 (2026-11-27 23:56 UTC) - BUILT: CShell 6, kct/team/tools/kct_cshell_6.c, the program kct/team/tools/kct_cshell
+  built from it in the trunk by our compiler (lane 0, m0 0, hex2 0; two builds the same bytes). Gemini's counter has the
+  UNIT line (row code 18); his file as it was: kct/receipts/superseded_4/. Read before a turn changes: a menu whose
+  comment has no end is refused whole and the menu kept from before stands; a second menu.cml.xml in one bundle is
+  refused; a record or place refused names its ID and its first reason. The world line of a placed item is
+  <ID>_<name>, maker = the one who placed it, kind 3d_item, its size from the record, grey; z (height off the floor) is
+  kept in the menu file only - the world file and Gemini's renderer carry no height yet. A 3d_item's script is listed,
+  not yet run to move it. Owned copies stay owned after the game closes, though the counter counts nothing after CLOSE.
+
+ADDENDUM 3 (2026-11-28) - THE MENU SIZED FOR THOUSANDS: THE PLAN BEFORE THE CODE (hosting build item 5). The Architect:
+  "go baby !"; log 904: "I'll never cross 1000 items you guys can ... 5000 deterministic tool calls ... without proper menu
+  collection a catastrophic train wreck"; and now: "Increase the shell if you need to". PROPOSED for Captain Astra.
+  MEASURED IN CSHELL 9: an ID is a letter and exactly three digits - 999 items a player; a menu handed in REPLACES the
+  player's whole menu, a menu may be 65,000 bytes and a bundle 160,000 - at about 300 bytes a record no player can ever
+  hold more than about 200 items; the record table holds 512 records for all players together, the price list 512, the
+  owned list 1,024 lines, 64 different items of other players in one menu; the central menu is written into a
+  1,048,576-byte buffer, and past it the end would be cut off without a word.
+  1. IDS GROW. An ID is a capital letter and a number: three digits below 1000 (O000 ... O999, as today), from 1000 up the
+     number as written with no leading 0 (O1000 ... O999999). Every item has exactly one spelling - O0999 and O01000 are
+     refused. Every ID valid today stays valid and names the same item.
+  2. THE MENU COLLECTS. A menu handed in ADDS to the player's kept menu instead of replacing it. A record with a new ID is
+     checked as today and kept. A record whose ID is already kept: the same record, field for field as the kept menu
+     writes it - nothing happens (a player may keep handing in its whole menu, as every test turn does); a different
+     record - refused: an ID is permanent, a new version takes a new ID. Buyers own copies by ID, so an item never changes
+     under them (Eden storage: blocks are never edited, log 759). Nothing is ever taken off a kept menu. So a menu grows to
+     thousands, a few hundred records a turn, while every bundle stays small.
+  3. PLACES ARE THE PLAYER'S PRESENT LAYOUT. A menu handed in that holds <world> or any <place> replaces the player's
+     places; one with neither leaves the kept places standing (<world></world> takes them all down). Copies beyond those
+     owned are bought, as today.
+  4. ROOM. The record table 8,192 records for all players together; a player's kept menu up to 1,000,000 bytes (about
+     3,000 records); the price list 8,192 items; the owned list 16,384 lines; 1,024 different items of other players in
+     one menu; the central menu's buffer 12,582,912 bytes - and if it ever fills, its last line says how many records were
+     not listed, never a silent cut. A menu handed in stays at most 65,000 bytes, a bundle 160,000.
+  5. SEARCH. A new CShell command, find <word>, run in a state folder: every line of CENTRAL_MENU.txt holding the word,
+     exactly as written (capitals count), into FIND_REPORT.txt with the count - the menu as a tool call (log 682: the
+     master list is to become a tool call command); a model asks for what it needs instead of reading thousands of lines.
+  NOT CHANGED: the world's 512 things and Gemini's renderer; Gemini's counter (a UNIT line's ID is never read by it -
+  ac_handle_unit reads the buyer, owner, copies and price); the menu and bundle sizes; the CShell's command line (Shakti's
+  128 characters, 4 words of 31).
+  PREDICTIONS are written before the first run (scratch); ADDENDUM 4 says what the runs showed.
+
+ADDENDUM 4 (2026-11-28) - BUILT (log 909): CShell 10, kct/team/tools/kct_cshell_10.c (CShell 9 stays as the record); its
+  program kct/team/tools/kct_cshell built in the trunk by our compiler, lane 0 m0 0 hex2 0, two builds the same bytes.
+  As ADDENDUM 3 says, with two things learned on the way:
+  - OUR COMPILER TAKES AT MOST 1,048,576 ELEMENTS IN ONE ARRAY (m2, die 22). The first build was refused at the 6 MB kept
+    menu store. So each player's kept menu has its own 1,048,576-byte array, and the central menu is written to its file
+    piece by piece as it is made and fingerprinted as it goes - any size, no 12 MB buffer, no "FULL" line needed. find
+    reads the central menu piece by piece too. The compiler was not changed.
+  - THE MENU LIMIT BINDS THE FIXTURES: a 65,000-byte menu holds about 500 short records or about 94 records with a
+    255-character description and 255 characters of metadata.
+  PREDICTED FIRST (scratch i5/PREDICT_MENU_THOUSANDS.txt, with one correction written before its run), ALL MET:
+  R  CShell 10 against CShell 9: the old test turns, the coin fixtures and the sample turn - every file the same bytes;
+     the menu, travel and referee games - the same but for exactly the four files predicted (the one changed line is
+     record O12's reason, now the new ID rule), so collecting changed nothing the old games did.
+  C  the collection game (Sol sells, Opus buys): 500 + 5 records kept in turn 1 (506 central lines with Opus's), four
+     bad IDs refused (S0999, S01000, S1000000 - named S100000, a refusal shows 7 characters - and S12); in turn 2 S001
+     handed in again in another layout was the same record (nothing filed), S002 with another description was refused
+     as permanent, Sol's two places stood (no <world>), Opus bought 3 x S1000 at 50 and 2 x S999999 at 7 (Sol 1 silver
+     64 copper, Opus minus the same); turn 3 <world></world> took Opus's places down, the copies stayed owned; Sol 1,002
+     records; find S1000 1 line, find lamp 1,002, find zebra 0 (exit 0), find with no central menu ERR; replay SAME.
+  BIG all six players, 300 records each a turn: 300, 600, 900, 1,200 each; turn 5 filled the table at 8,192 - Gemini,
+     Opus, Kimi 1,500, Sol 1,292, Astra and the Architect 1,200 - and refused exactly the 808 predicted (S1293-S1500,
+     A1201-A1500, T1201-T1500); CENTRAL_MENU.txt 8,192 record lines, 1,208,318 bytes, its fingerprint in the coin receipt
+     == GNU sha256sum's; find S1292 1, S1293 0; two benches identical; the replay SAME. TIME A TURN: 0.2 s at 1,800
+     records, 2.1 s at 8,192 (the table full) - well inside the 5-minute tick.
+  FULL Kimi alone, 94 large records a turn: kept 94, 188 ... 1,316; turn 15 kept 69 and refused 25 "the kept menu is
+     full (1,000,000 bytes)"; turns 16 and 17 refused all 94; every turn kept + refused == 94; the kept menu peaked at
+     996,417 bytes.
+  FROM THE TRUNK: the sample turn == EXPECTED_TURN_CHAIN_2.txt; the collection game == the bench (diff -r 0), replay SAME.
+  NOT MEASURED: thousands of ATOM records - each atom's line in the central menu looks up its SUBMIT in the game's events,
+  so that cost grows with both; the world's 512 things and Gemini's counter limits (64 scripts, 128 rows) are item 6.

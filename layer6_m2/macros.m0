@@ -1,0 +1,100 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.0 | the macro table: every instruction cc0 will emit
+# One DEFINE per instruction form (A-19 body bound: 64 hex digits). Every
+# body is checked against the GNU assembler by tests/macro_table_test.m0
+# and its twin (A-24 macro-table oracle). Operands follow the macro in the
+# program text: %number for immediates and displacements, @label for
+# branches and calls, $label for addresses, a hex byte for disp8.
+# Register roles (stack machine): rax = current value, rbx = left operand
+# or store address, rcx = shift count, rdx = division remainder.
+
+## ---- stack and frame ----
+DEFINE push_rax 50                  # push rax
+DEFINE push_rbx 53                  # push rbx
+DEFINE pop_rax 58                   # pop rax
+DEFINE pop_rbx 5b                   # pop rbx
+DEFINE push_rbp 55                  # push rbp
+DEFINE pop_rbp 5d                   # pop rbp
+DEFINE mov_rbp_rsp 4889e5           # mov rbp,rsp
+DEFINE mov_rsp_rbp 4889ec           # mov rsp,rbp
+DEFINE sub_rsp_imm32 4881ec         # sub rsp,imm32        operand: %n
+DEFINE add_rsp_imm32 4881c4         # add rsp,imm32        operand: %n
+DEFINE call_rel32 e8                # call rel32           operand: @label
+DEFINE ret c3                       # ret
+
+## ---- constants and addresses ----
+DEFINE mov_rax_imm32 48c7c0         # mov rax,imm32 (sign-extended)   operand: %n
+DEFINE mov_eax_imm32 b8             # mov eax,imm32 (zero-extended)   operand: %n or $label
+DEFINE movabs_rax_imm64 48b8        # movabs rax,imm64     operand: %low %high
+DEFINE lea_rax_rbp_disp32 488d85    # lea rax,[rbp+disp32] operand: %n
+
+## ---- loads: address in rax, value into rax ----
+DEFINE load_u8 0fb600               # movzx eax,byte [rax]
+DEFINE load_s16 480fbf00            # movsx rax,word [rax]
+DEFINE load_u16 0fb700              # movzx eax,word [rax]
+DEFINE load_s32 486300              # movsxd rax,dword [rax]
+DEFINE load_u32 8b00                # mov eax,dword [rax]
+DEFINE load_64 488b00               # mov rax,qword [rax]
+
+## ---- stores: address in rbx, value in rax ----
+DEFINE store_8 8803                 # mov byte [rbx],al
+DEFINE store_16 668903              # mov word [rbx],ax
+DEFINE store_32 8903                # mov dword [rbx],eax
+DEFINE store_64 488903              # mov qword [rbx],rax
+
+## ---- arithmetic: left in rbx, right in rax, result in rax ----
+DEFINE add_rax_rbx 4801d8           # add rax,rbx
+DEFINE sub_rbx_rax 4829c3           # sub rbx,rax
+DEFINE mov_rax_rbx 4889d8           # mov rax,rbx
+DEFINE mov_rbx_rax 4889c3           # mov rbx,rax
+DEFINE imul_rax_rbx 480fafc3        # imul rax,rbx
+DEFINE xchg_rax_rbx 4893            # xchg rax,rbx
+DEFINE cqo 4899                     # cqo (sign-extend rax into rdx)
+DEFINE idiv_rbx 48f7fb              # idiv rbx (signed)
+DEFINE div_rbx 48f7f3               # div rbx (unsigned)
+DEFINE xor_edx_edx 31d2             # xor edx,edx
+DEFINE mov_rax_rdx 4889d0           # mov rax,rdx (remainder)
+DEFINE and_rax_rbx 4821d8           # and rax,rbx
+DEFINE or_rax_rbx 4809d8            # or rax,rbx
+DEFINE xor_rax_rbx 4831d8           # xor rax,rbx
+DEFINE not_rax 48f7d0               # not rax
+DEFINE neg_rax 48f7d8               # neg rax
+DEFINE mov_rcx_rax 4889c1           # mov rcx,rax
+DEFINE shl_rbx_cl 48d3e3            # shl rbx,cl
+DEFINE sar_rbx_cl 48d3fb            # sar rbx,cl (signed)
+DEFINE shr_rbx_cl 48d3eb            # shr rbx,cl (unsigned)
+DEFINE add_rax_imm32 4805           # add rax,imm32        operand: %n
+DEFINE imul_rax_imm32 4869c0        # imul rax,rax,imm32   operand: %n
+
+## ---- comparisons: compare rbx with rax, result 0 or 1 in rax ----
+DEFINE cmp_rbx_rax 4839c3           # cmp rbx,rax
+DEFINE test_rax_rax 4885c0          # test rax,rax
+DEFINE sete_al 0f94c0               # sete al
+DEFINE setne_al 0f95c0              # setne al
+DEFINE setl_al 0f9cc0               # setl al   (signed <)
+DEFINE setle_al 0f9ec0              # setle al  (signed <=)
+DEFINE setg_al 0f9fc0               # setg al   (signed >)
+DEFINE setge_al 0f9dc0              # setge al  (signed >=)
+DEFINE setb_al 0f92c0               # setb al   (unsigned <)
+DEFINE setbe_al 0f96c0              # setbe al  (unsigned <=)
+DEFINE seta_al 0f97c0               # seta al   (unsigned >)
+DEFINE setae_al 0f93c0              # setae al  (unsigned >=)
+
+## ---- widening and narrowing (casts, and finishing a comparison) ----
+DEFINE zext_8 0fb6c0                # movzx eax,al
+DEFINE zext_16 0fb7c0               # movzx eax,ax
+DEFINE zext_32 89c0                 # mov eax,eax
+DEFINE sext_8 480fbec0              # movsx rax,al
+DEFINE sext_16 480fbfc0             # movsx rax,ax
+DEFINE sext_32 4863c0               # movsxd rax,eax
+
+## ---- branches (always near: 4-byte distance, never out of range) ----
+DEFINE jmp_rel32 e9                 # jmp rel32            operand: @label
+DEFINE je_rel32 0f84                # je rel32             operand: @label
+DEFINE jne_rel32 0f85               # jne rel32            operand: @label
+
+## ---- runtime prelude only ----
+DEFINE syscall 0f05                 # syscall
+DEFINE mov_rdi_rbp_disp8 488b7d     # mov rdi,[rbp+disp8]  operand: one hex byte
+DEFINE mov_rsi_rbp_disp8 488b75     # mov rsi,[rbp+disp8]  operand: one hex byte
+DEFINE mov_rdx_rbp_disp8 488b55     # mov rdx,[rbp+disp8]  operand: one hex byte
+DEFINE mov_rdi_rax 4889c7           # mov rdi,rax

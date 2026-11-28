@@ -1,0 +1,36 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 5 M0 | hash anchor for binary (R4)
+binary:        layer5_m0/m0
+sha256:        c3d3f50154a79939c2ebc036c85e7fd5e67ca5f454c0948de1295b24a2972bee
+size:          1369 bytes
+stamp:         VERIFIED (A-6/A-18: oracle agreement + self-host through hex2)
+source:        layer5_m0/m0.hex2        sha256 c4e8e9ae8a729cd93819845ed8b4d2b521713a9040d2f5790e7ee7695b5bc485
+oracle source: layer5_m0/m0_oracle.s    sha256 056de417ee5fd3cef8ae4f302d9f34afcb101a086080c697246ace560233fc9b
+built by:      layer3_hex2/hex2 (sha256 68ecc490...d7e6) from m0.hex2
+rulings:       A-16 outputs hex2 text | A-17 pools | A-18 superset of hex2 | A-19 syntax
+how it was checked:
+  1. GNU as 2.42 + objcopy on m0_oracle.s gives the same 1369 bytes; the
+     oracle object has 0 relocations (checked with readelf)
+  2. self-host: hex2(m0(m0.hex2)) == m0; second generation gives the same
+     text and the same binary
+  3. superset (A-18): hex2(m0(src)) == the shipped binary for all 7 sources
+     built so far (seed, hex1, hex2, catm, hello, loop, m0), and a 1 MiB
+     random od -> m0 -> hex2 round trip
+  4. features: tests/macros.m0 through m0 and hex2 == GNU as on
+     tests/macros_oracle.s (182 bytes); it runs, prints "M0 works" 3 times
+  5. 34 behavior tests: every exit code, every limit at its edge
+  6. syscall audit (objdump): 3 syscall instructions, numbers 1, 60, 0 only
+limits (Law 1, fixed): 1024 macros; names 1-31 characters; macro body 2-64
+  hex digits (32 bytes), even count; 16 MiB output. M0 keeps no label
+  table: labels are hex2's job under A-16, so A-17's 4096 symbols does not
+  apply to M0.
+assembler-computed header fields: e_entry, e_phoff, e_ehsize, e_phentsize,
+  code p_filesz, code p_memsz. All other header bytes are author data (R3).
+history (oracle corrections, both before shipping):
+  - a label named "word" is a reserved keyword in the oracle's syntax; the
+    oracle silently emitted a relocation (zeros). Renamed "wd_start" in both
+    files. New check from this: every oracle object must have 0 relocations;
+    all oracles of Layers 0-4 were rechecked and have 0.
+  - one jump (getc's js err_read) was first written near; the oracle showed
+    short fits. Changed to short.
+  - the code size was measured with wc after the first build (1369), then
+    written into the header; the oracle's label arithmetic agrees (0x559).

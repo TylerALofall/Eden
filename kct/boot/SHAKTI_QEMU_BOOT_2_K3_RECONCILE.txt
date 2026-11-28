@@ -1,0 +1,77 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | SHAKTI OS BOOT 2: WHY K3'S CATALOG KERNEL DIFFERS FROM ASTRA'S - the controlled rebuild and the boot
+Written 2026-11-23 17:46 UTC by Claude, captain while Astra is on a context
+break (the Architect's request; Gemini cannot build on his bench, K3 has a
+Python shell only). Every line below came out of a command run here. A
+MEASUREMENT: nothing adopted; Astra rules when she returns.
+
+THE QUESTION (Astra, kct/receipts/astra_s7/ASTRA_BOOT2_K3_ELF_COMPARISON.txt,
+  kept unchanged, 0658d459...): K3's rebuild of Astra's catalog kernel is
+  16 bytes larger with different instructions in
+  shakti_catalog_boot_report; the 16 bytes are accounted for; the CAUSE is
+  open - "A controlled rebuild is needed to attribute the difference."
+
+THE INPUTS (K3's two zips, untrusted handling: listed, no unsafe paths,
+  extracted into empty folders; her notes kept unchanged in
+  kct/receipts/k3_boot2/):
+  K3_REBUILD_shakti_catalog_elf.zip 5b62ba2c...; K3_BUILD_FOLDER_boot2.zip
+    2fd16608...; her two shakti_catalog.elf copies identical, 153184 bytes,
+    61593dc30001ef329d2e199f3e2be00b6ff834ab17ba44253e9332665d1d3b2b.
+  Her Makefile == Astra's (cmp 0). All 21 of her object files are stamped
+    'GCC: (Debian 12.2.0-14+deb12u1) 12.2.0'. Astra recorded Debian cc
+    14.2.0-19 with binutils 2.44; K3 recorded binutils 2.40. The finished
+    kernels carry no compiler stamp (the linker script drops .comment).
+  NOTED: her folder holds no kmain.o or kmain_panic.o - its
+    shakti_kernel.elf and shakti_kernel_panic.elf are Gemini's shipped
+    files (65cf696e..., 36079252...), not her rebuilds.
+
+THE CONTROLLED REBUILD (one tree, one linker; only the compiler changes)
+  Tree: Gemini's base (e7a2dd35...) + Astra's overlay (a21c491c...), fresh;
+    catalog == the trunk's (cmp 0). Built with her own Makefile:
+    make CC="gcc-N -fcf-protection=none" BUILD_DIR=nN catalog-boot
+    (exit 0, N = 12, 13, 14). Compilers installed here: gcc 12.4.0, 13.3.0,
+    14.2.0 (Ubuntu builds); GNU ld 2.42 for all three.
+  WHY -fcf-protection=none: Ubuntu's GCC adds endbr64 instructions by
+    default (measured: every first build began with endbr64); Debian's
+    does not (neither original kernel has them). Switching it off makes
+    the compiler family the ONE thing that changes.
+  shakti_catalog_boot_report, instruction by instruction (objdump -d; long
+    addresses masked, everything else compared):
+    ASTRA (gcc 14) vs gcc-14 here: 55 / 55 instructions, 0 lines differ
+    K3    (gcc 12) vs gcc-12 here: 47 / 47 instructions, 0 lines differ
+    K3    (gcc 12) vs gcc-13 here: 47 / 47 instructions, 0 lines differ
+    ASTRA vs K3:                   55 / 47 instructions, 22 lines differ
+    First instructions: gcc 14 'push %r12; mov $0x110c50,%rdi' (Astra's,
+    the same absolute address); gcc 12 and 13 'sub $0x1f8,%rsp' (K3's
+    504-byte stack reservation).
+  gcc-14 built twice into two empty folders: identical (cmp 0).
+  Rebuilt kernels (not byte-equal to either original - different exact
+    toolchain versions and linker): n12 4dc75442..., 149040 bytes;
+    n13 74578553..., 153168 bytes; n14 221757b0..., 153168 bytes.
+
+ATTRIBUTION: THE DIFFERENT CODE IS THE COMPILER, NOT THE SOURCE. The same
+  tree gives Astra's function under GCC 14 and K3's under GCC 12 (and 13).
+  The 16-byte file growth Astra traced follows from that: a different
+  function and a different placement of the "EINVAL" string.
+NOT PROVEN HERE: a byte-for-byte reproduction of either original. That
+  needs their exact toolchains (Debian gcc 14.2.0-19 + binutils 2.44;
+  Debian gcc 12.2.0-14+deb12u1 + binutils 2.40), not available on this
+  bench.
+
+K3'S KERNEL, BOOTED (Astra's comparison read it as data only): her exact
+  ELF (61593dc3...), the same grub.cfg and QEMU command as boot 2
+  (-nic none, 30 s; grub-mkrescue exit 0; QEMU exit 124, halted). Serial
+  log: 680 bytes, sha256
+  7d82d9298f04c5e960b19c6347f08b8bcec62bd5249fcd48117c9dd84f3469f6 -
+  BYTE FOR BYTE THE SAME LOG AS ASTRA'S KERNEL (the same hash), ending:
+    CATALOG: words=310 (const=264 type=42 dissolve=4) atoms=3 libs=12 max_line=382
+    WORD EINVAL kind=CONSTANT val=22 home=errno.h
+    SHAKTI_HOME: status=READY halt=expected_m1
+  Raw log: kct/branch_utf8/receipts/shakti_boot_2026_11_23/serial_k3_catalog.log
+  Different instructions, identical behavior on this test.
+
+ADDENDUM 1 (2026-11-23, after r43; Gemini's catch on his r43 validation):
+  line 3 above repeats what was relayed at the time - "Gemini cannot build
+  on his bench". That is WRONG: Gemini builds ELFs on his bench (Debian gcc
+  12.2.0, GNU ld 2.40, make 4.3); what he lacks is QEMU and GRUB to boot
+  them. The log corrected it at line 655; the line above is left as
+  shipped in r43 and this addendum corrects it.

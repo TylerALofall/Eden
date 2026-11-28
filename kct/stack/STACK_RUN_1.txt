@@ -1,0 +1,73 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | stack run 1: every GNU file of the pour checked under KCT with the new names - plan and predictions, written and logged before the run
+Written 2026-11-20 00:09 UTC by a Claude session in the cutter's seat, on the Architect's words
+(chat): There should be way more than that you need to run the big stack and
+make sure all files get checked on the new name !
+
+THE STACK: 16825 files - glibc 2.44: 11440 .c + 3523 .h (the 14963 of the
+earlier gates); coreutils 9.12: 1332 .c + 530 .h (the earlier round took
+the .c only). Read from the quarantined source trees; nothing in them runs.
+
+PER FILE (kct/stack/TOOL_stack_run.sh, test equipment, host bash A-41; the
+translator's job imitated - the translator itself is not built yet)
+  1. Include lines: every line matching ^[ \t]*#[ \t]*include[ \t]*[<"]
+     (a fresh scan of both trees; the earlier glibc data, which skipped
+     comments, is the cross-check).
+  2. Verdict by kct/lib/KCT_HEADERS.txt: NOINC (no include line);
+     FORWARD (every include is an angle header the table maps); UNMAPPED
+     (else - the first unmapped header is named).
+  3. The build: the FORWARD files' OURS .c files and forward headers in
+     front (each once, table order); the file with every include line
+     blanked and our 12 names renamed to kct_ (whole words; never on a #
+     line); one harness line "long main() { return 0; }". m2 | m0 |
+     hex2-gen2; exits recorded; at hex2 exit 7 the missing functions.
+  One row per file: tree path verdict m2 m0 hex2 missing first-unmapped.
+
+PREDICTIONS
+  P1 16825 rows, one per file, no file twice.
+  P2 The 226 ATOMS of kct/STACKS_glibc_2.44.txt (their stack path) all
+     pass 0/0/0.
+  P3 The 1812 glibc files of round 1 variant B (no include line): the
+     same three exit codes as round 1 recorded, every one.
+  P4 FORWARD in glibc: 38 files (the measurement of OPENS_MEASURE_1).
+  P5 Files passing 0/0/0 that did not pass in round 1 or gate 2: 0 (no
+     include-bearing file has passed; the nearest lacks isalpha).
+  P6 Every UNMAPPED row names a header; the headers are ranked by how
+     many files they stop (no number predicted).
+
+RESULTS (2026-11-20 00:15 UTC; the 35 lines above are as logged before the run; the run took 119 s)
+  Rows: kct/stack/STACK_RUN_1_rows.txt (16825 lines, sha256
+  50af2d71f9cffab2efa5d7998d08f110f3314fb4b16a112ed35d9c6b5627bd5f).
+  P1 PASS  16825 rows, 16825 distinct (glibc 14963, coreutils 1862).
+  P2 FAIL as written: 216 of the 226 ATOMS pass. The other 10 are not
+           regressions: 5 are our stdc_count_ones copies, which live in
+           this package, not in GNU's tree (the run never saw them - my
+           prediction named the wrong set); 5 are test programs with their
+           own main that passed round 1 as written (variant A) - this run
+           adds a harness main, so they collide (hex2 exit 6).
+  P3 PASS  all 1812 round-1 variant-B rows reproduce their three exits.
+  P4 FAIL as written: 42 glibc FORWARD, not 38. The 38 were .c files
+           only; the 4 more are .h files that include only string.h
+           (hurd/hurdsocket.h, include/filename.h,
+           sysdeps/generic/calloc-clear-memory.h,
+           sysdeps/generic/memswap.h); all 38 .c are among the 42.
+  P5 PASS  by the translator's rule (an unmapped header refuses the file)
+           226 files pass 0/0/0 - all NOINC, the same as round 1. 0 new.
+  P6 PASS  every UNMAPPED row names its first unmapped header. Of 14727
+           UNMAPPED files the most common first headers: errno.h 1392,
+           config.h 1345, math.h 671, stdio.h 581, stdint.h 419, fenv.h
+           352, features.h 289, stdlib.h 244, dlfcn.h 244.
+  THE TWO GUESSES (logged before any result was read): the Architect,
+  between 500 and 1000; the cutter, about 235 total and 0 new. Raw, 1456
+  rows pass 0/0/0; by the rule, 226.
+  THE 1230: UNMAPPED files that build 0/0/0 once every include line is
+  blanked (1220 glibc, 10 coreutils). Read for real code: 1224 compile
+  to nothing of their own - wrappers whose content is the file they
+  include (e.g. debug/tst-sprintf-fortify-rdonly-dlopen.c is the one
+  line #include "tst-sprintf-fortify-rdonly-mod.c"); 6 hold a function
+  of their own, each held only by one unmapped header (list:
+  kct/stack/STACK_RUN_1_unmapped_clean_fns.txt). A wrapper passing alone
+  proves nothing; whether it passes WITH what it includes is gate 2's
+  question - run 2 (the Architect, chat: run the atoms again because they
+  are deriving other includes).
+  THE NEW NAMES: 2047 files carry at least one of our 12 names; 10883
+  occurrences renamed (never on a # line).

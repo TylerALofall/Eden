@@ -1,0 +1,42 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT ROUND 11 | VERIFY RECORD: TASK 11-B kct_fdinfo PART A (Gemini)
+Date: 2026-11-22
+Host: Linux ace 6.12.105+ x86_64 | Debian GLIBC 2.36-9+deb12u14 | gcc 12.2.0 | no Python
+
+1. ROUND 11 PACKAGE r18 LINE-UP (2026_11_22_hypervision_ROUND_11_package_r18.zip)
+   sha256: 62a4e0dfaba5960ed72ef755bb4b77efd15c63483bc5b4a91e0c8afd54ae7ad9
+   PACKAGE_MANIFEST.sha256: exit 0
+   hypervision/MANIFEST.sha256 (e6215fad1cf0f55d0b15efbf7e116d846f5d084e683387cc7b8e405e8e7cb055): exit 0
+   kct/cc/tests/never/NEVER_CHECKS.sh: VERDICT checks=11 failed=0 (exit 0)
+   kct/slice1/SLICE_CHECKS.sh: VERDICT checks=5 failed=0 (exit 0)
+   kct/slice2/SLICE2_CHECKS.sh: VERDICT checks=19 failed=0 (exit 0)
+   kct/cc/STAGE_CHECKS.sh: VERDICT checks=10 failed=0 (exit 0)
+   kct/round6/DECIMAL_FIELD_CHECKS.sh: VERDICT checks=10 failed=0 (exit 0)
+   kct/cc/stage1_3/STAGE13_CHECKS.sh: VERDICT checks=27 failed=0 (exit 0)
+
+2. CANONICAL M0 CAPTURE AND FINGERPRINT (from trunk, unapproved -> exit 68 as designed)
+   Command: ./kct/cc/stage1_3/kct_cc cap_prog.c 3>&- < /dev/null > cap.M1 2> cap.err 4> fdinfo.m0
+   Exit code: 68
+   Printed fingerprint:
+     KCT_FDINFO_FP_HI 2725387075
+     KCT_FDINFO_FP_LO 1720595564
+   Canonical text fdinfo.m0: 3977 bytes, sha256 09885f2538b9980364d1f56ac99ef75940a0a787418f8a224d3a9287ba9d61b3
+   P6 position invariance (moved after 2 globals and 1 helper function):
+     Exit 68, identical fingerprint 2725387075 1720595564, cmp fdinfo.m0 == 0.
+
+3. TEMPORARY APPROVAL TREE + GCC WITNESS (kct/cc/stage1_3/shim13.c)
+   Trunk menu left untouched; temporary tree approved fdinfo.m0 + FP_HI/FP_LO.
+   - Stage 1.3 build (kct_cc | m0 | hex2_gen2): 0 0 0
+   - GCC witness (gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char
+     -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 shim13.c): exit 0
+   - Bench results (all 6 cases: replay cmp=0, KCT == gcc cmp=0):
+       Pre-checks:  NULL dst -> -4101; NULL base + cap 0 -> -4101;
+                    cap 8 -> -4102 (all A5); cap 0 -> -4102 (all A5)
+       258-byte file:   ret=0  cap=9  010201000000000000  disp=a5010201000000000000a5a5a5a5a5a5  next_read=1 (00)
+       Empty file:      ret=0  cap=9  010000000000000000  disp=a5010000000000000000a5a5a5a5a5a5  next_read=0
+       Pipe ('X'):      ret=0  cap=9  020000000000000000  disp=a5020000000000000000a5a5a5a5a5a5  next_read=1 (58)
+       /dev/null:       ret=0  cap=9  030000000000000000  disp=a5030000000000000000a5a5a5a5a5a5  next_read=0
+       Closed fd:       ret=-9 cap=9  a5a5a5a5a5a5a5a5a5  disp=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5  next_read=-9
+       100B at off 99:  ret=0  cap=9  016400000000000000  disp=a5016400000000000000a5a5a5a5a5a5  next_read=1 (58)
+
+4. 7-BIT CHECK (kct/kct_bytes)
+   All deliverable files verified by ./kct/kct_bytes: COUNT CONTROL 0, COUNT NONASCII 0.

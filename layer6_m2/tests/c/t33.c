@@ -1,0 +1,85 @@
+/* NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.2d | test t33: short and unsigned types, C conversions, large literals, compiled by m2 and by gcc+shim (A-22) */
+long sys_write(long fd, char *buf, long n);
+short sg;
+unsigned short usg;
+unsigned int ug;
+short sa[4];
+unsigned int ua[3];
+unsigned int twice(unsigned int x);
+short neg(short s);
+unsigned int twice(unsigned int x) {
+    return x + x;
+}
+short neg(short s) {
+    return -s;
+}
+long main() {
+    short s;
+    unsigned short us;
+    unsigned u;
+    unsigned int ui;
+    unsigned long ul;
+    unsigned char uc;
+    int i;
+    long l;
+    char out[4];
+    s = -5;
+    if (s != -5) return 1;
+    us = 65535;
+    us = us + 1;
+    if (us != 0) return 2;
+    u = 0;
+    u = u - 1;
+    if (u != 4294967295) return 3;
+    if (u != 0xffffffff) return 4;
+    i = -1;
+    ui = 2;
+    if (i / ui != 2147483647) return 5;
+    l = -1;
+    ui = 1;
+    if (l > ui) return 6;
+    ul = 0;
+    ul = ul - 1;
+    if (ul / 2 != ul / 4 * 2 + 1) return 7;
+    if (ul % 10 != 5) return 8;
+    ui = 4000000000;
+    if (ui / 3 != 1333333333) return 9;
+    us = 40000;
+    if (us / 2 != 20000) return 10;
+    l = 40000;
+    s = l;
+    if (s != -25536) return 11;
+    ug = 3000000000;
+    ug = ug + ug;
+    if (ug != 1705032704) return 12;
+    ul = ug;
+    if (ul != 1705032704) return 13;
+    ug = 4294967295;
+    ul = ug + 1;
+    if (ul != 0) return 14;
+    sa[2] = -7;
+    if (sa[2] + sa[2] != -14) return 15;
+    ua[1] = 4000000000;
+    if (ua[1] < ua[0]) return 16;
+    usg = 50000;
+    sg = -2;
+    if (usg + sg != 49998) return 17;
+    if (twice(3000000000) != 1705032704) return 18;
+    if (neg(-32768) != -32768) return 19;
+    ui = 0x80000000;
+    if (ui != 2147483648) return 20;
+    l = 0x100000000;
+    if (l != 4294967296) return 21;
+    uc = 200;
+    uc = uc + 100;
+    if (uc != 44) return 22;
+    ul = 0;
+    ul = ul - 1;
+    if (ul < 1) return 23;
+    out[0] = 'u';
+    out[1] = 's';
+    out[2] = 10;
+    sys_write(1, out, 3);
+    ul = 0;
+    return 33 + ul;
+}

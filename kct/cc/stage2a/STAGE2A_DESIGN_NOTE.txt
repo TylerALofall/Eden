@@ -1,0 +1,159 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | KCT_CC STAGE 2A - FUNCTION-LIKE MACROS INSIDE #if: the design note, written before any code (Claude, acting captain)
+Written 2026-11-23 19:05 UTC by Claude while Astra rests, at the Architect's
+go ("max ultra code ... take 10 jumps"). A CANDIDATE: built and measured in
+kct/cc/stage2a/; the installed compiler stays stage 1.5; adoption is the
+team's (K3 validates, Astra rules). Spec this extends:
+kct/cpp/KCT_CPP_DESIGN_NOTE_1.txt ADDENDUM 2 e ("function-like #define:
+recorded; a USE of one is refused in stage 1 - STAGE 2, NEXT, expands them").
+
+1. WHY 2A, AND WHY ONLY INSIDE #if (measured first - J1,
+   kct/cc/stage2a/J1_CODE41_UNDER_MAP_D.txt)
+  - Under exact map D (9c5db2eb) 42 glibc files stop first on code 41: ONE
+    in an #if line (include/features.h line 510, '#if __GLIBC_USE (ISOC23)',
+    the math.h trace's wall) and 41 in code text (CONCAT 10, TOLOWER 4,
+    CHECK 3, func 2, TEST 2, NELEMS 2, ...).
+  - THE NEVER GUARD DECIDES THE SCOPE. Three NEVER rows are refused today
+    BECAUSE they use a function-like macro in code text: n01 (ISSPACE(X),
+    the all-caps twin hiding a cast), n03 (assert(X) defined as nothing),
+    n04 (yytestcase(X) defined as nothing), each wanting 41. "A NEVER row
+    never moves" (ROADMAP_1 ADDENDUM 2). Expanding uses in code text would
+    move all three; that is the NEVER principle itself, so it is the team's
+    decision (stage 2B), not this stage's.
+  - INSIDE #if a function-like macro cannot hide code: it only computes the
+    number that chooses a branch, exactly as object-like macros already do.
+    And glibc leans on it there (#if/#elif lines naming a function-like
+    macro, counted by grep over the pinned tree: IS_IN 560,
+    OTHER_SHLIB_COMPAT 420, SHLIB_COMPAT 388, __GNUC_PREREQ 361 - defined in
+    features.h itself - __GLIBC_USE 196 in 47 files, ...). Every header chain
+    opened later meets these.
+  - HONEST SIZE: under today's doors 2A frees at most one file directly.
+    Its worth is the wall moved to where GCC itself stops, and the engine
+    ready for 2B.
+
+2. WHAT CHANGES - ONE PLACE
+  Only pp_eval's expansion step: stage 1.5 expands the #if line with
+  pp_expand (object-like only) and refuses with pp_fncheck (41). Stage 2A
+  expands it with a new engine (the pp_x functions) that handles object-like
+  AND function-like macros by C99 6.10.3. Code text (pp_doline) is NOT
+  touched: it still uses pp_expand + pp_fncheck, so a function-like USE in
+  code text is still 41, byte for byte the old path. #define, #undef, the
+  menu, the doors, the atoms, the fingerprints: unchanged. Function-like
+  bodies stay stored raw, as stage 1.5 stores them (so code 67's
+  identical-redefinition test is unchanged); they are parsed when used.
+  The root property stays: lines 3-2253 == layer6_m2/M2.c lines 1-2251.
+
+3. THE ENGINE (C99 6.10.3; GCC's context model where C99 leaves room)
+  - Tokens: the #if line (after 'defined' is replaced, as in stage 1.5) is
+    cut into preprocessing tokens - identifiers, pp-numbers, character and
+    string literals (with an L/u/U/u8 prefix, one token), the C99
+    punctuators by longest match, any other byte alone. Each token carries:
+    whitespace before it, PAINTED (never expand again), PLACEMARKER.
+  - A stack of contexts: the line itself at the bottom; each macro
+    expansion pushes its replacement as a context, with that macro DISABLED
+    until the context is used up and popped (C99 6.10.3.4p2).
+  - PAINTING (C99 6.10.3.4p2, "no longer available for further
+    replacement even if later (re)examined"): a name read while its macro
+    is disabled is painted for good.
+  - A function-like name is a call only if the next token is '(' - looked
+    for across used-up contexts, which are popped while looking (GCC's
+    model; it decides C99's open case f(2)(9) as GCC does: 2*9*g).
+  - Arguments: split on top-level commas; in a variadic macro the commas of
+    the ... part stay in __VA_ARGS__. Each argument is macro-replaced
+    completely on its own, as if it were the rest of the file, before
+    substitution (6.10.3.1) - except next to # or ##, where it is used as
+    written.
+  - # (6.10.3.2): the argument's spelling as a string literal - inner
+    whitespace one space, none at the ends, \ and " escaped inside string
+    and character literals. (In #if a string is then refused by the
+    evaluator, as in stage 1.5 - 42 - but the operator is built right for
+    2B.)
+  - ## (6.10.3.3): left to right; an empty argument is a placemarker;
+    the pasted spelling must lex as exactly one token.
+  - Rescanning (6.10.3.4): the replacement, with the rest of the line.
+  - __LINE__ __FILE__ __DATE__ __TIME__: as stage 1.5 gives them.
+  - A name left after expansion is 0; 'defined' made by a macro is still
+    45 - the evaluator is unchanged.
+  - No heap: fixed tables (tokens 262144, spelling 2 MiB, contexts 1024);
+    full is 63, as every other table.
+
+4. REFUSED (each counted with its own code; C99 constraint or not C99)
+  70 a call not closed by the end of the #if line
+  71 the wrong number of arguments (C99 6.10.3p4; a variadic macro needs
+     more arguments than named parameters - GCC accepts fewer without
+     -pedantic; KCT keeps C99)
+  72 # in a function-like body not followed by a parameter (6.10.3.2p1)
+  73 ## at the start or end of a replacement list (6.10.3.3p1)
+  74 __VA_ARGS__ outside a variadic macro's replacement list (6.10.3p5)
+  75 a GNU form, not C99: a named variadic parameter (args...),
+     ', ## __VA_ARGS__', __VA_OPT__, or %: (the # digraph) in a
+     function-like body
+  76 a parameter list malformed: not an identifier, a duplicate,
+     __VA_ARGS__ as a name, ... not last
+  77 ## made a spelling that is not exactly one token (6.10.3.3p3)
+  41 is kept for its stage-1 meaning in code text; inside #if 2A no longer
+  produces it. 56 (## in an object-like body, at #define) is unchanged.
+
+5. JUDGED BY (oracles 2A did not write)
+  O1 the root property and the fixed point: m2 builds 2A; 2A builds itself
+     byte-identical; the header size == the file length.
+  O2 GNU cpp on every probe: kct_cc(file) M0 == m2(GNU cpp(file)) M0 with
+     GNU cpp = gcc -E -P -undef -nostdinc -std=c99 -ffreestanding
+     -funsigned-char -D__x86_64__=1 -D__LP64__=1 (the stage-1 oracle,
+     KCT_CPP_DESIGN_NOTE_1 ADDENDUM 2 f), and the built program's exit code
+     == GCC's. Every refusal probe refused with its own code.
+  O3 stage 1.5 as the reference everywhere else: every trunk .c, and every
+     glibc 2.44 and coreutils 9.12 file under map D - same verdict and
+     byte-identical M0, except files 1.5 refused with 41 in an #if line.
+  O4 the NEVER guard: every row where it stands (n01 n03 n04 stay 41).
+  O5 a probe set Claude did not write: Gemini's blind #if probes with GCC's
+     exit codes (asked 2026-11-23; judged when they arrive).
+
+6. PREDICTIONS (logged before any code)
+  P1 root property holds. P2 m2 builds 2A, 2A builds itself identical,
+     header == length. P3 every trunk .c: same verdict, byte-identical M0 as
+     1.5. P4 NEVER: 11 rows as before (n01 n03 n04 41).
+  P5 every accepted probe == GNU cpp's M0 and exit code; every refusal
+     probe its code.
+  P6 GNU trees under map D: only include/features.h changes - from 41 at
+     line 510 to a later first refusal (predicted 64, sys/cdefs.h, near
+     line 540); every other file the same verdict and the same M0.
+  P7 the math.h trace (scratch map 1c769b9f plus sys/cdefs.h mapped to
+     the derived order's first file, include/sys/cdefs.h): past line 510,
+     then stopped at include/sys/cdefs.h line 26 ('IS_IN (libc)', IS_IN
+     undefined - glibc's build force-includes libc-symbols.h) with 42 -
+     the place GCC stops (log 640).
+  P8 POUR 03 (2A under map D): gained 0, lost 0 against map D's 975 -
+     include/features.h still stops (P6). Low confidence on nothing; the
+     count is run, not forecast.
+  P9 kct_cc.c grows by 500 to 900 lines.
+
+ADDENDUM 1 (2026-11-23, still before any code; found by running the probes
+through GNU cpp first)
+  GCC REFUSES 'defined' INSIDE A CALL'S ARGUMENTS: it replaces the arguments
+  before 'defined' reads them - '#if IF1(defined(HAVE))' with HAVE defined
+  as 1 becomes 'defined(1)': "operator defined requires an identifier". C99
+  6.10.1p4 makes a 'defined' that reaches the evaluator through replacement
+  undefined. So 2A moves the 'defined' operator INTO THE ENGINE: read on the
+  #if line itself (the bottom context), with its operand taken unreplaced,
+  exactly as stage 1.5's pass took it; a 'defined' arriving from any macro
+  replacement - a body, or an argument substituted into one - is left as a
+  name and the evaluator refuses it with 45, as stage 1.5 already does for
+  a body. Same results on every line stage 1.5 accepts (O3 measures it);
+  KCT is stricter than GCC in one place, written down: '#if
+  IF1(defined NOT_A_MACRO)' GCC accepts, KCT refuses 45.
+  Probes: p20 rewritten (defined beside calls, not inside them: 34);
+  k45b_defined_in_arguments.c added (45).
+
+ADDENDUM 2 (2026-11-23, after the build; Claude's error in O2's wording)
+  O2 as written - kct_cc(file) M0 == m2(GNU cpp(file)) M0 - is stage 1's
+  oracle and has not held since stage 1.5: stage 1.5 blanks the helpers a
+  program does not call, so its M0 differs from plain m2's on EVERY program
+  (measured: kct/cc/stage1_5/tests/none.c, no macro at all - 2789 bytes
+  each, cmp 1). THE ORACLE AS RUN: GNU cpp does the preprocessing and the
+  proven stage 1.5 compiles its output -
+    kct_cc_2A(file) M0 == kct_cc_1.5(GNU cpp(file)) M0, byte for byte,
+  and the built program's exit code == GCC's (EXPECTED.txt). GNU cpp's
+  output holds no macro, so stage 1.5 compiles it as it compiles anything.
+  Also corrected: the spelling table is 1 MiB, not 2 - m2 refuses any array
+  over 1048576 elements (layer6_m2/M2.c line 857, error 22); the first
+  build stopped there and was fixed before anything ran.

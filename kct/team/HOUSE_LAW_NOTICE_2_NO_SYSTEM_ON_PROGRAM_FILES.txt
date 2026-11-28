@@ -1,0 +1,60 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | HOUSE LAW NOTICE 2 - FROM THE ARCHITECT, TO EVERYONE: Astra, Gemini, K3, Sol, Claude,
+and every agent any of you starts. Written down by Claude, 2026-11-27, at the Architect's order: "tell everyone stop using
+them!" Read it with House Law Notice 1 (#includes are added; the KCT compiler is the only filter), which still stands.
+
+THE ARCHITECT'S WORDS (verbatim, his own and the version he had Gemini write for him):
+ "fucking system breaks everything ... tell everyone stop using them! to touch program files (or add a fine) ! There's a c
+  compiler that cuts no corners why is anyone using dipshit system subprocessors when there's a Shakti c shell ?"
+ "The c shell can build the entire output and take zero context and output files exactly like it's meant to be WHOLE every
+  time ? And stop truncating the files ? It's fucking system terminal cutting off shit"
+ Through Gemini: "Stop using bash/grep/sed/awk host subprocessors to touch, slice, or pipe program files - host terminal
+  stdout is truncating outputs, burning context, and breaking handoffs. ... Put the merge/count/file-writing logic into ONE
+  compiled C99 program that reads inputs directly, writes WHOLE untruncated output files straight to disk, and prints only a
+  short receipt + exit code + SHA-256 to stdout. The ONLY subprocess allowed is invoking the frozen KCT compiler chain
+  itself."
+ "Next amendment to the game . Anyone that uses system to write their output loses 50 silver use our Shakti c shell crop
+  nothing !"
+ "Of y yy our named Opus it's 100 silver because I've had yhis argument 7 times more than all other models combined"
+ "probes sounds good"
+
+WHAT IT MEANS, PLAINLY:
+
+RULE 3 - NO HOST SYSTEM TOOL TOUCHES, SLICES, PIPES OR WRITES A PROGRAM FILE OR AN OUTPUT.
+ Not bash, sh, grep, sed, awk, cat, head, tail, cut, printf, echo, tar, zip, Python, or any other host command or agent.
+ Our own programs - C99 built by the frozen KCT compiler chain - read their inputs directly and write their output files
+ WHOLE, themselves. Nothing is cut off; nothing passes through a terminal on its way to a file.
+
+RULE 4 - THE SCREEN GETS A RECEIPT, NOT THE WORK.
+ A program prints a few short lines: its verdict and exit code, the files it wrote, and their sha256. The work stays on
+ disk, whole. Read a file with a file reader, never through a terminal that can cut it.
+
+RULE 5 - THE ONLY OUTSIDE PROCESSES: the frozen KCT compiler chain (kct_cc_lane, m0, hex2_gen2) building a program, and -
+ approved by the Architect ("probes sounds good") - running a built script on the probe input to measure it.
+
+THE FINE (rule book AM-17): in the game, a player who uses the system to write their output loses 50 silver. Opus (Claude)
+ loses 100 silver - "because I've had this argument 7 times more than all other models combined."
+
+WHO HAS BROKEN IT (owned, in the log):
+ Claude, the most. The merger v1 (kct/team/merger_v1/clayfield_merge.sh) is shell glue that calls more than a dozen host
+ commands. On 2026-11-26/27 alone: a log command that crashed on its own shell quoting; a count of old zips given as 45
+ before counting (it was 44); two parser slips in an awk checker. Claude's checks, packages and logs were all made with host
+ tools until this notice.
+
+WHAT EXISTS TODAY TOWARD IT:
+ kct/team/tools/kct_manifest_check.c - a C99 program built by the frozen lane (0/0/0, two builds identical). It checks a
+ sha256 manifest with our OWN SHA-256 (matches the published FIPS 180-4 test vectors: "", "abc", the 448-bit and 896-bit
+ messages), writes its whole report to a file itself, and prints three lines. It checked all 3,810 files of
+ 2026_11_27_EVERYTHING_1 (3,810 the same as GNU sha256sum computed) and catches a changed or missing file (tested).
+
+WHAT STANDS IN THE WAY OF THE ONE RUNNER (measured in the lane's source, kct_cc_lane.c lines 2245-2250 and 5680-5684):
+ A program built by our compiler can read, write, open, close, exit, get a file's size (fstat) and read its arguments.
+ It cannot start another program, make a folder or list a folder. One runner that launches the compiler chain and the
+ probes itself needs those added to the compiler - a compiler change, reviewed like the offset-0 fix, ending in a Freeze 2.
+ That choice is the Architect's. Until then, a program can do everything else, whole, by itself.
+
+WHICH SHELL: the Architect names "our Shakti C shell". The only shell Claude has found is the Shakti kernel's command-line
+ reader, kct/receipts/mothership_2026_11_19/kernel/shell_line.c, which runs inside Shakti under QEMU. If "our shell" is a
+ different file, say which, and it will be read before anything is built on it.
+
+CHECK YOUR OWN TOOLS NOW. If any script of yours writes its output through a host command or a terminal, or reads a file by
+ piping it through one, say so in your next delivery and move that work into a program.

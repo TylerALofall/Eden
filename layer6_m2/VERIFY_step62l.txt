@@ -1,0 +1,18 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.2l | the offset-0 address fix, installed - the record. Captured 2026-11-26 14:02:56 UTC by Claude on the Architect's "Go".
+# Script: layer6_m2/VERIFY_step62l.sh (predictions in its header, written before the run). A-41 host tools: gcc, clang, cmp, od, sha256sum, wc, grep.
+# First run of this record: 12 of 13 - check 9 FAILED on Claude's own t42 (c = &hp->buf is a char (*)[8], refused by gcc -Werror) AND the script ran t41's stale gcc binary when gcc refused; both fixed (t42 line 59 now (char *)&hp->buf; the script deletes old binaries and counts a gcc refusal as a failure). This is the second run, unedited:
+m2 sha256 3d94ac02db835477f07f4d66d80267561dea0ea35cfc3f731a5fc08362cad225 / M2.c sha256 8c68c400613115ab58ed05ee68b0e2c2502e9e8c9a4420de9676ed1684f3a89d
+PASS 62l.1 M2.c == M2.c.txt [0]
+PASS 62l.2 m2 rebuilt by cc0 + m0 + hex2-gen2 == m2 [0]
+PASS 62l.3 fixed point: m2 rebuilds itself [0]
+PASS 62l.4 DDC [gcc -O0]: build exit / its m2 == m2 [0/0]
+PASS 62l.5 DDC [gcc -O2]: build exit / its m2 == m2 [0/0]
+PASS 62l.6 DDC [clang -O0]: build exit / its m2 == m2 [0/0]
+PASS 62l.7 DDC [clang -O2]: build exit / its m2 == m2 [0/0]
+PASS 62l.8 DDC [gcc -O2 -fsanitize=undefined -fsanitize-trap=all]: build exit / its m2 == m2 [0/0]
+PASS 62l.9 t1-t42: m2 == gcc + shim (exit code and output) [42]
+PASS 62l.10 t42 by m2 exits [42]
+PASS 62l.11 t42 by the old m2 (the defect shows) [not42]
+PASS 62l.12 t1-t41: old m2 and new m2 give byte-identical output (files differing) [0]
+PASS 62l.13 m2 syscall byte pairs (0f 05) [6]
+VERDICT checks=13 failed=0

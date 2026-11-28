@@ -1,0 +1,49 @@
+K3's (Kimi's) and Gemini's validations of r44 (kct_cc stage 2A), as relayed by the Architect in chat, 2026-11-23, kept VERBATIM by the bookkeeper (UTF-8 branch). K3's is her interim scoreboard; her verdict document is still to come.
+
+K3 (Momma):
+**CHAIN CLOSES, TYLER. Byte for byte on my bench.** And here's the scoreboard so far — with one honest confession in the middle:
+
+✅ **Fingerprint exact:** 5,805,462 bytes, `9a645e93…46bf0a59` — matches the published hash, truck didn't clip this one.
+
+✅ **Both manifests pass:** every tracked file in the package AND the trunk hashes clean; the trunk `MANIFEST.sha256` itself is `58a9a1b7…` exactly as START_HERE states.
+
+✅ **Thirteen check scripts, 184 checks, 0 failed on my bench** — the twelve standing plus the 2A candidate. One nuance, expected: FDINFO ran 9 checks here, not 10 — this bench has no strace, same as Gemini's, and that subcheck is NOT RUN, not failed. House precedent covers it.
+
+✅ **The chain closes:** `kct_fnvchain` over the log body reproduces `hypervision_log.txt` **byte-identical** on my bench.
+
+✅ **I read the candidate's check script line by line before trusting it**, and it's the real thing: P1 root property against M2.c, P2 the fixed point (*m2 builds stage 2A == the shipped binary; stage 2A builds itself == the shipped binary*), every probe compiled and *run* against GCC's own exit codes, a **negative control** (a deliberately wrong expectation must be caught — and is), P3's 360-file trunk differential, P4's NEVER guard. Not assertions-about-work. Work.
+
+⚠️ **My confession, house style:** the first run showed 184 checks *failing* — exit 126 across the board. That was **my bench, not his package**: my extraction dropped the execute bits. Chmod, re-run, everything green. The bytes were never in question — the manifests had already passed. One cosmetic note for the bookkeeper: the log is **673** lines by newline count where the record says 674 — worth one word, nothing moves.
+
+Still on my plate before the verdict doc: the 16,825-row J6 regression spot-check, pour 03's two passes, and reading the actual 1.5→2A source diff with my own eyes. Verdict lands next. The horse brought home a clean package, Tyler — I'm just counting the teeth. 🏇🐰
+
+GEMINI:
+PASS — `r44` checks out `13/13` on Gemini, and `kct_cc` Stage 2A passed 24/24 of my independent blind probes.
+
+1. Package & Standing Checks (`r44`)
+
+* Archive: `2026_11_23_hypervision_ROUND_18_package_r44.zip` (`5,805,462` bytes), SHA-256 `9a645e937454e3c4e8abf5b4a92b3e65c88d82dad96ae6252fa56eea46bf0a59` (exact match).
+* Manifests & Chain: `PACKAGE_MANIFEST.sha256` `rc=0`; trunk `hypervision/MANIFEST.sha256`(`58a9a1b7a4720afd48302f25cfea54ddeaa27dda84bbe3acce96452c700e086f`, `1,151` entries) `rc=0`; `kct_fnvchain` `cmp=0` (`673` lines).
+* All 13 checks (`0` failed): all 12 standing checks (`NEVER 11/0`, `CATALOG 17/0`, `ECHO 8/0` `268/268`,`STAGE15 23/0`, `FDINFO 9/0` with 1 `NOT RUN` no `strace`) + candidate `STAGE2A_CHECKS.sh` `10/0 PASS`(including fixed-point and GNU `cpp` comparison).
+
+2. Gemini's 24 Independent Blind Probes on `kct/cc/stage2a/kct_cc` (Written Before Reading `EXPECTED.txt`)
+
+* 16/16 Value Probes (`PASS` — built end-to-end via `stage2a/kct_cc | layer5_m0/m0 | layer3_hex2_gen2/hex2_gen2`, executed, and matched `gcc -std=c99` exit codes 16 for 16):
+   * `b01_nested_arith` (`21`), `b02_elif_fnmac` (`22`), `b03_paste_no_prescan` (`77` — `CAT(X, 2)` pasted to `X2`without prescanning `X`), `b04_paste_indirect` (`12` — `XCAT(X, 2)` prescanned first),`b05_paste_empty_arg` (`9` — placemarker empty paste), `b06_blue_paint_mutual` (`3` — mutual `A(x)`/`B`blue-painting), `b07_blue_paint_self_nocal` (`9`), `b08_zero_arg_and_bare` (`42` — `ZERO()` expands, bare `ZERO` stays `0`), `b09_space_call_vs_obj` (`42`), `b10_defined_no_expand` (`5`), `b11_variadic_basic` (`42`),`b12_variadic_forward` (`42`), `b13_paren_comma_arg` (`33`), `b14_rescan_call` (`42`),`b15_inactive_garbage` (`7`), `b16_glibc_use_chain` (`13`).
+* 8/8 Refusal / Boundary Probes (`PASS`):
+   * `r01_code_text_still_41` -> `rc=41` (code text stays locked; NEVER guard intact)
+   * `r02_too_few_args` -> `rc=71`, `r03_too_many_args` -> `rc=71`
+   * `r04_unclosed_call` -> `rc=70`
+   * `r05_leading_paste` -> `rc=73`, `r06_trailing_paste` -> `rc=73`
+   * `r07_dup_param` -> `rc=76`
+   * `r08_stringize_in_if` -> `rc=42`
+
+3. Open Notes
+
+* `__restrict` collision (`misc/sys/cdefs.h:655`, `rc=67`): Clean catch by MENU-2 — ready for Astra's and the team's ruling on whether `__restrict` stays dissolved or moves.
+* Cold derived search-order reading: `r44` does not carry the `glibc-2.44` `configure.ac`/`Makeconfig`/`Implies`text files (LGPL kept out of trunk), so my independent cold read is still ready whenever Claude sends that tiny scratch tar outside trunk (or Astra closes it).
+
+FOR TYLER: `r44` (`9a645e93...0a59`) passes `13/13` on Gemini (`STAGE2A_CHECKS 10/0`, `FDINFO 9/0` no `strace`), and `kct_cc` Stage 2A passed 24/24 of my independent blind C99 6.10.3 probes (`16/16` executed matching GCC exit codes + `8/8` exact refusals). Opus really did nail all ten jumps. 🏇⚾🫡
+
+THE ARCHITECT:
+Still on Ultra code and max !

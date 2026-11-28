@@ -1,0 +1,11 @@
+# Files in the trunk folder that stay out of the repository: the old package zips at the top (history copies, left out
+# of every package) and the local run outputs of the CShell's check and the load command. The repository holds exactly
+# the files MANIFEST.sha256 names, plus MANIFEST.sha256 itself.
+/*.zip
+/CSHELL_LOG.txt
+/KCT_MANIFEST_REPORT.txt
+/KCT_LOAD_LIST.txt
+/KCT_LOAD_M1.tmp
+/KCT_LOAD_REPORT.txt
+/KCT_LOAD_RESULTS.txt
+/MANIFEST_ADD.txt

@@ -1,0 +1,221 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 2 HEX1 | verification record, captured by bash xtrace (lines starting + are the commands run)
+# captured 2026-11-17 22:41:58 UTC on x86_64, GNU assembler (GNU Binutils for Ubuntu) 2.42
+++ ./layer01_seed/seed
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/hex1_from_seed layer2_hex1/hex1
+++ echo 'seed build == shipped hex1 exit=0'
+seed build == shipped hex1 exit=0
+++ as --64 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/o.o layer2_hex1/hex1_oracle.s
+++ echo exit=0
+exit=0
+++ objcopy -O binary -j .text /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/o.o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/oracle.bin
+++ echo exit=0
+exit=0
+++ cmp layer2_hex1/hex1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/oracle.bin
+++ echo 'oracle == hex1 exit=0'
+oracle == hex1 exit=0
+++ ./layer2_hex1/hex1
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/gen1 layer2_hex1/hex1
+++ echo 'self-host gen1 == hex1 exit=0'
+self-host gen1 == hex1 exit=0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/gen1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/gen1
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/gen2 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/gen1
+++ echo 'gen2 == gen1 exit=0'
+gen2 == gen1 exit=0
+++ ./layer2_hex1/hex1
+++ cmp - layer01_seed/seed
+++ echo 'hex1 builds seed exit=0'
+hex1 builds seed exit=0
+++ ./layer2_hex1/hex1
+++ echo exit=0
+exit=0
+++ as --64 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/h.o layer2_hex1/tests/hello_oracle.s
+++ objcopy -O binary -j .text /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/h.o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/hello_oracle.bin
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/hello /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/hello_oracle.bin
+++ echo 'labels == oracle exit=0'
+labels == oracle exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/hello layer2_hex1/tests/hello
+++ echo '== shipped test binary exit=0'
+== shipped test binary exit=0
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/hello
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/hello
+Hello, hex1
+++ echo 'hello run exit=0'
+hello run exit=0
+++ od -An -tx1 -j 160 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/hello
+ 78 00 40 00 94 00 40 00 a0 00 40 00
+++ printf '$a\n:a'
+++ ./layer2_hex1/hex1
+++ od -An -tx1
+ 04 00 40 00
+++ printf ':a 41 $a'
+++ ./layer2_hex1/hex1
+++ od -An -tx1
+ 41 00 00 40 00
+++ printf ':abcdefghijklmnopqrstuvwxyz012345 '
+++ ./layer2_hex1/hex1
+++ wc -c
+0
+++ echo '32-char name exit=5'
+32-char name exit=5
+++ printf ': 41'
+++ ./layer2_hex1/hex1
+++ wc -c
+0
+++ echo 'empty name exit=5'
+empty name exit=5
+++ printf :Abc
+++ ./layer2_hex1/hex1
+++ wc -c
+0
+++ echo 'uppercase name exit=1'
+uppercase name exit=1
+++ printf ':a :a'
+++ ./layer2_hex1/hex1
+++ wc -c
+0
+++ echo 'duplicate exit=6'
+duplicate exit=6
+++ printf '41 $nope'
+++ ./layer2_hex1/hex1
+++ wc -c
+0
+++ echo 'undefined exit=7'
+undefined exit=7
+++ printf 4:a
+++ ./layer2_hex1/hex1
+++ wc -c
+0
+++ echo 'odd before label exit=2'
+odd before label exit=2
+++ printf '41 4g'
+++ ./layer2_hex1/hex1
+++ wc -c
+0
+++ echo 'bad char exit=1'
+bad char exit=1
+++ ./layer2_hex1/hex1
+++ wc -c
++++ seq 1 256
+++ printf ':l%d\n' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256
+0
+++ echo '256 labels exit=0'
+256 labels exit=0
+++ ./layer2_hex1/hex1
+++ wc -c
++++ seq 1 257
+++ printf ':l%d\n' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256 257
+0
+++ echo '257 labels exit=8'
+257 labels exit=8
+++ ./layer2_hex1/hex1
+++ head -1
++++ seq 1 64
+++ od -An -tx1
+++ printf '$f%d\n' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64
++++ seq 1 64
+++ printf ':f%d\n' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64
+ 00 01 40 00 00 01 40 00 00 01 40 00 00 01 40 00
+++ echo '64 forward refs exit=0'
+64 forward refs exit=0
+++ ./layer2_hex1/hex1
+++ wc -c
++++ seq 1 65
+++ printf '$f%d\n' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65
+0
++++ seq 1 65
+++ printf ':f%d\n' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65
+++ echo '65 forward refs exit=9'
+65 forward refs exit=9
+++ printf 41
+++ ./layer2_hex1/hex1
+++ echo 'stdin closed exit=3'
+stdin closed exit=3
+++ printf 41
+++ ./layer2_hex1/hex1
+++ echo 'stdout full exit=4'
+stdout full exit=4
+++ head -c 1048576 /dev/zero
+++ od -An -tx1 -v
+++ ./layer2_hex1/hex1
+++ wc -c
+1048576
+++ echo '1 MiB exit=0'
+1 MiB exit=0
+++ head -c 1048577 /dev/zero
+++ od -An -tx1 -v
+++ ./layer2_hex1/hex1
+++ wc -c
+0
+++ echo '1 MiB + 1 exit=10'
+1 MiB + 1 exit=10
+++ head -c 1048576 /dev/urandom
+++ ./layer2_hex1/hex1
+++ od -An -tx1 -v /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/r.bin
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/r.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify2/r.bin
+++ echo '1 MiB random round trip exit=0'
+1 MiB random round trip exit=0
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0xb0 layer2_hex1/hex1
+++ grep -c syscall
+3
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x170 --stop-address=0x290 layer2_hex1/hex1
+++ grep -E -B3 syscall
+ 177:	74 16                	je     0x18f
+ 179:	b8 01 00 00 00       	mov    eax,0x1
+ 17e:	89 c7                	mov    edi,eax
+ 180:	0f 05                	syscall
+--
+ 1d0:	eb 05                	jmp    0x1d7
+ 1d2:	bf 0a 00 00 00       	mov    edi,0xa
+ 1d7:	b8 3c 00 00 00       	mov    eax,0x3c
+ 1dc:	0f 05                	syscall
+--
+ 27b:	31 ff                	xor    edi,edi
+ 27d:	be 20 00 60 00       	mov    esi,0x600020
+ 282:	ba 01 00 00 00       	mov    edx,0x1
+ 287:	0f 05                	syscall
+++ for f in hex1.hex0 hex1_oracle.s tests/hello.hex1 tests/hello_oracle.s
+++ cmp layer2_hex1/hex1.hex0 layer2_hex1/hex1.hex0.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in hex1.hex0 hex1_oracle.s tests/hello.hex1 tests/hello_oracle.s
+++ cmp layer2_hex1/hex1_oracle.s layer2_hex1/hex1_oracle.s.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in hex1.hex0 hex1_oracle.s tests/hello.hex1 tests/hello_oracle.s
+++ cmp layer2_hex1/tests/hello.hex1 layer2_hex1/tests/hello.hex1.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in hex1.hex0 hex1_oracle.s tests/hello.hex1 tests/hello_oracle.s
+++ cmp layer2_hex1/tests/hello_oracle.s layer2_hex1/tests/hello_oracle.s.txt
+++ echo 'twin exit=0'
+twin exit=0
+# ADDENDUM 2026-11-17 22:42:20 UTC: full context for each syscall, so the instruction setting eax is visible
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x174 --stop-address=0x182 layer2_hex1/hex1
+++ grep -E '^ +[0-9a-f]+:'
+ 174:	48 85 d2             	test   rdx,rdx
+ 177:	74 16                	je     0x18f
+ 179:	b8 01 00 00 00       	mov    eax,0x1
+ 17e:	89 c7                	mov    edi,eax
+ 180:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x1d7 --stop-address=0x1de layer2_hex1/hex1
+++ grep -E '^ +[0-9a-f]+:'
+ 1d7:	b8 3c 00 00 00       	mov    eax,0x3c
+ 1dc:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x279 --stop-address=0x289 layer2_hex1/hex1
+++ grep -E '^ +[0-9a-f]+:'
+ 279:	31 c0                	xor    eax,eax
+ 27b:	31 ff                	xor    edi,edi
+ 27d:	be 20 00 60 00       	mov    esi,0x600020
+ 282:	ba 01 00 00 00       	mov    edx,0x1
+ 287:	0f 05                	syscall

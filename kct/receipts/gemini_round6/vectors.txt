@@ -1,0 +1,48 @@
+Round 6 Task 6-C | x86-64 LP64 | Blind tests for kct_decimal_field (Gemini)
+Written blind to Astra's implementation, strictly from the card in ROUND_6_ORDERS.txt.
+Reset before each call. A is a 24-byte array (OBJ_A_CAP = 24).
+Use #define OBJ_A_CAP 24 at declaration and handle construction (Buffer Rule).
+A starts "ABCDEFGHIJKLMNOPQRSTUVWX":
+  4142434445464748494a4b4c4d4e4f505152535455565758
+NULL is a null handle (dst == 0).
+BAD is a handle with null base (base == 0) and capacity OBJ_A_CAP (24).
+Computed unsigned long constants (no U/UL suffixes, no literals above m2 range):
+  MAX     = (unsigned long)0 - 1     (18446744073709551615, 20 digits)
+  MAXM1   = MAX - 1                  (18446744073709551614, 20 digits)
+  HALF    = MAX / 2                  (9223372036854775807, 19 digits)
+  HIGHBIT = HALF + 1                 (9223372036854775808, 19 digits, bit 63 set)
+
+Columns: vector dst off value width description
+V1 A 0 0 0 Zero with width 0 (one digit, no terminator)
+V2 A 0 0 1 Zero with width equal to digits (1)
+V3 A 0 0 7 Zero padded to width 7 (GNU wc pipe width)
+V4 A 0 7 0 Single nonzero digit with width 0
+V5 A 0 9 3 Single digit padded above width (3)
+V6 A 0 10 2 Two-digit power-of-10 boundary, width equal (2)
+V7 A 0 12345 3 Width below digit count (no truncation)
+V8 A 0 12345 5 Width equal to digit count
+V9 A 0 12345 8 Width above digit count (3 leading spaces)
+V10 A 4 0 20 Width 20 exact fit at end (19 spaces + '0', [0..3] untouched)
+V11 A 0 MAX 0 20-digit unsigned long max with width 0 ([20..23] untouched)
+V12 A 4 MAX 20 20-digit unsigned long max with width 20, exact fit at end
+V13 A 2 MAXM1 10 20-digit value with width 10 (< digits), interior canaries untouched
+V14 A 2 HALF 20 19-digit signed-max value padded to width 20 (1 space)
+V15 A 2 HIGHBIT 19 19-digit bit-63-set value (catches signed division/mod)
+V16 A 5 987654321 12 Interior write [5..16], bytes [0..4] and [17..23] untouched
+V17 A 17 123 7 Field fits exactly at end of object (17 + 7 == 24)
+V18 A 18 123 7 One byte short due to width padding (18 + 7 == 25 > 24)
+V19 A 22 123 0 One byte short due to digits (22 + 3 == 25 > 24)
+V20 A 5 MAX 0 20 digits one byte short (5 + 20 == 25 > 24)
+V21 A 0 0 21 Width 21 exceeds maximum 20 even with room available
+V22 A 0 1 MAX Width wrap attempt (MAX > 20)
+V23 A 24 0 0 off == cap (no room for even one digit)
+V24 A 25 0 0 off > cap
+V25 A MAX 0 0 off wrap attempt (off > cap)
+V26 NULL 25 0 21 Null handle checked before width=21 and off>cap
+V27 BAD 0 42 5 Null base checked before valid range
+V28 BAD 25 42 21 Null base checked before width=21 and off>cap
+
+Output: one line per vector:
+  V<k> ret=<r> dst=<every byte of dst in two lowercase hex digits>
+For NULL or BAD handle print an empty dst= field.
+On any failure with a valid handle, all 24 bytes of A must remain unchanged.

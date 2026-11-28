@@ -1,0 +1,62 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | receipt: the second lineage's (K3, Kimi) review of kct_cc stage 1 and her advice on the open rulings, relayed by the Architect in chat
+Written 2026-11-20 by a Claude session in the cutter's seat. Her words kept
+verbatim (UTF-8, so in the branch): kct/branch_utf8/receipts/
+MOMMA_REVIEW_KCC_1_AS_RELAYED.txt, sha256 38eef87731c0b2356a7b9181a1df3004
+55236b0eb5b7b4d9b90131f76ef62671.
+
+WHAT SHE VERIFIED IN HER HANDS (her words, summarized)
+  The 511-entry manifest clean and the FNV chain intact; kct_cc rebuilt by
+  m2 | m0 | hex2-gen2 == shipped; kct_cc built by itself == shipped (the
+  fixed point); m2 untouched, 5ef17b1a; m2 == kct_cc byte for byte on
+  #-free sources, M2.c included (230,243 bytes of identical output); the
+  stage receipts consistent with everything she tested.
+  A second lineage: kct_cc's self-host now holds in two
+    pairs of hands.
+
+R2 - HER ANSWER: the shape is right (M2.c verbatim + a directive reader,
+  built by m2, m2 untouched), and kct_cc gets its own stamp - it self-hosts
+  to a fixed point in her hands (A-6). STAMP RECOMMENDED, PENDING THE
+  ARCHITECT'S READ-ALOUD. Not stamped until he reads it.
+
+R1 - review set 1: taken; her next work order.
+
+HER TWO CORRECTIONS, MEASURED HERE - NEITHER REPRODUCES (a finding, not a
+  verdict: two checks that disagree; her command is asked for)
+  C1 "lines 32-2251 verbatim - the header comment was re-wrapped".
+     Measured on the zip she verified
+     (2026_11_20_hypervision_kct_cc_stage1_gates.zip, cold copy):
+     sed -n '3,2253p' kct/cc/kct_cc.c | cmp - <(head -n 2251 layer6_m2/M2.c)
+     -> exit 0. kct_cc.c line 3 is M2.c line 1, the header comment
+     included, byte for byte. kct_cc.c lines 1-2 are kct_cc's own header
+     line and a blank line; "diff layer6_m2/M2.c kct/cc/kct_cc.c" begins
+     "0a1,2" (those two lines added) and its next change is at M2.c line
+     2252 - main, replaced by the directive reader, as the record says.
+  C2 "HANDOFF.txt and hypervision_log.txt aren't in the manifest". Measured
+     on the same zip: its MANIFEST.sha256 has 511 lines and holds both -
+     "f7a53e54...10f  HANDOFF.txt" and "1b99e40e...266  hypervision_log.txt".
+
+R3 - HER ADVICE ON THE ARCHITECT'S OPEN RULINGS (advice; he rules)
+  1 Includes: a printed search list - the including file's folder first,
+    then KCT_HEADERS.txt, nothing else; no host default path ever. (That is
+    kct_cc stage 1's behaviour for "name"; for <name> it uses the table
+    only. Under her list the 10 run-4 files that name tree paths in angle
+    brackets stay refused.)
+  2 Floating point: zero-FPU as doctrine; math.h offers only integer
+    bit-tests (isnan, signbit); frexp and strtod stay closed; software
+    floats, if ever, a Layer-8+ decision.
+  3 KCT config.h: answer GNU's build questions once, freeze every answer as
+    a printed constant, stamp the file, never regenerate per build.
+  4 The master table: errno.h a printed constant table matching Linux;
+    stdint.h and stddef.h by #define aliases only, no typedef anywhere;
+    nothing adopted unverified.
+    ONE ALIAS EXAMPLE DOES NOT HOLD, MEASURED: she wrote "int32_t->long,
+    size_t->long". On m2: sizeof(int) 4, sizeof(long) 8, sizeof(unsigned
+    long) 8 (programs built by m2, exit codes read). C99 needs int32_t to
+    be 4 bytes and size_t unsigned (host gcc, eyes: sizeof(int32_t) 4,
+    (size_t)0 - 1 > 0 true). Built by m2: with size_t as unsigned long,
+    "0 - 1 > 0" is 1; as long it is 0 - every size comparison against a
+    negative would flip. With int32_t as int, 2147483647 + 1 wraps
+    negative (1); as long it does not (0). The aliases that keep C's
+    meaning: int32_t -> int, size_t -> unsigned long - as Gemini's
+    kct_master_defs.h has them. Her rule itself (aliases, no typedef)
+    stands.

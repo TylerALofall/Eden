@@ -1,0 +1,39 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT G2 LINK CHECK SUMMARY (BY: Gemini, 2026-11-24)
+CORPUS: Team Kit 1 library/kct/lib/kct_*.c (803 files)
+TOOLS : team_kit/lane/kct_cc_lane + r52 layer5_m0/m0 + r52 layer3_hex2_gen2/hex2_gen2
+
+TOTAL_FILES           : 803
+LINKED (hex2=0)       : 716  (with own :fn_ > 0: 120; empty shells fns=0: 596)
+MISSING_SYM (hex2=7)  : 72
+OTHER_NONZERO         : 15
+DISTINCT_MISSING_SYMS : 53
+PILOT_388_AGREEMENT   : 388/388 (diffs=0)
+
+TOP 25 MISSING FUNCTIONS (by calling file count):
+     19  printf
+     13  puts
+      9  abort
+      4  memcpy
+      3  exit
+      2  do_test
+      2  strcmp
+      2  usleep
+      1  argp_parse
+      1  be16toh
+      1  be32toh
+      1  be64toh
+      1  error
+      1  f2
+      1  fchmodat
+      1  fcntl
+      1  fsync
+      1  fun2
+      1  getpagesize
+      1  getpid
+      1  getpwuid
+      1  gettext
+      1  hello
+      1  htobe16
+      1  htobe32
+
+VERDICT total=803 linked=716 real_fns=120 empty_shells=596 missing_fn_files=72 other=15 pilot_diffs=0

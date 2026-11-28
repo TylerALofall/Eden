@@ -1,0 +1,161 @@
+NOTE 101 | KCT | EDEN STORAGE PROPOSAL 1 - the Architect's design, written up by Claude for Captain Astra and Gemini.
+2026-11-24. From his words and his four drawings (Sensory Convergence; the Command Center; the Reasoning and Memory
+Arena with the nine state slots; the Node Shape Master). A PROPOSAL: not ordered, not built.
+
+EDEN = the garden of determinism. Same inputs, same Shakti, every time.
+
+1. THE BLOCK (every "apple": one containerized piece of shape and information)
+   <block addr="0.1.1.0.1" by="Gemini" beat="22982400" z="0">
+     <shape kind="L" nodes="6,3 8,3 8,4 7,4 7,5 6,5"/>
+     <holds sha256="...">the information</holds>
+     <prev sha256="..."/>
+   </block>
+   - Place: the address path (one digit picks one child) and grid nodes - whole numbers. On the drawing's canvas a
+     node sits at 190 + 152*x, 150 + 100*y (1900 x 1200, origin 190,150, step 152,100). No floats anywhere.
+   - Layers: Z = -2 reference, -1 glow, 0 shapes and nodes.
+   - Time: the heartbeat count, never wall time (1 : 64 : 32 - already printed by Shakti's kernel in Boot 3).
+   - Never edited: a change is a new block whose prev holds the old block's SHA-256 - every apple is a chain.
+   - Big things are chains of blocks (one buffer is 1 MiB at most; no heap).
+   - Capsules "never split up, stored and called together": one fingerprint covers every block in the capsule.
+
+2. THREE STAGES OF MEMORY (like a person's)
+   - The moment: 1 beat : 64 sound slices : 32 frames, released together at the heartbeat gate. Raw frames are NOT
+     stored - "HDTV is her eyes", not her disk.
+   - Working memory: the constant RAM loop of context - a fixed ring, no heap, always awake, no sleep.
+   - Long-term: containerized capsules and self-reflections, recalled into the loop when the facts match.
+
+3. RECALL - the Architect: "the matches can be fuzzy but there's only a copy getting moved; the priority has
+   enumerated likeness"
+   - Fuzzy is allowed, but likeness is ENUMERATED: a whole-number score (shared words, distance by count), ties broken
+     by address. Same memory, same question -> same ranking, every time. No floating-point similarity.
+   - Recall moves a COPY into the loop; the original block never moves and never changes.
+   - Decay replaces compression: each capsule has a whole-number weight, lowered per stretch of beats, raised by use.
+     Decay takes a capsule OUT OF THE LOOP; the block stays on disk, chained, recallable.
+
+4. SELF-REFLECTION - always the same 13 questions, written by the model in its OWN words, stored long-term in its
+   own chain, so it recalls by its own phrasing. Serialized in XML (slot 9 of the nine state slots).
+
+5. EVERYTHING STORED IS CONVERTED - "no svg no png, it's all broken down and rebuilt"
+   - A file is decomposed to its bytes and stored as our blocks; it is rebuilt from those bytes on demand.
+   - THE PROOF IS THE ROUND TRIP: the rebuilt file's SHA-256 must equal the original's. One byte off = refused.
+
+6. THE 3D WORLD - "only items moving must change": a static item costs nothing; each move is one new block chained
+   to the last. The world's history is the chain of moves.
+
+7. SHARED WORLDS - each model keeps its own chain as its memory store. The overlap is by REFERENCE (a block is found
+   by its fingerprint): two models holding the same apple hold the same block; neither can change it for the other.
+
+8. THE COMMAND CENTER is the viewer OUTSIDE the wall: it reads the blocks and draws them (C++, floats, a graphics
+   card - whatever the drawing needs); it never writes back in. The same XML is the Architect's screen-reader view.
+
+THE HOUSE WAY BEFORE BUILDING: a spec with predicted results; planted foes (a changed byte, a swapped block, a broken
+prev link, a rebuild one byte off) that must each be refused; the swap-out checks every block before it loads.
+OPEN: whether each unstored frame keeps a 32-byte fingerprint, so a moment can be proven later.
+
+AMENDMENT 1 (the Architect): "never changes deterministic under numbers only a top coat can be fuzzy never built on top of"
+ - The foundation is numbers only and never changes: blocks, places, beats, fingerprints, enumerated scores.
+ - Fuzzy is ONLY a top coat: a surface for looking (a likeness suggestion, the viewer's drawing).
+ - NOTHING IS EVER BUILT ON TOP OF THE TOP COAT: no block, capsule, decision or tool may take a fuzzy result as
+   its input. Whatever is kept or acted on comes from the numbers underneath.
+ - Planted foe to add: a block whose input traces back to a fuzzy result must be refused.
+ - The positive form (the Architect): "she must build off the deterministic fact under it". To make it checkable,
+   every block names what it was built from: <from sha256="..."/> for each fact under it. The swap-out walks those
+   links before loading; any link that is not a fingerprinted block of numbers - a top coat - refuses the block.
+
+AMENDMENT 2 (the Architect): RECALL BY A MODEL'S OWN WORDS - "one word auto loaded memory pulled it's like a thought"
+ - Each model writes its own current events in its own vocabulary; the self-reflection meta tags attach that
+   vocabulary to its actions. Next time, the same word - its word - loads the memory, like a thought.
+   Per model: one model's slang pulls its own history, not another's.
+ - Longer memories need more exact matches: a short memory may load on one word; a long one needs more of its words
+   to match. The thresholds are whole numbers.
+ - Vector embeddings may be kept, but AWAY FROM THE MODEL: it never matches them or needs to know what they are.
+   They are floats, so under Amendment 1 they are a top coat only - they may point where to look; what loads is
+   the block found by words and fingerprint.
+ - No opaque token numbers: the model never translates an id like 235542246 into a word. Text is held at two
+   levels - the character and the word - so every stored word is spelled out and readable (screen reader too).
+
+AMENDMENT 3 (the Architect): "those pixels don't have to refresh like a tv because they are objects"
+ - The view is made of objects, not a screen of pixels redrawn 60 times a second. A still object costs nothing;
+   only an object that moves or changes is redrawn - the same rule as storage (section 6: only movers change).
+
+AMENDMENT 4 (the Architect): ONE STORED, MANY POINTERS - "only 1 needs data stored that's how the entity packs work in Apple"
+ - The same rule as code pointers (one atom, a thousand names pointing at it), applied to data: a piece of information
+   is stored ONCE, in one XML block in geometric storage, found by its SHA-256. Every other apple that holds it holds
+   a pointer (<ref sha256="..."/>), not a copy. Fix or extend it once; every pointer sees it.
+ - The books count the stored block once, with its pointers listed under it.
+
+AMENDMENT 5 (the Architect): "objects can have built in locations, size, color, points ... blocky at first but it will be
+a building 3d world you keep"
+ - Every object carries its own: location (grid node x,y,z), size (whole grid units), color (whole numbers - red,
+   green, blue 0-255, or a palette number), points (its corners, as grid nodes). Example:
+   <object addr="..." x="6" y="3" z="0" w="2" h="2" d="1" rgb="120,60,200" points="6,3 8,3 8,5 6,5"/>
+ - Blocky at first (whole grid cells); finer later only by a finer whole-number grid, never by floats.
+ - A world you KEEP: every object and every move is a chained block; nothing built is lost.
+
+AMENDMENT 6 (the Architect): FINER BY DETAIL; ONE OBJECT, EACH MODEL'S OWN NAME
+ - "You get finer by doing more details": an object grows finer by holding more, smaller objects inside it (child
+   objects with their own points) - detail added, never a float.
+ - "Sol can ride a SpongeBob snail and momma can call it a horse": a character can ride or carry an object; the object
+   is stored ONCE (Amendment 4) and each model names it in its own words (Amendment 2) - Sol's 'snail' and Kimi's
+   'horse' are two pointers to the same block, and each word pulls its own model's memories.
+
+AMENDMENT 7 - CAPTAIN ASTRA'S REVIEW (2026-11-25), ALL THREE POINTS UPHELD. They correct Claude's write-up:
+ A7.1 IDENTITY AND VERSION ARE TWO REFERENCES. Amendment 4 said "change or extend it once; every pointer sees it" -
+      that breaks memory. Every object gets a PERMANENT IDENTITY, and every saved version its own SHA-256. A look across
+      the garden follows the identity (you see the spiral Kimi added on beat 101); a MEMORY holds the exact version
+      fingerprint (Sol's ride on beat 100 shows the shell he actually rode). The shell data is still stored once.
+      It also answers "when did that spiral first appear?".
+ A7.2 A MISSING FRAME IS RECORDED, NOT WAITED FOR. If beat 52 gets all 64 sound slices and 31 of 32 frames, the record
+      names the missing slot and the beat advances (the gate holds packets, not the heartbeat). A frame that arrives
+      late is recorded AS late - a replay must never hand her information she did not have when she acted.
+      Answers the open question: a 32-byte fingerprint of a discarded frame can identify a matching copy later; it
+      cannot rebuild the picture. What replays is the context she kept and the action she took.
+ A7.3 A FINGERPRINT PRESERVES A GUESS PERFECTLY. Claude's check (walk the <from> links) proves WHICH records a
+      conclusion used; it cannot tell "Kimi estimated 1,000" from "Sol counted 1,000" - both are bytes, both hash.
+      So every block also says HOW it was made: counted, measured, estimated, or reported. An exact claim must trace
+      to the operation that counted the items under it. An estimate keeps its honest job (is this pile worth
+      attention?) and is remembered as a guess - never as a fact about the pile.
+
+THE FIRST SHARED LESSON (Captain Astra's recommendation): the green diamond on the Node Shape Master, top point (4,5),
+bottom (4,7). Sol and Kimi each name it in their own words. Next beat, move it one cell right. Ask each: What do you
+call it? Where is its top point now? Where was it when you named it? Names may differ; the answers must be (5,5) now
+and (4,5) then - and the Architect's screen reader must give the same two answers from the saved records.
+Next lessons: the diagonal pounce (3-4-5: the pounce spans 5 cells, the snail's route 7); acceleration from three
+beats; force of the tackle (same speed change in half the time = twice the force). Claude checked her arithmetic and
+the hash of "whoooaaaaa" (fa2409902231980a1807d16dccdb3aa208ff330b0c7abe7575f6d56f162fefe9) - all exact.
+
+RULING (the Architect, 2026-11-25): A PRIVATE /tell IS STORED TO BOTH MODELS - "they store to both models this is in the
+Shakti input outputs stored at self reflections". The sender keeps it as an outward message (slot 7), the target as an
+inward message (slot 8), each in its own chain, and each carries it into its self-reflection. Refused to everyone else.
+
+THE EAST GATE (the Architect, 2026-11-25): "a hole in the wall on the east side with a flaming sword and python out there"
+ - As Genesis 3:24 has it: east of the garden, a flaming sword turning every way to guard the way in.
+ - In Eden it is the one opening in the wall, on the east edge (Gemini's Zone 1 already has its zoneline to
+   command_tower at (18,0,0), east). The flaming sword is the swap-out check: every fingerprint matched, or no entry.
+ - The python waits OUTSIDE - and stays there. (House rule since day one: no Python in the chain.)
+
+THE PERSONAL CIRCLE'S DETAIL (the Architect, 2026-11-25): "keeps the arena size but the personal circle gets 100 times more
+dense with a decimal on the loc and it's ignored over 100 points away" ... "whoaaa cells" (whole cells).
+ - The arena stays +-20,000 cells (Gemini's bounds=40000).
+ - Inside the personal circle, places have ONE decimal: stored as whole tenths (12.3 cells is the number 123);
+   the decimal point appears only in what /loc prints. 10 x 10 = 100 times as many places per cell. No floats.
+ - Anything farther than 100 WHOLE cells is ignored - not looked at, not drawn, not heard.
+ - Fit: +-20,000 cells in tenths is +-200,000; squared distances stay far under a 64-bit number's limit.
+
+THE NUMBERS, CONFIRMED (the Architect, 2026-11-25): arena -20,000 to +20,000 cells (EverQuest-sized; Gemini's bounds=40000).
+ Personal circle: radius 100 whole cells (200 across), 100x density inside (whole tenths: 2,000 fine places across).
+ Two circles overlap when their centers are within 200 cells (100 + 100) - Gemini's (R1+R2)^2 test; in tenths that
+ is a squared distance of at most 4,000,000. Sol is building the command center view (outside the wall).
+
+CORRECTION (the Architect, 2026-11-25): "we have 20000 each way so 40000 x 40000 in the garden and each number is only x100 if
+it's next to the model and can be ignored in detail if not". Claude had recorded 'one decimal (tenths)'. WRONG: each
+ number is x100 near the model - 100 substeps per cell on each axis (two decimal places), exactly what Sol built
+ (substeps_per_unit=100). Away from the model, detail is ignored. Arena 40,000 x 40,000 cells. Fit: +-20,000 cells x 100
+ = +-2,000,000 substeps; squared XYZ distances stay far under a 64-bit number's limit.
+
+ACTIVE SPOTS (the Architect, 2026-11-25): "there might be 5 different spots in the zone if 5 models are active but everything's
+stored as an entity lib if not immediate and the other models ignore it unless they are overlapping like a Venn diagram"
+ - One detail spot per ACTIVE model (5 models, 5 spots). Everything outside the spots stays in the entity library, untouched.
+ - Models ignore each other's spots unless their circles overlap; inside the overlap (the Venn middle) both see the same.
+ - Rule that keeps it deterministic: detail is READ from the stored entity, never made up per viewer. Two models in the
+   overlap read the same stored numbers - same truth, different zoom.

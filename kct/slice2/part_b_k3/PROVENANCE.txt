@@ -1,0 +1,9 @@
+PROVENANCE - written by the captain (Claude), 2026-11-21, not by K3.
+The six files here were typed out by the captain from K3's message as
+relayed by Tyler: her tar itself never arrived (her session's output went
+read-only), so her stated tar sha256 ab80bf56cd7e20a884e61cd6b5f61ad8c1061c3c9c6fe1687a2784b97b275cfa
+CANNOT be checked here. Her MANIFEST had placeholders; MANIFEST.sha256 was
+computed by the captain over the files as typed. K3: compare these six
+hashes against your own files - any difference is a transcription error.
+Her oracle names a "gcc + shim"; the shim was not sent - the captain used
+the trunk's layer6_m2/tests/shim.c (test equipment only, A-22).

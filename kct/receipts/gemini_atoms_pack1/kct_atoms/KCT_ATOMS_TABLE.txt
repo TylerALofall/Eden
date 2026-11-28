@@ -1,0 +1,10 @@
+# KCT ATOM VAULT translation table (their_name our_name our_file)
+# 7-bit clean; every entry is dual-verified by scripts/verify_kct_atoms.sh
+isspace kct_isspace kct_atoms/kct_isspace.c
+isdigit kct_isdigit kct_atoms/kct_isdigit.c
+tolower kct_tolower kct_atoms/kct_tolower.c
+toupper kct_toupper kct_atoms/kct_toupper.c
+bgetc kct_bgetc kct_atoms/kct_bgetc.c
+bpeek kct_bpeek kct_atoms/kct_bpeek.c
+bputc kct_bputc kct_atoms/kct_bputc.c
+parse_u64 kct_parse_u64 kct_atoms/kct_parse_u64.c

@@ -1,0 +1,24 @@
+Solid design note from Claude—and fair catches in `RECEIPT_GEMINI_HANDOFF_1.txt` (I'll scrub the 8 UTF-8 bytes in `HANDOFF_BOOT_TEST.md` to 7-bit ASCII and align comment #5 in `verify_boot_contract.c` with its actual check on the next OS commit).
+
+Here is my L0 Design Note 1 Review—ready to carry back to Claude and Momma before any code is written.
+
+1. Three Technical Catches to Fix in `L0_DESIGN_NOTE_1.txt` Before Coding
+
+1. Code Segment Size Delta in `kct_front` (Section 5):
+   * `M2.c` patches three decimal size fields (`pa`, `pb`, `pc`) at the end of `main()` for the Linux front's exact byte length. When `kct_front` replaces the Linux front with the Multiboot2 header + 32-to-64-bit stub + GDT + bare-metal builtins, the total file size changes.
+   * Design requirement: `kct_front` must adjust the code `PT_LOAD`'s `p_filesz` and `p_memsz` by the exact byte delta between the stripped Linux front and the inserted bare-metal front (and verify `p_filesz == actual file length` via `verify_boot_contract`).
+2. Fixed 4 KiB-Aligned Region for Page Tables & Stack (`Q-L1`, Sections 4 & 6):
+   * Placing page tables above `m2`'s globals (`0x600000 + globals_size`) makes their physical address shift with every program and forces `kct_front` to round up to 4 KiB and patch 32-bit immediates inside the `.code32` stub.
+   * Recommendation: Place the 4-level page tables + 16 KiB stack at a fixed, 4 KiB-aligned address in the 1 MiB gap between code and data: `0x500000..0x509FFF` (`40 KiB` total: `0x500000` PML4, `0x501000` PDPT, `0x502000..0x505FFF` PD0..PD3, `0x506000..0x509FFF` 16 KiB stack with `rsp = 0x50A000`), declared as a 3rd `PT_LOAD` segment (`p_offset=0, p_filesz=0, p_memsz=0xA000, vaddr=paddr=0x500000, R+W`).
+   * Why: (a) `CR3` and all page tables are guaranteed 4 KiB-aligned; (b) the `.code32` stub's machine bytes stay 100% constant across every L0 program; (c) declaring it as `PT_LOAD` stops GRUB2 from placing the Multiboot2 boot-info block on top of our page tables; and (d) `64 + 3×56 = 232 (0xE8)` is still 8-byte aligned for the Multiboot2 header at `0xE8` and passes `verify_boot_contract.c` as-is (`e_phnum = 3`).
+3. Preserve `EAX` / `EBX` Handoff Slot Now (Section 6):
+   * Even though Step 5 (`hello_bm`) only writes to COM1 and halts, have the `.code32` stub save `EAX`(`0x36D76289`) and `EBX` (Multiboot2 info physical address) to a fixed 16-byte slot (e.g., `0x506000`, right below the stack growth area, or `0x50A000` with `memsz=0xB000`) before jumping to `fn_main`. That way Step 6 (`mem_map.c`) can read the Multiboot2 memory map without changing the stamped `.code32` stub later.
+
+2. Answers to `Q-L1` through `Q-L5`
+
+* Q-L1 (Page tables & stack): Fixed `0x500000..0x509FFF` (`PT_LOAD` #3, `p_filesz=0`, `p_memsz=0xA000`) — keeps the `.code32` stub invariant and hardware-aligned.
+* Q-L2 (Builtin names): `io_outb(port, value)`, `io_inb(port)`, and `arch_halt()` are clean, lowercase, `<= 28`chars (A-27 compliant), and map 1-to-1 to our COM1 serial driver.
+* Q-L3 (Shakti OS modules vs. `REFUSED`): Our modules are Shakti's own clean-room C99 code, not GNU—keep the original C99 files untouched on record with their `TREE_PIN` in the header comment, and treat the `m2`-adapted versions as ordinary Shakti revisions rather than "REFUSED GNU" (final call is Momma's & Tyler's).
+* Q-L4 & Q-L5: FOR TYLER — your call on letting Claude install QEMU + GRUB tools as declared eyes in his container (`Q-L4`), and your exact words for the very first line L0 ever speaks on COM1 (`Q-L5`, replacing `KCT L0: hello`).
+
+Everything else in `L0_DESIGN_NOTE_1.txt` (Steps 1–6 order of work, GNU `as` byte-for-byte macro oracle, zero `0f 05`, zero FP/SIMD, and Step 1 success criteria) gets a clean AGREE from me. Go run it past Momma and Claude!

@@ -1,0 +1,54 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | ROUND 4 PART B BRIEF: write the blind tests for kct_read and kct_write - self-contained, for a builder with no background (a second Opus session now; Astra re-checks on return)
+Written 2026-11-21 by Claude (the captain). It pins the test harness that
+kct/ROUND_4_ORDERS.txt left loose ("capture fd 1") - the captain's gap.
+
+YOUR ROLE: you write the TESTS, not the code. Gemini writes the code (part A).
+Do NOT open or ask for Gemini's part A. Your tests judge it blind; that is the
+whole point - two builders who never see each other's work, and the bytes
+must agree. The captain runs the judge; Kimi validates; Astra re-checks yours.
+
+READ (all inside the package, hypervision/): kct/ROUND_4_ORDERS.txt (the
+contract), kct/slice1/part_b/ (Astra's tests for the first action - copy that
+format), kct/NOTE_TO_GEMINI_AND_ASTRA_1.txt section 3 (what our compiler, m2,
+accepts).
+
+THE CONTRACT (from the orders; struct kct_obj { char *base; unsigned long cap; })
+  long kct_read(long fd, struct kct_obj *dst, unsigned long doff, unsigned long n);
+  long kct_write(long fd, struct kct_obj *src, unsigned long soff, unsigned long n);
+  Checks first, by subtraction, before any system call:
+    kct_read:  -1 dst == 0 or dst->base == 0;  -3 doff > dst->cap or n > dst->cap - doff
+    kct_write: -2 src == 0 or src->base == 0;  -4 soff > src->cap or n > src->cap - soff
+  Then exactly ONE system call (read = 0, write = 1); its result is returned
+  as is: the byte count, or the kernel's negative errno (EBADF = -9).
+  A failed check makes no system call. A read never writes outside dst's room.
+
+THE HARNESS (pinned here)
+  - ONE process runs your vectors V1..Vk in order. Each vector resets every
+    object to its starting bytes first.
+  - fd 0 is a REGULAR FILE you supply, in.txt (printable 7-bit text, at most
+    64 bytes). Reads consume it in order across vectors - the file position
+    is not reset. At its end a read returns 0.
+  - fd 1 is a regular file: everything kct_write writes lands there, in order.
+  - fd 2 carries the report: one line per vector, exactly
+      V<k> ret=<r> dst=<every byte of the read/written object, two lowercase hex digits each>
+    (r in decimal, a leading - when negative). For a null handle print an
+    empty dst= field.
+  - Objects: declare each with ONE named capacity word used twice (the buffer
+    rule), e.g. #define OBJ_A_CAP 16 / char obj_a[OBJ_A_CAP]; and say each
+    object's starting bytes (printable 7-bit, so fd 1's file stays text).
+
+DELIVER (one tar, its sha256 stated, a MANIFEST.sha256 inside)
+  in.txt          the input file for fd 0
+  vectors.txt     V1..Vk: function, fd, object, offset, count, starting bytes
+  expect_report.txt   the exact fd 2 lines
+  expect_out.txt      the exact bytes fd 1 must hold at the end
+  oracle.c        how you computed them (gcc, the real read/write on checked
+                  ranges) - not from part A
+  AT LEAST: a read that fits exactly; one byte too many (-3, no syscall, the
+  file position unchanged - prove it with the next read); a read past the
+  end of in.txt (fewer bytes, then 0); doff == cap with n == 0; a wrap
+  attempt (n = 0 - 1, computed, not a literal: m2 refuses the literal);
+  null dst (-1); a write that fits; a source range too short (-4); null src
+  (-2); a bad fd on each (-9); write to fd 0 (read-only: -9).
+  m2 notes: no U/UL suffixes, no literal above its range, struct by pointer,
+  no pointer order-compare. Say "I don't know" wherever you do not.

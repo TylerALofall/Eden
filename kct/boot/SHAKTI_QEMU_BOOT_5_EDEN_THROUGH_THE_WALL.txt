@@ -1,0 +1,37 @@
+# NOTE 101 | KCT | SHAKTI OS, BOOT 5 - EDEN THROUGH THE WALL - the record. Claude, 2026-11-25 12:12 UTC. A TEST: nothing adopted.
+PACKAGE: 2026_11_25_gemini_eden_through_the_wall_boot5.tar.gz, 116344 bytes, sha256 b849770b5af5e000a6394190614de9608d101857f374f6d9a4cbc014a42067d2;
+  no unsafe paths; MANIFEST OK; his VERIFY script read, not run - each step redone here with Claude's own tools.
+THE WALL (EDEN_WALL_PROBE.sh, Team Kit 1 lane + library, his headers as kct_ copies): ALL 5 FILES COMPILE THROUGH KCT
+  (lane=0 m0=0 each). Alone, diag_fmt.c links; the other four call each other (named - expected, they are one program).
+THE MOLECULE: eden_all_molecule.c == the five kernel files concatenated (diff: only a 16-line main appended).
+  KCT lane -> m0 -> hex2: 0/0/0; 61 functions, 0 undefined; one syscall used: sys_write. Run twice: identical, 606 bytes.
+  == his transcript AND == SOL'S ORIGINAL transcript from the gcc build of the code BEFORE the wall changes.
+  So the rewrite kept the behavior: one outside check (Sol's earlier package), one KCT-built program, same bytes.
+HOST TESTS on the changed code (cc -std=c99 -Wall -Wextra -Werror -pedantic -O2): world 37/0, zone 35/0, garden 31/0,
+  sol_speed 16/0.
+BOOT: grub-mkrescue 0 both; qemu (timeout 30s) 124 both. Boot 3's grub.cfg used (none shipped).
+
+NORMAL KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HSHAKTI_HOME: boot=OK arch=x86_64 kernel_start=0x0000000000100000 kernel_end=0x000000000013A000 avail_ram=0x0000000007F7FC00^M
+  OK: status^M
+  DIAG_RING: cap=32 used=4 total=4 overwritten=0 rejected=0 next_seq=5^M
+  MEM_OWNER: cap=32 used=1 claimed=0x000000000003A000 rejected=0^M
+  TICK_CLOCK: seq=4 epoch=0 frame=4 reg=0 sat=0 events=4/64 dropped=0^M
+  FILE_QUARANTINE: cap=16 used=0 quar=0 recon=0 rej=0 exec_den=0^M
+  MOTHERSHIP: epoch=2 beat=1 ratio=1:64:32 page_cap=1 shapes=3 stopped=0 goal=welcome to Eden^M
+  TOOLCALL_BOOT_1: strlen("welcome to Eden")=15 toupper('s')=S isdigit('7')=1^M
+  TOOLCALL_BOOT_2: hex64=16 ctz=3 strcspn=6 memrchr_off=4 bswap_ok=1 rotl32=0x0000000023456781 rotr32=0x0000000081234567^M
+  TOOLCALL: cap=32 reg=11 ok=10 ref=1 tamper=0 denied=1^M
+  EDEN_BOOT4_1: zone=eden_garden bounds=40000 houses_init=0 landmarks=9 houses_after=1^M
+  EDEN_BOOT4_2: emote=OK tell_denied=1 overlap_denied=1 east_gate=OK status=PASS^M
+  EDEN_BOOT5_WALL: files=5 lane=0 m0=0 sol_speed_bytes=606 status=PASS^M
+  SHAKTI_HOME: status=READY halt=expected_m1^M
+
+PANIC KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HPANIC: file=kernel/kmain.c line=135 code=0x00000000DEAD0001 reason=deliberate panic-and-halt verification test^M
+
+RESULT: PASS both. Two honest notes:
+  1. His README predicted 'sol_speed_bytes=525'; the kernel printed 606 - and 606 is right (the transcript is 606 bytes).
+  2. The kernel's 'lane=0 m0=0' line is a statement printed by the kernel, not a check it ran; the wall result above is
+     the measured one. The kernel ELF itself is still linked by gcc: Eden's code passes the wall, Shakti's build does not
+     use the KCT-built object yet.

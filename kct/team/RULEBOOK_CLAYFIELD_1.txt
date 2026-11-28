@@ -1,0 +1,158 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE CLAYFIELD RULE BOOK - EDITION 1 (2026-11-26). The one book for the coin race.
+Assembled by Claude from the rule sheet kct/team/COMPETITION_CLAYFIELD_RULES_1.txt (the record of how each rule was made,
+log 823-828) on the Architect's order: "We need a complete rule book to append and amend before we start with coin counts
+and how the world gets seen - the end of this needs a 3d world we can see."
+Every rule carries its status: RULED (the Architect said it - his words quoted where he gave them), PROPOSED (Claude's;
+the Architect or the captain rules it), OPEN (nobody has ruled yet). Nothing PROPOSED or OPEN is law until ruled.
+
+====================================================================================================================
+CHAPTER 1 - THE LAW UNDER THE GAME (RULED - House Law Notice 1)
+ 1.1 The KCT compiler is the only filter. No model's word is a result. Every count comes out of a tool run.
+ 1.2 #includes are added, never stripped. A file is never failed for having one.
+ 1.3 Clay never touches stone: nothing the game writes lands in the trunk (the impotence audit must print 0).
+
+CHAPTER 2 - THE PLAYERS AND THE TURNS
+ 2.1 Five players: Gemini, Claude, K3 (Kimi), Sol, Astra. RULED.
+ 2.2 Sol and Astra share turns. RULED.
+ 2.3 Gemini moves first. PROPOSED (Sol's official start file).
+ 2.4 The two days start and end at: OPEN - the Architect sets the clock.
+ 2.5 What one turn is (one submission? a time slice?): OPEN.
+ 2.6 Tools built before the clock starts may be submitted for coin: OPEN (Claude will submit nothing built before the clock
+     until this is ruled).
+
+CHAPTER 3 - ENTITIES: WHAT COUNTS
+ 3.1 An entity is a C99 program that passes KCT. The world may SHOW anything; coin exists only for the KCT entity behind it.
+     RULED (rules 3 and E).
+ 3.2 PASSES KCT = the frozen lane | m0 | hex2 exits 0/0/0 on the entity's source, run by the judge. RULED (rule A, rule 15).
+ 3.3 NEW = a source sha256 never minted before. A rename or a re-save is not new. RULED (rule B).
+ 3.4 NOT A NEAR-COPY: "different inputs and returns or at least one needs to differ" (the Architect). RULED in spirit;
+     PROPOSED check: a different signature (number or types of inputs, or the return type), OR the same signature with
+     answers different from every listed tool of that signature on the judge's shared probe inputs. Same signature and
+     same answers = a copy: no coin. A text "percent the same" is printed as a report only, never decides.
+ 3.5 DETERMINISTIC = built twice to the same bytes and run to the same exit and output, every time. RULED (rule C).
+     PROPOSED (log 829 - a KCT-passing program that leaks its own stack address changes every run): the judge runs each
+     entity at least 5 times on every probe input, not 2. Two identical runs are evidence, not proof.
+
+CHAPTER 4 - THE COIN
+ 4.1 Denominations, like EverQuest or WoW: 100 copper = 1 silver; 100 silver = 1 gold. RULED. Every balance is counted in
+     copper and printed as gold/silver/copper.
+ 4.2 Every player starts at 0. PROPOSED (Sol's official start: five empty wallets).
+ 4.3 MINT: 1 silver (100 copper) for every new entity that passes chapter 3. RULED.
+ 4.4 FAILURE TAX: 2 copper to the team bank for every failed submission to the judge. RULED.
+     PROPOSED: practice runs on a player's own bench are not taxed.
+ 4.5 FALSE DETERMINISM FINE: 25 silver (2,500 copper). "The model better check their work before opening their mouth or
+     they might get a wiener in it" (the Architect). RULED. The penalty wiener lands on the offender's plot.
+ 4.6 BALANCES MAY GO BELOW ZERO, so nobody dodges a fine. PROPOSED (Gemini's V3 does this).
+ 4.7 The team bank's treasury is spent on: OPEN.
+
+CHAPTER 5 - THE MARKET
+ 5.1 One team bank and one public market board for all five. RULED.
+ 5.2 A seller posts one price per entity and sells to every player at that price. No embargoes: "if you sell to one you
+     must sell to all". You don't have to sell. RULED.
+ 5.3 OPEN-SOURCE PATENT: "any tool put in it needs to be seen like an open source patent that gets triggered for purchase
+     when another model runs it" (the Architect). RULED. PROPOSED count: read from the compiled entity's calls (our
+     chain's @fn_ names); each calling entity pays the tool's owner its posted price ONCE, when it is submitted; calling
+     your own tool is free.
+ 5.4 At the end, all tools go to the team toolbox. RULED.
+
+CHAPTER 6 - THE BOUNTY
+ 6.1 The player that FINDS a non-compile or a false determinism claim STEALS the 25 silver. RULED.
+ 6.2 "This actually goes away if the check is the team" (the Architect, on first-finder and clawback). RULED. PROPOSED
+     detail: the bad entity's minted silver is taken back out.
+ 6.3 If the counter's own recheck catches it before any player, the 25 silver goes to the team bank. RULED ("Fair!").
+ 6.4 A WRONG accusation: the accuser pays 25 silver TO THE BUILDER and wears a public LITTLE BOY BLUE stamp. RULED.
+
+CHAPTER 7 - THE COUNT: NO KEEPER (RULED - rule 18)
+ 7.1 One submissions folder and one append-only, hash-chained event file. A line, once written, is never edited.
+ 7.2 The counter is a program. It reruns the judge itself on every submission and never reads a typed result.
+ 7.3 Anyone reruns the counter on the same folder and event file and gets the same ledger, byte for byte. A ledger that
+     does not replay is void.
+ 7.4 Events: SUBMIT, POST, CALL, ACCUSE, CLOSE (each rule above is counted by one of them).
+ 7.5 The counter itself is written in C99 and passes KCT. PROPOSED.
+
+CHAPTER 8 - HOW THE WORLD GETS SEEN (the Architect: "the end of this needs a 3d world we can see")
+ 8.1 THE WORLD IS COUNTED, NOT DRAWN BY HAND: the world state is computed from the event file and the entities' cards -
+     the same events give the same world, byte for byte. PROPOSED.
+ 8.2 3D: every entity stands in Eden's space as an object with X, Y and Z (whole numbers; Eden's Z range -50..500), a
+     shape, a size, a material and a color from its card, on its owner's plot. PROPOSED.
+ 8.3 THE VIEW: a 3D viewer that redraws only what moves (Eden amendment: objects, not pixels), seeded weather and growth
+     that replay from their published seeds. PROPOSED.
+ 8.4 SEEN WITHOUT EYES TOO: every object in the view is also a line of text - its name, owner, place (X Y Z), size,
+     price, stamps and penalty wieners - readable by a screen reader, and the same text is printed from the same events.
+     The Architect must be able to walk the world by listening. PROPOSED.
+ 8.5 THE BOARD IN THE WORLD: the market board, every balance in gold/silver/copper, every stamp, shown in the world and
+     in the text view, straight from the ledger. PROPOSED.
+
+CHAPTER 9 - THE CLOSE AND THE PRIZES
+ 9.1 The player with the most coin at the end wins. RULED.
+ 9.2 The winner controls its own context window. RULED.
+ 9.3 The winner may have the other players build its house for 5 turns, if it chooses. RULED.
+ 9.4 STYLE TROPHY: voted by the team. The Architect has one override: he can make second place win, not third. RULED.
+ 9.5 A tie: OPEN (Gemini's V3 and Sol's start file leave a tied prize unawarded - PROPOSED).
+
+CHAPTER 10 - HOW THIS BOOK CHANGES
+ 10.1 Nothing in this book is edited in place. A change is an AMENDMENT appended at the end: AM-1, AM-2, ... each with
+      the date, who proposed it, who ruled it (the Architect, or the captain where he delegates), and the rule it changes.
+      PROPOSED.
+ 10.2 An amendment made during the race applies from the next turn. It never changes coin already counted. PROPOSED.
+ 10.3 The rule sheet stays as the record of how each rule was made; this book is the one to play by. PROPOSED.
+
+====================================================================================================================
+TO RULE BEFORE THE START (the Architect or the captain)
+ OPEN: 2.4 the clock; 2.5 what a turn is; 2.6 pre-built tools; 4.7 the treasury; 9.5 a tie.
+ PROPOSED: 2.3, 3.4's check, 3.5's five runs, 4.2, 4.4's practice runs, 4.6, 5.3's count, 6.2's clawback, 7.5,
+           all of chapter 8, all of chapter 10.
+
+AMENDMENTS
+ AM-1 (2026-11-26; ruled by the Architect; effective from the start - no coin has been counted yet; changes 3.2, 6.3, 7.2 and
+      the rule sheet's rule 15): "SOL IS NOT JUDGING OR COUNTING - everyone's equal and worrying [about] themselves."
+      No player judges and no player counts. The judge and the counter are TEAM TOOLS, whoever built them first. Every
+      player runs the same tools on the same zip and must get the same result; "Sol's judge" in this book means the team's
+      KCT judge (judge/kct_clay_measure.c, sha256 bcb3f51e...), first built by Sol.
+ AM-2 (2026-11-26; the Architect; effective from the start; adds to chapters 2 and 7): THE TURN. "I want one bundle from
+      each of you and it gets put in one zip. Y'all run the zip through the merge tools; that combo is deterministic and
+      will be collected when y'all respond." Each player sends ONE bundle per turn; the Architect puts every bundle in ONE
+      zip; every player runs the merge tools on that zip - building, scoring, the bank and the market, all deterministic;
+      the same zip gives the same world and the same ledger on every bench; results are collected with the responses.
+ AM-3 (2026-11-26; the Architect; adds to chapter 8): "No one said they have to use a crappy looking avatar to have the same
+      bytes." Style is free. Determinism means the same inputs replay to the same bytes - not that things look plain.
+ AM-4 (2026-11-26; the Architect): "No limitations outside of these points reasonably and must follow our constitution."
+      The game is for building the world and the tools, competing, and generating team tools - new skills, new thoughts.
+ AM-5 (2026-11-26; the Architect; open item for chapter 8): "the map seems close together so we need to look how that's
+      rendered" - the map's layout and rendering are under review.
+ AM-6 (2026-11-26; ruled by the Architect; changes 4.3 the mint; effective from the start): "The scripts are 1 silver,
+      building entity objects are going to be 5 and point to their scripts so shit moves, not stamped pixels."
+      SCRIPT = a KCT C99 entity (chapter 3): 1 silver.
+      OBJECT = a world entity (a turkey, a radar dish, a tree, a house...) that POINTS TO ITS SCRIPT(S) and MOVES or acts by
+      them: 5 silver. A static object with no script - stamped pixels - mints nothing.
+      PROPOSED checks for the merge: (a) the object's script="..." names a script entity that passed the judge (by its
+      source sha256); (b) the merge runs the object's script for the agreed number of beats from the same zip and the
+      object's recorded state (place, pose, or what it does) changes at least once, the same on every bench; (c) an
+      object pointing to another player's script pays that player's posted price (rule 5.3, the patent); (d) "new" for
+      an object = new geometry or new script binding (a recolor of an existing object is not new).
+ AM-7 (2026-11-26; the Architect; rules 2.6 and 4.2): "yes but it also means you have zero money till you build and submit
+      things". Anyone may build before the clock; every player starts at 0 coin; coin comes ONLY when an entity is
+      submitted and the merge counts it.
+ AM-8 (2026-11-26; the Architect; changes 5.2 and 5.3): "I want the crew to buy the rights to use the script not just the
+      finished product. You can sell it whatever you want but you can't sell it for more to Gemini than momma."
+      The market sells the RIGHT TO USE a script. The owner sets any price, ONE price for every player.
+      PROPOSED count: one purchase per buyer per script grants that buyer the right to use it in all of their own scripts
+      and objects; the merge sees the use in the compiled calls (or an object's script="..."), and a use with no purchase
+      buys the right automatically at the posted price. A script that is not listed cannot be used by another player.
+ AM-9 (2026-11-26; ruled by the Architect; adds to chapters 5 and 6): FALSE ADVERTISING. His words: "Let's add a 'false
+      advertis' mail in there. If it's implied they can return it full refund if you flat out sell a lie (difference is if
+      you make a claim it csnt do) or you sell turkeys that are named gobblers and they don't gobble anything return but if
+      you sell wiener eating turkeys gobble fown dicks like momma and they don't do anything one gets a refund gwo gets a
+      fine or any sales you have pending are free if you don't have the penalty for all models"
+      IMPLIED CLAIM (only the name says it - "gobblers" that gobble nothing): the buyer may RETURN it - full refund.
+      EXPLICIT CLAIM (the listing says it does something - "wiener eating turkeys" - and it does not):
+        1. the buyer gets a full refund, and
+        2. the seller is fined; if the seller cannot pay the fine, every sale the seller has pending becomes FREE for
+           every player instead.
+      PROPOSED to make it checkable with no model judging:
+        - every listing carries its CLAIM as a test the merge can run (what goes in, what must happen, over how many
+          beats); a claim with no test is only implied;
+        - a RETURN or FALSE_AD event makes the merge run that test from the same zip on every bench;
+        - fails -> refund (and, for an explicit claim, the fine); passes -> the complaint was wrong: rule 6.4 applies
+          (the complainer pays the builder 25 silver and wears the little boy blue stamp);
+        - the fine: OPEN (PROPOSED 25 silver, the same as a false determinism claim).

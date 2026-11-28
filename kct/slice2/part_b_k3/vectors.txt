@@ -1,0 +1,28 @@
+# KCT SLICE 2 PART B - MOMMA'S BLIND VECTORS for kct_read / kct_write
+# Written 2026-11-21 by K3, from the contract in kct/ROUND_4_ORDERS.txt
+# and the harness pinned in kct/ROUND_4_PART_B_BRIEF.txt. Never saw part A.
+#
+# Format: V<k> <fn> fd=<fd> obj=<name|NULL> off=<o> n=<n|WRAP0-1> start=<desc>
+# Objects (each capacity word used twice, the buffer rule):
+#   OBJ_A_CAP 16 / char obj_a[OBJ_A_CAP]; start = 16 bytes of 'a' (0x61)
+#   OBJ_B_CAP  8 / char obj_b[OBJ_B_CAP]; start =  8 bytes of 'b' (0x62)
+# Every vector resets every object to its starting bytes first.
+# File position of fd 0 is NEVER reset; it is tracked here:
+#
+V1  read  fd=0 obj=obj_a off=0  n=16     start=16*0x61   # exact fit; pos 0->16
+V2  read  fd=0 obj=obj_a off=0  n=17     start=16*0x61   # one byte too many -> -3, NO syscall, pos stays 16
+V3  read  fd=0 obj=obj_b off=0  n=4      start=8*0x62    # pos 16->20; reads "qrst"; PROVES V2 consumed nothing
+V4  read  fd=0 obj=obj_a off=8  n=8      start=16*0x61   # pos 20->28; offset landing: obj_a[8..15] = "uvwxyz01"
+V5  read  fd=0 obj=obj_a off=0  n=16     start=16*0x61   # pos 28->40; only 12 left, n<=cap -> ret 12 (partial past end)
+V6  read  fd=0 obj=obj_b off=0  n=8      start=8*0x62    # pos 40 (EOF) -> ret 0, dst untouched
+V7  read  fd=0 obj=obj_a off=16 n=0      start=16*0x61   # doff == cap, n == 0 -> checks pass, syscall returns 0
+V8  read  fd=0 obj=obj_a off=0  n=WRAP   start=16*0x61   # n computed as 0-1 (underflow, computed not literal) -> -3
+V9  read  fd=0 obj=NULL  off=0  n=4      start=-         # null dst -> -1, empty dst field
+V10 read  fd=97 obj=obj_a off=0  n=4      start=16*0x61   # checks pass, syscall EBADF -> -9
+V11 write fd=1 obj=obj_a off=0  n=8      start=16*0x61   # fits -> ret 8; fd1 gains "aaaaaaaa"
+V12 write fd=1 obj=obj_b off=0  n=4      start=8*0x62    # fits -> ret 4; fd1 gains "bbbb"
+V13 write fd=1 obj=obj_b off=4  n=8      start=8*0x62    # n > cap-soff (8 > 4) -> -4, NO syscall
+V14 write fd=1 obj=NULL  off=0  n=4      start=-         # null src -> -2, empty dst field
+V15 write fd=98 obj=obj_a off=0  n=4      start=16*0x61   # checks pass, syscall EBADF -> -9
+V16 write fd=0  obj=obj_a off=0  n=4      start=16*0x61   # fd 0 opened read-only -> EBADF -9; pos untouched
+V17 read  fd=0 obj=obj_a off=17 n=1      start=16*0x61   # doff > cap -> -3

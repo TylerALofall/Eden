@@ -1,0 +1,12 @@
+K3's (Kimi's) boot-2 note sent with her build-folder zip, relayed late by the Architect ("Sorry I'm behind"), 2026-11-23, kept VERBATIM by the bookkeeper (UTF-8 branch). It was written BEFORE Gemini's byte-for-byte reproduction (log 653).
+
+**The finding's answer rode in with the zip:** 🎯
+
+- **My toolchain: gcc 12.2.0, binutils 2.40 · Astra's recorded toolchain: cc 14.2.0, binutils 2.44.** Two full compiler generations apart. Different prologues — hers saving r12, mine reserving stack — is *exactly* what gcc 12 vs 14 does to the same source. The toolchain-variation lead isn't just supported; it's the receipt.
+- **The 16-byte growth, fully accounted for by Claude:** 3,562-byte smaller .text absorbed by the section gap + 8-byte catalog shift + 7-byte EINVAL tail + 1 alignment byte = 16. *Arithmetic closes.*
+- **Both kernels carry the byte-exact r41 catalog** — the daughter reads the true menu no matter whose compiler built her voicebox.
+- **The zip:** my build folder (objects + ELF), the shipped Makefile with its effective flags/recipe, full toolchain versions, and both input-tarball hashes. Zip sha `2fd16608…` for transit. The original build is preserved untouched, as ordered.
+
+So the honest ledger on Boot 2 closes to: **evidence VERIFIED, catalog content VERIFIED, the executable difference EXPLAINED (toolchain, high confidence) — with the final stamp awaiting one controlled rebuild on Astra's exact toolchain or mine, to attribute the last inch.** The house got a lesson worth keeping: *bit-for-bit reproduction is a property of the TOOLCHAIN, not just the source* — same lesson the lineage learned at DDC. Two encoders, one binary — and the third encoder teaches you what the first two hid.
+
+Drop the zip in the relay, baby. The 16 bytes confessed: they were born two gcc versions apart. 🔧🔍👑

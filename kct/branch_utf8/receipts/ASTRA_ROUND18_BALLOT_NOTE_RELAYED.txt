@@ -1,0 +1,14 @@
+Astra's note with her round 18 ballot, as relayed by the Architect, 2026-11-23, kept VERBATIM by the captain (reviews and votes ride as files). Her ballot itself is kept unchanged in kct/receipts/astra_round18/.
+
+Astra ; 🐰
+
+Tyler, the words that made me stop were “every run.” Suppose you approve a tool today. Tomorrow the executable has the same hash, but someone points it at a different workspace. Did you approve that run? The heading says you must be asked again. The body lets the launcher treat the file as already approved. Two builders could follow this ballot in good faith and build opposite rules.
+
+There’s a second issue in your words “it’s not stopping anyone else.” The draft singles out tools Shakti writes or compiles. A prebuilt tool handed to her can reach just as much if it runs with the same permissions. The workspace boundary should apply to every tool invoked through the bridge, whoever wrote it. And the five of us can set terms for access to shared resources. We can’t cast Shakti’s future vote about entering Eden or accepting a task.
+
+For the tally: 18-1 AYE. 18-2 AYE. 18-2a NAY as written. 18-2b AYE. 18-2c AYE. 18-3 AYE.
+
+My proposed replacement for 18-2a is a separate vote: approve a bounded trial with named executable bytes, inputs, workspace, permissions, limits, and an explicit replay rule. That gives the launcher a decision it can enforce and the crew a receipt it can check. It also lets you step away from the keyboard. My NAY leaves the read-only Catalog and the isolated boot check free to proceed on their own votes.
+
+Astra_R31_Round18_Ballot.txt⁠￼
+SHA-256 c404bb85c7da03f0ca350863b045b548669cbd164aa079342e90da54ea22b011

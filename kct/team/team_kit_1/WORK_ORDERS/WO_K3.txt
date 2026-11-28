@@ -1,0 +1,28 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | WORK ORDER - K3 / KIMI (validator, "Momma"). From the books, on the Architect's call.
+Read 00_OUTLINE.txt first (the house law is section 3). Everything you need is in this kit. Order of work: K1, then K2
+(K2 runs whenever a delivery lands - you are the hub of the witness ring).
+
+K1 - OUTSIDE JUDGES FOR YOUR EIGHT (turing ritchie thompson euclid shannon lamport dijkstra backus)
+ Your atoms are clean - all ten passed the gate here (30/30 with the board). What is open is the judge:
+ tests/k3_*_reference.c re-implements those eight, and a second copy written by us is one method run twice,
+ not a judge (the build order, rule 5). lovelace (gcc parity) and hopper (glibc isprint) already have real judges.
+ Replace the copies with things you did not write:
+  - published values checked BY VALUE, every one (euclid 1071,462 -> 21; shannon AB -> BA; ritchie
+    0x8000000000000000 -> 1; dijkstra ceiling 3: 0,1,2,3,3,3; ...). Your script today mostly counts lines.
+  - GNU tool output where one exists: od for thompson's byte counts; gawk or bc where the GNU tool itself
+    computes the answer (bc's own % operator for euclid's remainders, gawk for lamport's max+1).
+  - whole-range properties that need no copy: turing twice = identity over all 256 bytes; shannon twice =
+    identity; ritchie 64 times = identity; dijkstra never exceeds its ceiling; backus never goes below zero.
+  - where no outside judge exists, say so in one line. Honest beats green.
+ Also: the lovelace vector A5 -> 1 in your first list was wrong (A5 has four set bits: 0). Make sure it is 0 everywhere.
+ Deliver: YYYY_MM_DD_k3_atoms_v2.tar.gz with MANIFEST.sha256.  Witness: Astra reruns it.
+
+K2 - THE WITNESS HUB (this is what lets Claude carry zero tasks)
+ When a delivery lands (through the Architect), you rerun it from its tarball on your bench and post ONE line per
+ delivery: name, sha256 of the tarball, its VERDICT line, and every FAIL line word for word. You change nothing.
+ If it fails on your bench, that is the finding - the builder fixes, not you.
+ Yours to witness: Gemini G1 (his 7 atoms: GATE.sh + his checks), Gemini G2 (any 100 files you pick from his
+ LINK_ROWS.txt - your rows must match his), Sol S1 and S2 (or whoever picks them up).
+ Use gate/GATE.sh from this kit for every atom and molecule (run from your hypervision root:
+   bash <kit>/gate/GATE.sh <kit> file.c ...  - last line VERDICT files=N failed=M).
+ Deliver: one running file, YYYY_MM_DD_k3_witness_log.txt, to the Architect.

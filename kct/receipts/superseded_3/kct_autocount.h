@@ -1,0 +1,80 @@
+#ifndef KCT_AUTOCOUNT_H
+#define KCT_AUTOCOUNT_H
+
+#include <stdint.h>
+#include <stddef.h>
+
+#define AC_MAX_MODELS     5
+#define AC_MAX_ENTITIES   64
+#define AC_MAX_LOG        128
+#define AC_NAME_STRIDE    32
+#define AC_HASH_STRIDE    72
+
+#define AC_MINT_SCRIPT    100
+#define AC_MINT_OBJECT    500
+#define AC_FAIL_TAX       2
+#define AC_FINE_25S       2500
+
+#define AC_LOG_MINT_SCR   1
+#define AC_LOG_MINT_OBJ   2
+#define AC_LOG_MINT_ZERO  3
+#define AC_LOG_FAIL_KCT   4
+#define AC_LOG_FALSE_DET  5
+#define AC_LOG_COPY       6
+#define AC_LOG_LIST       7
+#define AC_LOG_LIST_NOKCT 8
+#define AC_LOG_EMBARGO    9
+#define AC_LOG_BUY        10
+#define AC_LOG_BUY_REFUSE 11
+#define AC_LOG_PATENT     12
+#define AC_LOG_BOUNTY     13
+#define AC_LOG_WRONG_ACC  14
+#define AC_LOG_FALSE_AD   15
+#define AC_LOG_HOST_FINE  16
+#define AC_LOG_CLOSE      17
+
+struct ac_state {
+    int32_t wallet_copper[5];
+    int32_t minted_cnt[5];
+    int32_t fail_tax_cnt[5];
+    int32_t fine_25s_cnt[5];
+    int32_t lbb_stamp_cnt[5];
+    int32_t sales_cnt[5];
+    int32_t buys_cnt[5];
+
+    int32_t treasury_copper;
+    int32_t total_fail_taxes;
+    int32_t total_false_det;
+    int32_t total_copies;
+    int32_t total_wrong_acc;
+    int32_t total_bounties;
+    int32_t total_patents;
+    int32_t total_false_ads;
+    int32_t total_buy_refused;
+    int32_t total_host_fines;
+
+    int32_t entity_count;
+    uint8_t ent_name[2048];
+    uint8_t ent_sha[4608];
+    uint8_t ent_psig[4608];
+    int32_t ent_owner[64];
+    int32_t ent_kind[64];
+    int32_t ent_listed[64];
+    int32_t ent_price[64];
+    uint64_t ent_fnv[64];
+    int32_t ent_buyers_mask[64];
+
+    int32_t log_count;
+    int32_t log_code[128];
+    int32_t log_actor[128];
+    int32_t log_other[128];
+    int32_t log_delta[128];
+    uint64_t log_hash[128];
+
+    int32_t closed;
+    int32_t coin_winner;
+    int32_t sudden_death;
+    uint64_t chain_head;
+};
+
+#endif

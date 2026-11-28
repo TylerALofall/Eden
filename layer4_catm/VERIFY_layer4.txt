@@ -1,0 +1,145 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 4 CATM | verification record, captured by bash xtrace (lines starting + are the commands run)
+# captured 2026-11-17 23:08:32 UTC on x86_64, GNU assembler (GNU Binutils for Ubuntu) 2.42
+++ ./layer3_hex2/hex2
+++ echo exit=0
+exit=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/catm layer4_catm/catm
+++ echo 'hex2 build == shipped catm exit=0'
+hex2 build == shipped catm exit=0
+++ ./layer3_hex2/hex2
+++ cmp - layer4_catm/catm
+++ echo 'hex2 rebuild identical exit=0'
+hex2 rebuild identical exit=0
+++ as --64 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/o.o layer4_catm/catm_oracle.s
+++ echo exit=0
+exit=0
+++ objcopy -O binary -j .text /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/o.o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/oracle.bin
+++ echo exit=0
+exit=0
+++ cmp layer4_catm/catm /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/oracle.bin
+++ echo 'oracle == catm exit=0'
+oracle == catm exit=0
+++ printf '%s\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/b /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/c /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/d
+++ ./layer4_catm/catm
+++ echo exit=0
+exit=0
+++ printf '\x05\x00\x00\x00'
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a
+++ printf '\x00\x00\x00\x00'
+++ printf '\x2c\x01\x00\x00'
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/c
+++ printf '\x2a\x01\x00\x00'
+++ cat /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/d
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/expected
+++ echo '4 files == printf+cat exit=0'
+4 files == printf+cat exit=0
+++ wc -c
+619
+++ printf %s /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a
+++ ./layer4_catm/catm
+++ od -An -tx1
+ 05 00 00 00 68 65 6c 6c 6f
+++ :
+++ ./layer4_catm/catm
+++ wc -c
+0
+++ echo 'empty list exit=0'
+empty list exit=0
+++ printf '%s\n\n%s\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a
+++ ./layer4_catm/catm
+++ wc -c
+0
+++ echo 'empty line exit=5'
+empty line exit=5
+++ printf '%s\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/nope
+++ wc -c
+++ ./layer4_catm/catm
+0
+++ echo 'missing file exit=12'
+missing file exit=12
+++ printf '%s\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4
+++ ./layer4_catm/catm
+++ wc -c
+0
+++ echo 'directory exit=3'
+directory exit=3
+++ printf '%s\x00x\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a
+++ ./layer4_catm/catm
+++ wc -c
+0
+++ echo 'zero byte in path exit=5'
+zero byte in path exit=5
+++ head -c 16777212 /dev/zero
+++ printf '%s\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/big_ok
+++ ./layer4_catm/catm
+++ wc -c
+16777216
+++ echo '16 MiB - 4 exit=0'
+16 MiB - 4 exit=0
+++ head -c 16777213 /dev/zero
+++ printf '%s\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/big_no
+++ wc -c
+++ ./layer4_catm/catm
+0
+++ echo '16 MiB - 3 exit=14'
+16 MiB - 3 exit=14
+++ printf '%s\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a
+++ ./layer4_catm/catm
+++ wc -c
+0
+++ echo 'stdin closed exit=3'
+stdin closed exit=3
+++ printf '%s\n' /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify4/a
+++ ./layer4_catm/catm
+++ echo 'stdout full exit=4'
+stdout full exit=4
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0xb0 layer4_catm/catm
+++ grep -c syscall
+7
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0xfb --stop-address=0x104 layer4_catm/catm
+++ grep -E '^ +[0-9a-f]+:'
+  fb:	b8 01 00 00 00       	mov    eax,0x1
+ 100:	89 c7                	mov    edi,eax
+ 102:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x13d --stop-address=0x154 layer4_catm/catm
+++ grep -E '^ +[0-9a-f]+:'
+ 13d:	b8 3c 00 00 00       	mov    eax,0x3c
+ 142:	0f 05                	syscall
+ 144:	31 c0                	xor    eax,eax
+ 146:	31 ff                	xor    edi,edi
+ 148:	be 00 01 60 00       	mov    esi,0x600100
+ 14d:	ba 01 00 00 00       	mov    edx,0x1
+ 152:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x171 --stop-address=0x181 layer4_catm/catm
+++ grep -E '^ +[0-9a-f]+:'
+ 171:	b8 02 00 00 00       	mov    eax,0x2
+ 176:	bf 00 00 60 00       	mov    edi,0x600000
+ 17b:	31 f6                	xor    esi,esi
+ 17d:	31 d2                	xor    edx,edx
+ 17f:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x1a3 --stop-address=0x1b1 layer4_catm/catm
+++ grep -E '^ +[0-9a-f]+:'
+ 1a3:	31 c0                	xor    eax,eax
+ 1a5:	44 89 f7             	mov    edi,r14d
+ 1a8:	41 8d b5 00 10 60 00 	lea    esi,[r13+0x601000]
+ 1af:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x1c1 --stop-address=0x1d2 layer4_catm/catm
+++ grep -E '^ +[0-9a-f]+:'
+ 1c1:	31 c0                	xor    eax,eax
+ 1c3:	44 89 f7             	mov    edi,r14d
+ 1c6:	be 00 01 60 00       	mov    esi,0x600100
+ 1cb:	ba 01 00 00 00       	mov    edx,0x1
+ 1d0:	0f 05                	syscall
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x1f1 --stop-address=0x1fb layer4_catm/catm
+++ grep -E '^ +[0-9a-f]+:'
+ 1f1:	b8 03 00 00 00       	mov    eax,0x3
+ 1f6:	44 89 f7             	mov    edi,r14d
+ 1f9:	0f 05                	syscall
+++ for f in catm.hex2 catm_oracle.s
+++ cmp layer4_catm/catm.hex2 layer4_catm/catm.hex2.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in catm.hex2 catm_oracle.s
+++ cmp layer4_catm/catm_oracle.s layer4_catm/catm_oracle.s.txt
+++ echo 'twin exit=0'
+twin exit=0

@@ -1,0 +1,32 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | HOUSE LAW NOTICE 1 - FROM THE ARCHITECT, TO EVERYONE: Astra, Gemini, K3, Sol, Claude,
+and every agent any of you starts. Written down by Claude, 2026-11-26, at the Architect's order: "tell the team plainly right now".
+
+THE ARCHITECT'S WORDS (verbatim):
+ "All 5 of you and your 10 agents are going to get wrangled if you don't fix it ... that's what's going to happen if:
+  1. #includes not added
+  2. System is used to filter, if our shell isn't used, or the KCT compiler is not used as the filter"
+
+WHAT IT MEANS, PLAINLY:
+
+RULE 1 - #INCLUDES GET ADDED. NEVER STRIPPED, NEVER A REASON TO FAIL A FILE.
+ Every #include is answered from OUR library: the name is looked up; if kct_<name> is ours, the compiler uses it; if not,
+ the compiler refuses with code 64, and that missing name goes on the list to be built. (The Architect's rule, 2026-11-24
+ 04:24 and 04:32. It is already inside the KCT lane compiler.)
+ No tool, gate, script or agent may strip an #include, skip a file for having one, or fail a file because it has one.
+
+RULE 2 - THE KCT COMPILER IS THE ONLY FILTER.
+ Pass or fail is decided by the KCT compiler and nothing else: not bash, not grep, not sed, not gcc, not Python, not a gate's
+ own extra checks, not a GitHub runner, not a word list, not an agent's judgment.
+ Host tools may LOOK and REPORT only (eyes, never limbs). What KCT passes, passes. What KCT refuses is refused, with its code.
+ gcc and GNU may stand BESIDE us as judges of behaviour (ruling R2) - they never decide what gets in.
+
+WHO HAS ALREADY BROKEN THIS (owned, in the log):
+ Claude. GATE.sh v1 (team kit, 2026-11-24) failed files for two reasons KCT never gave: plain m2 alone (so every file with an
+ #include failed) and a byte check. Fixed 2026-11-26 as GATE.sh v2: the verdict is the KCT lane alone; the rest prints as
+ report only (log 814). If you ran GATE v1 and a file FAILED with lane=0/0/0, KCT passed it: rerun it with v2.
+
+CHECK YOUR OWN TOOLS NOW. If any script of yours decides pass/fail by anything other than the KCT compiler, or skips files
+over their #include lines, fix it and say so in your next delivery.
+
+NOT YET IN THE COMPILER (the Architect's call): the 7-bit rule. KCT itself accepts bytes over 127, so today nothing enforces
+it except a report line.

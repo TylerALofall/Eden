@@ -1,0 +1,337 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | plan: collecting a tight copy of our own library (kct/) through the build gate
+Written 2026-11-19 15:22 UTC by a Claude session in the cutter's seat, for
+the Architect and the second lineage. PLAN ONLY: no code written, no gate
+run. Every number below came out of a program run in this session. Those
+runs were discovery (no predictions written before them), so they are
+findings, not receipts; step 1 re-runs them as receipts.
+
+0. WHERE THIS STANDS
+  The funnel (gate_scan's word lists) was the first attempt. The method
+  changed at 08:26 (log line 190): the gate is the build. gate_scan stays a
+  diagnostic for the fix line. The Architect, in chat today: GNU is copied,
+  only the files we want. This plan makes "the files we want" a measured
+  fact: a file is wanted when it builds on what is already in, and a real
+  program needs it.
+
+1. WHAT "TIGHT" MEANS (each item is a check with a return code)
+  T1 BUILDS    every block builds with only the accepted set under it:
+               m2, m0, hex2-gen2 all exit 0.
+  T2 ONCE      every function name and every global name is defined once
+               in all of kct/ (hex2 exit 6 and m2 error 23 catch repeats;
+               section 2).
+  T3 NEEDED    every block is reached by the call graph of at least one
+               target program. A block nothing calls is listed for the
+               Architect, never kept or deleted silently.
+  T4 A-8       no function references itself (kct_need SELFCALL line).
+               Two files that call each other can never enter (section
+               3d). No indirect calls: the A-21 subset has no function
+               pointers.
+  T5 NO HEAP   nothing in kct/ defines or calls an allocator (Law 1,
+               08:21 ruling). The gate enforces it: an allocator nobody
+               defines is an undefined label (hex2 exit 7).
+  T6 SYSCALLS  only m2's builtins sys_read sys_write sys_open sys_close
+               sys_exit (A-14: 0 1 2 3 60), audited by disassembly.
+  T7 ORACLE    every block has an outside judge it did not write: gcc +
+               shim (A-22, -funsigned-char A-28), output bytes and exit
+               codes compared; the same block built by gcc -O0, gcc -O2
+               and clang gives the same outputs (A-36 style).
+  T8 RECORD    NOTE 101 line 1, byte-identical .txt twin, anchor for every
+               binary, sha256 in MANIFEST, a log line, 7-bit text (A-29),
+               A-40 VERDICT last line, A-41 host tools declared.
+  T9 ORIGIN    every block records OURS, or GNU <path> + the tarball hash
+               (coreutils-9.12 a4801985...e210) + the recorded diff from
+               the original. GNU blocks stay GPL if ever shared.
+
+2. MEASURED FACTS THIS PLAN STANDS ON (2026-11-19, this session)
+  Package 2026_11_19_hypervision_funnel_rulings: MANIFEST rc 0. Rebuilt
+  seed, hex1, hex2, hex2-gen2, catm, m0, cc0: every cmp rc 0. m2 fixed
+  point via hex2-gen2 rc 0, m2 = 5ef17b1a...269f. gate_scan rebuilt from
+  gate_scan.c == funnel/gate_scan, rc 0.
+  The package 2026_11_19_hypervision_funnel_plan_2 is the older 04:29
+  backup: its 180-line log is an exact prefix of the 190-line log (cmp 0).
+  Probes, one-line C files through m2 | m0 | hex2-gen2 (exit codes):
+    P1  add() only, no main                                m2 0 m0 0 hex2 7
+    P2  add() defined twice, plus main                     m2 0 m0 0 hex2 6
+    P3  global g declared twice, plus main                 m2 23
+    P4  main calls ghost(1); ghost never declared          m2 0 m0 0 hex2 7
+    P5  ghost declared, never defined, main calls it       m2 0 m0 0 hex2 7
+    P6  add() plus "long main() { return 0; }"             0 0 0
+    P7  uses_ghost() calls ghost(); nothing calls it       m2 0 m0 0 hex2 7
+    P8  catm's output for two .c files, fed to m2          m2 20 at byte 1
+    P9  "long Main()" and a local named Count              m2 5
+    P10 "size_t n;"                                        m2 25
+    P11 a 29-character name                                m2 5
+    P12 our own "unsigned long strlen(char *s)", main
+        returns strlen("abc")                              0 0 0, ran: exit 3
+    P13 P4's file under gcc 13.3 -std=c99 -pedantic -Wall -Wextra -Werror
+                                                           gcc 2 (implicit
+                                                           declaration)
+  hex2's own codes (layer3_hex2/hex2.hex1 line 15): 6 duplicate label,
+  7 undefined label.
+  What they mean:
+  a. m2 does not stop a call to code we do not hold (P4, P5). The wall is
+     hex2, exit 7. Every gate build goes all the way through hex2.
+  b. m2 does not stop a function defined twice (P2); hex2 does (exit 6).
+     A global defined twice stops in m2 (P3, error 23).
+  c. A library file alone cannot link (P1: rt_start calls fn_main). With
+     an empty harness main (P6) it links, and hex2 still checks every call
+     in every function, called or not (P7). The harness main is the
+     library test.
+  d. catm cannot join sources: it writes a 4-byte length before each file
+     (43 0 0 0 before a 43-byte file) and m2 refuses that (P8). The pilot
+     plan's "prepend with catm" (FUNNEL_PILOT_PLAN s8 step 3) and the
+     08:26 ruling's "(catm)" need a plain joiner.
+  e. m2's M0 output names every function definition (:fn_<name>) and every
+     call (@fn_<name>). Globals have no label (A-23): global names are
+     invisible there and collide only in a joint compile (m2 23).
+  f. GNU spellings stop m2's grammar: uppercase names (P9), typedef names
+     such as size_t (P10), names over 28 (P11). Copied GNU files that carry
+     them go to the fix line, not into kct/. The exact 28 edge is not yet
+     tested (the probe was 29).
+  g. A block may carry a standard C name (P12). kct/ can supply strlen,
+     memcmp, ... under the names GNU's code calls: their plumbing replaced
+     by our blocks, as the Architect's idea says.
+  h. m2 accepts an undeclared call with an assumed type (P4); gcc refuses
+     it (P13). Two judges: every block must pass both.
+  Our own lineage (43 files: M2.c, gate_scan.c, t1-t41; m2's :fn_ labels
+  == gcc nm --defined-only on all 43; 179 definitions):
+    Names repeated: main 43 times, add 2. The same job written more than
+    once under different names: decimal printing - dec_put (gate_scan),
+    to_digits + put10 (M2.c), put_num (t27). Also memeq, the character
+    classes is_dig is_hex is_w0 is_wc is_blank (gate_scan) and hex_digit
+    (M2.c), the write-all loop wr (gate_scan).
+    M2.c and cc0 never take kct/ blocks: A-33 (M2.c in C0, one file) and
+    cc0 frozen. kct/ serves the programs above them.
+  Log gap, recorded here, not fixed: line 186 gives gate_scan.c's new hash
+  11f014d4... but not the rebuilt binary's. The binary in the package is
+  50df991d92b9d745617acd581dcc028e1fb7ff9875870db576d95cf642187619 (in
+  MANIFEST; rebuilt identically here).
+
+3. THE GATE (nothing enters unless it builds on what is already in)
+  a. ACCEPTED SET S: an ordered list of files. It starts as the kct/ seed
+     blocks (step 4). Order = admission order, so every file comes after
+     everything it uses (m2 reads once, top to bottom).
+  b. CANDIDATES: library files only = files that define no main (kct_need
+     HASMAIN line). A file with main is a TARGET (step 7), never library:
+     its main would collide with the harness main (hex2 6). The pour's
+     atoms include 70 gnulib-tests files; how many define main is to be
+     measured, not assumed.
+  c. ONE BUILD = kct_join(S, candidate, harness main) | m2 | m0 |
+     hex2-gen2. Record the three exit codes and m2's error byte.
+       0 0 0             the candidate joins S, at its end.
+       hex2 7 or m2 25   it needs something not in S yet: try next pass.
+       hex2 6 or m2 23   CONFLICT, a name already in S: STOP the run at the
+                         first one. File order never picks the winner.
+       any other m2 code it does not fit the grammar: stays a candidate;
+                         the code and byte are its evidence.
+  d. PASSES: try every remaining candidate once, admitting one at a time.
+     Repeat until a pass admits nothing: the fixed point. It ends for
+     certain: S only grows and the candidates are finite. Two files that
+     call each other never enter (each waits for the other, hex2 7) - A-8
+     across files, enforced by the gate itself (prediction; probed in
+     step 1). Expected, not proven: without a conflict the final set does
+     not depend on order. Check: run sorted and reverse order, cmp the two
+     final sets.
+  e. AT THE FIXED POINT every remaining candidate keeps its last exit codes
+     and error byte. ATOMS = admitted in pass 1; DERIVED = admitted in pass
+     2 or later; the rest wait for the Architect's WORKFLOW / REFUSED split
+     (open since 08:22). A refusal by his order is a recorded move, as
+     lib/xalignalloc.c was.
+  f. PROOF: S joined whole + harness main builds 0 0 0 (T1; T2 for
+     functions), and every target builds against S. The chain proves the
+     set; whatever runs the loop only finds it (A-38: host runs find the
+     point).
+
+4. BUILD ORDER (each step a checkpoint with receipts; each starts after the
+   one above it is reviewed)
+  Step 1 RECEIPTS for section 2: the probes as test files (NOTE 101 line 1,
+         twins), predictions written first, one record, VERDICT. Add the
+         exact 28-character edge, and two files that call each other.
+  Step 2 CARTRIDGE kct_join, the plain joiner: file names on stdin, one per
+         line (as catm); their bytes on stdout, nothing added. A-21 subset,
+         m2 + hex2-gen2, syscalls 0 1 2 3 60 (A-14). Fixed buffers; a file
+         too big is an exit code, never a cut. Oracle: host cat on the same
+         files, cmp (eyes).
+  Step 3 CARTRIDGE kct_need: m2's M0 output on stdin; prints DEF <name>,
+         REF <name>, UNRESOLVED <name>, SELFCALL <name>, HASMAIN yes|no,
+         COUNT lines. Syscalls 0 1 60. Oracle: gcc -c of the same source,
+         nm --defined-only (T) and nm -u (U), compared name for name.
+  Step 4 SEED BLOCKS, ours, standard names where GNU calls them: one block
+         per job, chosen from the harvest (section 2) by the oracle; the
+         frozen files they came from are never edited. Which blocks: what
+         the targets' UNRESOLVED lists ask for, not a wish list. Each block
+         passes T6, T7, T8.
+  Step 5 THE GATE DRIVER (section 3; who may run it: FOR TYLER Q1).
+  Step 6 ROUND TWO: predictions written per candidate (pilot plan s9),
+         then the gate over coreutils 9.12's library candidates from
+         quarantine (GNU originals hashed, never edited); the fixed point;
+         the order check.
+  Step 7 TARGETS true, echo, cat, wc: built against S with their own main;
+         judged side by side with GNU's binaries on the same inputs (exit
+         code, output bytes; eyes, A-38); wc also against our lineage wc
+         (t27). Each target's UNRESOLVED list names the next blocks to
+         write or copy. Back to step 4 until all four build: the demand
+         fixed point.
+  Step 8 TIGHTNESS AUDIT T1-T9 over S and the targets; unreached blocks
+         listed (T3); syscall audit; VERDICT; package; the second
+         lineage's review (REVIEW_PROTOCOL v1.2).
+
+5. THE REGISTRY
+  kct/REGISTRY.txt: one line per file per event, append-only, chained by
+  tools/fnvchain like the log: date | stack | path | origin (OURS or GNU +
+  hash) | exit codes | pass. Moves only on evidence; REFUSED never moves.
+
+6. WHAT COULD GO WRONG (looked for before building)
+  - Order picking the library: stopped by 3c (conflict = stop), checked
+    by 3d (two orders, cmp).
+  - A silently wrong type from an undeclared call (2h): every block also
+    builds under gcc -Werror, and declares what it calls before calling.
+  - Size: m2 takes at most 1 MiB of source (error 9); the joined S grows
+    every pass. Measured every build.
+  - Labels: hex2-gen2 holds 16384 (A-34). Counted every build.
+  - GNU names over 28 characters or uppercase: renaming is a WORKFLOW
+    repair, recorded one at a time.
+  - GPL: GNU blocks make kct/ GPL wherever it is shared. T9 keeps every
+    block's origin so the GNU part can always be named or cut.
+  - Global conflicts are invisible to kct_need (2e); only the joint compile
+    finds them. That is why every gate build compiles jointly.
+  - The harness main is one line and defines nothing else.
+  - The 08:21 FINDING says coreutils-false.c stops at m2 error 25. P4 shows
+    a missing call passes m2, so that 25 comes from some other undefined
+    name in false.c. Not re-run here (GNU source is not in this container);
+    re-measured in step 6.
+
+7. QUESTIONS (nothing below is decided by this plan)
+  Q1 WHO RUNS THE LOOP. A program built by m2 has only read, write, open,
+     close and exit (A-14), so it cannot start m2. The driver is either
+     (a) a host shell loop, declared as test equipment under A-41 with its
+     transcript hashed, the way every VERIFY record so far was run, until
+     a cartridge can do it; or (b) a ruling adding fork 57, execve 59 and
+     wait4 61 for one driver cartridge. Proposed: (a) now, because the
+     driver only finds the set and our chain proves it (3f); (b) with the
+     Layer 7 design.
+  Q2 HOME. This plan lives in the hypervision package (kct/), not in the
+     Shakti repository (sections A-O closed; K, L, O retired). It also goes
+     on branch claude/kct-filter-lib-plan-xqai6o only if the Architect says.
+  Q3 NAMES. Blocks carry the standard C names GNU calls (strlen, memcmp),
+     so GNU's calls land on ours (P12). A kct_ prefix would never be found
+     by GNU's calls. Proposed: standard names.
+  Q4 PROGRAM FILES. Files with main (src/*.c, most gnulib-tests) are
+     targets, not library. Confirm.
+  Q5 Still open from 08:22: the WORKFLOW / REFUSED split, after round two.
+FOR TYLER: Q1-Q4 need your word before step 2; step 1 (receipts only) can start on your go.
+
+ADDENDUM 1 (2026-11-19 15:29 UTC, the Architect's answers in chat)
+  Q1-Q4 agreed as proposed. Q1 (a): a host shell loop, declared as test
+  equipment under A-41 with its transcript hashed, runs the gate for now.
+  Q2: this plan and kct/ live in the hypervision package. Q3: kct/ blocks
+  carry the standard C names GNU calls. Q4: files with main are targets.
+  EXCEPTION: Shakti's tools, when the custom tools are loaded. His words:
+  "She's not done being built yet but naming is [family][tool].c".
+  This is for her Shakti-safe version built on this chain. The tools now
+  in the Shakti repository were made before the compiler and are not the
+  pattern (the Architect, same chat).
+  Q5 stays open (08:22).
+FOR TYLER: step 1 (receipts for the 13 probes) waits for your go.
+
+ADDENDUM 2 (2026-11-19 15:38 UTC, CORRECTION of addendum 1)
+  Addendum 1 overstated. The Architect said he did not know which four
+  questions were meant, so his "agree" did not answer Q1-Q4. They are
+  OPEN again. What stands, from his own words: Shakti's tools, when the
+  custom tools are loaded, are named [family][tool].c, for her
+  Shakti-safe version; the tools now in the Shakti repository were made
+  before the compiler and are not the pattern. The error was the
+  cutter's seat: the questions were buried at the end of a long message.
+FOR TYLER: Q1-Q4 asked again in plain words; step 1 waits for your go.
+
+ADDENDUM 3 (2026-11-19 20:18 UTC, decisions under the Architect's delegation)
+  The Architect (chat): Claude and Gemini make the technical choices so
+  the work does not stall; anything he must catch is flagged ***TYLER***
+  at the end of a message. Decided under that word; the second lineage
+  can overrule any of it, and stamps stay with her.
+  Q1 WHO RUNS THE LOOP: (a), a host shell loop declared as test
+     equipment (A-41), as every record so far.
+  Q2 HOME: kct/ stays in the hypervision package; nothing goes on the
+     git branch unless the Architect says.
+  Q3 NAMES (replaces the proposal "standard names"): our blocks carry
+     the prefix kct_. Measured against m2 (a 28-character name passes,
+     29 is refused, error 5): kct_ in front of the 70 stdbit names puts
+     20 over the limit; kct_ in place of stdc_ puts 0 over (longest
+     kct_first_trailing_zero_ull, 27; m2 exit 0 on it and on a one-line
+     bridge from its stdc_ name). So: kct_<name> for the C library
+     names, kct_ replacing stdc_ for stdbit.
+     GNU's calls reach ours through a ONE-WAY TRANSLATOR, the
+     Architect's idea: a cartridge built by m2 reads one table file
+     (their name, our name, our file), rewrites a foreign copy's names
+     to ours at the border, and writes a receipt of every change and the
+     list of our files the copy needs. It refuses any input that already
+     holds a kct_ name, so ours never flows back out. Strings and
+     comments are left as they are and listed (a message that says
+     "strlen" must still print "strlen"). The compiler judges the
+     result: a name we lack stops at hex2 (exit 7); a foreign definition
+     of one of ours collides (exit 6). A translated copy is a modified
+     file: its original goes to REFUSED. Order: the library first, then
+     kct_join, then the translator.
+     Why a prefix and not standard names: a pure library does not make
+     a caller pure. The gate judges what a file is made of, not what it
+     means to do - a two-condition switch in plain A-21 C built 0/0/0
+     and returned 99 with both conditions true, 0 with one. The prefix
+     keeps every crossing between their names and ours in one table.
+  Q4 PROGRAM FILES: files with main are targets, not library.
+  Q5 WORKFLOW / REFUSED (with Q-R1): modified GNU copies get a stack of
+     their own, WORKFLOW, so ours and GNU-derived never mix. The five
+     stdc_count_ones copies move from ATOMS to WORKFLOW in the next
+     stacks update, after the second lineage's run of review set 1 (its
+     check R8 counts the stacks of the package it shipped in).
+  Q-R2: GNU's license text stays verbatim in each GNU-derived copy.
+  Q-R3: cartridges built for Linux keep m2's prelude (the unreached
+     open and close sites recorded per cartridge) until a capability
+     prelude exists; bare-metal images carry no syscall instruction.
+  FIRST LIBRARY BATCH: the memory family - kct_memset, kct_memcpy,
+     kct_memmove, kct_memcmp - written by us in the A-21 subset (not GNU
+     copies), judged against the CPU's own string instructions. Rough
+     demand, files of 11440 whose text holds "name(" (a text count, not
+     call edges): memset 200, memcpy 111, memcmp 71, memmove 11.
+FOR TYLER: nothing here needs his hands; he can overrule any line.
+
+ADDENDUM 4 (2026-11-19 23:54 UTC, the Architect's question: include names are different and need a call table)
+  Two tables, not one. kct/lib/KCT_TABLE.txt maps NAMES: their function,
+  our function, our file. A header names a BUNDLE, and in our world there
+  are no headers (m2 takes no # line), so an include line becomes "join
+  these files in front". kct/lib/KCT_HEADERS.txt maps HEADERS: the
+  header exactly as GNU writes it (with its <> or "" kind), then every
+  file of ours that header's functions live in.
+  The translator, per include line: header found -> the line is blanked
+  and its files join the build list (each file once, in table order);
+  header not found -> the whole file is refused, loudly, naming the
+  header. A function the header promises but we lack stops at hex2
+  (exit 7) and names itself (ctype/tst-ctype-tls-mod.c: isalpha). GNU's
+  internal headers (bits/..., *P.h, sysdeps paths) are never mapped by
+  default: each needs its own line, on purpose. Names inside # lines are
+  not renamed (string/strchr.c showed "#undef kct_strchr").
+  Every file named in KCT_HEADERS.txt must already be a line of
+  KCT_TABLE.txt, so the compiler has judged it.
+
+ADDENDUM 5 (2026-11-19 23:57 UTC, the Architect: an include line names a file that is now rejected, and our names differ from the original include)
+  So the header table carries the whole trail, three kinds of line per
+  header: HEADER (the name an include line writes), REJECTED (each GNU
+  file that name really reaches - in glibc's own build <string.h> finds
+  include/string.h first, which pulls in string/string.h - with its
+  sha256 and our compiler's refusal: all four of string.h and ctype.h
+  stop at m2 error 1 on their first # line), OURS (our files, by their
+  own names). The headers those four pull in further (bits/...,
+  features.h, stddef.h, ...) are never reached once the top is replaced.
+  The four rejected headers join the REFUSED stack in the next stacks
+  update, together with the WORKFLOW move (after the second lineage has
+  run review set 1, whose check R8 counts the stacks as shipped).
+
+ADDENDUM 6 (2026-11-19 23:59 UTC, the Architect: it has to forward string.h -> kct_string.h or it's never bridged)
+  Every mapped GNU header forwards to ONE file of ours by our own name,
+  kct_<header>: kct/lib/kct_string.h, kct/lib/kct_ctype.h. It holds only
+  declarations (no # line, no code). The translator, per include line:
+  header found -> the line is replaced by its forward file's text and the
+  OURS files join the build; not found -> the file is refused, naming the
+  header. gcc judges that each forward file agrees with its definitions
+  (m2 does not compare declarations - kct/lib/LIB_FORWARD_1.txt W5).
+  A new library block now lands in three places: its .c file, its
+  KCT_TABLE line, and its declaration in its header's forward file.

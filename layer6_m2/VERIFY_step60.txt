@@ -1,0 +1,80 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.0 | verification record, captured by bash xtrace (lines starting + are the commands run)
+# captured 2026-11-17 23:54:21 UTC on x86_64, GNU assembler (GNU Binutils for Ubuntu) 2.42
+# note: 'cat' joins the macro table, test and prelude: test equipment until cc0 exists
+++ grep -c '^DEFINE' layer6_m2/macros.m0
+74
+++ cat layer6_m2/macros.m0 layer6_m2/tests/macro_table_test.m0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ echo 'pipeline exit=0,0'
+pipeline exit=0,0
+++ as --64 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/t.o layer6_m2/tests/macro_table_oracle.s
+++ echo 'as exit=0'
+as exit=0
+++ readelf -rW /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/t.o
+++ grep -cE '^[0-9a-f]{16}'
+0
+++ objcopy -O binary -j .text /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/t.o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/oracle.bin
+++ echo 'objcopy exit=0'
+objcopy exit=0
+++ wc -c
+261
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/table.bin /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/oracle.bin
+++ echo 'MACRO TABLE == GNU as exit=0'
+MACRO TABLE == GNU as exit=0
+++ cat layer6_m2/macros.m0 layer6_m2/tests/call_test.m0 layer6_m2/prelude.m0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ echo 'pipeline exit=0,0'
+pipeline exit=0,0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/call_test layer6_m2/tests/call_test
+++ echo '== shipped call_test exit=0'
+== shipped call_test exit=0
+++ wc -c
+467
+++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/call_test
+                  467
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/call_test
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/call_test
+6.0 ok
+++ echo 'call_test exit=42'
+call_test exit=42
+++ od -An -tx1 -v -w1 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/call_test
+++ grep -A1 '^ 0f$'
+++ grep -c '^ 05$'
+6
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0x159 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify60/call_test
+++ grep -E '^ +[0-9a-f]+:'
+++ grep -E 'syscall|mov +eax,0x'
+ 161:	b8 3c 00 00 00       	mov    eax,0x3c
+ 166:	0f 05                	syscall
+ 178:	b8 00 00 00 00       	mov    eax,0x0
+ 17d:	0f 05                	syscall
+ 191:	b8 01 00 00 00       	mov    eax,0x1
+ 196:	0f 05                	syscall
+ 1aa:	b8 02 00 00 00       	mov    eax,0x2
+ 1af:	0f 05                	syscall
+ 1bb:	b8 03 00 00 00       	mov    eax,0x3
+ 1c0:	0f 05                	syscall
+ 1cc:	b8 3c 00 00 00       	mov    eax,0x3c
+ 1d1:	0f 05                	syscall
+++ for f in macros.m0 prelude.m0 tests/macro_table_test.m0 tests/macro_table_oracle.s tests/call_test.m0
+++ cmp layer6_m2/macros.m0 layer6_m2/macros.m0.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in macros.m0 prelude.m0 tests/macro_table_test.m0 tests/macro_table_oracle.s tests/call_test.m0
+++ cmp layer6_m2/prelude.m0 layer6_m2/prelude.m0.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in macros.m0 prelude.m0 tests/macro_table_test.m0 tests/macro_table_oracle.s tests/call_test.m0
+++ cmp layer6_m2/tests/macro_table_test.m0 layer6_m2/tests/macro_table_test.m0.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in macros.m0 prelude.m0 tests/macro_table_test.m0 tests/macro_table_oracle.s tests/call_test.m0
+++ cmp layer6_m2/tests/macro_table_oracle.s layer6_m2/tests/macro_table_oracle.s.txt
+++ echo 'twin exit=0'
+twin exit=0
+++ for f in macros.m0 prelude.m0 tests/macro_table_test.m0 tests/macro_table_oracle.s tests/call_test.m0
+++ cmp layer6_m2/tests/call_test.m0 layer6_m2/tests/call_test.m0.txt
+++ echo 'twin exit=0'
+twin exit=0

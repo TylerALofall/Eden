@@ -1,0 +1,49 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 5 M0 | feature test program, M0 language
+# Prints "M0 works" and a line feed three times, then exits 0.
+# Uses every M0 addition: DEFINE, macro use, "text", %number (positive,
+# negative, limits), plus hex2's :label &rel8 $abs32 passed through.
+# Macro names must contain a letter outside a-f, or '_', so they are never hex.
+
+DEFINE mov_eax_imm b8
+DEFINE mov_ebx_imm bb
+DEFINE mov_edx_imm ba
+DEFINE mov_esi_imm be
+DEFINE mov_edi_eax 89c7
+DEFINE xor_edi_edi 31ff
+DEFINE dec_ebx ffcb
+DEFINE jnz_short 75
+DEFINE syscall 0f05
+
+## ELF header, written with %numbers
+7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+02 00 3e 00 %1              # executable, x86-64, version 1
+$start %0                   # entry
+%64 %0                      # program headers at 64
+%0 %0                       # no section table
+%0 40 00 38 00 01 00 00 00 00 00 00 00
+## program header
+%1 %5                       # LOAD, read+execute
+%0 %0                       # file offset 0
+%4194304 %0                 # address 0x400000
+%4194304 %0                 # physical
+%182 %0                     # file size (hand count; the oracle computes it from labels)
+%182 %0                     # memory size
+%4096 %0                    # align
+
+:start
+mov_ebx_imm %3
+:lp
+mov_eax_imm %1              # write
+mov_edi_eax                 # stdout
+mov_esi_imm $msg
+mov_edx_imm %9
+syscall
+dec_ebx
+jnz_short &lp
+mov_eax_imm %60             # exit
+xor_edi_edi
+syscall
+:msg
+"M0 works" 0a
+:data
+%-1 %4294967295 %-2147483648 %0   # number limits: ff ff ff ff, ff ff ff ff, 00 00 00 80, 00 00 00 00

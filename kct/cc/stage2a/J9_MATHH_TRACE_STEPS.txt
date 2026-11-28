@@ -1,0 +1,4 @@
+mapping 4: <stdc-predef.h> -> include/stdc-predef.h   (64 at: line 518 of "glibc-2.44/include/features.h"; candidates on the path: include/stdc-predef.h )
+mapping 5: <sys/cdefs.h> -> include/sys/cdefs.h   (64 at: line 540 of "glibc-2.44/include/features.h"; candidates on the path: include/sys/cdefs.h )
+mapping 6: <misc/sys/cdefs.h> -> misc/sys/cdefs.h   (64 at: line 10 of "glibc-2.44/include/sys/cdefs.h"; candidates on the path: misc/sys/cdefs.h )
+STOP (not a missing include): exit 67 | kct_cc: __restrict kct_cc: error 67 at line 655 of "glibc-2.44/misc/sys/cdefs.h" 

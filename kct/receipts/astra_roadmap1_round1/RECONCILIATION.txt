@@ -1,0 +1,3 @@
+41 distinct words in the supplied starter header + 218 additional distinct words = 194 MENU + 65 REFUSED + 0 CLOSED.
+Scope: five requested C99 headers, kernel errno names, glibc alias ENOTSUP and the starter carryovers. Implementation-specific words lacking pinned evidence are listed individually in REFUSED. Closed headers are outside this word count.
+Menu ordering: ASCII by word. Alias names retain separate rows. The compiler is the admission test. A text difference between independently formatted cards requires inspection before interpreting it as a difference in meaning.

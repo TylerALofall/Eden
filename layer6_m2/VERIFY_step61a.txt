@@ -1,0 +1,182 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.1a | verification record, captured by bash xtrace (lines starting + are the commands run)
+# captured 2026-11-18 00:16:28 UTC; grep/cat/gcc/shim are test equipment, never lineage
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ echo 'pipeline exit=0,0'
+pipeline exit=0,0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/cc0 layer6_m2/cc0
+++ echo 'rebuild == shipped cc0 exit=0'
+rebuild == shipped cc0 exit=0
+++ wc -c
+5264
+++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/cc0
+                 5264
+++ grep -E '^DEFINE .*#' layer6_m2/cc0.m0
+++ cat - layer6_m2/tests/cc0_macro_test.m0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ as --64 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/tab.o layer6_m2/tests/cc0_macro_oracle.s
+++ echo 'as exit=0'
+as exit=0
+++ readelf -rW /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/tab.o
+++ grep -cE '^[0-9a-f]{16}'
+0
+++ objcopy -O binary -j .text /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/tab.o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/tab_oracle.bin
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/tab.bin /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/tab_oracle.bin
+++ echo 'cc0 macro table == GNU as exit=0'
+cc0 macro table == GNU as exit=0
+++ as --64 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/cg.o layer6_m2/tests/macro_table_oracle.s
+++ objcopy -O binary -j .text /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/cg.o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/cg.bin
+++ ./layer6_m2/cc0
+++ grep '^DEFINE'
+++ cat - layer6_m2/tests/macro_table_test.m0
+++ ./layer3_hex2/hex2
+++ ./layer5_m0/m0
+++ cmp - /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/cg.bin
+++ echo 'embedded codegen table == oracle exit=0'
+embedded codegen table == oracle exit=0
+++ for n in 1 2 3 4 5
+++ f=layer6_m2/tests/c/t1.c
+++ ./layer6_m2/cc0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t1
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t1
+++ a=42
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g1 layer6_m2/tests/shim.c layer6_m2/tests/c/t1.c
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g1
+++ b=42
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t1.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g1.out
++++ wc -c
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t1
++++ tr -d ' '
+++ echo 't1 exit cc0=42 gcc=42 size=314 header=314'
+t1 exit cc0=42 gcc=42 size=314 header=314
+++ for n in 1 2 3 4 5
+++ f=layer6_m2/tests/c/t2.c
+++ ./layer6_m2/cc0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t2
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t2
+++ a=7
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g2 layer6_m2/tests/shim.c layer6_m2/tests/c/t2.c
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g2
+++ b=7
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t2.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g2.out
++++ wc -c
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t2
++++ tr -d ' '
+++ echo 't2 exit cc0=7 gcc=7 size=314 header=314'
+t2 exit cc0=7 gcc=7 size=314 header=314
+++ for n in 1 2 3 4 5
+++ f=layer6_m2/tests/c/t3.c
+++ ./layer6_m2/cc0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t3
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t3
+++ a=0
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g3 layer6_m2/tests/shim.c layer6_m2/tests/c/t3.c
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g3
+++ b=0
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t3.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g3.out
++++ wc -c
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t3
++++ tr -d ' '
+++ echo 't3 exit cc0=0 gcc=0 size=314 header=314'
+t3 exit cc0=0 gcc=0 size=314 header=314
+++ for n in 1 2 3 4 5
+++ f=layer6_m2/tests/c/t4.c
+++ ./layer6_m2/cc0
+++ ./layer5_m0/m0
+++ ./layer3_hex2/hex2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t4
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t4
+++ a=255
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g4 layer6_m2/tests/shim.c layer6_m2/tests/c/t4.c
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g4
+++ b=255
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t4.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g4.out
++++ wc -c
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t4
++++ tr -d ' '
+++ echo 't4 exit cc0=255 gcc=255 size=314 header=314'
+t4 exit cc0=255 gcc=255 size=314 header=314
+++ for n in 1 2 3 4 5
+++ f=layer6_m2/tests/c/t5.c
+++ ./layer5_m0/m0
+++ ./layer6_m2/cc0
+++ ./layer3_hex2/hex2
+++ chmod +x /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t5
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t5
+++ a=255
+++ gcc -std=c99 -pedantic -Wall -Wextra -Werror -funsigned-char -ffreestanding -fno-stack-protector -fno-pie -nostdlib -static -O0 -o /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g5 layer6_m2/tests/shim.c layer6_m2/tests/c/t5.c
+++ /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g5
+++ b=255
+++ cmp /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t5.out /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/g5.out
++++ wc -c
++++ od -An -tu8 -j 96 -N 8 /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad/verify61a/t5
++++ tr -d ' '
+++ echo 't5 exit cc0=255 gcc=255 size=314 header=314'
+t5 exit cc0=255 gcc=255 size=314 header=314
+++ printf 'long Main() { return 1; }'
+++ ./layer6_m2/cc0
+++ wc -c
+cc0: error 5 at byte 5
+0
+++ echo 'uppercase exit=5'
+uppercase exit=5
+++ printf 'long abcdefghijklmnopqrstuvwxyz123() { return 1; }'
+++ ./layer6_m2/cc0
+++ wc -c
+cc0: error 5 at byte 34
+0
+++ echo '29-char name exit=5'
+29-char name exit=5
+++ printf 'long main() { return 1; } @'
+++ ./layer6_m2/cc0
+++ wc -c
+cc0: error 1 at byte 26
+0
+++ echo 'bad char exit=1'
+bad char exit=1
+++ printf 'long main() { return 1; } /* open'
+++ ./layer6_m2/cc0
+++ wc -c
+cc0: error 21 at byte 33
+0
+++ echo 'unterminated comment exit=21'
+unterminated comment exit=21
+++ printf 'long main() { return 2147483648; }'
+++ ./layer6_m2/cc0
+cc0: error 22 at byte 31
+++ wc -c
+0
+++ echo 'number too large exit=22'
+number too large exit=22
+++ printf 'long main() { return 1 }'
+++ ./layer6_m2/cc0
+++ wc -c
+cc0: error 20 at byte 24
+0
+++ echo 'syntax exit=20'
+syntax exit=20
+++ od -An -tx1 -v -w1 layer6_m2/cc0
+++ grep -A1 '^ 0f$'
+++ grep -c '^ 05$'
+5
+++ objdump -D -b binary -m i386:x86-64 -M intel --start-address=0xb0 layer6_m2/cc0
+++ grep -E '^ +[0-9a-f]+:'
+++ grep -B3 syscall
+++ grep -E 'syscall|mov +eax,0x|xor +eax,eax'
+      dc:	31 c0                	xor    eax,eax
+      e0:	0f 05                	syscall
+     227:	b8 01 00 00 00       	mov    eax,0x1
+     231:	0f 05                	syscall
+     249:	b8 3c 00 00 00       	mov    eax,0x3c
+     24e:	0f 05                	syscall
+     9b4:	b8 3c 00 00 00       	mov    eax,0x3c
+     9b9:	0f 05                	syscall
+     9bb:	b8 01 00 00 00       	mov    eax,0x1
+     9c5:	0f 05                	syscall

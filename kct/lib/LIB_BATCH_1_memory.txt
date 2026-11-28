@@ -1,0 +1,130 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | library batch 1, the memory family: kct_memset, kct_memcpy, kct_memmove, kct_memcmp - spec and predictions, written and logged before any code
+Written 2026-11-19 20:22 UTC by a Claude session in the cutter's seat, under the
+Architect's delegation (log: Claude and Gemini make the technical
+choices) and kct/KCT_LIB_PLAN.txt ADDENDUM 3 (the prefix kct_; the first
+batch is the memory family, written by us).
+
+WHAT THESE ARE
+  Four blocks of our own library, written by us in the A-21 subset - not
+  copies of GNU's files, so nothing goes to REFUSED for them. One
+  function per file, kct/lib/<name>.c, each with a .c.txt twin. No
+  include, no # line, no call to anything outside the file. GNU's names
+  reach them later only through the one-way translator.
+
+THE FORMS m2 TAKES, probed before writing (scratch probes, run here)
+  void * parameters and returns, int, unsigned long, casts to unsigned
+  long, pointer compares, a char store of an int: each built 0/0/0 and
+  ran to its expected exit (67, 3, 1, 7, 65).
+  FINDING: m2 compiles a pointer comparison as SIGNED (setl, setg, setle
+  in its output); an unsigned long comparison as unsigned (seta). gcc
+  compares pointers unsigned (setb, gcc -S). The two agree only while
+  both addresses are under 2^63 (0x8000000000000000); a high-half
+  kernel address such as 0xFFFF800000000000 would compare wrong in
+  m2-built code. kct_memmove therefore compares (unsigned long) casts,
+  never the pointers. The finding is recorded for m2 (a question for
+  the next compiler layer); the stamped compiler is not changed.
+
+THE SPEC
+  void *kct_memset(void *dst, int c, unsigned long n)
+    Stores the low 8 bits of c into dst[0] .. dst[n-1], in increasing
+    order. Returns dst. n == 0 touches nothing.
+  void *kct_memcpy(void *dst, void *src, unsigned long n)
+    dst[i] = src[i] for i = 0, 1, .., n-1, in that order. Returns dst.
+    Overlap is the caller's error in standard C; here the result is
+    still defined: exactly that forward byte loop.
+  void *kct_memmove(void *dst, void *src, unsigned long n)
+    Copies n bytes as if through a separate buffer, so any overlap is
+    correct. If (unsigned long) dst <= (unsigned long) src it copies
+    forward, otherwise backward (i = n-1 down to 0). Returns dst.
+  int kct_memcmp(void *a, void *b, unsigned long n)
+    Compares bytes as unsigned values (char is unsigned, A-21), from
+    index 0. Returns 0 if all n are equal; otherwise a[i] - b[i] at the
+    first index where they differ, a value from -255 to 255. Standard C
+    fixes only the sign; ours fixes the value.
+
+HOW IT IS JUDGED (the oracle is the CPU, not a library)
+  1. A test driver, kct/lib/tests/mem_driver.c (A-21 subset, test
+     equipment), runs every case below and prints one line per case:
+     its numbers, whether the returned pointer == dst (1 or 0), and the
+     whole buffer in hex - or memcmp's two values.
+  2. Built three ways and run: (a) m2 | m0 | hex2-gen2 from our four
+     files + the driver; (b) gcc + shim from the same files; (c) gcc +
+     shim from kct/lib/tests/mem_reference.c (test equipment, A-22): the
+     same four names done by the CPU's own string instructions - rep
+     stosb (memset), rep movsb (memcpy), two rep movsb through a
+     separate buffer (memmove: the standard's own words, "as if copied
+     to a temporary array"), repe cmpsb (memcmp: the value at the byte
+     where it stopped).
+  3. The three outputs compared byte for byte.
+  The cases (56553 lines):
+     memset   3808: dst offset 0-15 x length 0-33 x c in {0, 1, 127,
+              128, 255, 321 (low byte 65), -1}, in a 64-byte buffer
+              filled first with a pattern, so any byte written outside
+              the range shows
+     memcpy   8704: dst offset 0-15 x src offset 0-15 x length 0-33,
+              two separate 64-byte buffers, both printed after the call
+              (a write into src would show)
+     memmove  41984: one 96-byte buffer, dst offset 0-31 x src offset
+              0-31 x length 0-40 (overlap both ways, and none)
+     memcmp   1785: length 0-33 x first-difference position 0-length
+              (position = length: no difference inside n) x the second
+              buffer's byte changed by +1, -1, +128 (mod 256); both
+              orders printed on each line
+     overlap  272: memcpy with dst = src + 1 .. src + 8, length 0-33,
+              in one buffer
+
+PREDICTIONS (written before any code; this file is hashed into the log
+first)
+  M1 Each of the four files passes the gate alone with the harness line
+     "long main() { return 0; }": m2 0, m0 0, hex2 0.
+  M2 The m2 build, the gcc build and the CPU reference print the same
+     bytes: cmp 0 and cmp 0, 56553 lines, all three runs exit 0.
+  M3 Inside M2, the overlap lines agree too: the forward byte loop gives
+     what rep movsb gives. Lower confidence than M2: the Intel manual's
+     fast-string rules were not re-read for this; if they disagree, that
+     is a finding about the reference, recorded, not hidden.
+  M4 kct_bytes finds nothing in the four files (every COUNT 0); no #
+     line in any of them.
+  M5 The four files call nothing: in m2's output for each file with the
+     harness line, the only call is the prelude's call to main (1
+     call_rel32 line).
+  M6 The four blocks hold no syscall of their own: each file's output
+     carries only the prelude's six sites (eax 60 0 1 2 3 60). The
+     joined driver build reaches write and exit only (0 calls to read,
+     open, close).
+  M7 Every function in the four files has a stack frame under 4096
+     bytes (the L0 rule, kct/L0_DESIGN_NOTE_1.txt ADDENDUM 1 d).
+
+RESULTS (2026-11-19 20:26 UTC; the 96 lines above are as logged before any code)
+  M1 PASS  each block alone with the harness line: m2 0, m0 0, hex2 0
+           (4 of 4).
+  M2 PASS  the m2 build, the gcc build and the CPU reference: run exits
+           0/0/0; 56553 lines each (S 3808, C 8704, M 41984, P 1785, O
+           272); cmp 0 and cmp 0; every returned pointer == dst (0 lines
+           with flag 0). Output sha256 fe5c238a...e219; the m2 driver
+           build sha256 b88a78e4...7033.
+  M3 PASS  the 272 overlap lines agree: the forward byte loop gave what
+           rep movsb gave.
+  M4 PASS  kct_bytes: every COUNT 0 in all four blocks; no # line.
+  M5 PASS  each block's output with the harness: 1 call_rel32 line (the
+           prelude's call to main).
+  M6 PASS  each block: only the prelude's six sites (60 0 1 2 3 60); the
+           driver build calls read 0, open 0, close 0, write 1, exit 1;
+           raw 0f 05 pairs in it 6 (the prelude).
+  M7 PASS  largest frames: memset 16, memcpy 24, memmove 24, memcmp 24.
+  THE TEST CAN SEE A BROKEN BLOCK. Three negative controls, written in
+  scratch only and never put in the library or this package, each built
+  by m2 with the driver and compared with the CPU reference: memmove
+  copying forward only - cmp exit 1, 14384 lines differ; memcmp returning
+  only -1 or 1 - cmp exit 1, 561 lines; memset writing one byte too many -
+  cmp exit 1, 3808 lines.
+  The cast compare in kct_memmove came out unsigned in m2's output (setbe;
+  seta and setb from the loop conditions; no signed set instruction).
+  THE TABLE: kct/lib/KCT_TABLE.txt starts with these four lines (their
+  name, our name, our file), judged by the compiler: each named file with
+  a one-line call to our name builds 0/0/0; a name the file lacks stops at
+  hex2, exit 7 (negative control).
+  Checks: kct/lib/BATCH1_CHECKS.sh (portable: cd hypervision && bash
+  kct/lib/BATCH1_CHECKS.sh) - VERDICT checks=21 failed=0.
+  Gemini's eleven modules call none of the four today (measured in
+  chat): the blocks serve GNU pours and our own cartridges first.

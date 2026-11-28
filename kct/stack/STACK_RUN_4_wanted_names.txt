@@ -1,0 +1,16 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | stack run 4: the 15 glibc files leaning on pack 2 that passed m2 and m0, rebuilt as variant A (no main added), and the function names they call that nobody defines (spec: kct/stack/STACK_RUN_4.txt ADDENDUM 1)
+dlfcn/moddummy1.c A: m2=0 m0=0 hex2=7 | undefined: main printf
+dlfcn/moddummy2.c A: m2=0 m0=0 hex2=7 | undefined: main printf
+elf/tst-ldconfig-ld-mod.c A: m2=0 m0=0 hex2=7 | undefined: main printf
+elf/tst-sprof-mod.c A: m2=0 m0=0 hex2=7 | undefined: main printf
+elf/unload3mod3.c A: m2=0 m0=0 hex2=7 | undefined: main puts
+elf/unload4mod2.c A: m2=0 m0=0 hex2=7 | undefined: main puts
+libio/tst-stdio-static.c A: m2=0 m0=0 hex2=7 | undefined: printf
+stdio-common/bug2.c A: m2=0 m0=0 hex2=7 | undefined: printf puts
+stdio-common/scanf9.c A: m2=0 m0=0 hex2=7 | undefined: abort printf sscanf
+stdlib/sys/errno.h A: m2=0 m0=0 hex2=7 | undefined: main
+sysdeps/unix/sysv/linux/aarch64/tst-bti-mod-prot.c A: m2=0 m0=0 hex2=7 | undefined: main puts
+sysdeps/unix/sysv/linux/aarch64/tst-bti-mod-unprot.c A: m2=0 m0=0 hex2=7 | undefined: main puts
+sysdeps/unix/sysv/linux/aarch64/tst-gcs-mod1.c A: m2=0 m0=0 hex2=7 | undefined: fun2 main puts
+sysdeps/unix/sysv/linux/aarch64/tst-gcs-mod2.c A: m2=0 m0=0 hex2=7 | undefined: main puts
+sysdeps/unix/sysv/linux/aarch64/tst-gcs-mod3.c A: m2=0 m0=0 hex2=7 | undefined: main puts

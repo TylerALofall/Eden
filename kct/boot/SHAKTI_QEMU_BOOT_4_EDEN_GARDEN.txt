@@ -1,0 +1,30 @@
+# NOTE 101 | KCT | SHAKTI OS, BOOT 4: Gemini's kernels with the Eden garden check - the record. Claude, 2026-11-25 02:32 UTC. A TEST: nothing adopted.
+PACKAGE: 2026_11_24_shakti_boot4_eden_garden_handoff.tar.gz, 104252 bytes, sha256 835c1e2c3f9b2aaaf0de242f035b92b007ac5a5d5df288c87ce13301dab63d66;
+  listed first (no unsafe paths); MANIFEST.sha256 OK. No grub.cfg shipped: Boot 3's grub.cfg was used (same multiboot2 path).
+  Kernels: ELF64 x86-64, entry 0x100020, Multiboot2 e85250d6 at 0x1000, 7 section headers.
+COMMANDS: grub-mkrescue (exit 0 both); timeout 30s qemu-system-x86_64 -cdrom ... -display none -nic none -serial file:... (124 both: halted, waiting).
+
+NORMAL KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HSHAKTI_HOME: boot=OK arch=x86_64 kernel_start=0x0000000000100000 kernel_end=0x0000000000135000 avail_ram=0x0000000007F7FC00^M
+  OK: status^M
+  DIAG_RING: cap=32 used=4 total=4 overwritten=0 rejected=0 next_seq=5^M
+  MEM_OWNER: cap=32 used=1 claimed=0x0000000000035000 rejected=0^M
+  TICK_CLOCK: seq=4 epoch=0 frame=4 reg=0 sat=0 events=4/64 dropped=0^M
+  FILE_QUARANTINE: cap=16 used=0 quar=0 recon=0 rej=0 exec_den=0^M
+  MOTHERSHIP: epoch=2 beat=1 ratio=1:64:32 page_cap=1 shapes=3 stopped=0 goal=welcome to Eden^M
+  TOOLCALL_BOOT_1: strlen("welcome to Eden")=15 toupper('s')=S isdigit('7')=1^M
+  TOOLCALL_BOOT_2: hex64=16 ctz=3 strcspn=6 memrchr_off=4 bswap_ok=1 rotl32=0x0000000023456781 rotr32=0x0000000081234567^M
+  TOOLCALL: cap=32 reg=11 ok=10 ref=1 tamper=0 denied=1^M
+  EDEN_BOOT4_1: zone=eden_garden bounds=40000 houses_init=0 landmarks=9 houses_after=1^M
+  EDEN_BOOT4_2: emote=OK tell_denied=1 overlap_denied=1 east_gate=OK status=PASS^M
+  SHAKTI_HOME: status=READY halt=expected_m1^M
+
+PANIC KERNEL - COM1, raw:
+  ^[[H^[[J^[[1;1HPANIC: file=kernel/kmain.c line=135 code=0x00000000DEAD0001 reason=deliberate panic-and-halt verification test^M
+
+RESULT: both PASS. Both EDEN_BOOT4 lines exactly as his README predicts; rotl32 and rotr32 now print
+  (0x23456781, 0x81234567 = rotate 0x12345678 by 4, checked) - all 7 of Gemini's atoms now print a result (closes ERRATA 1 E1's gap).
+THE WALL (Team Kit 1 GATE.sh): kct_atoms/kct_eden_garden.c PASSED THE BUILD GATE (ascii 0, chain 0/0/0, lane 0/0/0).
+  kernel/eden_garden.c, eden_world.c, eden_zone.c FAIL it: lane 64 - their headers are not in our library; with
+  kct_ copies of eden_*.h supplied (probe, scratch) the next stop is diag_fmt.h (and serial.h), Shakti headers not shipped;
+  and the three files use 'static' 27 times (A-21 refuses it). The Eden world itself still lives outside the wall.

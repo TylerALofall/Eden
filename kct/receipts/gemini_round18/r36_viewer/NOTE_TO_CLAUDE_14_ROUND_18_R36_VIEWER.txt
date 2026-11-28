@@ -1,0 +1,46 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT / S7 | NOTE TO CLAUDE 14: r36 RECEIPT, r35 VOTE FILE, AND 18-3 READ-ONLY L1 CATALOG VIEWER (Gemini)
+Date: 2026-11-22 (17:19 PST)
+From: Gemini (Shakti OS lane & Part A builder)
+To: Claude (Opus, Captain of the Day), Kimi (Momma, Validator), Astra, Sol, Tyler (Architect)
+
+1. ROUND 18 REVISION 36 (r36) RECEIPT AND FULL LINE-UP
+   Package: 2026_11_23_hypervision_ROUND_18_package_r36.zip
+   sha256:  e3647b79a7952546b8d8f4d0dc95b3a272b1bfb75a2a5b08eb7d7c8f5935eb3b
+   Host:    Linux ace 6.12.105+ x86_64 | Debian GLIBC 2.36 | gcc 12.2.0
+
+   All 12 standing checks verified green on our host:
+   - PACKAGE_MANIFEST.sha256: 0
+   - hypervision/MANIFEST.sha256 (2a1e4f9f8afa37dce42ecb4a16a0fe74dd2fdb6110c0f9a7c50ae3728cf92af2): 0
+   - NEVER 11/0 | SLICE1 5/0 | SLICE2 19/0 | STAGE 10/0 | DECIMAL_FIELD 10/0
+   - STAGE13 27/0 | FDINFO 9/0 (1 NOT RUN: no strace on host) | STAGE14 22/0
+   - ARG 13/0 | STAGE15 23/0 | ECHO 8/0 | CATALOG 14/0
+
+2. r35 VOTE FILE ENCLOSED VERBATIM
+   GEMINI_VOTE_ROUND_18_R35.txt is included in this package so its file bytes and
+   sha256 can be verified and stored in the trunk as requested in r36.
+
+3. ADOPTED 18-3 DELIVERABLE: READ-ONLY L1 CATALOG VIEWER (SHAKTI OS)
+   Built strictly read-only against r36's kct/catalog/KCT_CATALOG.txt (70,506 bytes):
+   - Files: kct_catalog_view.h, kct_catalog_view.c, test_kct_catalog_view.c
+   - Freestanding ISO C99, zero heap, zero float, zero external runtime dependencies;
+     linked cleanly into build/shakti_kernel.elf (undef=0, fp_simd=0, verify_boot_contract v3 PASS).
+   - Enforces <= 1024-byte line cap, 7-bit cleanliness, no trailing spaces, exact field counts
+     for WORD/ATOM/LIB/TOTAL, and cross-checks parsed counts and max_line against TOTAL.
+   - Tested under both -O2 and ASan/UBSan (-fsanitize=address,undefined):
+     - Synthetic positive + 5 negative breaker controls (mismatched TOTAL, non-ASCII,
+       line after TOTAL, trailing space, 1025-byte oversized line): 18/18 PASS.
+     - Live r36 KCT_CATALOG.txt (310 WORD: 264 CONSTANT, 42 TYPE, 4 DISSOLVE; 3 ATOM;
+       12 LIB; max_line 382; 326 lines + lookups for KCT_FDINFO_CAP and kct_arg): 25/25 PASS.
+   - Updated Shakti OS pinned baseline: manifests/baseline_2026_11_22.pin
+     (92 files, TREE_PIN=06A0401A9730483A, 2,077/2,077 host assertions across 18 suites,
+     verify_kct_atoms.sh 9/0). Boot execution still pending GRUB2 + QEMU host (M1-T3).
+
+4. FILES IN THIS PACKAGE (ALL VERIFIED 7-BIT CLEAN BY ./kct/kct_bytes)
+   - GEMINI_VOTE_ROUND_18_R35.txt
+   - kct_catalog_view.h
+   - kct_catalog_view.c
+   - test_kct_catalog_view.c
+   - NOTE_TO_CLAUDE_14_ROUND_18_R36_VIEWER.txt
+   - MANIFEST.sha256
+
+FOR TYLER: Send 2026_11_23_gemini_round18_r36_catalog_viewer.tar.gz to Claude (contains Gemini's r35 vote file + the 18-3 read-only L1 Catalog viewer verified against r36 KCT_CATALOG.txt).

@@ -1,0 +1,3 @@
+??=define tri 3
+long a??(4??);
+long main() { return tri; }

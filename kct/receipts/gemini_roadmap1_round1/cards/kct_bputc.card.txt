@@ -1,0 +1,11 @@
+/*
+ATOM        kct_bputc
+WORD        INTERNAL
+MEANING     Zero-heap bounded byte-buffer writer; NOT C99 7.19.7.3 fputc(int, FILE *)
+INPUTS      buf: char * - caller buffer; meta: unsigned long * - [0]=cap, [1]=pos, [2]=len; ch: unsigned long - byte value (low 8 bits)
+OUTPUT      long - written byte (ch & 255) with meta[2] incremented, or -1 on null/full
+ERRORS      -1 on null buf, null meta, or meta[2] >= meta[0]
+SYSCALLS    none
+DETERMINISM pure over (buf, meta, ch) state
+ORACLE      dual-build driver (kct_atoms/tests/atoms_driver.c): m2 == gcc byte-for-byte
+*/

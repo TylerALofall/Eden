@@ -1,0 +1,47 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | STAGE 1.4 RECORD: the argument door - built, verified (the captain)
+Written 2026-11-22 by Claude (the captain). Built after K3's review found no
+error (design note ADDENDUM 1). Every number came out of a command run here;
+kct/cc/stage1_4/STAGE14_CHECKS.sh re-runs it all (21/0).
+
+WHAT WAS BUILT (kct/cc/stage1_4/kct_cc.c = stage 1.3 + KCT-region code only)
+  - the door table: kct_fdinfo -> sys_fstat; kct_argc, kct_arg -> sys_argp;
+    each approved function with its own text (kct/menu/kct_approved_<name>.m0),
+    receipt (KCT_<NAME>_FP_HI/LO) and descriptor for its canonical text
+    (fd 4 kct_fdinfo, fd 5 kct_argc, fd 6 kct_arg).
+  - sys_argp (39 bytes, no kernel call): climbs the frame chain to the frame
+    whose saved word is 0 and returns +16, the address of argc.
+  - our own entry anchor (Astra's M1): in a program that gets sys_argp the
+    header's "$rt_start" becomes "$rt_argvs" (same nine characters) and the
+    17-byte :rt_argvs stub zeroes rbp before calling main; the old :rt_start
+    stays as 15 bytes of dead code (K3's question, ADDENDUM 1).
+  - kct/cc/stage1_4/shim14.c (test equipment, M2): _start saves the stack
+    pointer before aligning it; its sys_argp returns that pointer.
+  BINARY kct/cc/stage1_4/kct_cc sha256 ab46cd8c09943f17f9d29341ff459bff012ea8e2ce03cd47cc7850960aad5454
+
+CHECKED
+  P1 root property cmp 0. P2 m2's build == self-build == rebuild.
+  P3 298 trunk .c files: every one both stages accept is byte-identical to
+     stage 1.3's output (175, later 177 with the new fixtures), 0 different,
+     no verdict changed. wc v2 (the fstat door) == stage 1.3's output.
+     The meter with 1.4 in the seat: 976, every one of the 16825 rows == the
+     installed stage 1.3 run.
+  P4 BYTE FOR BYTE: every built program's ELF p_filesz == its length - the
+     stand-in program 4731 == 4731, so the 39 and the 17 are exact.
+  P5 the stand-in pair (TEST EQUIPMENT; the real pair is Gemini's): approval
+     takes two passes because the gate stops at the first conflict - kct_argc
+     (fp 115034327 2959175703, 315 bytes, fd 5), then kct_arg (fp 1585559742
+     3356312488, 2859 bytes, fd 6). Approved in a temporary tree: builds 0 0 0;
+     launched as (exec -a probe ./prog "" "two words"), Astra's whole table -
+     argc 3, the eleven cases - from main and three calls deep (in reverse
+     order) == the literal expectations (tests/standin/expected_args.txt);
+     the gcc witness (shim14) == KCT == the table. Her negative control (the
+     empty argument's byte expected as A5) is caught.
+  P6 refused 68, each with its reason: sys_argp called from main; a forged
+     kct_arg (its own fingerprint printed); kct_arg calling sys_read; the pair
+     defined twice. sys_fstat's row behaves as in stage 1.3.
+  The anchor where designed: header line "$rt_argvs %0", old ":rt_start"
+  kept, ":rt_argvs" at the end.
+
+NOT DONE HERE: Gemini's real kct_argc/kct_arg (part A, from Astra's contract),
+judged by Astra's table, approved through the lineage and K3, installed; then
+echo, judged against GNU 9.4.

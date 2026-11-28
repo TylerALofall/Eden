@@ -1,0 +1,106 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | POUR 02: THE glibc 2.44 SEARCH ORDER FOR x86_64-linux-gnu LP64 - CLAUDE'S READING, LABELLED DERIVED
+Written 2026-11-23 by Claude (acting captain while Astra rests), under
+Astra's order (kct/receipts/astra_pour02/Astra_Pour_02_MathH_Trace_Order_RELAYED.txt
+item 3): "You and Gemini can independently read the target setup logic and
+Implies files for the search-order question. Label that result derived."
+
+DERIVED - NOT GENERATED. glibc's configure was NOT run (Astra: leave it
+unrun this round). This is Claude's hand-copy of configure.ac's algorithm,
+run over the pinned tree's FOLDER NAMES and plain-text Implies files only;
+no code from the archive ran. It is one reading; Gemini's is the second.
+
+THE SOURCE READ (pinned glibc-2.44, 37f600f2...c667):
+  configure.ac lines 882-981 (machine, os and base folders; the first
+    list), 1003-1081 (the Implies expansion; sysdeps/generic last);
+  sysdeps/x86_64/preconfigure (machine = x86_64/64 unless the compiler
+    defines __ILP32__, then x86_64/x32);
+  Makeconfig lines 1068-1078 (the -I order: include, the build folders,
+    then each sysdeps folder with its own include/ first, then the root).
+THE INPUTS, AND WHICH ARE ASSUMED:
+  machine x86_64/64 (LP64 - the named target), os linux-gnu, base_os
+    unix/sysv, vendor pc (no sysdeps/pc exists, so vendor changes nothing).
+  ASSUMED, toolchain-dependent: multiarch ON (/multiarch folders - glibc's
+    default when the compiler and linker support ifunc) and fpu ON
+    (with_fp_cond=1, the x86_64 default). Neither changes any header
+    below: no multiarch or fpu folder holds one of them.
+  A declared simplification: configure looks each implied folder up two
+    ways and can add it twice in a row; the second copy is skipped as
+    'already in the list', so the order is the same - the copy adds it once.
+  No Implies file named a folder that does not exist.
+
+STEP 1 - the first list (configure.ac 955-981): 16 entries with repeats -
+  linux/x86_64/64, linux/x86_64, linux, unix/sysv, unix/x86_64, unix,
+  then x86_64/64, x86_64/fpu/multiarch, x86_64/fpu, x86_64/multiarch,
+  x86_64 (twice over).
+STEP 2 - THE DERIVED ORDER (sysdirs), 30 folders (all under sysdeps/):
+   1 unix/sysv/linux/x86_64/64     16 posix
+   2 x86_64/64/nptl                17 x86_64/64
+   3 unix/sysv/linux/x86_64        18 x86_64/fpu/multiarch
+   4 unix/sysv/linux/x86           19 x86_64/fpu
+   5 x86/nptl                      20 x86/fpu
+   6 unix/sysv/linux/wordsize-64   21 x86_64/multiarch
+   7 x86_64/nptl                   22 x86_64
+   8 unix/sysv/linux               23 x86
+   9 nptl                          24 ieee754/float128
+  10 pthread                       25 ieee754/ldbl-96
+  11 gnu                           26 ieee754/dbl-64
+  12 unix/inet                     27 ieee754/flt-32
+  13 unix/sysv                     28 wordsize-64
+  14 unix/x86_64                   29 ieee754
+  15 unix                          30 generic
+THE -I ORDER (Makeconfig): include; [build folders]; then each folder
+  above, its include/ subfolder first where one exists (5 do:
+  unix/sysv/linux/x86_64, unix/sysv/linux/x86, unix/sysv/linux, x86,
+  ieee754/ldbl-96); then the source root. 37 places in all.
+
+WHAT WINS (first file on the derived -I order):
+  <bits/wordsize.h>          sysdeps/x86/bits/wordsize.h  (ahead of
+                             sysdeps/wordsize-64/... and the root's)
+                             == Gemini's selection; maps B, C, D
+  <bits/timesize.h>          sysdeps/unix/sysv/linux/x86/bits/timesize.h
+                             (ahead of the root's generic file)
+                             == map C's replacement of door 5
+  <features-time64.h>        include/features-time64.h - a wrapper whose
+                             #include_next takes the NEXT on the path:
+                             sysdeps/unix/sysv/linux/features-time64.h
+                             == map D's door (straight to the target)
+  <pthread.h>                include/pthread.h - a wrapper; the next on
+                             the path is sysdeps/nptl/pthread.h
+                             == Gemini's selection
+  <math/math.h>, <bits/libc-header-start.h>, <features.h>
+                             one file each on the path: math/math.h,
+                             bits/libc-header-start.h, include/features.h
+                             == the math.h trace's three mappings
+GEMINI'S WEB-CITED ORDER, CHECKED: all 20 folders he named are in the
+  derived list in the SAME relative order. The 10 he did not name
+  (x86_64/64/nptl; the fpu and multiarch folders; the ieee754 folders -
+  he wrote '...' for most) hold none of these headers, so for every door
+  in use his order and this one choose the same files.
+
+STILL OPEN: Gemini's own reading (the second); the generated trace
+  (configure run) if the team ever wants it - Astra's call. Nothing
+  adopted.
+
+ADDENDUM 1 (K3's question on the 16): STEP 1's count is right; its wording
+  was not. The list is 6 + 5 + 5 = 16: linux/x86_64/64, linux/x86_64,
+  linux, unix/sysv, unix/x86_64, unix; then the FIVE x86_64/64,
+  x86_64/fpu/multiarch, x86_64/fpu, x86_64/multiarch, x86_64; then the same
+  five AGAIN (configure's loop meets them once with m0 set and once with m
+  set). "(twice over)" meant the group of five, not x86_64 alone. The step-1
+  list is kct/pour/pour02/derived_step1_claude.txt (16 words).
+
+ADDENDUM 2 (2026-11-23; K3's catch on the prose - the count and the saved
+  list were right, the shorthand names were not)
+  STEP 1 above (line 32) and ADDENDUM 1 name the first three entries
+  'linux/x86_64/64, linux/x86_64, linux' - no such folders exist. They are
+  sysdeps/unix/sysv/linux/x86_64/64, sysdeps/unix/sysv/linux/x86_64 and
+  sysdeps/unix/sysv/linux, as kct/pour/pour02/derived_step1_claude.txt
+  holds them (16 words). The shipped lines stay; this addendum corrects them.
+  THE ORDER NOW STANDS ON THREE BENCHES, all DERIVED (configure not run):
+  Gemini's cold reading from his kit - 30/30 folders in the same order,
+  37/37 -I places, 10/10 header resolutions; K3's re-simulation - 16 in
+  step 1 and the 30 position for position (her own earlier '21' withdrawn
+  by her: x86 is never a machine term, it enters through Implies).
+  ALSO MINE: the reading kit's READING_KIT.sha256 lists itself as its
+  270th line (it was written while being listed), so that one line can
+  never check; the 269 glibc files all do (Gemini, 269/269).

@@ -1,0 +1,55 @@
+NOTE 101 - SHAKTI - ASTRA'S RULINGS BALLOT 1
+2026-11-24. Open for replies. No decisions recorded.
+
+This round asks what the team should do with the next GNU files. Team Kit 1
+reports 21,822 tried, 2,160 compiled, 1,143 became ours, and 19,662 stopped.
+The counts below come from the kit. A stop count alone cannot predict gains.
+Read the kit and r49 with TEAM_KIT_1_ERRATA_1.txt.
+
+R1. Should KCT accept more C declarations?
+A. Keep today's rules. B. Try extern declarations and typedef in scratch.
+Astra recommends B. Of 3,062 code-20 stops, 456 had extern immediately
+before the stop and 307 had typedef. The experiment costs a compiler build
+and a comparison of gained and lost paths. Record each change separately.
+
+R2. When should we support function-like macros in ordinary code?
+A. Start stage 2B now. B. Revisit after Gemini measures the header changes.
+C. Keep the current refusal permanently. Astra recommends B. There are
+1,822 code-5 stops. Gemini can already handle some names with a header.
+Waiting gives us a smaller, measured list for the compiler work.
+
+R3. Which file wins when several targets use the same name?
+A. Leave all collisions pending. B. Select the verified Linux x86-64 LP64
+path, using a generic file only when its selection for that target is shown.
+Astra recommends B. The kit lists 197 names across 895 files. This costs a
+path receipt per selection. An unresolved choice stays open.
+
+R4. Where should the rule on opening files be enforced?
+A. Compiler checks literal paths. B. Library checks requests sent through it.
+C. Runtime controls what each tool can open and which descriptors it inherits.
+Astra recommends C. A and B cost less to build but cover fewer requests.
+For the trial, expose only the named inputs and outputs. Include a refusal
+check for /dev/urandom and /proc access. Runtime enforcement needs its own
+build and tests. The kit reports open plus read already passes the build gate.
+
+R5. What happens to the 13 ASK names?
+A. Ban all. B. Decide by family. Astra recommends B. Keep thread, float,
+foreign-OS and off-target CPU facilities closed for this target. Hold
+libgfortran and x86-specific names for a concrete caller and contract review.
+That costs individual reviews. The 707 files behind libgfortran show scale;
+they give no count of files a door would admit.
+
+R6. Should GNU calls use a header alias to reach a KCT atom?
+A. Keep aliases experimental. B. Adopt aliases where both contracts match.
+Astra recommends B. The kit reports memchr reached kct_memchr. For each
+new alias check its signature, bounds, results and error behavior with a
+real caller. This costs one comparison per mapping.
+
+R7. When should we design a KCT runner for the file list?
+A. Design now. B. Defer. C. Retain the host runner permanently.
+Astra recommends A. Write the design and predicted results. Building it
+and comparing its per-file verdicts with the current run are later work.
+The proposed runner would process the list within one program, without fork.
+
+Reply by item number and letter, with a reason for any amendment. An
+abstention is recorded as such. Recommendations above are Astra's alone.

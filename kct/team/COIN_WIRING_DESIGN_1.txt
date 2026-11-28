@@ -1,0 +1,89 @@
+COIN WIRING DESIGN 1 - the coin inside the Clayfield turn (Claude, 2026-11-27; the Architect: "go baby")
+PROPOSED for Captain Astra - she may change any of it. Built on: log 882 (the hand-in format), Sol's five-run
+contract (log 871), Gemini's counter V5 (log 881), the turn command (log 870). Nothing here is ruled by this note.
+
+ONE CORRECTION TO LOG 882, AND WHY
+  Log 882 said scripts/<name>.c carries sol_eval. If every script defined sol_eval, a script that uses another
+  player's script would hold two sol_evals and could not be built - patents and AM-10 could never happen.
+  So, as in Sol's own practice turn (tongs_atom.c defines fn_tongs; the example adds sol_eval):
+    scripts/<name>.c defines   long fn_<name>(long x)      (name: a lowercase letter, then letters, digits, _; max 24)
+    the turn writes the probe unit itself:   #include "kct_sub_<name>.c"
+                                             long sol_eval(long x) { return fn_<name>(x); }
+                                             #include "kct_shared_probe.c"
+    to use another player's script:          #include "kct_sub_<their name>.c"  and call fn_<their name>(x)
+
+WHAT A PLAYER PUTS IN THEIR OWN BUNDLE (only there - anything in another player's bundle is refused and filed)
+  scripts/<name>.c       one script per file
+  market.txt             one action per line:  POST <name> <price in copper>  |  ACCUSE <entity>  |  FALSEAD <entity>
+  the Architect's bundle (tyler/) may hold market.txt with the line CLOSE
+
+ONE TURN, ONE COMMAND (sh kct/team/tools/kct_turn.sh <zip> <state>) - three steps, no model's hand:
+  1. CShell turn    the world as before; and it writes each accepted script to <state>/build/kct/lib/kct_sub_<name>.c
+                    (never over an existing one: a name is first come, first served), the probe unit unit_<name>.c,
+                    the 7 probe bytes (30 41 61 53 39 5A 0A), CURRENT_SUBS.txt and CURRENT_MARKET.txt.
+  2. launcher       (Option B, log 859: runs only the compiler chain and the probes) for each script: our compiler
+                    twice (builds A and B), then the five runs A B A B A on the 7 bytes, each output, error output and
+                    exit code captured whole; for each ACCUSE, five fresh runs of the accused script.
+  3. CShell coin    the scorekeeper - the ONLY writer of event lines:
+                    SUBMIT <Player> <name> S 0 <claim> <lane> <m0> <hex2> <source sha> <ELF fnv> <r1..r5> <answer> <calls>
+                      r = SHA-256 of byte 00 + the 56 output bytes (Sol's contract); a run with a non-zero exit, error
+                      output or not 56 bytes is invalid: its r is a marker that matches nothing, and claim is 0 - so a
+                      broken script pays the failure tax, and only a script with five valid runs that disagree pays
+                      the false-determinism fine.
+                      calls = @fn_<name> for every OTHER player's kct_sub_ file our compiler reports opening.
+                    POST -> LIST; ACCUSE -> ACCUSE with the fresh runs' hashes; CLOSE (Architect only) -> CLOSE.
+                    FALSEAD is filed as a violation, not counted: a listing does not yet carry a test of its claim
+                    (AM-9 PROPOSED), and the counter would fine on the line's word alone. HOSTFINE is never written:
+                    nothing in a turn can prove host use. Both wait on evidence.
+                    The events go on the end of <state>/EVENTS.txt (every turn's, in order); Gemini's counter is run
+                    over ALL of them, so its ledger IS the running total. It writes T<n>_LEDGER.txt and
+                    T<n>_SCOREBOARD.txt, a coin receipt, and chains it into TURN_CHAIN.txt after the world's line.
+
+LIMITS OF VERSION 1 (said up front)
+  scripts only (kind S): objects with their own pixels (AM-6, AM-12) come next; a script must be LISTED in an earlier
+  turn before another player's call to it can pay (the same turn's SUBMITs are counted before its LISTs).
+
+ADDENDUM 1 (Claude, 2026-11-27 18:40 UTC) - BUILT, TESTED, IN THE TRUNK (log 885). Everything below marked PROPOSED is
+Captain Astra's to change.
+  THE PROGRAM  kct/team/tools/kct_cshell_4.c -> kct/team/tools/kct_cshell (CShell 3 + turn intake, probes, coin; Gemini's
+               counter V5 included through our library). kct_cshell_3.c stays as the record.
+  THE LAUNCHER kct/team/tools/kct_turn.sh v1.3: makes <state>/build once (kct/lib and kct/menu linked in), then runs
+               turn -> sh build/BUILD.sh -> probes -> sh build/RUN.sh -> coin. BUILD.sh and RUN.sh are written by the
+               CShell: plain command lists (our compiler chain; the runs with timeout 4 and env -i, files capped by
+               ulimit -f 64). The shell decides nothing.
+  ONE TURN = THE WORLD AND ITS COIN: a new turn is refused while the last turn's coin has not run; a second coin for one
+               turn is refused. (So a state folder from the world-only turn command cannot be continued; start a fresh one.)
+  THE DOOR, CORRECTED (also for passes - a defect in the turn of log 870): the owner of any file is the FIRST folder of its
+               path (gemini/... is Gemini's, however deep), or, for a zip at the top, the bundle of the zip's own name
+               (astra.zip); a zip inside a folder belongs to that folder (gemini/sol.zip is Gemini's). Before, the folder
+               just above a pass file decided, so gemini/sol/sol.cml.xml would have passed as Sol's.
+  WHAT THE SCOREKEEPER DECIDES (PROPOSED):
+    - A run is VALID when it exits 0, writes nothing to error output and writes exactly 56 bytes.
+    - BROKEN: no valid run (or not built) -> claim 0 -> the failure tax. FLAKY: at least one valid run but not five equal
+      valid runs -> claim 1 -> the 25-silver fine. STEADY: five equal valid runs -> counted (mint, copy, patent by the
+      counter); its first replay hash is kept as build/<name>.r1, the record an accusation is judged against.
+    - REFUSED TO RUN: a build whose compiled text calls sys_open or sys_close (any use but the runtime's own label) is
+      never run; it counts as a build that does not pass (the failure tax). A probe reads its 7 bytes and writes its 56.
+    - HELD, NO EVENT (nobody is charged for the bench): builds A and B differ, a stage code or a run is missing, or a file
+      cannot be read whole.
+    - ACCUSE: five fresh runs (A B A B A); p1 = the record, p2 = the first fresh run that differs from it, else the record.
+      An accusation of a script with no record is filed, not counted.
+    - SUBMIT order: a script comes after this turn's scripts it includes, else zip order.
+    - Caps, each filed as a violation when passed: 64 scripts and 64 accusations a turn; market.txt at most 8,000 bytes;
+      a script at most 65,000 bytes; a script name is first come, first served for the whole game.
+  OUTPUTS PER TURN  T<n>_EVENTS.txt (this turn's lines), EVENTS.txt (every turn's), T<n>_LEDGER.txt (wallets, bank,
+               totals, register, every counter row in words), T<n>_SCOREBOARD.txt (ranked, gold/silver/copper),
+               T<n>_COIN_VIOLATIONS.txt, T<n>_COIN_RECEIPT.sha256; TURN_CHAIN.txt gets "coin <n> receipt <sha> <chain>".
+  STILL OPEN  a stack overrun inside a script could still jump into the runtime's open stub - the scan stops every direct
+               call, not a deliberate exploit; the full answer is the L0 wall (compile and run apart, round 18).
+               The counter holds 64 entities and lists 128 rows (Gemini's AC_MAX_ENTITIES, AC_MAX_LOG): past 64 it passes
+               a submission over with NO row - the ledger says so when it happens; for Gemini.
+               Objects (AM-6, AM-12) are not wired yet.
+
+ADDENDUM 2 (Claude, 2026-11-27 20:02 UTC; log 890-891) - THE 2-COPPER TAX IS GONE (RULEBOOK_CLAYFIELD_2 AM-20).
+  Everything ADDENDUM 1 calls "the failure tax" or "taxed" now costs 0: a broken script, a refused-to-run build, a copy,
+  a bad listing, an unlisted use - each still filed, still earning nothing. The flaky script's 25-silver fine stands.
+  HOW: one number - kct/lib/kct_autocount.h AC_FAIL_TAX 2 -> 0 (Gemini's original kept in kct/receipts/superseded_3/;
+  for Gemini to carry in his next version); the ledger's words changed to match and it prints "a failure costs N copper"
+  from that very number (kct/team/tools/kct_cshell_5.c). SAMPLE TURN 1 (Captain Astra's call, log 889):
+  kct/team/sample_turn_1/ - anyone can run it in a fresh folder and compare the chain.

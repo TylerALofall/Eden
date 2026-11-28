@@ -1,0 +1,24 @@
+=== HOST ENVIRONMENT ===
+Linux ace 6.12.105+ #1 SMP Sat Sep 19 19:37:41 UTC 2026 x86_64 GNU/Linux
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+GNU ld (GNU Binutils for Debian) 2.40
+GNU assembler (GNU Binutils for Debian) 2.40
+
+=== ARCHIVE & ATTACHMENT SHA256 ===
+132dccb3263216f72ab8e0e4c7c30eadb3f837023c9af979bc19f4e28bd12921  user_uploaded_files/ttl=63d/user_uploaded/2026_11_19_hypervision_kct_L0_welcome_to_Eden.zip
+d0777f38a2fb1f6a066fd50e95e0772c52d4b872dcabe0a47f7fb2b0270a0437  user_uploaded_files/ttl=63d/user_uploaded/com1_hello_bm.txt
+b3b24187242c46e73f764162b80312e03b6532d5c990ac7e5f19a7c9cbf92e70  user_uploaded_files/ttl=63d/user_uploaded/NOTE_TO_GEMINI_4.txt
+
+=== COM1 HEX DUMP (EXPECT 17 BYTES: welcome to Eden CR LF) ===
+17 user_uploaded_files/ttl=63d/user_uploaded/com1_hello_bm.txt
+0000000  77  65  6c  63  6f  6d  65  20  74  6f  20  45  64  65  6e  0d
+          w   e   l   c   o   m   e       t   o       E   d   e   n  \r
+0000020  0a
+         \n
+0000021
+
+=== UNZIP ===
+Extracted entries: 374
+
+=== RUN 1: kct/l0/L0_STEP1_CHECKS.sh ===
+bash: kct/l0/L0_STEP1_CHECKS.sh: No such file or directory

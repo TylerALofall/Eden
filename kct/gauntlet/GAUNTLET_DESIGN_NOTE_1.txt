@@ -1,0 +1,347 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE GAUNTLET, DESIGN NOTE 1 (plan step P2): how it breaks a reject into pieces and feeds them back to KCT - written before any code, with predictions (a PROPOSAL for Astra's ruling)
+Written 2026-11-23 by Claude (the builder), after the Architect's "Fix our
+goal make it readable by everyone and let's do this" (log 703). It works
+out kct/gauntlet/GAUNTLET_PLAN_1.txt (the two pipelines, rules G-R1 to
+G-R9). Words as defined in the outline's GOAL page and the plan's W1-W7.
+Nothing here is built. Astra rules; the team votes what the plan marks.
+REVISED BEFORE ANYONE READ IT (log 707). The first draft (log 706) cut
+pieces from altered text, kept #if lines around a piece - a piece in a
+branch KCT skips then "passes" with nothing compiled (measured, 4.3) - and
+guessed which names a piece needs. This version stands on the gate
+already designed in kct/KCT_LIB_PLAN.txt section 3, and on what kct_cc
+was measured doing for this note (section 4).
+
+==========================================================================
+0. WHERE THIS COMES FROM - MOST OF IT IS NOT NEW
+==========================================================================
+0.1 [HIS WORDS log 196] on who runs the loop: "The compiler tries to run
+    each one the compiler is the filter not you but! The first gate can be
+    filtered by if it has 'include' or not . The first round is atoms. No
+    dependencies in this round ."
+0.2 [DECIDED log 252] kct/KCT_LIB_PLAN.txt Q1 (a): the loop is a host
+    shell loop, declared test equipment (A-41). A program built by m2 has
+    only system calls 0 1 2 3 60 - read, write, open, close, exit (A-14) -
+    so it cannot start another program. Same decision: Q4, a file with
+    main is a TARGET, not library.
+0.3 [DESIGNED, never built] kct/KCT_LIB_PLAN.txt section 3, THE GATE. An
+    accepted set S grows pass by pass. One build = S + the candidate + a
+    one-line harness main, through the compiler, m0 and hex2. All exit 0:
+    the candidate joins S. m2 25 or hex2 7: it needs something not in S
+    yet - try next pass. m2 23 or hex2 6: CONFLICT, a name already in S -
+    stop at the first one. Any other code: it does not fit; the code is
+    its evidence. Passes repeat until one admits nothing. ATOMS = admitted
+    in pass 1; DERIVED = admitted later. Its step 3, the program kct_need,
+    reads the compiler's output and prints DEF, REF, UNRESOLVED, SELFCALL
+    and HASMAIN lines; its oracle is gcc -c and nm, name for name.
+0.4 THE GAUNTLET IS THAT GATE, RUN ON PIECES OF FILES INSTEAD OF WHOLE
+    FILES - with three changes, listed in section 5 with their reasons.
+
+==========================================================================
+1. THREE PARTS
+==========================================================================
+1.1 kct_split - ours, C, built by KCT (kct_cc | m0 | hex2) as the catalog
+    program is (G-R7). It cuts one GNU file into pieces: each piece to a
+    file of its own, one index line per piece. It decides nothing about
+    any piece. Fixed buffers: a file or a table too big is an exit code,
+    never a cut short.
+1.2 kct_need - ours, C, built by KCT: step 3 of kct/KCT_LIB_PLAN.txt, as
+    designed there. It reads kct_cc's output. Measured (4.7): a function
+    is defined there as a line ":fn_NAME" and called as "@fn_NAME";
+    variables have no names in the output (they are numbers), so kct_need
+    sees functions only.
+1.3 the driver - host bash, test equipment (0.2), as kct/pour/TOOL_pour.sh
+    is. It starts the programs and writes down their exit codes. KCT stays
+    the only judge (G-R1).
+
+==========================================================================
+2. HOW A FILE IS CUT (kct_split)
+==========================================================================
+2.1 THE BYTES ARE NEVER CHANGED. kct_split reads GNU's file as it is and
+    steps over what can hide a brace or a semicolon - comments, string
+    and character constants, backslash-newlines - so those are not
+    counted. A PIECE IS THE EXACT ORIGINAL BYTES between two cuts. kct_cc
+    reads a piece as it reads any file.
+2.2 It cuts at top level - outside every brace, bracket and parenthesis -
+    into five kinds:
+      FUNC   a function definition: its head and its body;
+      MACRO  one #define line;
+      TYPE   a typedef, or a struct, union or enum definition;
+      DECL   a declaration with no body (a prototype, an extern);
+      DATA   a variable defined at top level, with its initializer.
+    A piece that is two kinds at once (struct s {...} v;) carries both.
+    A FUNC named main is a TARGET, never a candidate (0.2, Q4).
+2.3 #include. An #include line at top level is in no piece: it sits
+    between pieces, and is recorded in the index as the file's include
+    list. No piece is ever compiled with a header (G-R2). An #include
+    INSIDE a piece (a table filled from a .def file) stays, because a
+    piece is never changed: kct_cc refuses it, 64 (4.4).
+2.4 CONDITIONALS - #if, #ifdef, #ifndef, #elif, #else, #endif.
+    a. kct_split first measures every conditional group: what each branch
+       does to the brace count, and whether each branch holds only whole
+       pieces.
+    b. AROUND: a group at top level whose every branch holds only whole
+       pieces. Its lines are in no piece. Each piece inside records the
+       condition it sat under ("#ifndef _WIN32", "#else of #if HAVE_FOO")
+       and is tried on its own. Every branch of GNU's code is tried, and
+       no piece is collected because KCT skipped it (4.3). [PROPOSED - O2]
+    c. INSIDE: any other group belongs to the piece it begins or ends in:
+       that piece's slice grows to hold the whole group, and kct_cc
+       decides it. A configuration macro that GNU's build would have
+       written into config.h (HAVE_..., ENABLE_...) is not on our atom
+       page, so it reads as undefined, as C says - the honest result of
+       "only our pure list"; counted.
+    d. UNEVEN: a group whose branches leave the brace count different
+       (extern "C" { inside #ifdef __cplusplus). Its braces are not
+       counted. At top level the whole group is recorded as a finding and
+       is in no piece.
+2.5 Other directives at top level - #undef, #pragma, #error, #line - are
+    in no piece; recorded as findings.
+2.6 NAMES, recorded for every piece:
+    DEFINES - the names it makes: a function's name; a macro's name; a
+       typedef's names; a tag, written with its keyword ("struct stat",
+       so a tag never meets a function of the same name); an enum's
+       constants; a variable's names.
+    USES - every identifier in it, less C's keywords and its own DEFINES;
+       a name right after struct, union or enum is written with that
+       keyword.
+2.7 ORIGIN, recorded for every piece: its file's path, its byte offset and
+    length, its first and last line, its sha256. GNU's file is never
+    written (G-R5).
+
+==========================================================================
+3. HOW PIECES GO THROUGH (the gate of 0.3, on pieces)
+==========================================================================
+3.1 PASS 1 - "The first round is atoms. No dependencies in this round"
+    (0.1). Every candidate piece is built ALONE: the piece + the harness
+    main, through kct_cc, m0 and hex2, with nothing but the atom page
+    behind it (kct_cc reads the menu files at the start of every run:
+    kct_cc.c, pp_menu). All exit 0: COLLECTED. A FUNC piece collected in
+    pass 1 is an ATOM - one function, no dependencies (the GOAL page). A
+    MACRO, TYPE, DECL or DATA piece collected is a WORD - material that
+    later pieces are built with.
+3.2 PASS 2 AND LATER. Every piece not yet collected is built again, with
+    the collected pieces it needs placed before it. For each USES name:
+    a. a menu word: nothing to place - the menu is read first. A GNU
+       piece that defines a menu word again passes only with the same
+       text; with other text kct_cc refuses it, 67 (4.6);
+    b. a name a COLLECTED piece DEFINES: that piece is placed, with the
+       pieces placed under it, each once, in the order they were
+       collected. A DECL piece is never placed - the definition is;
+    c. a name a piece DEFINES that is not collected yet: the piece waits;
+    d. any other name - a local, a parameter, or a name nothing defines -
+       goes to kct_cc as it is; kct_cc judges.
+    A function the piece calls that nothing placed defines (kct_need
+    UNRESOLVED; hex2 7): the piece waits. Pieces of the piece's own file
+    are preferred. A name that two or more collected pieces define, none
+    in the piece's own file, is AMBIGUOUS: recorded with its candidates,
+    never chosen by guess [PROPOSED - O3]. If the pieces to be placed
+    define one name twice, the piece is a CLASH: recorded, not built.
+    Collected in pass 2 or later: DERIVED (0.3).
+3.3 A piece collected in a pass is placed only from the next pass on, so
+    no pass depends on the order its pieces are tried in. Order check
+    (kct/KCT_LIB_PLAN.txt 3d): run sorted and reversed, cmp the two
+    collected sets.
+3.4 CONFLICT inside a build (m2 23 or hex2 6), after the CLASH check
+    passed, means kct_split's DEFINES missed a name: the tool's error. The
+    run stops at the first one.
+3.5 STOP: a pass that collects nothing. What is left is REJECTED, each
+    with its last exit codes, m2's error byte, and what it still waits
+    for.
+3.6 EVERY PIECE GETS ONE CLASS AND ONE ADDRESS - the Architect's two
+    rules (chat, 2026-11-23, log 709): "If something doesn't product ,
+    repair or have useable output then it should be a tool, a guide, or
+    garbage" and "if something is not logically findable it's pointless".
+    a. ONE CLASS [the mapping PROPOSED - O6]:
+       PRODUCES  a FUNC piece collected: ATOM (pass 1) or DERIVED.
+       REPAIR    a FUNC piece not collected: it waits on a gap, or on a
+                 correction (P5); its record says which.
+       GUIDE     a MACRO, TYPE, DECL or DATA piece - a word: it tells
+                 the compiler how; it does nothing by itself.
+       TOOL      a FUNC named main - a whole program (2.2).
+       GARBAGE   text that cannot be made a piece (UNEVEN groups, 2.4d)
+                 and pieces GNU itself switched off (under "#if 0").
+                 Recorded, never deleted: GNU's files are never changed.
+       What no piece produces and no repair reaches is a GAP - the only
+       thing left to build.
+    b. ONE ADDRESS, found by logic, not by search. It is made of GNU's
+       own folders, C's kind and the piece's own name - nobody names
+       anything:   <tree>/<path>/<KIND>/<name>
+       e.g. coreutils-9.12/src/ls.c/FUNC/print_long_format (ls.c line
+       4265); the same file's main is coreutils-9.12/src/ls.c/FUNC/main,
+       a TOOL. A piece of two kinds takes the first, in the order of 2.2.
+       A piece with no name of its own takes the first name it defines;
+       one that defines none takes its first line number. A second piece
+       at the same address gets /2, then /3, in file order. The index
+       lists every piece by address, and beside it by name alone, so a
+       name finds every place it lives.
+
+==========================================================================
+4. WHAT kct_cc DOES TODAY - measured for this note
+==========================================================================
+Stage 1.5 (kct/cc/stage1_5/kct_cc, the stage the pour and the catalog
+checks run), 2026-11-23. The 19 probes (pNN below) are in
+kct/gauntlet/note1_probes/; bash kct/gauntlet/note1_probes/RUN_PROBES.sh
+re-runs them, and its first run is kept beside it
+(RUN_PROBES_FIRST_RUN.txt; a second run was identical, cmp 0).
+4.1 m2 refuses a name with a capital letter in it (p06), a name that
+    starts with an underscore (p17), and a name longer than 28
+    characters (p19; 28 passes, p18): error 5 (kct_cc.c, lex_ident). A
+    GNU name that is not a menu word passes only in lowercase.
+4.2 a type nobody defined: m2 error 20 - a typedef name (p08) and a
+    struct tag (p10) alike. A variable nobody defined: m2 error 25 (p14).
+    A function nobody defined: kct_cc 0 and m0 0, then hex2 7 (p02; with
+    it defined, 0 0 0, p03) - which is why every build goes through hex2.
+4.3 a function inside "#ifdef HAVE_FOO ... #endif", alone (p11): kct_cc
+    0, m0 0, and no ":fn_" line in kct_cc's output - nothing was
+    compiled. This is why 2.4b tries pieces without the conditions
+    around them.
+4.4 an #include of a file nobody has, at top level (p12) or inside a
+    table (p13): 64.
+4.5 a function-like macro defined and then used in code: 41 (p05) - under
+    stage 1.5 AND under the stage 2A candidate (p05 run with
+    kct/cc/stage2a/kct_cc: 41). 2A expands such macros inside #if lines
+    only; code text is stage 2B, deferred (ballot item 6; its gate: NEVER
+    rows n01, n03, n04 stay refused). A second gauntlet run under 2A can
+    change only pieces whose own #if lines use such macros; it is
+    reported apart, as J10 did for the pour, and changes nothing until
+    the team adopts 2A.
+4.6 "#define CHAR_BIT 8" alone, the menu's own text: kct_cc 0 (p15).
+    "#define CHAR_BIT 9" alone: 67 (p16). A #define line alone (p04), a
+    struct definition alone (p09): kct_cc 0, m0 0.
+4.7 the output of "int add_one(int x) { return helper_missing(x) + 1 +
+    g_count; }" (p01): a line ":fn_add_one", a line "call_rel32 @fn_helper_
+    missing" (one word in the file), and g_count as the number 6291456.
+4.8 WITH NO main IN THE BUILD, hex2 EXITS 7 EVERY TIME - even for a
+    #define line alone (p01, p04, p09, p11, p15, p18). The harness main
+    is in every build; it is never optional.
+
+==========================================================================
+5. WHAT CHANGES FROM THE GATE, AND WHY
+==========================================================================
+5.1 The build holds only the pieces the candidate needs (3.2b), not all
+    of S: S will hold thousands of pieces, and kct_cc's tables are fixed
+    (63, a table full).
+5.2 A name defined twice in GNU is not a stop by itself: GNU defines
+    static helpers of one name in many files, legally. AMBIGUOUS and
+    CLASH are recorded per piece (3.2); only a conflict inside one build
+    stops the run (3.4).
+5.3 Compile needs - types, tags, macros, variables - are placed BEFORE
+    the build, from kct_split's names, because m2 refuses an unknown type
+    with 20 (4.2), a code the gate would read as "does not fit".
+
+==========================================================================
+6. NOT IN THE FIRST CUT
+==========================================================================
+6.1 Amputation and correction (plan P5) wait for the team on G-R6 (K3's
+    rule: a modified copy is not an atom) and the Architect on W6. The
+    first cut records every piece's calls (kct_need), so P5 starts from a
+    measured list of the non-deterministic actions GNU's pieces call.
+6.2 OUR LIB UNDER ITS OWN NAMES. A call to one of the 12 names in
+    kct/lib/KCT_TABLE.txt (memcpy, strlen, ...) waits like any other: our
+    block is named kct_memcpy, and pieces are never renamed (G-R5). The
+    record marks such a call "ours: kct_NAME", so the gap list never
+    counts it as a gap. Whether pieces go through the one-way translator
+    first (log 252) is O5.
+6.3 kct_need's SELFCALL line is recorded (A-8, no function references
+    itself: kct/KCT_LIB_PLAN.txt T4); the first cut does not judge it.
+6.4 Floats: m2 has no floating point; kct_cc refuses such a piece; its
+    code is recorded.
+
+==========================================================================
+7. OUTPUT - scratch first; the trunk gets the records and the counts,
+   not the pieces
+==========================================================================
+    pieces/        one file per piece
+    index.txt      piece address (3.6b), class (3.6a), kind, DEFINES,
+                   USES, conditions, origin
+    by_name.txt    every name, and every address that defines it
+    passes.txt     per pass: tried, collected, waiting
+    collected.txt  piece id, ATOM, WORD or DERIVED, the pass, the pieces
+                   placed under it, its calls
+    rejected.txt   piece id, its last exit codes, m2's error byte, what it
+                   still waits for
+    findings.txt   UNEVEN groups, AMBIGUOUS names, CLASHes, top-level
+                   #include, #undef, #pragma, #error and #line lines
+
+==========================================================================
+8. PREDICTIONS - written before any code
+==========================================================================
+Counts are run, never forecast. PR-1 to PR-4 must HOLD; PR-5 and PR-6 are
+rough expectations, marked LOW.
+PR-1 TRACE: every piece is one slice of its file - its bytes cut again
+     from GNU's file by dd at the index's offset and length: cmp exit 0;
+     the sha256 agrees.
+PR-2 GNU UNCHANGED: every GNU file's sha256 is the same before and after a
+     run.
+PR-3 NEVER HOLDS: of the NEVER rows n01 to n08 (kct/cc/tests/never/), fed
+     through the gauntlet, no piece holding the row's pattern is
+     collected. (n02's pattern is an #include line: the gauntlet never
+     compiles it - G-R2 at work, not a way around the row.)
+PR-4 NOTHING COLLECTED EMPTY: every collected FUNC piece has its own
+     ":fn_NAME" line in kct_cc's output (kct_need DEF).
+PR-5 LOW: in pass 1, on coreutils' 1821 rejects, few FUNC pieces are
+     atoms; the refusals are led by 5 (capitals, leading underscores),
+     20 (types that live in headers) and 41 (function-like macros).
+PR-6 LOW: what is still missing at the end concentrates on a short list of
+     names and types: the gap list is short at its head.
+
+==========================================================================
+9. CHECKS (kct/gauntlet/GAUNTLET_CHECKS.sh, written with the build)
+==========================================================================
+    kct_split and kct_need build under KCT and are 7-bit; kct_need agrees
+    with gcc -c and nm, name for name (0.3); one small file cut by hand
+    and compared with kct_split's pieces; PR-1 to PR-4; the order check
+    (3.3); the twelve standing checks unchanged.
+
+==========================================================================
+10. THE ORDER OF WORK, ON THE CAPTAIN'S WORD
+==========================================================================
+    kct_split -> kct_need -> the driver -> coreutils' rejects -> glibc's
+    -> the gap list -> P5.
+
+==========================================================================
+11. OPEN - AND WHO ANSWERS
+==========================================================================
+O1 The plan's O1 to O5 stand (the Architect: W6, W7; the team: G-R6, the
+   non-deterministic list; Astra: the order).
+O2 2.4b: conditions around pieces recorded, and every branch tried on its
+   own - Astra.
+O3 3.2: pieces of the own file first, and AMBIGUOUS never resolved by a
+   guess - Astra.
+O4 Whether a collected GNU piece may be placed under later pieces before
+   the team votes it onto the atom page (3.2b says yes, as candidates
+   inside one run; nothing reaches the atom page without the vote, G-R9)
+   - Astra.
+O5 Whether pieces go through the one-way translator (log 252) before
+   KCT, so GNU's calls reach our LIB blocks (6.2) - the team.
+O6 3.6a: how the Architect's rule maps onto pieces - Astra. The rule
+   itself is his.
+
+==========================================================================
+ADDENDUM 1 - CORRECTION (log 714): THE HOST MUST NOT CUT
+==========================================================================
+The Architect (chat, 2026-11-24): "your using system to filter the files and
+if that's the case . Freeze and stop using system back up read the rules from
+day 1 we have a C compiler fot a reason and stop falling on bad habits".
+He is right. Sections 0.2, 1.3 and 3.1 put the loop - and with it the cutting
+of every piece into a file and the added harness main - in host test
+equipment, citing log 252. That breaks A-38 (host tools are eyes, never limbs)
+and A-41 (no host text tools in load paths), and repeats what log 325 already
+corrected: "the host chose which files the compiler saw ... and added a main.
+Their counts are measurements of that method only. From now the host runs
+kct_cc on every file as written and records". The funnel's first rule, his:
+"The compiler is the filter." (funnel/FUNNEL_PILOT_PLAN.txt section 1)
+1. Pass 1's counts (kct/gauntlet/CUT_1_COREUTILS.txt section 4) are
+   measurements of that method only. The cut stands: kct_split read every
+   file as written; the host recorded and checked, eyes only.
+2. PROPOSED, for Astra, before any code: THE COMPILER TAKES THE PIECES, as it
+   took the # lines (log 326). kct_cc, given a GNU file as written, cuts it
+   itself (kct_split's rules, in kct_cc's own part after line 2253, so P1
+   holds) and judges every piece in the same run: one verdict line per
+   piece, and the functions each piece calls but does not define, written
+   by the compiler (kct_need's job, done where the knowledge is). No piece
+   file, no added main, no host loop over pieces: the host runs kct_cc on
+   each file as written and records.
+3. OPEN: m2 (lines 3-2253, fixed by P1) compiles one unit per run; judging
+   many pieces in one run needs its tables cleared between pieces from
+   outside those lines - to be shown possible before the design is ruled.

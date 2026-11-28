@@ -1,0 +1,65 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | receipt: 2026_11_19_shakti_os_full_mothership.tar.gz - the Shakti OS (L1) tree with Gemini's kct_atoms vault, carried by the Architect ("Gemini is resting . Kimi is back set this pack somewhere if it helps")
+Written 2026-11-20 by a Claude session in the cutter's seat. Kept in quarantine and
+on record; NOTHING from it is adopted into kct/lib or the stacks.
+
+ARRIVAL
+  89228 bytes, sha256 721624e8c356011bd56be106fa27360ff7e5407634e2c549cb59db298f9b5edf
+  (no hash was stated with it). 109 entries listed before extraction: 0
+  links, 0 absolute paths, 0 "..", 0 devices. 98 files, 382569 bytes.
+  Kept verbatim (cmp per file, 0 differences): 95 7-bit files in
+  kct/receipts/mothership_2026_11_19/; 3 files holding bytes above 127
+  (STATE.md 6, TESTS.md 3, tests/test_shakti_slots.c 3; no control, bidi,
+  zero-width or bad UTF-8 bytes) in
+  kct/branch_utf8/receipts/mothership_2026_11_19/ - the standing gate.
+  Nothing in it was run.
+
+WHAT IT IS
+  The Shakti OS freestanding kernel tree (the L1 side): Makefile, arch/
+  x86_64 (entry.S, idt_stubs.S, kernel.ld, serial_com1.c), kernel/ 15
+  modules (diag_fmt, diag_ring, exceptions, file_quarantine, kmain,
+  mem_map, mem_owner, mini_ed, shakti_arena, shakti_heartbeat,
+  shakti_matrix, shakti_mothership, shakti_slots, shell_line,
+  tick_clock), include/ 18 headers, tests/ 15 host suites, compiler/
+  c99_lex.c, tools/ (shakti_manifest_pin.c, verify_boot_contract.c),
+  scripts/ 5, and kct_atoms/ - Gemini's vault.
+  Its own state file says: "Freestanding kernel scaffold builds and passes
+  the recorded host checks. Kernel execution and boot behavior remain
+  unverified." (QEMU and GRUB tools missing on its machine.)
+  Its pin, manifests/baseline_2026_11_19_final.pin: TREE_PIN
+  B303641066F6BD15 over 85 files. 8 pinned files are NOT in the tarball
+  (BACKLOG.md BLUEPRINT.md DECISIONS.md PROJECT_INSTRUCTIONS.md SKILLS.md
+  WEEKLY.md and the two built ELFs); 21 files in the tarball are not in
+  the pin (STATE.md, the pin itself, forward pack 2's headers and 8
+  atoms, scripts/build_kct_master.sh, scripts/verify_kct_forward_pack2.sh).
+  So the pin cannot be re-derived from this tarball alone.
+
+WHAT HELPS NOW - THE FOUR WARDROBE FILES (asked for in NOTE_TO_GEMINI_7)
+  kct_atoms/kct_master_defs.h (53 lines), kct_master_atoms.c (422 lines,
+  18 atoms in one file), kct_wardrobe_index.txt (20 lines),
+  scripts/build_kct_master.sh (112 lines; read, not run).
+  kct_master_defs.h through kct_cc (kct/cc/kct_cc, from the hypervision
+  root): exit 0 - the compiler takes it as written.
+  Its values against the host's Linux x86-64 headers (eyes, gcc -E -dM and
+  #if checks): the 11 errno codes (EPERM 1 ... ENOSYS 38) equal; CHAR_BIT,
+  SCHAR_MAX, UCHAR_MAX, SHRT_MAX, USHRT_MAX, INT_MAX, UINT_MAX and EOF
+  equal; NULL is 0 here, ((void *)0) there (both C99). Types are macros
+  (uint64_t -> unsigned long, size_t -> unsigned long, ...) - the shape
+  kct/lib/MASTER_DEFINE_THOUGHTS_1.txt proposes, with no provenance
+  column yet. One row fails m2 today: int8_t -> "signed char" - m2 on "signed char x;" stops with error 20 (measured);
+  m2's keyword list has no "signed".
+  It is ONE header for every name (no sections per standard header) and
+  dissolves const, inline, restrict, __restrict, __extension__.
+
+FOUND, AGAIN: THE EOF BUG
+  kct_atoms/kct_tolower.c and kct_toupper.c - and their copies inside
+  kct_master_atoms.c - still end "return b;": EOF (-1) comes back as 255.
+  The bug was found and fixed in our batch 3 ("return c;",
+  kct/lib/LIB_BATCH_3_ctype.txt) and reported in NOTE_TO_GEMINI_5. Our
+  kct/lib copies are the fixed ones; the pack's must not replace them.
+  kct_isspace.c and kct_isdigit.c are ours but for our header line.
+  kct_strcpy.c and kct_strstr.c are new atoms, not judged.
+
+ADDENDUM 1 (2026-11-20 05:21 UTC): the Architect, in chat: "For 1 that was Geminis pack" -
+  read here as: the mothership pack is Gemini's (the cutter had called it
+  Kimi's pack once in chat; this receipt named no owner). Recorded as
+  Gemini's.

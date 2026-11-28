@@ -1,0 +1,14 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | VERIFY_NEVER_1: the first run of kct/cc/tests/never/NEVER_CHECKS.sh (what LEMON showed must never compile here, and the named holes that still do)
+# run 2026-11-21 04:11:22 UTC from the hypervision root. A-41 host tools: bash, mktemp. Expectations logged first (log line 408). kct_cc 6f578ef7...3042, m0 c3d3f501...2bee.
+PASS NEVER n01_caps_twin.c exit 41 (want 41)
+PASS NEVER n02_assert_include.c exit 64 (want 64)
+PASS NEVER n03_assert_blank.c exit 41 (want 41)
+PASS NEVER n04_yytestcase_blank.c exit 41 (want 41)
+PASS NEVER n05_malloc_wrapper.c exit 20 (want 20)
+PASS NEVER n06_alloc_pointer.c exit 20 (want 20)
+PASS NEVER n07_pragma_silence.c exit 20 (want 20)
+PASS NEVER n08_extension.c exit 5 (want 5)
+PASS WATCH w01_dead_guard.c exit 0 (want 0)
+PASS WATCH w02_private_blank.c exit 0 (want 0)
+PASS WATCH w03_int_truncation.c exit 0 (want 0)
+VERDICT checks=11 failed=0

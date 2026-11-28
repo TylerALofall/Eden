@@ -1,0 +1,58 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | the Architect's two questions, measured: how many includes the # wall blocks, and how many legit comments cause skips (glibc 2.44)
+Written 2026-11-19 16:32 UTC by a Claude session in the cutter's seat. Discovery, eyes
+(A-38): nothing here changed the compiler or any accepted list.
+
+THE QUESTIONS (his words, chat): If # stops us how many includes is that
+blocking ? How many legit comments are causing skips? A lot ...
+
+1. COMMENTS
+  m2 on six probes (one-line programs, each built and run, exit 3 = the
+  program's own value): a /* */ comment, a // comment, a trailing //
+  comment, and comments holding #, capitals, and static/const - all
+  compile, m0 and hex2 exit 0, the program runs. M2.c handles // at lines
+  428-429.
+  Every one of the 1576 refusals of round 1 (kct/STOPS_glibc_2.44.txt):
+    1279  error 1 on a # directive line: ifndef 784, define 367, if 93,
+          ifdef 20, error 9, undef 6
+       1  error 1 on include/stubs-prologue.h line 1, an @ - a template
+          GNU's build turns into a header, not C
+     216  error 20 on code (examples: int var1 = 42; - m2 has no
+          initialized globals, A-23; char *argv[] in a parameter list;
+          the u suffix of 0xaabbccddu)
+      80  error 5 on a name: a capital 41, a leading _ 35 (__attribute__,
+          __thread, __data_start), longer than 28: 4
+  On 1437 of them gate_scan (which skips comments) reports a finding on
+  the same line. The other 139 were read: names m2 refuses and code m2
+  does not take, none inside a comment. Check over all 1576: no stop has
+  more /* than */ before it. One flag (sysdeps/nptl/pthread_mutex_backoff.h)
+  was the checker's own slip - it read the line before the stop, whose //
+  is inside https:// in the license comment; the stop is #ifndef.
+  ANSWER: legit comments cause 0 refusals by the compiler. At gate 1 the
+  #include lines written inside comments (3 in glibc, 4 in coreutils)
+  were ignored by gate_scan, as they should be; grep would have blocked
+  those files.
+
+2. THE # WALL
+  Files with # lines other than includes: 9027 of 14963. Of those, 402
+  have only a header guard (exactly ifndef, define, endif).
+  The 46731 real include lines (3 rows of unscanned files excluded), by
+  what the named file is, across the whole tree
+  (kct/HASH_WALL_glibc_2.44.txt):
+    HASH     29570  63.3%  every file of that name has # lines beyond includes
+    MIXED    12334  26.4%  several files of that name; some have such # lines
+    OUTSIDE   2093   4.5%  no file of that name in glibc (system, gcc, generated)
+    GUARD     1599   3.4%  every file of that name has only a guard
+    CLEAN     1062   2.3%  every file of that name has no # beyond includes
+    NOSCAN      56   0.1%  not .c or .h
+    COMPUTED    17   0.0%  #include MACRO
+  Files with at least one include on a HASH name: 11767. Files whose
+  includes all point at GUARD or CLEAN names: 409.
+  The 3 files too big to scan count 0 # lines in HASH_WORDS (not read);
+  no include line in glibc names them, so no count above changes.
+  ANSWER: the # wall stands behind 29570 include lines outright and part
+  of 12334 more - about 9 in 10 of all includes.
+
+WHAT THIS RECORD DOES NOT DO
+  It blanks no # line and changes no rule. Whether guard lines may be
+  blanked like include lines, and whether capitals and leading _ come
+  into the compiler, are the Architect's decisions.

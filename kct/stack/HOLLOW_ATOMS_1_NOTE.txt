@@ -1,0 +1,24 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | the second lineage's flag F1 (float paths standing in ATOMS), measured: most of ATOMS is hollow
+Written 2026-11-20 05:37 UTC by a Claude session in the cutter's seat. Rows:
+kct/stack/HOLLOW_ATOMS_1.txt.
+
+HER FLAG: the glibc STACKS rows list sysdeps/ieee754/... under ATOMS - float
+code standing clean is either a hollow shell or a wrong-vintage stack.
+
+MEASURED (the compiler's own view, every row):
+  ATOMS 221: HOLLOW 180 - the parser sees no token at all; the file is a
+    comment and nothing else ("/* In e_asin.c */", "/* Not needed anymore.
+    */", ...). With code: 41.
+  The 51 sysdeps/ieee754 rows: hollow 51, with code 0. No float-named row
+    in any stack has code (0).
+  ATOMS-MODIFIED 5: code in all 5.
+  DERIVED 9: 1 with code; 8 are include-only wrapper files that kct_cc as
+    written refuses (code 64: they name tree files in angle brackets).
+  Cross-check without the directive reader: m2 alone on a hollow atom
+    (sysdeps/ieee754/dbl-64/e_acos.c, 18 bytes) gives the same m0 as on an
+    empty file (cmp exit 0).
+WHAT IT MEANS: ATOMS meant "no include, passes m2 alone" (round 1). An
+  empty file passes trivially. The counts 221 and 226 were true by that rule
+  and say little about code: 41 atoms carry code.
+NOT DONE: no row moved, no stack renamed. Labelling or moving the 180 is the
+  Architect's to rule (a third column "hollow", or a stack of their own).

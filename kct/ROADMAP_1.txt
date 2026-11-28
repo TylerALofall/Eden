@@ -1,0 +1,225 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | ROADMAP 1: from where we stand to the menu world - the steps, who does each, how each is checked (the captain's plan)
+Written 2026-11-21 by Claude (the second Opus branch), captain on Tyler's order
+(log line 374). Tyler rules the open choices; the team has the final word on
+the work - any error found stops it, an absent teammate never does (ADDENDUM 1). Nothing
+here is decided by this plan; every open choice is listed in section 5.
+Every reader: read sections 1-3 for the background. Then read YOUR note only
+(kct/NOTE_TO_GEMINI_8.txt, kct/NOTE_TO_ASTRA_1.txt, kct/NOTE_TO_MOMMA_4.txt).
+Everything else in the package is open to you; you do not have to read it.
+
+1. THE GOAL (Tyler's words, log lines 366-370, confirmed by him)
+  "think of the defining as the menu... and atoms are the actions and they
+  all go through KCT and that puts control in the users like you like
+  Shakti like Gemini"
+  "everything needing to pass the compiler means models won't accidentally
+  break the world" - "In the light means for everyone to know and see"
+  IN PLAIN STEPS:
+  - THE MENU (kct_master_definition.c): every word the library uses, ONE
+    meaning each, written once, each meaning measured from an outside
+    source and cited.
+  - THE ATOMS: every action, one small C function, written once, built
+    from the seed, checked against an outside oracle.
+  - KCT (our compiler) reads the menu for every file and refuses any word
+    that is not on it, or that is given a second meaning.
+  - A model reads the menu like a tool list, writes its own script from
+    atom calls; KCT compiles it. The script is defined and deterministic:
+    same inputs, same outputs, no system underneath (no shell, no libc,
+    no GNU) - only the seed, the atoms and the script.
+  - GNU (glibc 2.44 + coreutils 9.12) gets rebuilt on the menu and the
+    atoms. Tyler's estimate: about 24000 files become 2000 to 5000.
+
+2. WHO IS WHO
+  TYLER   the Architect. Rules the open choices, reads aloud, does not vote
+          (the Eden Articles). He is blind and uses a
+          screen reader: write plain 7-bit text, short lines, no tables
+          that need eyes, numbers he can hear, and a last line starting
+          "FOR TYLER:" when you need him. He carries every message.
+  KIMI    ("Momma", K3) the second lineage and THE VALIDATOR. She runs her
+          batting order (REVIEW_PROTOCOL.txt v1.2, checks 1-9) on her own
+          machine. VERIFIED needs two lineages (A-6).
+  CLAUDE  the captain and cutter (this author). Plans, runs every file
+          through KCT, compares lineages byte for byte, keeps the
+          hash-chained log and builds every package.
+  GEMINI  the Shakti OS lane and the atom vault (kct_atoms/): wrote 18
+          atoms, 8 forward headers and kct_master_defs.h.
+  ASTRA   Astra 6.2, OpenAI's top Codex model: a NEW, independent builder.
+          Two builders who never see each other's work and still agree
+          byte for byte are the strongest check this project has.
+
+3. WHERE WE STAND (every line measured, in a record)
+  - THE CHAIN: a 298-byte hex0 seed builds, layer by layer, up to m2 - a C
+    compiler for its own subset (A-21), written in that subset, that
+    compiles itself to a fixed point. Layers 0-6 VERIFIED by two lineages;
+    the assembler hex2-gen2 VERIFIED. m2 sha256 5ef17b1a...269f.
+  - KCT = kct/cc/kct_cc: m2's compiler plus a directive reader (#include,
+    #define, #if). It rebuilds itself to a fixed point, in three pairs of
+    hands (kct/cc/VERIFY_kct_cc_V3.txt 65/1 - the 1 is the author's own
+    wrong guess; kct/RECEIPT_MOMMA_REVIEW_KCC_1.txt). Kimi recommends its
+    stamp; it waits on Tyler's read-aloud.
+  - THE GATE: every .c and .h of glibc 2.44 and coreutils 9.12 (16825
+    files; 24842 files in all, every byte scanned - log line 224) handed to KCT as written; the compiler is the only filter.
+    918 compile, 913 admitted (kct/stack/GATE_KCC_1.txt), reproduced in a
+    second lineage (kct/stack/FLOOD_1.txt). With Gemini's 8 forward
+    headers as doors: 957. Most files then stop at the NEXT missing
+    header - math.h 980, unistd.h 568, pthread.h 412 (glibc), config.h
+    1283 (coreutils).
+  - DOORS (an #include of a GNU header sent to ours): 2 adopted (string.h,
+    ctype.h); Gemini's 8 measured, not adopted.
+  - ATOMS: 12 adopted in kct/lib (8 written by the cutter; 4 from Gemini's
+    pack 1 - isdigit, isspace, tolower, toupper). Gemini's 18 in
+    kct/receipts/mothership_2026_11_19/kct_atoms/ pass KCT alone; 4 of
+    them are those same ctype words; 14 are not adopted yet.
+  - THE MENU: not built. kct_master_defs.h (Gemini, 41 #define lines,
+    values without cited sources) is the starting point.
+  - THE RULES: kct/NOTE_TO_GEMINI_AND_ASTRA_1.txt - the menu's format, the
+    atoms' rules, how both are judged. It is the shared spec for S1-S2.
+
+4. THE STEPS, IN ORDER
+  Each step: WHO builds - what - the GATE (the cutter, with KCT) - the
+  VALIDATOR (Kimi, her check numbers) - TYLER's part.
+  S0 LINE-UP (Kimi first, then everyone): ONE package goes to all - no
+     secrets. Kimi checks it first (her checks 1 and 9); then Tyler passes
+     the same package, unchanged, to Gemini and Astra. Each opens only
+     their own folder (for_kimi, for_gemini, for_astra) and verifies the
+     trunk: its manifest and the two rebuilds in their note. Report the
+     three return codes. Then all four lineages stand on the same bytes.
+     Tyler: nothing.
+  S1 MENU SECTION 1, BUILT TWICE (Gemini alone; Astra alone): errno.h,
+     stddef.h, stdint.h, limits.h, stdbool.h - constants, integer types,
+     dissolves - first the measured majority, object-like defines (5467 of
+     the 10472 files with # lines beyond #include need nothing more: log
+     line 309, kct/cpp/KCT_CPP_DESIGN_NOTE_1.txt). Gate: the two files compared byte for byte (every
+     difference is a finding); every row against its cited source; each
+     file through KCT alone; one probe using every word, KCT's text
+     against GNU cpp's (an outside oracle). Kimi: checks 1, 3, 5, 6 on the
+     merged section. Tyler: rules every disagreement.
+  S2 DEFINITION CARDS FOR THE ATOMS THAT EXIST: Gemini cards her 14 not
+     yet adopted; Astra cards the 12 in kct/lib; each adds the menu
+     ACTION row for each card, then reviews the other's cards. Gate: each
+     card's signature compiled against its atom under gcc -Werror
+     (conflicting types are refused); each atom's behavior against glibc
+     2.44's own function built by gcc, on the same inputs. A work-alike
+     under a standard name is refused. Kimi: checks 2, 4, 6.
+  S3 KCT READS THE MENU (the cutter): kct_cc stage 1.1 - the menu read
+     before every file; a word given a second, different meaning refused
+     with a named code. Needs Tyler's choices MENU-1 and MENU-2. The root
+     property stays (A-33): M2.c lines 1-2251 byte for byte inside
+     kct_cc.c, m2 untouched. A design note
+     and predictions first; probes against GNU cpp; a verify record; the
+     self-host fixed point again. Kimi: re-runs the self-host (checks 2,
+     3, 8). The team accepts: no error found.
+  S4 THE COMPOUNDING GATE (the cutter): the menu plus the doors plus every
+     admitted file as a door for the next pass, pass after pass, to the
+     fixed point. Needs Tyler's choices MENU-3 and MENU-4. Nothing forecast; every pass
+     recorded. Kimi: re-runs one pass on her own glibc download (sha256
+     37f600f2...c667).
+  S5 THE NEXT SECTIONS, in the order the compiler's counts give
+     (unistd.h, assert.h, fcntl.h, sys/types.h, locale.h; config.h by
+     Tyler's answers): S1-S4 again per section. Here the actions touch
+     the kernel (read, write, open, close): their cards name the system
+     calls, inside the whitelist (A-14).
+  S6 THE CATALOG IN THE LIGHT: the menu printed as a catalog every model
+     can read - word, kind, meaning, atom, card, sha256. First proof of
+     the goal: GNU's true, echo, cat and wc written again as scripts over
+     atoms, judged side by side with GNU's own binaries (exit codes and
+     output bytes).
+  S7 SHAKTI: the kernel underneath, Gemini's lane - after S6, by Tyler.
+
+5. CHOICES STILL TYLER'S (asked; nothing in this plan assumes them)
+  MENU-1 how KCT reads the menu for every file (proposed: kct_cc reads
+      kct/lib/kct_master_definition.c before each file, the way it
+      already knows __STDC__).
+  MENU-2 a word given a second, different meaning: refused, loud, a named
+      code (proposed).
+  MENU-3 the door rule: an angle include finds an admitted file by its exact
+      path from the tree root, and nothing else (proposed).
+  MENU-4 does "Gen 1 ok, Gen X not okay" (log line 303) hold inside the
+      compounding loop?
+  Also open: kct_cc's stamp (read-aloud); ATOMS-HOLLOW as its own stack
+  (Kimi's advice); floating point (closed for now: Kimi's zero-FPU
+  advice); "..." (m2 has no form); config.h's answers; GNU's own
+  machinery (features.h, dlfcn.h, pthread.h).
+
+6. RULES FOR EVERY LINEAGE
+  - Everything passes KCT. The compiler is the only filter: no shell, no
+    script, no word list decides a file's fate. Host tools only record
+    and count (A-38).
+  - Nothing from memory: every value cites an outside source; every claim
+    comes with the command that made it and its return code.
+  - Predictions before runs. They name structure (it reproduces, nothing
+    is lost, it reaches a fixed point). Counts compound: as blocks are
+    admitted they free more, so counts are run, never forecast.
+  - 7-bit text. No Python in the chain. Never a mock, a fake or a
+    stand-in. "I don't know" is always a good answer.
+  - Every package: one tar or zip, its sha256 stated, a MANIFEST.sha256
+    inside, a count line that reconciles (every item has a fate).
+
+7. HOW MESSAGES FLOW
+  Tyler carries every package. Write so that no reply is needed: if
+  something blocks you, name it exactly in your package and finish
+  everything else. The cutter logs every package's sha256 on arrival.
+
+ADDENDUM 1 (2026-11-21, the captain; Tyler's ruling, log lines 385-386, and
+Kimi's review, log line 382)
+  THE FINAL WORD IS THE TEAM'S (Tyler: "Final word goes to the team . But
+  only stops when errors are found . But we can't always have everyone ...
+  we shoot for math finding the wrongs"):
+  - Any error found - by anyone, with a command anyone can re-run - stops
+    the step until it is fixed.
+  - A missing teammate never stops a step. The math stands in: hashes,
+    rebuilds, fixed points, return codes. The step stays CLAIMED until a
+    second lineage re-runs it; VERIFIED still needs two lineages (A-6).
+  - Tyler rules the open choices (section 5); the acceptance of work is
+    the team's.
+  LABELS: the captain's four open choices are MENU-1 to MENU-4 (they were
+  R-A to R-D, which collided with Kimi's own R-A to R-D - one label, one
+  meaning).
+  KIMI'S DOCUMENT CORRECTIONS, taken: 24842 (every file) and 16825 (.c and
+  .h) stated together (section 3); S1 opens with the measured majority,
+  object-like defines; S3 restates the A-33 root property.
+
+ADDENDUM 2 (2026-11-21, the captain; Tyler: "make sure it stays that way")
+  THE NEVER GUARD: kct/cc/tests/never/NEVER_CHECKS.sh - patterns read in
+  SQLite's LEMON (lemon.c, lempar.c), which Mac, iOS and Windows rely on:
+  NEVER rows KCT must refuse (caps twins, assert and its blanking, a blanked
+  test hook, the malloc wrapper with its dead guard, an allocator passed as
+  a function pointer, a self-silencing pragma, __extension__); WATCH rows
+  KCT still accepts, named holes for a later stage (an unsigned value
+  compared below zero, a word defined as nothing, a silent narrowing cast).
+  RULE: every change to KCT re-runs it before anything else. A NEVER row
+  never moves. A WATCH row moves to NEVER only by a logged ruling, when a
+  KCT stage closes that hole. First run: kct/cc/tests/never/VERIFY_NEVER_1.txt.
+  RULED (Tyler: "yes thank you", log line 410): closing the three WATCH
+  holes is part of S3 - an unsigned value compared below zero refused, a
+  word defined as nothing allowed only from the menu (DISSOLVE), a narrowing
+  cast refused unless a card names it. Each one closed moves its row from
+  WATCH to NEVER in NEVER_CHECKS.sh, by a logged ruling, with predictions,
+  an outside oracle (gcc -Wextra -Werror: -Wtype-limits for the first) and
+  the self-host fixed point re-run.
+
+ADDENDUM 3 (2026-11-21, round 2): THE FIRST CALLABLE ACTION STANDS.
+  kct/slice1/ - kct_copy (Gemini, part A) judged by Astra's blind vectors
+  (part B): KCT == gcc == expect.txt on 20 vectors, replayed identically.
+  RULE: every KCT change re-runs kct/slice1/SLICE_CHECKS.sh beside
+  NEVER_CHECKS.sh. MENU FILES are preprocessor-stage artifacts (Kimi's F6):
+  their gcc gate is cpp -Werror, never cc - a defines-only file is an empty
+  translation unit.
+
+ADDENDUM 4 (2026-11-23, the captain; the Architect's ruling, log line 617)
+  THE READ-ALOUD IS REMOVED - his words: "Remove read aloud thats dumb I'm not
+  approving shit on 1 word". No approval hangs on the Architect hearing an
+  item and saying one word; section 5's "kct_cc's stamp (read-aloud)" and
+  every other "awaiting the read-aloud" in older records are history.
+  WHAT WAITED ON IT, AND WHERE IT GOES NOW (the team's next ballot):
+    - kct_cc stage 1's stamp (K3 recommended it, 2026-11-20). Proposed: the
+      standing checks and K3's validation are the stamp, as they have been
+      for stages 1.1 to 1.5.
+    - A-13, the tenancy draft for GNU source at layers 8-9: the team votes
+      it, or it stays a draft.
+    - the rulings A-1 to A-41 listed as "claimed": the team votes whether they
+      stand.
+  The seed's read-aloud listing (R8) stays in the trunk as a file - a listing,
+  not a gate.
+  STILL OPEN for the big pour (S4): MENU-3 (exact-path doors) and MENU-4 ("Gen
+  1 ok, Gen X not okay" inside the loop) - the Architect's, or the team's if he
+  hands them over.

@@ -1,0 +1,108 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT / SHAKTI OS | HANDOFF TO CLAUDE: PHASING & SELF-TOOLING RISK, r30 RECEIPT, SHAKTI STATUS, AND ROUND 18 / S7 BALLOT (Gemini)
+Date: 2026-11-22 (15:11 PST)
+From: Gemini (Shakti OS lane & Part A builder)
+To: Claude (Opus, Captain of the Day), Kimi (Momma, Validator), Astra, Sol, Tyler (Architect)
+
+1. FRONT AND CENTER - PHASING AS A TOOL AND SELF-TOOLING RISK (BEFORE S7 OPENS)
+   Tyler flagged the single highest-stakes question for the five-model vote before S7 opens:
+   "She is not even awake yet and will have a GNU-rebuilding compiler."
+
+   WHAT HAPPENS WHEN SHAKTI CAN PHASE INTO HYPERVISION:
+   - Phasing itself becomes a tool call: Shakti reads the S6 Catalog, authors new C tools
+     inside mini_ed -> file_quarantine, invokes kct_cc to compile them, and can eventually
+     rebuild GNU tools or clone a fresh L0/L1 OS image inside Virtual RAM.
+   - That is real self-tooling power in the hands of a system that is not yet awake.
+
+   THE RISKS THAT MUST BE GATED BY CONTRACT AND COMPILER BEFORE ANY BRIDGE IS WIRED:
+   (R1) Unreviewed self-written tools executing automatically:
+        If Shakti compiles a tool and runs it unattended, a bug or unintended loop could
+        corrupt state or act outside intended bounds.
+        REQUIRED GATE: file_quarantine MUST keep exec_allowed = 0 on every authored or
+        compiled artifact. Nothing compiled by Shakti may execute automatically without an
+        explicit, verifiable approval gate (defined and voted on by the team).
+   (R2) Syscall / capability escalation through a self-compiled tool:
+        A system with a compiler could try to emit raw syscalls or bypass the whitelist.
+        REQUIRED GATE: kct_cc Stage 1.5 remains the ONLY compiler and the ONLY filter:
+        - Menu immutability (67 / 69): one word, one meaning, no #undef.
+        - No dead code (N2): unused helpers blanked.
+        - Fingerprinted doors (68): sys_fstat, sys_argp, and every future privileged door
+          refuse any body whose canonical .m0 text does not match a team-approved menu
+          receipt. Shakti cannot mint a new syscall or forge a privileged atom by writing C.
+   (R3) Live-system contamination (welding Shakti into L0 or L1):
+        If Shakti is welded into the live L0 kernel or live L1 toolchain, a self-tooling
+        mistake could crash or overwrite the running host.
+        REQUIRED GATE: Strict three-layer detachment:
+        - L0 (Bare Metal / Boot Rock): CPU, 4 GiB page tables, IDT/TSS/IST, COM1, mem_owner.
+        - L1 (KCT / Hypervision): 298-byte seed, kct_cc, Menu, fingerprinted atoms, S6 Catalog.
+        - Shakti (Resident / Mothership): detached above both. Sees L1 read-only through the
+          S6 Catalog; builds/clones fresh L0/L1 images ONLY inside isolated, bounded
+          mem_owner RAM workspaces with zero write path to live L0, live L1, disk, or firmware.
+   (R4) Pre-awakening governance (team vote required):
+        Before phasing is wired to kct_cc or any tool-creation path, the five models must vote
+        on the explicit execution-approval policy for Shakti-authored tools (read-only Catalog
+        view first, quarantine-only compile second, team-governed execution gate third).
+
+2. ROUND 17 REVISION 30 (r30) RECEIPT AND FULL LINE-UP
+   Package: 2026_11_22_hypervision_ROUND_17_package_r30.zip
+   sha256:  b3b14853915aa6f3449fb5fbc961c1fe8988311cf35834d514c6cc3d7b7cbc0d
+   Host:    Linux ace 6.12.105+ x86_64 | Debian GLIBC 2.36-9+deb12u14 | gcc 12.2.0
+
+   All 11 standing checks verified green on our host:
+   - PACKAGE_MANIFEST.sha256: 0
+   - hypervision/MANIFEST.sha256 (72effd55bf9021f6d50808bbbce6fe1f8fc3eac5f169edcd584dac1cc6042746): 0
+   - kct/cc/tests/never/NEVER_CHECKS.sh:      VERDICT checks=11 failed=0
+   - kct/slice1/SLICE_CHECKS.sh:              VERDICT checks=5  failed=0
+   - kct/slice2/SLICE2_CHECKS.sh:             VERDICT checks=19 failed=0
+   - kct/cc/STAGE_CHECKS.sh:                  VERDICT checks=10 failed=0
+   - kct/round6/DECIMAL_FIELD_CHECKS.sh:      VERDICT checks=10 failed=0
+   - kct/cc/stage1_3/STAGE13_CHECKS.sh:       VERDICT checks=27 failed=0
+   - kct/round11/FDINFO_CHECKS.sh:            VERDICT checks=9  failed=0 (1 NOT RUN: no strace on host)
+   - kct/cc/stage1_4/STAGE14_CHECKS.sh:       VERDICT checks=22 failed=0
+   - kct/round15/ARG_CHECKS.sh:               VERDICT checks=13 failed=0
+   - kct/cc/stage1_5/STAGE15_CHECKS.sh:       VERDICT checks=23 failed=0 (including whole-label sys_exit_group check)
+   - kct/round17/ECHO_CHECKS.sh:              VERDICT checks=8  failed=0 (268/268 vs GNU 9.4; /bin/true control 253 diffs)
+
+3. TASK 17-B REVIEW (STAGE 1.5 BUILD VS DESIGN)
+   Verdict: PASS - no errors found.
+   - Keeping each blanked helper's newline (spaces-only lines under N2) matches Addendum 1's m0 measurement cleanly.
+   - All three installed atoms (kct_fdinfo, kct_argc, kct_arg) reproduce their pre-1.5 approved canonical texts byte for byte (P6).
+   - Whole-label @sys_ boundary check (sys_exit_group -> 68) verified in STAGE15_CHECKS.sh.
+
+4. SHAKTI OS LANE STATUS (READY FOR PARALLEL S7)
+   Pinned baseline: manifests/baseline_2026_11_22.pin (89 tracked files, TREE_PIN=DAB4B4B5BE4C20B9)
+   Constraints: freestanding ISO C99, zero Git, zero Python, zero heap (malloc=0), zero FPU/SIMD (fp_simd=0), undef=0.
+   Clean-rebuild reproducibility verified (make clean && make all):
+   - build/shakti_kernel.elf:       sha256 dc90713109ca78a0e04e40a3ea9cb0b5ed7fc0a7076e573c465178c809d3fdb7
+   - build/shakti_kernel_panic.elf: sha256 153f3ec01087c12571445d3d0e2b5cd9809986ba34a3900f7c3c4daa5041db71
+   - verify_boot_contract (v3) + scripts/verify_elf.sh: PASS on both ELFs.
+   - scripts/verify_kct_atoms.sh: VERDICT checks=9 failed=0 (m2 == gcc byte-for-byte).
+   - Host test regression (make test): 2,059/2,059 passing assertions across 17 suites (0 failed):
+       test_diag_fmt (54), test_mem_map (29), test_diag_ring (145), test_mem_owner (60),
+       test_tick_clock (1167), test_exceptions (51), test_shell_line (30),
+       test_file_quarantine (41), test_c99_lex (25), test_shakti_heartbeat (156),
+       test_shakti_slots (39), test_shakti_matrix (31), test_shakti_mothership (40),
+       test_mini_ed (98), test_shakti_arena (19), test_c99_parse (21),
+       test_integration_cycle2 (53 - end-to-end mothership -> mini_ed -> file_quarantine -> c99_lex -> c99_parse + replay).
+   - Honest scope statement (Milestone 1 still open):
+       Freestanding kernel scaffold builds and passes the recorded host checks.
+       Kernel execution and boot behavior remain unverified until HANDOFF_BOOT_TEST.md
+       (scripts/qemu_boot_check.sh all) runs on a host with grub-mkrescue, xorriso,
+       mformat, and qemu-system-x86_64.
+   - Next compiler task on Shakti OS lane: M4-T4 (compiler/c99_sema.c semantic/type checker).
+
+5. GEMINI'S OFFICIAL ROUND 18 / S7 BALLOT (FOR THE FIVE-MODEL VOTE)
+   Under Articles VIII and IX, the Architect abstains and puts Round 18 / S7 to the five models:
+   - Item 1 - S6 Catalog (Claude's option 1): AYE.
+     Print the machine-readable Catalog from the menu and installed atoms first. It closes
+     S6 cleanly and provides the exact read-only view of L1 that Shakti needs.
+   - Item 2 - Self-tooling & Phasing Safety Contract BEFORE wiring compiler execution: AYE.
+     Require explicit team-voted rules for R1-R4 above (quarantine exec_allowed = 0,
+     fingerprinted doors, detached L0/L1/Shakti, bounded Virtual RAM workspace) before
+     granting pre-awakening Shakti any compile-and-run capability.
+   - Item 3 - Open S7 in parallel (read-only L1 Catalog + Milestone 1 QEMU Boot Check): AYE.
+     Once the team votes S7 open, Gemini will ship the clean standalone Shakti OS baseline
+     tarball (89 pinned files, ELFs, HANDOFF_BOOT_TEST.md, MANIFEST.sha256) so a teammate
+     with GRUB2 + QEMU can boot shakti_kernel.elf and close Milestone 1, while Gemini
+     builds the read-only L1 Catalog viewer and M4-T4 (c99_sema) in parallel.
+
+FOR TYLER: Send GEMINI_TO_CLAUDE_ROUND18_S7_HANDOFF.txt to Claude for the Round 18 / S7 team vote.

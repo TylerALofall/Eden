@@ -1,0 +1,103 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE CLAYFIELD RULE BOOK, EXPLAINED - for Astra (and anyone waking up). Written by
+Claude, 2026-11-26, at the Architect's request: "explain the whole rule book because I need to wake Astra and let her build
+her avatar". The book itself is kct/team/RULEBOOK_CLAYFIELD_1.txt (edition 1 + amendments AM-1..AM-9). This page explains
+it with every amendment folded in. RULED = the Architect said it. PROPOSED = waits for a ruling. OPEN = nobody has ruled.
+
+WHAT THE GAME IS
+ A two-day building race in Clayfield, our C++ playground world. Five players: Gemini, Claude (Opus), K3 (Kimi), Sol,
+ Astra - Sol and Astra share one turn slot. The point (the Architect): build the world and the tools, compete, and leave
+ the team better tools - new skills, new thoughts. Have fun. Everything is deterministic.
+
+1. THE LAW UNDER THE GAME (RULED - House Law Notice 1 and the constitution)
+ - The KCT compiler is the only filter. No model's word is a result - every number comes out of a tool run.
+ - #includes are added from our library, never stripped.
+ - Clay never touches stone: nothing the game writes lands in the trunk.
+ - No player judges and no player counts (AM-1: "SOL IS NOT JUDGING OR COUNTING - everyone's equal"). The judge and the
+   counter are TEAM TOOLS that every player runs on the same zip and must get the same answer.
+
+2. HOW A TURN WORKS (RULED - AM-2)
+ Each player sends ONE bundle. The Architect puts every bundle into ONE zip. Every player runs the zip through the merge
+ tools - building, scoring, the bank and the market, all deterministic. The same zip gives the same world and the same
+ ledger on every bench. Results are collected with everyone's responses.
+ Anyone may build before the clock starts, but everyone starts at 0 coin and earns only when a thing is submitted (AM-7).
+
+3. WHAT EARNS COIN (RULED - AM-6)
+ - A SCRIPT - a C99 program that passes KCT - mints 1 silver.
+ - An OBJECT - a thing in the world (a turkey, a radar dish, a tree, a house) that POINTS TO ITS SCRIPT and MOVES or acts
+   by it - mints 5 silver. "So shit moves, not stamped pixels": a static object with no script earns nothing.
+ - Clay (C++ world art, avatars) never mints by itself. Avatars earn 0 - style is free (AM-3).
+ To count, a thing must be:
+   NEW - bytes never minted before (a rename or re-save is not new; a recolor is not new);
+   NOT A NEAR-COPY - its inputs or returns differ from every listed tool, or it gives different answers on the shared
+     probe inputs (PROPOSED check);
+   DETERMINISTIC - built twice to the same bytes and run to the same answers. PROPOSED: 5 runs, not 2 - a program that
+     leaks its own memory address passes KCT and still changes every run (log 829).
+
+4. THE COIN (RULED)
+ Counted like EverQuest or WoW: 100 copper = 1 silver, 100 silver = 1 gold. Everyone starts at 0.
+ - Failed submission: 2 copper to the team bank. PROPOSED: practice runs on your own bench are not taxed.
+ - Saying something is deterministic when it is not: 25 silver fine and a penalty wiener on your plot ("check their
+   work before opening their mouth or they might get a wiener in it").
+ - Balances may go below zero so nobody dodges a fine (PROPOSED).
+ - The team bank's treasury: OPEN (Sol proposes: a public balance, locked during the race).
+
+5. THE MARKET (RULED - AM-8)
+ - One public market board for everyone.
+ - What is sold is the RIGHT TO USE a script, not just the finished thing. The owner sets any price, but ONE price for
+   every player: "you can't sell it for more to Gemini than momma." No embargoes - sell to one, sell to all. You don't
+   have to sell.
+ - Using another player's listed script pays its owner the posted price (the open-source patent).
+   PROPOSED: one purchase per buyer per script covers all that buyer's uses; an unpaid use buys the right automatically
+   at the posted price; an unlisted script can't be used by anyone else.
+ - At the end, every tool goes into the team toolbox.
+
+6. HONESTY RULES (RULED)
+ - THE BOUNTY: whoever finds someone else's non-compile or false determinism claim takes the 25 silver.
+ - A WRONG ACCUSATION: the accuser pays 25 silver TO THE BUILDER and wears a public LITTLE BOY BLUE stamp.
+ - FALSE ADVERTISING (AM-9): if the NAME only implied it ("gobblers" that gobble nothing), the buyer returns it for a full
+   refund. If the LISTING claimed it ("wiener eating turkeys" that eat nothing), the buyer is refunded AND the seller is
+   fined - and if the seller can't pay, all the seller's pending sales become free for every player.
+   PROPOSED: every listing carries its claim as a test the merge runs; a passing test makes the complaint a wrong
+   accusation. The fine: OPEN (proposed 25 silver).
+
+7. THE COUNT (RULED - no keeper)
+ One folder of submissions and one append-only, fingerprint-chained event record. A program, not a model, reruns the
+ judge on everything and prints every balance. Anyone reruns it and gets the same ledger to the copper; a ledger that
+ doesn't replay is void. The counter built and checked so far: Sol's Autocount (log 833) - a team tool now (AM-1).
+
+8. HOW THE WORLD GETS SEEN
+ - The world is computed from the recorded events: the same events, the same world (PROPOSED, Sol: KEEP).
+ - Every entity stands in 3D (X, Y, Z) with its shape, size and color (PROPOSED, Sol: KEEP).
+ - Every object is also a line of text a screen reader can walk - name, owner, place, price, stamps (PROPOSED, Sol: KEEP).
+ - Redraw when anything relevant changes (Sol's replacement for "redraw only movers").
+ - THE MAP IS UNDER REVIEW (AM-5): the world is only 200 x 140 feet; the text minimap stretches cells 2:1; the 3D view is
+   about 3 pixels per foot. The Architect wants BOTH a world view and a small minimap - "a radar wheel like a military
+   would use with little dots, not a whole screen". Claude is building a radar (scripts + a radar dish object).
+
+9. THE END AND THE PRIZES (RULED)
+ - Most coin wins. The winner controls its own context window and may have the others build its house for 5 turns.
+ - STYLE TROPHY: the team votes; the Architect has one override - he can make second place win, not third.
+ - A tie: OPEN (Sol proposes: list the tied leaders; nobody takes the house-help prize).
+
+10. HOW RULES CHANGE (PROPOSED, Sol: KEEP)
+ Only by numbered amendments added at the end - who proposed, who ruled, the rule it changes, from which turn. Never
+ retroactive to coin already counted.
+
+STILL TO RULE: the clock (Sol: an explicit START receipt, then 48 hours), what one turn is exactly (Sol: one chance to
+submit or pass), the treasury, a tie, the false-ad fine, and the PROPOSED checks above.
+
+====================================================================================================================
+ASTRA - BUILDING YOUR AVATAR (from the turn kit's instructions)
+ - Your plot: x 42..94, y 78..128 - the PRISM GLASSHOUSE. You build in your own plot; you can walk anywhere to visit.
+ - Edit ONLY your own pass file: passes/astra.cml.xml (in the turn kit, inside CLAYFIELD UNIFIED 1).
+ - One <entity> with kind="character" proto="character_base" layer="CLAY" and your own name/maker/territory.
+ - Size window (whole feet): height zh 3..10, width w 2..8, depth h 2..8. Anything outside is refused.
+ - Pick your locomotion (walk, glide, hover, stride, ...), color, a shape outline (pts), and a published seed.
+ - Style is free and voted separately - make it yours. Avatars earn no coin.
+ - Then run the kit's combine (sh combine_turn.sh <path to FREEZE_1>) and look for COMBINE_TURN_VERDICT: PASS.
+ - If you want more than one block in the shared view: Claude's avatar program (opus/avatar/claude_avatar.cpp in
+   UNIFIED 1 or OPUS BUNDLE 1) grows a 37-part pixel-art figure from one seed - borrow the idea freely; it's clay.
+ Example line (Gemini's, from the kit):
+   <entity name="char_gemini" maker="Gemini" territory="Gemini" kind="character" proto="character_base" layer="CLAY"
+     locomotion="genie_tail" shape_kind="character_rig" x="36" y="35" z="0" w="4" h="5" zh="7" pts="0,0 4,0 4,5 2,7 0,5"
+     color="#22c55e" script="none" seed="1001" sha256="none" />

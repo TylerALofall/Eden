@@ -1,0 +1,124 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | THE GAUNTLET, FIRST CUT (plan steps P3 and P4, pass 1 only): the cutter kct_split v1, built under KCT; coreutils 9.12 cut whole; every reject's pieces through KCT alone - all measured
+Written 2026-11-24 by Claude (the builder). Every number below came out of a
+command run in this session. Astra rules on what it changes; nothing here is
+adopted; the atom page is unchanged.
+
+1. WHAT WAS BUILT
+1.1 kct/gauntlet/kct_split.c (sha256 3e6dffeb...a9b1, 2372 lines, the A-21
+    subset), joined after Astra's tool header, kct_read v2 and kct_write v2,
+    built by stage 1.5: kct_cc 0, m0 0, hex2 0; the binary is 58783 bytes,
+    sha256 5bed21cf...e569. It reads fd 0 and writes fd 1, nothing else. Its
+    gcc+shim twin (A-22 test equipment) builds under -Wall -Wextra -Werror.
+1.2 kct/gauntlet/GAUNTLET_CHECKS.sh (sha256 90399e83...b4d2): 11 checks,
+    0 failed - the build, 7-bit, two hand-made test files against their
+    stored indexes, the tiling of both, three planted errors refused by the
+    tile checker, the twin's identical output, a second run identical, an
+    over-large input refused (status 1), an unbalanced #if refused (2).
+1.3 Test equipment (A-41), all in kct/gauntlet/tools/: run_all.sh (cut a
+    list with both builds, compare, check tiling), check_tile.awk,
+    run_oracle.sh and ast_funcs.awk (clang as an outside oracle), pass1.sh.
+1.4 WHERE IT DIFFERS FROM DESIGN NOTE 1 - for Astra's ruling with the note:
+    a. it writes the index only; the driver cuts each piece from GNU's own
+       file at the index's offset and length (note 1.1 said the splitter
+       writes the pieces);
+    b. three record kinds were added: MCALL - a line that is only a macro
+       call with no semicolon (weak_alias (a, b), __BEGIN_DECLS,
+       DEFINE_SORT_FUNCTIONS (...)); without it such a line glued onto the
+       next piece and swallowed whole headers (measured: lib/u64.h became
+       one piece); STRAY - a lone ";"; GARBAGE - an UNEVEN group's text
+       between pieces;
+    c. note 2.4's branch rule is in: every branch of a conditional group
+       starts from the count the group began with, and after the group the
+       first branch's count stands (measured need: src/cksum.c's main has
+       two branches that each open a brace; without the rule main ran to
+       the end of the file);
+    d. a name right after ")" or "]" is an attribute word, never a
+       declarator; a struct's members are not counted as uses.
+
+2. THE CUT - coreutils 9.12, every .c and .h (1862 files)
+2.1 PR-2 HELD: the sha256 of all 1862 files == the same files extracted
+    fresh from GNU's archive coreutils-9.12.tar.xz (sha256
+    a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210):
+    cmp 0.
+2.2 kct_split exit 0 on 1862 files; the gcc twin's index identical on 1862;
+    every index tiles its file - offsets contiguous from 0 to the file's
+    size, first and last lines right, every directive record starting with
+    # - on 1862 (check_tile.awk). PR-1 HELD. The whole tree: 20 seconds.
+2.3 18237 pieces: FUNC 5248, MACRO 6398, TYPE 920, DECL 2817, DATA 1782,
+    MCALL 1036, OPEN 36 (a piece with no end); 470 GARBAGE records; 514
+    UNEVEN conditional groups.
+
+3. THE OUTSIDE ORACLE - clang 18.1.3's syntax tree, not ours
+    Each file with its #include lines blanked (line count kept) goes through
+    clang -fsyntax-only -Xclang -ast-dump; every top-level function
+    DEFINITION clang finds in the file's own text is looked for among
+    kct_split's FUNC pieces.
+3.1 4030 such functions. 3851 match strictly (same name; clang's first and
+    last line inside the piece). 3930 match by name and last line.
+3.2 The other 179, each sorted (cut1/ORACLE_CLANG_UNMATCHED_CLASSES.txt):
+    79 same name and last line - clang's first line is a macro's spelling,
+    or an attribute line now cut apart; 66 named through a macro - the text
+    says CL_STRTOD, clang says cl_strtod; 21 generated inside a #define of
+    the same file; 13 in lib/parse-datetime.c, whose 162 #line directives
+    renumber clang's lines; 0 with no piece.
+3.3 Apart: 95 functions clang builds from macros in its scratch space -
+    they are not in the text.
+
+CORRECTION (log 714), read before section 4: this pass broke A-38 - the host
+cut every piece into a file and added a main before the compiler saw it, the
+habit log 325 corrected. Its counts are measurements of that method only.
+The gauntlet is frozen until the compiler takes the pieces itself (design
+note 1, ADDENDUM 1).
+4. PASS 1 - "The first round is atoms. No dependencies in this round"
+    (the Architect, log 196). Every piece of coreutils' 1821 rejects, cut
+    from GNU's file, + one line "int main(void) { return 0; }", through
+    stage 1.5, m0 and hex2, with nothing but the atom page behind it.
+    Rows: cut1/PASS1_ROWS_COREUTILS.txt (17582 lines, sha256
+    598ae5e5...972b): address, kind, line, the three exit codes, own_fn,
+    gate.
+4.1 17582 pieces. FUNC 5217: 644 named main (TOOL, not built), 12 passed,
+    4561 refused. MACRO 5843 of 5852 passed; TYPE 59 of 906; DECL 125 of
+    2791; DATA 70 of 1780; MCALL 0 of 1000; OPEN 0 of 36.
+4.2 PR-4 HELD: all 12 passing functions have their own ":fn_" line.
+4.3 THE 12, READ FROM WHAT kct_cc COMPILED (its fd 3 text):
+    2 ARE ATOMS: isblank - "return (c == ' ' || c == '\t');"; strnlen - a
+      counting loop. Deterministic, real work, nothing called.
+    3 CALL THEMSELVES: access, freeaddrinfo, utime - gnulib wrappers whose
+      call to the system's function of the same name becomes a self-call
+      here. A-8 refuses them.
+    7 ARE CONFIGURATION STUBS: GNU's configuration macros are undefined
+      under KCT, so it took the fallback branch - sched_yield, getlogin,
+      secure_getenv, get_fs_usage and gl_sockets_cleanup return a constant;
+      free_permission_context is empty; gl_locale_name_default returns "C".
+    THE 10 PASS KCT AND ARE NOT ATOMS. A count of "functions collected" that
+    includes them says 12 where the truth is 2.
+4.4 THE 4561 REFUSED, by first refusal: m2 20 3689; m2 5 660; m2 25 82;
+    hex2 7 69 (they compile, and call a function nothing in the build
+    defines - pass 2's work); 41 30; m2 1 10; 61 9; 42 7; 64 3; 50 2.
+4.5 THE LANGUAGE GATE - the A-21 words each refused function holds
+    (kct_split's gate field; kct/gauntlet/subset_probes shows KCT refusing
+    each): static in 2852 functions, and the only one in 1757; ?: 704 (110);
+    a declaration in for 318 (52); a compound operator beyond += and -= 269
+    (15); switch 262 (50); float or double 174 (14); do 142 (21); enum 135
+    (16); goto 127 (11); extern 56 (24); a number suffix 51 (8); register
+    28; volatile 26; union 19; signed 18; typedef 13; auto 1. 1222 refused
+    functions hold none of these: they stop on names from headers (m2 20
+    648, m2 5 443, m2 25 56, the rest smaller).
+4.6 PR-5 (LOW - few function atoms in pass 1, refusals led by 5, 20 and
+    41): held for "few" and for 20 and 5; 41 is small (30).
+4.7 NOT RUN YET: PR-3 (the NEVER rows through the gauntlet), PR-6 (the gap
+    list after pass 2), the order check, glibc.
+
+5. WHAT IT SAYS
+5.1 After #include, the wall is KCT's own language, A-21. One word, static,
+    is in 2852 of the 4561 refused functions. It cannot be dissolved the
+    way const was: inside a function, static gives a variable a lifetime,
+    and erasing it changes what the program does. Letting static through is
+    compiler work - the team's decision.
+5.2 Configuration stubs and self-calls pass KCT. Before anything is called
+    an atom the gauntlet needs the SELFCALL check (kct_need, design note
+    6.3) and a rule for stubs - OPEN for the team (O7).
+
+6. NEXT, ON THE CAPTAIN'S WORD
+    kct_need (with its gcc and nm oracle) -> pass 2 (collected words placed
+    under the pieces that use them) -> the NEVER rows (PR-3) -> glibc.

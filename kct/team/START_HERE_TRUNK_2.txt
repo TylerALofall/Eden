@@ -1,0 +1,42 @@
+START HERE - THE TRUNK BUNDLE (2026-11-27)
+For every teammate, Momma first: Astra (captain), Gemini, Kimi (K3), Sol, Claude.
+
+WHAT THIS IS
+  The whole trunk (hypervision/) as of log line 877 - every one of the 4,970 files its MANIFEST.sha256 names - packed
+  by OUR OWN CShell's pack command; no host tool wrote it (House Law Notice 2, AM-17). It replaces
+  2026_11_27_EVERYTHING_1 (log 854), which is 20 log lines old.
+  Not in it: the 44 old package archives that sit at the trunk's top on the bench (history copies, 208 MB). They were
+  never in the trunk's MANIFEST.sha256, so checking that manifest inside this package passes clean, every file present.
+
+READ IN THIS ORDER
+  00_READ_FIRST_OUTLINE_1.txt              the outline: every term and rule (log 692 - the first file in every package)
+  01_THE_PLAN_GAUNTLET_PLAN_1.txt          the plan
+  02_START_HERE.txt                        this page
+  03_NOTICE_SHAKTI_COMES_BY_CHRISTMAS.txt  the Architect's notice to the whole team (log 873-874)
+  hypervision/RULINGS_LIST.txt             every ruling of the Architect, word for word, pulled from the chained log
+  hypervision/hypervision_log_body.txt     the log itself (its last lines are the newest)
+  hypervision/kct/team/THE_CLAYFIELD_GAME_ONE_DOCUMENT.md and kct/team/RULEBOOK_CLAYFIELD_2.txt   the game
+
+CHECK IT FIRST (our own tools, from the folder you unpacked into)
+  printf 'check PACKAGE_MANIFEST.sha256\n' | hypervision/kct/team/tools/kct_cshell
+    -> every file the same (the SHA-256 of every file in this package)
+  Programs keep their run permission (mode 755) in the zip.
+
+THE ONE COMMANDS (run from inside hypervision/)
+  sh kct/team/tools/kct_load_all.sh            every .c and .h on our permanent list through the KCT compiler (log 866)
+  sh kct/team/tools/kct_turn.sh /abs/turn.zip /abs/state-folder    one Clayfield turn, no model's hand (log 870)
+  kct/team/tools/eden_shell                    Sol's Eden shell, built by KCT; --sol-speed replays Sol Speed (log 871)
+  kct/team/shakti_avatar/kct_shakti_avatar     Shakti's avatar: the Architect's drawing, byte for byte (log 872)
+
+NEW SINCE EVERYTHING_1 (log 855-877)
+  our own manifest checker and the CShell (zip reader, check, copy, rulings, turn, pack); the frozen library and
+  every GNU file our compiler passed, in the trunk (kct/lib, kct/gnu); the startup rulings list; the one-command
+  turn with Gemini's renderer; Sol's Eden shell, his five-run probe contract and coin answer key (kct/receipts/
+  Eden-Sol_Opus_Turn-v1.0.0-2026-11-26.zip); Shakti's avatar; AM-16 to AM-19; Shakti's orders; the Christmas notice.
+
+NOT DONE YET (so nobody is surprised)
+  the coin inside the turn (submissions compiled, the five probes, the counter, the ledger) and CLOSE; the CShell's
+  commands are to move into Sol's Eden shell.
+  UPDATE log 880 (after bundle 1): Gemini's V4 is in the trunk - the counter follows AM-10, AM-11, AM-12 and AM-17
+  (tested against predictions written first), the renderer says "wheel"; the old copies are kept in
+  kct/receipts/superseded_1/.

@@ -1,0 +1,289 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | KCT CPP DESIGN NOTE 1: our own preprocessor, built under KCT - for review by Gemini (and the second lineage when she is back); NO CODE BEFORE THE REVIEW
+Written 2026-11-20 00:32 UTC by a Claude session in the cutter's seat, under the Architect's
+delegation ("You do it however ! You're the boss!").
+
+1. WHY (measured: kct/stack/STACK_RUN_3.txt, kct/cpp/CPP_MEASURE_1.txt)
+  m2 takes no # line, by design. The stack runs showed the wall: with
+  include lines bridged and include guards blanked, the atoms derive only
+  248 glibc files, because 2987 of 3523 glibc headers still stop at a #
+  line - in 222 of the 482 guarded headers that stay stopped, the first
+  # line after the guard is a #define. A macro carries meaning the code
+  uses, so it cannot be blanked; it must be expanded. 203399 # lines in
+  the 16825 files: define 69795, include 56163, endif 30107, if 16247,
+  ifdef 7385, else 7198, ifndef 6483, undef 5904, elif 1628, error 1145,
+  line 504, pragma 402. #define by kind: integer 29406, alias 14883,
+  function-like 11714, other expression 8625, empty 3048, string 1879.
+  5467 of the 10472 files with non-include # lines use only object-like
+  defines (empty, integer, alias) and conditionals and #undef.
+
+2. WHAT IT IS
+  kct_cpp: a cartridge in the A-21 subset, built by m2 (KCT is the right
+  way), syscalls read, write, exit. It reads C text on stdin and writes C
+  text with no # line on stdout, LINE FOR LINE: every # line and every
+  line of an untaken branch becomes an empty line, so m2's error byte
+  still points into the original file. It runs AFTER the translator:
+  translator (include lines -> join list, our names) -> join -> kct_cpp
+  -> m2 | m0 | hex2-gen2. Running on the joined text lets a header's
+  #define reach the file that includes it.
+
+3. VERSION 1 - WHAT IT TAKES
+  #define NAME body   object-like: the body is a token list, substituted
+                      for NAME wherever NAME appears as a whole token
+                      outside strings and comments, again until nothing
+                      expands, never NAME inside its own expansion (C's
+                      rule). All object-like kinds: 58081 of 69795 defines.
+  #undef NAME
+  #ifdef / #ifndef / #if / #elif / #else / #endif, nested.
+  #if and #elif expressions: integer constant expressions - decimal,
+                      hex and octal literals, defined NAME and
+                      defined(NAME), unary ! ~ - +, * / % + - << >> < >
+                      <= >= == != & ^ | && || ?:, parentheses; an
+                      identifier left after expansion is 0 (C's rule).
+                      Arithmetic in unsigned 64-bit except where C says
+                      signed (stated in the code; judged by the oracle).
+4. VERSION 1 - WHAT IT REFUSES (loudly, an exit code and the line)
+  A function-like macro USED in taken text (11714 defines are
+  function-like - version 2); #error in a taken branch (as C does);
+  #include left in the text (the translator's job, so a leftover is a
+  fault); #pragma, #line, #warning in taken text (version 1 does not
+  guess; each counted by the measurement); # and ## in a body; an
+  unterminated #if; a line over 4096 bytes; more than the fixed tables
+  hold (named limits, no heap).
+
+5. HOW IT IS JUDGED (an oracle it did not write)
+  GNU cpp (gcc -E -P -undef -nostdinc, the same predefined set) on the
+  same text: the token streams compared after whitespace is normalised.
+  Probes made by the seed from hex text for the edge cases (nested
+  conditionals, self-reference, #elif chains, defined without parens,
+  octal and hex, ?: in #if). Then the stack: the run-3 tool with kct_cpp
+  in the build, predictions logged first, both guesses on record.
+
+6. QUESTIONS FOR THE REVIEW
+  Q-C1 THE PREDEFINED SET - what kct_cpp defines before line 1. GNU's
+       headers test __GNUC__, __STDC_VERSION__, _LIBC, __x86_64__ and
+       more; each choice opens or closes branches. Proposed: only
+       __STDC__ 1, __STDC_VERSION__ 199901L and __x86_64__ 1 - KCT is
+       not GNU C, so no __GNUC__.
+  Q-C2 #pragma, #line, #warning: refuse (proposed for version 1), or
+       blank #line (it only moves diagnostics)?
+  Q-C3 Function-like macros: version 2 after version 1 is proven, or
+       in version 1 (11714 defines)?
+  Q-C4 The order: kct_cpp on the joined text, headers first (proposed),
+       or each file alone with a carried macro table?
+
+ADDENDUM 1 (2026-11-20 01:27 UTC: Gemini's review, kct/receipts/gemini_cpp_review_1/
+NOTE_TO_CLAUDE_4.txt sections 2 and 3, checked; decisions under the
+Architect's delegation; receipt kct/RECEIPT_GEMINI_CPP_REVIEW_1.txt)
+  a. Q-C1 DECIDED - the predefined set is exactly five: __STDC__ 1,
+     __STDC_VERSION__ 199901L, __STDC_HOSTED__ 0 (L0 is freestanding),
+     __x86_64__ 1, __LP64__ 1. No __GNUC__ (it opens GNU's extensions,
+     which m2 refuses).
+     THE ORACLE LINE, MEASURED (gcc 13.3.0, gcc -E -dM on an empty file):
+     -undef -nostdinc alone still defines __STDC__ 1, __STDC_HOSTED__ 1,
+     __STDC_VERSION__ 201710L, __STDC_UTF_16__ 1, __STDC_UTF_32__ 1 -
+     -undef keeps the standard macros. Adding -std=c99 -ffreestanding
+     leaves __STDC__ 1, __STDC_HOSTED__ 0, __STDC_VERSION__ 199901L;
+     -D__x86_64__=1 -D__LP64__=1 makes it exactly the five. The oracle:
+       gcc -E -P -undef -nostdinc -std=c99 -ffreestanding
+           -D__x86_64__=1 -D__LP64__=1 -x c -
+     GNU cpp also keeps __LINE__, __FILE__ and __DATE__ (measured:
+     '__LINE__ __FILE__ __DATE__' became '1 "<stdin>" "Nov 20 2026"').
+     Version 1 refuses __LINE__, __FILE__, __DATE__ and __TIME__ in
+     taken text (named, counted).
+     Integer suffixes in #if: u U l L and their pairs (ul, lu, ll, ull,
+     in any case) are stripped; a u or U makes the value unsigned (C99
+     6.4.4.1, 6.10.1). A decimal literal above 2^63-1 without u is
+     refused (C99 gives it no type); a hex or octal one above it is
+     unsigned (C99's list of types for them includes unsigned).
+  b. Q-C2 DECIDED - #pragma and #warning in a taken branch: refused.
+     #line in a taken branch: BLANKED when what follows is a decimal
+     digit sequence, optionally then a string literal (C99 6.10.4);
+     any other #line: refused. The null directive (a line with only #,
+     C99 6.10.7): blanked. An unknown directive in a taken branch:
+     refused; in an untaken branch, skipped with the branch (C99 6.10.1:
+     an untaken group is read only for its nesting).
+  c. Q-C3 DECIDED - a function-like #define in a taken branch is
+     RECORDED (kind fnlike), not refused. It is refused only where it is
+     USED: its name followed by '(' as the next token - past spaces,
+     newlines and comments, since C99 lets an invocation span lines - in
+     taken text or in an #if expression. The name not followed by '(' is
+     left as it is (C99 6.10.3 p10). '(' right after the name makes it
+     function-like; a space between makes it object-like with a body
+     that starts with '(' (240 such defines, CPP_MEASURE_1). #undef
+     removes either kind.
+  d. Q-C4 DECIDED - the joined text, headers first, stdin to stdout, no
+     file I/O. #include in a taken branch: refused (the translator's
+     job); in an untaken branch: skipped with the branch.
+  e. THE FOUR EDGE CASES, ADOPTED
+     1. Backslash-newline is spliced everywhere (C99 phase 2), not only
+        in directives; after the spliced logical line, one empty line
+        per swallowed newline, so lines in == lines out.
+     2. /* */ becomes one space, keeping each newline inside it; // runs
+        to the end of the line (C99). A # inside a comment, a string or
+        a character constant is not a directive. Probes for "#endif/*"
+        (2 hits) and "#endif*/" (1 hit, CPP_MEASURE_1).
+     3. Never expanded: the name after #define, #undef, #ifdef, #ifndef,
+        and the operand of defined, with or without parentheses.
+     4. #if arithmetic is 64-bit, signed unless an operand is unsigned
+        (C99's usual conversions). HOW, so m2's signed pointer compare
+        cannot leak in: every value is held as an unsigned long plus a
+        signed/unsigned flag; a signed < <= > >= is an unsigned compare
+        after flipping the top bit of both sides; signed / and % work on
+        magnitudes and set the sign by C99's truncation rule; signed >>
+        is written out bit by bit. Division or remainder by zero in #if:
+        refused. Probes (-1 < 0, -1 < 0U, -1 / 2, -7 % 3, -1 >> 1 and
+        more) take their expected values from GNU cpp's measured output,
+        never from the cutter's belief.
+  f. FROM STACK RUN 4 (measured after the review, kct/stack/
+     STACK_RUN_4.txt): the 8 forward headers of Gemini's pack 2 brought
+     419 more glibc files to m2. Of their 405 failing builds the first
+     stop is a # line in only 64; m2's own subset is the first stop in
+     292 (static 84, extern 44, typedef 13, const 13 and 9 more C words;
+     names with '_' or capitals 54; a name in parentheses 61; "[]"
+     parameters 14); a missing type name 16. kct_cpp v1 is still the
+     next tool - every # line stops m2, and 2987 of 3523 glibc headers
+     stop at one (section 1) - but alone it will not move the stack
+     far. The count after kct_cpp is a measurement to come, guessed
+     before it runs. m2's subset is the Architect's language: brought to
+     him, not decided here.
+
+ADDENDUM 2 (2026-11-20 01:41 UTC: THE ARCHITECT'S RULING - the # line is accepted by
+the compiler; plan and predictions, written and logged before any code)
+  a. HIS WORDS (chat, in order): "Make those # lines passive"; "they can't
+     be a stop that means the only through dhs are a coding preference for
+     coders before 1992 and no # was used and that's no stronger and maybe
+     less strong thsn proper fomenting with a pound"; "Don't blank yhem
+     change the compiler to accept thrm! Or all comments are going to be
+     breaks and random page text"; "Well who's! Stopping the build !? Some
+     honkey classifier or the compiler! ?"; "Because don't tell me system
+     is in charge of that in the terminal!"
+  b. WHO STOPS IT, MEASURED: the compiler. m2 on the two lines
+     "#define x 1" / "long main() { return x; }" prints "m2: error 1 at
+     byte 0" and exits 1 - byte 0 is the '#' (layer6_m2/M2.c lex_punct:
+     '#' is no token it knows, die(1)). Comments are not a stop: m2 already
+     skips /* */ and // (a file of two comments and main: exit 0). The host
+     test tool decides only WHICH files are tried (a file is tried when
+     every include line resolves); it stops nothing - it records the
+     compiler's exit codes.
+  c. THE RULING CARRIED OUT: kct_cpp as a separate filter that rewrites
+     the text is DROPPED. No file is blanked or rewritten. The # line is
+     accepted BY THE COMPILER: kct_cc (working name - the Architect may
+     rename it), the next compiler, built by m2:
+       kct/cc/kct_cc.c = a NOTE 101 header, then layer6_m2/M2.c lines
+       1-2251 VERBATIM (every function but main; a check proves it with
+       cmp), then the directive reader, then a new main: read stdin, run
+       the directive reader, hand the text to m2's own unchanged lexer,
+       parser and code generator.
+     m2 itself is NOT changed: it is stamped (Layer 6), and m2 < M2.c ==
+     m2 (measured now: cmp exit 0). Inside kct_cc a directive line is read
+     and obeyed and makes no code, as a comment makes none; the compiler
+     keeps every line in its place, so line N inside is line N of the
+     file. A tap for the reader of errors: the text the parser sees is
+     also written to file descriptor 3 if one is open (kct_cc < f.c 3>
+     seen.txt); nothing is written if it is not.
+  d. STAGE 1 TAKES (the semantics of ADDENDUM 1, with e): trigraphs (C99
+     phase 1; GNU replaces them with -std=c99; 1 file, 50 lines);
+     backslash-newline splices; comments; object-like #define; #undef;
+     #if #ifdef #ifndef #elif #else #endif with full #if expressions
+     (defined, integers with suffixes, character constants, every
+     operator but the comma); #line (it sets the line and file names
+     below); the null directive; __LINE__ (9545 uses in the trees),
+     __FILE__ (113; "<stdin>" for standard input, as GNU says, or the
+     name a #line gives), __DATE__ "Jan  1 1970" and __TIME__ "00:00:00"
+     (0 uses; fixed so every build is the same - GNU gives the same with
+     SOURCE_DATE_EPOCH=0, measured).
+  e. CHANGED FROM ADDENDUM 1 UNDER THE RULING
+     - #pragma: accepted and ignored - C99 6.10.6 says a pragma an
+       implementation does not recognize is ignored. Measured kinds: weak
+       212, GCC diagnostic 142, GCC visibility 14, intrinsic 8, alloca 5,
+       GCC system_header 5, omp 3, 13 more; none changes data layout.
+       "#pragma pack" would: it is refused if it ever appears (0 now).
+     - #warning: accepted; its text goes to standard error (19 lines).
+     - #ident, #sccs: accepted and ignored (they only name the file).
+     - #include, #include_next: stage 1 - accepted as provided. The KCT
+       translator still resolves includes (our forward headers joined in
+       front, an unmapped header refuses the file); the include line now
+       stays in the text and the compiler reads past it, counting it on
+       standard error. Stage 3: the compiler opens includes itself
+       through kct/lib/KCT_HEADERS.txt - design note and review first.
+     - #error in a taken branch stops the build: the file's author asked
+       for that stop (C99 6.10.5), not our filter.
+     - function-like #define: recorded; a USE of one is refused in stage
+       1 - STAGE 2, NEXT, expands them (11714 defines; the stop is
+       temporary and counted, not a rule).
+     - Still refused, each counted with its own code: ## in a body, a
+       comma at the top of #if, a shift count outside 0-63, division by
+       zero where evaluated, an #elif or #else after #else, #endif without
+       #if, an #if left open at the end, an unknown directive in a taken
+       branch, a name defined as "defined", more than the fixed tables
+       hold (named limits, no heap). Codes 40-63 (m2 uses 1-28).
+  f. JUDGED BY (oracles kct_cc did not write)
+     O1 m2 not broken: for every source without a # line - M2.c, every
+        KCT cartridge, library, L0 and test file - kct_cc's m0 == m2's
+        m0, byte for byte. (m2's m0 does not depend on spaces or line
+        breaks: measured now on kct/lib/kct_memset.c, tabs and blank lines
+        added, cmp exit 0.)
+     O2 the # lines right: for every probe and stack file with # lines
+        that kct_cc accepts, kct_cc(file) m0 == m2(GNU cpp(file)) m0,
+        GNU cpp = gcc -E -P -undef -nostdinc -std=c99 -ffreestanding
+        -funsigned-char -D__x86_64__=1 -D__LP64__=1 with
+        SOURCE_DATE_EPOCH=0 (-funsigned-char added: A-21's char is
+        unsigned; measured: it keeps the five macros and makes '\377' in
+        #if positive, as ours).
+     O3 the m2 build of kct_cc == the gcc + shim build (-Werror, 0
+        warning bytes; M2.c alone builds clean that way, measured) on
+        every probe.
+  g. PREDICTIONS (before any code)
+     P1 O1: 0 differences.  P2 O2: 0 differences on accepted probes;
+     every refusal probe refused with its named code.  P3 O3: 0
+     differences.  P4 kct_cc.c: 2251 lines of M2.c + 1000 to 1600 new.
+     P5 STACK RUN 5 (files as written, nothing blanked, the forward
+     headers joined in front as before), glibc under the Architect's
+     rule - the cutter: about 300 real files (run 4: 248), range 260 to
+     400, low confidence: once # lines pass, the next stops are
+     function-like macros (stage 2) and m2's subset; the Architect: not
+     given yet.
+
+ADDENDUM 3 (2026-11-20 01:48 UTC: the Architect - the compiler is the only filter;
+written before any code)
+  a. HIS WORDS (chat): "lol it's November today we built it yesterday";
+     "DO NOT TRUDT SYSTEM TO FILTER! Whole point is compiler builds what
+     it builds it doesnt what it doesn't let me give you yesterdays" (with
+     2026_11_19_hypervision_funnel_rulings.zip, sha256 b3b0e145b32f1ca6
+     a539998079403f724445646a6ce2931b34a789cc8fad2e7e == the 2026-11-19
+     upload; its funnel/FUNNEL_PILOT_PLAN.txt == ours, cmp exit 0);
+     "Trusting Trust ... amd systems banned !"
+  b. THE RULINGS THAT ALREADY SAID IT: funnel/FUNNEL_PILOT_PLAN.txt line
+     7, "The compiler is the filter."; A-38, "host tools are eyes, never
+     limbs" (log 2026-11-18 15:16 UTC).
+  c. CORRECTION, the cutter's own: the stack tools of runs 1-4 broke
+     A-38. The host tool chose which files the compiler saw (the include
+     resolver - a filter), blanked include and guard lines, joined our
+     files in front, renamed names with sed, and added a main (variant B)
+     - limbs. Their counts stand only as measurements of that method,
+     never as the compiler's verdict.
+  d. THE CHANGE - kct_cc takes the includes itself, in stage 1:
+     #include <name>: through kct/lib/KCT_HEADERS.txt (HEADER -> its
+       FORWARD file, read inline; its OURS files compiled after the main
+       file, once each, so their labels exist);
+     #include "name": the including file's own directory first, then
+       the table;
+     a name neither gives: the compiler refuses, naming it.
+     The main file: named on kct_cc's command line, read through
+     /proc/self/cmdline with open, read and close (the A-14 set; the
+     kernel's interface, no host tool), or standard input when none is
+     named. The table and its paths are read from the working directory
+     (the hypervision root), as every tool here runs.
+  e. THE HOST FROM NOW: eyes only. It runs kct_cc on EVERY .c and .h file
+     as written and records the exit code and the compiler's own report
+     line. No pre-selection, no blanking, no joining, no renaming, no
+     added main. COMPILED = kct_cc 0 and m0 0; LINKED = hex2 0 (only a
+     file with a main can link). The generation of a file is reported by
+     the compiler (how deep the chain of tree files it opened went); the
+     Architect's rule applies at admission, read from that report.
+  f. Not in stage 1, recorded: the one-way rename (memset -> kct_memset)
+     changes nothing about COMPILED (m2 calls a name it has not seen as
+     fn_<name>); for LINKED it will ride in our forward headers as
+     #define lines - a library change, talked over first.
+  g. The stack prediction (P5) is re-guessed and logged before stack run
+     5, against this method.

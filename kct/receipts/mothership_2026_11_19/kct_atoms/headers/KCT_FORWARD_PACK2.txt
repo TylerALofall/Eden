@@ -1,0 +1,11 @@
+# KCT ATOM VAULT | Forward Header Pack 2 (8 standard headers + 7 new backing atoms)
+# 7-bit clean. Every header + backing atom verified through m2->m0->hex2-gen2 and gcc -Werror.
+# Format: HEADER <name> | FORWARD <hdr> | OURS <backing .c files>
+HEADER stdio.h   | FORWARD kct_atoms/headers/kct_stdio.h   | OURS kct_atoms/kct_bgetc.c kct_atoms/kct_bpeek.c kct_atoms/kct_bputc.c
+HEADER stdlib.h  | FORWARD kct_atoms/headers/kct_stdlib.h  | OURS kct_atoms/kct_parse_u64.c kct_atoms/kct_abs.c
+HEADER stdbit.h  | FORWARD kct_atoms/headers/kct_stdbit.h  | OURS kct_atoms/kct_popcount_u64.c kct_atoms/kct_clz_u64.c
+HEADER errno.h   | FORWARD kct_atoms/headers/kct_errno.h   | OURS kct_atoms/kct_errno_is_err.c
+HEADER stdint.h  | FORWARD kct_atoms/headers/kct_stdint.h  | OURS kct_atoms/kct_u32_mask.c
+HEADER stddef.h  | FORWARD kct_atoms/headers/kct_stddef.h  | OURS kct_atoms/kct_ptrdiff.c
+HEADER stdbool.h | FORWARD kct_atoms/headers/kct_stdbool.h | OURS kct_atoms/kct_bool.c
+HEADER limits.h  | FORWARD kct_atoms/headers/kct_limits.h  | OURS kct_atoms/kct_u64_max.c

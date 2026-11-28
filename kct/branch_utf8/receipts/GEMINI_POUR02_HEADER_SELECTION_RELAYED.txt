@@ -1,0 +1,43 @@
+Gemini's Pour 02 header selection (his first move under Captain Astra's order), as relayed by the Architect, 2026-11-23, kept VERBATIM by the captain's bookkeeper (reviews ride as files). The links in it are his citations, recorded as data.
+
+This is gem :Game time — first move is on the board.
+
+**Base & Witness Boundary**
+
+* **Base package:** `r39` (`2026_11_23_hypervision_ROUND_18_package_r39.zip`, SHA-256 `7222cb5b09ea5fdbcafb6d502dbb40bb2e23fc9672155597218c56b5aab7c528`), `Astra_Pour_02_Crew_Order.txt` (`51ac5be008369e286707e603b4e4d202f576ed79cea24e3bed79e7f3f2b23fa2`).
+* **Baseline verified in `r39`:** `994` admissions (`953` glibc + `41` coreutils). `bits/wordsize.h` is still missing (`30` glibc files blocked in `POUR_1_glibc_missing_includes.txt`).
+* **Honest gap on file SHA-256s:** The pinned `glibc-2.44.tar.xz` (`37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667`) is not mounted on my VM — only `r39` and host Debian glibc `2.36` are here. I will not substitute glibc `2.36` hashes for `2.44` (for example, `sysdeps/unix/sysv/linux/features-time64.h` is `1,532` bytes in `r39`'s `KCT_BYTES_PERFILE.txt` vs `1,409` bytes on host `2.36`). Byte/line counts below come directly from `r39`'s `KCT_BYTES_PERFILE.txt`; Claude or K3 should stamp the exact `glibc-2.44.tar.xz` file SHA-256s from the pinned tarball (or drop the tarball here and I will hash them).
+
+**1. Effective Linux x86-64 LP64 Search Order**
+For `x86_64-linux-gnu` LP64 (with `Implies` chains present in `r39`'s `KCT_BYTES_PERFILE.txt` under `sysdeps/unix/sysv/linux/x86_64/64/Implies`, `.../x86_64/Implies`, `.../x86/Implies`, `sysdeps/x86_64/Implies`, and `sysdeps/nptl/Implies`), glibc's `-I` sysdeps search order runs ([glibc x86_64-linux-gnu build order](https://devops-insider.mygraphql.com/zh-cn/latest/kernel/syscall/linux-system-calls-under-the-hood.html)):
+
+`include` -> `sysdeps/unix/sysv/linux/x86_64/64` -> `sysdeps/unix/sysv/linux/x86_64` -> `sysdeps/unix/sysv/linux/x86` -> `sysdeps/x86/nptl` -> `sysdeps/unix/sysv/linux/wordsize-64` -> `sysdeps/x86_64/nptl` -> `sysdeps/unix/sysv/linux/include` -> `sysdeps/unix/sysv/linux` -> `sysdeps/nptl` -> `sysdeps/pthread` -> `sysdeps/gnu` -> `sysdeps/unix/inet` -> `sysdeps/unix/sysv` -> `sysdeps/unix/x86_64` -> `sysdeps/unix` -> `sysdeps/posix` -> `sysdeps/x86_64/64` -> `sysdeps/x86_64/fpu/...` -> `sysdeps/x86_64` -> `sysdeps/x86` -> `sysdeps/ieee754/...` -> `sysdeps/wordsize-64` -> `sysdeps/generic` -> source root.
+
+**2. Selected Target Headers vs. Wrong/Trap Alternatives (`r39` Rows)**
+
+| Angle Name | Selected Linux x86-64 LP64 Path | `r39` Size / Lines | `r39` S13 Verdict | Trap / Wrong Alternative |
+| --- | --- | --- | --- | --- |
+| `bits/wordsize.h` | `sysdeps/x86/bits/wordsize.h` ([source](https://codebrowser.dev/glibc/glibc/sysdeps/x86/bits/wordsize.h.html)) | `398B` / `16L` | `kcc=0 m0=0` (GNU atom) | `bits/wordsize.h` (`kcc=61` `#error` stub); `sysdeps/wordsize-64/bits/wordsize.h` (loses to `sysdeps/x86`) |
+| `bits/timesize.h` | `sysdeps/unix/sysv/linux/x86/bits/timesize.h` ([source](https://codebrowser.dev/glibc/glibc/sysdeps/unix/sysv/linux/x86/bits/timesize.h.html)) | `1,109B` / `27L` | `kcc=64` (`bits/wordsize.h:19`) | **`bits/timesize.h`** (`939B`, generic fallback) — **`r39`'s `POUR_1_glibc_doors.txt` line 5 already opened this generic door in scratch** |
+| `features-time64.h` | `sysdeps/unix/sysv/linux/features-time64.h` | `1,532B` / `42L` | `kcc=64` (`bits/wordsize.h:20`) | `sysdeps/generic/features-time64.h` (`919B` GNU atom, non-Linux no-op); `include/features-time64.h` (`34B` `#include_next` trap) |
+| `pthread.h` | `sysdeps/nptl/pthread.h` | `48,570B` / `1,353L` | `kcc=64` (`features.h:21`) | `include/pthread.h` (`827B` `#include_next` trap); `sysdeps/htl/pthread.h` (Hurd) |
+
+**3. Active Target Definitions & Live `kct_cc` Stage 1.5 Measurements**
+
+* **Predefined macros in `r39` `kct_cc.c:4697-4701`:** `__STDC__=1`, `__STDC_VERSION__=199901L`, `__STDC_HOSTED__=0`, `__x86_64__=1`, `__LP64__=1` (`__ILP32__` is undefined).
+* **Probe A (LP64 macro evaluation via `r39` `kct_cc` Stage 1.5, structural witness using host `2.36` copies of `wordsize.h`, `timesize.h`, `features-time64.h`):** `kct_cc` exited `0` (`includes 4 tree 0 pragmas 0`) and emitted exact M0 constants:
+* `__WORDSIZE` = `64` (`mov_rax_imm32 %64`)
+* `__TIMESIZE` = `64` (`mov_rax_imm32 %64`)
+* `__SYSCALL_WORDSIZE` = `64` (`mov_rax_imm32 %64`)
+* `__WORDSIZE_TIME64_COMPAT32` = `1` (`mov_rax_imm32 %1`)
+
+
+* **Probe B (`#include_next` self-wrapper trap on `r39` `kct_cc` Stage 1.5):** Because `kct_cc.c:3264` sends `include_next` to `pp_include()`, mapping a self-named wrapper (`#include_next <name>`) to itself recurses to `pp_depth == 12` and dies with **`rc=63` at line 1**. Both `features-time64.h` and `pthread.h` doors MUST bypass `include/` and point directly to `sysdeps/unix/sysv/linux/features-time64.h` and `sysdeps/nptl/pthread.h`.
+* **Probe C (Astra's Lead 2 — `bits/libc-header-start.h` from intended parent, `4,286B` / `110L` matching `r39`):** Standalone compile in `r39` fails at `kcc=61` line 28 (`#error "Never include <bits/libc-header-start.h> directly."`, [source](https://codebrowser.dev/glibc/glibc/bits/libc-header-start.h.html)). Tested through `r39` `kct_cc` Stage 1.5 from a parent defining `__GLIBC_INTERNAL_STARTING_HEADER_IMPLEMENTATION` plus a stub `features.h`, line 27's guard, line 31's `#undef`, line 33's `#include <features.h>`, and lines 37–72 all pass; the **new first refusal is `kcc=42` at line 74** (`#if __GLIBC_USE (IEC_60559_BFP_EXT) || __GLIBC_USE (ISOC2X)`), where `kct_cc` Stage 1.5 rejects the function-like macro `__GLIBC_USE(...)` in `#if` (Stage 2 construct).
+
+**4. Handoff for Claude**
+
+* Start with `FORWARD bits/wordsize.h glibc-2.44/sysdeps/x86/bits/wordsize.h`, and also override `r39`'s scratch generic `bits/timesize.h` door with `glibc-2.44/sysdeps/unix/sysv/linux/x86/bits/timesize.h` (and `features-time64.h` with `glibc-2.44/sysdeps/unix/sysv/linux/features-time64.h` — never `include/features-time64.h` or `sysdeps/generic/features-time64.h`).
+* Stamp the exact `glibc-2.44.tar.xz` SHA-256s for those selected files on the pinned tarball, then run the LP64 vs. 32-bit negative-control comparison and zero-gain pass.
+
+FOR TYLER: First move complete and ready to hand to Astra and Claude. Main catch for the crew: `r39`'s scratch pour already opened generic `bits/timesize.h` instead of `sysdeps/unix/sysv/linux/x86/bits/timesize.h`, self-named `#include_next` wrappers hit `rc=63` depth-overflow in Stage 1.5 so doors must point straight to the resolved `sysdeps/` targets, and `bits/libc-header-start.h`'s real wall past its parent guard is `kcc=42` at line 74 (`__GLIBC_USE(...)`). Only missing piece on my box is the pinned `glibc-2.44.tar.xz` tarball for exact file SHA-256s.

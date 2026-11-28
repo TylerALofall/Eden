@@ -1,0 +1,112 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.1a | cc0 macro-table oracle test (A-24), M0 language
+# Every one of cc0's own 79 macros, used once with distinctive operands.
+# Built as (test equipment: grep takes cc0's own table lines, the ones with a # comment):
+#   grep -E '^DEFINE .*#' cc0.m0 | cat - tests/cc0_macro_test.m0 | m0 | hex2
+# Must equal GNU as on tests/cc0_macro_oracle.s, with 0 relocations.
+# Branches come first and target the far end, forcing GNU's near forms.
+:c_begin
+jmp_n @c_far
+je_n @c_far
+jne_n @c_far
+jb_n @c_far
+jae_n @c_far
+ja_n @c_far
+jbe_n @c_far
+js_n @c_far
+jns_n @c_far
+jle_n @c_far
+call_n @c_far
+ld_rax %6291456
+ld_rbx %6291464
+ld_rcx %6291472
+st_rax %6291480
+st_imm %6291488 %305419896
+inc_abs %6291496
+lea_rsi_rax_d32 %6295552
+ldb_rcx_d32 %6295552
+ldb_edx_rcx_d32 %6295553
+ldb_rsi_d32 %6295552
+ldb_edx_rdi_d32 %6295552
+ldb_rsi
+ldb_rdi
+stb_rbx_d32 %7344128
+stb_dl_rdi_d32 %7344128
+stb_dl_rdi
+mov_rbx_rax
+mov_rcx_rax
+mov_rsi_rax
+mov_rdx_rax
+mov_rdi_rax
+mov_rdi_rbx
+mov_rax_rdi
+add_rax_rbx
+sub_rax_rbx
+add_rax_rcx
+add_rsi_rax
+sub_rdx_rax
+add_rax_imm8 02
+sub_rax_imm8 30
+add_rcx_imm8 04
+add_rdi_imm8 0a
+add_edx_imm8 30
+imul_rax_10
+neg_rax
+div_rcx
+xor_eax_eax
+xor_edi_edi
+xor_edx_edx
+inc_rsi
+inc_rdi
+dec_rsi
+dec_rdi
+dec_rcx
+mov_eax_imm32 %305419896
+mov_ecx_imm32 %10
+mov_edx_imm32 %1048576
+mov_esi_imm32 $c_far
+mov_edi_imm32 %6291744
+mov_rax_imm32 %-2
+mov_al_imm8 0a
+test_rax_rax
+test_rdx_rdx
+test_al_al
+cmp_rax_rbx
+cmp_eax_edx
+cmp_al_imm8 2f
+cmp_dl_imm8 2a
+cmp_rax_imm8 12
+cmp_rax_imm32 %2147483647
+cmp_rbx_imm32 %16777216
+cmp_rdi_imm32 %6291744
+ret_n
+sys_call
+push_rax
+pop_rax
+push_rcx
+pop_rcx
+## added in piece 6.1b
+mov_rax_rbx
+ldb_ecx_rsi
+stb_al_rdi
+ld_rax_rbx8 %24129536
+st_rax_rbx8 %24131584
+shl_rdi_5
+shl_rax_3
+add_rdi_imm32 %24121344
+add_rax_imm32 %15616
+ld32_rsi
+ld32_rsi4
+push_rsi
+pop_rsi
+add_rsi_imm8 04
+## added in piece 6.1d
+inc_rcx
+shr_eax_4
+and_eax_15
+and_rax_imm8 f8
+imul_rax_rbx
+shr_rax_3
+sub_rax_rcx
+push_rbx
+pop_rbx
+:c_far

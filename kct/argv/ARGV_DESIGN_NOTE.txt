@@ -1,0 +1,57 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | ARGV DESIGN NOTE: how a program receives its arguments - measured facts, options, predictions (for review BEFORE anything is built) (the captain)
+Written 2026-11-22 by Claude (the captain). Nothing here is built. Every fact
+marked MEASURED came out of a probe in kct/argv/probes/, built by stage 1.3.
+
+A CORRECTION FIRST. Round 5's orders said "KCT's entry gives main nothing ...
+argv is the captain's to design (a compiler change)". That came from READING
+rt_start, not running it. Measured, the arguments were there all along:
+  F1 main(long argc) receives argc today (p_argc.c: no arguments -> 1, three ->
+     4). m2 reads a first parameter at [rbp+16]; rt_start pushes nothing before
+     "call_rel32 @fn_main", so that slot is the kernel's argc.
+  F2 the argv pointers follow it: with p = &argc, p[1] .. p[argc] are argv[0]
+     .. argv[argc-1] and p[argc+1] is the NULL (p_argv.c printed its own path,
+     "hello", "two words", "x", exit 0).
+  F3 the frame word main saves - the rbp at entry - is ZERO, with or without
+     arguments (p_rbp0.c returns 7 both ways). Every m2 function keeps the
+     push rbp / mov rbp,rsp discipline, so from ANY depth the chain of frames
+     ends at main's frame, and &argc = that frame + 16.
+
+WHY F1-F2 ARE NOT YET THE ANSWER
+  "&argc + 1" is m2's layout, not C: C gives no meaning to pointer arithmetic
+  past argc, and gcc passes argc in a register - the gcc witness cannot build
+  the same program, so nothing would witness it. And every tool would repeat
+  raw pointer reading with no room check.
+
+OPTIONS FOR THE TEAM
+  A  CONVENTION ONLY: each tool declares main(long argc) and reads &argc + 1.
+     No compiler change. No witness, no buffer rule, the same raw code in every
+     tool.
+  B  AN ATOM GIVEN &argc: kct_arg(long *argcp, long i, struct kct_obj *dst).
+     One audited copy with a room check - but under gcc &argc is a copy of the
+     register, so the witness still cannot run it.
+  C  A SEVENTH COMPILER-MADE LABEL, NOT A SYSTEM CALL (stage 1.4): sys_argp()
+     returns &argc - emitted from KCT's region like stage 1.3's door, walking
+     the frame chain (F3) to the frame whose saved word is zero, plus 16. The
+     witness shim gets its own sys_argp() from the stack pointer it saves at
+     _start. Then ONE C atom, the same source in both builds:
+       long kct_argc(void);
+       long kct_arg(long i, struct kct_obj *dst);
+     kct_arg checks i against argc and the argument's length against dst's
+     room BEFORE it writes (the buffer rule), and copies the bytes (the NUL
+     or not - the contract decides). THE CAPTAIN RECOMMENDS C.
+  D  another way - name it.
+
+QUESTIONS THE CONTRACT MUST SETTLE (whoever writes it, as Astra wrote 7-D)
+  - does kct_arg copy the terminating NUL; its codes outside the kernel's range
+    (6-B: -4103 and on); what it returns (the length).
+  - environment variables (envp follows argv's NULL) - in scope or not.
+  - under C, is sys_argp confined like sys_fstat (8-A)? It makes no kernel
+    call and only reads the program's own stack - the captain thinks no, the
+    team decides.
+
+PREDICTIONS (for option C; structure, not counts)
+  P1 root property kept; P2 fixed point; P3 every program that does not call
+     sys_argp is byte-identical to stage 1.3's output (as 1.3 was to 1.2's);
+  P4 kct_arg built by KCT and by gcc (shim) gives the same bytes for the same
+     command line; P5 echo written over kct_arg matches GNU 9.4's echo on a
+     corpus of command lines (its options -n, -e, -E are a scope question).

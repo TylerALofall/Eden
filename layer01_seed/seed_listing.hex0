@@ -1,0 +1,314 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 0+1 THE SEED / HEX0 | read-aloud listing (R8), one byte per line
+# Format: byte value, then: offset in hex | instruction (byte n of m) | effect.
+# This file is also valid seed input: the seed turns it into the same 298 bytes as seed.hex0.
+# Part 1: ELF header, offsets 0x00 to 0x3f (author data)
+7f    # 0x00 | ELF magic (1 of 4) | value 127, marks an ELF file
+45    # 0x01 | ELF magic (2 of 4) | letter E
+4c    # 0x02 | ELF magic (3 of 4) | letter L
+46    # 0x03 | ELF magic (4 of 4) | letter F
+02    # 0x04 | class | 2 means 64-bit
+01    # 0x05 | data order | 1 means little-endian
+01    # 0x06 | identity version | 1
+00    # 0x07 | OS ABI | 0 means System V
+00    # 0x08 | padding (1 of 8) | zero
+00    # 0x09 | padding (2 of 8) | zero
+00    # 0x0a | padding (3 of 8) | zero
+00    # 0x0b | padding (4 of 8) | zero
+00    # 0x0c | padding (5 of 8) | zero
+00    # 0x0d | padding (6 of 8) | zero
+00    # 0x0e | padding (7 of 8) | zero
+00    # 0x0f | padding (8 of 8) | zero
+02    # 0x10 | file type (1 of 2) | 2 means executable
+00    # 0x11 | file type (2 of 2) | zero
+3e    # 0x12 | machine (1 of 2) | 62 means x86-64
+00    # 0x13 | machine (2 of 2) | zero
+01    # 0x14 | version (1 of 4) | 1
+00    # 0x15 | version (2 of 4) | zero
+00    # 0x16 | version (3 of 4) | zero
+00    # 0x17 | version (4 of 4) | zero
+78    # 0x18 | entry address (1 of 8) | hex 78
+00    # 0x19 | entry address (2 of 8) | zero
+40    # 0x1a | entry address (3 of 8) | hex 40, so entry is 0x400078
+00    # 0x1b | entry address (4 of 8) | zero
+00    # 0x1c | entry address (5 of 8) | zero
+00    # 0x1d | entry address (6 of 8) | zero
+00    # 0x1e | entry address (7 of 8) | zero
+00    # 0x1f | entry address (8 of 8) | zero
+40    # 0x20 | program header offset (1 of 8) | 64
+00    # 0x21 | program header offset (2 of 8) | zero
+00    # 0x22 | program header offset (3 of 8) | zero
+00    # 0x23 | program header offset (4 of 8) | zero
+00    # 0x24 | program header offset (5 of 8) | zero
+00    # 0x25 | program header offset (6 of 8) | zero
+00    # 0x26 | program header offset (7 of 8) | zero
+00    # 0x27 | program header offset (8 of 8) | zero
+00    # 0x28 | section table offset (1 of 8) | zero, there is none
+00    # 0x29 | section table offset (2 of 8) | zero
+00    # 0x2a | section table offset (3 of 8) | zero
+00    # 0x2b | section table offset (4 of 8) | zero
+00    # 0x2c | section table offset (5 of 8) | zero
+00    # 0x2d | section table offset (6 of 8) | zero
+00    # 0x2e | section table offset (7 of 8) | zero
+00    # 0x2f | section table offset (8 of 8) | zero
+00    # 0x30 | flags (1 of 4) | zero
+00    # 0x31 | flags (2 of 4) | zero
+00    # 0x32 | flags (3 of 4) | zero
+00    # 0x33 | flags (4 of 4) | zero
+40    # 0x34 | ELF header size (1 of 2) | 64
+00    # 0x35 | ELF header size (2 of 2) | zero
+38    # 0x36 | program header size (1 of 2) | 56
+00    # 0x37 | program header size (2 of 2) | zero
+01    # 0x38 | program header count (1 of 2) | 1
+00    # 0x39 | program header count (2 of 2) | zero
+00    # 0x3a | section header size (1 of 2) | zero
+00    # 0x3b | section header size (2 of 2) | zero
+00    # 0x3c | section header count (1 of 2) | zero
+00    # 0x3d | section header count (2 of 2) | zero
+00    # 0x3e | section name index (1 of 2) | zero
+00    # 0x3f | section name index (2 of 2) | zero
+# Part 2: program header, offsets 0x40 to 0x77 (author data)
+01    # 0x40 | segment type (1 of 4) | 1 means load into memory
+00    # 0x41 | segment type (2 of 4) | zero
+00    # 0x42 | segment type (3 of 4) | zero
+00    # 0x43 | segment type (4 of 4) | zero
+05    # 0x44 | permissions (1 of 4) | 5 means read and execute
+00    # 0x45 | permissions (2 of 4) | zero
+00    # 0x46 | permissions (3 of 4) | zero
+00    # 0x47 | permissions (4 of 4) | zero
+00    # 0x48 | file offset (1 of 8) | zero
+00    # 0x49 | file offset (2 of 8) | zero
+00    # 0x4a | file offset (3 of 8) | zero
+00    # 0x4b | file offset (4 of 8) | zero
+00    # 0x4c | file offset (5 of 8) | zero
+00    # 0x4d | file offset (6 of 8) | zero
+00    # 0x4e | file offset (7 of 8) | zero
+00    # 0x4f | file offset (8 of 8) | zero
+00    # 0x50 | load address (1 of 8) | zero
+00    # 0x51 | load address (2 of 8) | zero
+40    # 0x52 | load address (3 of 8) | hex 40, so address is 0x400000
+00    # 0x53 | load address (4 of 8) | zero
+00    # 0x54 | load address (5 of 8) | zero
+00    # 0x55 | load address (6 of 8) | zero
+00    # 0x56 | load address (7 of 8) | zero
+00    # 0x57 | load address (8 of 8) | zero
+00    # 0x58 | physical address (1 of 8) | zero
+00    # 0x59 | physical address (2 of 8) | zero
+40    # 0x5a | physical address (3 of 8) | hex 40, same as load address
+00    # 0x5b | physical address (4 of 8) | zero
+00    # 0x5c | physical address (5 of 8) | zero
+00    # 0x5d | physical address (6 of 8) | zero
+00    # 0x5e | physical address (7 of 8) | zero
+00    # 0x5f | physical address (8 of 8) | zero
+2a    # 0x60 | size in file (1 of 8) | hex 2a
+01    # 0x61 | size in file (2 of 8) | hex 01, so size is 0x12a, 298 bytes
+00    # 0x62 | size in file (3 of 8) | zero
+00    # 0x63 | size in file (4 of 8) | zero
+00    # 0x64 | size in file (5 of 8) | zero
+00    # 0x65 | size in file (6 of 8) | zero
+00    # 0x66 | size in file (7 of 8) | zero
+00    # 0x67 | size in file (8 of 8) | zero
+2a    # 0x68 | size in memory (1 of 8) | hex 2a
+01    # 0x69 | size in memory (2 of 8) | hex 01, so 298 bytes
+00    # 0x6a | size in memory (3 of 8) | zero
+00    # 0x6b | size in memory (4 of 8) | zero
+00    # 0x6c | size in memory (5 of 8) | zero
+00    # 0x6d | size in memory (6 of 8) | zero
+00    # 0x6e | size in memory (7 of 8) | zero
+00    # 0x6f | size in memory (8 of 8) | zero
+00    # 0x70 | alignment (1 of 8) | zero
+10    # 0x71 | alignment (2 of 8) | hex 10, so alignment is 4096
+00    # 0x72 | alignment (3 of 8) | zero
+00    # 0x73 | alignment (4 of 8) | zero
+00    # 0x74 | alignment (5 of 8) | zero
+00    # 0x75 | alignment (6 of 8) | zero
+00    # 0x76 | alignment (7 of 8) | zero
+00    # 0x77 | alignment (8 of 8) | zero
+# Part 3: start, offsets 0x78 to 0x81
+50    # 0x78 | push rax (1 of 1) | reserves an 8-byte scratch box on the stack
+31    # 0x79 | xor ebp,ebp (1 of 2) | sets ebp to zero: no high nibble waiting
+ed    # 0x7a | xor ebp,ebp (2 of 2) | operand byte: ebp with ebp
+31    # 0x7b | xor ebx,ebx (1 of 2) | sets ebx to zero: the high nibble value
+db    # 0x7c | xor ebx,ebx (2 of 2) | operand byte: ebx with ebx
+45    # 0x7d | xor r12d,r12d (1 of 3) | prefix for extended registers
+31    # 0x7e | xor r12d,r12d (2 of 3) | sets r12d to zero: not inside a comment
+e4    # 0x7f | xor r12d,r12d (3 of 3) | operand byte: r12d with r12d
+eb    # 0x80 | jmp short (1 of 2) | jump to read_char
+1e    # 0x81 | jmp short (2 of 2) | forward 30 bytes, to 0xa0
+# Part 4: second_nibble, offsets 0x82 to 0x9f, combine and write one byte
+c1    # 0x82 | shl ebx,4 (1 of 3) | shifts the high nibble up 4 bits
+e3    # 0x83 | shl ebx,4 (2 of 3) | operand byte: ebx
+04    # 0x84 | shl ebx,4 (3 of 3) | shift count 4
+09    # 0x85 | or ebx,ecx (1 of 2) | merges the low nibble in
+cb    # 0x86 | or ebx,ecx (2 of 2) | operand byte: ebx with ecx
+88    # 0x87 | mov [rsp],bl (1 of 3) | stores the finished byte in the scratch box
+1c    # 0x88 | mov [rsp],bl (2 of 3) | operand byte: bl into memory
+24    # 0x89 | mov [rsp],bl (3 of 3) | address byte: the stack pointer
+b8    # 0x8a | mov eax,1 (1 of 5) | system call 1, write
+01    # 0x8b | mov eax,1 (2 of 5) | value 1
+00    # 0x8c | mov eax,1 (3 of 5) | zero
+00    # 0x8d | mov eax,1 (4 of 5) | zero
+00    # 0x8e | mov eax,1 (5 of 5) | zero
+89    # 0x8f | mov edi,eax (1 of 2) | file 1, standard output
+c7    # 0x90 | mov edi,eax (2 of 2) | operand byte: edi from eax
+48    # 0x91 | mov rsi,rsp (1 of 3) | prefix for 64-bit
+89    # 0x92 | mov rsi,rsp (2 of 3) | buffer is the scratch box
+e6    # 0x93 | mov rsi,rsp (3 of 3) | operand byte: rsi from rsp
+89    # 0x94 | mov edx,eax (1 of 2) | length 1 byte
+c2    # 0x95 | mov edx,eax (2 of 2) | operand byte: edx from eax
+0f    # 0x96 | syscall (1 of 2) | writes one byte
+05    # 0x97 | syscall (2 of 2) | second byte of syscall
+48    # 0x98 | cmp rax,1 (1 of 4) | prefix for 64-bit
+83    # 0x99 | cmp rax,1 (2 of 4) | checks that exactly 1 byte was written
+f8    # 0x9a | cmp rax,1 (3 of 4) | operand byte: compare rax
+01    # 0x9b | cmp rax,1 (4 of 4) | value 1
+75    # 0x9c | jne short (1 of 2) | if not, go to err_write
+6b    # 0x9d | jne short (2 of 2) | forward 107 bytes, to 0x109
+31    # 0x9e | xor ebp,ebp (1 of 2) | no high nibble waiting any more
+ed    # 0x9f | xor ebp,ebp (2 of 2) | operand byte: ebp with ebp
+# Part 5: read_char, offsets 0xa0 to 0xc6, read one character
+31    # 0xa0 | xor eax,eax (1 of 2) | system call 0, read
+c0    # 0xa1 | xor eax,eax (2 of 2) | operand byte: eax with eax
+31    # 0xa2 | xor edi,edi (1 of 2) | file 0, standard input
+ff    # 0xa3 | xor edi,edi (2 of 2) | operand byte: edi with edi
+48    # 0xa4 | mov rsi,rsp (1 of 3) | prefix for 64-bit
+89    # 0xa5 | mov rsi,rsp (2 of 3) | buffer is the scratch box
+e6    # 0xa6 | mov rsi,rsp (3 of 3) | operand byte: rsi from rsp
+ba    # 0xa7 | mov edx,1 (1 of 5) | length 1 byte
+01    # 0xa8 | mov edx,1 (2 of 5) | value 1
+00    # 0xa9 | mov edx,1 (3 of 5) | zero
+00    # 0xaa | mov edx,1 (4 of 5) | zero
+00    # 0xab | mov edx,1 (5 of 5) | zero
+0f    # 0xac | syscall (1 of 2) | reads one byte
+05    # 0xad | syscall (2 of 2) | second byte of syscall
+48    # 0xae | test rax,rax (1 of 3) | prefix for 64-bit
+85    # 0xaf | test rax,rax (2 of 3) | checks what read returned
+c0    # 0xb0 | test rax,rax (3 of 3) | operand byte: rax with rax
+78    # 0xb1 | js short (1 of 2) | negative means read failed, go to err_read
+5d    # 0xb2 | js short (2 of 2) | forward 93 bytes, to 0x110
+74    # 0xb3 | jz short (1 of 2) | zero means end of input, go to at_eof
+4c    # 0xb4 | jz short (2 of 2) | forward 76 bytes, to 0x101
+0f    # 0xb5 | movzx eax,byte [rsp] (1 of 4) | loads the character just read
+b6    # 0xb6 | movzx eax,byte [rsp] (2 of 4) | second opcode byte
+04    # 0xb7 | movzx eax,byte [rsp] (3 of 4) | operand byte: into eax
+24    # 0xb8 | movzx eax,byte [rsp] (4 of 4) | address byte: the stack pointer
+45    # 0xb9 | test r12d,r12d (1 of 3) | prefix for extended registers
+85    # 0xba | test r12d,r12d (2 of 3) | are we inside a comment
+e4    # 0xbb | test r12d,r12d (3 of 3) | operand byte: r12d with r12d
+74    # 0xbc | jz short (1 of 2) | if not in a comment, go to not_comment
+09    # 0xbd | jz short (2 of 2) | forward 9 bytes, to 0xc7
+3c    # 0xbe | cmp al,10 (1 of 2) | is it the end of the line
+0a    # 0xbf | cmp al,10 (2 of 2) | value 10, line feed
+75    # 0xc0 | jne short (1 of 2) | if not, keep skipping, back to read_char
+de    # 0xc1 | jne short (2 of 2) | back 34 bytes, to 0xa0
+45    # 0xc2 | xor r12d,r12d (1 of 3) | prefix for extended registers
+31    # 0xc3 | xor r12d,r12d (2 of 3) | the comment is over
+e4    # 0xc4 | xor r12d,r12d (3 of 3) | operand byte: r12d with r12d
+eb    # 0xc5 | jmp short (1 of 2) | back to read_char
+d9    # 0xc6 | jmp short (2 of 2) | back 39 bytes, to 0xa0
+# Part 6: not_comment, offsets 0xc7 to 0xcf, start of a comment
+3c    # 0xc7 | cmp al,35 (1 of 2) | does a comment start here
+23    # 0xc8 | cmp al,35 (2 of 2) | value 35, the number sign
+75    # 0xc9 | jne short (1 of 2) | if not, go to not_hash
+05    # 0xca | jne short (2 of 2) | forward 5 bytes, to 0xd0
+41    # 0xcb | inc r12d (1 of 3) | prefix for extended registers
+ff    # 0xcc | inc r12d (2 of 3) | marks: inside a comment
+c4    # 0xcd | inc r12d (3 of 3) | operand byte: r12d
+eb    # 0xce | jmp short (1 of 2) | back to read_char
+d0    # 0xcf | jmp short (2 of 2) | back 48 bytes, to 0xa0
+# Part 7: not_hash, offsets 0xd0 to 0xdf, skip whitespace
+3c    # 0xd0 | cmp al,32 (1 of 2) | is it a space
+20    # 0xd1 | cmp al,32 (2 of 2) | value 32, space
+74    # 0xd2 | je short (1 of 2) | if so, skip it, back to read_char
+cc    # 0xd3 | je short (2 of 2) | back 52 bytes, to 0xa0
+3c    # 0xd4 | cmp al,9 (1 of 2) | is it a tab
+09    # 0xd5 | cmp al,9 (2 of 2) | value 9, tab
+74    # 0xd6 | je short (1 of 2) | if so, skip it, back to read_char
+c8    # 0xd7 | je short (2 of 2) | back 56 bytes, to 0xa0
+3c    # 0xd8 | cmp al,10 (1 of 2) | is it a line feed
+0a    # 0xd9 | cmp al,10 (2 of 2) | value 10, line feed
+74    # 0xda | je short (1 of 2) | if so, skip it, back to read_char
+c4    # 0xdb | je short (2 of 2) | back 60 bytes, to 0xa0
+3c    # 0xdc | cmp al,13 (1 of 2) | is it a carriage return
+0d    # 0xdd | cmp al,13 (2 of 2) | value 13, carriage return
+74    # 0xde | je short (1 of 2) | if so, skip it, back to read_char
+c0    # 0xdf | je short (2 of 2) | back 64 bytes, to 0xa0
+# Part 8: decode, offsets 0xe0 to 0xf6, turn the character into a value 0 to 15
+89    # 0xe0 | mov ecx,eax (1 of 2) | copies the character
+c1    # 0xe1 | mov ecx,eax (2 of 2) | operand byte: ecx from eax
+83    # 0xe2 | sub ecx,48 (1 of 3) | subtracts the code for the digit 0
+e9    # 0xe3 | sub ecx,48 (2 of 3) | operand byte: ecx
+30    # 0xe4 | sub ecx,48 (3 of 3) | value 48, the digit 0
+83    # 0xe5 | cmp ecx,9 (1 of 3) | was it a digit 0 to 9
+f9    # 0xe6 | cmp ecx,9 (2 of 3) | operand byte: ecx
+09    # 0xe7 | cmp ecx,9 (3 of 3) | value 9
+76    # 0xe8 | jbe short (1 of 2) | if so, go to have_nibble
+0d    # 0xe9 | jbe short (2 of 2) | forward 13 bytes, to 0xf7
+89    # 0xea | mov ecx,eax (1 of 2) | copies the character again
+c1    # 0xeb | mov ecx,eax (2 of 2) | operand byte: ecx from eax
+83    # 0xec | sub ecx,97 (1 of 3) | subtracts the code for the letter a
+e9    # 0xed | sub ecx,97 (2 of 3) | operand byte: ecx
+61    # 0xee | sub ecx,97 (3 of 3) | value 97, the letter a
+83    # 0xef | cmp ecx,5 (1 of 3) | was it a letter a to f
+f9    # 0xf0 | cmp ecx,5 (2 of 3) | operand byte: ecx
+05    # 0xf1 | cmp ecx,5 (3 of 3) | value 5
+77    # 0xf2 | ja short (1 of 2) | if not, go to err_char
+23    # 0xf3 | ja short (2 of 2) | forward 35 bytes, to 0x117
+83    # 0xf4 | add ecx,10 (1 of 3) | letters a to f are worth 10 to 15
+c1    # 0xf5 | add ecx,10 (2 of 3) | operand byte: ecx
+0a    # 0xf6 | add ecx,10 (3 of 3) | value 10
+# Part 9: have_nibble, offsets 0xf7 to 0x100
+85    # 0xf7 | test ebp,ebp (1 of 2) | is a high nibble already waiting
+ed    # 0xf8 | test ebp,ebp (2 of 2) | operand byte: ebp with ebp
+75    # 0xf9 | jnz short (1 of 2) | if so, go to second_nibble
+87    # 0xfa | jnz short (2 of 2) | back 121 bytes, to 0x82
+89    # 0xfb | mov ebx,ecx (1 of 2) | keeps this value as the high nibble
+cb    # 0xfc | mov ebx,ecx (2 of 2) | operand byte: ebx from ecx
+ff    # 0xfd | inc ebp (1 of 2) | marks: high nibble waiting
+c5    # 0xfe | inc ebp (2 of 2) | operand byte: ebp
+eb    # 0xff | jmp short (1 of 2) | back to read_char
+9f    # 0x100 | jmp short (2 of 2) | back 97 bytes, to 0xa0
+# Part 10: at_eof, offsets 0x101 to 0x108, end of input
+85    # 0x101 | test ebp,ebp (1 of 2) | is half a byte left over
+ed    # 0x102 | test ebp,ebp (2 of 2) | operand byte: ebp with ebp
+75    # 0x103 | jnz short (1 of 2) | if so, go to err_odd
+19    # 0x104 | jnz short (2 of 2) | forward 25 bytes, to 0x11e
+31    # 0x105 | xor edi,edi (1 of 2) | exit code 0, success
+ff    # 0x106 | xor edi,edi (2 of 2) | operand byte: edi with edi
+eb    # 0x107 | jmp short (1 of 2) | go to do_exit
+1a    # 0x108 | jmp short (2 of 2) | forward 26 bytes, to 0x123
+# Part 11: error exits, offsets 0x109 to 0x122
+bf    # 0x109 | mov edi,4 (1 of 5) | err_write: exit code 4, write failed
+04    # 0x10a | mov edi,4 (2 of 5) | value 4
+00    # 0x10b | mov edi,4 (3 of 5) | zero
+00    # 0x10c | mov edi,4 (4 of 5) | zero
+00    # 0x10d | mov edi,4 (5 of 5) | zero
+eb    # 0x10e | jmp short (1 of 2) | go to do_exit
+13    # 0x10f | jmp short (2 of 2) | forward 19 bytes, to 0x123
+bf    # 0x110 | mov edi,3 (1 of 5) | err_read: exit code 3, read failed
+03    # 0x111 | mov edi,3 (2 of 5) | value 3
+00    # 0x112 | mov edi,3 (3 of 5) | zero
+00    # 0x113 | mov edi,3 (4 of 5) | zero
+00    # 0x114 | mov edi,3 (5 of 5) | zero
+eb    # 0x115 | jmp short (1 of 2) | go to do_exit
+0c    # 0x116 | jmp short (2 of 2) | forward 12 bytes, to 0x123
+bf    # 0x117 | mov edi,1 (1 of 5) | err_char: exit code 1, bad character
+01    # 0x118 | mov edi,1 (2 of 5) | value 1
+00    # 0x119 | mov edi,1 (3 of 5) | zero
+00    # 0x11a | mov edi,1 (4 of 5) | zero
+00    # 0x11b | mov edi,1 (5 of 5) | zero
+eb    # 0x11c | jmp short (1 of 2) | go to do_exit
+05    # 0x11d | jmp short (2 of 2) | forward 5 bytes, to 0x123
+bf    # 0x11e | mov edi,2 (1 of 5) | err_odd: exit code 2, odd number of digits
+02    # 0x11f | mov edi,2 (2 of 5) | value 2
+00    # 0x120 | mov edi,2 (3 of 5) | zero
+00    # 0x121 | mov edi,2 (4 of 5) | zero
+00    # 0x122 | mov edi,2 (5 of 5) | zero, then falls into do_exit
+# Part 12: do_exit, offsets 0x123 to 0x129
+b8    # 0x123 | mov eax,60 (1 of 5) | system call 60, exit
+3c    # 0x124 | mov eax,60 (2 of 5) | value 60
+00    # 0x125 | mov eax,60 (3 of 5) | zero
+00    # 0x126 | mov eax,60 (4 of 5) | zero
+00    # 0x127 | mov eax,60 (5 of 5) | zero
+0f    # 0x128 | syscall (1 of 2) | ends the program with the exit code in edi
+05    # 0x129 | syscall (2 of 2) | second byte of syscall, last byte of the file
+# End: 298 bytes, offsets 0x00 to 0x129.

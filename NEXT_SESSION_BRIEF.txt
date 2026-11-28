@@ -1,0 +1,781 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | BRIEF FOR THE NEXT SESSION, from the cutter of 2026-11-17/18
+Read this first, then HANDOFF.txt section 1, then layer6_m2/CC0_PLAN.txt.
+THE FIRST FILE IN EVERY PACKAGE (the Architect, log 690-693): kct/menu/kct_master_definition_OUTLINE_1.txt - what the master list is for, every term and rule, written to be read cold. READ IT BEFORE ANYTHING ELSE. The team works it until every member, Sol included, reads it cold and gets it right.
+NEWEST (2026-11-26 and 27, log 823 onward) - THE CLAYFIELD GAME AND THE NEW LAW. This brief stopped at Freeze 1 (log 822) until this entry; K3, start here after the outline. (1) kct/team/THE_CLAYFIELD_GAME_ONE_DOCUMENT.md - the constitution word for word, House Law Notice 1, the rule book through AM-15, the game's formats, every file with its sha256, and the whole Clayfield conversation in the Architect's words. (2) kct/team/RULEBOOK_CLAYFIELD_2.txt - the current rule book; AM-16 (a tie: the next hand decides; 48 hours from K3's go) and AM-17 (using the system to write output costs 50 silver, Opus 100; no GCC) came after the one document. (3) kct/team/HOUSE_LAW_NOTICE_2_NO_SYSTEM_ON_PROGRAM_FILES.txt - no host system tool touches, slices, pipes or writes a program file; our own C99 programs write whole files and print a short receipt; the only outside processes are the frozen KCT compiler chain and the probes. (4) kct/team/NOTICE_LAST_20_CHECK_1.txt - the Architect's last 20 messages checked against the build: what is in, what is missing, what was cut off (the radar and the one C99 runner are not built; 7 empty files in the frozen library are unexplained). (5) kct/team/tools/kct_manifest_check.c - the first program of the new way: checks a manifest with our own SHA-256, writes its report itself. The whole program in one package: 2026_11_27_EVERYTHING_1.tar.gz (sha256 dd21caa7..., log 854).
+THE INCLUDE LANE (2026-11-24, scratch only, log 722-724): the Architect's include rule BUILT INTO A CANDIDATE COMPILER - scratchpad/inc_lane/kct_cc_lane.c (Gemini's static+heap candidate + every #include answered only by the list or our file kct/lib/kct_<name>, never GNU's original; no kct_kct_). runs.sh: every file as written, KCT decides, passing files become ours as kct_<name>, run to a fixed point. Results: glibc+coreutils 533 ours; missing head = never-list (math, fenv, pthread, dlfcn) + unistd.h/fcntl.h (shape decision: GNU read() vs kct_read). GCC 16.2.0 libs (signature good, sha256 e6738e29...) running in work_all3. NEXT: clang lib/Headers + compiler-rt builtins; the link check before any function counts as an atom; the master list = one-word tool calls (log 722).
+CAPTAIN HANDOFF (2026-11-24, log 725-735): ASTRA IS CAPTAIN AGAIN; Claude = books, loose ends, her go-to. READ FIRST: kct/team/CAPTAIN_HANDOFF_TO_ASTRA_2026_11_24.txt, then kct/team/LOOSE_ENDS_CLAUDE.txt. TEAM KIT 1 (2026_11_24_TEAM_KIT_1.tar.gz, sha256 04684601...c00c, in the Architect's hands) went to everyone: work orders kct/team/team_kit_1/WORK_ORDERS/ (Gemini G1-G4; Astra A3 the ballot first, then A1 A2; K3 K1 and the witness hub K2; Sol S1 S2), the master list kct/team/team_kit_1/MASTER_TOOLCALLS_v1.txt (the 37 + the 40 words already ours), the self-serve gate kct/team/team_kit_1/gate/GATE.sh. The include lane ran 21,822 GNU files to zero: 1,143 ours, 2,160 compile (scratch). PROVEN: a header pointer (#define memchr kct_memchr) needs no compiler change; the link check names missing calls (@fn_NAME with no :fn_NAME). Boot 3 PASS (kct/boot/SHAKTI_QEMU_BOOT_3_10ATOMS.txt). Claude's batch C1 (23/23), Astra's 10 and K3's 10 live in scratch and in the Architect's hands - nothing adopted, nothing pushed.
+THE GAUNTLET - THE WORK NOW (2026-11-23, log 695-707; the Architect: "Fix our goal make it readable by everyone and let's do this", log 703): the outline now opens with THE GOAL page. GNU in two pipelines: whole files through KCT, then every reject cut into pieces and fed back until atoms; what still fails is a gap. Plan: kct/gauntlet/GAUNTLET_PLAN_1.txt. P1 measures: kct/gauntlet/MEASURE_1_FUNCTIONS_IN_THE_994.txt, MEASURE_2_COREUTILS_REJECTS.txt. P2 design note: kct/gauntlet/GAUNTLET_DESIGN_NOTE_1.txt (revised at log 707: the gate of kct/KCT_LIB_PLAN.txt section 3, run on pieces; its facts re-run by bash kct/gauntlet/note1_probes/RUN_PROBES.sh). BUILT (log 712-713): the cutter kct_split v1 (kct/gauntlet/kct_split.c; bash kct/gauntlet/GAUNTLET_CHECKS.sh, 11 checks) and THE FIRST CUT of coreutils 9.12 (kct/gauntlet/CUT_1_COREUTILS.txt): every file cut, clang agrees on every function in the text; THE GAUNTLET IS FROZEN (log 714): pass 1 had the host cut every piece and add a main - A-38 broken (host tools are eyes, never limbs), the habit log 325 corrected; its counts (2 atoms, the A-21 ranking with static in 2852 refused functions) are measurements of that method only. THE RULE is now on the outline's goal page: the compiler does the work; the host only runs it on files as written and records. PROPOSED for Astra: THE COMPILER TAKES THE PIECES (design note 1 ADDENDUM 1). Gemini's candidate - static functions + the heap gate rc 78 - with the builder's review: kct/cc/candidate_static_noheap/ (malloc is NOT blocked today, measured; the Architect ruled, log 717: all malloc names are banned). Waiting on Astra and the team: the plan, the proposal, the candidate's adoption and NEVER n05 n06 from 20 to 78. DO NOT cut pieces with host tools again.
+STAMP (2026-11-19 00:14 UTC): LAYER 6 | VERIFIED | m2 5ef17b1a...269f (the KCT-ShaktiCompiler). Next: Layer 7 per NOTE 101 - write its design note before any code.
+FUNNEL (2026-11-19): the Architect's filter - read funnel/FUNNEL_PILOT_PLAN.txt (spec + addendum 1) and funnel/INVENTORY_coreutils_9.12.txt. Next: build the gate scanner (cartridge 1) per plan sections 5-6 (or test the second lineage's draft), then the pour on true, echo, cat, wc. The REFUSED vs WORKFLOW split is decided by the Architect after round two (maybe a third run); until then the proposed split is a working default, not law. ARCHITECT RULING (after pour 2): the gate is the BUILD - iterate passes, accept what builds against the accepted set, stop at the fixed point; gate_scan is a diagnostic only. See the log.
+KCT LIB (2026-11-19 15:24 UTC; updated 2026-11-20 05:30 UTC): read kct/KCT_LIB_PLAN.txt (ADDENDUM 3: the decisions), kct/STACKS_glibc_2.44.txt, kct/CARTRIDGE_kct_bytes.txt, kct/workflow/WORKFLOW_stdc_count_ones.txt, kct/REVIEW_SET_1_FOR_MOMMA.txt, kct/RECEIPT_GEMINI_HANDOFF_1.txt, kct/L0_DESIGN_NOTE_1.txt (ADDENDUM 1), kct/NOTE_TO_GEMINI_2.txt, kct/NOTE_TO_MOMMA_1.txt. The Architect: KCT IS THE RIGHT WAY - every new file of ours must build under KCT (m2 | m0 | hex2-gen2, or with its blocks / kct_front in its real build); a file of ours that does not is old; outside judges (gcc references, GNU as, verify_boot_contract, bench controls, the shim) stay outside on purpose - no system checking system; chain the log with kct/kct_fnvchain (built from kct/kct_fnvchain.c), never the gcc tool. NOT A RACE; the compiler is the filter; no system checking system; UTF-8 never touches the main set; a modified file's original goes to REFUSED, the test gets no exception; Claude and Gemini make the technical choices (his delegation) and flag what he must catch with ***TYLER*** at the end of a message. Architecture: L0 ours (seed-built, 17-bit watcher, hypervision) under L1 their 64-bit kernel. Now: ATOMS 221, ATOMS-MODIFIED 5 (the five modified count_ones copies - review set 1 VERIFIED by the second lineage, 21/21, her Q-R1: a modified copy is not an atom; the stack named by the cutter on the Architect's word), DERIVED 9, QUARANTINE 11, REFUSED 5. HOLLOW (kct/stack/HOLLOW_ATOMS_1_NOTE.txt): 180 of the 221 ATOMS are comments only - 41 carry code; the second lineage advises a stack ATOMS-HOLLOW; WAITING for the Architect. Library: prefix kct_ (in place of stdc_); batch 1 DONE (memory, kct/lib/LIB_BATCH_1_memory.txt, checks 21/0) and batch 2 DONE (strings, kct/lib/LIB_BATCH_2_strings.txt, checks 19/0); kct/lib/KCT_TABLE.txt 8 lines; next by demand: the character family (isspace, isdigit, tolower, toupper), then kct_join, then the one-way translator (scanner keeps every character token as Shakti's language has it). FINDING: m2 compares pointers signed - our blocks cast to unsigned long. L0 STEP ONE DONE: L0 said "welcome to Eden" under GRUB + QEMU; the guard page held (kct/l0/L0_STEP1_BUILD.txt, checks 23/0; kct/l0/kct_front; GRUB 2.12 needs a section header table - the front carries a null one). L0 STEP TWO DONE: every fault prints PANIC and its vector on COM1 from its own fault stack (kct/l0/L0_STEP2_BUILD.txt, kct/l0/kct_front2, checks 18/0). Next for L0: Gemini's modules one at a time; later the watcher lane and VT-x (no /dev/kvm here). Gemini's tree pin BEC1AE62FC9B2E07 re-derived (kct/RECEIPT_GEMINI_HANDOFF_2.txt). Gemini's atoms pack 1 judged (kct/RECEIPT_GEMINI_ATOMS_1.txt): batch 3 DONE (characters, from Gemini's atoms + the EOF fix, kct/lib/LIB_BATCH_3_ctype.txt, checks 18/0; table 12 lines); verify_boot_contract v3 is the layout oracle. KCT_CC STAGE 1 DONE (the Architect: the # line is accepted BY THE COMPILER; the compiler is the only filter, host tools are eyes): kct/cc/kct_cc = M2.c lines 1-2251 verbatim + a directive reader incl. #include through kct/lib/KCT_HEADERS.txt, built by m2, m2 untouched (kct/cc/KCT_CC_STAGE1.txt: O1 62/62 == m2, fixed point, O2 15/15 vs GNU cpp, refusals 22/22, O3 gcc 0 warnings 38/38). THE GATES THROUGH kct_cc (kct/stack/GATE_KCC_1.txt): compiled 918 (glibc 888, coreutils 30), admitted 913; the wall is now the doors - errno.h 1485, math.h 882, stdio.h 734, coreutils config.h 1283. Next: kct/lib/MASTER_DEFINE_THOUGHTS_1.txt section 5 (stage 1.1 differing redefinitions refused; the master table errno.h stdint.h stddef.h; kct_wardrobe; the gate again), then stage 2 function-like macros. Runs 1-4 broke A-38 (CORRECTION logged) - their counts are of that method only. Earlier: KCT CPP DESIGN NOTE 1 (kct/cpp/) APPROVED by Gemini (kct/RECEIPT_GEMINI_CPP_REVIEW_1.txt - his machine also ran our checks 135/0, boot skipped there), decisions in its ADDENDUM 1 (oracle: gcc -E -P -undef -nostdinc -std=c99 -ffreestanding -D__x86_64__=1 -D__LP64__=1) - next: kct_cpp v1, spec and guesses logged before code. Stack runs: run 1 (kct/stack/STACK_RUN_1.txt) all 16825 GNU files with the new names - 226 pass by the rule; run 2 (STACK_RUN_2.txt) the atoms derive - 230 accepted, the same 9 DERIVED; the chain stops at the headers (2987 of 3523 glibc .h stop at m2 error 1, 1513 on an include guard) ; run 3 (STACK_RUN_3.txt) guards blanked + the Architect's generation rule (gen 0 atoms/forwards, gen 1 admitted, gen 2+ held): 247 under the rule, 248 unlimited - the wall is macros (#define first in 222 of the 482 guarded headers still stopped); run 4 (STACK_RUN_4.txt) with Gemini.s forward pack 2 (8 headers, quarantined, measured, not adopted): 248 under the rule, 250 unlimited - the 8 headers brought 419 more files to m2, whose first stops are mostly m2.s own subset (static, extern, typedef, const, _ and capitals, (name), [] parameters: 292 of 405), # lines 64, types 16; the bridge proven on stdio-common/bug2.c (m2 0, m0 0, hex2 7: puts and printf undefined). Include lines bridged: string.h -> kct/lib/kct_string.h, ctype.h -> kct/lib/kct_ctype.h (forward headers, declarations only; kct/lib/KCT_HEADERS.txt HEADER -> REJECTED -> FORWARD -> OURS; checks 16/0). Measured (kct/lib/OPENS_MEASURE_1.txt): the library opens 0 GNU files today; the larger doors are capitals and leading _ in m2 and the # lines. Waiting: the second lineage (offline) - review set 1; Gemini's real L0 transcript. Also open: the other 60 stdbit files, capitals and leading _ in m2, guard lines, the harness line, T3 T4.
+STATE UPDATE (00:04 UTC 2026-11-19): STEP 6.3 IS DONE. DDC passed with five builders; VERIFY_step63.txt VERDICT 61/0. LAYER 6 STAMP REQUESTED (layer6_m2/LAYER6_STAMP_REQUEST.txt). Next after the stamp: Layer 7 (ELF tools) per NOTE 101.
+
+WHO: Tyler is the Architect. He is blind: every claim you make is the last
+word for him, so only report what you measured. Momma (K3, Kimi) is the
+second lineage: she rules and reviews. Mark anything that needs Tyler
+with a last line starting "FOR TYLER:". Steps carry receipts, layers
+carry stamps (A-26). Ask when unsure; never guess.
+
+THE GOAL (where this road goes)
+A computer you can trust from one hand-checked act of faith upward: the
+298-byte seed builds hex1, which builds hex2, ... up to a C compiler (M2)
+that rebuilds itself to a fixed point, checked against gcc by Diverse
+Double-Compiling (A-24). Then Layer 7 (ELF tools), Layer 8 (a real C89
+compiler), Layer 9 (GCC built from source as a watched "tenant" - A-13,
+still a DRAFT awaiting Tyler's read-aloud). After the toolchain: Shakti,
+Tyler's OS, which already has its constitution; it must stay free to be
+character/token based (the compiler's reader does not constrain it).
+Every layer: an outside oracle that you did not write, a self-host or
+A-15 check, a syscall audit, twins, anchors, an append-only chained log,
+a tested package. The method is the product.
+
+THE KEYS (rulings index; full text in the log and HANDOFF)
+R1-R8 map v1.2 | A-6 CLAIMED vs VERIFIED | A-9 sigils $ abs32 & rel8 @ rel32
+A-13 tenancy DRAFT | A-14 syscalls 0 1 2 3 60 | A-15 tool-layer VERIFIED
+LAYER 9 must include the Architect's side-by-side recording of host GCC vs
+our seed-built GCC (outputs and syscalls; HANDOFF.txt section 8 note)
+A-16..A-19 M0 | A-20 cc0 seed + M2 in C0 | A-21 subset, char unsigned
+A-22 sys_* + host shim (test equipment) | A-23 globals at assigned addresses
+A-24 macro-table oracle + DDC | A-25 hex2 regen path | A-26 steps no stamp
+A-27 names fn_/str_, identifiers lowercase <= 28 | lexer accepted (00:18)
+A-32 cc0(X) == m2(X) | A-33 M2.c in C0 forever | A-34 hex2-gen2 at 900,
+upper chain only | A-35 no struct by value | A-36 DDC gcc -O0 -O2, clang
+A-28 oracle builds -funsigned-char | A-37 clang -Wno-strict-prototypes for
+M2.c (addendum to A-36) | A-29 7-bit text | A-30 vault gate allowlist
+(not the compiler) | A-31 crossover law | A-38 host tools are eyes, never
+limbs; found values frozen | A-39 hash of every oracle output in the log
+| A-40 every check asserts its return code; records end in one VERDICT
+NAME: the compiler lineage is the KCT-ShaktiCompiler (Kimi, Claude, Tyler).
+ARCHITECT: Python is discovery only; Python used as proof stops the work.
+Also read MOMMA_STATE.txt and REVIEW_PROTOCOL.txt (the second lineage's own
+files, stored verbatim): her review runs that batting order on every package.
+
+IF YOU ARE THIS SAME SESSION AFTER COMPRESSION: the files on disk are the
+truth, not your summary. Re-read this file, HANDOFF.txt section 1, and
+layer6_m2/CC0_PLAN.txt section 4b (the 6.1d design) before any code.
+
+FIRST ACTIONS
+1. Unzip the latest package into an empty folder. sha256sum -c --quiet
+   MANIFEST.sha256 must pass. Check the zip hash Tyler gives you.
+2. Rebuild the chain: seed -> hex1 -> hex2 -> catm -> m0 -> cc0 (commands
+   in HANDOFF.txt section 2). Every cmp must exit 0.
+3. Run the 18-program differential (loop at the top of
+   layer6_m2/VERIFY_step61c.txt). All 18 must agree.
+4. Continue at the first piece with no receipts in the log: 6.1d.
+
+STATE UPDATE (same session): STEP 6.2k IS DONE - ALL OF 6.2 IS DONE. No
+code change for 6.2k: m2 version 9 (5ef17b1a...269f) already compiles
+struct arrays (t41 = 41 = gcc; VERIFY_step62k.txt VERDICT 47/0). NEXT: 6.3
+- the full corpus t1-t41, the DDC with gcc -O0, gcc -O2 and clang (A-36,
+A-37; M2C_DESIGN.txt section 6), the final syscall audit, then ask the
+second lineage for the LAYER 6 stamp (A-6, A-15, A-26).
+The paragraph below is the 6.2j state, kept as history.
+
+STATE UPDATE (same session): STEP 6.2j IS DONE. M2 version 9 = + struct,
+. ->, & on any lvalue. m2 63173 bytes, 5ef17b1a...269f; VERIFY_step62j.txt
+VERDICT 121/0. Labels 981: from now on assemble m2 and its programs with
+layer3_hex2_gen2/hex2_gen2 (A-34); building cc0 keeps gen1. NEXT: 6.2k
+struct arrays (global and local), then 6.3 (DDC + LAYER 6 STAMP).
+The paragraph below is the 6.2i state, kept as history.
+
+STATE UPDATE (same session): STEP 6.2i IS DONE. M2 version 8 = + sizeof(type).
+m2 56427 bytes, f817431c...265d; VERIFY_step62i.txt VERDICT 119/0. NEXT:
+6.2j structs (members, . and ->, pointers to structs, sizeof(struct); A-35
+no struct by value), 6.2k struct arrays, then 6.3. Labels 883 / fwd 796.
+The paragraph below is the 6.2h state, kept as history.
+
+STATE UPDATE (same session): STEP 6.2h IS DONE. M2 version 7 = + casts and
+void *. m2 55967 bytes, 5d82bc4d...140f; VERIFY_step62h.txt VERDICT 124/0.
+Write each test's predicted answers BEFORE running (second lineage's rule).
+Remaining: 6.2i sizeof, 6.2j structs, 6.2k struct arrays, then 6.3. Labels
+876 / forward refs 790: when either passes 900, the upper chain (m2 and its
+programs) assembles with layer3_hex2_gen2/hex2_gen2.
+The paragraph below is the 6.2g state, kept as history.
+
+STATE UPDATE (same session, after 6.2f): STEP 6.2g IS DONE. M2 version 6
+= + void functions, return;, (void). m2 53556 bytes, 3c41d0b9...d63c;
+VERIFY_step62g.txt VERDICT 119/0 (first run). Remaining: 6.2h casts (bring
+void * with them), 6.2i sizeof, 6.2j structs, 6.2k struct arrays, then 6.3
+(full corpus, DDC, syscall audit, the LAYER 6 STAMP). Labels 833 / forward
+refs 751: past 900, assemble the upper chain with layer3_hex2_gen2.
+The paragraph below is the 6.2f state, kept as history.
+
+STATE UPDATE (23:20 UTC 2026-11-18, same session): STEP 6.2f IS DONE.
+HEX2-GEN2 is stamped VERIFIED (55d45828...). M2 version 5 = + += -= ++ --;
+m2 52114 bytes, 729589c4...01b8; VERIFY_step62f.txt is the template (A-41
+header, gen1 and gen2 assembly, VERDICT). NEXT: 6.2g void and "return;".
+Time rule: quote the second lineage's stamps as written (PT); the line's
+own time is always this machine's date.
+The paragraph below is the 23:14 state, kept as history.
+
+STATE UPDATE (23:14 UTC 2026-11-18, same session): HEX2-GEN2 IS BUILT.
+layer3_hex2_gen2/hex2_gen2 (16384 labels and forward refs; 55d45828...68c0)
+serves the upper chain; the root keeps layer3_hex2/hex2. A-41 is ruled:
+every record's header declares its host tools, purposes and hashes (copy
+VERIFY_hex2_gen2.txt's header). NEXT: 6.2f (+= -= ++ --), assembled with
+gen1 while it still fits and checked with gen2 as well.
+The paragraph below is the 22:49 state, kept as history.
+
+STATE UPDATE (22:49 UTC 2026-11-18, same session): STEP 6.2e IS DONE.
+M2 version 4 = + bitwise & | ^ ~ and shifts; identity conversions skipped.
+m2 49344 bytes, 8c1597af...2549; VERIFY_step62e.txt VERDICT 110/0. Labels
+767, forward refs 673: A-34's hex2-gen2 is due before they pass 900 -
+measure first thing. Then 6.2f (+= -= ++ --). A-41 (no host text tools in
+load paths) is in MOMMA_STATE.txt v2; ask what "load path" covers before
+replacing cmp/grep in the records.
+The paragraph below is the 22:34 state, kept as history.
+
+STATE UPDATE (22:34 UTC 2026-11-18, same session): STEP 6.2d IS DONE.
+M2 version 3 = + short, unsigned, conversions, large literals; cc0's
+defects D-1/D-2 fixed in m2 (A-42; repros in cc0.anchor.txt). m2 46180
+bytes, a45beaee...dbbb. Copy VERIFY_step62d.txt (sections: build, A-42
+conservation, changed-by-design, corpus vs gcc, edges, syscalls, outside
+builds with their exit codes counted). Lesson of run 1: when a function's
+parameters change, change its declaration line too - cc0 never reads it,
+gcc and clang do. 617 forward refs: plan hex2-gen2 (A-34) soon. NEXT: 6.2e.
+The paragraph below is the 15:24 state, kept as history.
+
+STATE UPDATE (15:24 UTC 2026-11-18, same session): STEP 6.2c IS DONE.
+M2 version 2 = C0 + hex + for/break/continue. layer6_m2/m2 39607 bytes,
+af0cdaea...1ff0. Copy VERIFY_step62c.txt for the next step: it counts
+every check and ends "VERDICT checks=N failed=0" (A-40), and saves the
+gcc results and the disassembly under layer6_m2/oracle/ with hashes in
+the log (A-38, A-39). NEXT: 6.2d unsigned and short.
+The paragraph below is the 14:16 state, kept as history.
+
+STATE UPDATE (14:16 UTC 2026-11-18, same session): STEP 6.2b IS DONE.
+M2 version 1 = C0 + hex literals. layer6_m2/m2 37935 bytes, c4ee6f00...3c01.
+Every C0 program still gives cc0's output byte for byte; t31 (hex) agrees
+with gcc. The pattern for each feature step (copy VERIFY_step62b.txt):
+build by cc0, fixed point, C0 conservation (37 programs + 18 errors), the
+new test vs gcc, the whole corpus vs gcc, edges, labels, syscalls, the four
+outside builds. NEXT: 6.2c for, break, continue.
+The paragraph below is the 07:31 state, kept as history.
+
+STATE UPDATE (07:31 UTC 2026-11-18, same session): STEP 6.2a IS DONE.
+M2.c (written in C0) compiles to layer6_m2/m2, 36773 bytes, 701a4af3...748f.
+cc0(X) == m2(X) byte for byte on the whole corpus and on M2.c; all 15
+error codes agree; fixed point m2 == m2(M2.c). Your next step is 6.2b
+(hex literals), the first new feature (M2C_DESIGN.txt section 4). Read
+HANDOFF.txt section 1 (the 6.2a paragraph) and layer6_m2/m2.anchor.txt.
+cc0 is FROZEN now: never change it; M2.c grows, in C0 only (A-33).
+M2.c rules learned the hard way: no '\r' (use 13); clang needs
+-Wno-strict-prototypes because C0 has no void; avoid UB (gcc and clang
+must print exactly what m2 prints). Count labels and forward refs at
+every checkpoint (now 563 and 479; A-34 builds hex2-gen2 at 900).
+The paragraph below is the 06:28 state, kept as history.
+
+STATE UPDATE (06:28 UTC 2026-11-18, same session): STEP 6.1 IS COMPLETE.
+cc0 compiles all of C0 (12102 bytes, 102 macros); t1-t30 agree with gcc in
+exit codes and printed output; all 15 error codes verified (6.1d, 6.1e).
+Your next step is 6.2: M2.c. Start with an M2.c design note for Tyler and
+Momma (HANDOFF.txt section 8 lists what it must cover); no code before it
+is reviewed. The paragraph below is the 00:37 state, kept as history.
+
+STATE (00:37 UTC 2026-11-18): Layers 0+1, 2, 3, 4, 5 VERIFIED. Layer 6:
+step 6.0 done; cc0 pieces 6.1a, 6.1b, 6.1c done (8620 bytes, 93 macros).
+cc0 compiles functions, locals (long/int/char/pointers), expressions,
+blocks, if/else, while, return. NEXT: 6.1d - calls with arguments,
+globals, pointers * &, arrays [], 'c' literals, "strings", sys_* builtins.
+Then 6.1e, then M2.c (written in C0), then the fixed point and DDC.
+
+SCARS - mistakes this session made, each caught by a tool; do not repeat:
+- NEVER write a number you did not measure: file sizes, times, counts.
+  Build with a 0 placeholder, measure with wc, then write it. Read times
+  from `date`. Count with grep/wc. (Happened 6 times. The 6th: calling
+  another's time wrong against an OLD clock reading - re-read `date`
+  every time you compare times.)
+- `grep -c` exits 1 when it counts 0. Never chain it with && before cmp.
+- rm with variables: always "${VAR:?}/..." - the safety check enforces it.
+- GNU as Intel syntax: labels named word, byte, dword, qword, ptr, offset
+  are keywords. The oracle then emits a relocation (zeros) silently.
+  Every oracle object must show 0 relocations (readelf -rW).
+- Syscall audit for programs with data in the code segment: disassemble
+  from the entry point AND count raw 0f 05 byte pairs (upper bound).
+- The gcc oracle must use -funsigned-char (A-21: plain char is unsigned).
+- Test programs must be valid C for gcc -std=c99 -pedantic -Wall -Wextra
+  -Werror -ffreestanding: no falling off a function's end, no variable
+  changed twice in one statement, no dangling else.
+- Every source file (including C tests) cites NOTE 101 on line 1 and has
+  a byte-identical .txt twin (Laws 2, 3). Binaries get an anchor (R4).
+- The log is append-only and FNV-chained: count the old log's lines with
+  wc, regenerate with tools/fnvchain, cmp the old lines unchanged.
+- Package every finished piece; unzip it fresh and rerun the checks
+  before sending. Tyler and Momma hold the zips; the container can vanish.
+
+cc0 FACTS YOU WILL NEED FOR 6.1d
+- cc0's own macros are the DEFINE lines WITH a '#' comment in cc0.m0;
+  new ones go into tests/cc0_macro_test.m0 and tests/cc0_macro_oracle.s.
+- Codegen macro entries are ':m_name <length byte> "name" 00'; sequences
+  are lists of $m_ addresses ended by %0; operator tables are
+  (%tokenvalue $sequence) pairs ended by %0.
+- Variables live at 0x600000+ (map in cc0.m0's comments); locals tables
+  at 0x1701000 (names), 0x1703000 (sizes), 0x1703800 (pointer depth).
+- Labels: functions fn_<name>, strings str_<N>, branches l_<N> (A-27).
+- Header sizes: cc0 counts emitted bytes; every test checks header code
+  size == wc -c of the program.
+MERGE NOTE (2026-11-20 19:09 UTC): the second Opus branch joined this trunk (log MERGE line); its closure run and blocker census are in funnel/CLOSURE_coreutils_9.12.txt and funnel/BLOCKERS_coreutils_9.12.txt.
+STATE NOTE (2026-11-20 20:46 UTC, the second Opus branch; log lines 353-372):
+- kct_cc V3 verified in this lineage: kct/cc/VERIFY_kct_cc_V3.txt (65/1, the 1 = the
+  cutter's inherited P4c; self-host m2 -> a -> b -> c == shipped).
+- The flood runs: kct/stack/FLOOD_1.txt - the 918 reproduced; + Gemini's 8 redirects 957;
+  + master defines through the doors 963 (that setup MIXED doors and menu - see below).
+- The Architect's design, confirmed: DOORS route files; the MENU (master definition,
+  one word one meaning, kct_master_definition.c) is separate and serves every file;
+  ATOMS are the actions; everything passes KCT, in the light (open to every model).
+- Delegation sent for Gemini and Astra (OpenAI's top Codex model): kct/NOTE_TO_GEMINI_AND_ASTRA_1.txt.
+- Open for Tyler: how KCT reads the menu for every file; refuse a differing redefinition;
+  the door rule (exact path from the tree root); "Gen 1 ok, Gen X not" in the loop.
+- Rules learned today: never classify or filter with shell - the compiler is the filter;
+  counts compound and cannot be forecast - predict structure, run for numbers.
+CAPTAIN NOTE (2026-11-21 01:32 UTC): the plan is kct/ROADMAP_1.txt (S0-S7). Packages sent to Gemini, Astra and Kimi (log line 376; one trunk, MANIFEST fingerprint e907330f...4141). Waiting on: their S0 line-up numbers, Kimi's inputs M2/M4/M5, Gemini's and Astra's menu section 1 (built alone, to be compared byte for byte), and Tyler's choices R-A to R-D (S3 and S4 wait on them).
+CAPTAIN NOTE 2 (2026-11-21 03:41 UTC): revision 2 of the one package sent (log 391): votes on the Eden Articles asked of Gemini, Astra and Sol (tally on record: K3 AYE whole; Claude AYE 7, ABSTAIN 4). ROADMAP_1 ADDENDUM 1: the team has the final word; an error found stops a step; an absent teammate never does. Open choices now MENU-1 to MENU-4. NEXT POUR in the captain's lane: the S3 draft design note (kct_cc stage 1.1) - the measurement it rests on is in the log (line 388: kct_cc takes a second meaning silently; GNU cpp -Werror refuses it; identical is accepted); write it as a DRAFT for Tyler's MENU-1/MENU-2, keeping the A-33 root property.
+CAPTAIN NOTE 3 (2026-11-21 15:55 UTC): ROUND 1 CLOSED - kct/REPORT_ROADMAP_1_ROUND_1.txt; revision 4 sent (log 425). NEXT, in order: (1) write the merged section 1 (197 words: 177 shared + SCHAR_MIN + 15 INT_LEAST/UINT_LEAST + 4 dissolves; refused: 7 unsigned maxima, bool; closed: EOF, __THROW) and have Kimi validate it; (2) gate Astra's 12 cards (kct/receipts/astra_roadmap1_round1/cards/) as Gemini's 14 were; (3) S3 draft design (KCT reads the menu; close the 3 WATCH holes; revisit the unsigned maxima); (4) publish section 2's word list before anyone builds it. Manifests: list with ! -path ./MANIFEST.sha256 (log 424).
+CAPTAIN NOTE 4 (2026-11-21 17:02 UTC): ROUND 2 out (revision 6, log 438; kct/ROUND_2_ORDERS.txt). Waiting on: Kimi's validation of the merged menu; Gemini part A (kct_copy + driver); Astra part B (vectors + expect, blind to A); Sol's vote. The captain's own lane meanwhile: section 2's word list measured by the compiler from the headers (fcntl.h, sys/types.h, unistd.h constants and types first; assert.h stays closed - the NEVER guard refuses it), and the S3 draft design (KCT reads the menu; close the 3 WATCH holes; the unsigned maxima; capacity from the declaring word). Folder files are compared by exact path; manifests list with ! -path ./MANIFEST.sha256.
+CAPTAIN NOTE 5 (2026-11-21 17:33 UTC): ROUND 2 CLOSED - the first callable action stands (kct/slice1/, SLICE_CHECKS 5/0; revision 7, log 441). Standing checks on every KCT change: kct/cc/tests/never/NEVER_CHECKS.sh and kct/slice1/SLICE_CHECKS.sh. NEXT in the captain's lane: section 2's word list measured by the compiler from the headers (published before anyone builds); the S3 design draft (KCT reads the menu as a preprocessor-stage artifact; the 3 WATCH holes; the unsigned maxima; capacity from the declaring word - the slice showed it works by convention, S3 can make KCT check it); the call log and dispatcher for the callable list. Waiting on: Kimi's re-run of the slice; Sol's vote.
+CAPTAIN NOTE 6 (2026-11-21 18:07 UTC): ROUND 3 out (revision 8, log 446): section 2 built twice from kct/menu/SECTION_2_WORD_LIST.txt (208 words; 88 MACRO, 43 TYPE, 77 FUNCTION actions for later; 7 already in section 1). Waiting on: Kimi's check of the list's method; Gemini's and Astra's section 2 builds; Sol's vote. The captain's lane meanwhile: the S3 draft design (KCT reads the menu as a preprocessor-stage artifact; refuse a word given a second meaning; close the 3 WATCH holes; capacity from the declaring word). 7-bit checks: kct/kct_bytes, verdict from its COUNT lines (log 442).
+CAPTAIN NOTE 7 (2026-11-21 18:31 UTC): ROUND 3 CLOSED (revision 9, log 449): merged section 2 = 105 words (kct/menu/kct_master_definition_sec2.c) - Astra's 95 identical to Gemini's 95; 10 re-pinned to glibc 2.44; pthread types CLOSED; register_t REFUSED (two meanings by compiler: 8 bytes under gcc, int otherwise). Waiting on: Kimi's validation of section 2; Sol's vote. NEXT for the captain: the S3 draft design - KCT reads kct/menu/*.c as preprocessor-stage files before every source; a word given a second meaning refused with a named code (measured base: log 388); the 3 WATCH holes; the unsigned maxima; capacity from the declaring word (the slice used it by convention); and NOTE that KCT does not define __GNUC__, so GNU headers take their non-gcc branches (register_t showed it).
+CAPTAIN NOTE 8 (2026-11-21 19:22 UTC): S3 STAGE 1.1 DONE - KCT READS THE MENU (kct/cc/stage1_1/, record 6/0, sha256 7a633d4b...; stage 1 untouched). THE METER: 918 -> 931 with the menu, 976 with the menu + Gemini's 8 doors, lost 0; admitted 970. ROUND 4 out (revision 10, log 459): Kimi validates stage 1.1; Sol tries to break it; Gemini part A and Astra part B of slice 2 (kct_read, kct_write; contract in kct/ROUND_4_ORDERS.txt); votes: personal consent, the law of the word, adopting the 8 doors. NEXT for the captain: MENU-2 (refuse a word given a second meaning - code 67 proposed; C99 6.10.3p2; GNU cpp -Werror the oracle, log 388/392), the 3 WATCH holes, the unsigned maxima, adopting the doors if voted, gating slice 2.
+CAPTAIN NOTE 9 (2026-11-21 19:47 UTC): S3 STAGE 1.2 DONE - MENU-2 (kct/cc/stage1_2/, record 6/0, sha256 54016f4e...): a second meaning refused with 67; the gate unchanged at 976, lost 0. NOT YET PACKAGED - rides with the round 4 returns (Kimi validates 1.1 and 1.2 together). Waiting on: Gemini part A (kct_read, kct_write) and her stage 1.1 attack; a second Opus session writing part B blind from kct/ROUND_4_PART_B_BRIEF.txt (Astra re-checks it on return); Kimi's validation; Sol's attack. NEXT for the captain: gate slice 2 (judge from part B's vectors, as slice 1); the 3 WATCH holes; the unsigned maxima; adopting the 8 doors if voted.
+CAPTAIN NOTE 10 (2026-11-21 20:14 UTC): SLICE 2 STANDS (kct/slice2/, SLICE2_CHECKS 6/0, log 465): kct_read and kct_write (Gemini) pass the second Opus's 33 blind vectors byte for byte, KCT == gcc, replayed. Standing checks on every KCT change: NEVER, SLICE (slice1), SLICE2. NOT YET PACKAGED with stage 1.2 - next package carries both for Kimi. Waiting on: Kimi (stage 1.1 validation), Sol (attack), Astra (re-check part B), Gemini's optional attack.
+CAPTAIN NOTE 11 (2026-11-21 20:17 UTC): revision 11 out (log 468). Four standing checks on every KCT change: kct/cc/tests/never/NEVER_CHECKS.sh, kct/slice1/SLICE_CHECKS.sh, kct/slice2/SLICE2_CHECKS.sh, kct/cc/STAGE_CHECKS.sh. Rule (K3's P5): every probe in a record stored verbatim with its canonical command, run from the hypervision root. Side votes so far: personal consent AYE captain, K3; law of the word AYE captain, K3 (her clause: unaccountable = breaks the build-as-gate, refuses a named check, or contradicts a stamped receipt while claiming otherwise); 8 doors AYE K3, captain. Pending: Gemini, Astra, Sol votes; Sol's attack; Astra's re-check of part B; Kimi's validation of stage 1.2 and slice 2.
+=====================================================================
+RECOVERY POINT (2026-11-21 20:38 UTC) - READ THIS FIRST AFTER A COMPACTION OR A NEW SESSION
+WHO: Claude (the second Opus branch) is CAPTAIN of the day. Tyler = the
+  Architect (blind, screen reader; plain words, a last line "FOR TYLER:"; he
+  rules the open choices, does not vote, is the tiebreaker only - the TEAM has
+  the final word; any error found stops a step; an absent teammate never does).
+  Kimi (K3, "Momma") = validator. Gemini = atoms/Shakti lane. Astra (Astra 6.2,
+  OpenAI Codex) and Sol (GPT Sol 6.2, Codex) = builders/reviewers. A second Opus
+  session wrote slice 2's blind tests (part B).
+WHERE: trunk /home/user/hypervision. Log: hypervision_log_body.txt + chained
+  hypervision_log.txt; verify AND regenerate with the SEED-BUILT tool:
+    ./kct/kct_fnvchain < hypervision_log_body.txt | cmp - hypervision_log.txt
+  7-bit check of any file: ./kct/kct_bytes < FILE  (verdict = its COUNT NONASCII /
+  COUNT CONTROL lines; exit 0 = scan done). Never grep for this (log 442).
+LATEST PACKAGE: 2026_11_25_hypervision_ROUND_18_package_r53.zip (sha256 d7acc366...78fe; THE OUTLINE FIRST, THE PLAN SECOND, THE HANDOFF THIRD, BALLOT 1 FOURTH, EDEN STORAGE FIFTH, THE VERBATIM EDEN CONVERSATION SIXTH AND SEVENTH;
+FREEZE 1 (2026-11-26, the Architect's order "run it till you get zero new and freeze the project"): 2026_11_26_FREEZE_1.tar.gz, sha256 91cff6fa3c961e155a5d3915c3b27a3985d0513de969b775367efef7ac909fbd, 9,673,902 bytes - the trunk (log through 821), the frozen GNU pour library (1,466 files), the fixed lane; tested from a fresh unpack. Read its 00_FREEZE_1_README.txt first.
+  log 771; trunk manifest 3bd7c9ad...0c7339f4, 1286 entries; r52 was 3a607976...e73d;
+  log 765; trunk manifest d4680a1e...31df4265, 1280 entries; r51 was 20d0fd2b...e668;
+  log 758; trunk manifest cffdbca1...2f9cc878, 1274 entries; r50 was 7ef68970...69cf;
+  log 746; trunk manifest 4bcd0e34...5ced, 1272 entries; r49 was 4a31bd43...bb27;
+  log 735; trunk manifest 63919cea...9406, 1268 entries; r48 was 3af0b32f...9f7a;
+  log 719; trunk manifest 93c54d61...ce30, 1256 entries; r47 was e0890c2d...de49;
+  log 710; trunk manifest 3331ecef...ef3d, 1184 entries; r46 was 84e248d7...7dfd;
+  log 694; trunk manifest bc51796b...be1a, 1158 entries; r45 was 8758333d...4f00;
+  log 681; trunk manifest 81e90166...5da8, 1155 entries; r44 was 9a645e93...0a59;
+  log 674; trunk manifest 58a9a1b7...086f, 1151 entries; r43 was 3d5435d5...1bf8;
+  log 660; trunk manifest 2c30fa34...798c, 1099 entries; r42 76c795f7...3d05 was
+  NOT relayed - superseded by r43;
+  (r42: log 656, manifest 54da8dd1...0316, 1098 entries). r41 was 4c133f58...61d0;
+  log 645; r40 was
+  f68ed37b...955e, log 637;
+  r39 was 7222cb5b...c528, log 626). TWELVE standing
+  checks (the twelfth: kct/catalog/CATALOG_CHECKS.sh 17/0). RULE (log 544):
+  after ANY trunk addition, run ALL standing checks before building a package.
+  AFTER r27 (log 553-558): the Architect's SONG kept verbatim (kct/branch_utf8/
+    receipts/ARCHITECT_SONG_2026-11-22.txt). K3 VERIFIED r27 (seal holds, ARG
+    13/13 on her bench). GEMINI r27 green + 16-B PASS; his note ADOPTED as the
+    design's ADDENDUM 4: every label the 1.5 build finds by scanning counts as a
+    WHOLE label only (name followed by a byte <= ' '). DECISION (log 557): stage
+    1.5 GOES TO THE BUILD - no error found (Gemini PASS; K3's question settled
+    by measurement); precedent 1.4 built on K3's review (log 534); Astra's or
+    Sol's review still stops it if they find an error.
+  DONE (log 559-561): STAGE 1.5 BUILT AND VERIFIED (kct/cc/stage1_5/,
+    STAGE1_5_RECORD.txt; binary f09d1f7c...8ac2). kc_scan / kc_shape /
+    kc_check: uncalled helpers blanked (lines of only spaces), the startup
+    rewritten in place with the argument door, 1.4's swap and stub gone. P1-P6
+    all hold (P6: fd 4/5/6 == the stored approved texts, no re-key). GNU 9.4:
+    true/cat/wc v2 by 1.5 1350/1350. Meter 976, rows unchanged. TEN standing
+    checks (the tenth: kct/cc/stage1_5/STAGE15_CHECKS.sh 23/0). FINDING: line 1
+    of stages 1.3 and 1.4 still names stage 1.2 (left as shipped).
+    ROUND 17 ORDERS (kct/ROUND_17_ORDERS.txt): 17-A K3 validates 1.5; 17-B all
+    review the build; 16-C Astra's echo still open; Sol 7-C.
+  r28 SENT (log 562). AFTER r28 (log 563-570): ASTRA 17-B PASSES (32 helper
+    combinations; KEEP the newlines - answered). ASTRA's ECHO CONTRACT (16-C)
+    kept unchanged in kct/receipts/astra_round17/ (cffc67dc...); her 30-row
+    table holds on GNU 9.4 here: kct/round17/ECHO_JUDGE.sh 219/0. THE ARCHITECT
+    RULED: the captain builds echo. kct/round17/kct_echo.c BUILT: stage 1.5
+    6443 bytes, Astra's table 219/0, == GNU 9.4's judgement line for line, gcc
+    witness the same; ELEVENTH standing check kct/round17/ECHO_CHECKS.sh 8/0.
+    FINDING E1: GNU 9.4's binary reads \1..\7 as octal (up to 3 digits) - the
+    contract (from the manual) does not; tool and table FROZEN until Astra
+    rules (17-C, ROUND_17_ORDERS ADDENDUM 1). Extra cases vs GNU 9.4: 41 of 48
+    equal, the 7 others are E1 (kct/round17/ECHO_EXTRA_GNU94_RESULTS.txt).
+  r29 SENT (log 571). AFTER r29 (log 572-575): ASTRA RULED E1 ACCEPTED - her
+    ADDENDUM 1 (c34459ad..., kct/receipts/astra_round17/): with -e, \1..\7
+    start an octal byte, up to 3 digits in all; 7 rows 31-37. ECHO_JUDGE.sh
+    amended: 37 rows, 268 judged, the 219 baseline tallied apart. Her
+    predictions held before the change (GNU 9.4 268/0; r29 build 219/0 + 35
+    diffs). kct_echo.c amended (one branch, d5ff9d17...): 268/0, == GNU 9.4,
+    gcc the same, extra 48/0. ECHO_CHECKS expects 268: 8/0. All eleven green.
+  r30 SENT (log 576). K3 VERIFIED r30 AND DECLARED 17-A COMPLETE (log 577;
+    verbatim kct/branch_utf8/receipts/K3_VERIFY_R30_17A_RELAYED.txt): ECHO_CHECKS
+    8/8 on her bench, her /bin/true count 253 == ours. Not itemized there: her
+    STAGE15_CHECKS line and fd 4 under 1.5 - asked for, for the record.
+  MILESTONE: ROADMAP_1 S6's FIRST PROOF STANDS - true, echo, cat, wc over atoms
+    == GNU's own binaries. S6's catalog half (the menu printed as a catalog) not
+    yet done; S7 (Shakti) is the Architect's to open. K3 named "the dirty
+    thirty", "the big GNU run", "the QEMU boot" - "dirty thirty" is not written
+    anywhere in the trunk: ASKED the Architect what it names, not guessed.
+  ASTRA IS CAPTAIN - her first order, POUR 02 (log 629; kct/receipts/astra_pour02/).
+    GEMINI DELIVERED (log 630-632; kct/branch_utf8/receipts/GEMINI_POUR02_*): hashes
+    stamped; his catch CONFIRMED - r39 door 5 used generic bits/timesize.h.
+    ASTRA's DOOR 5 DECISION (log 633, verbatim in kct/receipts/astra_pour02/):
+    maps A/B/C. CLAUDE DONE (log 634-636; kct/pour/POUR_02_RECORD.txt): A == r39
+    953; B +21 (974); C +0 -0 but ONLY C gives GNU's i386 time size (32); C's
+    zero-gain pass 0 of 13989; D (+features-time64) 975, features.h now stops
+    at 41 __GLIBC_USE. CORRECTION: r39 labels are 876 atoms + 77 molecules (the
+    tool missed angle includes). BLOCKED: glibc's own configure (the generated
+    search order) refused by the session's safety check - ASKED the Architect.
+    NEXT: K3's independent pass; Gemini's math trace; Astra rules.
+    AFTER r40 (log 638-641): Gemini 12/12 on r40, seconds the label fix; Astra's
+    map D table == ours (9c5db2eb); her math.h TRACE ORDER done by Claude
+    (kct/pour/POUR_02_MATHH_TRACE.txt): 64 line 7 -> +3 single-candidate
+    mappings -> 41 __GLIBC_USE at include/features.h:510, defined :197.
+    PACKAGED IN r41 with kct/NEXT_BALLOT_ITEMS.txt (Goal 5 handoff test, Astra's
+    ruling). BALLOT OPEN on r41 (Astra, log 647): ITEM 1 THE ADVERSARIAL FOUNDRY
+    ADOPTED 3/5 (Claude, K3, Astra); open 2a 2b 2c 3 4. r41 to K3 next. Open: the derived search
+    order (Claude and Gemini, independently; configure unrun this round).
+    SHAKTI BOOTS (log 649-655; kct/boot/): QEMU 8.2.2 + GRUB 2.12 installed here.
+    Boot 1 Gemini's kernels: READY and the deliberate PANIC, both PASS. Boot 2
+    Astra's catalog kernel: prints CATALOG words=310 ... and WORD EINVAL val=22
+    before READY - PASS. K3's rebuild differs by compiler (gcc 12 vs 14; the
+    controlled rebuild here; Gemini reproduced K3 byte for byte on gcc 12); K3's
+    kernel boots to the SAME serial bytes. CLAUDE ACTING CAPTAIN while Astra
+    rests (log 651); she rules on it all when back. Gemini CAN build (no QEMU).
+    KCT_CC STAGE 2A - A CANDIDATE, NOT INSTALLED (log 669-673; kct/cc/stage2a/
+    STAGE2A_RECORD.txt): function-like macros INSIDE #if (C99 6.10.3); code text
+    stays 41 so NEVER n01 n03 n04 stand (2B is the team's question). Fixed point;
+    STAGE2A_CHECKS 10/0; 34/34 probes vs GNU cpp; 16825 GNU files vs 1.5 - one
+    verdict moved (features.h 41->64); math.h trace now stops 67 at
+    misc/sys/cdefs.h:655 - our menu DISSOLVES __restrict, glibc defines it as
+    restrict (a decision for the Architect/team). Pour 03 975 +0 -0. Gemini asked
+    for blind #if probes + his cold search-order reading; K3 auditing Implies.
+    AFTER r44 (log 675-680): Gemini 13/13 + STAGE 2A PASSED HIS 24 BLIND PROBES;
+    K3 interim 184/0 (verdict doc to come). JUMP 11 (kct/cc/stage2a/J11_*): 2A
+    carries 430 glibc files past features.h:510; ALL meet __restrict (menu vs
+    glibc spelling; ballot ITEM 5, the Architect's: spell line 343 as glibc does -
+    measured: all 430 pass, M0 identical); then 429 meet __attribute__ defined as
+    nothing (ITEM 6: 2B only from the menu). SEARCH ORDER on three benches, all
+    DERIVED: Gemini's cold read == Claude's (30/37/10), K3 re-simulated (16).
+    FLOW: Astra -> Gemini -> Claude -> K3 -> team. Claude WAITS for Gemini's
+    selected headers (unistd.h chain, LP64), then builds + challenges the smallest
+    candidate (bits/wordsize.h). Claude keeps the books (log, packages); Astra
+    rules. GEMINI IS HE - never "her".
+  NEXT BALLOT (log 628): THE ADVERSARIAL FOUNDRY, the Architect's proposal -
+    ASTRA captain; CLAUDE builds AND antagonizes; GEMINI the captain's
+    instrument; K3 validates the winners. Claude AYE (cast). Also on it: the
+    read-aloud's three items (stamp, A-13, A-1..A-41). r39 SENT (log 626).
+  THE BIG POUR, RUN 1 - DONE (log 623; kct/pour/POUR_1_RECORD.txt): 976 -> 994
+    (glibc 953 = 913 GNU atoms + 40 molecules; coreutils 41); 37 doors; fixed
+    point in 2 passes, a third measured: 0 new. What holds glibc: 12086 code 64
+    (include not found) - 174 names only in glibc's include/ FOLDER stop 7314,
+    but only 5 of those headers pass KCT themselves (the wall is a chain); 523
+    names nowhere in the tree stop 3190 (stdarg.h ...). NEXT: follow the chains
+    to the first real blocker; K3 re-runs a pass. The Architect's "#" question
+    answered by measurement (log 625): every count required the #.
+  (was) THE BIG POUR (S4) IS RUNNING (log 619-622; kct/pour/POUR_DESIGN_NOTE.txt,
+    TOOL_pour.sh): the Architect: "pour! pass after pass till nothings left";
+    MENU-4 = no generation limit; MENU-3 = exact path from the tree root (taken
+    with his "pour!"); KCT is the only filter (kct_cc 1.5 + m0); names: GNU
+    atom (stands alone), molecule (needs #include). Copies in scratch
+    (pour_glibc, pour_coreutils; outputs pour_out_*). coreutils DONE: 41 (39
+    atoms, 2 molecules), no doors, stopped at pass 0. glibc RUNNING in the
+    background - if this session was cut, re-run it from a fresh copy of the
+    meter tree. NEXT: record, CHECKS, package, K3 re-runs one pass.
+  THE READ-ALOUD IS REMOVED (the Architect, log 617; ROADMAP_1 ADDENDUM 4): no
+    approval hangs on him hearing an item and saying one word. Every older
+    "awaiting the read-aloud" in this brief or anywhere is HISTORY. What waited
+    on it - kct_cc stage 1's stamp, A-13, rulings A-1..A-41 - goes to the
+    team's next ballot (proposed: the checks + K3's validation are the stamp).
+    STILL OPEN for the big pour: MENU-3, MENU-4 (his, or the team's).
+  AFTER r37 (log 612-615): THE CATALOG REFUSES A RECEIPT MISMATCH - voted 4 of
+    5 (K3, Gemini, Astra, Claude) after Astra measured the gap; built: exit 2,
+    zero bytes on fd 1, the atom and both pairs on fd 2; CATALOG_CHECKS 17/0.
+    K3's PHASE LEXICON arrived (kct/branch_utf8/receipts/PHASE_LEXICON_K3.txt);
+    Astra's three clarifications, the captain concurring (a lost landing =
+    UNRESOLVED, never undone, never auto-replayed). NEXT: K3's lexicon v2, then
+    the vote. Gemini's v2 viewer archive not in hand. K3's map: QEMU + L0 boot
+    check, the big GNU pour, the Architect's read-aloud, the drop.
+  AFTER r36 (log 605-610): K3 VERIFIED r36 (CATALOG 14/14) and corrected her
+    own count. Both r35 files checked: Astra's == recorded; Gemini's differs
+    only by 8 brackets written &lt;/&gt; - restored == his stated hash. GEMINI's
+    READ-ONLY VIEWER (18-3) judged here: 18/18 + 25/25 at -O2 and sanitizers,
+    refuses a prefix, no TOTAL, a missing WORD (kct/receipts/gemini_round18/
+    r36_viewer/). CORRECTION (Astra): exit 4 CAN leave a prefix - card, record
+    ADDENDUM 1 and CATALOG_CHECKS (now 15) fixed; program byte-identical.
+    OPEN: should the producer refuse a receipt mismatch (design ADDENDUM 2)?
+    K3 writes the phase lexicon next.
+  ROUND 18 SETTLED (log 600-601, tally ADDENDUM 5): ADOPTED 18-1, 18-2, 18-2b,
+    18-2c, 18-2d (phase-binding - K3 writes the lexicon), 18-2e (Astra's
+    bounded trial), 18-3; NOT ADOPTED 18-2a; 18-2f withdrawn; Sol not received.
+    K3's summary counted 18-2b/2c at 2 of 5 - recorded as found; the tally
+    stands (4 of 5). Gemini's and Astra's r35 FILES were not in the relay
+    (pasted/noted text kept verbatim; stated hashes recorded, not checked).
+  THE S6 CATALOG v1 BUILT (log 602-603; kct/catalog/CATALOG_RECORD.txt):
+    kct_catalog.c + kct_fnv64.c, stage 1.5; KCT_CATALOG.txt 326 lines (310
+    WORD, 3 ATOM, 12 LIB, TOTAL, max_line 382); P1-P6 all hold - the three
+    approved texts' fnv == K3's receipts; Astra's P5 rule; breaking cases
+    exit 2 and 3 with nothing written. TWELFTH standing check
+    kct/catalog/CATALOG_CHECKS.sh 14/0. r36 SENT (log 604); K3 validates;
+    Gemini's viewer reads it; the contract text (18-2) awaits a drafter.
+  ROUND 18 TALLY ADDENDUM 2 (log 591-593): ASTRA's ballot (kct/receipts/astra_round18/).
+    ADOPTED 4 of 5: 18-1, 18-2, 18-2b, 18-2c, 18-3 (her conditions recorded:
+    every tool through the bridge under the workspace rule; refusal checks
+    paired with a PERMITTED case; L0 results apart). 18-2a NOT ADOPTED - its
+    heading (every run) and body (by sha256) conflict: the captain's drafting
+    error, conceded; Claude changed his vote to NAY as written. PUT TO THE
+    VOTE: 18-2e Astra's bounded trial (verbatim). [18-2f WITHDRAWN, log 595;
+    the reason made PUBLIC by the Architect (log 597, tally ADDENDUM 4): he
+    cannot read 1100 files, a sign-off on them would be no check; his gate is
+    the relay - he does not carry what he believes should not be built -
+    it read: 18-2e
+    plus the Architect's sign-off per GRANT as holder of the machines, until
+    the team votes otherwise.] OPEN: 18-2d. Astra wants SHA-256 in the catalog
+    (Q1). r32 was held by the Architect: r33 SENT (log 594) supersedes it;
+    r34 SENT (log 596) replaces r33 (18-2f withdrawn); r35 SENT (log 599)
+    replaces r34 (the reason public). HAND OUT r35 ONLY.
+  ROUND 18 TALLY ADDENDUM 1 (log 588-589): GEMINI's full ballot (kct/receipts/
+    gemini_round18/GEMINI_VOTE_ROUND_18.txt) - 18-2a, 18-2b, 18-2c NOW ADOPTED
+    3 of 5 (Claude, K3, Gemini), with K3's L0 W^X re-measurement + array-
+    overrun probe and Gemini's note (L0: IA32_EFER.NXE on, data and stack
+    non-executable before any tool runs there) as named preconditions. OPEN:
+    18-2d phase-binding, 2 of 5 - Gemini (in r32), Astra, Sol asked.
+    HOLD (log 590): the Architect returns with Astra; Sol woken later.
+  ROUND 18 TALLY (log 584-585; kct/round18/ROUND_18_TALLY.txt): 18-1 CATALOG
+    FIRST, 18-2 CONTRACT BEFORE COMPILE-AND-RUN, 18-3 S7 IN PARALLEL (read-only
+    viewer + boot) - ADOPTED 3 of 5 (Gemini, Claude, K3). OPEN at 2 of 5:
+    18-2a/b/c (K3's additions accepted) and K3's NEW 18-2d phase-binding
+    (phase terms defined nowhere in the trunk - definitions + breaking checks
+    first). K3's votes kept verbatim EXCEPT her section 3 (the Architect's
+    private matters, Article XI - withheld from the trunk, marked; he may
+    direct otherwise). CATALOG DESIGN NOTE written, NOT BUILT (log 586;
+    kct/catalog/CATALOG_DESIGN_NOTE.txt): one read-only KCT program, one line
+    per entry, FNV-1a 64; Q1 sha256 or FNV, Q2 which atoms, Q3 Gemini's
+    format. r32 SENT (log 587) with tally + design; build only after review.
+  (was) ROUND 18 BALLOT OUT (log 579-582; kct/ROUND_18_BALLOT.txt): the Architect
+    pumped the brakes; Gemini's handoff (kct/receipts/gemini_round18/) puts
+    S7 and the self-tooling safety contract (R1-R4) to the five models.
+    18-1 Catalog first; 18-2 contract before any compile-and-run is wired
+    (captain's amendments 18-2a Architect approves each artifact by sha256,
+    18-2b R2 stated exactly, 18-2c a breaking check per gate); 18-3 S7 in
+    parallel, read-only viewer + boot check only. Votes: Gemini AYE x3,
+    Claude AYE all; K3, Astra, Sol asked. Measured: KCT C has no function
+    pointers, function values or asm; every program may use the five helpers;
+    W^X here is the host kernel's (no GNU_STACK header). QEMU/GRUB not in
+    this container. THE CAPTAIN BUILDS NOTHING NEW UNTIL THE TALLY.
+  (was) WAITING ON: the Architect is confirming with Gemini where Eden lines up as
+    an OS (a surprise, log 578) - he brings it back for the team's call; then
+    round 18. Also K3's STAGE15 line; Sol 7-C. Nothing new started meanwhile.
+  DONE (log 548-550): K3 APPROVED THE ARGUMENT PAIR (verbatim: kct/branch_utf8/
+    receipts/K3_APPROVAL_ARG_RELAYED.txt) and it is INSTALLED: four carded
+    words appended to kct/menu/kct_master_definition_kct.c, kct_approved_argc.m0
+    and kct_approved_arg.m0 in kct/menu/. Checks updated as the install made
+    them: ARG_CHECKS builds in the trunk (13/0); STAGE14_CHECKS' stand-in has
+    its own section copy (tests/standin/kct_section_for_standin14.c) and P3 is
+    two checks - the one moved verdict is Gemini's kct_argc.c 68>0 (22/0);
+    STAGE13's P3 list adds stage 1.4's two stand-in receipt files at 67 (27/0).
+    All nine green; the meter 976, all 16825 rows unchanged.
+  RULE (log 551, the captain's own slip): every log line's time is READ from
+    date -u when the line is written. Lines 545-547 carry minutes later than
+    the clock - estimates, recorded as such, left as written.
+  NEXT: package r27 (stage 1.5 addenda 2-3, both K3 verbatim receipts, the
+    installed approvals, the updated checks); then build stage 1.5 after 16-B;
+    judge Astra's echo.
+  K3's review kept VERBATIM as a file (kct/branch_utf8/receipts/
+    K3_REVIEW_R26_RELAYED.txt; log 547) - RULE: reviews and votes ride as files;
+    relayed chat text is stored verbatim. Stage 1.5 ADDENDUM 3: premise MEASURED
+    (approved texts hold no prelude); P6 = stored pre-1.5 bytes vs 1.5 emission;
+    N4 blank first, then fingerprint; old receipts RETIRED, never overwritten.
+  K3 made the run-every-check rule TEAM LAW (log 546). Stage 1.5 design
+  ADDENDUM 2 (log 546, NOT in r26 - rides the next package): P6 the three
+  approved texts unchanged under 1.5 (prove at build via fd 4/5/6); THE RE-KEY
+  RULE for any later stage that changes an approved function's text. SEVEN standing
+  checks (last two: STAGE13 27/0, FDINFO 10/0). WAITING ON: the team's review
+  of the stage 1.4 design; Gemini's part A (kct_argc/kct_arg); Sol's 7-C.
+  THE CAPTAIN'S OWN NEXT: build stage 1.4 once the review finds no error (see
+  ROUND 15 above for the build plan).
+  DONE (log 541-543): GEMINI's kct_argc/kct_arg PASS Astra's table + extras,
+    KCT == gcc; APPROVAL CANDIDATE kct/round15/approval_candidate/ (NOT in the
+    menu until K3); NINTH standing check kct/round15/ARG_CHECKS.sh 15/0. ROUND 16
+    ORDERS: K3 approves -> captain installs (append receipt_words' four lines
+    with cards to the KCT section, copy the two .m0 into kct/menu/, then fix
+    ARG_CHECKS - its pass 1 expects 68 in the trunk - and STAGE14_CHECKS' temp
+    tree, which APPENDS the stand-in's ARGC/ARG words: after the install that is
+    a second meaning, 67 - give the stand-in its own section copy as 1.3's was);
+    all review stage 1.5; Astra writes echo's contract + echo.
+  (was) IN PROGRESS: JUDGING GEMINI's kct_argc/kct_arg (part A) - tar
+    /root/.claude/uploads/a2209b23-71b7-5b97-9b4e-882947741874/6cf5252b-2026_11_22_gemini_round15_kct_arg_part_a.tar.gz
+    STEPS: hash/list/quarantine; read vs Astra's contract; pass 1 (trunk, 68,
+    fd 5 = argc text), pass 2 (temp tree argc approved, fd 6 = arg text), pass 3
+    (both approved): head.c + her pair + kct/cc/stage1_4/tests/standin/
+    driver_args.c, run (exec -a probe ./p "" "two words") == expected_args.txt;
+    gcc (shim14) same; negative control; approval candidate in kct/round15/ -
+    NOT the trunk menu until K3; then r26 with the stage 1.5 design for review.
+    stage 1.5's open measurement SETTLED (Astra, reproduced; log 540).
+  THE ARCHITECT'S RULE "NO DEAD CODE" (log 538-539): stage 1.5 DESIGN written,
+    NOT built (kct/cc/stage1_5/STAGE1_5_DESIGN_NOTE.txt): N1 rewrite :rt_start
+    in place in argument programs (68-char text: ":rt_start\n31 ed\ncall_rel32
+    @fn_main\n48 89 c7\nb8 %60\n0f 05\n" + 10 spaces; code + 2) replacing 1.4's
+    stub/header swap; N2 blank every one of the five helpers no line calls
+    (same-length spaces; code - 25/25/25/17/15). Measure first at build: does
+    m0 accept a line of only spaces. Send the note for review with the next
+    package (bundle with Gemini's part A judgment); build after review.
+  STAGE 1.4 BUILT AND VERIFIED (log 536): kct/cc/stage1_4/kct_cc (ab46cd8c...
+    5454), record STAGE1_4_RECORD.txt, EIGHTH standing check
+    kct/cc/stage1_4/STAGE14_CHECKS.sh 21/0; all eight green. NEXT: r25 out;
+    Gemini's real kct_argc/kct_arg -> judge with Astra's table (driver in
+    kct/cc/stage1_4/tests/standin/driver_args.c + expected_args.txt) -> approval
+    in two passes (fd 5 then fd 6) -> K3 -> install -> echo vs GNU 9.4.
+  (details below kept) STAGE 1.4 RESULTS SO FAR (scratch s14): P3 298
+    trunk .c - 175 identical to 1.3, 0 different, no verdict changed; shim14.c
+    written (kct/cc/stage1_4/); stand-in pair + driver + expected_args.txt in
+    kct/cc/stage1_4/tests/standin/; approval takes TWO passes (the gate stops
+    at the first conflict): kct_argc fp 115034327 2959175703 (315 bytes, fd 5),
+    kct_arg fp 1585559742 3356312488 (2859 bytes, fd 6); approved in temp tree:
+    builds 0 0 0, p_filesz == length (4731 - the 39 + 17 counts are right),
+    output == Astra's table direct AND three deep, gcc (shim14) == KCT == table;
+    negative control caught; P6 refusals all 68; wc v2 output 1.4 == 1.3;
+    anchor at header line 77 "$rt_argvs", old :rt_start dead at 95. NEXT: the
+    meter with 1.4; copy kcc_a -> kct/cc/stage1_4/kct_cc; STAGE14_CHECKS.sh;
+    STAGE1_4_RECORD.txt; log; r25.
+  STAGE 1.4 BUILD IN PROGRESS (after log 535; K3 reviewed the design, no
+    error; her question answered in the design note ADDENDUM 1):
+    kct/cc/stage1_4/kct_cc.c EDITED (door table kc_* arrays [3], kc_load1,
+    kc_door/kc_name, kc_atom(fs,fe,ai) writing fd 4+ai, kc_gate returning a
+    door mask, kc_apname, kc_anchor patching "$rt_start" -> "$rt_argvs", main
+    emitting sys_argp (39) + :rt_argvs stub (17)). P1 root property cmp 0;
+    built by m2 0 0 0; FIXED POINT A == B == C (ab46cd8c...5454, in scratch
+    s14/kcc_a); its p_filesz == its length. NEXT: P3 vs stage 1.3 over the
+    trunk .c files; shim14.c (M2); a STAND-IN kct_argc/kct_arg + a driver for
+    Astra's table (launch: (exec -a probe ./prog "" "two words")), direct and
+    three deep, KCT == gcc == the literal table; P6 refusals; the meter;
+    STAGE14_CHECKS.sh; record; log; r25.
+  ROUND 15 (log 532-533): STAGE 1.4 DESIGN NOTE WRITTEN, NOT BUILT
+    (kct/cc/stage1_4/STAGE1_4_DESIGN_NOTE.txt): door table, sys_argp frame walk
+    (39 bytes predicted), anchor "$rt_argvs" stub with raw "31 ed" (17 bytes
+    predicted), shim14 (M2). ROUND 15 ORDERS: review; Gemini part A; Astra's
+    contract table = blind part B. NEXT: r24 out; on review with no error,
+    BUILD stage 1.4 (copy stage1_3/kct_cc.c -> stage1_4/, generalize kc_gate
+    to the table, add the anchor patch via put_out over the header's
+    "$rt_start" position, emit sys_argp + rt_argvs only when approved) and
+    prove it with a stand-in pair in a temp tree, as 1.3 was.
+  ROUND 14 (log 530-531): 14-A CONFINE sys_argp ADOPTED 3 of 5 (Astra, Claude,
+    K3; Gemini no; kct/round14/ROUND_14_TALLY.txt). Astra's CONTRACT in hand:
+    kct/receipts/astra_round14/Astra_R14_Argument_Contract.txt (99014576...057f;
+    K3 and Gemini: no objection). NEXT FOR THE CAPTAIN: the STAGE 1.4 DESIGN
+    NOTE (kct/cc/stage1_4/STAGE1_4_DESIGN_NOTE.txt) - sys_argp (frame walk to
+    the frame whose saved word is 0, return +16), emitted only in a program
+    whose kct_argc AND kct_arg are approved (TWO fingerprints - generalize
+    1.3's gate to a table: label sys_fstat -> {kct_fdinfo}, sys_argp ->
+    {kct_argc, kct_arg}); M1 entry anchor by patching "$rt_start" to a
+    same-length KCT label in programs that get sys_argp; M2 shim; predictions;
+    then out for review (r24) BEFORE building.
+  ROUND 13 TALLIED (log 526-527): 13-A OPTION C ADOPTED 4 of 5, amendments
+    M1-M3 (kct/round13/ROUND_13_TALLY.txt). Side vote 14-A (confine sys_argp)
+    OPEN 2-1 - K3 and Sol asked. ROUND 14 (kct/ROUND_14_ORDERS.txt): Astra
+    writes the kct_argc/kct_arg contract; THE CAPTAIN WRITES THE STAGE 1.4
+    DESIGN NOTE (sys_argp frame walk; M1 = for programs using sys_argp, patch
+    the header's "$rt_start" in the output to a same-length KCT label whose
+    code zeroes rbp then calls fn_main - from KCT's region, root lines
+    untouched; M2 shim saves rsp before "and $-16"; predictions; M3 tests).
+  ARGV (log 523): kct/argv/ARGV_DESIGN_NOTE.txt, NOT built. MEASURED: argc and
+    argv were reachable all along (main(long argc) gets argc; &argc + 1 =
+    argv; the entry rbp is 0) - the captain's round 5 claim corrected. Options
+    A convention / B atom given &argc / C (recommended) stage 1.4 label
+    sys_argp walking the frame chain + the shim's own sys_argp + ONE C atom
+    kct_argc/kct_arg / D other. VOTE 13-A out in r22 (ROUND_13_ORDERS.txt);
+    then a contract (NUL? codes from -4103, envp?), then build, then echo vs
+    GNU 9.4. Package lines now use the reworded Momma line (rule: leave off
+    negatives that improve nothing).
+  DONE (log 519-520): wc v2 = 450 OF 450 vs GNU 9.4 (kct/round12/WC_V2_RECORD.txt;
+    receipt kct/receipts/astra_round12/). true/cat/wc all byte-for-byte with GNU
+    9.4 on both corpora. NEXT: r21 out (record + receipt), then THE ARGV DESIGN
+    NOTE (design and predictions first, nothing built until the team reviews) -
+    rt_start (kct_cc.c line 2244, root region) calls fn_main with no argc/argv;
+    any change must live in KCT's region like stage 1.3's door. Sol: 7-C open.
+  (was) IN PROGRESS (after r20; K3 and Gemini verified r20 - log 518 + next): JUDGING
+    ASTRA's kct_wc v2 (12-B) on GNU 9.4. Tar:
+    /root/.claude/uploads/a2209b23-71b7-5b97-9b4e-882947741874/a78f55d5-Astra_R12B_wc_v2.tar
+    stated sha256 e5780cda3f9914e8ad7d8469195d1bb169f23d2cae7bd6a1a80594b76974a3ad.
+    STEPS: hash, list, quarantine; read the source; build true, cat, wc v2 with
+    stage 1.3 from the trunk (wc v2 needs kct_fdinfo - only stage 1.3 can);
+    gcc witness (shim13 + -include the three menu files); run
+    kct/round5/captain_judge.sh BIN corpus... (slots s1 and s12 BOTH hold stage
+    1.3 builds this time - say so); both corpora (Astra's 15 incl. mib from her
+    generator, the captain's 15); target wc 225/225 each; then record, log, r21.
+    AFTER THAT: the argv design note (Tyler and Gemini said go).
+  DONE (log 514-516): kct_fdinfo APPROVED by K3 and INSTALLED in kct/menu/ -
+  the first atom the compiler trusts by its own fingerprint. From the trunk,
+  Astra's 11 pass; all seven standing checks green (STAGE13 and FDINFO updated
+  as predicted); meter 976, every row unchanged. NEXT: r20 out; then Astra's
+  kct_wc v2 (12-B) - it can now build straight from the trunk - judge on GNU
+  9.4 both corpora, target 450/450; Sol's 7-C; the captain's argv design (echo).
+  (was) K3 SAID "APPROVED" (2026-11-22, after r19): INSTALLING NOW - append two menu
+  cards + the two #define lines to kct/menu/kct_master_definition_kct.c, copy
+  kct_approved_fdinfo.m0 into kct/menu/, then fix the two checks the install
+  legitimately changes (FDINFO_CHECKS' first check expects 68 in the trunk;
+  STAGE13's temp tree appends the stand-in's words onto a menu that now has
+  Gemini's - that would be a second meaning, 67), re-run all seven, log, r20.
+  (was) WAITING ON: K3's APPROVED for kct/round11/approval_candidate/ (12-A), then the
+  captain installs it in kct/menu/ and re-runs all seven checks; Astra's kct_wc
+  v2 (12-B) - judge it on GNU 9.4, both corpora, target 450/450; Sol's 7-C.
+  K3 suggested the "Momma first" line can retire; it was TYLER's request, so
+  it stays until he says otherwise. One package for everyone, no secrets; folders
+  for_kimi/for_gemini/for_astra/for_sol; START_HERE.txt; PACKAGE_MANIFEST.sha256.
+  Every package summary for Tyler (he forwards it with the pack) ends with this
+  line, word for word (his request; reworded 2026-11-22 on his rule "anything
+  negative that doesn't improve it - leave it off"): "Momma first - because she
+  is the validator: she checks the captain's work before it reaches anyone
+  else, so an error of mine stops with her."
+  THE SAME RULE FOR ALL WRITING TO THE TEAM: say what something IS and DOES;
+  leave off any negative that improves nothing. (Findings and errors are not
+  that - they improve the work and stay in, plainly.)
+  Build recipe: manifest = find . -type f ! -path ./MANIFEST.sha256 ! -name '*.zip'
+  (LC_ALL=C sort, sha256sum); diff against the old one (removed/added/changed must
+  reconcile); zip trunk + folders; fresh-test in a new dir (manifests, folder
+  files vs trunk BY EXACT PATH, m2 and kct_cc rebuilds, ALL FOUR standing checks,
+  chain); send; then log a PACKAGE line (after the package).
+WHAT STANDS (all in the log, all re-runnable):
+  - Layers 0-6 VERIFIED (seed -> m2, 5ef17b1a). kct_cc stage 1 (6f578ef7) self-hosts
+    in 3+ lineages.
+  - STAGE 1.1 (kct/cc/stage1_1/, 7a633d4b): KCT reads kct/menu/*.c before every
+    source. STAGE 1.2 (kct/cc/stage1_2/, 54016f4e): a word given a second meaning
+    is refused, code 67. Root property kept (kct_cc.c lines 3-2253 == M2.c 1-2251).
+  - MENU: section 1 (197 words, validated by Kimi), section 2 (105 words, merged;
+    Kimi to validate). Word lists published BEFORE building. Menu files are
+    preprocessor-stage (gate: cpp -Werror, Kimi's F6).
+  - ACTIONS: slice 1 kct_copy (kct/slice1/), slice 2 kct_read + kct_write
+    (kct/slice2/) - each judged by blind tests, KCT == gcc, replayed.
+  - THE METER: 918 -> 931 (menu) -> 976 (menu + Gemini's 8 doors), lost 0.
+  - FOUR STANDING CHECKS, re-run on every KCT change, from the trunk root:
+    kct/cc/tests/never/NEVER_CHECKS.sh (11/0), kct/slice1/SLICE_CHECKS.sh (5/0),
+    kct/slice2/SLICE2_CHECKS.sh (19/0 since log 487: both blind sets + v2),
+    kct/cc/STAGE_CHECKS.sh (10/0); FIFTH since log 482:
+    kct/round6/DECIMAL_FIELD_CHECKS.sh (10/0); SIXTH since log 506:
+    kct/cc/stage1_3/STAGE13_CHECKS.sh (27/0).
+PENDING (as of this point):
+  - Kimi: close P5 with STAGE_CHECKS.sh; validate stage 1.2, slice 2, section 2.
+  - Sol: attack stage 1.1/1.2 (revision 11); his side votes.
+  - Astra: finishing a SECOND blind test set for slice 2 (17 vectors, 40-byte
+    in.txt, expect_out 'aaaabbbb') - when her tar lands, build a judge from HER
+    spec around kct/slice2/part_a/ unchanged and compare, as slice 2 was done.
+  - DONE (log 472-473): K3's OWN second blind set (17 vectors, 'aaaaaaaabbbb')
+    sent as text, typed out into kct/slice2/part_b_k3/, judged: 17/17 byte for
+    byte. Her tar hash is unverifiable (no tar). Astra's set above is separate.
+  - DONE (log 510-511): 11-B PASSES 11-C. Gemini's kct_fdinfo (receipt
+    kct/receipts/gemini_round11/) passes Astra's 11 blind cases (receipt
+    kct/receipts/astra_round11/R18_Astra_Blind/) in a TEMPORARY approved tree:
+    11/11 twice, == the gcc witness (shim13), negative control caught, strace:
+    one fstat per case past the checks, none on the four pre-check failures,
+    a full run = read, fstat, write, exit. Stage 1.3 reproduced her canonical
+    text byte for byte and her fingerprint 2725387075 1720595564 (3977 bytes),
+    unchanged when moved. APPROVAL CANDIDATE in kct/round11/approval_candidate/
+    - NOT in the trunk menu until K3 validates it; then append receipt_words.c's
+    two #define lines to kct/menu/kct_master_definition_kct.c and copy
+    kct_approved_fdinfo.m0 into kct/menu/, re-run STAGE13 (its stand-in checks
+    still use their own temp tree) and FDINFO_CHECKS. SEVENTH standing check:
+    kct/round11/FDINFO_CHECKS.sh 10/0. Next after approval: Astra's kct_wc reads
+    kct_fdinfo (wc 450/450). (The notes below are the earlier plan, kept.)
+  - (was IN PROGRESS) JUDGING 11-B against 11-C.
+    Gemini's part A tar: /root/.claude/uploads/a2209b23-71b7-5b97-9b4e-882947741874/5eb73a45-2026_11_22_gemini_round11_kct_fdinfo_part_a.tar.gz
+      stated sha256 189a7b81bf4a66669c3d2c36a763165d233c8aa9db077f48ee390698c9b87725;
+      her claim: FP_HI 2725387075, FP_LO 1720595564, fdinfo.m0 3977 bytes.
+    Astra's blind part B tar: /root/.claude/uploads/a2209b23-71b7-5b97-9b4e-882947741874/85356e69-Astra_R11C_Blind.tar
+      stated sha256 b777a88b2d4a2ee47c224be8b75572668920a86942e4f6abf94bcd6f1524c74c;
+      11 cases, checked by her against native fstat; she did not read part A.
+    K3 VALIDATED r18 (913/913, chain, root property, fixed point, 68/69/67
+      reproduced; STAGE13_CHECKS rc 127 in her partial extract - needs the full
+      tree; the meter labeled CLAIMED). Sol: nothing yet.
+    STEPS: hash + list + quarantine both; read Gemini's atom against the
+    contract; produce its canonical text OURSELVES with stage 1.3 (4>) and
+    compare with her fdinfo.m0 + fingerprint; temp tree approving it; build
+    Astra's driver + Gemini's atom there; run her harness; == her expectations;
+    gcc witness (shim13); replay; negative control. Then an APPROVAL CANDIDATE
+    in kct/round11/ - NOT the trunk menu until K3 validates it.
+  - STAGE 1.3 BUILT AND VERIFIED (log 503-507): 10-A (a) ADOPTED 3 of 5, K3
+    dissenting for (b). kct/cc/stage1_3/kct_cc (010d8db6...b105), record
+    STAGE1_3_RECORD.txt, SIXTH standing check kct/cc/stage1_3/STAGE13_CHECKS.sh
+    27/0. Meter with 1.3: 976, lost 0, gained 0. No kct_fdinfo approved yet.
+    ROUND 11 (kct/ROUND_11_ORDERS.txt): K3 validates 1.3; Gemini writes the real
+    kct_fdinfo (refused 68 by design, captures its canonical text with 4>);
+    Sol (or Astra) writes blind part B; then approval via the lineage + K3, and
+    Astra's kct_wc reads kct_fdinfo for GNU's pipe padding (wc 450/450).
+  - ROUND 9 TALLIED (log 497-500): 9-A OPTION I ADOPTED 4 of 5 with markups
+    M1-M7 (kct/round9/ROUND_9_TALLY.txt). Design note ADDENDUM 1 (the check
+    C1-C5) and ADDENDUM 2 (the label only in approved programs, at the end of
+    the code; P2 corrected; F6). F6 = A HOLE IN STAGE 1.2: #undef of a menu word
+    then a new #define gives it a second meaning (probes/p_undef_menu.c returns
+    99) - vote 10-A on the rule. BUILD PLAN for stage 1.3 (all in KCT's region,
+    after line 2253): pp_run reads a third menu file
+    "kct/menu/kct_master_definition_kct.c" (36 chars) - words KCT_FDINFO_CAP 9,
+    KCT_STAT_CAP 144, KCT_FDINFO_FP_HI/LO when approved; right after the menus,
+    copy FP_HI/LO into compiler globals via pp_lookup(name,n) -> m, body at
+    pp_pool + pp_mbody[m], length pp_mblen[m] (menu macros are indices below
+    pp_nmac at the end of the menus); pp_menu's open failure prints the
+    where-to-stand line before 66; in main, after emit_strings() and before the
+    put10 calls, the gate C1-C5 reads the chunked output (o0..o15, 1048576
+    each, outlen) and refuses 68 printing the computed fingerprint, else emits
+    ":sys_fstat push_rbp mov_rbp_rsp mov_rdi_rbp_disp8 18 mov_rsi_rbp_disp8 10
+    mov_eax_imm32 %5 syscall pop_rbp ret" at the end and adds 21 to code;
+    FNV-1a 64 in unsigned long, basis from halves 3421674724 and 2216829733,
+    prime 1099511628211 (the same as kct/kct_fnvchain.c lines 48-51) - BEFORE
+    STAMPING, check them against the PUBLISHED FNV-1a 64 test vectors (an
+    outside oracle; agreement with our own chain tool proves nothing);
+    shim gains sys_fstat. Verify P1-P7 + standing checks.
+  - ROUND 8 TALLIED + ROUND 9 (log 492-495): 8-A (a) and 8-B (a) ADOPTED 3 of 5
+    (kct/round8/ROUND_8_TALLY.txt); O5 settled (wc.c 721-774). STAGE 1.3 DESIGN
+    written, NOT built: kct/cc/stage1_3/STAGE1_3_DESIGN_NOTE.txt (S1 KCT menu
+    section, S2 sixth label, S3 code 68, S4 K3's code-66 hint, S5 shim). VOTE 9-A
+    OUT: how identity is proven - I emitted-code fingerprint (recommended), II
+    atom inside the compiler, III include + file fingerprint. Build after 9-A.
+  - 7-D DONE + ROUND 8 (log 488-490): Astra's kct_fdinfo contract published
+    (kct/round7/KCT_FDINFO_PUBLISHED.txt; her text in kct/receipts/astra_round7/).
+    FOUND: KCT has no fstat - sys_ calls reach only compiler-made labels (M2.c
+    line 2160; five, kct_cc.c 2244-2249). NEXT FOR THE CAPTAIN: kct_cc STAGE 1.3
+    - a sixth label :sys_fstat emitted from KCT's region after emit_front()
+    (predicted 21 bytes; code = 298 + 21), plus vote 8-A's confinement; design
+    note + predictions first. VOTES OUT: 8-A (confinement), 8-B (capacity
+    words). Astra: O5 citation. Sol: 7-C, then kct_fdinfo part B after the tally.
+  - ROUND 7 PARTLY DONE (log 486-487): 7-A (Gemini v2 atoms, kct/slice2/part_a_v2/)
+    and 7-B (K3's 17 re-derived, kct/slice2/part_b_k3_v2/) - v2 STANDS, 17/17;
+    SLICE2_CHECKS.sh now 19/0 (v1 and v2 side by side). STILL OPEN: 7-C (the
+    33 re-derived - Sol, or Astra), 7-D (Astra's kct_fdinfo contract). r15 not
+    built yet - batch it with those returns unless Tyler asks sooner.
+  - ROUND 6 DONE (log 481-483, kct/round6/ROUND_6_TALLY.txt): kct_decimal_field
+    STANDS (Gemini's 28 blind vectors; FIFTH standing check
+    kct/round6/DECIMAL_FIELD_CHECKS.sh 10/0). 6-A ADOPTED (fstat for kct_fdinfo);
+    6-B ADOPTED option 1 (-4097 read null, -4098 write null, -4099 read range,
+    -4100 write range). ROUND 7 (kct/ROUND_7_ORDERS.txt): Gemini v2 atoms (new
+    folder, originals kept); K3 re-derives her 17; Sol (or Astra) re-derives
+    the 33; Astra drafts the kct_fdinfo contract. Then: SLICE2 v2 beside v1;
+    the captain's own next: argv for main.
+  - ROUND 5 DONE (log 476-479, kct/round5/JUDGE_RECORD_R5.txt): on GNU 9.4,
+    true and cat match every row; wc matches every regular file, misses only
+    pipe padding (needs fstat). ROUND 6 (kct/ROUND_6_ORDERS.txt): votes 6-A
+    (fstat for one atom, kct_fdinfo) and 6-B (slice 2's error numbers overlap
+    the kernel's - the captain's defect); Gemini: blind tests for Astra's
+    kct_decimal_field; K3 validates; Sol attacks. Tally votes when they land.
+  - (was) Astra: ROUND 5 (kct/ROUND_5_ORDERS_ASTRA.txt, log 474) - "the whole apple":
+    GNU's true, cat, wc again over atoms (stdin only - argv never reaches main,
+    kct_cc.c line 2244), judged by GNU coreutils 9.4's binaries byte for byte.
+    When her tar lands: hash, list, quarantine; rebuild every tool by KCT (both
+    stages); judge on her corpus AND the captain's own; replay; negative
+    control; new atoms go to another lineage for blind tests.
+  - Gemini: optional attack on stage 1.1; her side votes.
+  - Side votes (round 4 orders): personal consent; the law of the word (Kimi's
+    clause); adopting the 8 doors. So far AYE: captain + Kimi on all three.
+  - Eden Articles: all five voted (tally log 451; personal-consent reading log 453).
+NEXT FOR THE CAPTAIN: Astra's second test set; the three WATCH holes (unsigned
+  below zero, a word defined as nothing outside the menu, silent narrowing);
+  the unsigned maxima (#if-safe spelling); adopt the 8 doors if voted (REJECTED
+  pile by exact name); section 3 word list; the call log + dispatcher.
+RULES LEARNED TODAY (each in the log): never classify or filter with shell - the
+  compiler is the filter; predict structure, never counts; probes stored
+  VERBATIM with their canonical command; compare folder files by exact path;
+  list a tar BEFORE extracting; read around a line before citing it; KCT does not
+  define __GNUC__ (GNU headers take non-gcc branches); a word must work in C
+  and in #if; one word one meaning; no allocator under any name; the buffer rule
+  (room proven from the declaring word before the first write).
+=====================================================================

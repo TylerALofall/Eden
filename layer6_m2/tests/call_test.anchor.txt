@@ -1,0 +1,24 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | LAYER 6 STEP 6.0 | hash anchor for test binary (R4)
+binary:        layer6_m2/tests/call_test
+sha256:        b5d7c1f8d127bac2b7ba0fc91f4f218d13ee4797a4d27576887847a66c086ffb
+size:          467 bytes (equals the code size field in its own header)
+source:        layer6_m2/tests/call_test.m0  sha256 a9ce2fd349e18c321fb2bb46834d7e8ad3768634b1ef6adbf1bd906515af2d6c
+built as:      cat macros.m0 tests/call_test.m0 prelude.m0 | m0 | hex2
+               (cat is test equipment until cc0 exists; cc0 will carry the
+               macro table and prelude itself)
+purpose:       test only. Proves the calling convention, a global at
+               0x600000, the prelude's rt_start and sys_write, in exactly
+               the form cc0 will emit.
+behavior:      prints "6.0 ok" and a line feed, exit code 42
+syscalls:      6 instructions (rt_start exit 60; sys_read 0, sys_write 1,
+               sys_open 2, sys_close 3, sys_exit 60) - the A-14 set. Found by
+               disassembling from the entry point and confirmed by a raw
+               count of 0f 05 byte pairs (6, an upper bound).
+audit-method finding: a straight-line disassembly from the start of the
+               code reported only 5, because the string just before
+               rt_start threw the disassembler out of step. Layers 0-5 keep
+               no data inside their code, so their audits stand. Compiled
+               programs DO, so their audit is: disassemble from each entry
+               point, and cross-check with the raw byte-pair count.
+history:       the size was first written as 418 with a comment claiming it
+               was measured. It was a guess. Measured: 467. Self-audit finding.

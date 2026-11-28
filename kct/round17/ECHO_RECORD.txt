@@ -1,0 +1,98 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | ROUND 17 RECORD: kct_echo v1 over atoms - Astra's contract (16-C), the captain's build (the Architect's ruling), judged by her frozen table and by GNU 9.4 (the captain)
+Written 2026-11-22 by Claude (the captain). Every number came out of a command
+run here; kct/round17/ECHO_CHECKS.sh re-runs the standing part (8/0).
+
+THE CONTRACT: kct/receipts/astra_round17/Astra_R28_16C_Echo_Contract.txt
+  sha256 cffc67dc718cc31d93fed467f6606a5583c949ac1342e5befc873bce00db38d2 ==
+  her stated hash; 7-bit, 117 lines, kept unchanged. Its 30-row literal table
+  was frozen before any tool code.
+WHO BUILT IT: the Architect ruled the captain builds (the orders had named
+  Astra; her note and his message passed it on). The captain does not grade
+  his own sheet: the expected bytes are Astra's, written first, and GNU 9.4's
+  echo is the outside judge.
+
+THE TABLE ON GNU 9.4 FIRST (before the tool existed): this machine's
+  /usr/bin/echo, "echo (GNU coreutils) 9.4", package 9.4-3ubuntu6.3 - through
+  kct/round17/ECHO_JUDGE.sh (the 30 rows read from her file itself; argument
+  bytes passed through env, no shell expansion; LC_ALL=C, POSIXLY_CORRECT
+  removed): her runs 1-4 - every row by file twice, drained pipe twice,
+  /dev/full, fd 1 closed, fd 0 closed; 4095, 4096, 4097 and 131071 A's; -ne
+  with backslash-c in the last two positions; her row 26 control - 219 judged
+  rows, 0 differences, twice identical (ECHO_TABLE_GNU94_RESULTS.txt). The
+  judge's own control: /bin/true flagged 204 of 219.
+
+THE TOOL: kct/round17/kct_echo.c, assembled as Astra's tool header + Gemini's
+  approved kct_argc and kct_arg + kct_write v2 + kct_echo.c. One 131072-byte
+  argument buffer and its handle share ECHO_ARG_CAP; output kept in
+  ECHO_OUT_CAP (65536) bytes and drained - positive short writes advance, -4
+  retried, zero or negative progress is status 1; nothing due, nothing
+  written. Options validated whole, then applied left to right; escapes per
+  the contract; backslash-c sends what is due and ends.
+  BUILT by stage 1.5 from the trunk: 0 0 0, 6443 bytes, header == length;
+  the kct_argc and kct_arg texts on fd 5 and 6 == the installed menu copies
+  (her run 5); one write call (kct_write's), no read, open, close, exit or
+  fstat. Stage 1.4 builds the same source to 6540 bytes (97 more - the dead
+  startup, the stub and four unused helpers that 1.5 removes); it passes too.
+  THE gcc WITNESS (shim14, -std=c99 -pedantic -Wall -Wextra -Werror): builds.
+
+THE VERDICT ON ASTRA'S TABLE: KCT build 219 of 219, 0 differences, twice
+  identical; its whole judgement == GNU 9.4's judgement line for line (cmp 0,
+  statuses included). gcc witness: 219 of 219, == KCT's line for line.
+
+THE CAPTAIN'S EXTRA CASES (kct/round17/ECHO_EXTRA_GNU94.sh - the oracle is
+  GNU 9.4's binary, not the captain's expectations; each case by file, pipe
+  and /dev/full): 48 cases - escape edges, option mixes, -- and -, the 65536
+  output-buffer edge exactly (65535 A's + LF), 65537 bytes, 200020 bytes over
+  20 arguments, 90003 bytes decoded from escapes over 3 arguments, 1000 empty
+  arguments, 131071 bytes with -n: 41 equal; 7 differ, all one finding (E1).
+  gcc witness: the same 48 lines. Control: /bin/true flagged 47 of 48.
+  A SLIP OF THE CAPTAIN'S, caught in the output: the first B4 case put 280000
+  bytes in one argument, past Linux's 131072-byte limit - neither program
+  ran (both statuses 126 from env), so its "SAME" meant nothing. Replaced by
+  three arguments of 120000 bytes; recorded here, not hidden.
+
+FINDING E1 (published before any change, as her contract requires):
+  GNU 9.4's echo binary has an octal form the contract does not describe - a
+  backslash followed by 1 to 7 begins an octal number of up to three digits
+  in all, low 8 bits kept. Measured on 9.4-3ubuntu6.3:
+    \1 -> 01   \7 -> 07   \12 -> 0a   \123 -> 53   \1234 -> 53 '4'
+    \18 -> 01 '8'   \400 -> 00   \777 -> ff   (\8, \9 keep both bytes)
+  The contract's "Other escapes preserve both bytes" predicts 5c 31 for \1;
+  kct_echo follows the contract. Her source was the echo(1) manual, which
+  names only \0NNN - the binary does more than its manual says. None of her
+  30 rows touches it, so the table holds on 9.4 and on 9.7.
+  NOT CHANGED: the tool and the table stay as frozen until Astra rules.
+  PROPOSAL for her ruling (17-C): amend v1 to the binary - \1..\7 start an
+  octal number of up to three digits, low 8 bits - with rows from X10 and
+  X36-X41; the change in kct_echo.c is one more branch beside \0. Or keep v1
+  as written and record E1 as a known difference from 9.4.
+
+ADDENDUM 1 (2026-11-22) - ASTRA RULED ON E1: ACCEPTED; THE TOOL AMENDED
+  HER RULING: kct/receipts/astra_round17/Astra_R29_17C_Echo_E1_Addendum.txt
+  sha256 c34459ad86b96557d19a053e14c2a422565fc6af4c782e1596eee9c85b483b8b ==
+  her stated hash; 7-bit, 45 lines, kept unchanged; it names r29 and the
+  parent contract by their right hashes. With escapes on, \1 to \7 start an
+  octal byte - the first digit counts, at most two more, low 8 bits. Seven
+  rows (31-37 = X10, X36-X41), each equal to the GNU 9.4 bytes recorded here
+  and reproduced by her on GNU 9.7. Her message kept verbatim in
+  kct/branch_utf8/receipts/ASTRA_17C_RULING_E1_RELAYED.txt.
+  THE JUDGE AMENDED, not rewritten: ECHO_JUDGE.sh reads her 7 rows from the
+  addendum file itself beside the contract's 30 (37 rows, 268 judged) and
+  tallies the parent's 219-row baseline apart.
+  HER PREDICTIONS, TESTED BEFORE THE TOOL WAS TOUCHED:
+    GNU 9.4 (/usr/bin/echo): PARENT 219/0, ADDENDUM-1 49/0 - 268, 0 diffs
+      (ECHO_TABLE_GNU94_ADDENDUM1_RESULTS.txt).
+    the r29 build as her regression control (sha256 67b66462...7d28): PARENT
+      219/0 kept; ADDENDUM-1 35 differences - exactly 5 per new row (file x2,
+      pipe x2, fd 0 closed: the output bytes); /dev/full and fd 1 closed agree.
+  THE CHANGE: one branch in echo_decode beside \0 - a digit 1-7 starts the
+    value, up to two more octal digits, low 8 bits. kct_echo.c sha256
+    d5ff9d1727b7fdb5c008cb242691fbd67041b1908a1f0edc4689820e559df259, built by
+    stage 1.5: 0 0 0, 7004 bytes (561
+    more), header == length; fd 5 and 6 == the installed menu texts.
+  RESULTS: KCT 268/0 (219/0 + 49/0), twice identical, its whole judgement ==
+    GNU 9.4's line for line (cmp 0); gcc witness 268/0, == KCT's line for
+    line; the 48 extra cases on GNU 9.4: 0 differences for both builds
+    (ECHO_EXTRA_GNU94_AMENDED_RESULTS.txt). ECHO_CHECKS.sh now expects 268
+    and the 219-row baseline on its own line: 8/0. All eleven standing
+    checks green.

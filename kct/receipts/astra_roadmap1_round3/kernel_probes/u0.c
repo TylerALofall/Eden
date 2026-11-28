@@ -1,0 +1,43 @@
+#include <linux/fcntl.h>
+extern int printf(const char *, ...);
+int main(void) {
+ printf("AT_EACCESS %ld\n",(long)AT_EACCESS);
+ printf("AT_FDCWD %ld\n",(long)AT_FDCWD);
+ printf("AT_REMOVEDIR %ld\n",(long)AT_REMOVEDIR);
+ printf("AT_SYMLINK_FOLLOW %ld\n",(long)AT_SYMLINK_FOLLOW);
+ printf("AT_SYMLINK_NOFOLLOW %ld\n",(long)AT_SYMLINK_NOFOLLOW);
+ printf("FD_CLOEXEC %ld\n",(long)FD_CLOEXEC);
+ printf("F_DUPFD %ld\n",(long)F_DUPFD);
+ printf("F_DUPFD_CLOEXEC %ld\n",(long)F_DUPFD_CLOEXEC);
+ printf("F_EXLCK %ld\n",(long)F_EXLCK);
+ printf("F_GETFD %ld\n",(long)F_GETFD);
+ printf("F_GETFL %ld\n",(long)F_GETFL);
+ printf("F_GETLK %ld\n",(long)F_GETLK);
+ printf("F_GETOWN %ld\n",(long)F_GETOWN);
+ printf("F_RDLCK %ld\n",(long)F_RDLCK);
+ printf("F_SETFD %ld\n",(long)F_SETFD);
+ printf("F_SETFL %ld\n",(long)F_SETFL);
+ printf("F_SETLK %ld\n",(long)F_SETLK);
+ printf("F_SETLKW %ld\n",(long)F_SETLKW);
+ printf("F_SETOWN %ld\n",(long)F_SETOWN);
+ printf("F_SHLCK %ld\n",(long)F_SHLCK);
+ printf("F_UNLCK %ld\n",(long)F_UNLCK);
+ printf("F_WRLCK %ld\n",(long)F_WRLCK);
+ printf("O_ACCMODE %ld\n",(long)O_ACCMODE);
+ printf("O_APPEND %ld\n",(long)O_APPEND);
+ printf("O_CLOEXEC %ld\n",(long)O_CLOEXEC);
+ printf("O_CREAT %ld\n",(long)O_CREAT);
+ printf("O_DIRECTORY %ld\n",(long)O_DIRECTORY);
+ printf("O_DSYNC %ld\n",(long)O_DSYNC);
+ printf("O_EXCL %ld\n",(long)O_EXCL);
+ printf("O_NDELAY %ld\n",(long)O_NDELAY);
+ printf("O_NOCTTY %ld\n",(long)O_NOCTTY);
+ printf("O_NOFOLLOW %ld\n",(long)O_NOFOLLOW);
+ printf("O_NONBLOCK %ld\n",(long)O_NONBLOCK);
+ printf("O_RDONLY %ld\n",(long)O_RDONLY);
+ printf("O_RDWR %ld\n",(long)O_RDWR);
+ printf("O_SYNC %ld\n",(long)O_SYNC);
+ printf("O_TRUNC %ld\n",(long)O_TRUNC);
+ printf("O_WRONLY %ld\n",(long)O_WRONLY);
+ return 0;
+}

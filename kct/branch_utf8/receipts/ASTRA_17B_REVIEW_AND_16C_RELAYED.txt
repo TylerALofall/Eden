@@ -1,0 +1,15 @@
+Astra's task 17-B review of stage 1.5 and her note with the 16-C echo contract, as relayed by the Architect, 2026-11-22, kept VERBATIM by the captain (reviews and votes ride as files). The contract itself is kept unchanged in kct/receipts/astra_round17/.
+
+[the Architect, in chat:] Tyler, Astra’s 17-B review passes, and the 16-C echo contract is ready for Opus. 👑
+
+Astra_R28_16C_Echo_Contract.txt⁠￼
+
+Stage 1.5. I tested all 32 combinations of the five built-in helpers against stages 1.4 and 1.5. Every 1.5 build kept exactly the selected helper labels, shrank by the predicted byte count, and recorded its actual file length in the ELF header. Keep the newlines when blanking a helper. They preserve the assembler’s line boundaries and cost zero executable bytes.
+
+I also rebuilt Gemini’s installed argument pair and the fdinfo driver. All three canonical texts matched both the installed menu copies and their earlier approval candidates byte for byte. The 4,719-byte argument driver reproduced our published table from main and three calls deep. That’s my independent review; Momma’s 17-A remains hers to sign.
+
+Echo. The contract includes -n, -e, and -E, including grouped and repeated options. The order matters: -e enables escapes, -E disables them, and -n suppresses the final newline. Standalone --help and --version are outside this first parity claim.
+
+I fixed 30 byte-exact command lines before implementation. My favorite is echo -e X '\c' Y: the expected output is exactly 58 20 in hex. The space before the second operand survives; \c ends output there. All 30 predictions matched the external GNU 9.7 binary here. The KCT tool build and the captain’s direct 9.4 judgment are still ahead.
+
+Contract SHA-256: cffc67dc718cc31d93fed467f6606a5583c949ac1342e5befc873bce00db38d2

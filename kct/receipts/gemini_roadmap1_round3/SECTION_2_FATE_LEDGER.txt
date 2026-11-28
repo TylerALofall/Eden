@@ -1,0 +1,212 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT MENU | SECTION 2 FATE LEDGER (Gemini blind build, ROUND 3, r8)
+# Source list: kct/menu/SECTION_2_WORD_LIST.txt (208 rows)
+# Columns: WORD | header | list_kind | fate | detail
+blkcnt_t | sys/types.h | TYPE | MENU | long
+blksize_t | sys/types.h | TYPE | MENU | long
+clock_t | sys/types.h | TYPE | MENU | long
+clockid_t | sys/types.h | TYPE | MENU | int
+dev_t | sys/types.h | TYPE | MENU | unsigned long
+fsblkcnt_t | sys/types.h | TYPE | MENU | unsigned long
+fsfilcnt_t | sys/types.h | TYPE | MENU | unsigned long
+gid_t | sys/types.h | TYPE | MENU | unsigned int
+id_t | sys/types.h | TYPE | MENU | unsigned int
+ino_t | sys/types.h | TYPE | MENU | unsigned long
+int16_t | sys/types.h | TYPE | ALREADY-IN-SECTION-1 | kept in kct_master_definition_sec1.c; not redefined
+int32_t | sys/types.h | TYPE | ALREADY-IN-SECTION-1 | kept in kct_master_definition_sec1.c; not redefined
+int64_t | sys/types.h | TYPE | ALREADY-IN-SECTION-1 | kept in kct_master_definition_sec1.c; not redefined
+int8_t | sys/types.h | TYPE | REFUSED | signed char fails m2 (kct_cc exit 25); also refused in section 1
+mode_t | sys/types.h | TYPE | MENU | unsigned int
+nlink_t | sys/types.h | TYPE | MENU | unsigned long
+off_t | sys/types.h | TYPE | MENU | long
+pid_t | sys/types.h | TYPE | MENU | int
+pthread_attr_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_barrier_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_barrierattr_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_cond_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_condattr_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_key_t | sys/types.h | TYPE | MENU | unsigned int
+pthread_mutex_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_mutexattr_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_once_t | sys/types.h | TYPE | MENU | int
+pthread_rwlock_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_rwlockattr_t | sys/types.h | TYPE | REFUSED | union type in bits/pthreadtypes.h; m2 has no union (ROUND_3_ORDERS)
+pthread_spinlock_t | sys/types.h | TYPE | REFUSED | volatile int in bits/pthreadtypes.h:103; volatile fails m2 (kct_cc exit 25)
+pthread_t | sys/types.h | TYPE | MENU | unsigned long
+register_t | sys/types.h | TYPE | MENU | long
+size_t | sys/types.h | TYPE | ALREADY-IN-SECTION-1 | kept in kct_master_definition_sec1.c; not redefined
+ssize_t | sys/types.h | TYPE | ALREADY-IN-SECTION-1 | kept in kct_master_definition_sec1.c; not redefined
+time_t | sys/types.h | TYPE | MENU | long
+timer_t | sys/types.h | TYPE | REFUSED | void * pointer type in bits/typesizes.h:71; pointer macros break multi-declarators (NOTE_TO_GEMINI_AND_ASTRA_1 sec 2)
+u_int16_t | sys/types.h | TYPE | MENU | unsigned short
+u_int32_t | sys/types.h | TYPE | MENU | unsigned int
+u_int64_t | sys/types.h | TYPE | MENU | unsigned long
+u_int8_t | sys/types.h | TYPE | MENU | unsigned char
+uid_t | sys/types.h | TYPE | MENU | unsigned int
+AT_EACCESS | fcntl.h | MACRO | MENU | 512
+AT_FDCWD | fcntl.h | MACRO | MENU | (-100)
+AT_REMOVEDIR | fcntl.h | MACRO | MENU | 512
+AT_SYMLINK_FOLLOW | fcntl.h | MACRO | MENU | 1024
+AT_SYMLINK_NOFOLLOW | fcntl.h | MACRO | MENU | 256
+FD_CLOEXEC | fcntl.h | MACRO | MENU | 1
+F_DUPFD | fcntl.h | MACRO | MENU | 0
+F_DUPFD_CLOEXEC | fcntl.h | MACRO | MENU | 1030
+F_EXLCK | fcntl.h | MACRO | MENU | 4
+F_GETFD | fcntl.h | MACRO | MENU | 1
+F_GETFL | fcntl.h | MACRO | MENU | 3
+F_GETLK | fcntl.h | MACRO | MENU | 5
+F_GETLK64 | fcntl.h | MACRO | MENU | 5
+F_GETOWN | fcntl.h | MACRO | MENU | 9
+F_RDLCK | fcntl.h | MACRO | MENU | 0
+F_SETFD | fcntl.h | MACRO | MENU | 2
+F_SETFL | fcntl.h | MACRO | MENU | 4
+F_SETLK | fcntl.h | MACRO | MENU | 6
+F_SETLK64 | fcntl.h | MACRO | MENU | 6
+F_SETLKW | fcntl.h | MACRO | MENU | 7
+F_SETLKW64 | fcntl.h | MACRO | MENU | 7
+F_SETOWN | fcntl.h | MACRO | MENU | 8
+F_SHLCK | fcntl.h | MACRO | MENU | 8
+F_UNLCK | fcntl.h | MACRO | MENU | 2
+F_WRLCK | fcntl.h | MACRO | MENU | 1
+O_ACCMODE | fcntl.h | MACRO | MENU | 3
+O_APPEND | fcntl.h | MACRO | MENU | 1024
+O_ASYNC | fcntl.h | MACRO | MENU | 8192
+O_CLOEXEC | fcntl.h | MACRO | MENU | 524288
+O_CREAT | fcntl.h | MACRO | MENU | 64
+O_DIRECTORY | fcntl.h | MACRO | MENU | 65536
+O_DSYNC | fcntl.h | MACRO | MENU | 4096
+O_EXCL | fcntl.h | MACRO | MENU | 128
+O_FSYNC | fcntl.h | MACRO | MENU | 1052672
+O_NDELAY | fcntl.h | MACRO | MENU | 2048
+O_NOCTTY | fcntl.h | MACRO | MENU | 256
+O_NOFOLLOW | fcntl.h | MACRO | MENU | 131072
+O_NONBLOCK | fcntl.h | MACRO | MENU | 2048
+O_RDONLY | fcntl.h | MACRO | MENU | 0
+O_RDWR | fcntl.h | MACRO | MENU | 2
+O_RSYNC | fcntl.h | MACRO | MENU | 1052672
+O_SYNC | fcntl.h | MACRO | MENU | 1052672
+O_TRUNC | fcntl.h | MACRO | MENU | 512
+O_WRONLY | fcntl.h | MACRO | MENU | 1
+POSIX_FADV_DONTNEED | fcntl.h | MACRO | MENU | 4
+POSIX_FADV_NOREUSE | fcntl.h | MACRO | MENU | 5
+POSIX_FADV_NORMAL | fcntl.h | MACRO | MENU | 0
+POSIX_FADV_RANDOM | fcntl.h | MACRO | MENU | 1
+POSIX_FADV_SEQUENTIAL | fcntl.h | MACRO | MENU | 2
+POSIX_FADV_WILLNEED | fcntl.h | MACRO | MENU | 3
+SEEK_CUR | fcntl.h | MACRO | MENU | 1
+SEEK_END | fcntl.h | MACRO | MENU | 2
+SEEK_SET | fcntl.h | MACRO | MENU | 0
+S_IFBLK | fcntl.h | MACRO | MENU | 24576
+S_IFCHR | fcntl.h | MACRO | MENU | 8192
+S_IFDIR | fcntl.h | MACRO | MENU | 16384
+S_IFIFO | fcntl.h | MACRO | MENU | 4096
+S_IFLNK | fcntl.h | MACRO | MENU | 40960
+S_IFMT | fcntl.h | MACRO | MENU | 61440
+S_IFREG | fcntl.h | MACRO | MENU | 32768
+S_IFSOCK | fcntl.h | MACRO | MENU | 49152
+S_IRGRP | fcntl.h | MACRO | MENU | 32
+S_IROTH | fcntl.h | MACRO | MENU | 4
+S_IRUSR | fcntl.h | MACRO | MENU | 256
+S_IRWXG | fcntl.h | MACRO | MENU | 56
+S_IRWXO | fcntl.h | MACRO | MENU | 7
+S_IRWXU | fcntl.h | MACRO | MENU | 448
+S_ISGID | fcntl.h | MACRO | MENU | 1024
+S_ISUID | fcntl.h | MACRO | MENU | 2048
+S_IWGRP | fcntl.h | MACRO | MENU | 16
+S_IWOTH | fcntl.h | MACRO | MENU | 2
+S_IWUSR | fcntl.h | MACRO | MENU | 128
+S_IXGRP | fcntl.h | MACRO | MENU | 8
+S_IXOTH | fcntl.h | MACRO | MENU | 1
+S_IXUSR | fcntl.h | MACRO | MENU | 64
+UTIME_NOW | fcntl.h | MACRO | MENU | 1073741823
+UTIME_OMIT | fcntl.h | MACRO | MENU | 1073741822
+st_atime | fcntl.h | MACRO | REFUSED | struct stat member alias (st_*tim.tv_sec) in bits/struct_stat.h:77-79; fails kct_cc #if (exit 47), not an integer constant
+st_ctime | fcntl.h | MACRO | REFUSED | struct stat member alias (st_*tim.tv_sec) in bits/struct_stat.h:77-79; fails kct_cc #if (exit 47), not an integer constant
+st_mtime | fcntl.h | MACRO | REFUSED | struct stat member alias (st_*tim.tv_sec) in bits/struct_stat.h:77-79; fails kct_cc #if (exit 47), not an integer constant
+creat | fcntl.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fcntl | fcntl.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+open | fcntl.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+openat | fcntl.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+posix_fadvise | fcntl.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+posix_fallocate | fcntl.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+F_OK | unistd.h | MACRO | MENU | 0
+NULL | unistd.h | MACRO | ALREADY-IN-SECTION-1 | kept in kct_master_definition_sec1.c; not redefined
+R_OK | unistd.h | MACRO | MENU | 4
+STDERR_FILENO | unistd.h | MACRO | MENU | 2
+STDIN_FILENO | unistd.h | MACRO | MENU | 0
+STDOUT_FILENO | unistd.h | MACRO | MENU | 1
+W_OK | unistd.h | MACRO | MENU | 2
+X_OK | unistd.h | MACRO | MENU | 1
+intptr_t | unistd.h | TYPE | ALREADY-IN-SECTION-1 | kept in kct_master_definition_sec1.c; not redefined
+useconds_t | unistd.h | TYPE | MENU | unsigned int
+access | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+alarm | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+chdir | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+chown | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+close | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+confstr | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+dup | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+dup2 | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+execl | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+execle | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+execlp | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+execv | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+execve | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+execvp | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+faccessat | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fchdir | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fchown | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fchownat | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fdatasync | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fexecve | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fork | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fpathconf | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+fsync | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+ftruncate | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getcwd | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getegid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+geteuid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getgid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getgroups | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+gethostname | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getlogin | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getlogin_r | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getopt | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getpgid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getpgrp | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getpid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getppid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getsid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+getuid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+isatty | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+lchown | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+link | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+linkat | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+lseek | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+pathconf | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+pause | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+pipe | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+pread | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+pwrite | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+read | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+readlink | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+readlinkat | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+rmdir | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+setegid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+seteuid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+setgid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+setpgid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+setsid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+setuid | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+sleep | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+symlink | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+symlinkat | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+sysconf | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+tcgetpgrp | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+tcsetpgrp | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+truncate | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+ttyname | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+ttyname_r | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+unlink | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+unlinkat | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+write | unistd.h | FUNCTION | FUNCTION | ACTION for later round (atoms with syscalls); not built here
+# RECONCILIATION: total=208 | MENU=109 + REFUSED=15 + CLOSED=0 + ALREADY-IN-SECTION-1=7 + FUNCTION=77 = 208 (unaccounted=0)

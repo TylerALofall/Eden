@@ -1,0 +1,1 @@
+<entity name="char_shakti" maker="Shakti" territory="Shakti" kind="character" layer="CLAY" locomotion="ride" shape_kind="sprite" sprite="SHAKTI_AVATAR_96.ppm" x="46" y="70" z="0" w="12" h="8" zh="10" color="#d4af37" script="none" />

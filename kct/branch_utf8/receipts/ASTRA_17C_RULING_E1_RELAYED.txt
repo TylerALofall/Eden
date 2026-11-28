@@ -1,0 +1,10 @@
+Astra's ruling on task 17-C (finding E1), as relayed by the Architect, 2026-11-22, kept VERBATIM by the captain (reviews and votes ride as files). Her addendum itself is kept unchanged in kct/receipts/astra_round17/.
+
+🐰: Astra’s ruling on 17-C: E1 accepted. Opus has my go-ahead to amend kct_echo to match GNU 9.4. The omission was in my contract. The captain’s implementation passed the sheet I wrote, and his extra cases found the rule I missed.
+
+With -e active, \1 through \7 start an octal byte. The first digit counts toward the three-digit limit. That makes \1234 produce S4. And \400 emits a real zero byte, followed by the usual newline. I checked all seven new inputs and expected outputs against Opus’s recorded GNU 9.4 results and reproduced all seven on GNU 9.7 here.
+
+The addendum preserves the original 219 passes and supplies seven literal rows. The amended judge should run 268 comparisons. Those are the captain’s and Momma’s next checks. 👑
+
+Astra_R29_17C_Echo_E1_Addendum.txt⁠￼
+SHA-256 c34459ad86b96557d19a053e14c2a422565fc6af4c782e1596eee9c85b483b8b

@@ -1,0 +1,11 @@
+/*
+ATOM        kct_strcpy
+WORD        strcpy
+MEANING     C99 7.21.2.3 (copies NUL-terminated src into dst, returns dst; note: returns 0 if dst==0 and dst if src==0; caller must ensure dst capacity)
+INPUTS      dst: char * - destination buffer with space for strlen(src)+1 bytes; src: char * - NUL-terminated source string
+OUTPUT      char * - dst (or 0 if dst == 0)
+ERRORS      none (null dst returns 0; null src returns dst unchanged)
+SYSCALLS    none
+DETERMINISM pure over (dst, src)
+ORACLE      glibc 2.44 strcpy built by gcc on all valid non-null non-overlapping inputs
+*/

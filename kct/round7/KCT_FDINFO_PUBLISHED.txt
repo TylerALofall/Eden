@@ -1,0 +1,65 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT | KCT_FDINFO PUBLISHED: Astra's contract (task 7-D) as written, what the captain measured, and what must be settled before it is built
+Written 2026-11-21 by Claude (the captain). Every number below came out of a
+command run here.
+
+THE CONTRACT: Astra's text, unchanged -
+  kct/receipts/astra_round7/Astra_R7_7D_fdinfo_contract.txt
+  sha256 1166ba033e7d3b722f8211badc17f14677fd7dad7d4e0d5e8cf2717dd2a75bf4
+  long kct_fdinfo(int fd, struct kct_obj *dst): checks first (-4101 no output,
+  -4102 cap below 9), then exactly one fstat (5), its result returned as is;
+  on success a 9-byte record: byte 0 kind (1 regular, 2 pipe or FIFO, 3 other),
+  bytes 1..8 a regular file's st_size, little-endian (zeros otherwise).
+
+MEASURED HERE - her claims hold
+  M1 struct stat on x86_64, two sources agree: the kernel's UAPI header
+     (/usr/include/x86_64-linux-gnu/asm/stat.h lines 83-104) and glibc by gcc
+     (kct/round7/probes/host_statlayout.c): size 144; st_mode at 24 (4 bytes);
+     st_size at 48 (8 bytes); S_IFMT 0170000, S_IFREG 0100000, S_IFIFO 010000,
+     S_IFCHR 020000, S_IFSOCK 0140000; SYS_fstat 5.
+  M2 GNU wc 9.4 here (LC_ALL=C), her observations were on 9.7:
+       a 100-byte file positioned at 99 (dd skip=99 count=0)  "  0   1   1"
+       the same file from offset 0                           "  0   1 100"
+       a pipe holding only X                                 "      0       1       1"
+       /dev/null                                             "      0       0       0"
+       an empty regular file                                 "0 0 0"
+       fd 0 closed                                           "0 0 0", exit 1
+     The positioned file is her case: one byte read, width 3 from the whole
+     file's size. The size in the record is needed, as she said.
+  M3 her expected bytes: 258 = 0x0102 (02 01 00 ...); 100 = 0x64. Correct.
+  M4 an int parameter carries -1 correctly under stage 1 and stage 1.2
+     (kct/round7/probes/probe_intfd.c returns 9). The captain's slip: his first
+     run reported 0 - his harness read $? after a $(cat ...), so it showed
+     cat's status; re-run correctly, 9.
+
+OPEN - TO SETTLE BEFORE ANYONE BUILDS
+  O1 KCT HAS NO fstat TODAY - THE WHITELIST IS STRUCTURAL. layer6_m2/M2.c line
+     2160 sends every call whose name begins with sys_ to a label the compiler
+     makes itself (never fn_...); kct_cc emits exactly five such labels (kct_cc.c
+     lines 2244-2249, inside the root region: read, write, open, close, exit).
+     kct/round7/probes/probe_fstat.c: kct_cc 0, m0 0, hex2_gen2 7 - refused at
+     the last step, no message. So vote 6-A needs kct_cc STAGE 1.3: a sixth label
+     :sys_fstat, emitted from KCT's own region after emit_front() (the root
+     lines untouched), its bytes added to the code size - PREDICTED 21, by the
+     arithmetic that reproduces the compiler's own constant code = 298 (ELF
+     headers 176 + the five labels 122, from kct_cc.c's DEFINE lengths); a
+     prediction until built. The captain's to
+     build: a design note and predictions first, then the fixed point, the root
+     property, the five standing checks and the NEVER guard.
+  O2 "ONE ATOM ONLY" NEEDS A MECHANISM. Once :sys_fstat exists, any program
+     built by stage 1.3 could call it. Options:
+     (a) kct_cc refuses, with a new named code, any call to sys_fstat outside
+         kct_fdinfo's own code - the compiler checks its own output before it
+         writes it (the compiler is the filter);
+     (b) a review rule plus a NEVER-guard probe that must stay refused;
+     (c) another way - name it.
+     The captain recommends (a). The team decides.
+  O3 the gcc witness shim (layer6_m2/tests/shim.c, test equipment) has no
+     sys_fstat either; it gains one with stage 1.3, declared as test equipment.
+  O4 WHERE THE CAPACITY WORDS LIVE: atoms carry no # line (round 2 rule), yet
+     the record needs KCT_FDINFO_CAP (9) and the private kernel buffer needs
+     its room (144, M1). In the menu (a KCT section), in the caller, or as
+     literals proven in the card? Astra and the team to settle.
+  O5 two citations of the same source differ: Astra's round 5 NOTE gives GNU
+     9.4 src/wc.c "lines 719-774", the 7-D draft "lines 724-776", the same
+     blob 29114c874fa06a08765f77f813a195127eb6512c. The captain has no 9.4
+     source here and cannot check: Astra to settle.

@@ -1,0 +1,169 @@
+# NOTE 101 - THE TUNNEL MAP v1.2 | KCT LIB | L0 step one, the build: kct_front, the bare-metal front byte by byte, hello_bm says welcome to Eden - design and predictions, written and logged before any code
+Written 2026-11-19 21:10 UTC by a Claude session in the cutter's seat, under the
+Architect's delegation; carries out kct/L0_DESIGN_NOTE_1.txt with its
+ADDENDA 1 and 2 (the guard page layout, Gemini's refinements, the first
+words "welcome to Eden").
+
+MEASURED BEFORE WRITING (scratch probes and the bench, run here)
+  The bench: a GNU-built control image printed exactly "harness ok" CR LF
+  under QEMU + GRUB (12 bytes, QEMU alive at the timeout, exit 124); a
+  control that faults with an empty IDT ended QEMU at once (exit 0, 0
+  bytes) - logged with its predictions H1-H4.
+  m2 calls a function it has not seen at the label fn_<name>, pushes the
+  arguments in order and removes them after the call (add rsp, 8 per
+  argument) - the same as the Linux builtins; so the front supplies
+  fn_io_outb, fn_io_inb, fn_arch_halt.
+  m2 has no \r escape (error 26; it takes \n \t \0 \\ \' \"): the
+  program sends CR as the number 13.
+  m0 and hex2: $name 4 bytes absolute (0x400000 + position), @name 4
+  bytes relative, &name 1 byte relative (to the end of the field),
+  :name a label - each checked on a probe byte for byte.
+  M2.c emit_front (lines 2211-2248): 34 emit_s strings and three size
+  fields, each "%" and 10 digits (put10 writes them after the %).
+
+DECISION: NO NEW MACROS. m2's macro table passes through unchanged. Every
+new instruction is written in the front as raw hex bytes, and the front's
+bytes are judged by GNU as + ld at the same addresses (oracle below) - the
+A-24 rule applied to the bytes themselves, with no new DEFINE to judge.
+
+KCT_FRONT (kct/l0/kct_front.c, A-21 subset, built by m2; syscalls read 0,
+write 1, exit 60)
+  Reads all of stdin (at most 4 MiB). Checks the input's front line for
+  line against M2.c emit_front's own text (copied from M2.c by program,
+  not retyped); only the three 10-digit fields may differ. Writes: the
+  macro table as read; the bare-metal front; the rest of the input as
+  read. Code size written = old size - 298 (m2's front) + 572 (ours).
+  Exit 0 written; 3 read failed; 4 write failed; 5 the front is not m2's;
+  6 input over 4 MiB; 7 the two code size fields differ or are under 298;
+  8 the program calls a Linux builtin (an "@sys_" in the rest).
+
+THE BARE-METAL FRONT (572 bytes; file offset = address - 0x400000)
+  0x000 ELF64 header: ET_EXEC, x86-64, e_entry $kf_stub32 (0x400100),
+        e_phoff 64, e_phnum 3.
+  0x040 PT_LOAD code   R+X  off 0  0x400000  filesz = memsz = file length
+  0x078 PT_LOAD data   R+W  off 0  0x600000  filesz 0, memsz = m2's
+  0x0B0 PT_LOAD region R+W  off 0  0x500000  filesz 0, memsz 0xD000
+  0x0E8 Multiboot2 header: d6 50 52 e8 | 0 | 24 | checksum 0x17ADAF12 |
+        end tag 0 0 8 (24 bytes).
+  0x100 kf_stub32 (32-bit, 214 bytes): cli; cld; lidt an empty IDT
+        (limit 0); EAX -> [0x50C000], EBX -> [0x50C008]; zero 0x505000-
+        0x50BFFF (rep stosd, 0x1C00 dwords); PML4[0] = PDPT|3; PDPT[0..3]
+        = PD0..PD3|3; PD0..PD3 = 2048 entries (i << 21)|0x83 (0-4 GiB, 2
+        MiB pages); PD0[2] = PT|3; PT = 512 entries (0x400000 + j*4096)|3;
+        PT[256] = 0 (the guard page 0x500000); CR3 = 0x505000; CR4.PAE;
+        EFER.LME (MSR 0xC0000080 bit 8); lgdt; CR0.PG; far jump 0x08.
+  0x1D6 kf_long (64-bit, 30 bytes): ds es ss fs gs = 0x10; rsp =
+        0x505000; call fn_main; kf_halt: cli; hlt; jmp kf_halt.
+  0x1F4 fn_io_outb (port, value): out dx, al            15 bytes
+  0x203 fn_io_inb (port): rax = in al, dx (zero-extended) 13 bytes
+  0x210 fn_arch_halt: cli; hlt; jmp back                4 bytes
+  0x214 4 zero bytes (GDT 8-aligned)
+  0x218 GDT: null | 0x00AF9A000000FFFF (64-bit code) | 0x00CF92000000FFFF
+        (data); 0x230 gdtr (limit 23, base); 0x236 idtr0 (6 zero bytes)
+  0x23C (572) m2's code begins: the program, then its strings.
+
+THE PROGRAMS
+  kct/l0/hello_bm.c: sets up COM1 (0x3F8: no interrupts, 115200 8N1,
+    FIFO), sends "welcome to Eden" byte by byte (waiting on the line
+    status bit 5), then 13 and 10, then arch_halt. Calls only io_outb,
+    io_inb, arch_halt.
+  kct/l0/guard_bm.c: sets up COM1, sends "guard test" CR LF, then
+    recurses without end - the stack must run into the guard page.
+
+HOW IT IS JUDGED
+  - kct_front built by m2 and by gcc + shim; both run on the same inputs;
+    outputs compared.
+  - The image: m2 | kct_front | m0 | hex2-gen2. Gemini's
+    verify_boot_contract v2 (gcc-built eyes, read in full); readelf
+    (eyes); our checks: p_filesz == file length; 0 raw 0f 05 pairs;
+    every frame in the program under 4096 bytes.
+  - The front's code bytes, 0x100 to 0x23C, against GNU as + ld at the
+    same addresses (test equipment kct/l0/tests/front_oracle.S): equal,
+    except the 4 bytes of call fn_main's rel32 (fn_main lies outside the
+    front; the boot itself shows the call lands).
+  - QEMU: qemu-system-x86_64 -cdrom -serial file -display none
+    -no-reboot -m 128M -d int,cpu_reset -D log, under timeout 30, on an
+    ISO from grub-mkrescue (the bench's grub.cfg).
+
+PREDICTIONS (written before any code; this file is hashed into the log
+first)
+  F1 kct_front builds by m2 (0/0/0) and by gcc + shim (0 warnings); both
+     give byte-identical output on hello_bm and guard_bm.
+  F2 kct_front accepts m2's output for both programs (exit 0); refuses the
+     same output with one byte of its front changed (exit 5); refuses a
+     program that calls sys_write (exit 8).
+  F3 hello_bm.elf: verify_boot_contract v2 PASS (exit 0); 3 PT_LOADs as
+     above, entry 0x400100, Multiboot2 header at 0xE8; p_filesz == file
+     length; 0 raw 0f 05; largest frame under 4096.
+  F4 The front's bytes 0x100-0x23C equal GNU as + ld's (cmp exit 0 after
+     the 4 call bytes are set equal).
+  F5 hello_bm under QEMU: COM1 holds exactly "welcome to Eden" CR LF (17
+     bytes); QEMU still running at the timeout (exit 124, halted); the
+     -d int log holds no exception.
+  F6 guard_bm under QEMU: COM1 holds exactly "guard test" CR LF (12
+     bytes); QEMU ends before the timeout (exit 0: triple fault with
+     -no-reboot); the log's first exception is a page fault (v=0e) with
+     CR2 inside the guard page, 0x500000-0x500FFF.
+  F7 kct_bytes finds nothing in kct_front.c, hello_bm.c, guard_bm.c; no #
+     line outside a string.
+
+RESULTS (2026-11-19 21:22 UTC; the 108 lines above are as logged before any code)
+  L0 SAID ITS FIRST WORDS. Under GRUB 2.12 and QEMU 8.2.2 the image built
+  only by seed -> m2 -> kct_front -> m0 -> hex2-gen2 wrote exactly
+  "welcome to Eden" CR LF to COM1 (17 bytes, cmp 0) and stayed halted
+  until the timeout (exit 124). Checks: kct/l0/L0_STEP1_CHECKS.sh -
+  VERDICT checks=23 failed=0.
+
+  WHAT WENT WRONG FIRST, in order (each logged as it happened):
+  1. m2 refused kct_front.c, error 22 at byte 1370: the 4 MiB buffer.
+     M2.c caps an array at 1 MiB (line 857). Now 1 MiB (exit 6 above it).
+     Before that fix, running the EMPTY m2 output looked like exit 0 -
+     bash runs an empty file as an empty script; every run since checks
+     the ELF magic first (L5).
+  2. The first boot: both images sat at a GRUB error, 0 bytes on COM1,
+     QEMU alive at the timeout. GRUB's console pointed at COM1 for one
+     diagnostic run said: "invalid section header table offset in
+     e_shoff". GNU's GRUB 2.12 source (kern/elfXX.c,
+     grub_elfXX_get_shnum) treats e_shnum 0 as extended numbering and
+     needs a non-zero e_shoff - it refuses an ELF with no section header
+     table, which is what m2 makes. The front gained 4 pad bytes and one
+     null section header at 0x240 (e_shoff 576, e_shentsize 64, e_shnum
+     1): 572 -> 640 bytes. CORRECTION logged before the fix.
+     verify_boot_contract v2 had passed the refused images: its checks
+     do not include GRUB's e_shnum rule.
+  3. My first F4 mask sat at the wrong offset (0x1E5 written for 0x1EB);
+     unmasked, exactly 2 bytes differed, both inside call fn_main's
+     target. With the mask at 0x1EC-0x1EF: equal.
+
+  F1 PASS  kct_front by m2: 0/0/0, ELF, 9855 bytes, sha256
+           df0921d175df7e5b65e60c50f01b86242dd0001e5dde4b02cdc43fb66d8cd58d; by gcc + shim: 0 warnings; both give the
+           same output on both programs.
+  F2 PASS  accepts m2's front (exit 0); refuses one changed front byte
+           (5), a call to sys_write (8), empty input (5).
+  F3 PASS  hello_bm.elf 1304 bytes = m2's 962 - 298 + 640 = p_filesz =
+           p_memsz; entry 0x400100; PT_LOADs 0x400000 R+X, 0x600000 RW
+           (filesz 0, memsz 8), 0x500000 RW (filesz 0, memsz 0xD000); one
+           section header at 576; verify_boot_contract v2 PASS; 0 raw 0f
+           05; largest frame 16 (guard_bm: 1473 bytes, frame 8).
+           sha256 hello_bm.elf 651db63aa01f8266a4fbf61455310a68266ee626a7ec4efabbad0198f3f1ba21,
+           guard_bm.elf 423cbbbb623a3ce27b439554c5b824e129ad03088c5e2852bb3cf880e74d139b.
+  F4 PASS  all 384 front bytes 0x100-0x27F == GNU as + ld at the same
+           addresses (call fn_main's 4 target bytes masked; GNU as put
+           every label at the designed address: kf_long 0x4001D6,
+           fn_io_outb 0x4001F4, kf_gdt 0x400218, kf_shdr0 0x400240).
+  F5 PASS  COM1 exactly "welcome to Eden" CR LF; QEMU alive at the
+           timeout; 0 exception entries in the whole -d int log, 0
+           triple faults.
+  F6 PASS  guard_bm: COM1 exactly "guard test" CR LF; QEMU ended after
+           about 1 s (exit 0). The log's first exception: v=0e (page
+           fault), error code 2 (write, page not present), at our code
+           0x4004D3, SP 0x501000, CR2 0x500FF8 - inside the guard page;
+           then #GP, #DF, triple fault, as designed. "not reached" never
+           appeared.
+  F7 PASS  kct_bytes clean; no # line in kct_front.c, hello_bm.c,
+           guard_bm.c.
+  The bench (H1-H4) passes again inside the checks file (L19).
+  Shipped for reproduction: kct/l0/kct_front, hello_bm.elf, guard_bm.elf
+  (each rebuilt and compared by the checks), kct/l0/bench/ (the GNU-built
+  harness controls), kct/l0/eyes/verify_boot_contract_v2.c (Gemini's,
+  sha256 f503cfd6...6d649 - gcc-built eyes, 8 # lines, never main set).

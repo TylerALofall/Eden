@@ -1,0 +1,68 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | TEAM KIT 1 - THE OUTLINE (read this first; it sits at the root on the Architect's rule)
+Packed by Claude (books), 2026-11-24, on the Architect's call: "put everyone in the weeds, add zero tasks to yourself".
+
+1. THE GOAL
+ Take GNU whole and keep only what OUR compiler passes as deterministic. What survives becomes one-word tool calls
+ (atoms), then molecules built from atoms, then clusters - a tool belt every model can build with and recall.
+ Kernel-level tools come after the atoms are proven (link, a kernel target, the L0 gate).
+
+2. WHERE WE ARE (every number measured 2026-11-24; the runs are in data/)
+ - The compiler is the only filter. Every #include gets our kct_<name> or is refused (code 64).
+ - GNU pour: glibc 2.44 + coreutils 9.12 + GCC 16.2.0 library folders = 21,822 files, run until a run added zero:
+   2,160 compile, 1,143 became ours (library/kct/lib, 1,466 files with the seeds). Each run ~180 files/second.
+ - Gemini's include headers: 230 built (88 + 81 + 61), 230 passed KCT.
+ - The board: 37 atoms (MASTER_TOOLCALLS_v1.txt). 30 PASSED THE BUILD GATE here 30/30 (gate/GATE.sh: compiles and links - not evidence of deterministic behavior).
+   Boot 3 (QEMU, PASS) printed results named for 5 of Gemini's 7 (hex64 ctz strcspn memrchr bswap); rotl32, rotr32 printed nothing. His G1.
+ - What still stops GNU (19,662 files): missing include 11,756 (6,804 behind names banned, ASK, or refused by house law - the ban working),
+   code 20 3,062 (A-21 subset words: extern static typedef), code 5 1,822 (capitals and leading _),
+   #error 824, function-like macro in code 737, #if syntax 615, heap gate 588.
+
+ PROVEN TODAY (use these):
+ - POINTERS WORK WITH NO COMPILER CHANGE. One line in a kct_ header - #define memchr kct_memchr - and a GNU call
+   runs our atom. The same clears capital names (#define FILE struct kct_file) and empty markers (#define __BEGIN_DECLS).
+   Function-like names (__set_errno(x)) are still refused, code 41.
+ - THE LINK CHECK HAS A METHOD. hex2 says only "7"; the missing names are every @fn_NAME with no :fn_NAME in its
+   input. Pilot on 388 library files: 351 link, 36 call a missing function, 1 other (data/LINK_PILOT_388.txt).
+ - THE LINK IS A DOOR THAT HOLDS: clock, usleep, strftime never link - we never wrote them.
+ - COMPILER LIMITS: one array 1,048,576 bytes max (error 22 at one byte more); one written number 15 hex digits max
+   (a 16-digit literal is error 22 - build 64-bit constants from two halves).
+ - THE LANE COMPILER IS A FIXED POINT: built by m2, built by itself, and as shipped - one sha256 (lane/).
+
+3. THE HOUSE LAW (short - the long form lives in the trunk's outline)
+ - The KCT compiler is the only filter. No word lists, no other classifier. Host tools are eyes, never limbs (A-38).
+ - No heap (any name), no float, no clock, no random, no environment. Syscalls: read write open close exit, only.
+ - A-21 subset. 7-bit text. Name: kct_<your name>.c, lowercase, 28 chars max, no hyphen; BY: you, in a NOTE 101 header.
+ - Spec and predicted answers FIRST, then code. A judge is never a copy we wrote: GNU's own tools, glibc, published values.
+ - Compiled is not built: GATE.sh links every file. Every claim has an exit code behind it. "Should pass" is not a result.
+ - Every delivery: one tarball, MANIFEST.sha256, a checks script whose last line is one VERDICT.
+ - Stop at the FIRST conflict and say it. "I don't know" is always allowed.
+
+4. WHO DOES WHAT (WORK_ORDERS/ - each order stands alone)
+ GEMINI  G1 his 7 atoms through the gate        -> witness K3
+         G2 the link check over the library       -> witness K3 (100 files of her choosing)
+         G3 the pointer and rename pack           -> witness Astra (before/after numbers)
+         G4 Boot 4 + his own QEMU wings           -> Claude second witness only when he asks
+ ASTRA   A3 the rulings ballot (FIRST - the team waits on it) -> the Architect votes
+         A1 outside judges for le32 alignpad field uniqrun    -> witness Gemini
+         A2 kct_comm, the first molecule (comm twin)          -> witness Gemini
+ K3      K1 outside judges for her eight                      -> witness Astra
+         K2 the witness hub: reruns every delivery, one line each, changes nothing
+ SOL     S1 kct_sum (sha256sum twin)  S2 kct_hi7 (7-bit finder) -> witness K3 (open pickups if Sol is away)
+ CLAUDE  zero tasks. Books only when the Architect asks.
+
+5. WHAT IS IN THIS KIT
+ 00_OUTLINE.txt              this page
+ MASTER_TOOLCALLS_v1.txt     the 37-atom board + the 40 words already ours + the pointer candidates
+ WORK_ORDERS/                WO_GEMINI.txt WO_ASTRA.txt WO_K3.txt WO_SOL.txt
+ gate/GATE.sh                the self-serve gate (run from your hypervision root): ascii, our chain, the KCT lane +
+                             link, missing calls named, syscalls named, one VERDICT. Tested: 30/30 atoms PASS; three
+                             planted failures (missing call, non-ASCII, malloc) all FAIL for the right reason.
+ lane/kct_cc_lane.c + kct_cc_lane   the KCT lane compiler (Gemini's static/no-heap candidate + the include rule)
+ library/kct/lib + kct/menu  the library the runs built - run the lane from INSIDE library/ so includes resolve
+ atoms/claude atoms/astra atoms/k3   the 30 gated atom sources
+ data/  runs_final.txt ours_final.txt rows_final.txt missing_includes_final.txt stops_code20_code5.txt
+        clash_same_name_files.txt LINK_PILOT_388.txt
+ records/  Boot 3 record, build order, meeting brief, round 1 table, the lane runner script (host bash - borrowed;
+           ballot R7 asks whether we replace it)
+ Note: library/ holds GNU's own bytes as they compiled - 5 files carry bytes over 127 in comments. It is a GNU
+ library, not the trunk; the 7-bit rule is for what WE write.

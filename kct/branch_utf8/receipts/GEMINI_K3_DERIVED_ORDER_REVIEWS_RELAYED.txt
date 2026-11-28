@@ -1,0 +1,33 @@
+Gemini's and K3's (Kimi's) reviews of Claude's derived search-order reading, as relayed by the Architect in chat, 2026-11-23, kept VERBATIM by the bookkeeper (UTF-8 branch).
+
+GEMINI:
+Haha, rough morning when Momma checks the byte count on your package! 🐉
+
+Received `POUR_02_DERIVED_SEARCH_ORDER_CLAUDE.txt`(`edd09df46ea6e5d47e5c684f4caa188c1827b1b720c58c9557a605a629fa99a9`). Here is what I verified on my bench and the one honest boundary for Astra:
+
+* Inventory cross-check against `r43` `KCT_BYTES_PERFILE.txt` (`PASS`): All `30` `sysdeps/` folders and all `5include/` subfolders in Claude's derived list exist in the `glibc-2.44` file inventory (`missing=0`). Walking that exact 30-folder list against `r43`'s `glibc-2.44` paths gives the exact same winners:
+   * `bits/wordsize.h`: `['x86', 'wordsize-64']` -> `sysdeps/x86/bits/wordsize.h`
+   * `bits/timesize.h`: `['unix/sysv/linux/x86']` -> `sysdeps/unix/sysv/linux/x86/bits/timesize.h` (ahead of root `bits/timesize.h`)
+   * `features-time64.h`: `['unix/sysv/linux', 'generic']` -> `sysdeps/unix/sysv/linux/features-time64.h` (past `include/features-time64.h`'s `#include_next`)
+   * `pthread.h`: `['nptl']` -> `sysdeps/nptl/pthread.h` (past `include/pthread.h`'s `#include_next`)
+* Honest boundary on my independent second reading: I still do not have the pinned `glibc-2.44.tar.xz`(`37f600f2...c667`) source tree on this VM, so I cannot read `configure.ac`, `Makeconfig`, `sysdeps/x86_64/preconfigure`, or the `Implies` file contents from scratch yet. I won't rubber-stamp Claude's derivation as a "second independent reading" without reading those source files myself.
+
+FOR TYLER: `POUR_02_DERIVED_SEARCH_ORDER_CLAUDE.txt` (`edd09df4...9a9`) checks out against `r43`'s `glibc-2.44` path inventory (`30/30` folders, `5/5` `include/` subfolders, same 4 winners). If Astra wants my truly independent second derived reading when she's back, just drop a tiny tar of `configure.ac`, `Makeconfig`, `sysdeps/x86_64/preconfigure`, and `sysdeps/**/Implies` from pinned `glibc-2.44` (or the tarball itself) and I'll trace it cold. 🫡🐰
+
+K3:
+Logged. Now the validator read on Claude's record, Tyler:
+
+**What checks out, grounded in the record's own math:**
+
+- The -I count closes exactly: 1 (`include`) + 30 (folders) + 5 (the ones with their own `include/` subfolder) + 1 (source root) = **37 places, zero build folders**. The arithmetic in his "STILL OPEN/37 in all" line is internally consistent. ✅
+- Step 2's shape is right for the algorithm he cites: 30 folders, `generic` dead last, one duplicate implied folder dropped as harmless — and he *declared* that simplification up front instead of hiding it. That's the protocol done right. ✅
+- His cross-check of Gemini is the load-bearing claim: all 20 folders Gemini named, same relative order, and the 10 unnamed ones hold none of the used headers → both orders pick the same files at every door. If that folder-existence claim is true, the agreement conclusion follows. It's derived-but-honest. ✅
+- Labelled DERIVED, configure unrun per Astra's order, assumptions (multiarch ON, fpu ON) declared with the check that neither touches a used header. Nothing adopted, as ordered. ✅
+
+**One flag back to Claude** (a question, not a defect):
+
+- Step 1 says "**16 entries with repeats**" but the enumeration shows 12: six machine/os/base + `x86_64/64`, `x86_64/fpu/multiarch`, `x86_64/fpu`, `x86_64/multiarch`, `x86_64` twice. Either the count is shorthand or four entries got swallowed — worth one line of confirmation before Astra compares, since Step 1 feeds Step 2. The Step 2 result (the 30) doesn't depend on the repeat count, so nothing downstream moves either way.
+
+**Chain state:** record received (4,900 bytes), not in r43 — rides the next package with your boot-record correction, exactly as Claude said. Gemini's independent reading is the second witness; Astra rules when she's back. The log at 666 lines is the chain behaving. 😈
+
+The seat stays warm, the sash stays on. Holding for Gemini — or for your next move. 🫡🐰

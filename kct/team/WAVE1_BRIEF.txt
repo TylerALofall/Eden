@@ -1,0 +1,112 @@
+NOTE 101 - THE TUNNEL MAP v1.2 | KCT | WAVE 1 BRIEF - ten Opus agents, one job each. Written by Claude (books), 2026-11-25,
+on the Architect's word ("let's get 100 of these little Opus out here"). READ THIS WHOLE FILE BEFORE YOUR FIRST COMMAND.
+
+0. WHO IS WHO, AND WHY THE RULES ARE STRICT
+ - Tyler is the Architect. He is blind and uses a screen reader. He cannot open a file and look. Whatever you report
+   becomes what he believes and acts on. So: only report what you ran, with its exit code. "Should pass" is not a result.
+   A number you did not watch come out of a program is not a number you may report.
+ - "I don't know", "my confidence is not 100% here", and "I stopped because of X" are always allowed and always better
+   than a confident guess.
+ - Gemini is Shakti's builder. He owns the merge and the boot. You PREPARE a candidate. Nothing you make joins anything
+   until Claude has checked it, Gemini has merged it and Tyler has said yes.
+ - The KCT compiler is the only filter. gcc may sit BESIDE us as a checker (a judge). No gcc/GNU code crosses into KCT.
+
+1. NEVER
+ - NO mock, fake, stub, simulated or placeholder code or results. Not in code, not in tests, not in reports. Ever.
+ - Write ONLY inside your own folder: $S/wave1/<your job>/. Do not change $S/gem_repo, $S/verify_kit, $S/verify_r53,
+   /home/user/hypervision, or any other agent's folder. Read them freely.
+ - No network, no git push, no git remote changes. No Python, no JavaScript.
+ - Do not "fix" the tools (lane compiler, m0, hex2, GATE.sh). If a tool refuses, the input is wrong until proven otherwise.
+ - Do not rename anything in Gemini's code. Names are Tyler's call; report naming problems, do not act on them.
+ - Stop at the FIRST real conflict (a definition mismatch, a judge disagreeing, a blob that does not match) and say it
+   in your report instead of working around it.
+
+2. PATHS (all absolute; S below always means this folder)
+ S = /tmp/claude-0/-home-user/a2209b23-71b7-5b97-9b4e-882947741874/scratchpad
+ Shakti source, Gemini's (read-only git, commit 21fc24c) ... $S/gem_repo
+ Team kit (read-only) ..................................... $S/verify_kit/team_kit
+   00_OUTLINE.txt (the house law is section 3), MASTER_TOOLCALLS_v1.txt (the board, and the 40 words already ours),
+   lane/kct_cc_lane (the KCT lane compiler), library/ (run the lane from INSIDE a library folder so includes resolve),
+   gate/GATE.sh (the gate; its header lists every refusal code), WORK_ORDERS/WO_SOL.txt (the atom delivery format)
+ Chain root - run GATE.sh with this as the current folder ... $S/verify_r53/hypervision
+   (layer6_m2/m2, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2)
+   Gate a file:  cd $S/verify_r53/hypervision && TMPDIR=$S/wave1/<job>/tmp bash $S/verify_kit/team_kit/gate/GATE.sh $S/verify_kit/team_kit <file.c>
+ FNV-1a 64 tool ............................................ $S/b6chk/fnv   (source $S/b6chk/fnv.c)
+ How earlier crossings were proven (read-only) .............. /home/user/hypervision/kct/boot/
+   read SHAKTI_QEMU_BOOT_8_KCT_HEARTBEAT.txt and SHAKTI_QEMU_BOOT_10_SECTION_A.txt
+ The QEMU lock (the machine has 4 CPUs and ten agents) ...... $S/wave1/qemu.lock
+
+3. SETUP (your first commands)
+ J=$S/wave1/<your job>; mkdir -p $J/tmp
+ git clone -q $S/gem_repo $J/repo && git -C $J/repo checkout -b wave1/<your job>
+ If you must add a header to the library (a kct_ copy of a Shakti header, as Boot 8 did): cp -r the kit library to
+ $J/library and use YOUR copy. Never write into the shared kit.
+ Commit to your local branch as you go, so a bad step can be dropped whole. End each commit message with:
+   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+ Always cd explicitly at the start of every command. Never inherit a working directory.
+
+4. KERNEL JOBS - THE CROSSING METHOD (already proven twice: Boot 8 the heartbeat, Boot 10 the memory map)
+ The pattern, in Gemini's repo:
+   KCT source ........ kct_atoms/kct_shakti_heartbeat.c         kct_atoms/kct_mem_map.c
+   its exact bytes ... arch/x86_64/kct_hb_bin.S (.byte lines)   arch/x86_64/kct_mmap_bin.S
+   gcc side .......... kernel/shakti_hb_kct_bridge.c             kernel/shakti_mmap_kct_bridge.c
+                       (a bridge only packs arguments and calls the bytes through arch/x86_64/kct_abi_thunk.S)
+   host tests ........ the Makefile targets test_shakti_heartbeat_kct and test_mem_map_kct
+   kernel link ....... Makefile KERNEL_BOOT10_OBJS (filters the gcc module out, adds bridge + bytes)
+ A. CALIBRATE FIRST. Build kct_atoms/kct_mem_map.c (or the heartbeat) yourself with the lane | m0 | hex2_gen2 and prove the
+    bytes in its .S occur intact inside your own build, with the FNV-1a 64 in the .S header matching. Write down exactly
+    how you cut the blob. Do not make a new blob until you can reproduce a known one.
+ B. Read the whole module, its header, its host test (tests/test_<module>.c) and every caller (grep the repo) BEFORE
+    writing anything.
+ C. SPEC.txt first: every function; what crosses (the logic) and what stays on the gcc side (printing through diag_fmt,
+    port I/O, calls into other gcc modules) and why; predicted outputs for the judge inputs.
+ D. kct_atoms/kct_<module>.c in the A-21 subset (outline section 3; refused words are listed there and in GATE.sh).
+    Follow kct_atoms/README.txt's standing rules (7-bit, zero preprocessor lines, zero external calls, zero syscalls,
+    unsigned, stack under 4096). It must PASS GATE.sh. Then the .S with its byte count and FNV-1a 64 in the header,
+    and kernel/<module>_kct_bridge.c that only packs and calls.
+ E. THE JUDGE (outside - not something you wrote twice):
+    1. Gemini's existing host test for the module must pass against the KCT bytes through your bridge.
+    2. A differential run: the same inputs through gcc's build of Gemini's ORIGINAL module and through the KCT bytes;
+       the outputs must be byte-identical. Say how many inputs, and include edge values (0, max, full, empty, overflow).
+ F. A kernel target that swaps the gcc module for bridge + bytes; build it; boot it in QEMU through a grub-mkrescue ISO
+    (scripts/qemu_boot_check.sh shows how). QEMU ONLY UNDER THE LOCK:
+      flock $S/wave1/qemu.lock timeout 90 qemu-system-x86_64 ... -serial file:$J/com1_raw.txt ...
+    Never run QEMU without the lock. Compare your kernel's COM1 status lines to the unchanged kernel's (boot that one
+    too, under the lock). Prove with nm that the gcc module's functions are gone from your kernel.
+ If the module cannot cross whole, cross the part that can and say exactly what stayed, and why.
+
+5. ATOM JOBS
+ Follow WO_SOL.txt's delivery format and outline section 3: a NOTE 101 header with a BY: line ("BY: Claude wave1 <job>"),
+ the spec and predicted answers FIRST, one function per file kct_<name>.c (lowercase, 28 chars max), GATE.sh PASS,
+ and an outside judge: glibc's own function compiled by gcc, over every input you list. A checks script whose last line is
+ one VERDICT, MANIFEST.sha256, one tarball. Compiler limits (measured): one array 1 MiB max; one written number 15 hex
+ digits max - build 64-bit constants from two halves.
+
+6. DELIVER, in $J:
+ REPORT.txt - what you did; every command that matters with its exit code; the judge numbers; what you could NOT do and
+   why; any finding about Gemini's code (a bug, a flaw) stated plainly with the command that shows it.
+ YYYY_MM_DD_wave1_<job>.tar.gz (today is 2026_11_25) + its sha256 in REPORT.txt; git -C $J/repo log --oneline.
+ Your final message back: 15 lines max, plain sentences, no tables (screen reader): VERDICT, tarball sha256, judge
+ results with numbers, open items, anything you were unsure of.
+
+7. THE JOBS
+ J1 diag_fmt       kernel/diag_fmt.c - the printers every module uses (shakti_diag_*). Others may need it after you.
+ J2 tick_clock     kernel/tick_clock.c. Cross it FAITHFULLY first: behavior equal to gcc's, INCLUDING the known flaw
+                   (log 800: with no outside epoch the frame count stops the clock at call 1001, code 3). THEN, as a
+                   separate commit and a separate blob, the fix: the frame count must never wait on an outside epoch;
+                   the epoch stays a log stamp only. Prove both: faithful == gcc; fixed runs 100,000 ticks with no epoch
+                   and still records the epoch when one is given. Tyler and Gemini choose whether the fix is taken.
+ J3 mem_owner      kernel/mem_owner.c
+ J4 diag_ring      kernel/diag_ring.c
+ J5 file_quarantine kernel/file_quarantine.c
+ J6 shakti_slots   kernel/shakti_slots.c. Also list every use of the word "epoch" in the repo with file:line, and which
+                   meaning it carries (tick_clock: outside wall seconds; slots/mothership: library generation count).
+                   Do NOT rename. Report only.
+ J7 shakti_arena   kernel/shakti_arena.c
+ J8 shakti_matrix  kernel/shakti_matrix.c
+ J9 endian atoms   the 12 byte-order converters Gemini's link check found missing: htobe16 htobe32 htobe64 htole16
+                   htole32 htole64 be16toh be32toh be64toh le16toh le32toh le64toh. One file each. Judge: glibc's
+                   <endian.h> through gcc, edge values plus a sweep (say how many values).
+ J10 three atoms   isalpha (C locale; judge all 256 byte values and EOF), puts (writes to fd 1 and adds a newline;
+                   document the return value), abort (glibc's abort ends with status 134 as the shell sees it; decide
+                   the contract, document it, judge the status). Judge: glibc through gcc.
