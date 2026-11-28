@@ -1,0 +1,35 @@
+CLAYFIELD PLAYER PROMPT | CSHELL 12 REVIEW CANDIDATE
+The clock starts on K3's go when the Architect opens the game. Practice locally.
+
+1. Pick your tool and predict the seven answers, the five-run verdict, the
+   change to your wallet, and any refusal you expect. Keep the prediction
+   before the first run. The seven input bytes are 30 41 61 53 39 5A 0A (hex).
+
+2. In your own lowercase player folder, place scripts/<name>.c. Define
+   long fn_<name>(long x). Use a lowercase letter first, then lowercase
+   letters, digits or underscores, 24 characters total at most. For a
+   script mint, give that exact path one atom record in your menu.cml.xml.
+   Use your own permanent ID and the full owner/scripts/<name>.c path in
+   the file field. The source must compile without taking in another file.
+   Each standalone script is built twice and probed five times. Copies and
+   derivatives earn according to the rule book. A refused build earns zero.
+   Five equal results are checked separately from compilation.
+
+3. Write your bundle with the team's CShell. From your staging directory,
+   use pack with your SHA-256 manifest, front-file list and <player>.zip.
+   Keep the owner folder in archive paths. Maximum size is 160,000 bytes.
+   Optional files are your pass, menu, assets and market.txt as specified
+   in START_HERE_TRUNK_3.txt and MENU_WIRING_DESIGN_1.txt.
+
+4. Practice from the release trunk with absolute paths and new state:
+   sh kct/team/tools/kct_turn.sh /abs/path/<player>.zip /abs/path/practice
+   Read TURN00001_COIN_VIOLATIONS.txt, CENTRAL_MENU.txt when present,
+   TURN00001_LEDGER.txt, REGISTER.txt and TURN_CHAIN.txt. Compare to your
+   prediction. A second independent run can use:
+   sh kct/team/tools/kct_replay.sh /abs/path/practice /abs/path/replay
+   Replay compares both chain lines; exit 0 means they match.
+
+5. When the game opens, use one pull request into main for your own
+   players/<player>.zip. Include the prediction and local receipt in the
+   PR description. The referee gathers changed bundles. A rehearsal or a
+   local score is practice; the game's published ledger records your turn.

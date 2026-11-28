@@ -8,7 +8,7 @@
  * Event line grammar (space-separated tokens, # comments ignored):
  *   SUBMIT <model> <entity> <kind:S|O> <has_pixels:0|1> <claimed_det:0|1>
  *          <lane_rc> <m0_rc> <hex2_rc> <src_sha> <elf_fnv_hex>
- *          <r1> <r2> <r3> <r4> <r5> <probe_sig> <calls_csv>
+ *          <r1> <r2> <r3> <r4> <r5> <probe_sig> <calls_csv> [MENU_OK|MENU_NO]
  *   LIST   <model> <entity> <price_copper>
  *   BUY    <buyer> <entity>
  *   ACCUSE <accuser> <entity> <p1> <p2>
@@ -50,14 +50,21 @@ void ac_record_log(struct ac_state* st, int32_t code, int32_t actor, int32_t oth
     h = ac_fnv_mix_i32(h, other);
     h = ac_fnv_mix_i32(h, delta);
     st->chain_head = h;
-    if (st->log_count < AC_MAX_LOG) {
-        idx = st->log_count;
+    st->last_log_code = code;
+    idx = st->log_count;
+    st->log_count = idx + 1;
+    if (idx >= st->log_keep_from) {
+        idx = st->log_kept;
+        if (idx >= AC_MAX_LOG) {
+            st->log_overflow = 1;
+            return;
+        }
         st->log_code[idx] = code;
         st->log_actor[idx] = actor;
         st->log_other[idx] = other;
         st->log_delta[idx] = delta;
         st->log_hash[idx] = h;
-        st->log_count = idx + 1;
+        st->log_kept = idx + 1;
     }
 }
 
@@ -347,6 +354,9 @@ void ac_handle_submit(struct ac_state* st, uint8_t* buf, int32_t pos, int32_t en
     int32_t eid;
     int32_t called_other;
     int32_t mint_amt;
+    int32_t gate_s;
+    int32_t gate_e;
+    int32_t menu_ok;
 
     k = 0;
     while (k < 17) {
@@ -357,6 +367,16 @@ void ac_handle_submit(struct ac_state* st, uint8_t* buf, int32_t pos, int32_t en
         k = k + 1;
     }
 
+    /* Old event records have no menu token; their original result is preserved.
+       CShell 12 supplies an explicit decision for every new submission. */
+    menu_ok = 1;
+    if (ac_next_tok(buf, pos, end, &gate_s, &gate_e)) {
+        menu_ok = gate_e - gate_s == 7 &&
+            buf[gate_s] == 'M' && buf[gate_s + 1] == 'E' &&
+            buf[gate_s + 2] == 'N' && buf[gate_s + 3] == 'U' &&
+            buf[gate_s + 4] == '_' && buf[gate_s + 5] == 'O' &&
+            buf[gate_s + 6] == 'K';
+    }
     model = ac_parse_model(buf, ts[0], te[0]);
     if (model < 0 || st->closed != 0) {
         return;
@@ -405,6 +425,7 @@ void ac_handle_submit(struct ac_state* st, uint8_t* buf, int32_t pos, int32_t en
     }
 
     if (st->entity_count >= AC_MAX_ENTITIES) {
+        ac_record_log(st, AC_LOG_FULL, model, -1, 0);
         return;
     }
 
@@ -436,7 +457,7 @@ void ac_handle_submit(struct ac_state* st, uint8_t* buf, int32_t pos, int32_t en
     } else if (is_obj != 0 && has_pix == 0) {
         /* AM-12: object without its own drawn pixels mints 0s */
         ac_record_log(st, AC_LOG_MINT_ZERO, model, eid, 0);
-    } else if (is_obj == 0 && called_other != 0) {
+    } else if (is_obj == 0 && (called_other != 0 || menu_ok == 0)) {
         /* AM-10: script built on another player's script mints 0s */
         ac_record_log(st, AC_LOG_MINT_ZERO, model, eid, 0);
     } else {
@@ -510,7 +531,7 @@ void ac_handle_buy(struct ac_state* st, uint8_t* buf, int32_t pos, int32_t end) 
         return;
     }
     eid = ac_find_entity_name(st, buf, ts[1], te[1]);
-    /* C2: Never silently drop a refused BUY — log explicit AC_LOG_BUY_REFUSE! */
+    /* C2: Never silently drop a refused BUY - log explicit AC_LOG_BUY_REFUSE! */
     if (eid < 0 || st->ent_listed[eid] == 0) {
         st->total_buy_refused = st->total_buy_refused + 1;
         ac_record_log(st, AC_LOG_BUY_REFUSE, buyer, eid, 0);
@@ -725,14 +746,13 @@ void ac_handle_close(struct ac_state* st) {
     ac_record_log(st, AC_LOG_CLOSE, st->coin_winner, st->sudden_death, best);
 }
 
-int32_t ac_process_buffer(struct ac_state* st, uint8_t* buf, int32_t len) {
+int32_t ac_feed_lines(struct ac_state* st, uint8_t* buf, int32_t len) {
     int32_t p;
     int32_t le;
     int32_t ks;
     int32_t ke;
     uint8_t c0;
 
-    ac_init(st);
     p = 0;
     while (p < len) {
         le = p;
@@ -763,12 +783,19 @@ int32_t ac_process_buffer(struct ac_state* st, uint8_t* buf, int32_t len) {
         }
         p = le + 1;
     }
+    if (st->log_overflow) return -2;
     return st->log_count;
+}
+
+int32_t ac_process_buffer(struct ac_state* st, uint8_t* buf, int32_t len) {
+    ac_init(st);
+    return ac_feed_lines(st, buf, len);
 }
 
 int32_t ac_dispatch(int32_t op, struct ac_state* st, uint8_t* buf, int32_t len) {
     if (op == 1) {
         return ac_process_buffer(st, buf, len);
     }
+    if (op == 2) return ac_feed_lines(st, buf, len);
     return -1;
 }

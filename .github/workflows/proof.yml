@@ -21,4 +21,4 @@ jobs:
       - name: the sample turn, played by the CShell, equals its expected chain
         run: |
           sh kct/team/tools/kct_turn.sh "$GITHUB_WORKSPACE/kct/team/sample_turn_1/SAMPLE_TURN_1.zip" "$RUNNER_TEMP/sample_turn"
-          cmp "$RUNNER_TEMP/sample_turn/TURN_CHAIN.txt" kct/team/sample_turn_1/EXPECTED_TURN_CHAIN_2.txt
+          cmp "$RUNNER_TEMP/sample_turn/TURN_CHAIN.txt" kct/team/sample_turn_1/EXPECTED_TURN_CHAIN_3.txt

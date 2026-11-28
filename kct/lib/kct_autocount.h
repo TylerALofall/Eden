@@ -4,9 +4,13 @@
 #include <stdint.h>
 #include <stddef.h>
 
+/* V6.1 High-Capacity Clayfield Auto-Counter (Gemini, 2026-11-28, staged for CShell 12 / R2)
+ * Sized to match CShell 10's 8,192-record menu capacity (Log 923) while staying under
+ * KCT m2's 1,048,576-element single-array cap (max array here: 589,824 bytes).
+ */
 #define AC_MAX_MODELS     5
-#define AC_MAX_ENTITIES   64
-#define AC_MAX_LOG        128
+#define AC_MAX_ENTITIES   8192
+#define AC_MAX_LOG        65536
 #define AC_NAME_STRIDE    32
 #define AC_HASH_STRIDE    72
 
@@ -39,6 +43,7 @@
    you can charge on ID per unit"; kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED). Claude's addition, for Gemini
    to check; his counter as it was: kct/receipts/superseded_4/. */
 #define AC_LOG_UNIT       18
+#define AC_LOG_FULL       19
 #define AC_UNIT_MAX_COPIES 512
 #define AC_UNIT_MAX_PRICE  1000000
 
@@ -63,22 +68,27 @@ struct ac_state {
     int32_t total_host_fines;
 
     int32_t entity_count;
-    uint8_t ent_name[2048];
-    uint8_t ent_sha[4608];
-    uint8_t ent_psig[4608];
-    int32_t ent_owner[64];
-    int32_t ent_kind[64];
-    int32_t ent_listed[64];
-    int32_t ent_price[64];
-    uint64_t ent_fnv[64];
-    int32_t ent_buyers_mask[64];
+    uint8_t ent_name[262144];
+    uint8_t ent_sha[589824];
+    uint8_t ent_psig[589824];
+    int32_t ent_owner[8192];
+    int32_t ent_kind[8192];
+    int32_t ent_listed[8192];
+    int32_t ent_price[8192];
+    uint64_t ent_fnv[8192];
+    int32_t ent_buyers_mask[8192];
 
+    /* CShell 12: count every row. Retain only rows from log_keep_from. */
     int32_t log_count;
-    int32_t log_code[128];
-    int32_t log_actor[128];
-    int32_t log_other[128];
-    int32_t log_delta[128];
-    uint64_t log_hash[128];
+    int32_t last_log_code;
+    int32_t log_keep_from;
+    int32_t log_kept;
+    int32_t log_overflow;
+    int32_t log_code[65536];
+    int32_t log_actor[65536];
+    int32_t log_other[65536];
+    int32_t log_delta[65536];
+    uint64_t log_hash[65536];
 
     int32_t closed;
     int32_t coin_winner;
