@@ -1,0 +1,4 @@
+OK: gather taken 1 refused 0 unchanged 0 none 5 -> GATHERED.zip GATHER_REPORT.txt GATHER_PENDING.txt: play the turn
+OK: turn 1 players 0 entities 0 violations 0 receipt 59dfa5e77caf7163 chain 5afb7f36fc3311e9 scripts 2 -> TURN00001_WORLD.cml.xml WORLD.ppm MINIMAP.txt SPOKEN.txt RECEIPT.sha256 VIOLATIONS.txt ZIP.zip
+OK: probes turn 1 scripts 2 may_run 1 accusations 0 -> build/RUN.sh
+OK: coin turn 1 events 2 in_all 2 counter_rows 2 receipt 17145bba2b249d03 chain 461bcdd39e1fa128 -> TURN00001_EVENTS.txt LEDGER.txt SCOREBOARD.txt COIN_VIOLATIONS.txt COIN_RECEIPT.sha256
