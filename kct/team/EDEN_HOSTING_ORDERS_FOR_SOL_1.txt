@@ -1,0 +1,80 @@
+EDEN HOSTING - ORDERS FOR SOL, EDITION 1 (2026-11-28, written by Claude at the Architect's word)
+
+The Architect: "Push it to ghe repo I'll have Sol tune it in from there if you give me an instruction ... but I don't
+want powershell dingdongs running it ... I know they host it but the C script is what we need not COM".
+
+WHAT YOU ARE TUNING IN
+  The public repository TylerALofall/Eden holds the trunk: every file MANIFEST.sha256 names, plus the manifest. Read
+  CLAUDE.md first (it loads RULINGS_LIST.txt, the Architect's rulings word for word), then kct/team/HOSTING_DESIGN_1.txt
+  (the hosting plan and every ruling on it), then this page. Your job: make GitHub run the Clayfield referee - one tick
+  every 5 minutes, skipped when no player has gone (log 903) - with nothing but our own C program doing the work.
+
+THE ONE RULE: THE C PROGRAM DOES THE WORK
+  - kct/team/tools/kct_cshell is the worker: C99 built by our own compiler (KCT) from kct/team/tools/kct_cshell_10.c, a
+    static Linux x86-64 program that needs nothing installed. It gathers the bundles, plays the turn, counts the coin,
+    writes every output and chains it.
+  - kct/team/tools/kct_referee.sh, kct_turn.sh and kct_replay.sh are launchers, plain POSIX sh with no logic: they make
+    folders, make links, and start the CShell and the frozen compiler chain (Option B, log 859). Run them with sh.
+  - NOT ALLOWED, ANYWHERE IN THE CHAIN: PowerShell or pwsh; Windows COM; Python (log 115); cc, gcc, g++ (cut off, log
+    859); any host tool writing or changing a turn's output (House Law Notice 2; AM-17 fines it). GitHub only hosts and
+    starts the job; it decides nothing.
+  - The machine is Linux x86-64: runs-on ubuntu-latest, and every step says shell: sh. Never windows-latest (that brings
+    PowerShell) and never macOS (our programs are Linux programs).
+
+THE LAYOUT IN THE REPOSITORY
+  players/<name>.zip   one bundle a player - gemini opus kimi sol astra tyler - at most 160,000 bytes. A player hands in
+                       by committing its OWN bundle only (Article II: its own keys); the CShell refuses a pass found in
+                       another player's bundle anyway.
+  state/               the game's state folder, committed after every tick. Its .gitignore is exactly the text of
+                       kct/team/HOSTING_STATE_GITIGNORE.txt (it leaves out only the links the launcher makes again every
+                       run, and the hand-off GATHERED.zip; every turn's zip is kept as TURN<n>_ZIP.zip - the record).
+
+THE REFEREE JOB - PROPOSED, YOURS TO TUNE (.github/workflows/referee.yml):
+  name: referee
+  on:
+    schedule:
+      - cron: '*/5 * * * *'
+    workflow_dispatch:
+  concurrency:
+    group: referee
+    cancel-in-progress: false
+  permissions:
+    contents: write
+  jobs:
+    tick:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - name: one referee tick - the C program decides, the shell only launches
+          shell: sh
+          run: sh kct/team/tools/kct_referee.sh "$GITHUB_WORKSPACE/players" "$GITHUB_WORKSPACE/state"
+        - name: keep what the C program wrote
+          shell: sh
+          run: |
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state
+            git diff --cached --quiet || { git commit -m "referee tick"; git push; }
+  One tick at a time (the concurrency group); a tick with no new bundle writes nothing, so nothing is committed. The job
+  only checks out, launches and commits what the CShell wrote - it never edits a file itself.
+
+BEFORE THE CLOCK IS SWITCHED ON - PROVE IT FROM A FRESH CLONE, ON THE LINUX RUNNER
+  1. printf 'check MANIFEST.sha256\n' | kct/team/tools/kct_cshell
+       every file the manifest names the same; exit 0.
+  2. sh kct/team/tools/kct_turn.sh "$PWD/kct/team/sample_turn_1/SAMPLE_TURN_1.zip" /tmp/sample_turn
+     cmp /tmp/sample_turn/TURN_CHAIN.txt kct/team/sample_turn_1/EXPECTED_TURN_CHAIN_2.txt
+       exit 0 both; the sample pays Sol 1 silver.
+  3. sh kct/team/tools/kct_replay.sh "$PWD/state" /tmp/replay_check   (once state/ holds a turn)
+       REPLAY_REPORT.txt says SAME - anyone can prove the referee played honestly.
+  If any of these differs on GitHub's machine, stop and send it back here: everything built on GitHub comes back to be
+  checked, and what does not work does not get included (log 792).
+
+WHAT STAYS AS IT IS
+  - THE CLOCK STAYS OFF until the Architect starts the first game (K3's 48-hour go, AM-16). Tune it, prove it, leave the
+    schedule switched off.
+  - Copilot's review of hand-ins (the cherubim, log 904) is eyes only - never a gate, never a filter.
+  - You leave every log alone (log 792): no one edits the chained log or a turn's output by hand.
+  - Shakti herself - her finished build - never goes on GitHub (log 917); today's files about her may.
+  - LICENSE.txt (the Eden Model Protection License, draft 5, not yet reviewed by a lawyer) covers the team's work; the GNU
+    files keep their own licenses.
+  - Still to build in the trunk, not your job here: the counter's limits (item 6, with Gemini), the player prompt (7).
