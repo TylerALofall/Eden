@@ -262,3 +262,72 @@ ADDENDUM 10 (2026-11-28) - ITEM 5 DONE (log 909): THE MENU SIZED FOR THOUSANDS. 
   each); a menu handed in ADDS to the kept menu and an ID is permanent; places are the player's present layout; room for
   8,192 records in all and 1,000,000 bytes a player; a central menu of any size; find <word>. Measured: 8,192 records,
   a turn in 2.1 s. Next on the list: item 6, the counter's limits, with Gemini.
+
+ADDENDUM 11 (2026-11-28) - THE PRE-LAUNCH REVIEW, CHECKED, AND THE PLAN FOR ITS REPAIRS (log 923). A review relayed by the
+  Architect (its author not named; signed with a rabbit) asks for four repairs before unattended play and two launch
+  checks. Its own list, Eden_Prelaunch_Repair_List.txt, did not arrive here. Every finding was checked against the code at
+  commit 507b4a6 before this plan was written:
+  R1 THE PLAYERS' PROGRAMS RUN WHERE THE WRITE KEY IS - CONFIRMED. .github/workflows/referee.yml is ONE job with
+     "permissions: contents: write" (lines 13-14); its checkout (line 22) leaves the key in the local git config
+     (actions/checkout v4, action.yml: persist-credentials, default true); kct_turn.sh then runs build/RUN.sh - the
+     players' programs - in that same job. Our own open item (log 885): a deliberate stack overrun could still reach the
+     open stub.
+  R2 TOOL 65 AND ROW 129 - CONFIRMED. kct/lib/kct_autocount.h: AC_MAX_ENTITIES 64, AC_MAX_LOG 128.
+     kct_autocount_core.c line 407: at 64 entities a SUBMIT returns with no row and no mint; ac_record_log (line 44):
+     past 128 rows the wallets and the counter's chain still change, but no row is kept. The ledger says when either is
+     full (kct_cshell_10.c, cn_ledger) - the player is still not paid. The menu holds 8,192 records.
+  R3 A COIN RETRIED AFTER AN INTERRUPTION APPENDS ITS EVENTS TWICE - CONFIRMED. cmd_coin (kct_cshell_10.c line 5310)
+     appends EVENTS.txt (line 5367) before the ledger, the scoreboard, the receipts and the chain line (line 5433); the
+     coin may run again while the chain's last line is a turn line (it is, until line 5433), so a retry appends again.
+     A SECOND HOLE OF THE SAME KIND, found here: gt_commit (the gather's fingerprints) runs AFTER the chain line - stopped
+     between the two, the coin is done but the bundles still look new, and the next tick would play them again.
+     On GitHub an interrupted job keeps nothing (the state stays at its last commit); these holes are a bench's that keeps
+     its state folder from tick to tick.
+  R4 THE EVENT HISTORY HAS A CEILING - CONFIRMED. line 5371: read_file("EVENTS.txt", cev, 1048000), after the append;
+     past 1,048,000 bytes it returns -1 and the coin stops with code 8, this turn's lines already appended. The central
+     menu's atom status reads the same buffer (line 5089).
+  LAUNCH CHECK 1 - CONFIRMED. A script is paid on its SUBMIT with no menu record at all; a central-menu atom row shows
+     only the compiler's three codes (lane, m0, hex2: line 5117), not the five-run verdict; no check was found that one
+     script is named by only one atom ID (the menu code checks only the path's form, line 5075).
+  LAUNCH CHECK 2 - CONFIRMED. GitHub's public API: 2 runs of proof, 0 of referee; the clock is off.
+  THE REVIEWER'S OWN RUNS (Sol's tool through the referee in a fresh local game: paid once, the unchanged bundle skipped
+  on the next tick, both chain lines replayed byte for byte; 5,009 of 5,009 manifest files clean) are the reviewer's
+  report - not rerun here.
+
+  THE PLAN - PROPOSED for Captain Astra; Gemini checks every change to his counter; nothing built before the Architect's go.
+  ORDER: R1 first (the wall around the key - the rehearsal needs it), then R3 and R4 together (both live in cmd_coin) -
+  CShell 11, which changes no output; then R2 and launch check 1 - CShell 12, which changes the ledger; then the rehearsal.
+  R1 - TWO JOBS. "play": permissions contents: read; checkout with persist-credentials: false; the referee launcher; the
+     state folder handed on as an artifact. "publish": needs play; permissions contents: write; no player program runs in
+     it; before anything is kept our CShell checks the new state against the committed one - a new command, settle: the
+     new TURN_CHAIN.txt starts with the old one byte for byte and adds nothing, or exactly one turn line and its coin
+     line; every file of an earlier turn (TURN<k>_* below the new turn) is there with the same bytes; the new turn's world
+     and coin receipts check (every file they name has its fingerprint). A tampering program could then reach no earlier
+     turn and nothing outside state/. publish pushes to the branch the run started on, so a rehearsal never touches main.
+  R3 + R4 - THE COIN WRITES WHOLE FILES ONLY; THE CHAIN LINE IS ITS LAST WRITE. EVENTS.txt is never appended again: it
+     is rebuilt whole every coin from TURN00001_EVENTS.txt ... TURN<n>_EVENTS.txt, in pieces of at most 1,000,000 bytes,
+     fingerprinted as it goes; Gemini's counter is fed the same pieces, whole lines only (a new op 2 in ac_dispatch: go on
+     without starting over); the atom status reads the pieces too. They are the same bytes the appends made, so every
+     receipt and every chain stays as it is - PREDICTED: every old game through CShell 11 == CShell 10, byte for byte.
+     gt_commit moves before the chain line (running it twice does nothing the second time). A tick that finds the chain
+     ending in a turn line finishes that turn - build, probes, coin, each writing whole files - instead of refusing; the
+     CShell decides it by an exit code, the launcher only follows it.
+  R2 - THE COUNTER SIZED TO THE MENU, AND NEVER SILENT. AC_MAX_ENTITIES 8,192 (the menu's room). Every row is counted and
+     chained for the whole game; only THIS turn's rows are kept and listed (room for 65,536 - a turn's event lines fit in
+     262,144 bytes, so far fewer), each numbered by its place in the whole game; a full register files a row of its own.
+     The ledger lists the wallets, the totals, this turn's new entities and this turn's rows; the whole register becomes a
+     file of its own, REGISTER.txt, written whole every coin and in the coin receipt (a ledger listing everything every
+     turn would grow without end in the repository). This changes the ledger's bytes and so every chain from the first coin
+     line: a CShell 11 game will not replay under CShell 12 (as CShell 8 under 9), the sample turn gets
+     EXPECTED_TURN_CHAIN_3.txt; no game has started. TO MEASURE, not guess: a coin's time with 8,192 entities (each SUBMIT
+     looks through the register).
+  LAUNCH CHECK 1 - THE MENU RULE FOR CALLABLE TOOLS, from the Architect's words (log 892: "Or it's not searchable, not
+     call able, not usable, not printable, it's chaos, there's no menu, and breaks by next week"). PROPOSED: a script is
+     paid only when its maker's menu holds exactly one atom record naming it - one owner, one ID, the matching
+     scripts/<name>.c; without one it is filed and earns nothing; the central menu's atom row shows the five-run verdict
+     (steady, flaky and fined, or not run) beside the compiler's codes. A game rule: Captain Astra's to rule first.
+  LAUNCH CHECK 2 - THE REHEARSAL: one hosted tick on a branch of its own, with a test bundle in players/, through play,
+     settle and publish; the published state fetched here and replayed (REPLAY_REPORT.txt SAME); the branch then removed.
+     After it, item 7: how each model hands in its next move on GitHub.
+  WAITING FOR: the reviewer's list (a pass condition for each repair - an outside judge for these tests, not written by
+  Claude), and the Architect's go.
