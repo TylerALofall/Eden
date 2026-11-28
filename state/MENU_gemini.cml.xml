@@ -18,12 +18,120 @@
       <physical_z>4</physical_z>
       <description>teal genie lantern standing on Gemini's wheel plot</description>
     </entity>
+    <entity id="G003">
+      <name>popcount8</name>
+      <type>atom</type>
+      <file>gemini/scripts/popcount8.c</file>
+      <description>counts set bits in a byte (Hamming weight atom)</description>
+    </entity>
+    <entity id="G004">
+      <name>bitrev8</name>
+      <type>atom</type>
+      <file>gemini/scripts/bitrev8.c</file>
+      <description>reverses all 8 bits in a byte (CRC and mirror atom)</description>
+    </entity>
+    <entity id="G005">
+      <name>gray_enc</name>
+      <type>atom</type>
+      <file>gemini/scripts/gray_enc.c</file>
+      <description>encodes a byte into binary reflected Gray code</description>
+    </entity>
+    <entity id="G006">
+      <name>crc8_step</name>
+      <type>atom</type>
+      <file>gemini/scripts/crc8_step.c</file>
+      <description>single-byte CRC-8-CCITT polynomial 0x07 checksum atom</description>
+    </entity>
+    <entity id="G007">
+      <name>fnv1a_byte</name>
+      <type>atom</type>
+      <file>gemini/scripts/fnv1a_byte.c</file>
+      <description>single-byte FNV-1a 32-bit hash mix step atom</description>
+    </entity>
+    <entity id="G008">
+      <name>luma_rgb</name>
+      <type>atom</type>
+      <file>gemini/scripts/luma_rgb.c</file>
+      <description>integer BT.601 photo-to-pixel luminance atom</description>
+    </entity>
+    <entity id="G009">
+      <name>dither4x4</name>
+      <type>atom</type>
+      <file>gemini/scripts/dither4x4.c</file>
+      <description>4x4 Bayer ordered-dithering pixel quantizer atom</description>
+    </entity>
+    <entity id="G010">
+      <name>rgb565_pack</name>
+      <type>atom</type>
+      <file>gemini/scripts/rgb565_pack.c</file>
+      <description>packs deterministic RGB channels into a 16-bit RGB565 pixel</description>
+    </entity>
+    <entity id="G011">
+      <name>isqrt_u16</name>
+      <type>atom</type>
+      <file>gemini/scripts/isqrt_u16.c</file>
+      <description>exact integer square root atom (zero floats, 3D distance)</description>
+    </entity>
+    <entity id="G012">
+      <name>clamp_s8</name>
+      <type>atom</type>
+      <file>gemini/scripts/clamp_s8.c</file>
+      <description>deterministic color channel ramp and 0..255 clamp atom</description>
+    </entity>
+    <entity id="G013">
+      <name>ocean_fountain</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/luma_rgb.c</script>
+      <image>gemini/images/ocean_fountain.xml</image>
+      <physical_x>4</physical_x>
+      <physical_y>4</physical_y>
+      <physical_z>5</physical_z>
+      <description>azure ocean fountain on Gemini's wheel plot</description>
+    </entity>
+    <entity id="G014">
+      <name>brass_astrolabe</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/isqrt_u16.c</script>
+      <image>gemini/images/brass_astrolabe.xml</image>
+      <physical_x>3</physical_x>
+      <physical_y>3</physical_y>
+      <physical_z>6</physical_z>
+      <description>brass astronomical astrolabe measuring the 7-zone wheel</description>
+    </entity>
+    <entity id="G015">
+      <name>crystal_obelisk</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/dither4x4.c</script>
+      <image>gemini/images/crystal_obelisk.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>9</physical_z>
+      <description>tall teal crystal obelisk marking Gemini's corner</description>
+    </entity>
   </menu>
   <world>
     <place>
       <item>G002</item>
       <x>78</x>
       <y>30</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G013</item>
+      <x>70</x>
+      <y>24</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G014</item>
+      <x>78</x>
+      <y>24</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G015</item>
+      <x>68</x>
+      <y>32</y>
       <z>0</z>
     </place>
   </world>

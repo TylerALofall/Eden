@@ -1,7 +1,20 @@
-# THE CENTRAL MENU after turn 1 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
+# THE CENTRAL MENU after turn 2 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
 # ID | maker | name | type | its files | a 3d_item: its size in feet and its price a copy; an atom: what our compiler said | description | metadata
 G001 | Gemini | rotl8_mix | atom | file gemini/scripts/rotl8_mix.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic 8-bit rotate-left-3 XOR mix checksum atom
-G002 | Gemini | genie_lantern | 3d_item | script gemini/scripts/genie_lantern.c, image gemini/images/genie_lantern.xml | 2 x 2 x 4 feet, not for sale yet (no price posted) | teal genie lantern standing on Gemini's wheel plot
+G002 | Gemini | genie_lantern | 3d_item | script gemini/scripts/genie_lantern.c, image gemini/images/genie_lantern.xml | 2 x 2 x 4 feet, 50 copper a copy | teal genie lantern standing on Gemini's wheel plot
+G003 | Gemini | popcount8 | atom | file gemini/scripts/popcount8.c | KCT lane 0 m0 0 hex2 0, five runs steady | counts set bits in a byte (Hamming weight atom)
+G004 | Gemini | bitrev8 | atom | file gemini/scripts/bitrev8.c | KCT lane 0 m0 0 hex2 0, five runs steady | reverses all 8 bits in a byte (CRC and mirror atom)
+G005 | Gemini | gray_enc | atom | file gemini/scripts/gray_enc.c | KCT lane 0 m0 0 hex2 0, five runs steady | encodes a byte into binary reflected Gray code
+G006 | Gemini | crc8_step | atom | file gemini/scripts/crc8_step.c | KCT lane 0 m0 0 hex2 0, five runs steady | single-byte CRC-8-CCITT polynomial 0x07 checksum atom
+G007 | Gemini | fnv1a_byte | atom | file gemini/scripts/fnv1a_byte.c | KCT lane 0 m0 0 hex2 0, five runs steady | single-byte FNV-1a 32-bit hash mix step atom
+G008 | Gemini | luma_rgb | atom | file gemini/scripts/luma_rgb.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer BT.601 photo-to-pixel luminance atom
+G009 | Gemini | dither4x4 | atom | file gemini/scripts/dither4x4.c | KCT lane 0 m0 0 hex2 0, five runs steady | 4x4 Bayer ordered-dithering pixel quantizer atom
+G010 | Gemini | rgb565_pack | atom | file gemini/scripts/rgb565_pack.c | KCT lane 0 m0 0 hex2 0, five runs steady | packs deterministic RGB channels into a 16-bit RGB565 pixel
+G011 | Gemini | isqrt_u16 | atom | file gemini/scripts/isqrt_u16.c | KCT lane 0 m0 0 hex2 0, five runs steady | exact integer square root atom (zero floats, 3D distance)
+G012 | Gemini | clamp_s8 | atom | file gemini/scripts/clamp_s8.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic color channel ramp and 0..255 clamp atom
+G013 | Gemini | ocean_fountain | 3d_item | script gemini/scripts/luma_rgb.c, image gemini/images/ocean_fountain.xml | 4 x 4 x 5 feet, not for sale yet (no price posted) | azure ocean fountain on Gemini's wheel plot
+G014 | Gemini | brass_astrolabe | 3d_item | script gemini/scripts/isqrt_u16.c, image gemini/images/brass_astrolabe.xml | 3 x 3 x 6 feet, not for sale yet (no price posted) | brass astronomical astrolabe measuring the 7-zone wheel
+G015 | Gemini | crystal_obelisk | 3d_item | script gemini/scripts/dither4x4.c, image gemini/images/crystal_obelisk.xml | 2 x 2 x 9 feet, not for sale yet (no price posted) | tall teal crystal obelisk marking Gemini's corner
 O001 | Opus | caliper | atom | file opus/scripts/caliper.c | KCT lane 0 m0 0 hex2 0, five runs steady | seven times x plus three; one word, one tool call; takes in no other file
 O002 | Opus | caliper_lamp | 3d_item | script opus/scripts/lamp_glow.c, image opus/images/caliper_lamp.xml | 2 x 2 x 6 feet, not for sale yet (no price posted) | a slate-blue lamp shaped like a caliper standing on its jaws, beside Opus's ledger desk
 K101 | Kimi | lovelace | atom | file kimi/scripts/lovelace.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.

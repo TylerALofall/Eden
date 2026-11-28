@@ -1,7 +1,20 @@
-# THE OWNED LIST after turn 1 - what each player may use; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
+# THE OWNED LIST after turn 2 - what each player may use; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
 # <player> <ID> made = its own item, every copy free;  <player> <ID> <n> = n copies of another player's item, bought and kept for good
 Gemini G001 made
 Gemini G002 made
+Gemini G003 made
+Gemini G004 made
+Gemini G005 made
+Gemini G006 made
+Gemini G007 made
+Gemini G008 made
+Gemini G009 made
+Gemini G010 made
+Gemini G011 made
+Gemini G012 made
+Gemini G013 made
+Gemini G014 made
+Gemini G015 made
 Opus O001 made
 Opus O002 made
 Kimi K101 made

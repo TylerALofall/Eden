@@ -1,0 +1,36 @@
+THE COIN LEDGER after turn 2 - Gemini's counter (kct/lib/kct_autocount_core.c) run over every line of EVENTS.txt, every turn in order: the running total.
+event lines this turn 11, in all 23
+counter rows 23, rows this turn 11
+counter chain 0x9c916e4aebfd7f31
+a failure costs 0 copper (AC_FAIL_TAX); it earns nothing and is filed - the 2-copper tax is gone (log 890)
+WALLETS (100 copper = 1 silver, 100 silver = 1 gold; a wallet may go below zero)
+  Gemini 10 silver 0 copper (1000 copper) - minted 10, failures 1, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Opus 1 silver 0 copper (100 copper) - minted 1, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Sol 0 copper (0 copper) - minted 0, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Astra 0 copper (0 copper) - minted 0, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Kimi 5 silver 0 copper (500 copper) - minted 5, failures 3, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+TEAM BANK 0 copper
+TOTALS failures 4, false determinism fines 0, copies 1, wrong accusations 0, bounties 0, patent payments 0, refused uses 0, false ads 0, host fines 0
+REGISTER 18 of 8192 entities; new this turn 9
+  clamp_s8 - Gemini, script, not listed
+  crc8_step - Gemini, script, not listed
+  dither4x4 - Gemini, script, not listed
+  fnv1a_byte - Gemini, script, not listed
+  gray_enc - Gemini, script, not listed
+  isqrt_u16 - Gemini, script, not listed
+  luma_rgb - Gemini, script, not listed
+  popcount8 - Gemini, script, not listed
+  rgb565_pack - Gemini, script, not listed
+GAME open
+ROWS (number, what, who, on what, copper)
+  13 COPY a name, source or answers already on the register: no coin - Gemini 0
+  14 MINT_SCR a script minted - Gemini on clamp_s8 100
+  15 MINT_SCR a script minted - Gemini on crc8_step 100
+  16 MINT_SCR a script minted - Gemini on dither4x4 100
+  17 MINT_SCR a script minted - Gemini on fnv1a_byte 100
+  18 MINT_SCR a script minted - Gemini on gray_enc 100
+  19 MINT_SCR a script minted - Gemini on isqrt_u16 100
+  20 MINT_SCR a script minted - Gemini on luma_rgb 100
+  21 MINT_SCR a script minted - Gemini on popcount8 100
+  22 MINT_SCR a script minted - Gemini on rgb565_pack 100
+  23 LIST listed for sale - Gemini on rotl8_mix 25
