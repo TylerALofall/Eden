@@ -1,20 +1,69 @@
-# THE REFEREE - one tick: the CShell gathers the bundles changed since they last played (players/<name>.zip), plays the
-# turn if anyone has gone, and the job keeps what the CShell wrote in state/. A tick with no new bundle writes nothing.
-# THE CLOCK IS OFF until the Architect starts the first game: this runs only when started by hand (Actions, referee,
-# Run workflow). To switch the clock on (every 5 minutes, log 903), add these two lines under "on:":
+# THE REFEREE - one tick in two jobs (kct/team/HOSTING_DESIGN_1.txt ADDENDA 11-14, R1; GitHub's own advice: give each job
+# the least it needs).
+#   play     holds no key that can write: it checks out with read access only and keeps no credential on disk, runs the
+#            one referee command (our CShell gathers the bundles changed since they last played, players/<name>.zip, and
+#            plays the turn - or finds no one has gone and writes nothing), and hands its state folder on.
+#   publish  runs no player's program: our CShell's settle checks the new state against the one kept here - the chain
+#            only grows, every receipt matches its chain line, the last turn's files match their receipts - and only then
+#            is state/ committed and pushed, to the branch the run started on.
+# THE CLOCK IS OFF until the Architect starts the first game: on main this runs only when started by hand (Actions,
+# referee, Run workflow). To switch the clock on (every 5 minutes, log 903), add these two lines under "on:":
 #   schedule:
 #     - cron: '*/5 * * * *'
+# A push to a branch named rehearsal/... runs one tick on that branch - a rehearsal; main is never touched by it.
 name: referee
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - 'rehearsal/**'
 concurrency:
-  group: referee
+  group: referee-${{ github.ref_name }}
   cancel-in-progress: false
 permissions:
-  contents: write
+  contents: read
 jobs:
-  tick:
+  play:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: sh
+    outputs:
+      changed: ${{ steps.keep.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: one tick - the C program decides, the shell only launches
+        run: sh kct/team/tools/kct_referee.sh "$GITHUB_WORKSPACE/players" "$GITHUB_WORKSPACE/state"
+      - name: anything to keep
+        id: keep
+        run: |
+          git add -A state
+          # the CShell logs every answer in state/CSHELL_LOG.txt, an idle tick too: keep only when anything else changed
+          if git diff --cached --quiet -- state ':(exclude)state/CSHELL_LOG.txt'; then
+            echo "no one has gone: nothing to keep"
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=1" >> "$GITHUB_OUTPUT"
+          fi
+          # the links the launcher made (to this machine's trunk) are made again every run and never kept
+          find state -type l -exec rm {} +
+      - uses: actions/upload-artifact@v4
+        if: steps.keep.outputs.changed == '1'
+        with:
+          name: state
+          path: state
+          include-hidden-files: true
+          retention-days: 7
+  publish:
+    needs: play
+    if: needs.play.outputs.changed == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         shell: sh
@@ -22,16 +71,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: one tick - the C program decides, the shell only launches
-        run: sh kct/team/tools/kct_referee.sh "$GITHUB_WORKSPACE/players" "$GITHUB_WORKSPACE/state"
-      - name: keep what the C program wrote
+      - uses: actions/download-artifact@v4
+        with:
+          name: state
+          path: ${{ runner.temp }}/newstate
+      - name: settle - our CShell checks the new state against the kept one; nothing is kept unless it settles
         run: |
+          ln -s "$RUNNER_TEMP/newstate" newstate
+          printf 'settle state newstate\n' | kct/team/tools/kct_cshell || { cat SETTLE_REPORT.txt; exit 1; }
+          cat SETTLE_REPORT.txt
+          rm newstate
+      - name: keep the settled state
+        run: |
+          cp -R "$RUNNER_TEMP/newstate/." state/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state
-          # the CShell logs every answer in state/CSHELL_LOG.txt, an idle tick too: commit only when anything else changed
-          if git diff --cached --quiet -- state ':(exclude)state/CSHELL_LOG.txt'; then
-            echo "no one has gone: nothing to keep"
-          else
-            git commit -m "referee tick" && git pull --rebase origin main && git push origin HEAD:main
-          fi
+          git add -A state
+          git commit -m "referee tick"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
