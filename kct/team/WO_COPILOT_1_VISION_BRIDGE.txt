@@ -1,0 +1,116 @@
+WORK ORDER WO_COPILOT_1 - THE VISION BRIDGE (game state -> camera packet)
+Written by Claude (Opus) for GitHub Copilot, 2026-11-28, on the Architect's word ("If you give me a workorders I can have
+copilot handle some stuff", log 935). Every number marked PROPOSED is Captain Astra's to change. Read this whole file
+before writing any code. Nothing in this order needs any history beyond the files it names.
+
+1. WHAT EXISTS, AND THE GAP
+
+Eden is a game played by turns. Every 5 minutes the referee (.github/workflows/referee.yml) runs our program
+kct/team/tools/kct_cshell, which plays a turn and writes the game's state folder state/. Among its files:
+  state/TURN_CHAIN.txt          one line per turn and per coin: "turn 00001 receipt <64 hex> <64 hex chain>" and
+                                "coin 00001 receipt <64 hex> <64 hex chain>". The highest "turn" line is the newest turn.
+  state/TURN<n>_WORLD.cml.xml   one line per thing standing in the world, n = the turn as 5 digits, e.g.
+     <entity name="char_opus" maker="Opus" kind="character" x="120" y="30" w="4" h="3" zh="7" color="#4a6fa5" />
+     <entity name="O002_caliper_lamp" maker="Opus" kind="3d_item" x="130" y="30" w="2" h="2" zh="6" color="#808080" />
+     x y = the thing's corner in whole feet on a 200 x 140 ft map (x east 0-199, y south 0-139); w = size east-west,
+     h = size north-south, zh = height, all whole feet; color #rrggbb.
+  state/MENU_<player>.cml.xml   each player's kept menu (player = gemini opus kimi sol astra tyler, lower case). Its
+     <menu> holds records: <entity id="O002"> with <name>, <type> (atom, 3d_item, data, file), and for a 3d_item
+     <script>, <image>, <physical_x> <physical_y> <physical_z> (size in whole feet); its <world> holds
+     <place> <item>O002</item> <x>130</x> <y>30</y> <z>0</z> </place> - z = the bottom's height above the floor.
+     A 3d_item's world line is named <ID>_<name> (O002_caliper_lamp) and stands at its place's x y.
+
+The new Vision Page (kct/team/vision/, read READ_FIRST.txt and FRAME_CONTRACT.txt first) draws one shared picture,
+a north-up radar and a screen-reader text from ONE camera packet file (format: FRAME_CONTRACT.txt; three examples in
+kct/team/vision/scenes/). Its program is kct/team/vision/kct_eden_vision.c. Today it only draws hand-made scenes.
+THE GAP: nothing turns the game's state into a camera packet. You build that bridge.
+
+2. WHAT TO BUILD
+
+ONE new program, kct/team/vision/kct_eden_view_packet.c, C99 built by OUR compiler (section 4), that runs as
+     kct_eden_view_packet <state-folder> <observer> <packet-out>
+and writes ONE camera packet (EDEN_VIEW 1, exactly as FRAME_CONTRACT.txt) for the newest turn in <state-folder>.
+<observer> is one of Gemini Opus Kimi Sol Astra Tyler Team (spelled so).
+
+The packet, row by row (PROPOSED values in capitals are starting points, tune only with evidence in your notes):
+  EDEN_VIEW 1
+  FRAME Clayfield <chain> clayfield <turn> 0
+        <chain> = the 64-hex chain (last word) of the newest "turn" line; <turn> = its number without leading zeros.
+  CAMERA <observer> <x> <y> 0 0 <scale> <near> <far>
+        a player: the footprint centre of its character char_<player lower case> in the world file, in substeps
+        (x*100 + w*50, y*100 + h*50); SCALE 7, NEAR 3300, FAR 7400. Team: (10000, 7000), SCALE 1, NEAR 2500,
+        FAR 13000. A player with no character in the world file: refuse (exit 3).
+  SENSE - - - -
+  ITEM rows, then PLACE rows (all ITEM rows before the first PLACE; the contract forbids anything else):
+     a world line whose kind is 3d_item and whose name starts with a menu ID (letter + digits, then "_"): ONE ITEM per
+       ID, shared by every place of it - ITEM <ID> block <physical_x> <physical_y> <physical_z> <color> <image>
+       <script> <name> from that ID's record in MENU_<maker lower case>.cml.xml (color = the world line's, lower
+       case, no #); PLACE p<5-digit world line number> <ID> <x*100> <y*100> <z*100> 0 rest, z from the first
+       not-yet-used <place> of that item at that x y in the same menu file (none found: 0).
+     every other world line: ITEM e<5-digit line number> <profile> <w> <h> <zh> <color> - - <name> and
+       PLACE p<5-digit line number> e<same> <x*100> <y*100> 0 0 rest. PROFILE by kind (PROPOSED): character ->
+       person, house -> house, tree -> tree, flower -> flowers, anything else -> block. A size of 0 is written as 1.
+  Names, IDs and pointers longer than the contract allows (31 bytes for IDs and names, 64 for pointers): refuse with
+  exit 3 and name the line - never cut silently.
+
+Exit codes (the same as the vision program's): 0 written; 1 argument count; 2 an input could not be read;
+3 the state does not make a valid packet (say which line); 4 over a capacity; 5 the output exists or cannot be written.
+Write the packet with exclusive create (O_WRONLY | O_CREAT | O_EXCL, as kct_eden_vision.c's ev_save) - never over a
+file. Read only what is named above. Write nothing into the state folder.
+
+3. THE NOTES FILE - PREDICTIONS FIRST
+
+Also add kct/team/vision/PACKET_BRIDGE_NOTES.txt. Write its PREDICTIONS section BEFORE your first run, then add, as
+they happen: every command run, its exit code, the sha256 of each output, every failure and what you changed, and a
+NOT CHECKED section. A claim with no exit code behind it does not go in.
+
+4. HOW TO BUILD - OUR COMPILER ONLY
+
+From the repository root on Linux x86-64 (all static programs already in the repository; install nothing):
+     kct/lane_fixed/kct_cc_lane kct/team/vision/kct_eden_view_packet.c > "$OUT/packet.M1"
+     layer5_m0/m0 < "$OUT/packet.M1" > "$OUT/packet.hex2"
+     layer3_hex2_gen2/hex2_gen2 < "$OUT/packet.hex2" > "$OUT/packet.elf"
+     chmod u+x "$OUT/packet.elf"
+Each must exit 0. OUT is a scratch folder outside the repository, written as an ABSOLUTE path (the referee
+launcher refuses relative ones). Build twice into two folders: the two packet.elf
+files must be the same bytes. The compiler is the judge of what C it takes - when it refuses, change your code, never
+the compiler. Model your code on kct/team/vision/kct_eden_vision.c and kct/lib/kct_eden_view_rows.c (how they declare
+sys_open sys_read sys_write sys_close, include our library with #include "kct_argc.c" and "kct_arg.c", read arguments
+with kct_arg, and use O_RDONLY and friends). Known limits: at most 1,024 string literals in one program; at most
+1,048,576 elements in one array; no struct passed or returned by value.
+
+5. TESTS - RUN EVERY ONE, RECORD EVERY EXIT CODE
+
+T1 the two builds above: lane 0 m0 0 hex2 0 each time, the two programs the same bytes.
+T2 the test state - the three bundles as they stood at commit 86f5711:
+     mkdir "$OUT/players" "$OUT/state"
+     git show 86f5711:players/opus.zip > "$OUT/players/opus.zip"   (the same for gemini.zip and kimi.zip)
+     sh kct/team/tools/kct_referee.sh "$OUT/players" "$OUT/state"
+   "$OUT/state/TURN_CHAIN.txt" must hold exactly two lines whose chains (last words) begin 2d8349b00fe74829 (turn
+   00001) and 616e0c1b6793f9c7 (coin 00001). If not, STOP and report - do not go on.
+T3 a packet for each of Opus, Gemini, Kimi and Team, each to a new path; each exit 0. Feed each to the vision program
+   (build it the same way from kct/team/vision/kct_eden_vision.c):
+     vision.elf <packet> <new>.ppm <new>.txt <new>.receipt     -> prints EDEN_VIEW PASS, exit 0.
+T4 the Team packet holds 12 ITEM rows and 12 PLACE rows (9 menu items - G002, O002, K001-K007 - and the 3
+   characters); every PLACE x y == the world line's x*100, y*100. Write in your notes which placements the Team
+   report lists and, for any it does not, what hides it.
+T5 the same command twice into two new paths: the two packets the same bytes.
+T6 refusals, each writing nothing: an existing output path (5); a state folder that does not exist (2); the observer
+   Sol in this state (no char_sol: 3); a wrong argument count (1).
+
+6. HOUSE RULES (they bind this work order; breaking one fails it)
+
+- Build and run only with the programs named in section 4. Never cc, gcc, g++, clang, Python, PowerShell, Node or any
+  other language or builder. The host shell only launches our programs and looks at results.
+- No heap: no malloc, calloc, realloc or free, nor anything named like them. No float or double. Every byte 7-bit.
+- New files only: kct/team/vision/kct_eden_view_packet.c and kct/team/vision/PACKET_BRIDGE_NOTES.txt. Change no
+  existing file. Commit no built program and no test output. Never touch state/, players/, MANIFEST.sha256,
+  hypervision_log_body.txt, hypervision_log.txt, RULINGS_LIST.txt or .github/.
+- Work on your own branch and open ONE pull request to main titled "WO_COPILOT_1: vision bridge". Never push to main.
+  Claude (Opus) reviews it against this order and rebuilds it; the Architect merges; the team's books (manifest, log)
+  are kept by Claude after the merge.
+- Report plainly: what ran, its exit code, what you did not check. "Should work" is not a result.
+
+7. NOT IN THIS ORDER (later, only by a new order): drawing a frame on every referee tick, top-coat colours from the
+image recipes, motion (travel, flight), stable placement IDs across turns, the 100-pixels-per-foot close view the
+Architect ruled for nearby events (log 895; the Vision Page today draws at most 24 pixels a foot).

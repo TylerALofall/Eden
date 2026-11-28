@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<command_center_binding version="1" status="proposed">
+  <surface node="P02" keyboard="32 Enter" name="Eden Vision" />
+  <metadata node="M02" keyboard="42 Enter" name="Eden Vision details" />
+  <binding node="P02" element="scene" source="receipt.ppm" />
+  <binding node="P02" element="radar" source="receipt.ppm" />
+  <binding node="M02" element="readable_scene" source="receipt.text" />
+  <binding node="M02" element="world_revision" source="FRAME.snapshot" />
+  <binding node="M02" element="time" source="FRAME.epoch,FRAME.beat,FRAME.slot" />
+  <binding node="M02" element="observer" source="CAMERA.observer" />
+  <binding node="M02" element="viewpoint" source="CAMERA.x,CAMERA.y,CAMERA.z,CAMERA.heading" />
+  <binding node="M02" element="visual_range" source="CAMERA.near,CAMERA.far" />
+  <binding node="M02" element="selection" source="PLACE.id" />
+  <binding node="M02" element="catalog_record" source="PLACE.item" />
+  <binding node="M02" element="image_reference" source="ITEM.image" />
+  <binding node="M02" element="script_reference" source="ITEM.script" />
+  <binding node="M02" element="audio" source="SENSE.audio" />
+  <binding node="M02" element="text" source="SENSE.text" />
+  <binding node="M02" element="context" source="SENSE.context" />
+  <binding node="M02" element="scent" source="SENSE.scent" />
+</command_center_binding>

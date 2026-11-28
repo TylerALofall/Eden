@@ -1,0 +1,27 @@
+REBUILD THE ORCHARD VISION PREVIEW
+
+The archive contains overlay paths for the Eden trunk. Put its new
+kct/team/vision/ and kct/lib/kct_eden_view_*.c files in a working
+copy. The supplied arg, argc and SHA-256 atoms are the originals
+from Eden at 58ee521. The rest of kct/lib and kct/menu is Eden's.
+
+From the Eden root on Linux x86-64, use the three frozen commands
+below. OUT denotes an existing scratch folder, outside game state.
+Advance after each command returns 0.
+
+  kct/lane_fixed/kct_cc_lane kct/team/vision/kct_eden_vision.c > "$OUT/vision.M1"
+  layer5_m0/m0 < "$OUT/vision.M1" > "$OUT/vision.hex2"
+  layer3_hex2_gen2/hex2_gen2 < "$OUT/vision.hex2" > "$OUT/vision.elf"
+  chmod u+x "$OUT/vision.elf"
+
+Run for one new frame set.
+
+  "$OUT/vision.elf" kct/team/vision/scenes/Orchard_04.view "$OUT/frame.ppm" "$OUT/frame.txt" "$OUT/frame.receipt"
+
+Expected verdict EDEN_VIEW PASS with exit 0. Compare the three files
+with the matching files in kct/team/vision/preview. Repeat with
+Orchard_20.view and Approach_04.view in new output paths.
+
+The program itself reads the complete packet and writes the images,
+reports and receipts directly. Only the frozen chain assembles
+the executable. No browser or player scripts participate.

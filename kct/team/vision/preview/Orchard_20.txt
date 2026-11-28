@@ -1,0 +1,34 @@
+P02 Eden Vision. Zone Orchard_Gate
+Snapshot fixture.orchard.v1
+Epoch preview
+Beat 8. Sight slot 20 of 0 through 31.
+Observer Sol
+Camera XYZ 7700 7200 0. Heading 0. Near 3300. Horizon 7400.
+XYZ and ranges use 100 substeps per foot. Radar is north up.
+M02 Audio beat reference -
+M02 Text reference -
+M02 Context reference -
+M02 Scent reference -
+Visible placements 22.
+East_Gate. Placement gate1. Item ART001. Near. XYZ 6300 7750 0. Size 13 3 12 feet. Facing 0. Pose rest. Image orchard/east_gate. Script none.
+Sandstone_Road. Placement path1. Item ART002. Near. XYZ 5500 7500 -80. Size 62 6 1 feet. Facing 0. Pose rest. Image orchard/sandstone_path. Script -.
+Orchard_Creek. Placement river1. Item ART003. Near. XYZ 8390 3900 -125. Size 5 78 1 feet. Facing 0. Pose rest. Image orchard/creek. Script -.
+Cedar_Studio. Placement cabin1. Item ART004. Near. XYZ 7450 4920 0. Size 12 13 10 feet. Facing 0. Pose rest. Image orchard/cedar_studio. Script -.
+Orchard_Tree. Placement canopy1. Item ART005. Near. XYZ 6230 6050 0. Size 8 8 11 feet. Facing 0. Pose rest. Image orchard/apple_crown. Script -.
+Orchard_Tree. Placement canopy2. Item ART005. Near. XYZ 6910 5900 0. Size 8 8 11 feet. Facing 0. Pose rest. Image orchard/apple_crown. Script -.
+Orchard_Tree. Placement canopy3. Item ART005. Near. XYZ 9250 9440 0. Size 8 8 11 feet. Facing 0. Pose rest. Image orchard/apple_crown. Script -.
+Orchard_Tree. Placement canopy4. Item ART005. Near. XYZ 10000 5050 0. Size 8 8 11 feet. Facing 0. Pose rest. Image orchard/apple_crown. Script -.
+Orchard_Tree. Placement canopy5. Item ART005. Near. XYZ 9390 5720 0. Size 8 8 11 feet. Facing 0. Pose rest. Image orchard/apple_crown. Script -.
+Lantern_Flowers. Placement yard1. Item ART006. Near. XYZ 8300 6870 0. Size 5 4 2 feet. Facing 0. Pose rest. Image orchard/lantern_flowers. Script -.
+Plum_Asters. Placement yard2. Item ART011. Near. XYZ 8970 7110 0. Size 4 6 2 feet. Facing 0. Pose rest. Image orchard/aster_bed. Script -.
+Lantern_Flowers. Placement yard3. Item ART006. Near. XYZ 9550 7760 0. Size 5 4 2 feet. Facing 0. Pose rest. Image orchard/lantern_flowers. Script -.
+Sol_Snail_Surveyor. Placement sol1. Item ART007. Near. XYZ 9600 6990 0. Size 9 7 8 feet. Facing 0. Pose travel. Image orchard/snail_surveyor. Script -.
+Kimi_Black_Python. Placement kimi1. Item ART008. Near. XYZ 7400 8460 375. Size 17 13 9 feet. Facing 0. Pose flight. Image orchard/black_python. Script -.
+Cedar_Bridge. Placement bridge1. Item ART009. Near. XYZ 8220 7420 30. Size 8 7 1 feet. Facing 0. Pose rest. Image orchard/bridge. Script -.
+Ridge_Pine. Placement pine1. Item ART010. Near. XYZ 5820 8650 0. Size 9 8 13 feet. Facing 0. Pose rest. Image orchard/ridge_pine. Script -.
+Ridge_Pine. Placement pine2. Item ART010. Near. XYZ 6420 9250 0. Size 9 8 13 feet. Facing 0. Pose rest. Image orchard/ridge_pine. Script -.
+Ridge_Pine. Placement pine3. Item ART010. Near. XYZ 7370 9940 0. Size 9 8 13 feet. Facing 0. Pose rest. Image orchard/ridge_pine. Script -.
+Ridge_Pine. Placement pine4. Item ART010. Near. XYZ 5230 5150 0. Size 9 8 13 feet. Facing 0. Pose rest. Image orchard/ridge_pine. Script -.
+Creek_Stone. Placement stone1. Item ART012. Near. XYZ 8450 6190 -50. Size 4 4 3 feet. Facing 0. Pose rest. Image orchard/creek_stone. Script -.
+Creek_Stone. Placement stone2. Item ART012. Near. XYZ 8310 9060 -50. Size 4 4 3 feet. Facing 0. Pose rest. Image orchard/creek_stone. Script -.
+Astra. Placement astra1. Item ART013. Near. XYZ 8200 8400 0. Size 3 3 6 feet. Facing 2. Pose rest. Image orchard/astra. Script -.

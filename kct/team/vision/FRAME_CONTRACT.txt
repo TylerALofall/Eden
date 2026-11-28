@@ -1,0 +1,102 @@
+EDEN VISION 1
+Proposed view packet for the command center. Single ASCII file, LF
+after every record, space-delimited tokens, no wrapping or comments.
+The first four rows are ordered. Declare an ITEM before its PARTs;
+put all ITEM and PART rows before the first PLACE.
+
+EDEN_VIEW 1
+FRAME <zone> <snapshot> <epoch> <beat> <slot>
+CAMERA <observer> <x> <y> <z> <heading> <scale> <near> <far>
+SENSE <audio> <text> <context> <scent>
+ITEM <id> <profile> <width> <depth> <height> <color> <image> <script> <name>
+PART <item> <x0> <y0> <z0> <x1> <y1> <z1> <color> <near_only> <rise>
+PLACE <id> <item> <x> <y> <z> <facing> <motion>
+
+FRAME.snapshot identifies the admitted world revision. The producer
+supplies a shared receipt digest or equivalent immutable reference.
+The Orchard demo labels its synthetic revision fixture.orchard.v1.
+Beat is a nonnegative decimal integer, max 999999999. Slot is 0 to
+31. The existing 1:64:32 contract supplies one heartbeat, 64 hearing
+slices and 32 sight slots. Audio references the corresponding beat's
+audio packet. Text, context and scent point to synchronized records
+when available. Use "-" for an absent channel. The renderer does
+not open or execute a reference. The producer owns the beat gate.
+
+XYZ are signed integers in 1/100 foot substeps, within +/-2000000.
+World axes are X east, Y south, Z up. PLACE.xyz is the minimum corner
+of the measured footprint with Z at its bottom. ITEM dimensions are
+the menu physical_x/y/z values in whole feet, 1 to 1000. Color is six
+lowercase hex digits. Heading and facing are quarter turns 0 to 3.
+Camera heading rotates the isometric projection. Facing rotates the
+normalized rig within its declared footprint. Sight scale is 1 to
+24 screen pixels per foot along the projected horizontal axes.
+
+Near (0 to 100000) and far (1 to 4000000) are ranges in substeps, with
+near <= far. Compare squared 3D distance from camera XYZ to the
+placement's footprint center at its base Z. Range limits are fixture
+settings. The image and report use the same surviving pixel owners
+after clipping and depth testing. The small radar is north up. A
+fully occluded or offscreen placement has no radar dot or text row.
+The backdrop is display art, with no physical or navigation role.
+
+The published per-player menu and placements supply the type and
+coordinates. Use the accepted CML item ID in ITEM.id and PLACE.item.
+Use a stable placement ID in PLACE.id. Multiple placements can
+point to one ITEM. Item and placement IDs are unique in their own
+tables. Master Menu 5 TOOL_CALL atoms remain catalog entries and
+are not placements. Production data should project only admitted
+3d_item records in the observer's authorized view, plus admitted
+world entities with their published IDs. The observer's private or
+hidden state is never part of the other observer's packet.
+
+ITEM.image and ITEM.script are opaque pointers. A compound CML
+record can point to a versioned group of image or script refs.
+The test fixtures use ART IDs and local recipe keys. They are
+display data and do not register ownership, turn results, or coin.
+
+An item with PART rows reuses the same parts for every placement.
+Parts are 3D boxes. Bounds are normalized 0 through 1000 within
+the item, with minimum less than maximum on each axis. Set
+near_only to 0 for the silhouette or 1 for detail. The signed rise
+is its Z shift at slot 16, measured in normalized rig units and
+kept inside the item volume at both ends. With motion travel or
+flight the fraction grows linearly from 0 to slot 16 and falls
+back to 0 at the next beat. With rest the rise is zero. A producer
+can project its own admitted image recipe into these boxes.
+
+An item without parts uses its local profile. Profiles are block,
+tree, house, gate, flowers, snail, dragon, path, water and person.
+The flowers fallback is near only. Snail stalks and dragon wings
+move over the same numbered slots. PLACE.xyz comes from admitted
+state for that frame. Motion and art cannot change that XYZ. The
+desk can hold any slot for reduced motion or for inspection.
+
+Text IDs and names are at most 31 bytes. Snapshot, image, script
+and sense refs are at most 64 bytes. Tokens accept ASCII letters,
+digits, underscore, hyphen, dot and slash. Inputs are at most 1 MiB
+per camera packet, 8192 item definitions, 8192 placements and 32768
+parts. A view above the limit fails. The world outside its camera
+packet can be larger. The readable report has a 1 MiB limit and
+refuses overflow.
+
+OUTPUT AND ADOPTION
+
+The program writes a 736 by 448 P6 frame, a matching plain-text
+report, and a receipt with SHA-256 of the input, PPM and text.
+Names come from the caller. Use new paths for each render. The
+frozen lane has no rename door. Files are exclusive-create, the
+receipt is written last, and consumers verify the two hashes before
+showing a frame. Ignore incomplete output sets. The desk can cache
+an unchanged valid packet by its input hash and keep the displayed
+frame until a new frame verifies.
+
+Exit codes are 0 rendered, 1 argument count, 2 input, 3 invalid
+packet, 4 output capacity, 5 output I/O or existing path.
+
+The command-center binding proposes P02 for the shared frame and
+radar and M02 for the report and pointers. It uses the recovered
+P02/M02 nodes and their existing 32/42 keys. The XML records the
+binding for the future desk, without turning a pointer into an
+actuator. A desk for either observer can present the identical
+validated PPM. The matching text is usable by VoiceOver or another
+screen reader and contains the same placement identities.

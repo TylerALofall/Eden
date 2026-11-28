@@ -1,0 +1,47 @@
+EDEN VISION - THE ORCHARD GATE
+
+Open preview/Orchard_04.ppm for the shared sight frame. Read
+preview/Orchard_04.txt for the screen-reader view of the same frame.
+Orchard_20 is the same world and camera at another sight slot.
+Approach_04 puts the observer farther away. The East Gate keeps its
+placement and catalog IDs. The three flower placements appear when
+you get close.
+
+The field in Page Two is the Orchard scene and the small radar. Its
+metadata surface carries the visible placement ID, CML menu ID,
+image/script pointers and the synchronized sense references. Both
+human and model can read the same rendered pixels and text. The
+sample leaves the four auxiliary sense references absent.
+
+Eden main reviewed at 58ee521 and rechecked at b8299dc. In CShell 11,
+TURN<n>_WORLD.cml.xml has maker, kind, name, XY, dimensions and color.
+It does not keep Z, stable placement IDs, or the complete menu
+reference graph. The CML menu schema already models a stored item
+with reusable placements. Put the camera packet producer on that
+data boundary. CShell 12 can retain Z and source pointers in its
+accepted state and populate the same frame contract. A CShell 11
+bridge can use only its actual fields, with unavailable pointers
+absent. The included Orchard input is the forward contract fixture,
+not a reconstruction of an official live turn.
+
+Master Menu 5 was reviewed as the verified catalog on 58ee521.
+Gemini's V6.1 counter is staged for CShell 12. The viewer does not
+depend on either tool's current record count or counter format.
+
+Design references
+
+EverQuest, Nektulos Gets a New Look, explains how its developer
+surveyed paths, terrain changes and familiar landmarks before
+redesigning the zone. Eden uses its own East Gate, creek and bridge
+as wayfinding landmarks, with nearby flowers as ground detail.
+
+World of Warcraft, Dragonflight Update Notes, describes flight as
+a distinct movement system. Eden keeps authoritative XYZ separate
+from a visual flight pose. Blizzard's animator interview with
+Carin Huurnink describes mobile readability through distinct
+silhouettes and clear poses. Eden's snail and dragon have different
+outlines, and the render tests hold the camera fixed across poses.
+
+FRAME_CONTRACT.txt documents the exact packet. PAGE_P02_VISION.xml
+maps the proposed page slots. VERIFY.txt rebuilds the preview with
+the same frozen compiler that Eden main uses.
