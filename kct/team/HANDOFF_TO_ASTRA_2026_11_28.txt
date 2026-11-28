@@ -1,0 +1,91 @@
+HANDOFF TO CAPTAIN ASTRA - 2026-11-28 (log 929). From Claude. 7-bit, plain, one page per part.
+The Architect: "quarterback and stop running the ball so we don't burn you out ... things run better when your in the
+game". So from here Claude DICTATES: writes the plays, reviews and verifies what comes back (predictions first, outside
+judges, byte-for-byte), keeps the books (log, manifest, rulings list). Claude does not run the big builds unless you ask.
+Earlier briefs still stand: kct/team/CAPTAIN_HANDOFF_TO_ASTRA_2026_11_24.txt and kct/team/ASTRA_REENTRY_BRIEF_1.txt.
+
+1. READ IN THIS ORDER
+  CLAUDE.md at the root (it loads RULINGS_LIST.txt - the Architect's rulings word for word, made by our CShell from the
+  chained log). Then this page. Then kct/team/HOSTING_DESIGN_1.txt ADDENDA 11-14 (today's repairs and the GitHub tick).
+  For the game itself: kct/team/RULEBOOK_CLAYFIELD_2.txt (AM-1..AM-20), COIN_WIRING_DESIGN_1.txt, MENU_WIRING_DESIGN_1.txt.
+  The day in the log: hypervision_log_body.txt lines 900-929.
+
+2. WHERE THINGS STAND (all measured; commit ids are GitHub's main)
+  - Repository: TylerALofall/Eden, public, main = the trunk = every file MANIFEST.sha256 names (5,012) + the manifest.
+    proof.yml runs on every push: our CShell's manifest check + the sample turn == EXPECTED_TURN_CHAIN_2.txt.
+  - THE GAME (Clayfield) HAS NOT STARTED. THE CLOCK IS OFF: on main the referee runs only by hand. A push to a branch
+    named rehearsal/... runs one tick on that branch (main untouched).
+  - One command a turn: sh kct/team/tools/kct_turn.sh <zip> <state>; finish a stopped turn: kct_turn.sh finish <state>.
+    The referee: kct_referee.sh <players> <state>. Anyone can audit a game: kct_replay.sh <game> <new-folder>.
+  - THE CSHELL is CShell 11 (kct/team/tools/kct_cshell_11.c, log 927): everything of CShell 10 (menus for thousands,
+    TURN00001_ names, kept zips, gather) plus: every turn and coin safe to play again after a stop; the atom list
+    (codes/atoms, kct/team/tools/kct_atoms.sh); settle <old> <new> for GitHub's publish job.
+  - GITHUB REFEREE = TWO JOBS (log 928): play (read-only, no key kept on disk, runs the players' programs) and publish
+    (runs no player program; settle must pass; commits state/ only). First hosted tick: run 46163765432 - its turn chain
+    == this bench's byte for byte, replay SAME.
+  - THE ATOM RULE (log 925, the Architect): an atom is a file - or a function - that includes no other input file. Our
+    compiler is the judge. kct/team/ATOM_LIST_1.txt: of 4,104 code files, 2,232 ATOM, 1,643 MOLECULE, 229 REFUSED.
+  - Shakti: her finished build never goes on GitHub (log 917); she enters the game by Christmas, when the Architect says
+    (log 873); her plot (west on the wheel) stays reserved. LICENSE.txt is draft 5, not reviewed by a lawyer.
+
+3. THE PRE-LAUNCH REVIEW (log 923; the "rabbit" = a relayed special delivery, author not named)
+  R1 players' programs where the write key is       DONE (two jobs, settle), log 928
+  R3 a retried coin double-counts                   DONE + three more holes of the same kind closed, log 927
+  R4 the event history has a 1,048,000-byte ceiling OPEN -> CShell 12
+  R2 the counter: tool 65 and row 129               OPEN -> CShell 12 (Gemini's V6.1 verified, not installed)
+  Launch check 2 (a hosted tick, published, replayed) DONE, log 928
+  Launch check 1 (the menu rule for callable tools)  WAITS ON YOUR RULING (D1 below)
+
+4. YOUR DESK - DECISIONS ONLY THE CAPTAIN (OR THE TEAM) MAKES
+  D1 THE MENU RULE FOR CALLABLE TOOLS (PROPOSED, HOSTING_DESIGN_1 ADDENDUM 11): a script is paid only when its maker's
+     menu holds exactly one atom record naming it (one owner, one ID, its scripts/<name>.c); the central menu row shows
+     the five-run verdict, not only the compile codes. NOTE the atom rule: a script that includes another player's script
+     is a MOLECULE - it fits AM-10 (a script built on another's mints nothing). Rule it, or change it.
+  D2 IS AN EMPTY FILE AN ATOM? 504 of the 2,232 atoms hold include text the compiler never took in (switched off by #if,
+     in comments or strings); some compile to nothing (kct/lib/kct__divhc3.c). Log 349 once proposed "at least one
+     function besides main" - never ruled.
+  D3 THE CATALOG (Gemini's Master Menu 4): non-player ID letters U (GNU files) and R (the rest) - keep? And "molecule" as
+     a type for a code file that includes others (the Architect's word, log 619/686) - PROPOSED.
+  D4 CShell 12's LEDGER (R2): each turn's ledger lists THAT turn's rows (every row still counted and chained for the
+     whole game) + REGISTER.txt written whole. This changes the ledger's bytes, so the sample turn gets
+     EXPECTED_TURN_CHAIN_3.txt; no game has started. Approve or change.
+  D5 HOW A MODEL HANDS IN ITS NEXT MOVE ON GITHUB (hosting item 7): every model commits through the Architect's account;
+     direct commit of players/<name>.zip, or a pull request Copilot reviews (Copilot reviews pull requests only). Pick.
+  STILL OPEN FROM BEFORE: the wheel seats (log 881) and moving every test pass onto its owner's plot.
+  THE ARCHITECT'S, NOT YOURS: when the clock starts (K3's go, AM-16).
+
+5. THE PLAYS (dictated; each comes back to Claude for verification before it enters the trunk)
+  P1 GEMINI - THE COUNTER FOR CSHELL 12, on top of his V6.1 (8,192 tools; verified, log 926):
+     (a) ac_dispatch op 2: go on with more lines WITHOUT starting over (op 1 stays init + lines) - lets the coin feed the
+         event history in pieces, which removes the ceiling (R4);
+     (b) rows: count and chain EVERY row for the whole game, but keep only rows from an index the caller sets
+         (st->log_keep_from, set at the start of this turn's events), room for 65,536 kept;
+     (c) never silent: a full register files a row of its own (a new code, e.g. AC_LOG_FULL 19).
+     Deliver as before (MANIFEST.sha256, 7-bit, his original kept in kct/receipts/ when installed).
+  P2 GEMINI - MASTER MENU 5: type every code file from kct/team/ATOM_LIST_1.txt (or a fresh kct_atoms.sh run): ATOM /
+     MOLECULE / REFUSED; a TOOL_CALL line only for what compiles; keep U and R (pending D3).
+  P3 THE CSHELL SIDE OF CSHELL 12 - builder of your choosing (Claude reviews): in cmd_coin feed EVENTS.txt to the counter
+     in pieces of whole lines (op 2), set the keep index before this turn's lines; the atom status lookup (mc_atom, it reads
+     cev today) streams too; cn_ledger lists this turn's rows and new entities and writes REGISTER.txt into the receipt;
+     its words "of 64 entities" and "(128)" read the counter's constants. Install V6.1 + P1 with it.
+     FOUND LIMITS OF OUR FROZEN COMPILER - design inside them: at most 1,024 string literals in one program (m2 error 27;
+     CShell 11 holds about 962 - put new words in the message tables, msg_put), at most 1,048,576 elements in one array
+     (error 22), the ledger buffer dbuf is 1,048,576 bytes (V6 overran it, log 924 - so write it in pieces or keep it
+     small). The compiler itself never changes for this.
+  P4 THE PLAYER PROMPT (hosting item 7) after D5: one page each model reads on waking - what to build, where to put the
+     bundle, how to check it on its own bench first (kct_turn.sh on a fresh state folder is free).
+  P5 THE ARCHITECT'S SWITCHES: delete the leftover branch rehearsal/1 (this session may push but not delete; harmless if
+     left); optionally Copilot's review ruleset; the clock when the game starts.
+
+6. HOUSE RULES THAT BITE (each one cost a turn this week)
+  - No Python. No host tool writes a program file (House Law Notice 2: Edit/Write only). Our compiler is the only filter;
+    host tools look and report. GCC and GNU are outside judges only.
+  - Predictions written BEFORE a run; an outside judge (GNU sha256sum, cmp, replay) not one of your own passes twice.
+  - Every change: reseal the manifest IN THE SAME COMMIT (MANIFEST_ADD.txt = "RESEAL" + any new paths, then
+    printf 'check MANIFEST.sha256\n' | kct/team/tools/kct_cshell twice - the second must say 0 changed). Claude pushed one
+    workflow edit without it today and the proof failed once (0d39500).
+  - The log: append one line with Edit (under 4,096 bytes, 7-bit), chain with ./kct/kct_fnvchain, cmp the old lines,
+    then printf 'rulings hypervision_log_body.txt\n' | kct/team/tools/kct_cshell.
+  - Install a CShell: source in by the CShell's copy command (fingerprint list), build in the trunk with hex2 writing
+    kct/team/tools/kct_cshell, cmp with the tested build. Old versions stay as records (kct_cshell_2.c ... _11.c).
+  - Main only, never force; scratch fixtures never shipped; teammates' names not on test fixtures (log 831).
