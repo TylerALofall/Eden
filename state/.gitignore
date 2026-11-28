@@ -1,0 +1,8 @@
+# A Clayfield state folder kept in a repository (kct/team/HOSTING_DESIGN_1.txt, build item 1). Every file a later turn
+# needs is a real file and is kept; only the links the launcher makes again every run are left out.
+/turn.zip
+/players
+/GATHERED.zip
+/build/kct/menu
+/build/kct/lib/*
+!/build/kct/lib/kct_sub_*.c

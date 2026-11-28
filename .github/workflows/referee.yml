@@ -1,0 +1,36 @@
+# THE REFEREE - one tick: the CShell gathers the bundles changed since they last played (players/<name>.zip), plays the
+# turn if anyone has gone, and the job keeps what the CShell wrote in state/. A tick with no new bundle writes nothing.
+# THE CLOCK IS OFF until the Architect starts the first game: this runs only when started by hand (Actions, referee,
+# Run workflow). To switch the clock on (every 5 minutes, log 903), add these two lines under "on:":
+#   schedule:
+#     - cron: '*/5 * * * *'
+name: referee
+on:
+  workflow_dispatch:
+concurrency:
+  group: referee
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: sh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: one tick - the C program decides, the shell only launches
+        run: sh kct/team/tools/kct_referee.sh "$GITHUB_WORKSPACE/players" "$GITHUB_WORKSPACE/state"
+      - name: keep what the C program wrote
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          if git diff --cached --quiet; then
+            echo "no one has gone: nothing to keep"
+          else
+            git commit -m "referee tick" && git pull --rebase origin main && git push origin HEAD:main
+          fi

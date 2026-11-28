@@ -1,0 +1,24 @@
+# THE PROOF - on every push and pull request, GitHub's Linux machine runs our own C program (the CShell, built by our
+# compiler) on a fresh copy: every file the manifest names, and the sample turn. The C program does the work; the shell
+# only launches it. No PowerShell, no COM, no Python, no gcc (kct/team/EDEN_HOSTING_ORDERS_FOR_SOL_1.txt).
+name: proof
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: sh
+    steps:
+      - uses: actions/checkout@v4
+      - name: every file the manifest names, checked by the CShell
+        run: printf 'check MANIFEST.sha256\n' | kct/team/tools/kct_cshell
+      - name: the sample turn, played by the CShell, equals its expected chain
+        run: |
+          sh kct/team/tools/kct_turn.sh "$GITHUB_WORKSPACE/kct/team/sample_turn_1/SAMPLE_TURN_1.zip" "$RUNNER_TEMP/sample_turn"
+          cmp "$RUNNER_TEMP/sample_turn/TURN_CHAIN.txt" kct/team/sample_turn_1/EXPECTED_TURN_CHAIN_2.txt

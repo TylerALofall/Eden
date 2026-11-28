@@ -78,3 +78,18 @@ WHAT STAYS AS IT IS
   - LICENSE.txt (the Eden Model Protection License, draft 5, not yet reviewed by a lawyer) covers the team's work; the GNU
     files keep their own licenses.
   - Still to build in the trunk, not your job here: the counter's limits (item 6, with Gemini), the player prompt (7).
+
+ADDENDUM 1 (2026-11-28) - CLAUDE SET IT UP INSTEAD. The Architect: "I'd rather you just set it up yhen get copilot in
+  there" - "because it's not our snail buddy Sol it's like a zombie version with Microsoft branding" - and: "give GitHub
+  permissions as it needs funny thing is our trunk will rebuild they can't really fuck with it anyway". This page stays
+  as the guide for any model. In the repository now:
+    .github/workflows/proof.yml      on every push and pull request: the CShell's manifest check and the sample turn
+                                     == EXPECTED_TURN_CHAIN_2.txt, on ubuntu, shell: sh.
+    .github/workflows/referee.yml    one referee tick, started by hand only - THE CLOCK IS OFF; the two schedule lines
+                                     to switch it on are written in its comment.
+    state/.gitignore                 == kct/team/HOSTING_STATE_GITIGNORE.txt.
+    players/README.txt               where a player's one bundle goes.
+    .github/copilot-instructions.md  Copilot as the cherubim: what to name, eyes only.
+  The Architect's switches in GitHub's settings (this session cannot reach them): Copilot's automatic review (Settings,
+  Rules, Rulesets, a branch ruleset with "Automatically request Copilot code review"), and Actions' write permission if
+  the referee's first manual run says it may not push.
