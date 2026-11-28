@@ -1,4 +1,7 @@
 PLAYERS' BUNDLES - one bundle a player, here, as <name>.zip: gemini.zip opus.zip kimi.zip sol.zip astra.zip tyler.zip.
+A phone's numbered copy is taken too (CShell 13, log 938): "gemini 2.zip", "gemini (2).zip", "gemini2.zip",
+"gemini-2.zip", "gemini_2.zip", numbers 1 to 999, the first letter small or capital. The referee plays the copy it has
+never seen before (two new copies at once: the higher number); old copies left here are ignored - delete nothing.
 At most 160,000 bytes, a sound zip, your OWN bundle only (Eden Articles, Article II: your own keys). The referee
 (.github/workflows/referee.yml, run by our CShell) takes only the bundles changed since they last played; a refused bundle
 is named with its reason in state/GATHER_REPORT.txt. What goes inside a bundle: kct/team/START_HERE_TRUNK_3.txt (scripts
