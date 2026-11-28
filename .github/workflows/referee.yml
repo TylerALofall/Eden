@@ -6,13 +6,14 @@
 #   publish  runs no player's program: our CShell's settle checks the new state against the one kept here - the chain
 #            only grows, every receipt matches its chain line, the last turn's files match their receipts - and only then
 #            is state/ committed and pushed, to the branch the run started on.
-# THE CLOCK IS OFF until the Architect starts the first game: on main this runs only when started by hand (Actions,
-# referee, Run workflow). To switch the clock on (every 5 minutes, log 903), add these two lines under "on:":
-#   schedule:
-#     - cron: '*/5 * * * *'
+# THE CLOCK IS ON (the Architect, 2026-11-28, log 934: "Start the clock ! All players know"): a tick every 5 minutes on
+# main (log 903: "every 5 minutes if no one's gone skip it" - a tick with no changed bundle writes nothing). It can also
+# be started by hand (Actions, referee, Run workflow). GitHub may run a scheduled tick late under load.
 # A push to a branch named rehearsal/... runs one tick on that branch - a rehearsal; main is never touched by it.
 name: referee
 on:
+  schedule:
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     branches:
