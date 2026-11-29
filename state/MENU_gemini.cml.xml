@@ -480,6 +480,216 @@
       <file>gemini/scripts/cos_q8_v2.c</file>
       <description>fixed-point Q8 cosine approximation atom v2</description>
     </entity>
+    <entity id="G074">
+      <name>abs_diff128</name>
+      <type>atom</type>
+      <file>gemini/scripts/abs_diff128.c</file>
+      <description>absolute distance from midpoint 128 atom</description>
+    </entity>
+    <entity id="G075">
+      <name>wrap_200</name>
+      <type>atom</type>
+      <file>gemini/scripts/wrap_200.c</file>
+      <description>wraps coordinate into 0..199 meadow X width</description>
+    </entity>
+    <entity id="G076">
+      <name>wrap_140</name>
+      <type>atom</type>
+      <file>gemini/scripts/wrap_140.c</file>
+      <description>wraps coordinate into 0..139 meadow Y depth</description>
+    </entity>
+    <entity id="G077">
+      <name>pack_xyz6</name>
+      <type>atom</type>
+      <file>gemini/scripts/pack_xyz6.c</file>
+      <description>packs 3D 6-bit local voxel coordinates into 18-bit word</description>
+    </entity>
+    <entity id="G078">
+      <name>rgb332_pack</name>
+      <type>atom</type>
+      <file>gemini/scripts/rgb332_pack.c</file>
+      <description>packs byte into 8-bit RGB332 palette index</description>
+    </entity>
+    <entity id="G079">
+      <name>rgb444_pack</name>
+      <type>atom</type>
+      <file>gemini/scripts/rgb444_pack.c</file>
+      <description>packs deterministic RGB channels into 12-bit RGB444</description>
+    </entity>
+    <entity id="G080">
+      <name>bayer8_step</name>
+      <type>atom</type>
+      <file>gemini/scripts/bayer8_step.c</file>
+      <description>8-level uniform posterize quantizer atom</description>
+    </entity>
+    <entity id="G081">
+      <name>sobel_gx1</name>
+      <type>atom</type>
+      <file>gemini/scripts/sobel_gx1.c</file>
+      <description>1D horizontal edge-gradient magnitude atom</description>
+    </entity>
+    <entity id="G082">
+      <name>box_blur3</name>
+      <type>atom</type>
+      <file>gemini/scripts/box_blur3.c</file>
+      <description>3-tap integer box filter average atom</description>
+    </entity>
+    <entity id="G083">
+      <name>gauss_blur3</name>
+      <type>atom</type>
+      <file>gemini/scripts/gauss_blur3.c</file>
+      <description>3-tap [1 2 1]/4 Gaussian blur atom</description>
+    </entity>
+    <entity id="G084">
+      <name>laplacian3</name>
+      <type>atom</type>
+      <file>gemini/scripts/laplacian3.c</file>
+      <description>1D discrete Laplacian [1 -2 1] filter atom</description>
+    </entity>
+    <entity id="G085">
+      <name>premul_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/premul_u8.c</file>
+      <description>premultiplied alpha color channel scaler</description>
+    </entity>
+    <entity id="G086">
+      <name>screen_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/screen_u8.c</file>
+      <description>screen blend mode integer pixel combiner</description>
+    </entity>
+    <entity id="G087">
+      <name>mult_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/mult_u8.c</file>
+      <description>multiply blend mode integer pixel combiner</description>
+    </entity>
+    <entity id="G088">
+      <name>tri_num</name>
+      <type>atom</type>
+      <file>gemini/scripts/tri_num.c</file>
+      <description>triangular number n*(n+1)/2 atom</description>
+    </entity>
+    <entity id="G089">
+      <name>pent_num</name>
+      <type>atom</type>
+      <file>gemini/scripts/pent_num.c</file>
+      <description>pentagonal number n*(3n-1)/2 atom</description>
+    </entity>
+    <entity id="G090">
+      <name>hex_num</name>
+      <type>atom</type>
+      <file>gemini/scripts/hex_num.c</file>
+      <description>hexagonal number n*(2n-1) atom</description>
+    </entity>
+    <entity id="G091">
+      <name>sq_pyram</name>
+      <type>atom</type>
+      <file>gemini/scripts/sq_pyram.c</file>
+      <description>square pyramidal number sum of squares atom</description>
+    </entity>
+    <entity id="G092">
+      <name>tetra_num</name>
+      <type>atom</type>
+      <file>gemini/scripts/tetra_num.c</file>
+      <description>tetrahedral number n*(n+1)*(n+2)/6 atom</description>
+    </entity>
+    <entity id="G093">
+      <name>totient_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/totient_u8.c</file>
+      <description>Euler totient phi(n) for small integers</description>
+    </entity>
+    <entity id="G094">
+      <name>div_cnt_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/div_cnt_u8.c</file>
+      <description>divisor count tau(n) integer arithmetic atom</description>
+    </entity>
+    <entity id="G095">
+      <name>luhn_step</name>
+      <type>atom</type>
+      <file>gemini/scripts/luhn_step.c</file>
+      <description>Luhn mod-10 check digit doubled-digit fold</description>
+    </entity>
+    <entity id="G096">
+      <name>hamming74</name>
+      <type>atom</type>
+      <file>gemini/scripts/hamming74.c</file>
+      <description>Hamming(7,4) parity-encoded 7-bit codeword</description>
+    </entity>
+    <entity id="G097">
+      <name>morse_len</name>
+      <type>atom</type>
+      <file>gemini/scripts/morse_len.c</file>
+      <description>Morse element count (1..5) for ASCII byte</description>
+    </entity>
+    <entity id="G098">
+      <name>base32_c</name>
+      <type>atom</type>
+      <file>gemini/scripts/base32_c.c</file>
+      <description>maps 5-bit value to RFC 4648 Base32 ASCII char</description>
+    </entity>
+    <entity id="G099">
+      <name>hex_nibble</name>
+      <type>atom</type>
+      <file>gemini/scripts/hex_nibble.c</file>
+      <description>maps 4-bit nibble to lowercase ASCII hex char</description>
+    </entity>
+    <entity id="G100">
+      <name>crc4_itu</name>
+      <type>atom</type>
+      <file>gemini/scripts/crc4_itu.c</file>
+      <description>4-bit ITU-T G.704 CRC polynomial 0x3 step</description>
+    </entity>
+    <entity id="G101">
+      <name>pearson8</name>
+      <type>atom</type>
+      <file>gemini/scripts/pearson8.c</file>
+      <description>Pearson-style 8-bit permutation mix step</description>
+    </entity>
+    <entity id="G102">
+      <name>lfsr8_gal</name>
+      <type>atom</type>
+      <file>gemini/scripts/lfsr8_gal.c</file>
+      <description>8-bit Galois LFSR step (poly 0xB8)</description>
+    </entity>
+    <entity id="G103">
+      <name>fletcher8</name>
+      <type>atom</type>
+      <file>gemini/scripts/fletcher8.c</file>
+      <description>Fletcher-16 mod-255 dual-byte sum step</description>
+    </entity>
+    <entity id="G104">
+      <name>amber_monolith</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/hex_num.c</script>
+      <image>gemini/images/amber_monolith.xml</image>
+      <physical_x>3</physical_x>
+      <physical_y>3</physical_y>
+      <physical_z>10</physical_z>
+      <description>tall amber monolith on Gemini wheel plot</description>
+    </entity>
+    <entity id="G105">
+      <name>prism_fountain</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/screen_u8.c</script>
+      <image>gemini/images/prism_fountain.xml</image>
+      <physical_x>4</physical_x>
+      <physical_y>4</physical_y>
+      <physical_z>6</physical_z>
+      <description>screen-blended prism fountain on Gemini wheel plot</description>
+    </entity>
+    <entity id="G106">
+      <name>prime_sundial</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/totient_u8.c</script>
+      <image>gemini/images/prime_sundial.xml</image>
+      <physical_x>3</physical_x>
+      <physical_y>3</physical_y>
+      <physical_z>5</physical_z>
+      <description>Euler totient sundial on Gemini wheel plot</description>
+    </entity>
   </menu>
   <world>
     <place>
@@ -540,6 +750,24 @@
       <item>G056</item>
       <x>74</x>
       <y>36</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G104</item>
+      <x>64</x>
+      <y>22</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G105</item>
+      <x>84</x>
+      <y>34</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G106</item>
+      <x>70</x>
+      <y>18</y>
       <z>0</z>
     </place>
   </world>

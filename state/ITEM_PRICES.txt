@@ -1,4 +1,4 @@
-# THE ITEM PRICES after turn 8 - <ID> <copper a copy>, posted by the item's maker (POST <ID> <price> in market.txt); one price for all, never changed (AM-8); written whole by kct_cshell coin
+# THE ITEM PRICES after turn 9 - <ID> <copper a copy>, posted by the item's maker (POST <ID> <price> in market.txt); one price for all, never changed (AM-8); written whole by kct_cshell coin
 G002 50
 G013 150
 G014 200
@@ -6,3 +6,6 @@ G015 300
 G054 350
 G055 250
 G056 300
+G026 150
+G027 175
+G028 400

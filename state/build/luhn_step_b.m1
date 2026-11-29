@@ -1,0 +1,454 @@
+DEFINE push_rax 50
+DEFINE push_rbx 53
+DEFINE pop_rax 58
+DEFINE pop_rbx 5b
+DEFINE push_rbp 55
+DEFINE pop_rbp 5d
+DEFINE mov_rbp_rsp 4889e5
+DEFINE mov_rsp_rbp 4889ec
+DEFINE sub_rsp_imm32 4881ec
+DEFINE add_rsp_imm32 4881c4
+DEFINE call_rel32 e8
+DEFINE ret c3
+DEFINE mov_rax_imm32 48c7c0
+DEFINE mov_eax_imm32 b8
+DEFINE movabs_rax_imm64 48b8
+DEFINE lea_rax_rbp_disp32 488d85
+DEFINE load_u8 0fb600
+DEFINE load_s16 480fbf00
+DEFINE load_u16 0fb700
+DEFINE load_s32 486300
+DEFINE load_u32 8b00
+DEFINE load_64 488b00
+DEFINE store_8 8803
+DEFINE store_16 668903
+DEFINE store_32 8903
+DEFINE store_64 488903
+DEFINE add_rax_rbx 4801d8
+DEFINE sub_rbx_rax 4829c3
+DEFINE mov_rax_rbx 4889d8
+DEFINE mov_rbx_rax 4889c3
+DEFINE imul_rax_rbx 480fafc3
+DEFINE xchg_rax_rbx 4893
+DEFINE cqo 4899
+DEFINE idiv_rbx 48f7fb
+DEFINE div_rbx 48f7f3
+DEFINE xor_edx_edx 31d2
+DEFINE mov_rax_rdx 4889d0
+DEFINE and_rax_rbx 4821d8
+DEFINE or_rax_rbx 4809d8
+DEFINE xor_rax_rbx 4831d8
+DEFINE not_rax 48f7d0
+DEFINE neg_rax 48f7d8
+DEFINE mov_rcx_rax 4889c1
+DEFINE shl_rbx_cl 48d3e3
+DEFINE sar_rbx_cl 48d3fb
+DEFINE shr_rbx_cl 48d3eb
+DEFINE add_rax_imm32 4805
+DEFINE imul_rax_imm32 4869c0
+DEFINE cmp_rbx_rax 4839c3
+DEFINE test_rax_rax 4885c0
+DEFINE sete_al 0f94c0
+DEFINE setne_al 0f95c0
+DEFINE setl_al 0f9cc0
+DEFINE setle_al 0f9ec0
+DEFINE setg_al 0f9fc0
+DEFINE setge_al 0f9dc0
+DEFINE setb_al 0f92c0
+DEFINE setbe_al 0f96c0
+DEFINE seta_al 0f97c0
+DEFINE setae_al 0f93c0
+DEFINE zext_8 0fb6c0
+DEFINE zext_16 0fb7c0
+DEFINE zext_32 89c0
+DEFINE sext_8 480fbec0
+DEFINE sext_16 480fbfc0
+DEFINE sext_32 4863c0
+DEFINE jmp_rel32 e9
+DEFINE je_rel32 0f84
+DEFINE jne_rel32 0f85
+DEFINE syscall 0f05
+DEFINE mov_rdi_rbp_disp8 488b7d
+DEFINE mov_rsi_rbp_disp8 488b75
+DEFINE mov_rdx_rbp_disp8 488b55
+DEFINE mov_rdi_rax 4889c7
+7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+02 00 3e 00 %1
+$rt_start %0
+%64 %0
+%0 %0
+%0 40 00 38 00 02 00 00 00 00 00 00 00
+%1 %5
+%0 %0
+%4194304 %0
+%4194304 %0
+%0000001283 %0
+%0000001283 %0
+%4096 %0
+%1 %6
+%0 %0
+%6291456 %0
+%6291456 %0
+%0 %0
+%0000000008 %0
+%4096 %0
+:rt_start
+call_rel32 @fn_main
+mov_rdi_rax
+mov_eax_imm32 %60
+syscall
+:sys_read
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 20
+mov_rsi_rbp_disp8 18
+mov_rdx_rbp_disp8 10
+mov_eax_imm32 %0
+syscall
+pop_rbp
+ret
+:sys_write
+push_rbp
+mov_rbp_rsp
+mov_rdi_rbp_disp8 20
+mov_rsi_rbp_disp8 18
+mov_rdx_rbp_disp8 10
+mov_eax_imm32 %1
+syscall
+pop_rbp
+ret
+         
+        
+           
+                    
+                    
+                    
+                
+       
+       
+   
+          
+        
+           
+                    
+                
+       
+       
+   
+         
+        
+           
+                    
+                 
+       
+:fn_fn_luhn_step
+push_rbp
+mov_rbp_rsp
+sub_rsp_imm32 %0000000008
+lea_rax_rbp_disp32 %-8
+push_rax
+lea_rax_rbp_disp32 %16
+load_64
+push_rax
+mov_rax_imm32 %255
+pop_rbx
+and_rax_rbx
+push_rax
+mov_rax_imm32 %10
+pop_rbx
+xchg_rax_rbx
+cqo
+idiv_rbx
+mov_rax_rdx
+push_rax
+mov_rax_imm32 %2
+pop_rbx
+imul_rax_rbx
+pop_rbx
+store_64
+lea_rax_rbp_disp32 %-8
+load_64
+push_rax
+mov_rax_imm32 %9
+pop_rbx
+cmp_rbx_rax
+setg_al
+zext_8
+test_rax_rax
+je_rel32 @l_1
+lea_rax_rbp_disp32 %-8
+push_rax
+lea_rax_rbp_disp32 %-8
+load_64
+push_rax
+mov_rax_imm32 %9
+pop_rbx
+sub_rbx_rax
+mov_rax_rbx
+pop_rbx
+store_64
+:l_1
+lea_rax_rbp_disp32 %-8
+load_64
+push_rax
+mov_rax_imm32 %100
+pop_rbx
+imul_rax_rbx
+push_rax
+lea_rax_rbp_disp32 %16
+load_64
+push_rax
+mov_rax_imm32 %255
+pop_rbx
+and_rax_rbx
+pop_rbx
+add_rax_rbx
+push_rax
+mov_rax_imm32 %62000
+pop_rbx
+add_rax_rbx
+mov_rsp_rbp
+pop_rbp
+ret
+mov_rax_imm32 %0
+mov_rsp_rbp
+pop_rbp
+ret
+:fn_sol_eval
+push_rbp
+mov_rbp_rsp
+sub_rsp_imm32 %0000000000
+lea_rax_rbp_disp32 %16
+load_64
+push_rax
+call_rel32 @fn_fn_luhn_step
+add_rsp_imm32 %8
+mov_rsp_rbp
+pop_rbp
+ret
+mov_rax_imm32 %0
+mov_rsp_rbp
+pop_rbp
+ret
+:fn_main
+push_rbp
+mov_rbp_rsp
+sub_rsp_imm32 %0000000056
+lea_rax_rbp_disp32 %-32
+push_rax
+mov_rax_imm32 %0
+pop_rbx
+store_64
+:l_2
+lea_rax_rbp_disp32 %-32
+load_64
+push_rax
+mov_rax_imm32 %7
+pop_rbx
+cmp_rbx_rax
+setl_al
+zext_8
+test_rax_rax
+je_rel32 @l_3
+lea_rax_rbp_disp32 %-40
+push_rax
+mov_rax_imm32 %0
+push_rax
+lea_rax_rbp_disp32 %-8
+push_rax
+mov_rax_imm32 %1
+push_rax
+call_rel32 @sys_read
+add_rsp_imm32 %24
+pop_rbx
+store_64
+lea_rax_rbp_disp32 %-40
+load_64
+push_rax
+mov_rax_imm32 %1
+pop_rbx
+cmp_rbx_rax
+setne_al
+zext_8
+test_rax_rax
+je_rel32 @l_4
+mov_rax_imm32 %2
+mov_rsp_rbp
+pop_rbp
+ret
+:l_4
+lea_rax_rbp_disp32 %-24
+push_rax
+lea_rax_rbp_disp32 %-8
+push_rax
+mov_rax_imm32 %0
+pop_rbx
+add_rax_rbx
+load_u8
+push_rax
+mov_rax_imm32 %255
+pop_rbx
+and_rax_rbx
+push_rax
+call_rel32 @fn_sol_eval
+add_rsp_imm32 %8
+pop_rbx
+store_64
+lea_rax_rbp_disp32 %-48
+push_rax
+mov_rax_imm32 %0
+pop_rbx
+store_64
+:l_5
+lea_rax_rbp_disp32 %-48
+load_64
+push_rax
+mov_rax_imm32 %8
+pop_rbx
+cmp_rbx_rax
+setl_al
+zext_8
+test_rax_rax
+je_rel32 @l_6
+lea_rax_rbp_disp32 %-16
+push_rax
+lea_rax_rbp_disp32 %-48
+load_64
+pop_rbx
+add_rax_rbx
+push_rax
+lea_rax_rbp_disp32 %-24
+load_64
+push_rax
+mov_rax_imm32 %255
+pop_rbx
+and_rax_rbx
+zext_8
+pop_rbx
+store_8
+lea_rax_rbp_disp32 %-24
+push_rax
+lea_rax_rbp_disp32 %-24
+load_64
+push_rax
+mov_rax_imm32 %8
+mov_rcx_rax
+pop_rbx
+shr_rbx_cl
+mov_rax_rbx
+pop_rbx
+store_64
+lea_rax_rbp_disp32 %-48
+push_rax
+load_64
+add_rax_imm32 %1
+pop_rbx
+store_64
+add_rax_imm32 %-1
+jmp_rel32 @l_5
+:l_6
+lea_rax_rbp_disp32 %-56
+push_rax
+mov_rax_imm32 %0
+pop_rbx
+store_64
+:l_7
+lea_rax_rbp_disp32 %-56
+load_64
+push_rax
+mov_rax_imm32 %8
+pop_rbx
+cmp_rbx_rax
+setl_al
+zext_8
+test_rax_rax
+je_rel32 @l_8
+lea_rax_rbp_disp32 %-40
+push_rax
+mov_rax_imm32 %1
+push_rax
+lea_rax_rbp_disp32 %-16
+push_rax
+lea_rax_rbp_disp32 %-56
+load_64
+pop_rbx
+add_rax_rbx
+push_rax
+mov_rax_imm32 %8
+push_rax
+lea_rax_rbp_disp32 %-56
+load_64
+pop_rbx
+sub_rbx_rax
+mov_rax_rbx
+push_rax
+call_rel32 @sys_write
+add_rsp_imm32 %24
+pop_rbx
+store_64
+lea_rax_rbp_disp32 %-40
+load_64
+push_rax
+mov_rax_imm32 %0
+pop_rbx
+cmp_rbx_rax
+setle_al
+zext_8
+test_rax_rax
+je_rel32 @l_9
+mov_rax_imm32 %3
+mov_rsp_rbp
+pop_rbp
+ret
+:l_9
+lea_rax_rbp_disp32 %-56
+push_rax
+lea_rax_rbp_disp32 %-56
+load_64
+push_rax
+lea_rax_rbp_disp32 %-40
+load_64
+pop_rbx
+add_rax_rbx
+pop_rbx
+store_64
+jmp_rel32 @l_7
+:l_8
+lea_rax_rbp_disp32 %-32
+push_rax
+load_64
+add_rax_imm32 %1
+pop_rbx
+store_64
+add_rax_imm32 %-1
+jmp_rel32 @l_2
+:l_3
+mov_rax_imm32 %0
+push_rax
+lea_rax_rbp_disp32 %-8
+push_rax
+mov_rax_imm32 %1
+push_rax
+call_rel32 @sys_read
+add_rsp_imm32 %24
+push_rax
+mov_rax_imm32 %0
+pop_rbx
+cmp_rbx_rax
+setne_al
+zext_8
+test_rax_rax
+je_rel32 @l_10
+mov_rax_imm32 %2
+mov_rsp_rbp
+pop_rbp
+ret
+:l_10
+mov_rax_imm32 %0
+mov_rsp_rbp
+pop_rbp
+ret
+mov_rax_imm32 %0
+mov_rsp_rbp
+pop_rbp
+ret

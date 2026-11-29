@@ -1,0 +1,264 @@
+THE COIN LEDGER after turn 9 - Gemini's counter (kct/lib/kct_autocount_core.c) run over every line of EVENTS.txt, every turn in order: the running total.
+event lines this turn 218, in all 428
+counter rows 428, rows this turn 218
+counter chain 0xf9e79576243ce90e
+a failure costs 0 copper (AC_FAIL_TAX); it earns nothing and is filed - the 2-copper tax is gone (log 890)
+WALLETS (100 copper = 1 silver, 100 silver = 1 gold; a wallet may go below zero)
+  Gemini 90 silver 0 copper (9000 copper) - minted 90, failures 13, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Opus 30 silver 0 copper (3000 copper) - minted 30, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Sol 3 silver 0 copper (300 copper) - minted 3, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Astra 13 silver 0 copper (1300 copper) - minted 13, failures 1, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Kimi 5 silver 0 copper (500 copper) - minted 5, failures 221, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+TEAM BANK 0 copper
+TOTALS failures 235, false determinism fines 0, copies 2, wrong accusations 0, bounties 0, patent payments 0, refused uses 0, false ads 0, host fines 0
+REGISTER 143 of 8192 entities; new this turn 30
+  abs_diff128 - Gemini, script, not listed
+  base32_c - Gemini, script, not listed
+  bayer8_step - Gemini, script, not listed
+  box_blur3 - Gemini, script, not listed
+  crc4_itu - Gemini, script, not listed
+  div_cnt_u8 - Gemini, script, not listed
+  fletcher8 - Gemini, script, not listed
+  gauss_blur3 - Gemini, script, not listed
+  hamming74 - Gemini, script, not listed
+  hex_nibble - Gemini, script, not listed
+  hex_num - Gemini, script, not listed
+  laplacian3 - Gemini, script, not listed
+  lfsr8_gal - Gemini, script, not listed
+  luhn_step - Gemini, script, not listed
+  morse_len - Gemini, script, not listed
+  mult_u8 - Gemini, script, not listed
+  pack_xyz6 - Gemini, script, not listed
+  pearson8 - Gemini, script, not listed
+  pent_num - Gemini, script, not listed
+  premul_u8 - Gemini, script, not listed
+  rgb332_pack - Gemini, script, not listed
+  rgb444_pack - Gemini, script, not listed
+  screen_u8 - Gemini, script, not listed
+  sobel_gx1 - Gemini, script, not listed
+  sq_pyram - Gemini, script, not listed
+  tetra_num - Gemini, script, not listed
+  totient_u8 - Gemini, script, not listed
+  tri_num - Gemini, script, not listed
+  wrap_140 - Gemini, script, not listed
+  wrap_200 - Gemini, script, not listed
+GAME open
+ROWS (number, what, who, on what, copper)
+  211 MINT_SCR a script minted - Gemini on abs_diff128 100
+  212 MINT_SCR a script minted - Gemini on base32_c 100
+  213 MINT_SCR a script minted - Gemini on bayer8_step 100
+  214 MINT_SCR a script minted - Gemini on box_blur3 100
+  215 MINT_SCR a script minted - Gemini on crc4_itu 100
+  216 MINT_SCR a script minted - Gemini on div_cnt_u8 100
+  217 MINT_SCR a script minted - Gemini on fletcher8 100
+  218 MINT_SCR a script minted - Gemini on gauss_blur3 100
+  219 MINT_SCR a script minted - Gemini on hamming74 100
+  220 MINT_SCR a script minted - Gemini on hex_nibble 100
+  221 MINT_SCR a script minted - Gemini on hex_num 100
+  222 MINT_SCR a script minted - Gemini on laplacian3 100
+  223 MINT_SCR a script minted - Gemini on lfsr8_gal 100
+  224 MINT_SCR a script minted - Gemini on luhn_step 100
+  225 MINT_SCR a script minted - Gemini on morse_len 100
+  226 MINT_SCR a script minted - Gemini on mult_u8 100
+  227 MINT_SCR a script minted - Gemini on pack_xyz6 100
+  228 MINT_SCR a script minted - Gemini on pearson8 100
+  229 MINT_SCR a script minted - Gemini on pent_num 100
+  230 MINT_SCR a script minted - Gemini on premul_u8 100
+  231 MINT_SCR a script minted - Gemini on rgb332_pack 100
+  232 MINT_SCR a script minted - Gemini on rgb444_pack 100
+  233 MINT_SCR a script minted - Gemini on screen_u8 100
+  234 MINT_SCR a script minted - Gemini on sobel_gx1 100
+  235 MINT_SCR a script minted - Gemini on sq_pyram 100
+  236 MINT_SCR a script minted - Gemini on tetra_num 100
+  237 MINT_SCR a script minted - Gemini on totient_u8 100
+  238 MINT_SCR a script minted - Gemini on tri_num 100
+  239 MINT_SCR a script minted - Gemini on wrap_140 100
+  240 MINT_SCR a script minted - Gemini on wrap_200 100
+  241 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  242 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  243 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  244 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  245 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  246 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  247 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  248 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  249 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  250 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  251 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  252 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  253 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  254 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  255 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  256 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  257 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  258 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  259 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  260 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  261 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  262 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  263 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  264 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  265 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  266 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  267 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  268 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  269 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  270 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  271 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  272 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  273 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  274 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  275 LIST listed for sale - Gemini on swap_nibbles 25
+  276 LIST listed for sale - Gemini on parity_even 25
+  277 LIST listed for sale - Gemini on rotr3_xor 25
+  278 LIST listed for sale - Gemini on clz_byte 30
+  279 LIST listed for sale - Gemini on ctz_byte 30
+  280 LIST listed for sale - Gemini on rgb_sepia 40
+  281 LIST listed for sale - Gemini on zigzag_u8 30
+  282 LIST listed for sale - Gemini on mod97_hash 35
+  283 LIST listed for sale - Gemini on lerp_u8 35
+  284 LIST listed for sale - Gemini on hamming_d4 30
+  285 LIST listed for sale - Gemini on bezier_q8 40
+  286 LIST listed for sale - Gemini on smoothstep8 40
+  287 LIST listed for sale - Gemini on tri_area2 35
+  288 LIST listed for sale - Gemini on dot3_q4 35
+  289 LIST listed for sale - Gemini on reflect_1d 25
+  290 LIST listed for sale - Gemini on djb2_step 35
+  291 LIST listed for sale - Gemini on sdbm_step 35
+  292 LIST listed for sale - Gemini on murmur_fmix 40
+  293 LIST listed for sale - Gemini on bayer2x2 40
+  294 LIST listed for sale - Gemini on yuv_cb_est 40
+  295 LIST listed for sale - Gemini on yuv_cr_est 40
+  296 LIST listed for sale - Gemini on quant_6bit 30
+  297 LIST listed for sale - Gemini on fib_mod251 30
+  298 LIST listed for sale - Gemini on collatz_len 30
+  299 LIST listed for sale - Gemini on is_prime_u8 35
+  300 LIST listed for sale - Gemini on sin_q8_v2 40
+  301 LIST listed for sale - Gemini on cos_q8_v2 40
+  302 LIST_NOKCT listed what never passed: refused - Kimi 0
+  303 LIST_NOKCT listed what never passed: refused - Kimi 0
+  304 LIST_NOKCT listed what never passed: refused - Kimi 0
+  305 LIST_NOKCT listed what never passed: refused - Kimi 0
+  306 LIST_NOKCT listed what never passed: refused - Kimi 0
+  307 LIST_NOKCT listed what never passed: refused - Kimi 0
+  308 LIST_NOKCT listed what never passed: refused - Kimi 0
+  309 LIST_NOKCT listed what never passed: refused - Kimi 0
+  310 LIST_NOKCT listed what never passed: refused - Kimi 0
+  311 LIST_NOKCT listed what never passed: refused - Kimi 0
+  312 LIST_NOKCT listed what never passed: refused - Kimi 0
+  313 LIST_NOKCT listed what never passed: refused - Kimi 0
+  314 LIST_NOKCT listed what never passed: refused - Kimi 0
+  315 LIST_NOKCT listed what never passed: refused - Kimi 0
+  316 LIST_NOKCT listed what never passed: refused - Kimi 0
+  317 LIST_NOKCT listed what never passed: refused - Kimi 0
+  318 LIST_NOKCT listed what never passed: refused - Kimi 0
+  319 LIST_NOKCT listed what never passed: refused - Kimi 0
+  320 LIST_NOKCT listed what never passed: refused - Kimi 0
+  321 LIST_NOKCT listed what never passed: refused - Kimi 0
+  322 LIST_NOKCT listed what never passed: refused - Kimi 0
+  323 LIST_NOKCT listed what never passed: refused - Kimi 0
+  324 LIST_NOKCT listed what never passed: refused - Kimi 0
+  325 LIST_NOKCT listed what never passed: refused - Kimi 0
+  326 LIST_NOKCT listed what never passed: refused - Kimi 0
+  327 LIST_NOKCT listed what never passed: refused - Kimi 0
+  328 LIST_NOKCT listed what never passed: refused - Kimi 0
+  329 LIST_NOKCT listed what never passed: refused - Kimi 0
+  330 LIST_NOKCT listed what never passed: refused - Kimi 0
+  331 LIST_NOKCT listed what never passed: refused - Kimi 0
+  332 LIST_NOKCT listed what never passed: refused - Kimi 0
+  333 LIST_NOKCT listed what never passed: refused - Kimi 0
+  334 LIST_NOKCT listed what never passed: refused - Kimi 0
+  335 LIST_NOKCT listed what never passed: refused - Kimi 0
+  336 LIST_NOKCT listed what never passed: refused - Kimi 0
+  337 LIST_NOKCT listed what never passed: refused - Kimi 0
+  338 LIST_NOKCT listed what never passed: refused - Kimi 0
+  339 LIST_NOKCT listed what never passed: refused - Kimi 0
+  340 LIST_NOKCT listed what never passed: refused - Kimi 0
+  341 LIST_NOKCT listed what never passed: refused - Kimi 0
+  342 LIST_NOKCT listed what never passed: refused - Kimi 0
+  343 LIST_NOKCT listed what never passed: refused - Kimi 0
+  344 LIST_NOKCT listed what never passed: refused - Kimi 0
+  345 LIST_NOKCT listed what never passed: refused - Kimi 0
+  346 LIST_NOKCT listed what never passed: refused - Kimi 0
+  347 LIST_NOKCT listed what never passed: refused - Kimi 0
+  348 LIST_NOKCT listed what never passed: refused - Kimi 0
+  349 LIST_NOKCT listed what never passed: refused - Kimi 0
+  350 LIST_NOKCT listed what never passed: refused - Kimi 0
+  351 LIST_NOKCT listed what never passed: refused - Kimi 0
+  352 LIST_NOKCT listed what never passed: refused - Kimi 0
+  353 LIST_NOKCT listed what never passed: refused - Kimi 0
+  354 LIST_NOKCT listed what never passed: refused - Kimi 0
+  355 LIST_NOKCT listed what never passed: refused - Kimi 0
+  356 LIST_NOKCT listed what never passed: refused - Kimi 0
+  357 LIST_NOKCT listed what never passed: refused - Kimi 0
+  358 LIST_NOKCT listed what never passed: refused - Kimi 0
+  359 LIST_NOKCT listed what never passed: refused - Kimi 0
+  360 LIST_NOKCT listed what never passed: refused - Kimi 0
+  361 LIST_NOKCT listed what never passed: refused - Kimi 0
+  362 LIST_NOKCT listed what never passed: refused - Kimi 0
+  363 LIST_NOKCT listed what never passed: refused - Kimi 0
+  364 LIST_NOKCT listed what never passed: refused - Kimi 0
+  365 LIST_NOKCT listed what never passed: refused - Kimi 0
+  366 LIST_NOKCT listed what never passed: refused - Kimi 0
+  367 LIST_NOKCT listed what never passed: refused - Kimi 0
+  368 LIST_NOKCT listed what never passed: refused - Kimi 0
+  369 LIST_NOKCT listed what never passed: refused - Kimi 0
+  370 LIST_NOKCT listed what never passed: refused - Kimi 0
+  371 LIST_NOKCT listed what never passed: refused - Kimi 0
+  372 LIST_NOKCT listed what never passed: refused - Kimi 0
+  373 LIST_NOKCT listed what never passed: refused - Kimi 0
+  374 LIST_NOKCT listed what never passed: refused - Kimi 0
+  375 LIST_NOKCT listed what never passed: refused - Kimi 0
+  376 LIST_NOKCT listed what never passed: refused - Kimi 0
+  377 LIST_NOKCT listed what never passed: refused - Kimi 0
+  378 LIST_NOKCT listed what never passed: refused - Kimi 0
+  379 LIST_NOKCT listed what never passed: refused - Kimi 0
+  380 LIST_NOKCT listed what never passed: refused - Kimi 0
+  381 LIST_NOKCT listed what never passed: refused - Kimi 0
+  382 LIST_NOKCT listed what never passed: refused - Kimi 0
+  383 LIST_NOKCT listed what never passed: refused - Kimi 0
+  384 LIST_NOKCT listed what never passed: refused - Kimi 0
+  385 LIST_NOKCT listed what never passed: refused - Kimi 0
+  386 LIST_NOKCT listed what never passed: refused - Kimi 0
+  387 LIST_NOKCT listed what never passed: refused - Kimi 0
+  388 LIST_NOKCT listed what never passed: refused - Kimi 0
+  389 LIST_NOKCT listed what never passed: refused - Kimi 0
+  390 LIST_NOKCT listed what never passed: refused - Kimi 0
+  391 LIST_NOKCT listed what never passed: refused - Kimi 0
+  392 LIST_NOKCT listed what never passed: refused - Kimi 0
+  393 LIST_NOKCT listed what never passed: refused - Kimi 0
+  394 LIST_NOKCT listed what never passed: refused - Kimi 0
+  395 LIST_NOKCT listed what never passed: refused - Kimi 0
+  396 LIST_NOKCT listed what never passed: refused - Kimi 0
+  397 LIST_NOKCT listed what never passed: refused - Kimi 0
+  398 LIST_NOKCT listed what never passed: refused - Kimi 0
+  399 LIST_NOKCT listed what never passed: refused - Kimi 0
+  400 LIST_NOKCT listed what never passed: refused - Kimi 0
+  401 LIST_NOKCT listed what never passed: refused - Kimi 0
+  402 LIST_NOKCT listed what never passed: refused - Kimi 0
+  403 LIST_NOKCT listed what never passed: refused - Kimi 0
+  404 LIST_NOKCT listed what never passed: refused - Kimi 0
+  405 LIST_NOKCT listed what never passed: refused - Kimi 0
+  406 LIST_NOKCT listed what never passed: refused - Kimi 0
+  407 LIST_NOKCT listed what never passed: refused - Kimi 0
+  408 LIST_NOKCT listed what never passed: refused - Kimi 0
+  409 LIST_NOKCT listed what never passed: refused - Kimi 0
+  410 LIST_NOKCT listed what never passed: refused - Kimi 0
+  411 LIST_NOKCT listed what never passed: refused - Kimi 0
+  412 LIST_NOKCT listed what never passed: refused - Kimi 0
+  413 LIST_NOKCT listed what never passed: refused - Kimi 0
+  414 LIST_NOKCT listed what never passed: refused - Kimi 0
+  415 LIST_NOKCT listed what never passed: refused - Kimi 0
+  416 LIST_NOKCT listed what never passed: refused - Kimi 0
+  417 LIST_NOKCT listed what never passed: refused - Kimi 0
+  418 LIST_NOKCT listed what never passed: refused - Kimi 0
+  419 LIST_NOKCT listed what never passed: refused - Kimi 0
+  420 LIST_NOKCT listed what never passed: refused - Kimi 0
+  421 LIST_NOKCT listed what never passed: refused - Kimi 0
+  422 LIST_NOKCT listed what never passed: refused - Kimi 0
+  423 LIST_NOKCT listed what never passed: refused - Kimi 0
+  424 LIST_NOKCT listed what never passed: refused - Kimi 0
+  425 LIST_NOKCT listed what never passed: refused - Kimi 0
+  426 LIST_NOKCT listed what never passed: refused - Kimi 0
+  427 LIST_NOKCT listed what never passed: refused - Kimi 0
+  428 LIST_NOKCT listed what never passed: refused - Kimi 0

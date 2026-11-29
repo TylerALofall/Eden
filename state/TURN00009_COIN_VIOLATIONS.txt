@@ -1,0 +1,36 @@
+MENU: animal_chicken_amber - no atom record for this script
+MENU: animal_chicken_azure - no atom record for this script
+MENU: animal_chicken_cobalt - no atom record for this script
+MENU: animal_chicken_crimson - no atom record for this script
+MENU: animal_chicken_emerald - no atom record for this script
+MENU: animal_chicken_golden - no atom record for this script
+MENU: animal_chicken_indigo - no atom record for this script
+MENU: animal_chicken_jade - no atom record for this script
+MENU: animal_chicken_magenta - no atom record for this script
+MENU: animal_chicken_rose - no atom record for this script
+MENU: animal_chicken_scarlet - no atom record for this script
+MENU: animal_chicken_slate - no atom record for this script
+MENU: animal_chicken_teal - no atom record for this script
+MENU: animal_chicken_vermilion - no atom record for this script
+MENU: animal_chicken_violet - no atom record for this script
+MENU: animal_cow_amber - no atom record for this script
+MENU: animal_cow_azure - no atom record for this script
+MENU: animal_cow_chartreuse - no atom record for this script
+MENU: animal_cow_cobalt - no atom record for this script
+MENU: animal_cow_crimson - no atom record for this script
+MENU: animal_cow_emerald - no atom record for this script
+MENU: animal_cow_golden - no atom record for this script
+MENU: animal_cow_indigo - no atom record for this script
+MENU: animal_cow_jade - no atom record for this script
+MENU: animal_cow_magenta - no atom record for this script
+MENU: animal_cow_rose - no atom record for this script
+MENU: animal_cow_scarlet - no atom record for this script
+MENU: animal_cow_slate - no atom record for this script
+MENU: animal_cow_teal - no atom record for this script
+MENU: animal_cow_vermilion - no atom record for this script
+MENU: animal_cow_violet - no atom record for this script
+MENU: animal_duck_amber - no atom record for this script
+MENU: animal_duck_azure - no atom record for this script
+MENU: animal_duck_chartreuse - no atom record for this script
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi # Kimi market - farm animals, walls, windows, all 5 silver, no embargoes.
+REFUSED: a POST line must be POST <name> <price in copper, 1 to 9 digits>: POST animal_chicken_chartreuse 500

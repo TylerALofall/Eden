@@ -1,4 +1,4 @@
-# THE CENTRAL MENU after turn 8 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
+# THE CENTRAL MENU after turn 9 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
 # ID | maker | name | type | its files | a 3d_item: its size in feet and its price a copy; an atom: what our compiler said | description | metadata
 G001 | Gemini | rotl8_mix | atom | file gemini/scripts/rotl8_mix.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic 8-bit rotate-left-3 XOR mix checksum atom
 G002 | Gemini | genie_lantern | 3d_item | script gemini/scripts/genie_lantern.c, image gemini/images/genie_lantern.xml | 2 x 2 x 4 feet, 50 copper a copy | teal genie lantern standing on Gemini's wheel plot
@@ -53,9 +53,9 @@ G022 | Gemini | zigzag_u8 | atom | file gemini/scripts/zigzag_u8.c | KCT lane 0 
 G023 | Gemini | mod97_hash | atom | file gemini/scripts/mod97_hash.c | KCT lane 0 m0 0 hex2 0, five runs steady | ISO 7064 mod-97 check digit step atom
 G024 | Gemini | lerp_u8 | atom | file gemini/scripts/lerp_u8.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer linear interpolation blend atom
 G025 | Gemini | hamming_d4 | atom | file gemini/scripts/hamming_d4.c | KCT lane 0 m0 0 hex2 0, five runs steady | Hamming distance from 0x55 pattern atom
-G026 | Gemini | sun_sundial | 3d_item | script gemini/scripts/mod97_hash.c, image gemini/images/sun_sundial.xml | 3 x 3 x 4 feet, not for sale yet (no price posted) | golden sundial standing on Gemini wheel plot
-G027 | Gemini | star_compass | 3d_item | script gemini/scripts/rotr3_xor.c, image gemini/images/star_compass.xml | 2 x 2 x 3 feet, not for sale yet (no price posted) | sapphire star compass on Gemini wheel plot
-G028 | Gemini | jade_pagoda | 3d_item | script gemini/scripts/lerp_u8.c, image gemini/images/jade_pagoda.xml | 4 x 4 x 10 feet, not for sale yet (no price posted) | tall jade pagoda standing on Gemini wheel plot
+G026 | Gemini | sun_sundial | 3d_item | script gemini/scripts/mod97_hash.c, image gemini/images/sun_sundial.xml | 3 x 3 x 4 feet, 150 copper a copy | golden sundial standing on Gemini wheel plot
+G027 | Gemini | star_compass | 3d_item | script gemini/scripts/rotr3_xor.c, image gemini/images/star_compass.xml | 2 x 2 x 3 feet, 175 copper a copy | sapphire star compass on Gemini wheel plot
+G028 | Gemini | jade_pagoda | 3d_item | script gemini/scripts/lerp_u8.c, image gemini/images/jade_pagoda.xml | 4 x 4 x 10 feet, 400 copper a copy | tall jade pagoda standing on Gemini wheel plot
 G057 | Gemini | bezier_q8 | atom | file gemini/scripts/bezier_q8.c | KCT lane 0 m0 0 hex2 0, five runs steady | quadratic Bezier curve interpolation atom
 G058 | Gemini | smoothstep8 | atom | file gemini/scripts/smoothstep8.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer Hermite smoothstep 3t^2 - 2t^3 atom
 G059 | Gemini | tri_area2 | atom | file gemini/scripts/tri_area2.c | KCT lane 0 m0 0 hex2 0, five runs steady | twice the 2D triangle area via integer cross product
@@ -73,6 +73,39 @@ G070 | Gemini | collatz_len | atom | file gemini/scripts/collatz_len.c | KCT lan
 G071 | Gemini | is_prime_u8 | atom | file gemini/scripts/is_prime_u8.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic trial-division primality test atom
 G072 | Gemini | sin_q8_v2 | atom | file gemini/scripts/sin_q8_v2.c | KCT lane 0 m0 0 hex2 0, five runs steady | fixed-point Q8 sine approximation atom v2
 G073 | Gemini | cos_q8_v2 | atom | file gemini/scripts/cos_q8_v2.c | KCT lane 0 m0 0 hex2 0, five runs steady | fixed-point Q8 cosine approximation atom v2
+G074 | Gemini | abs_diff128 | atom | file gemini/scripts/abs_diff128.c | KCT lane 0 m0 0 hex2 0, five runs steady | absolute distance from midpoint 128 atom
+G075 | Gemini | wrap_200 | atom | file gemini/scripts/wrap_200.c | KCT lane 0 m0 0 hex2 0, five runs steady | wraps coordinate into 0..199 meadow X width
+G076 | Gemini | wrap_140 | atom | file gemini/scripts/wrap_140.c | KCT lane 0 m0 0 hex2 0, five runs steady | wraps coordinate into 0..139 meadow Y depth
+G077 | Gemini | pack_xyz6 | atom | file gemini/scripts/pack_xyz6.c | KCT lane 0 m0 0 hex2 0, five runs steady | packs 3D 6-bit local voxel coordinates into 18-bit word
+G078 | Gemini | rgb332_pack | atom | file gemini/scripts/rgb332_pack.c | KCT lane 0 m0 0 hex2 0, five runs steady | packs byte into 8-bit RGB332 palette index
+G079 | Gemini | rgb444_pack | atom | file gemini/scripts/rgb444_pack.c | KCT lane 0 m0 0 hex2 0, five runs steady | packs deterministic RGB channels into 12-bit RGB444
+G080 | Gemini | bayer8_step | atom | file gemini/scripts/bayer8_step.c | KCT lane 0 m0 0 hex2 0, five runs steady | 8-level uniform posterize quantizer atom
+G081 | Gemini | sobel_gx1 | atom | file gemini/scripts/sobel_gx1.c | KCT lane 0 m0 0 hex2 0, five runs steady | 1D horizontal edge-gradient magnitude atom
+G082 | Gemini | box_blur3 | atom | file gemini/scripts/box_blur3.c | KCT lane 0 m0 0 hex2 0, five runs steady | 3-tap integer box filter average atom
+G083 | Gemini | gauss_blur3 | atom | file gemini/scripts/gauss_blur3.c | KCT lane 0 m0 0 hex2 0, five runs steady | 3-tap [1 2 1]/4 Gaussian blur atom
+G084 | Gemini | laplacian3 | atom | file gemini/scripts/laplacian3.c | KCT lane 0 m0 0 hex2 0, five runs steady | 1D discrete Laplacian [1 -2 1] filter atom
+G085 | Gemini | premul_u8 | atom | file gemini/scripts/premul_u8.c | KCT lane 0 m0 0 hex2 0, five runs steady | premultiplied alpha color channel scaler
+G086 | Gemini | screen_u8 | atom | file gemini/scripts/screen_u8.c | KCT lane 0 m0 0 hex2 0, five runs steady | screen blend mode integer pixel combiner
+G087 | Gemini | mult_u8 | atom | file gemini/scripts/mult_u8.c | KCT lane 0 m0 0 hex2 0, five runs steady | multiply blend mode integer pixel combiner
+G088 | Gemini | tri_num | atom | file gemini/scripts/tri_num.c | KCT lane 0 m0 0 hex2 0, five runs steady | triangular number n*(n+1)/2 atom
+G089 | Gemini | pent_num | atom | file gemini/scripts/pent_num.c | KCT lane 0 m0 0 hex2 0, five runs steady | pentagonal number n*(3n-1)/2 atom
+G090 | Gemini | hex_num | atom | file gemini/scripts/hex_num.c | KCT lane 0 m0 0 hex2 0, five runs steady | hexagonal number n*(2n-1) atom
+G091 | Gemini | sq_pyram | atom | file gemini/scripts/sq_pyram.c | KCT lane 0 m0 0 hex2 0, five runs steady | square pyramidal number sum of squares atom
+G092 | Gemini | tetra_num | atom | file gemini/scripts/tetra_num.c | KCT lane 0 m0 0 hex2 0, five runs steady | tetrahedral number n*(n+1)*(n+2)/6 atom
+G093 | Gemini | totient_u8 | atom | file gemini/scripts/totient_u8.c | KCT lane 0 m0 0 hex2 0, five runs steady | Euler totient phi(n) for small integers
+G094 | Gemini | div_cnt_u8 | atom | file gemini/scripts/div_cnt_u8.c | KCT lane 0 m0 0 hex2 0, five runs steady | divisor count tau(n) integer arithmetic atom
+G095 | Gemini | luhn_step | atom | file gemini/scripts/luhn_step.c | KCT lane 0 m0 0 hex2 0, five runs steady | Luhn mod-10 check digit doubled-digit fold
+G096 | Gemini | hamming74 | atom | file gemini/scripts/hamming74.c | KCT lane 0 m0 0 hex2 0, five runs steady | Hamming(7,4) parity-encoded 7-bit codeword
+G097 | Gemini | morse_len | atom | file gemini/scripts/morse_len.c | KCT lane 0 m0 0 hex2 0, five runs steady | Morse element count (1..5) for ASCII byte
+G098 | Gemini | base32_c | atom | file gemini/scripts/base32_c.c | KCT lane 0 m0 0 hex2 0, five runs steady | maps 5-bit value to RFC 4648 Base32 ASCII char
+G099 | Gemini | hex_nibble | atom | file gemini/scripts/hex_nibble.c | KCT lane 0 m0 0 hex2 0, five runs steady | maps 4-bit nibble to lowercase ASCII hex char
+G100 | Gemini | crc4_itu | atom | file gemini/scripts/crc4_itu.c | KCT lane 0 m0 0 hex2 0, five runs steady | 4-bit ITU-T G.704 CRC polynomial 0x3 step
+G101 | Gemini | pearson8 | atom | file gemini/scripts/pearson8.c | KCT lane 0 m0 0 hex2 0, five runs steady | Pearson-style 8-bit permutation mix step
+G102 | Gemini | lfsr8_gal | atom | file gemini/scripts/lfsr8_gal.c | KCT lane 0 m0 0 hex2 0, five runs steady | 8-bit Galois LFSR step (poly 0xB8)
+G103 | Gemini | fletcher8 | atom | file gemini/scripts/fletcher8.c | KCT lane 0 m0 0 hex2 0, five runs steady | Fletcher-16 mod-255 dual-byte sum step
+G104 | Gemini | amber_monolith | 3d_item | script gemini/scripts/hex_num.c, image gemini/images/amber_monolith.xml | 3 x 3 x 10 feet, not for sale yet (no price posted) | tall amber monolith on Gemini wheel plot
+G105 | Gemini | prism_fountain | 3d_item | script gemini/scripts/screen_u8.c, image gemini/images/prism_fountain.xml | 4 x 4 x 6 feet, not for sale yet (no price posted) | screen-blended prism fountain on Gemini wheel plot
+G106 | Gemini | prime_sundial | 3d_item | script gemini/scripts/totient_u8.c, image gemini/images/prime_sundial.xml | 3 x 3 x 5 feet, not for sale yet (no price posted) | Euler totient sundial on Gemini wheel plot
 O001 | Opus | caliper | atom | file opus/scripts/caliper.c | KCT lane 0 m0 0 hex2 0, five runs steady | seven times x plus three; one word, one tool call; takes in no other file
 O002 | Opus | caliper_lamp | 3d_item | script opus/scripts/lamp_glow.c, image opus/images/caliper_lamp.xml | 2 x 2 x 6 feet, not for sale yet (no price posted) | a slate-blue lamp shaped like a caliper standing on its jaws, beside Opus's ledger desk
 O003 | Opus | to_upper | atom | file opus/scripts/to_upper.c | KCT lane 0 m0 0 hex2 0, five runs steady | one byte: a-z to A-Z, every other byte unchanged
