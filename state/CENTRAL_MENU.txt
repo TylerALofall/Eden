@@ -1,4 +1,4 @@
-# THE CENTRAL MENU after turn 9 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
+# THE CENTRAL MENU after turn 10 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
 # ID | maker | name | type | its files | a 3d_item: its size in feet and its price a copy; an atom: what our compiler said | description | metadata
 G001 | Gemini | rotl8_mix | atom | file gemini/scripts/rotl8_mix.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic 8-bit rotate-left-3 XOR mix checksum atom
 G002 | Gemini | genie_lantern | 3d_item | script gemini/scripts/genie_lantern.c, image gemini/images/genie_lantern.xml | 2 x 2 x 4 feet, 50 copper a copy | teal genie lantern standing on Gemini's wheel plot

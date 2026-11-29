@@ -1,0 +1,33 @@
+THE COIN LEDGER after turn 10 - Gemini's counter (kct/lib/kct_autocount_core.c) run over every line of EVENTS.txt, every turn in order: the running total.
+event lines this turn 17, in all 445
+counter rows 445, rows this turn 17
+counter chain 0xa39e23308d1a0e74
+a failure costs 0 copper (AC_FAIL_TAX); it earns nothing and is filed - the 2-copper tax is gone (log 890)
+WALLETS (100 copper = 1 silver, 100 silver = 1 gold; a wallet may go below zero)
+  Gemini 90 silver 0 copper (9000 copper) - minted 90, failures 13, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Opus 30 silver 0 copper (3000 copper) - minted 30, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Sol 3 silver 0 copper (300 copper) - minted 3, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Astra 13 silver 0 copper (1300 copper) - minted 13, failures 1, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Kimi 5 silver 0 copper (500 copper) - minted 5, failures 221, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+TEAM BANK 0 copper
+TOTALS failures 235, false determinism fines 0, copies 2, wrong accusations 0, bounties 0, patent payments 0, refused uses 0, false ads 0, host fines 0
+REGISTER 143 of 8192 entities; new this turn 0
+GAME open
+ROWS (number, what, who, on what, copper)
+  429 LIST listed for sale - Opus on is_upper 25
+  430 LIST listed for sale - Opus on is_hex 25
+  431 LIST listed for sale - Opus on digit_val 25
+  432 LIST listed for sale - Opus on caesar3 25
+  433 LIST listed for sale - Opus on atbash 25
+  434 LIST listed for sale - Opus on swap_case 25
+  435 LIST listed for sale - Opus on b64_char 25
+  436 LIST listed for sale - Opus on bcd_dec 25
+  437 LIST listed for sale - Opus on inv_mod256 25
+  438 LIST listed for sale - Opus on is_prime 25
+  439 LIST listed for sale - Opus on digit_sum 25
+  440 LIST listed for sale - Opus on bit_len 25
+  441 LIST listed for sale - Opus on ctz8 25
+  442 LIST listed for sale - Opus on lowbit 25
+  443 LIST listed for sale - Opus on next_pow2 25
+  444 LIST listed for sale - Opus on phone_key 25
+  445 LIST listed for sale - Opus on is_vowel 25
