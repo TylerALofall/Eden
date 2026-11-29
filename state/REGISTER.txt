@@ -1,4 +1,4 @@
-REGISTER after turn 4 entities 39 capacity 8192
+REGISTER after turn 5 entities 46 capacity 8192
 # entity | owner | kind | listed | copper | buyers mask | source SHA-256 | probe signature | executable FNV
 genie_lantern | Gemini | script | 0 | 0 | 0 | 8e0f743a140aa31c22ab112c4629eeced4a1d60a3445eb86e65fe08210b291ca | 5f3cc2189ca0dc81306d50af3a1c42665d3f1256f916fc55c097559edae420ef | 39ae19717bea1801
 rotl8_mix | Gemini | script | 1 | 25 | 0 | aebdd9914e7c86b56eae5a16cf157dc8485b848c7fe8c80adece3748d87dc439 | ec1bf05e26ec389daa6d06332fabd0beb56780485887e444969f50f1ba0b2590 | 2914fea657249cd3
@@ -39,3 +39,10 @@ pcm8_to_s16 | Astra | script | 0 | 0 | 0 | 4538da618312572f81fed9e3f878b24d073d1
 rgb332_blue | Astra | script | 0 | 0 | 0 | 01132b032c8f3c205cb986bbf5e5661ff7600ffd5f4573fba32d876f5a41f92e | 660d153769adec4a8f4f646c0e3224c5fc2ce452e39c44a6928730cdbee900c1 | 98ef03470ee539b3
 rgb332_green | Astra | script | 0 | 0 | 0 | 5e9bb370beee49869ce7f821cae27400f80495e7cdb19c8341bed6945ce76f82 | 95026958006cae80d22628cc11f319e0908ac1d2ac008a09ce19e47db62ca7bc | e573e42eb6d7d8a0
 rgb332_red | Astra | script | 0 | 0 | 0 | aa86bd7ec11ef026c734f1dd7b25825996ec9d7b1ede9f783695f977cb0705e5 | 608cdbcef370ebb6eb72ca0d127ed275bb8804295f9aa66da166df3b64e41878 | 4264108e84551349
+px_edge_pair | Astra | script | 0 | 0 | 0 | d4bb8df1d3352e657d5e73c4c0397d2ca668cf65bf6318d340a4fdc104956425 | 9192e01c403265643b431365338210a7da5d1baddf3c426303a98c46dda62e21 | 5dcda787e2cb7146
+px_gray4_center | Astra | script | 0 | 0 | 0 | 3c9d38355d51077ab398594ccc3a01f38d6a8fff0116b884e3fc2519c97f70e2 | e921eeedf6d163939352f63e49302a564cf5acf9209fbf87eb116eead51dee1f | a6306fd998d6ecf2
+px_green_field | Astra | script | 0 | 0 | 0 | 6c8b5e7987eb09e05e130f56328b943781e0c68ff2d02397c6e3c425e9cc6771 | 5e52fe5052dddc62b65ea6e11021c76e1f22ea257d3ca490313cfbee9d86cea0 | 3d9e05add744932b
+px_luma_b | Astra | script | 0 | 0 | 0 | 763520ee834b935df8709dfbba8f7805ea00d3a36fe6a656446f8976687fb68a | d88c09b7e907f05b81982a0d6060d441a06375d822c1aaf2bf5018b8964fd99c | 17daa10d3d0cab1f
+px_luma_g | Astra | script | 0 | 0 | 0 | 9f7b4705addbc7be8ec59d70996676a816024cabbd7445ccb5cb7babe4b81f04 | a377ba7b72bb652d37968d42b224e808fc71f1d86cb3c3c89893e8876b849cb4 | a264641577dd8854
+px_luma_r | Astra | script | 0 | 0 | 0 | e66c5bcbef446566fa2cfa5316afc0e77daa6f2b1bc3b0cf2c9c26040a07728b | 7321d4767b623ed2a82afee28273a25a48820102be52e22b92acd60f963c1c91 | 9d2dc7df480ada8f
+px_red_field | Astra | script | 0 | 0 | 0 | ab3f05b068c86857deec492b9033745b16db5b11b825aa672d5355976ab3499e | e6980b1beb06a830b53c864fdeb7019858b2c0fdf73ac39b2505dcf60398ef32 | 1466867f236f4d8c

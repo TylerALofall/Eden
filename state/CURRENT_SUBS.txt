@@ -1,9 +1,8 @@
-Sol sol_floor_feet
-Sol sol_sight_slot
-Sol sol_wing_lift
-Astra pcm8_energy
-Astra pcm8_peak
-Astra pcm8_to_s16
-Astra rgb332_blue
-Astra rgb332_green
-Astra rgb332_red
+Astra px_blue_field
+Astra px_edge_pair
+Astra px_gray4_center
+Astra px_green_field
+Astra px_luma_b
+Astra px_luma_g
+Astra px_luma_r
+Astra px_red_field

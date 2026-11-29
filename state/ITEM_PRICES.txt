@@ -1,2 +1,2 @@
-# THE ITEM PRICES after turn 4 - <ID> <copper a copy>, posted by the item's maker (POST <ID> <price> in market.txt); one price for all, never changed (AM-8); written whole by kct_cshell coin
+# THE ITEM PRICES after turn 5 - <ID> <copper a copy>, posted by the item's maker (POST <ID> <price> in market.txt); one price for all, never changed (AM-8); written whole by kct_cshell coin
 G002 50

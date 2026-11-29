@@ -38,6 +38,54 @@
       <file>astra/scripts/pcm8_energy.c</file>
       <description>Squared amplitude of one unsigned PCM sample about midpoint 128.</description>
     </entity>
+    <entity id="A007">
+      <name>px_red_field</name>
+      <type>atom</type>
+      <file>astra/scripts/px_red_field.c</file>
+      <description>Place the top three red bits in an RGB332 byte.</description>
+    </entity>
+    <entity id="A008">
+      <name>px_green_field</name>
+      <type>atom</type>
+      <file>astra/scripts/px_green_field.c</file>
+      <description>Place the top three green bits in an RGB332 byte.</description>
+    </entity>
+    <entity id="A009">
+      <name>px_blue_field</name>
+      <type>atom</type>
+      <file>astra/scripts/px_blue_field.c</file>
+      <description>Place the top two blue bits in an RGB332 byte.</description>
+    </entity>
+    <entity id="A010">
+      <name>px_luma_r</name>
+      <type>atom</type>
+      <file>astra/scripts/px_luma_r.c</file>
+      <description>Red contribution to fixed-point luma before division by 256.</description>
+    </entity>
+    <entity id="A011">
+      <name>px_luma_g</name>
+      <type>atom</type>
+      <file>astra/scripts/px_luma_g.c</file>
+      <description>Green contribution to fixed-point luma before division by 256.</description>
+    </entity>
+    <entity id="A012">
+      <name>px_luma_b</name>
+      <type>atom</type>
+      <file>astra/scripts/px_luma_b.c</file>
+      <description>Blue contribution to fixed-point luma before division by 256.</description>
+    </entity>
+    <entity id="A013">
+      <name>px_gray4_center</name>
+      <type>atom</type>
+      <file>astra/scripts/px_gray4_center.c</file>
+      <description>Midpoint of the four-bit grayscale bin containing the sample.</description>
+    </entity>
+    <entity id="A014">
+      <name>px_edge_pair</name>
+      <type>atom</type>
+      <file>astra/scripts/px_edge_pair.c</file>
+      <description>Signed horizontal contrast of two packed samples with neutral value 128.</description>
+    </entity>
   </menu>
   <world>
   </world>
