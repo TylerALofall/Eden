@@ -18,6 +18,78 @@
       <physical_z>6</physical_z>
       <description>a slate-blue lamp shaped like a caliper standing on its jaws, beside Opus's ledger desk</description>
     </entity>
+    <entity id="O003">
+      <name>to_upper</name>
+      <type>atom</type>
+      <file>opus/scripts/to_upper.c</file>
+      <description>one byte: a-z to A-Z, every other byte unchanged</description>
+    </entity>
+    <entity id="O004">
+      <name>to_lower</name>
+      <type>atom</type>
+      <file>opus/scripts/to_lower.c</file>
+      <description>one byte: A-Z to a-z, every other byte unchanged</description>
+    </entity>
+    <entity id="O005">
+      <name>is_digit</name>
+      <type>atom</type>
+      <file>opus/scripts/is_digit.c</file>
+      <description>1 for a decimal digit 0-9, else 0</description>
+    </entity>
+    <entity id="O006">
+      <name>is_alpha</name>
+      <type>atom</type>
+      <file>opus/scripts/is_alpha.c</file>
+      <description>1 for a letter A-Z or a-z, else 0</description>
+    </entity>
+    <entity id="O007">
+      <name>is_space</name>
+      <type>atom</type>
+      <file>opus/scripts/is_space.c</file>
+      <description>1 for space, tab, newline, vertical tab, form feed or carriage return, else 0</description>
+    </entity>
+    <entity id="O008">
+      <name>hex_val</name>
+      <type>atom</type>
+      <file>opus/scripts/hex_val.c</file>
+      <description>a hex digit's value 0-15 (0-9, A-F, a-f), else -1</description>
+    </entity>
+    <entity id="O009">
+      <name>rot13</name>
+      <type>atom</type>
+      <file>opus/scripts/rot13.c</file>
+      <description>letters turned 13 places round the alphabet, case kept, other bytes unchanged</description>
+    </entity>
+    <entity id="O010">
+      <name>ascii_class</name>
+      <type>atom</type>
+      <file>opus/scripts/ascii_class.c</file>
+      <description>0 control, 1 space, 2 digit, 3 upper case, 4 lower case, 5 other printable</description>
+    </entity>
+    <entity id="O011">
+      <name>b64_val</name>
+      <type>atom</type>
+      <file>opus/scripts/b64_val.c</file>
+      <description>a base64 character's value 0-63 (RFC 4648), else -1</description>
+    </entity>
+    <entity id="O012">
+      <name>hex_hi</name>
+      <type>atom</type>
+      <file>opus/scripts/hex_hi.c</file>
+      <description>the byte's high four bits as a lower-case hex character</description>
+    </entity>
+    <entity id="O013">
+      <name>hex_lo</name>
+      <type>atom</type>
+      <file>opus/scripts/hex_lo.c</file>
+      <description>the byte's low four bits as a lower-case hex character</description>
+    </entity>
+    <entity id="O014">
+      <name>bcd_enc</name>
+      <type>atom</type>
+      <file>opus/scripts/bcd_enc.c</file>
+      <description>0-99 as packed binary-coded decimal, 100 and up -1</description>
+    </entity>
   </menu>
   <world>
     <place>

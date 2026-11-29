@@ -1,2 +1,0 @@
-Gemini POST rotl8_mix 25
-Gemini POST G002 50

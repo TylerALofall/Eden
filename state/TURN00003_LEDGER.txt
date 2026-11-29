@@ -1,0 +1,40 @@
+THE COIN LEDGER after turn 3 - Gemini's counter (kct/lib/kct_autocount_core.c) run over every line of EVENTS.txt, every turn in order: the running total.
+event lines this turn 12, in all 35
+counter rows 35, rows this turn 12
+counter chain 0x7861637ea279a171
+a failure costs 0 copper (AC_FAIL_TAX); it earns nothing and is filed - the 2-copper tax is gone (log 890)
+WALLETS (100 copper = 1 silver, 100 silver = 1 gold; a wallet may go below zero)
+  Gemini 10 silver 0 copper (1000 copper) - minted 10, failures 1, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Opus 13 silver 0 copper (1300 copper) - minted 13, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Sol 0 copper (0 copper) - minted 0, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Astra 0 copper (0 copper) - minted 0, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Kimi 5 silver 0 copper (500 copper) - minted 5, failures 3, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+TEAM BANK 0 copper
+TOTALS failures 4, false determinism fines 0, copies 1, wrong accusations 0, bounties 0, patent payments 0, refused uses 0, false ads 0, host fines 0
+REGISTER 30 of 8192 entities; new this turn 12
+  ascii_class - Opus, script, not listed
+  b64_val - Opus, script, not listed
+  bcd_enc - Opus, script, not listed
+  hex_hi - Opus, script, not listed
+  hex_lo - Opus, script, not listed
+  hex_val - Opus, script, not listed
+  is_alpha - Opus, script, not listed
+  is_digit - Opus, script, not listed
+  is_space - Opus, script, not listed
+  rot13 - Opus, script, not listed
+  to_lower - Opus, script, not listed
+  to_upper - Opus, script, not listed
+GAME open
+ROWS (number, what, who, on what, copper)
+  24 MINT_SCR a script minted - Opus on ascii_class 100
+  25 MINT_SCR a script minted - Opus on b64_val 100
+  26 MINT_SCR a script minted - Opus on bcd_enc 100
+  27 MINT_SCR a script minted - Opus on hex_hi 100
+  28 MINT_SCR a script minted - Opus on hex_lo 100
+  29 MINT_SCR a script minted - Opus on hex_val 100
+  30 MINT_SCR a script minted - Opus on is_alpha 100
+  31 MINT_SCR a script minted - Opus on is_digit 100
+  32 MINT_SCR a script minted - Opus on is_space 100
+  33 MINT_SCR a script minted - Opus on rot13 100
+  34 MINT_SCR a script minted - Opus on to_lower 100
+  35 MINT_SCR a script minted - Opus on to_upper 100
