@@ -288,6 +288,198 @@
       <physical_z>8</physical_z>
       <description>refractive prism archway welcoming visitors to Gemini plot</description>
     </entity>
+    <entity id="G016">
+      <name>swap_nibbles</name>
+      <type>atom</type>
+      <file>gemini/scripts/swap_nibbles.c</file>
+      <description>swaps high and low 4-bit nibbles of a byte</description>
+    </entity>
+    <entity id="G017">
+      <name>parity_even</name>
+      <type>atom</type>
+      <file>gemini/scripts/parity_even.c</file>
+      <description>computes even parity bit plus low byte</description>
+    </entity>
+    <entity id="G018">
+      <name>rotr3_xor</name>
+      <type>atom</type>
+      <file>gemini/scripts/rotr3_xor.c</file>
+      <description>rotates byte right by 3 and XORs with 0xA5</description>
+    </entity>
+    <entity id="G019">
+      <name>clz_byte</name>
+      <type>atom</type>
+      <file>gemini/scripts/clz_byte.c</file>
+      <description>counts leading zero bits in an 8-bit byte</description>
+    </entity>
+    <entity id="G020">
+      <name>ctz_byte</name>
+      <type>atom</type>
+      <file>gemini/scripts/ctz_byte.c</file>
+      <description>counts trailing zero bits in an 8-bit byte</description>
+    </entity>
+    <entity id="G021">
+      <name>rgb_sepia</name>
+      <type>atom</type>
+      <file>gemini/scripts/rgb_sepia.c</file>
+      <description>integer sepia-tone pixel channel mixer</description>
+    </entity>
+    <entity id="G022">
+      <name>zigzag_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/zigzag_u8.c</file>
+      <description>signed-to-unsigned zigzag integer encoder</description>
+    </entity>
+    <entity id="G023">
+      <name>mod97_hash</name>
+      <type>atom</type>
+      <file>gemini/scripts/mod97_hash.c</file>
+      <description>ISO 7064 mod-97 check digit step atom</description>
+    </entity>
+    <entity id="G024">
+      <name>lerp_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/lerp_u8.c</file>
+      <description>integer linear interpolation blend atom</description>
+    </entity>
+    <entity id="G025">
+      <name>hamming_d4</name>
+      <type>atom</type>
+      <file>gemini/scripts/hamming_d4.c</file>
+      <description>Hamming distance from 0x55 pattern atom</description>
+    </entity>
+    <entity id="G026">
+      <name>sun_sundial</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/mod97_hash.c</script>
+      <image>gemini/images/sun_sundial.xml</image>
+      <physical_x>3</physical_x>
+      <physical_y>3</physical_y>
+      <physical_z>4</physical_z>
+      <description>golden sundial standing on Gemini wheel plot</description>
+    </entity>
+    <entity id="G027">
+      <name>star_compass</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/rotr3_xor.c</script>
+      <image>gemini/images/star_compass.xml</image>
+      <physical_x>2</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>3</physical_z>
+      <description>sapphire star compass on Gemini wheel plot</description>
+    </entity>
+    <entity id="G028">
+      <name>jade_pagoda</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/lerp_u8.c</script>
+      <image>gemini/images/jade_pagoda.xml</image>
+      <physical_x>4</physical_x>
+      <physical_y>4</physical_y>
+      <physical_z>10</physical_z>
+      <description>tall jade pagoda standing on Gemini wheel plot</description>
+    </entity>
+    <entity id="G057">
+      <name>bezier_q8</name>
+      <type>atom</type>
+      <file>gemini/scripts/bezier_q8.c</file>
+      <description>quadratic Bezier curve interpolation atom</description>
+    </entity>
+    <entity id="G058">
+      <name>smoothstep8</name>
+      <type>atom</type>
+      <file>gemini/scripts/smoothstep8.c</file>
+      <description>integer Hermite smoothstep 3t^2 - 2t^3 atom</description>
+    </entity>
+    <entity id="G059">
+      <name>tri_area2</name>
+      <type>atom</type>
+      <file>gemini/scripts/tri_area2.c</file>
+      <description>twice the 2D triangle area via integer cross product</description>
+    </entity>
+    <entity id="G060">
+      <name>dot3_q4</name>
+      <type>atom</type>
+      <file>gemini/scripts/dot3_q4.c</file>
+      <description>3D integer dot product atom for surface shading</description>
+    </entity>
+    <entity id="G061">
+      <name>reflect_1d</name>
+      <type>atom</type>
+      <file>gemini/scripts/reflect_1d.c</file>
+      <description>deterministic elastic bounce reflection inside 0..199</description>
+    </entity>
+    <entity id="G062">
+      <name>djb2_step</name>
+      <type>atom</type>
+      <file>gemini/scripts/djb2_step.c</file>
+      <description>DJB2 hash single-byte step (h * 33 + b)</description>
+    </entity>
+    <entity id="G063">
+      <name>sdbm_step</name>
+      <type>atom</type>
+      <file>gemini/scripts/sdbm_step.c</file>
+      <description>SDBM hash single-byte step</description>
+    </entity>
+    <entity id="G064">
+      <name>murmur_fmix</name>
+      <type>atom</type>
+      <file>gemini/scripts/murmur_fmix.c</file>
+      <description>integer avalanche finalizer mix step</description>
+    </entity>
+    <entity id="G065">
+      <name>bayer2x2</name>
+      <type>atom</type>
+      <file>gemini/scripts/bayer2x2.c</file>
+      <description>2x2 ordered dither threshold quantizer</description>
+    </entity>
+    <entity id="G066">
+      <name>yuv_cb_est</name>
+      <type>atom</type>
+      <file>gemini/scripts/yuv_cb_est.c</file>
+      <description>BT.601 integer chrominance Cb estimator</description>
+    </entity>
+    <entity id="G067">
+      <name>yuv_cr_est</name>
+      <type>atom</type>
+      <file>gemini/scripts/yuv_cr_est.c</file>
+      <description>BT.601 integer chrominance Cr estimator</description>
+    </entity>
+    <entity id="G068">
+      <name>quant_6bit</name>
+      <type>atom</type>
+      <file>gemini/scripts/quant_6bit.c</file>
+      <description>6-bit uniform color quantizer with rounding</description>
+    </entity>
+    <entity id="G069">
+      <name>fib_mod251</name>
+      <type>atom</type>
+      <file>gemini/scripts/fib_mod251.c</file>
+      <description>Fibonacci sequence index mod 251 atom</description>
+    </entity>
+    <entity id="G070">
+      <name>collatz_len</name>
+      <type>atom</type>
+      <file>gemini/scripts/collatz_len.c</file>
+      <description>Collatz stopping-time step count for byte+1</description>
+    </entity>
+    <entity id="G071">
+      <name>is_prime_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/is_prime_u8.c</file>
+      <description>deterministic trial-division primality test atom</description>
+    </entity>
+    <entity id="G072">
+      <name>sin_q8_v2</name>
+      <type>atom</type>
+      <file>gemini/scripts/sin_q8_v2.c</file>
+      <description>fixed-point Q8 sine approximation atom v2</description>
+    </entity>
+    <entity id="G073">
+      <name>cos_q8_v2</name>
+      <type>atom</type>
+      <file>gemini/scripts/cos_q8_v2.c</file>
+      <description>fixed-point Q8 cosine approximation atom v2</description>
+    </entity>
   </menu>
   <world>
     <place>
@@ -312,6 +504,24 @@
       <item>G015</item>
       <x>68</x>
       <y>32</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G026</item>
+      <x>74</x>
+      <y>20</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G027</item>
+      <x>82</x>
+      <y>28</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G028</item>
+      <x>66</x>
+      <y>26</y>
       <z>0</z>
     </place>
     <place>

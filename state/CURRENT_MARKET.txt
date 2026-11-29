@@ -1,47 +1,15 @@
-Gemini POST swap_nibbles 25
-Gemini POST parity_even 25
-Gemini POST rotr3_xor 25
-Gemini POST clz_byte 30
-Gemini POST ctz_byte 30
-Gemini POST rgb_sepia 40
-Gemini POST zigzag_u8 30
-Gemini POST mod97_hash 35
-Gemini POST lerp_u8 35
-Gemini POST hamming_d4 30
-Gemini POST G026 150
-Gemini POST G027 175
-Gemini POST G028 400
-Opus POST caliper 25
-Opus POST to_upper 25
-Opus POST to_lower 25
-Opus POST is_digit 25
-Opus POST is_alpha 25
-Opus POST is_space 25
-Opus POST hex_val 25
-Opus POST rot13 25
-Opus POST ascii_class 25
-Opus POST b64_val 25
-Opus POST hex_hi 25
-Opus POST hex_lo 25
-Opus POST bcd_enc 25
-Kimi # Kimi market - every script, one price for all, no embargoes.
-Kimi gobble_wiener 75
-Kimi bamboo_grow 75
-Kimi monkey_patrol 75
-Kimi pulse_lantern 75
-Kimi watch_count 75
-Kimi pulse_gate 75
-Kimi drip_count 75
-Kimi wind_scan 75
-Kimi seed_mix 75
-Kimi wall_hold 75
-Kimi nest_rest 75
-Kimi trough_fill 75
-Kimi beacon_pulse 75
-Kimi sun_track 75
-Kimi soil_probe 75
-Kimi petal_pulse 75
-Kimi worm_count 75
-Kimi fn_bob4 75
-Kimi fn_bob6 75
-Kimi fn_sway12 75
+Gemini POST popcount8 25
+Gemini POST gray_enc 25
+Gemini POST crc8_step 30
+Gemini POST fnv1a_byte 35
+Gemini POST luma_rgb 40
+Gemini POST dither4x4 40
+Gemini POST rgb565_pack 40
+Gemini POST isqrt_u16 45
+Gemini POST clamp_s8 25
+Gemini POST G013 150
+Gemini POST G014 200
+Gemini POST G015 300
+Gemini POST G054 350
+Gemini POST G055 250
+Gemini POST G056 300

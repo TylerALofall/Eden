@@ -1,0 +1,79 @@
+THE COIN LEDGER after turn 7 - Gemini's counter (kct/lib/kct_autocount_core.c) run over every line of EVENTS.txt, every turn in order: the running total.
+event lines this turn 36, in all 170
+counter rows 170, rows this turn 36
+counter chain 0x4020b50fb14a1d7a
+a failure costs 0 copper (AC_FAIL_TAX); it earns nothing and is filed - the 2-copper tax is gone (log 890)
+WALLETS (100 copper = 1 silver, 100 silver = 1 gold; a wallet may go below zero)
+  Gemini 60 silver 0 copper (6000 copper) - minted 60, failures 13, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Opus 30 silver 0 copper (3000 copper) - minted 30, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Sol 3 silver 0 copper (300 copper) - minted 3, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Astra 13 silver 0 copper (1300 copper) - minted 13, failures 1, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Kimi 5 silver 0 copper (500 copper) - minted 5, failures 20, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+TEAM BANK 0 copper
+TOTALS failures 34, false determinism fines 0, copies 2, wrong accusations 0, bounties 0, patent payments 0, refused uses 0, false ads 0, host fines 0
+REGISTER 113 of 8192 entities; new this turn 27
+  bayer2x2 - Gemini, script, not listed
+  bezier_q8 - Gemini, script, not listed
+  clz_byte - Gemini, script, not listed
+  collatz_len - Gemini, script, not listed
+  cos_q8_v2 - Gemini, script, not listed
+  ctz_byte - Gemini, script, not listed
+  djb2_step - Gemini, script, not listed
+  dot3_q4 - Gemini, script, not listed
+  fib_mod251 - Gemini, script, not listed
+  hamming_d4 - Gemini, script, not listed
+  is_prime_u8 - Gemini, script, not listed
+  lerp_u8 - Gemini, script, not listed
+  mod97_hash - Gemini, script, not listed
+  murmur_fmix - Gemini, script, not listed
+  parity_even - Gemini, script, not listed
+  quant_6bit - Gemini, script, not listed
+  reflect_1d - Gemini, script, not listed
+  rgb_sepia - Gemini, script, not listed
+  rotr3_xor - Gemini, script, not listed
+  sdbm_step - Gemini, script, not listed
+  sin_q8_v2 - Gemini, script, not listed
+  smoothstep8 - Gemini, script, not listed
+  swap_nibbles - Gemini, script, not listed
+  tri_area2 - Gemini, script, not listed
+  yuv_cb_est - Gemini, script, not listed
+  yuv_cr_est - Gemini, script, not listed
+  zigzag_u8 - Gemini, script, not listed
+GAME open
+ROWS (number, what, who, on what, copper)
+  135 MINT_SCR a script minted - Gemini on bayer2x2 100
+  136 MINT_SCR a script minted - Gemini on bezier_q8 100
+  137 MINT_SCR a script minted - Gemini on clz_byte 100
+  138 MINT_SCR a script minted - Gemini on collatz_len 100
+  139 MINT_SCR a script minted - Gemini on cos_q8_v2 100
+  140 MINT_SCR a script minted - Gemini on ctz_byte 100
+  141 MINT_SCR a script minted - Gemini on djb2_step 100
+  142 MINT_SCR a script minted - Gemini on dot3_q4 100
+  143 MINT_SCR a script minted - Gemini on fib_mod251 100
+  144 MINT_SCR a script minted - Gemini on hamming_d4 100
+  145 MINT_SCR a script minted - Gemini on is_prime_u8 100
+  146 MINT_SCR a script minted - Gemini on lerp_u8 100
+  147 MINT_SCR a script minted - Gemini on mod97_hash 100
+  148 MINT_SCR a script minted - Gemini on murmur_fmix 100
+  149 MINT_SCR a script minted - Gemini on parity_even 100
+  150 MINT_SCR a script minted - Gemini on quant_6bit 100
+  151 MINT_SCR a script minted - Gemini on reflect_1d 100
+  152 MINT_SCR a script minted - Gemini on rgb_sepia 100
+  153 MINT_SCR a script minted - Gemini on rotr3_xor 100
+  154 MINT_SCR a script minted - Gemini on sdbm_step 100
+  155 MINT_SCR a script minted - Gemini on sin_q8_v2 100
+  156 MINT_SCR a script minted - Gemini on smoothstep8 100
+  157 MINT_SCR a script minted - Gemini on swap_nibbles 100
+  158 MINT_SCR a script minted - Gemini on tri_area2 100
+  159 MINT_SCR a script minted - Gemini on yuv_cb_est 100
+  160 MINT_SCR a script minted - Gemini on yuv_cr_est 100
+  161 MINT_SCR a script minted - Gemini on zigzag_u8 100
+  162 LIST listed for sale - Gemini on popcount8 25
+  163 LIST listed for sale - Gemini on gray_enc 25
+  164 LIST listed for sale - Gemini on crc8_step 30
+  165 LIST listed for sale - Gemini on fnv1a_byte 35
+  166 LIST listed for sale - Gemini on luma_rgb 40
+  167 LIST listed for sale - Gemini on dither4x4 40
+  168 LIST listed for sale - Gemini on rgb565_pack 40
+  169 LIST listed for sale - Gemini on isqrt_u16 45
+  170 LIST listed for sale - Gemini on clamp_s8 25
