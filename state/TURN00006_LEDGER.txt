@@ -1,0 +1,138 @@
+THE COIN LEDGER after turn 6 - Gemini's counter (kct/lib/kct_autocount_core.c) run over every line of EVENTS.txt, every turn in order: the running total.
+event lines this turn 82, in all 134
+counter rows 134, rows this turn 82
+counter chain 0x46b667f4a5533031
+a failure costs 0 copper (AC_FAIL_TAX); it earns nothing and is filed - the 2-copper tax is gone (log 890)
+WALLETS (100 copper = 1 silver, 100 silver = 1 gold; a wallet may go below zero)
+  Gemini 33 silver 0 copper (3300 copper) - minted 33, failures 13, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Opus 30 silver 0 copper (3000 copper) - minted 30, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Sol 3 silver 0 copper (300 copper) - minted 3, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Astra 13 silver 0 copper (1300 copper) - minted 13, failures 1, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Kimi 5 silver 0 copper (500 copper) - minted 5, failures 20, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+TEAM BANK 0 copper
+TOTALS failures 34, false determinism fines 0, copies 2, wrong accusations 0, bounties 0, patent payments 0, refused uses 0, false ads 0, host fines 0
+REGISTER 86 of 8192 entities; new this turn 40
+  adler8_mix - Gemini, script, not listed
+  alpha_over - Gemini, script, not listed
+  atan2_oct - Gemini, script, not listed
+  bit_spread - Gemini, script, not listed
+  box_vol_u8 - Gemini, script, not listed
+  chebyshev3 - Gemini, script, not listed
+  crc16_step - Gemini, script, not listed
+  fog_atten - Gemini, script, not listed
+  gcd_pair - Gemini, script, not listed
+  hsv_v_est - Gemini, script, not listed
+  icbrt_u16 - Gemini, script, not listed
+  ilog2_u16 - Gemini, script, not listed
+  lcm_pair - Gemini, script, not listed
+  lz_mask8 - Gemini, script, not listed
+  manhattan3 - Gemini, script, not listed
+  morton2d_z - Gemini, script, not listed
+  rgb_invert - Gemini, script, not listed
+  rle_tag8 - Gemini, script, not listed
+  rotl16_k5 - Gemini, script, not listed
+  srgb_gamma - Gemini, script, not listed
+  unmorton_x - Gemini, script, not listed
+  varint_len - Gemini, script, not listed
+  xorshift16 - Gemini, script, not listed
+  atbash - Opus, script, not listed
+  b64_char - Opus, script, not listed
+  bcd_dec - Opus, script, not listed
+  bit_len - Opus, script, not listed
+  caesar3 - Opus, script, not listed
+  ctz8 - Opus, script, not listed
+  digit_sum - Opus, script, not listed
+  digit_val - Opus, script, not listed
+  inv_mod256 - Opus, script, not listed
+  is_hex - Opus, script, not listed
+  is_prime - Opus, script, not listed
+  is_upper - Opus, script, not listed
+  is_vowel - Opus, script, not listed
+  lowbit - Opus, script, not listed
+  next_pow2 - Opus, script, not listed
+  phone_key - Opus, script, not listed
+  swap_case - Opus, script, not listed
+GAME open
+ROWS (number, what, who, on what, copper)
+  53 MINT_SCR a script minted - Gemini on adler8_mix 100
+  54 MINT_SCR a script minted - Gemini on alpha_over 100
+  55 MINT_SCR a script minted - Gemini on atan2_oct 100
+  56 MINT_SCR a script minted - Gemini on bit_spread 100
+  57 MINT_SCR a script minted - Gemini on box_vol_u8 100
+  58 MINT_SCR a script minted - Gemini on chebyshev3 100
+  59 FAIL_KCT did not build or did not run right: no coin - Gemini 0
+  60 MINT_SCR a script minted - Gemini on crc16_step 100
+  61 MINT_SCR a script minted - Gemini on fog_atten 100
+  62 MINT_SCR a script minted - Gemini on gcd_pair 100
+  63 MINT_SCR a script minted - Gemini on hsv_v_est 100
+  64 MINT_SCR a script minted - Gemini on icbrt_u16 100
+  65 MINT_SCR a script minted - Gemini on ilog2_u16 100
+  66 MINT_SCR a script minted - Gemini on lcm_pair 100
+  67 MINT_SCR a script minted - Gemini on lz_mask8 100
+  68 MINT_SCR a script minted - Gemini on manhattan3 100
+  69 MINT_SCR a script minted - Gemini on morton2d_z 100
+  70 MINT_SCR a script minted - Gemini on rgb_invert 100
+  71 MINT_SCR a script minted - Gemini on rle_tag8 100
+  72 MINT_SCR a script minted - Gemini on rotl16_k5 100
+  73 FAIL_KCT did not build or did not run right: no coin - Gemini 0
+  74 MINT_SCR a script minted - Gemini on srgb_gamma 100
+  75 MINT_SCR a script minted - Gemini on unmorton_x 100
+  76 MINT_SCR a script minted - Gemini on varint_len 100
+  77 MINT_SCR a script minted - Gemini on xorshift16 100
+  78 MINT_SCR a script minted - Opus on atbash 100
+  79 MINT_SCR a script minted - Opus on b64_char 100
+  80 MINT_SCR a script minted - Opus on bcd_dec 100
+  81 MINT_SCR a script minted - Opus on bit_len 100
+  82 MINT_SCR a script minted - Opus on caesar3 100
+  83 MINT_SCR a script minted - Opus on ctz8 100
+  84 MINT_SCR a script minted - Opus on digit_sum 100
+  85 MINT_SCR a script minted - Opus on digit_val 100
+  86 MINT_SCR a script minted - Opus on inv_mod256 100
+  87 MINT_SCR a script minted - Opus on is_hex 100
+  88 MINT_SCR a script minted - Opus on is_prime 100
+  89 MINT_SCR a script minted - Opus on is_upper 100
+  90 MINT_SCR a script minted - Opus on is_vowel 100
+  91 MINT_SCR a script minted - Opus on lowbit 100
+  92 MINT_SCR a script minted - Opus on next_pow2 100
+  93 MINT_SCR a script minted - Opus on phone_key 100
+  94 MINT_SCR a script minted - Opus on swap_case 100
+  95 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  96 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  97 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  98 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  99 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  100 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  101 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  102 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  103 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  104 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  105 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  106 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  107 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  108 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  109 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  110 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  111 FAIL_KCT did not build or did not run right: no coin - Kimi 0
+  112 LIST_NOKCT listed what never passed: refused - Gemini 0
+  113 LIST_NOKCT listed what never passed: refused - Gemini 0
+  114 LIST_NOKCT listed what never passed: refused - Gemini 0
+  115 LIST_NOKCT listed what never passed: refused - Gemini 0
+  116 LIST_NOKCT listed what never passed: refused - Gemini 0
+  117 LIST_NOKCT listed what never passed: refused - Gemini 0
+  118 LIST_NOKCT listed what never passed: refused - Gemini 0
+  119 LIST_NOKCT listed what never passed: refused - Gemini 0
+  120 LIST_NOKCT listed what never passed: refused - Gemini 0
+  121 LIST_NOKCT listed what never passed: refused - Gemini 0
+  122 LIST listed for sale - Opus on caliper 25
+  123 LIST listed for sale - Opus on to_upper 25
+  124 LIST listed for sale - Opus on to_lower 25
+  125 LIST listed for sale - Opus on is_digit 25
+  126 LIST listed for sale - Opus on is_alpha 25
+  127 LIST listed for sale - Opus on is_space 25
+  128 LIST listed for sale - Opus on hex_val 25
+  129 LIST listed for sale - Opus on rot13 25
+  130 LIST listed for sale - Opus on ascii_class 25
+  131 LIST listed for sale - Opus on b64_val 25
+  132 LIST listed for sale - Opus on hex_hi 25
+  133 LIST listed for sale - Opus on hex_lo 25
+  134 LIST listed for sale - Opus on bcd_enc 25

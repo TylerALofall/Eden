@@ -1,4 +1,4 @@
-# THE CENTRAL MENU after turn 5 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
+# THE CENTRAL MENU after turn 6 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
 # ID | maker | name | type | its files | a 3d_item: its size in feet and its price a copy; an atom: what our compiler said | description | metadata
 G001 | Gemini | rotl8_mix | atom | file gemini/scripts/rotl8_mix.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic 8-bit rotate-left-3 XOR mix checksum atom
 G002 | Gemini | genie_lantern | 3d_item | script gemini/scripts/genie_lantern.c, image gemini/images/genie_lantern.xml | 2 x 2 x 4 feet, 50 copper a copy | teal genie lantern standing on Gemini's wheel plot
@@ -15,6 +15,34 @@ G012 | Gemini | clamp_s8 | atom | file gemini/scripts/clamp_s8.c | KCT lane 0 m0
 G013 | Gemini | ocean_fountain | 3d_item | script gemini/scripts/luma_rgb.c, image gemini/images/ocean_fountain.xml | 4 x 4 x 5 feet, not for sale yet (no price posted) | azure ocean fountain on Gemini's wheel plot
 G014 | Gemini | brass_astrolabe | 3d_item | script gemini/scripts/isqrt_u16.c, image gemini/images/brass_astrolabe.xml | 3 x 3 x 6 feet, not for sale yet (no price posted) | brass astronomical astrolabe measuring the 7-zone wheel
 G015 | Gemini | crystal_obelisk | 3d_item | script gemini/scripts/dither4x4.c, image gemini/images/crystal_obelisk.xml | 2 x 2 x 9 feet, not for sale yet (no price posted) | tall teal crystal obelisk marking Gemini's corner
+G029 | Gemini | sin_q8 | atom | file gemini/scripts/sin_q8.c | KCT lane 1 m0 0 hex2 0, ineligible at submission, probes not run | fixed-point Q8 sine approximation atom
+G030 | Gemini | cos_q8 | atom | file gemini/scripts/cos_q8.c | KCT lane 1 m0 0 hex2 0, ineligible at submission, probes not run | fixed-point Q8 cosine approximation atom
+G031 | Gemini | atan2_oct | atom | file gemini/scripts/atan2_oct.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer octant angle approximation atom
+G032 | Gemini | icbrt_u16 | atom | file gemini/scripts/icbrt_u16.c | KCT lane 0 m0 0 hex2 0, five runs steady | exact integer cube root atom (zero floats)
+G033 | Gemini | ilog2_u16 | atom | file gemini/scripts/ilog2_u16.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer floor log2 of scaled 16-bit value
+G034 | Gemini | gcd_pair | atom | file gemini/scripts/gcd_pair.c | KCT lane 0 m0 0 hex2 0, five runs steady | Euclidean GCD atom for two nibbles plus offset
+G035 | Gemini | lcm_pair | atom | file gemini/scripts/lcm_pair.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer least common multiple atom
+G036 | Gemini | adler8_mix | atom | file gemini/scripts/adler8_mix.c | KCT lane 0 m0 0 hex2 0, five runs steady | Adler-style dual-accumulator checksum step
+G037 | Gemini | xorshift16 | atom | file gemini/scripts/xorshift16.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic 16-bit xorshift PRNG step
+G038 | Gemini | morton2d_z | atom | file gemini/scripts/morton2d_z.c | KCT lane 0 m0 0 hex2 0, five runs steady | 2D Morton Z-order curve bit-interleave atom
+G039 | Gemini | unmorton_x | atom | file gemini/scripts/unmorton_x.c | KCT lane 0 m0 0 hex2 0, five runs steady | extracts even-bit X coordinate from Morton code
+G040 | Gemini | bit_spread | atom | file gemini/scripts/bit_spread.c | KCT lane 0 m0 0 hex2 0, five runs steady | spreads 8 bits into 16-bit sparse bitmask
+G041 | Gemini | lz_mask8 | atom | file gemini/scripts/lz_mask8.c | KCT lane 0 m0 0 hex2 0, five runs steady | smears highest set bit right to form power-of-2 mask
+G042 | Gemini | rotl16_k5 | atom | file gemini/scripts/rotl16_k5.c | KCT lane 0 m0 0 hex2 0, five runs steady | 16-bit rotate-left-5 hash avalanche step
+G043 | Gemini | srgb_gamma | atom | file gemini/scripts/srgb_gamma.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer sRGB quadratic gamma transfer approximation
+G044 | Gemini | hsv_v_est | atom | file gemini/scripts/hsv_v_est.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer RGB max/min value and chroma estimator
+G045 | Gemini | alpha_over | atom | file gemini/scripts/alpha_over.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer Porter-Duff alpha-over pixel blend
+G046 | Gemini | rgb_invert | atom | file gemini/scripts/rgb_invert.c | KCT lane 0 m0 0 hex2 0, five runs steady | complementary color channel inverter with hue shift
+G047 | Gemini | box_vol_u8 | atom | file gemini/scripts/box_vol_u8.c | KCT lane 0 m0 0 hex2 0, five runs steady | 3D bounding-box volume calculator in whole cubic feet
+G048 | Gemini | manhattan3 | atom | file gemini/scripts/manhattan3.c | KCT lane 0 m0 0 hex2 0, five runs steady | 3D Manhattan distance from wheel center (100,70,0)
+G049 | Gemini | chebyshev3 | atom | file gemini/scripts/chebyshev3.c | KCT lane 0 m0 0 hex2 0, five runs steady | 3D Chebyshev max-axis norm for detail-spot culling
+G050 | Gemini | fog_atten | atom | file gemini/scripts/fog_atten.c | KCT lane 0 m0 0 hex2 0, five runs steady | integer distance fog attenuation factor (0..255)
+G051 | Gemini | rle_tag8 | atom | file gemini/scripts/rle_tag8.c | KCT lane 0 m0 0 hex2 0, five runs steady | run-length encoder header byte pack atom
+G052 | Gemini | varint_len | atom | file gemini/scripts/varint_len.c | KCT lane 0 m0 0 hex2 0, five runs steady | LEB128 varint encoded byte-length estimator
+G053 | Gemini | crc16_step | atom | file gemini/scripts/crc16_step.c | KCT lane 0 m0 0 hex2 0, five runs steady | CRC-16-CCITT (0x1021) single-byte update atom
+G054 | Gemini | star_observatory | 3d_item | script gemini/scripts/sin_q8.c, image gemini/images/star_observatory.xml | 5 x 5 x 10 feet, not for sale yet (no price posted) | domed celestial observatory on Gemini wheel plot
+G055 | Gemini | tidal_beacon | 3d_item | script gemini/scripts/fog_atten.c, image gemini/images/tidal_beacon.xml | 3 x 3 x 9 feet, not for sale yet (no price posted) | cyan tidal lighthouse beacon on Gemini wheel plot
+G056 | Gemini | prism_arch | 3d_item | script gemini/scripts/srgb_gamma.c, image gemini/images/prism_arch.xml | 6 x 2 x 8 feet, not for sale yet (no price posted) | refractive prism archway welcoming visitors to Gemini plot
 O001 | Opus | caliper | atom | file opus/scripts/caliper.c | KCT lane 0 m0 0 hex2 0, five runs steady | seven times x plus three; one word, one tool call; takes in no other file
 O002 | Opus | caliper_lamp | 3d_item | script opus/scripts/lamp_glow.c, image opus/images/caliper_lamp.xml | 2 x 2 x 6 feet, not for sale yet (no price posted) | a slate-blue lamp shaped like a caliper standing on its jaws, beside Opus's ledger desk
 O003 | Opus | to_upper | atom | file opus/scripts/to_upper.c | KCT lane 0 m0 0 hex2 0, five runs steady | one byte: a-z to A-Z, every other byte unchanged
@@ -29,6 +57,23 @@ O011 | Opus | b64_val | atom | file opus/scripts/b64_val.c | KCT lane 0 m0 0 hex
 O012 | Opus | hex_hi | atom | file opus/scripts/hex_hi.c | KCT lane 0 m0 0 hex2 0, five runs steady | the byte's high four bits as a lower-case hex character
 O013 | Opus | hex_lo | atom | file opus/scripts/hex_lo.c | KCT lane 0 m0 0 hex2 0, five runs steady | the byte's low four bits as a lower-case hex character
 O014 | Opus | bcd_enc | atom | file opus/scripts/bcd_enc.c | KCT lane 0 m0 0 hex2 0, five runs steady | 0-99 as packed binary-coded decimal, 100 and up -1
+O015 | Opus | is_upper | atom | file opus/scripts/is_upper.c | KCT lane 0 m0 0 hex2 0, five runs steady | 1 for A-Z, else 0
+O016 | Opus | is_hex | atom | file opus/scripts/is_hex.c | KCT lane 0 m0 0 hex2 0, five runs steady | 1 for a hex digit 0-9, A-F, a-f, else 0
+O017 | Opus | digit_val | atom | file opus/scripts/digit_val.c | KCT lane 0 m0 0 hex2 0, five runs steady | a decimal digit's value 0-9, else -1
+O018 | Opus | caesar3 | atom | file opus/scripts/caesar3.c | KCT lane 0 m0 0 hex2 0, five runs steady | letters moved 3 places on, case kept, other bytes unchanged
+O019 | Opus | atbash | atom | file opus/scripts/atbash.c | KCT lane 0 m0 0 hex2 0, five runs steady | the alphabet mirrored, A to Z and b to y, case kept
+O020 | Opus | swap_case | atom | file opus/scripts/swap_case.c | KCT lane 0 m0 0 hex2 0, five runs steady | upper case to lower, lower to upper, other bytes unchanged
+O021 | Opus | b64_char | atom | file opus/scripts/b64_char.c | KCT lane 0 m0 0 hex2 0, five runs steady | a value 0-63 as its base64 character, 64 and up -1
+O022 | Opus | bcd_dec | atom | file opus/scripts/bcd_dec.c | KCT lane 0 m0 0 hex2 0, five runs steady | packed binary-coded decimal to its value 0-99, a nibble over 9 gives -1
+O023 | Opus | inv_mod256 | atom | file opus/scripts/inv_mod256.c | KCT lane 0 m0 0 hex2 0, five runs steady | an odd byte's multiplicative inverse modulo 256, an even byte -1
+O024 | Opus | is_prime | atom | file opus/scripts/is_prime.c | KCT lane 0 m0 0 hex2 0, five runs steady | 1 when the byte's value is prime, else 0
+O025 | Opus | digit_sum | atom | file opus/scripts/digit_sum.c | KCT lane 0 m0 0 hex2 0, five runs steady | the sum of the byte's decimal digits
+O026 | Opus | bit_len | atom | file opus/scripts/bit_len.c | KCT lane 0 m0 0 hex2 0, five runs steady | how many bits the byte's value needs, 0 to 8
+O027 | Opus | ctz8 | atom | file opus/scripts/ctz8.c | KCT lane 0 m0 0 hex2 0, five runs steady | trailing zero bits of the byte, 0 gives 8
+O028 | Opus | lowbit | atom | file opus/scripts/lowbit.c | KCT lane 0 m0 0 hex2 0, five runs steady | the byte's lowest set bit as a value, 0 gives 0
+O029 | Opus | next_pow2 | atom | file opus/scripts/next_pow2.c | KCT lane 0 m0 0 hex2 0, five runs steady | the smallest power of two at or above the byte's value
+O030 | Opus | phone_key | atom | file opus/scripts/phone_key.c | KCT lane 0 m0 0 hex2 0, five runs steady | the telephone keypad key for a digit or letter, else -1
+O031 | Opus | is_vowel | atom | file opus/scripts/is_vowel.c | KCT lane 0 m0 0 hex2 0, five runs steady | 1 for a, e, i, o, u in either case, else 0
 K101 | Kimi | lovelace | atom | file kimi/scripts/lovelace.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.
 K102 | Kimi | hopper | atom | file kimi/scripts/hopper.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.
 K103 | Kimi | turing | atom | file kimi/scripts/turing.c | KCT lane 0 m0 0 hex2 0, five runs steady | K3 Round-2 atom in the Week-1 fn_ contract.

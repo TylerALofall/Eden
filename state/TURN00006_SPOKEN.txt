@@ -1,0 +1,25 @@
+CLAYFIELD SPOKEN HORIZON REPORT (WHEEL AM-18)
+Standing at Team Circle (100,70) looking across the 200x140 flat grass meadow.
+West outer wheel plot (46,70) is Shakti's zone: bare flat grass inside her wheel ring.
+Entities visible at last merged positions: 21
+  char_gemini plot=Gemini kind=C loc=(74,28) height=7ft
+  char_opus plot=Opus kind=C loc=(120,30) height=7ft
+  char_kimi plot=Kimi kind=C loc=(74,112) height=7ft
+  char_sol plot=Open_Meadow kind=C loc=(164,35) height=8ft
+  orchard_tree_1 plot=Open_Meadow kind=T loc=(150,24) height=12ft
+  orchard_studio plot=Open_Meadow kind=H loc=(156,48) height=14ft
+  G002_genie_lantern plot=Gemini kind=O loc=(78,30) height=4ft
+  G013_ocean_fountain plot=Gemini kind=O loc=(70,24) height=5ft
+  G014_brass_astrolabe plot=Gemini kind=O loc=(78,24) height=6ft
+  G015_crystal_obelisk plot=Gemini kind=O loc=(68,32) height=9ft
+  G054_star_observatory plot=Gemini kind=O loc=(72,34) height=10ft
+  G055_tidal_beacon plot=Gemini kind=O loc=(82,22) height=9ft
+  G056_prism_arch plot=Gemini kind=O loc=(74,36) height=8ft
+  O002_caliper_lamp plot=Opus kind=O loc=(130,30) height=6ft
+  K001_bread_loaf plot=Kimi kind=O loc=(68,108) height=3ft
+  K002_honey_jar plot=Kimi kind=O loc=(72,114) height=1ft
+  K003_copper_kettle plot=Kimi kind=O loc=(70,110) height=2ft
+  K004_pie_dish plot=Kimi kind=O loc=(76,108) height=2ft
+  K005_cheese_wheel plot=Kimi kind=O loc=(74,112) height=2ft
+  K006_moon_dragon_rider plot=Kimi kind=O loc=(80,104) height=8ft
+  K007_radiant_hearthkeep plot=Kimi kind=O loc=(74,118) height=7ft

@@ -90,6 +90,108 @@
       <file>opus/scripts/bcd_enc.c</file>
       <description>0-99 as packed binary-coded decimal, 100 and up -1</description>
     </entity>
+    <entity id="O015">
+      <name>is_upper</name>
+      <type>atom</type>
+      <file>opus/scripts/is_upper.c</file>
+      <description>1 for A-Z, else 0</description>
+    </entity>
+    <entity id="O016">
+      <name>is_hex</name>
+      <type>atom</type>
+      <file>opus/scripts/is_hex.c</file>
+      <description>1 for a hex digit 0-9, A-F, a-f, else 0</description>
+    </entity>
+    <entity id="O017">
+      <name>digit_val</name>
+      <type>atom</type>
+      <file>opus/scripts/digit_val.c</file>
+      <description>a decimal digit's value 0-9, else -1</description>
+    </entity>
+    <entity id="O018">
+      <name>caesar3</name>
+      <type>atom</type>
+      <file>opus/scripts/caesar3.c</file>
+      <description>letters moved 3 places on, case kept, other bytes unchanged</description>
+    </entity>
+    <entity id="O019">
+      <name>atbash</name>
+      <type>atom</type>
+      <file>opus/scripts/atbash.c</file>
+      <description>the alphabet mirrored, A to Z and b to y, case kept</description>
+    </entity>
+    <entity id="O020">
+      <name>swap_case</name>
+      <type>atom</type>
+      <file>opus/scripts/swap_case.c</file>
+      <description>upper case to lower, lower to upper, other bytes unchanged</description>
+    </entity>
+    <entity id="O021">
+      <name>b64_char</name>
+      <type>atom</type>
+      <file>opus/scripts/b64_char.c</file>
+      <description>a value 0-63 as its base64 character, 64 and up -1</description>
+    </entity>
+    <entity id="O022">
+      <name>bcd_dec</name>
+      <type>atom</type>
+      <file>opus/scripts/bcd_dec.c</file>
+      <description>packed binary-coded decimal to its value 0-99, a nibble over 9 gives -1</description>
+    </entity>
+    <entity id="O023">
+      <name>inv_mod256</name>
+      <type>atom</type>
+      <file>opus/scripts/inv_mod256.c</file>
+      <description>an odd byte's multiplicative inverse modulo 256, an even byte -1</description>
+    </entity>
+    <entity id="O024">
+      <name>is_prime</name>
+      <type>atom</type>
+      <file>opus/scripts/is_prime.c</file>
+      <description>1 when the byte's value is prime, else 0</description>
+    </entity>
+    <entity id="O025">
+      <name>digit_sum</name>
+      <type>atom</type>
+      <file>opus/scripts/digit_sum.c</file>
+      <description>the sum of the byte's decimal digits</description>
+    </entity>
+    <entity id="O026">
+      <name>bit_len</name>
+      <type>atom</type>
+      <file>opus/scripts/bit_len.c</file>
+      <description>how many bits the byte's value needs, 0 to 8</description>
+    </entity>
+    <entity id="O027">
+      <name>ctz8</name>
+      <type>atom</type>
+      <file>opus/scripts/ctz8.c</file>
+      <description>trailing zero bits of the byte, 0 gives 8</description>
+    </entity>
+    <entity id="O028">
+      <name>lowbit</name>
+      <type>atom</type>
+      <file>opus/scripts/lowbit.c</file>
+      <description>the byte's lowest set bit as a value, 0 gives 0</description>
+    </entity>
+    <entity id="O029">
+      <name>next_pow2</name>
+      <type>atom</type>
+      <file>opus/scripts/next_pow2.c</file>
+      <description>the smallest power of two at or above the byte's value</description>
+    </entity>
+    <entity id="O030">
+      <name>phone_key</name>
+      <type>atom</type>
+      <file>opus/scripts/phone_key.c</file>
+      <description>the telephone keypad key for a digit or letter, else -1</description>
+    </entity>
+    <entity id="O031">
+      <name>is_vowel</name>
+      <type>atom</type>
+      <file>opus/scripts/is_vowel.c</file>
+      <description>1 for a, e, i, o, u in either case, else 0</description>
+    </entity>
   </menu>
   <world>
     <place>

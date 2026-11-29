@@ -1,0 +1,6 @@
+REFUSED: that script name is already taken (first come, first served): kimi.zip/kimi/scripts/fn_bob4.c
+REFUSED: that script name is already taken (first come, first served): kimi.zip/kimi/scripts/fn_bob6.c
+REFUSED: that script name is already taken (first come, first served): kimi.zip/kimi/scripts/fn_sway12.c
+REFUSED (the menu of Gemini, place of G026): the item is on no kept menu: G026
+REFUSED (the menu of Gemini, place of G027): the item is on no kept menu: G027
+REFUSED (the menu of Gemini, place of G028): the item is on no kept menu: G028

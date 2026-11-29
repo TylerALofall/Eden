@@ -108,6 +108,186 @@
       <physical_z>9</physical_z>
       <description>tall teal crystal obelisk marking Gemini's corner</description>
     </entity>
+    <entity id="G029">
+      <name>sin_q8</name>
+      <type>atom</type>
+      <file>gemini/scripts/sin_q8.c</file>
+      <description>fixed-point Q8 sine approximation atom</description>
+    </entity>
+    <entity id="G030">
+      <name>cos_q8</name>
+      <type>atom</type>
+      <file>gemini/scripts/cos_q8.c</file>
+      <description>fixed-point Q8 cosine approximation atom</description>
+    </entity>
+    <entity id="G031">
+      <name>atan2_oct</name>
+      <type>atom</type>
+      <file>gemini/scripts/atan2_oct.c</file>
+      <description>integer octant angle approximation atom</description>
+    </entity>
+    <entity id="G032">
+      <name>icbrt_u16</name>
+      <type>atom</type>
+      <file>gemini/scripts/icbrt_u16.c</file>
+      <description>exact integer cube root atom (zero floats)</description>
+    </entity>
+    <entity id="G033">
+      <name>ilog2_u16</name>
+      <type>atom</type>
+      <file>gemini/scripts/ilog2_u16.c</file>
+      <description>integer floor log2 of scaled 16-bit value</description>
+    </entity>
+    <entity id="G034">
+      <name>gcd_pair</name>
+      <type>atom</type>
+      <file>gemini/scripts/gcd_pair.c</file>
+      <description>Euclidean GCD atom for two nibbles plus offset</description>
+    </entity>
+    <entity id="G035">
+      <name>lcm_pair</name>
+      <type>atom</type>
+      <file>gemini/scripts/lcm_pair.c</file>
+      <description>integer least common multiple atom</description>
+    </entity>
+    <entity id="G036">
+      <name>adler8_mix</name>
+      <type>atom</type>
+      <file>gemini/scripts/adler8_mix.c</file>
+      <description>Adler-style dual-accumulator checksum step</description>
+    </entity>
+    <entity id="G037">
+      <name>xorshift16</name>
+      <type>atom</type>
+      <file>gemini/scripts/xorshift16.c</file>
+      <description>deterministic 16-bit xorshift PRNG step</description>
+    </entity>
+    <entity id="G038">
+      <name>morton2d_z</name>
+      <type>atom</type>
+      <file>gemini/scripts/morton2d_z.c</file>
+      <description>2D Morton Z-order curve bit-interleave atom</description>
+    </entity>
+    <entity id="G039">
+      <name>unmorton_x</name>
+      <type>atom</type>
+      <file>gemini/scripts/unmorton_x.c</file>
+      <description>extracts even-bit X coordinate from Morton code</description>
+    </entity>
+    <entity id="G040">
+      <name>bit_spread</name>
+      <type>atom</type>
+      <file>gemini/scripts/bit_spread.c</file>
+      <description>spreads 8 bits into 16-bit sparse bitmask</description>
+    </entity>
+    <entity id="G041">
+      <name>lz_mask8</name>
+      <type>atom</type>
+      <file>gemini/scripts/lz_mask8.c</file>
+      <description>smears highest set bit right to form power-of-2 mask</description>
+    </entity>
+    <entity id="G042">
+      <name>rotl16_k5</name>
+      <type>atom</type>
+      <file>gemini/scripts/rotl16_k5.c</file>
+      <description>16-bit rotate-left-5 hash avalanche step</description>
+    </entity>
+    <entity id="G043">
+      <name>srgb_gamma</name>
+      <type>atom</type>
+      <file>gemini/scripts/srgb_gamma.c</file>
+      <description>integer sRGB quadratic gamma transfer approximation</description>
+    </entity>
+    <entity id="G044">
+      <name>hsv_v_est</name>
+      <type>atom</type>
+      <file>gemini/scripts/hsv_v_est.c</file>
+      <description>integer RGB max/min value and chroma estimator</description>
+    </entity>
+    <entity id="G045">
+      <name>alpha_over</name>
+      <type>atom</type>
+      <file>gemini/scripts/alpha_over.c</file>
+      <description>integer Porter-Duff alpha-over pixel blend</description>
+    </entity>
+    <entity id="G046">
+      <name>rgb_invert</name>
+      <type>atom</type>
+      <file>gemini/scripts/rgb_invert.c</file>
+      <description>complementary color channel inverter with hue shift</description>
+    </entity>
+    <entity id="G047">
+      <name>box_vol_u8</name>
+      <type>atom</type>
+      <file>gemini/scripts/box_vol_u8.c</file>
+      <description>3D bounding-box volume calculator in whole cubic feet</description>
+    </entity>
+    <entity id="G048">
+      <name>manhattan3</name>
+      <type>atom</type>
+      <file>gemini/scripts/manhattan3.c</file>
+      <description>3D Manhattan distance from wheel center (100,70,0)</description>
+    </entity>
+    <entity id="G049">
+      <name>chebyshev3</name>
+      <type>atom</type>
+      <file>gemini/scripts/chebyshev3.c</file>
+      <description>3D Chebyshev max-axis norm for detail-spot culling</description>
+    </entity>
+    <entity id="G050">
+      <name>fog_atten</name>
+      <type>atom</type>
+      <file>gemini/scripts/fog_atten.c</file>
+      <description>integer distance fog attenuation factor (0..255)</description>
+    </entity>
+    <entity id="G051">
+      <name>rle_tag8</name>
+      <type>atom</type>
+      <file>gemini/scripts/rle_tag8.c</file>
+      <description>run-length encoder header byte pack atom</description>
+    </entity>
+    <entity id="G052">
+      <name>varint_len</name>
+      <type>atom</type>
+      <file>gemini/scripts/varint_len.c</file>
+      <description>LEB128 varint encoded byte-length estimator</description>
+    </entity>
+    <entity id="G053">
+      <name>crc16_step</name>
+      <type>atom</type>
+      <file>gemini/scripts/crc16_step.c</file>
+      <description>CRC-16-CCITT (0x1021) single-byte update atom</description>
+    </entity>
+    <entity id="G054">
+      <name>star_observatory</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/sin_q8.c</script>
+      <image>gemini/images/star_observatory.xml</image>
+      <physical_x>5</physical_x>
+      <physical_y>5</physical_y>
+      <physical_z>10</physical_z>
+      <description>domed celestial observatory on Gemini wheel plot</description>
+    </entity>
+    <entity id="G055">
+      <name>tidal_beacon</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/fog_atten.c</script>
+      <image>gemini/images/tidal_beacon.xml</image>
+      <physical_x>3</physical_x>
+      <physical_y>3</physical_y>
+      <physical_z>9</physical_z>
+      <description>cyan tidal lighthouse beacon on Gemini wheel plot</description>
+    </entity>
+    <entity id="G056">
+      <name>prism_arch</name>
+      <type>3d_item</type>
+      <script>gemini/scripts/srgb_gamma.c</script>
+      <image>gemini/images/prism_arch.xml</image>
+      <physical_x>6</physical_x>
+      <physical_y>2</physical_y>
+      <physical_z>8</physical_z>
+      <description>refractive prism archway welcoming visitors to Gemini plot</description>
+    </entity>
   </menu>
   <world>
     <place>
@@ -132,6 +312,24 @@
       <item>G015</item>
       <x>68</x>
       <y>32</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G054</item>
+      <x>72</x>
+      <y>34</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G055</item>
+      <x>82</x>
+      <y>22</y>
+      <z>0</z>
+    </place>
+    <place>
+      <item>G056</item>
+      <x>74</x>
+      <y>36</y>
       <z>0</z>
     </place>
   </world>

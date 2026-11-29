@@ -1,0 +1,5 @@
+kct_cc: our atom kct/lib/kct_sub_wall_hold.c
+kct_cc: our atom kct/lib/kct_shared_probe.c
+kct_cc: our atom kct/lib/kct_eden_io.h
+kct_cc: report includes 3 tree 0 pragmas 0
+m2: error 20 at byte 11

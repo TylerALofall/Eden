@@ -1,0 +1,43 @@
+MENU: cos_q8 - source-only KCT check did not establish an atom
+MENU: sin_q8 - source-only KCT check did not establish an atom
+MENU: bamboo_grow - no atom record for this script
+MENU: beacon_pulse - no atom record for this script
+MENU: drip_count - no atom record for this script
+MENU: gobble_wiener - no atom record for this script
+MENU: monkey_patrol - no atom record for this script
+MENU: nest_rest - no atom record for this script
+MENU: petal_pulse - no atom record for this script
+MENU: pulse_gate - no atom record for this script
+MENU: pulse_lantern - no atom record for this script
+MENU: seed_mix - no atom record for this script
+MENU: soil_probe - no atom record for this script
+MENU: sun_track - no atom record for this script
+MENU: trough_fill - no atom record for this script
+MENU: wall_hold - no atom record for this script
+MENU: watch_count - no atom record for this script
+MENU: wind_scan - no atom record for this script
+MENU: worm_count - no atom record for this script
+REFUSED: POST <ID> prices one of your own 3d_items on your kept menu: POST G026 150
+REFUSED: POST <ID> prices one of your own 3d_items on your kept menu: POST G027 175
+REFUSED: POST <ID> prices one of your own 3d_items on your kept menu: POST G028 400
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi # Kimi market - every script, one price for all, no embargoes.
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi gobble_wiener 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi bamboo_grow 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi monkey_patrol 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi pulse_lantern 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi watch_count 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi pulse_gate 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi drip_count 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi wind_scan 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi seed_mix 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi wall_hold 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi nest_rest 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi trough_fill 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi beacon_pulse 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi sun_track 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi soil_probe 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi petal_pulse 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi worm_count 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi fn_bob4 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi fn_bob6 75
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi fn_sway12 75
