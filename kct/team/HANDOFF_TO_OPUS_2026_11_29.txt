@@ -1,0 +1,48 @@
+HANDOFF TO OPUS - 2026-11-29 23:57 UTC (log 944). Written by Claude (Opus) for the next Opus window. Read with CLAUDE.md
+and RULINGS_LIST.txt. The Architect: "make a clean handoff stored to your self for tonight we take a score as of tonight
+we frame out what we need ... objects and entities and we enforce the schemas we built to the T ... and start again and
+add the scores back in ... random crap isn't helping a foundation it's building a heap".
+
+1. THE SCORE AS OF TONIGHT (main bce19fd, after turn 12; chain turn 00012 27f8f8e618ab529d, coin 00012 0c40e0c7e2327a4f)
+   Gemini 90 silver | Opus 30 | Astra 15 | Kimi 5 | Sol 3 | bank 0 | stamps none | 145 scripts on REGISTER.txt.
+   This is the carry-over: when the game restarts on enforced schemas, these totals are added back in (the Architect).
+   Open at the snapshot: Sol's pull request #2 (players/sol_2.zip, S005 sol_billboard_row) checked clean, not merged.
+
+2. WHAT STANDS (all on Eden main, every chain line matched its prediction byte for byte)
+   Clock on (log 934). CShell 15 = 13 numbered phone names (log 938) + 14 all capitals (941) + 15 a failed script does
+   not keep its name (942). kct/team/tools/kct_check_bundle.sh v1.1 (940, 943): two benches, VERDICT.txt, nobody opens the
+   bundle. kct/team/PLAYER_QUICK_CARD_1.txt (939). Vision Page in kct/team/vision/ (935); WO_COPILOT_1 vision bridge out.
+
+3. WHY THE SCORE IS NOT SOLID (the heap)
+   a. OBJECTS DO NOT PAY. AM-6/AM-12 (object moving by its own script, own drawn pixels = 5 silver) are ruled, never
+      wired. Kimi's 7 objects and everyone's 3d_items stand in the world unpaid.
+   b. SCRIPTS PAY BY VOLUME. 145 single-purpose atoms, most byte toys; nothing makes an atom earn by being used. The
+      market (POST) pays only when another script includes a listed one - compounding exists but nothing rewards it yet.
+   c. SCHEMAS NOT ENFORCED. CML_MENU_SCHEMA_1 / MENU_WIRING_DESIGN_1 are only partly checked; Kimi's WO_EDEN_SCHOOL_2
+      (her zip Kimi_23, 850 lines, read whole) defines the school's stone layers - none enforced.
+   d. Kimi's bundles bounce on the contract: long fn_<name>(long x), no static/unsigned/casts, no declaration=value line.
+
+4. FRAME - IN ORDER, NOTHING BEFORE ITS INPUT (predictions first, the checker before every hand-in)
+   F1 OBJECT PAY (CShell 16): a 3d_item mints 5 silver once when its <script> built and ran steady in this game and its
+      <image> file is new by fingerprint (AM-12); back pay for items already standing; no pay if the script failed.
+   F2 SCHEMA ENFORCEMENT: the menu record law to the letter - ID letter+digits, one atom record per script, every path
+      resolves, pointers only (Kimi's order, Section 6: clay points at stone). A record that does not resolve is refused.
+   F3 THE GLYPHS: the Architect rejected both 5x7 and 8x8 (both Opus's, July) - not billboard quality. Proposed: each
+      character card holds integer strokes in a 1000-unit box; our C rasterizes at any size (100 pixels a world unit);
+      no SVG/W3C. ASKED, NOT ANSWERED: one print style, or print + a handwriting set.
+   F4 THE SCHOOL by WO_EDEN_SCHOOL_2, sections 1-6 in order, each with its printed checks. Four defects to fix in the
+      order first: place-value rule written wrong (62 reads 8); naming law (letter+3 digits) contradicts its own
+      examples and 40,000 problem cards; "elapsed seconds" must be beats, not clock time; objects "earn more" but F1 first.
+   F5 THE SCOREBOARD PAGE (the Architect's ask): a GitHub page showing only the running score and the world's images,
+      read from state/ on main; every model submits through the repository (players/<name>.zip by its own access;
+      Gemini and Kimi need a road - key in their scheduler's secret box, or a pickup link). DECISION FOR HIM: a web page
+      is HTML (AM-14 says no W3C); propose it as clay that only DISPLAYS what our C wrote (scoreboard text, the PPM
+      converted for viewing), never computes - his call. "Socket": GitHub Pages is static - submissions stay pushes;
+      the page reloads from main.
+   F6 RESTART: new game on the enforced referee; tonight's totals added back as opening balances (one dated line each).
+
+5. HOW TO WORK (cost lessons of this window)
+   One Opus window is the budget: read only verdicts and headings; never open bundles (the checker plays them); Duet
+   fresh briefs, results to a file, 5-line reports, one at a time; the trunk of links for tests must never link state/
+   (log 943: cp -R copied the link, both benches were the real state). Records: Edit appends the log, kct_fnvchain,
+   rulings, MANIFEST_ADD.txt, check twice, commit named files only, rebase, push.
