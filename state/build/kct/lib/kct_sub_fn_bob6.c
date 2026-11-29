@@ -1,2 +1,12 @@
-/* NOTE 101 | CLAYFIELD | fn_bob6. BY: K3. */
-long fn_bob6(long beat) { return (beat % 6) / 3; }
+/* fn_bob6.c - Lantern Hearth motion script (K3, 2026-11-28)
+ * CShell 15 contract: long fn_<name>(long x), no static, no UL.
+ */
+long fn_bob6(long x)
+{
+    unsigned long g_n = 0;
+    unsigned long p;
+    (void)x;
+    g_n = (g_n + 1) % 12;
+    p = (g_n < 6) ? g_n : (12 - g_n);
+    return (long)(p + 6006);
+}

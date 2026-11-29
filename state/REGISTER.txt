@@ -1,4 +1,4 @@
-REGISTER after turn 7 entities 113 capacity 8192
+REGISTER after turn 8 entities 113 capacity 8192
 # entity | owner | kind | listed | copper | buyers mask | source SHA-256 | probe signature | executable FNV
 genie_lantern | Gemini | script | 0 | 0 | 0 | 8e0f743a140aa31c22ab112c4629eeced4a1d60a3445eb86e65fe08210b291ca | 5f3cc2189ca0dc81306d50af3a1c42665d3f1256f916fc55c097559edae420ef | 39ae19717bea1801
 rotl8_mix | Gemini | script | 1 | 25 | 0 | aebdd9914e7c86b56eae5a16cf157dc8485b848c7fe8c80adece3748d87dc439 | ec1bf05e26ec389daa6d06332fabd0beb56780485887e444969f50f1ba0b2590 | 2914fea657249cd3

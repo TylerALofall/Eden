@@ -1,0 +1,21 @@
+MENU: bamboo_grow - no atom record for this script
+MENU: beacon_pulse - no atom record for this script
+MENU: drip_count - no atom record for this script
+MENU: fn_bob4 - no atom record for this script
+MENU: fn_bob6 - no atom record for this script
+MENU: fn_sway12 - no atom record for this script
+MENU: gobble_wiener - no atom record for this script
+MENU: monkey_patrol - no atom record for this script
+MENU: nest_rest - no atom record for this script
+MENU: petal_pulse - no atom record for this script
+MENU: pulse_gate - no atom record for this script
+MENU: pulse_lantern - no atom record for this script
+MENU: seed_mix - no atom record for this script
+MENU: soil_probe - no atom record for this script
+MENU: sun_track - no atom record for this script
+MENU: trough_fill - no atom record for this script
+MENU: wall_hold - no atom record for this script
+MENU: watch_count - no atom record for this script
+MENU: wind_scan - no atom record for this script
+MENU: worm_count - no atom record for this script
+REFUSED: not a market line (POST, ACCUSE, FALSEAD; CLOSE from the Architect): Kimi # Kimi market - POST lines, one price for all, no embargoes.

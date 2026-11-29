@@ -26,3 +26,7 @@ OK: gather taken 1 refused 0 unchanged 4 none 1 -> GATHERED.zip GATHER_REPORT.tx
 OK: turn 7 players 1 entities 24 violations 0 receipt e7ea37c9e056ef33 chain 2ec37cfe51b17798 scripts 27 -> TURN00007_WORLD.cml.xml WORLD.ppm MINIMAP.txt SPOKEN.txt RECEIPT.sha256 VIOLATIONS.txt ZIP.zip
 OK: probes turn 7 scripts 27 may_run 27 accusations 0 -> build/RUN.sh
 OK: coin turn 7 events 36 in_all 170 counter_rows 170 receipt 818dc065706fa054 chain 93cfd7c1df8867a4 -> TURN00007_EVENTS.txt LEDGER.txt REGISTER.txt SCOREBOARD.txt COIN_VIOLATIONS.txt COIN_RECEIPT.sha256
+OK: gather taken 1 refused 0 unchanged 4 none 1 -> GATHERED.zip GATHER_REPORT.txt GATHER_PENDING.txt: play the turn
+OK: turn 8 players 0 entities 24 violations 0 receipt f1bda139d6f07970 chain 4e46379aa6bd6337 scripts 20 -> TURN00008_WORLD.cml.xml WORLD.ppm MINIMAP.txt SPOKEN.txt RECEIPT.sha256 VIOLATIONS.txt ZIP.zip
+OK: probes turn 8 scripts 20 may_run 0 accusations 0 -> build/RUN.sh
+OK: coin turn 8 events 40 in_all 210 counter_rows 210 receipt 7052bdb757365958 chain 2ad9d3449e83ec30 -> TURN00008_EVENTS.txt LEDGER.txt REGISTER.txt SCOREBOARD.txt COIN_VIOLATIONS.txt COIN_RECEIPT.sha256

@@ -168,3 +168,43 @@ LIST Gemini dither4x4 40
 LIST Gemini rgb565_pack 40
 LIST Gemini isqrt_u16 45
 LIST Gemini clamp_s8 25
+SUBMIT Kimi bamboo_grow S 0 0 20 0 0 c611879fe11a6646de5aa044eaafe366e09827e21f19241224f77a13aea29a56 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi beacon_pulse S 0 0 20 0 0 e0d84e7ffeb764318a4bd9914c172a0d7fb21285fc0337e34596c637b432286c 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi drip_count S 0 0 20 0 0 a9ac910dea59bb3cb987f486104fc32fe27d1a84e4f06a710820a7524a3880ad 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi fn_bob4 S 0 0 20 0 0 b437a57e5a84ea4af12e99a479651b6af3209bd84a884581502e82a3f6e710ef 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi fn_bob6 S 0 0 20 0 0 724abacb25c89a4069d41cd146e088c6d16636371894494c776d29b2afeaaa90 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi fn_sway12 S 0 0 20 0 0 74c3ba9f3fd375358aab310e02de22388cee6f735d3355759183766b0d3b1b5f 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi gobble_wiener S 0 0 20 0 0 cf46dc706d4689bcfd1a5361835293228f7c94ae34bc2d259ddb1a22a658bfa8 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi monkey_patrol S 0 0 20 0 0 d6ad884ea8b683abf191ed808c799c3d50b6b436cf239ded4d75fa15d90f9530 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi nest_rest S 0 0 20 0 0 0eb439fcec52a13de5b5ee5cbafc52637358a03be9e60dfd3ad12a89285ee9fe 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi petal_pulse S 0 0 20 0 0 7a00e2ebeea333676f380d6c0726e5c2bd9e6a9859f0eb8ff412179c8166139c 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi pulse_gate S 0 0 20 0 0 8e86c58140c046a4cc879486dfd3fcef8f42f992841baf28206262ce5deaa5b2 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi pulse_lantern S 0 0 20 0 0 5f80d03faa230aad1e18e6140acf9cf5616ba996bde3f71872b1362b3e8bf279 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi seed_mix S 0 0 20 0 0 40ea807f07f085fa43b65fdf14e0415ca33ea351ac0ad47d5023b37835bf3d63 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi soil_probe S 0 0 20 0 0 0fdf58cbf9cd2baea365af26bda4527e5354b09a28c4af2fa251d1bda1498caf 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi sun_track S 0 0 20 0 0 7a09538665c0e4788997cc26b17188ab67ff8e44cbdf487da56ee9026265a5d4 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi trough_fill S 0 0 20 0 0 aa77ff4102419b0a592c2202c45206449d9f73005d5e232b4f46840c3902ae63 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi wall_hold S 0 0 20 0 0 8f2ebc0ce89600679ad3fda0667d4d71efd81581e10bc351a6239e921fdb4770 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi watch_count S 0 0 20 0 0 34fdb25f6863a6f630e92e7e76644802bec51798bf6b62d6e933962dcf49b808 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi wind_scan S 0 0 20 0 0 efa7790bdc34d943f88287678faf5f11cf508f26b6954083435c19bf14779530 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+SUBMIT Kimi worm_count S 0 0 20 0 0 97ec4df14c7fa6328bb68dd2b2a4a910d4424a37202463fdc6ab01d233e99002 0x0000000000000000 notrun1 notrun2 notrun3 notrun4 notrun5 - - MENU_NO
+LIST Kimi gobble_wiener 75
+LIST Kimi bamboo_grow 75
+LIST Kimi monkey_patrol 75
+LIST Kimi pulse_lantern 75
+LIST Kimi watch_count 75
+LIST Kimi pulse_gate 75
+LIST Kimi drip_count 75
+LIST Kimi wind_scan 75
+LIST Kimi seed_mix 75
+LIST Kimi wall_hold 75
+LIST Kimi nest_rest 75
+LIST Kimi trough_fill 75
+LIST Kimi beacon_pulse 75
+LIST Kimi sun_track 75
+LIST Kimi soil_probe 75
+LIST Kimi petal_pulse 75
+LIST Kimi worm_count 75
+LIST Kimi fn_bob4 75
+LIST Kimi fn_bob6 75
+LIST Kimi fn_sway12 75
