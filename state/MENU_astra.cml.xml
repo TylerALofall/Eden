@@ -92,6 +92,12 @@
       <file>astra/scripts/px_edge_strength.c</file>
       <description>Convert edge intensity centered on 128 to unsigned contrast magnitude.</description>
     </entity>
+    <entity id="A016">
+      <name>px_peak_decay</name>
+      <type>atom</type>
+      <file>astra/scripts/px_peak_decay.c</file>
+      <description>Return the larger of current intensity and three quarters of the prior output.</description>
+    </entity>
   </menu>
   <world>
   </world>

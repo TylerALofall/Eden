@@ -1,1 +1,1 @@
-Astra px_edge_strength
+Astra px_peak_decay
