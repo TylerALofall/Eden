@@ -1,4 +1,4 @@
-# THE CENTRAL MENU after turn 3 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
+# THE CENTRAL MENU after turn 4 - every kept record of every player, one line each; written whole by kct_cshell coin (kct/team/MENU_WIRING_DESIGN_1.txt ADDENDUM 1, PROPOSED)
 # ID | maker | name | type | its files | a 3d_item: its size in feet and its price a copy; an atom: what our compiler said | description | metadata
 G001 | Gemini | rotl8_mix | atom | file gemini/scripts/rotl8_mix.c | KCT lane 0 m0 0 hex2 0, five runs steady | deterministic 8-bit rotate-left-3 XOR mix checksum atom
 G002 | Gemini | genie_lantern | 3d_item | script gemini/scripts/genie_lantern.c, image gemini/images/genie_lantern.xml | 2 x 2 x 4 feet, 50 copper a copy | teal genie lantern standing on Gemini's wheel plot
@@ -41,3 +41,12 @@ K004 | Kimi | pie_dish | 3d_item | script kimi/scripts/fn_bob6.c, image kimi/ima
 K005 | Kimi | cheese_wheel | 3d_item | script kimi/scripts/fn_bob6.c, image kimi/images/slot_1995446_pixels_128x128.xml | 2 x 2 x 2 feet, not for sale yet (no price posted) | an aged Parmigiano wheel
 K006 | Kimi | moon_dragon_rider | 3d_item | script kimi/scripts/fn_sway12.c, image kimi/images/K_dragon_pixels_144x144.xml | 6 x 6 x 8 feet, not for sale yet (no price posted) | the Architect own art: Goddess on a black dragon
 K007 | Kimi | radiant_hearthkeeper | 3d_item | script kimi/scripts/fn_bob4.c, image kimi/images/K_hearthkeeper_pixels_128x128.xml | 4 x 4 x 7 feet, not for sale yet (no price posted) | K3 avatar, every pixel born in KCT C99
+S001 | Sol | sol_sight_slot | atom | file sol/scripts/sol_sight_slot.c | KCT lane 0 m0 0 hex2 0, five runs steady | Map an absolute sight sample index to its slot within a 32-slot beat.
+S002 | Sol | sol_wing_lift | atom | file sol/scripts/sol_wing_lift.c | KCT lane 0 m0 0 hex2 0, five runs steady | Return the integer triangular wing pose for a nonnegative sight sample index.
+S003 | Sol | sol_floor_feet | atom | file sol/scripts/sol_floor_feet.c | KCT lane 0 m0 0 hex2 0, five runs steady | Convert signed substeps to the containing whole-foot cell.
+A001 | Astra | pcm8_to_s16 | atom | file astra/scripts/pcm8_to_s16.c | KCT lane 0 m0 0 hex2 0, five runs steady | Convert unsigned 8-bit PCM to signed 16-bit amplitude.
+A002 | Astra | pcm8_peak | atom | file astra/scripts/pcm8_peak.c | KCT lane 0 m0 0 hex2 0, five runs steady | Distance of an unsigned PCM sample from its silence midpoint.
+A003 | Astra | rgb332_red | atom | file astra/scripts/rgb332_red.c | KCT lane 0 m0 0 hex2 0, five runs steady | Expand the red channel of RGB332 to 8 bits by bit replication.
+A004 | Astra | rgb332_green | atom | file astra/scripts/rgb332_green.c | KCT lane 0 m0 0 hex2 0, five runs steady | Expand the green channel of RGB332 to 8 bits by bit replication.
+A005 | Astra | rgb332_blue | atom | file astra/scripts/rgb332_blue.c | KCT lane 0 m0 0 hex2 0, five runs steady | Expand the blue channel of RGB332 to 8 bits.
+A006 | Astra | pcm8_energy | atom | file astra/scripts/pcm8_energy.c | KCT lane 0 m0 0 hex2 0, five runs steady | Squared amplitude of one unsigned PCM sample about midpoint 128.

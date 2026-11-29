@@ -1,3 +1,4 @@
 char_gemini 74 28
 char_opus 120 30
 char_kimi 74 112
+char_sol 164 35

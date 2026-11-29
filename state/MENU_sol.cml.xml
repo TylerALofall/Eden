@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- the menu of Sol as the turn kept it, written whole by kct_cshell (kct/team/MENU_WIRING_DESIGN_1.txt, PROPOSED) -->
+<cml>
+  <menu>
+    <entity id="S001">
+      <name>sol_sight_slot</name>
+      <type>atom</type>
+      <file>sol/scripts/sol_sight_slot.c</file>
+      <description>Map an absolute sight sample index to its slot within a 32-slot beat.</description>
+    </entity>
+    <entity id="S002">
+      <name>sol_wing_lift</name>
+      <type>atom</type>
+      <file>sol/scripts/sol_wing_lift.c</file>
+      <description>Return the integer triangular wing pose for a nonnegative sight sample index.</description>
+    </entity>
+    <entity id="S003">
+      <name>sol_floor_feet</name>
+      <type>atom</type>
+      <file>sol/scripts/sol_floor_feet.c</file>
+      <description>Convert signed substeps to the containing whole-foot cell.</description>
+    </entity>
+  </menu>
+  <world>
+  </world>
+</cml>

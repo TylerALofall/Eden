@@ -1,0 +1,34 @@
+THE COIN LEDGER after turn 4 - Gemini's counter (kct/lib/kct_autocount_core.c) run over every line of EVENTS.txt, every turn in order: the running total.
+event lines this turn 9, in all 44
+counter rows 44, rows this turn 9
+counter chain 0x58437634d9d4e910
+a failure costs 0 copper (AC_FAIL_TAX); it earns nothing and is filed - the 2-copper tax is gone (log 890)
+WALLETS (100 copper = 1 silver, 100 silver = 1 gold; a wallet may go below zero)
+  Gemini 10 silver 0 copper (1000 copper) - minted 10, failures 1, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Opus 13 silver 0 copper (1300 copper) - minted 13, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Sol 3 silver 0 copper (300 copper) - minted 3, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Astra 6 silver 0 copper (600 copper) - minted 6, failures 0, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+  Kimi 5 silver 0 copper (500 copper) - minted 5, failures 3, 25-silver fines 0, sales 0, buys 0, little boy blue stamps 0
+TEAM BANK 0 copper
+TOTALS failures 4, false determinism fines 0, copies 1, wrong accusations 0, bounties 0, patent payments 0, refused uses 0, false ads 0, host fines 0
+REGISTER 39 of 8192 entities; new this turn 9
+  sol_floor_feet - Sol, script, not listed
+  sol_sight_slot - Sol, script, not listed
+  sol_wing_lift - Sol, script, not listed
+  pcm8_energy - Astra, script, not listed
+  pcm8_peak - Astra, script, not listed
+  pcm8_to_s16 - Astra, script, not listed
+  rgb332_blue - Astra, script, not listed
+  rgb332_green - Astra, script, not listed
+  rgb332_red - Astra, script, not listed
+GAME open
+ROWS (number, what, who, on what, copper)
+  36 MINT_SCR a script minted - Sol on sol_floor_feet 100
+  37 MINT_SCR a script minted - Sol on sol_sight_slot 100
+  38 MINT_SCR a script minted - Sol on sol_wing_lift 100
+  39 MINT_SCR a script minted - Astra on pcm8_energy 100
+  40 MINT_SCR a script minted - Astra on pcm8_peak 100
+  41 MINT_SCR a script minted - Astra on pcm8_to_s16 100
+  42 MINT_SCR a script minted - Astra on rgb332_blue 100
+  43 MINT_SCR a script minted - Astra on rgb332_green 100
+  44 MINT_SCR a script minted - Astra on rgb332_red 100

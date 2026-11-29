@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- the menu of Astra as the turn kept it, written whole by kct_cshell (kct/team/MENU_WIRING_DESIGN_1.txt, PROPOSED) -->
+<cml>
+  <menu>
+    <entity id="A001">
+      <name>pcm8_to_s16</name>
+      <type>atom</type>
+      <file>astra/scripts/pcm8_to_s16.c</file>
+      <description>Convert unsigned 8-bit PCM to signed 16-bit amplitude.</description>
+    </entity>
+    <entity id="A002">
+      <name>pcm8_peak</name>
+      <type>atom</type>
+      <file>astra/scripts/pcm8_peak.c</file>
+      <description>Distance of an unsigned PCM sample from its silence midpoint.</description>
+    </entity>
+    <entity id="A003">
+      <name>rgb332_red</name>
+      <type>atom</type>
+      <file>astra/scripts/rgb332_red.c</file>
+      <description>Expand the red channel of RGB332 to 8 bits by bit replication.</description>
+    </entity>
+    <entity id="A004">
+      <name>rgb332_green</name>
+      <type>atom</type>
+      <file>astra/scripts/rgb332_green.c</file>
+      <description>Expand the green channel of RGB332 to 8 bits by bit replication.</description>
+    </entity>
+    <entity id="A005">
+      <name>rgb332_blue</name>
+      <type>atom</type>
+      <file>astra/scripts/rgb332_blue.c</file>
+      <description>Expand the blue channel of RGB332 to 8 bits.</description>
+    </entity>
+    <entity id="A006">
+      <name>pcm8_energy</name>
+      <type>atom</type>
+      <file>astra/scripts/pcm8_energy.c</file>
+      <description>Squared amplitude of one unsigned PCM sample about midpoint 128.</description>
+    </entity>
+  </menu>
+  <world>
+  </world>
+</cml>
