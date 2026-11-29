@@ -86,6 +86,12 @@
       <file>astra/scripts/px_edge_pair.c</file>
       <description>Signed horizontal contrast of two packed samples with neutral value 128.</description>
     </entity>
+    <entity id="A015">
+      <name>px_edge_strength</name>
+      <type>atom</type>
+      <file>astra/scripts/px_edge_strength.c</file>
+      <description>Convert edge intensity centered on 128 to unsigned contrast magnitude.</description>
+    </entity>
   </menu>
   <world>
   </world>

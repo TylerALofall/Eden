@@ -1,4 +1,4 @@
-REGISTER after turn 10 entities 143 capacity 8192
+REGISTER after turn 11 entities 144 capacity 8192
 # entity | owner | kind | listed | copper | buyers mask | source SHA-256 | probe signature | executable FNV
 genie_lantern | Gemini | script | 0 | 0 | 0 | 8e0f743a140aa31c22ab112c4629eeced4a1d60a3445eb86e65fe08210b291ca | 5f3cc2189ca0dc81306d50af3a1c42665d3f1256f916fc55c097559edae420ef | 39ae19717bea1801
 rotl8_mix | Gemini | script | 1 | 25 | 0 | aebdd9914e7c86b56eae5a16cf157dc8485b848c7fe8c80adece3748d87dc439 | ec1bf05e26ec389daa6d06332fabd0beb56780485887e444969f50f1ba0b2590 | 2914fea657249cd3
@@ -143,3 +143,4 @@ totient_u8 | Gemini | script | 0 | 0 | 0 | 00fb2b60d30dae8cf4ce9ad63b863f841d895
 tri_num | Gemini | script | 0 | 0 | 0 | 2907c341a438e78201e574f3da57b34091cab3dd3b88ce31dedb0b9b76b16380 | e813ad2cf7b88f8130761cce862080f1b78fe2bf423fa2fd5402853918fc2841 | ac2755b93ffdfc4f
 wrap_140 | Gemini | script | 0 | 0 | 0 | c29eccdf4be43b8d65a63f3cec5c4c801c20a02d27e1f94406d0f13397bfae9f | abd3239a3dcfad589cd8f9fc910ec9bbaf3bdea7ccb5fd4122b24ed738d238c9 | 123c693a4d0dd747
 wrap_200 | Gemini | script | 0 | 0 | 0 | 34ede5ac549ac768646601c2c66891b4e8874ce0e42377316240f4cd9e0e9ce5 | a2c34bce672abced245d3fe979efbe83568a55b3f61d725fbea970abd54dc4e0 | b7fe95e2f5272f9a
+px_edge_strength | Astra | script | 0 | 0 | 0 | fbd62ca92741799ab95bf62d8e508aaa1e134bda56876d00ffd7fe3b41b90b5b | 89a78a5a733da2ecccd344f91895c58bdc0ed856e30f75816bcac0869c0ab805 | 3578599a3db98a6a
