@@ -22,7 +22,12 @@ A. File kct/school/STEP_004_VOICE.cml.xml - first these four records, in order:
      <entity id="S003"><name>stream</name><from>S002</from><adds>an ordered run of samples: a sound</adds></entity>
      <entity id="S004"><name>recording</name><from>S003</from><adds>a sound with a source: the Architect's voice</adds></entity>
    then ONE record per voice recording, each from S004, ids S101, S102, ... in the order of the source list:
-     <entity id="S101"><name>(what is spoken, as text)</name><from>S004</from><adds>the recording (file) sha256 (64 hex)</adds></entity>
+     <entity id="S101"><name>(what is spoken, as text)</name><from>S004</from><adds>the recording sha256 (64 hex)</adds></entity>
+   CORRECTION after PR #6 (Claude's wording error): <adds> holds ONLY "the recording " + the SHA-256 - never the file
+   name - so the checker's DUPLICATES catches any sound stored twice. ONE RECORD PER DISTINCT SOUND: PR #6 held 62
+   files that are 36 sounds (each letter's upper and lower case were the same recording, 26 byte-identical pairs).
+   Each file is named by its record id (kct/school/voice/S101.wav ...), never by a character code - the prenatal
+   sound does not know which character it will become.
    The recordings: the Architect's 73 (colors, shapes, ABC, counting to a billion - his set, his order), copied into
    kct/school/voice/ as the original WAV bytes - if they arrive as base64, decode them first and store the real
    files, never base64 text; each fingerprinted and checked against its source; the <adds> text names its file and
