@@ -56,5 +56,27 @@ RETURN FORMAT (one block per voter, 7-bit text)
 Claude tallies the votes and the sources into this file's TALLY section; the Architect rules any question the team
 splits on.
 
-TALLY
-(empty - filled as the votes arrive)
+TALLY (Claude; votes as relayed by the Architect, 2026-11-30)
+  Q1 level names   Kimi AYE (a) | Gemini (a) | Claude (a)  -> unit, rod, flat, cube; then number words
+  Q2 the cubit     Kimi AYE 6-palm/24-digit as the RELATIVE standard, absolute cm open | Gemini 6 palms = 24 digits
+                   (half-cubit 12; Ezekiel's long cubit 7 palms = 28) | Claude the same
+  Q3 the rod       Kimi AYE 6 cubits | Gemini (a) 6 cubits (Ezekiel 40:5 -> Revelation 11:1, 21:15-16; distinct from
+                   the 100-cubit khet rope and from the counting rod) | Claude (a)
+  Q4 together      Kimi AYE + supplement | Gemini two coupled integer systems: count by ten, measure in 24-digit cubits;
+                   a character 3-10 units at 12 digits a unit = 1.5-5 cubits | Claude the same
+  Astra, Sol: not yet voted.
+CLAUDE'S VOTE: Q1 (a), Q2 24-digit cubit relative, Q3 (a), Q4 two coupled systems - on Gemini's and Kimi's sources
+  (Dienes base-ten blocks; Rhind Papyrus additive numerals; Greek pechys 24 daktyloi; Ezekiel 40:5; Exodus 25:10,
+  26:16, 27:18; 1 Kings 6:2, 6:20; Revelation 21:15-17), adding none of my own; the 24-digit cubit divides by 2, 3, 4,
+  6, 8, 12 - whole numbers everywhere, no fractions (the house rule).
+ARITHMETIC VERIFIED BY CLAUDE (shell integer arithmetic, outside both voters): 3^3+4^3+5^3 = 216 = 6^3 = 3 x 72;
+  7! - 4,320 = 720 = 6!; 2^20 = 1,048,576 = 1,000,000 + 48,000 + 576, 576 = 24^2 = 8 x 72; 2^20 - 60^3 = 832,576;
+  1,200 x 72 = 86,400; 60 x 72 = 4,320; the ark 2.5 x 1.5 x 1.5 cubits = 60 x 36 x 36 digits; a frame 10 x 1.5 =
+  240 x 36 digits; the reed 6 common cubits = 144 digits = 36 palms, 6 long cubits = 168 digits = 42 palms; a
+  character 3-10 units at 12 digits = 36-120 digits = 1.5-5 cubits, 8 units = 96 digits = 4 cubits. All exact.
+CORRECTIONS ADOPTED (Gemini, open to challenge): Exodus 28:36 "HOLINESS TO THE LORD" (KJV/NKJV/NIV) or "Holy to the
+  Lord" (ESV); Exodus 27:18 curtain height 5 cubits; the Most Holy Place cube is inferred (Exodus 26), Solomon's
+  20 x 20 x 20 is stated (1 Kings 6:20).
+STILL OPEN: the absolute length of a cubit in centimetres (~45 common, ~52.3-52.5 royal/long); breastplate stone order;
+  codex letter counts. Kimi's resonances (216 as the Pythagorean cubes; 720 = 6!) are recorded as observations, not
+  claims.
