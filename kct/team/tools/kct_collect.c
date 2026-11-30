@@ -639,14 +639,24 @@ long collect_report_media(long row,long kind) {
     return !collect_problem;
 }
 
-/* Piece C pins lexical address order in both reports. */
+/* Address order is the order of learning: each dotted part compared as a number (1.1.3 before 1.1.10). */
 long collect_before(long a,long b) {
     char *x;
     char *y;
+    long u;
+    long v;
     x=collect_pool+collect_addresses[a];
     y=collect_pool+collect_addresses[b];
-    while (*x && *x==*y) { x++; y++; }
-    return *x<*y;
+    while (*x && *y) {
+        u=0;
+        while (*x>='0' && *x<='9') { u=u*10+*x-'0'; x++; }
+        v=0;
+        while (*y>='0' && *y<='9') { v=v*10+*y-'0'; y++; }
+        if (u!=v) return u<v;
+        if (*x=='.') x++;
+        if (*y=='.') y++;
+    }
+    return *y!=0;
 }
 long collect_reports(void) {
     char *alphabet;
