@@ -48,5 +48,28 @@ THE COUNT THAT PROVES THE ORDER (what the order checker prints)
   Per layer: DEFINED (new tokens), REFERENCES (pointers), OUT_OF_ORDER 0, DUPLICATES 0 - the smallest DEFINED with
   zero out-of-order references is the best order.
 
+AMENDMENT 1 (the Architect, 2026-11-30, his words in part): "separation of void and substance gives a wire, day and
+night gives binary on and off, dusk and dawn, waters from deeper waters, land and water with structures, and then it's
+on building the characters all in order" - "a table of all characters that the billboard is translated out of by key
+bindings and these are stored with ids" - "presented in xml objects with wav sounds and pixel representations per item
+also stored with matching titles that are not ids but are actual matching glyphs ... because I don't want anything
+above making the models day harder" - "NOTHING GETS INTRODUCED WITH MORE THAN 1 new thing ! Everything else is already
+defined and basically part of the includes" - "at the end you have a chain of building blocks that build each item to
+its current system/entity and every single step is named and grounded completely".
+  CHANGES TO THIS PROPOSAL:
+  a. ONE NEW THING PER RECORD. Every record names the record it grows from (<from>) and the ONE thing it adds
+     (<adds>); everything else it carries is already defined above - its "includes". My G065 above added two things
+     (shape and voice) - wrong: they are two steps, G065 adds the shape, V065 adds the voice.
+  b. THE FIRST DAYS COME BEFORE BITS: substance (a wire: something or nothing), then on/off (one bit), then the
+     edge between them, then the 8-bit pattern - each one record, each adding one thing - before any character.
+  c. THE KEY-BINDING TABLE: every character row also carries the key that produces it; the billboard is translated
+     out of this table, by ID.
+  d. TITLES ARE THE GLYPHS: a record's <name> is the actual character ("A"), never an ID; the ID is only the
+     address code the machine calls. The learner sees "A", not "C065".
+  e. THE CHAIN: following <from> back from any item reaches the first day, every step named and grounded, each with
+     exactly one <adds>. The order checker counts the steps and refuses any record with zero or two <adds>.
+  Example chain for A: B065 adds the pattern 01000001 | C065 adds the character A (name "A") | K065 adds the key
+  binding | G065 adds the shape (strokes) | V065 adds the voice (the Architect's wav) - five records, one new thing each.
+
 OPEN FOR THE ARCHITECT: the tag names; one print glyph style or print + handwriting; which bit patterns L0 holds
 (proposed: the 96 codes 33-128, with 127 and 128 reserved by name); whether numbers (N) come before letters' names.
