@@ -8,7 +8,13 @@ DONE: STEP 001 the first days (PR #3, 84cba03; log 946) - D001 wire, D002 on off
 DONE: STEP 002 the bit patterns (PR #4, b904116; log 947) - B033..B128, each from D004; kct/school/kct_order_check_2.c
       reads a chain of step files in order. Claude recomputed all 96 records independently: equal byte for byte.
 
-CURRENT STEP: 003 - THE CHARACTERS (one record per pattern, each grows from ITS OWN B record).
+DONE: STEP 003 the characters (PR #5, 9bb2e2b; log 948) - C033..C128, each from its own pattern; all 96 recomputed
+      independently, equal byte for byte.
+CURRENT STEP: 004 - NOT YET NAMED: the Architect chooses. His order (log 948): voice and colors are PRENATAL - their own
+      chains from the first days, independent of the characters. Candidates: the voice chain, the color chain, or
+      the glyph shapes (Kimi: shapes before key bindings). Build nothing until this line names the step.
+
+PREVIOUS STEP (kept for reference): 003 - THE CHARACTERS (one record per pattern, each grows from ITS OWN B record).
 
 THE ACCEPTANCE FOR STEP 003
 A. File kct/school/STEP_003_CHARACTERS.cml.xml - exactly 96 records, codes 33 to 128 ascending, nothing else.
