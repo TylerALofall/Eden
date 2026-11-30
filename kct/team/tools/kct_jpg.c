@@ -637,6 +637,8 @@ long main(void)
     long hlen;
     long rows;
     long total_blks;
+    long scan_cols;
+    long scan_rows;
     long boff;
     long qt;
     long n_y;
@@ -860,10 +862,14 @@ long main(void)
                 /* Progressive scan into pcoef */
                 if (ns == 1) {
                     ci = sc[0];
+                    /* Single-component scans omit the interleaved edge padding.
+                     * c_bw remains the stride of the padded coefficient grid. */
+                    scan_cols = (j_w * c_hs[ci] + mw - 1) / mw;
+                    scan_rows = (j_h * c_vs[ci] + mh - 1) / mh;
                     by = 0;
-                    while (by < c_bh[ci]) {
+                    while (by < scan_rows) {
                         bx = 0;
-                        while (bx < c_bw[ci]) {
+                        while (bx < scan_cols) {
                             boff = (c_blk_off[ci] + by * c_bw[ci] + bx) * 64;
                             if (ss == 0 && se == 0) {
                                 if (ah == 0) { if (prog_dc_first(ci, boff, al) < 0) return 1; }
@@ -874,7 +880,7 @@ long main(void)
                             }
                             if (j_dri > 0) {
                                 rst_cnt--;
-                                if (rst_cnt == 0 && (bx + 1 < c_bw[ci] || by + 1 < c_bh[ci])) {
+                                if (rst_cnt == 0 && (bx + 1 < scan_cols || by + 1 < scan_rows)) {
                                     if (skip_rst_marker() < 0) return 1;
                                     rst_cnt = j_dri;
                                 }
