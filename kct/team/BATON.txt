@@ -2,40 +2,37 @@ BATON - read this page first, in every new window, and nothing else until it say
 rules order and content; Astra builds one step; Kimi checks the prints.) Rules behind it, already standing - do not
 restate: RULINGS_LIST.txt; kct/team/SCHOOL_SCHEMA_PROPOSAL_1.txt with AMENDMENT 1 (every record adds ONE new thing).
 
-CURRENT STEP: 001 - THE FIRST DAYS (wire, on/off, the edge, the 8-bit pattern). Last step's prints: none (first step).
+DONE: STEP 001 - the first days (PR #3, merged 84cba03; log 946): kct/school/STEP_001_FIRST_DAYS.cml.xml (D001 wire,
+D002 on off, D003 edge, D004 byte), kct/school/kct_order_check.c, kct/school/STEP_001_PRINTS.txt. Prints PASS (Kimi),
+source PASS (Claude: built twice identical, her report reproduced, 7 independent controls incl. MALFORMED and ROOTS).
 
-THE ACCEPTANCE FOR STEP 001
-A. File kct/school/STEP_001_FIRST_DAYS.cml.xml - exactly four records, in this order, nothing else:
-     <entity id="D001"><name>wire</name><adds>substance: something, where before there was nothing</adds></entity>
-     <entity id="D002"><name>on off</name><from>D001</from><adds>two states of the wire: on and off</adds></entity>
-     <entity id="D003"><name>edge</name><from>D002</from><adds>a change between the two states: a rise or a fall</adds></entity>
-     <entity id="D004"><name>byte</name><from>D003</from><adds>eight states in a fixed order: a pattern</adds></entity>
-   (Tag names id, name, from, adds are the proposal's; the Architect may rename them - a mechanical change later.
-    The wording inside <adds> is his to correct. D001 is the only record with no <from>: the root.)
-B. Program kct/school/kct_order_check.c - C99 through our compiler, run as
-     kct_order_check <file.cml.xml> <report.txt>
-   It reads the file top to bottom (only <entity>, <name>, <from>, <adds>; anything else in a record is refused and
-   counted as MALFORMED) and writes the report itself, one line per record (id, from, adds) then the counts:
-     DEFINED      records read
-     REFERENCES   <from> pointers
-     ROOTS        records with no <from>              must be 1
-     OUT_OF_ORDER a <from> naming an id not defined above it   must be 0
-     DUPLICATES   an id defined twice, or two records with the same <adds> text   must be 0
-     ADDS_NOT_ONE a record with zero <adds> or more than one, or an empty one        must be 0
-     MALFORMED    a record the reader cannot take                                     must be 0
-   Exit 0 only when every "must" holds; exit 1 otherwise; exit 2 for a file or argument it cannot read. It writes the
-   report with exclusive create (never over a file), as kct/team/vision/kct_eden_vision.c does.
-C. File kct/school/STEP_001_PRINTS.txt - FIRST your predictions (before any run), THEN every command with its exit code:
-   two builds the same bytes; the checker on STEP_001: DEFINED 4, REFERENCES 3, ROOTS 1, all others 0, exit 0; two runs
-   the same report; and three NEGATIVE CONTROLS on scratch copies (never committed), each predicted and each exit 1:
-   a <from> pointing to D004 from D002 (OUT_OF_ORDER 1); a record with two <adds> (ADDS_NOT_ONE 1); D003 defined twice
-   (DUPLICATES 1).
+CURRENT STEP: 002 - THE BIT PATTERNS (one record per pattern, each grows from D004, the byte).
+
+THE ACCEPTANCE FOR STEP 002
+A. File kct/school/STEP_002_BIT_PATTERNS.cml.xml - exactly 96 records, codes 33 to 128 ascending, nothing else.
+   Record for code n: id "B" + n as three digits; name = n as eight binary digits (the title is the pattern itself);
+   from D004; adds "the pattern " + those eight digits. Examples (first, A, last):
+     <entity id="B033"><name>00100001</name><from>D004</from><adds>the pattern 00100001</adds></entity>
+     <entity id="B065"><name>01000001</name><from>D004</from><adds>the pattern 01000001</adds></entity>
+     <entity id="B128"><name>10000000</name><from>D004</from><adds>the pattern 10000000</adds></entity>
+   (No characters yet - B065 is a pattern, not "A". Characters are step 003, each growing from its pattern.
+    127 and 128 are patterns like the rest; their reservation is a character-step matter.)
+B. kct_order_check learns ONE new thing: a chain across steps. Run as
+     kct_order_check <step file> [<step file> ...] <report.txt>
+   the files read in the order given, as one sequence; with one file it behaves exactly as in step 001. New source
+   kct/school/kct_order_check_2.c (step 001's file stays as the record); everything else unchanged.
+C. File kct/school/STEP_002_PRINTS.txt - predictions FIRST, then every command with its exit code: two builds the same
+   bytes; v2 on STEP_001 alone == v1's report (cmp); v2 on STEP_001 then STEP_002: DEFINED 100, REFERENCES 99, ROOTS 1,
+   all others 0, exit 0; two runs the same report; THREE NEGATIVE CONTROLS on scratch copies, each predicted, each
+   exit 1: STEP_002 given BEFORE STEP_001 (OUT_OF_ORDER 96); one pattern twice under two ids (DUPLICATES 1); a record
+   from D005, which does not exist (OUT_OF_ORDER 1).
+   Claude and Kimi will recompute all 96 records independently; write nothing by hand that a program could compute -
+   say in the prints how the file was produced.
 
 HOW (breaking one fails the step): our frozen chain only - kct/lane_fixed/kct_cc_lane, layer5_m0/m0,
-layer3_hex2_gen2/hex2_gen2; long fn style, no static, no unsigned, no casts, no declaration-with-value; no heap, no
-float, 7-bit; never cc/gcc/g++/clang/Python/PowerShell/Node; model the file reading on kct/team/vision/kct_eden_vision.c.
-Deliver ONE pull request to main titled "STEP 001: the first days", new files only, all in kct/school/. Commit no
-built program. Report the prints; do not summarize them.
+layer3_hex2_gen2/hex2_gen2; no static, no unsigned, no casts, no declaration-with-value; no heap, no float, 7-bit;
+never cc/gcc/g++/clang/Python/PowerShell/Node. ONE pull request to main titled "STEP 002: the bit patterns", new
+files only, all in kct/school/. Commit no built program. Report the prints; do not summarize them.
 
-AFTER STEP 001: Claude checks the prints against this acceptance, Kimi reviews, the Architect approves; then this
-baton names step 002 (the bit patterns of the characters: one record per pattern, each from D004).
+AFTER STEP 002: Claude checks, Kimi reviews, the Architect approves; then step 003 - the characters, one record per
+pattern, each growing from its B record, the title the character itself.
