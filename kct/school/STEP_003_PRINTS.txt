@@ -1,0 +1,310 @@
+PREDICTIONS BEFORE RUNNING
+All commands exit 0 except the three negative checker invocations, each exit 1.
+Columns: DEFINED REFERENCES ROOTS OUT_OF_ORDER DUPLICATES ADDS_NOT_ONE MALFORMED.
+001 002 003 (twice): 196 195 1 0 0 0 0. Reports compare equal.
+001 003 002: 196 195 1 96 0 0 0.
+C066 carries C065's character: 196 195 1 0 1 0 0.
+C033 with two adds: 196 195 1 0 0 1 0.
+Generation: iterate from 33 through 128 in the C locale, use the same
+number for C and B, escape five glyphs and use the baton's two reserved rows.
+Exact row check: 96 records, zero mismatches.
+Input and compiler object IDs expected at 459ff48:
+5fd2afd79b34c0887761838b97e3d63343d6e231
+257357074186dbb585f0cd6ad463f6618e870634
+240e3420fd0efab8efdf95e04b4b5175600a79df
+47397e719501e303e84f4d53f9f16c036219f51c
+66b6791843ddc8edbfc8740691ee5ee8408442a6
+17fba1d9016d99c212b9769d40110126b4b6ba83
+
+ACCEPTANCE BENCH TRANSCRIPT
+$ git hash-object kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/kct_order_check_2.c kct/lane_fixed/kct_cc_lane layer5_m0/m0 layer3_hex2_gen2/hex2_gen2
+5fd2afd79b34c0887761838b97e3d63343d6e231
+257357074186dbb585f0cd6ad463f6618e870634
+240e3420fd0efab8efdf95e04b4b5175600a79df
+47397e719501e303e84f4d53f9f16c036219f51c
+66b6791843ddc8edbfc8740691ee5ee8408442a6
+17fba1d9016d99c212b9769d40110126b4b6ba83
+exit 0
+$ mkdir -p bench003
+exit 0
+$ LC_ALL=C awk 'BEGIN {
+    esc[34]="&quot;"; esc[38]="&amp;"; esc[39]="&apos;"; esc[60]="&lt;"; esc[62]="&gt;"
+    for (n=33; n<=128; n++) {
+        glyph=(n in esc) ? esc[n] : sprintf("%c", n)
+        adds="the character " glyph
+        if (n==127) { glyph="DEL"; adds="reserved: delete - refused with a name" }
+        if (n==128) { glyph="RESERVED"; adds="reserved: outside 7-bit - never a character" }
+        printf "<entity id=\"C%03d\"><name>%s</name><from>B%03d</from><adds>%s</adds></entity>\n", n,glyph,n,adds
+    }
+}' > kct/school/STEP_003_CHARACTERS.cml.xml
+exit 0
+$ LC_ALL=C awk 'BEGIN { for (i=33;i<127;i++) glyph[i]=sprintf("%c",i); glyph[34]="&quot;"; glyph[38]="&amp;"; glyph[39]="&apos;"; glyph[60]="&lt;"; glyph[62]="&gt;"; glyph[127]="DEL"; glyph[128]="RESERVED" } { n=NR+32; id=sprintf("%03d",n); add="the character " glyph[n]; if(n==127) add="reserved: delete - refused with a name"; if(n==128) add="reserved: outside 7-bit - never a character"; row="<entity id=\"C" id "\"><name>" glyph[n] "</name><from>B" id "</from><adds>" add "</adds></entity>"; if($0!=row) bad++ } END { print "records",NR,"mismatches",bad+0; exit (NR!=96 || bad!=0) }' kct/school/STEP_003_CHARACTERS.cml.xml
+records 96 mismatches 0
+exit 0
+$ kct/lane_fixed/kct_cc_lane < kct/school/kct_order_check_2.c > bench003/order.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
+$ layer5_m0/m0 < bench003/order.m1 > bench003/order.hex2
+exit 0
+$ layer3_hex2_gen2/hex2_gen2 < bench003/order.hex2 > bench003/order.elf
+exit 0
+$ chmod +x bench003/order.elf
+exit 0
+$ bench003/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml bench003/a.txt
+exit 0
+$ bench003/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml bench003/b.txt
+exit 0
+$ cmp bench003/a.txt bench003/b.txt
+exit 0
+$ cat bench003/a.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D001 adds=two states of the wire: on and off
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+id=B033 from=D004 adds=the pattern 00100001
+id=B034 from=D004 adds=the pattern 00100010
+id=B035 from=D004 adds=the pattern 00100011
+id=B036 from=D004 adds=the pattern 00100100
+id=B037 from=D004 adds=the pattern 00100101
+id=B038 from=D004 adds=the pattern 00100110
+id=B039 from=D004 adds=the pattern 00100111
+id=B040 from=D004 adds=the pattern 00101000
+id=B041 from=D004 adds=the pattern 00101001
+id=B042 from=D004 adds=the pattern 00101010
+id=B043 from=D004 adds=the pattern 00101011
+id=B044 from=D004 adds=the pattern 00101100
+id=B045 from=D004 adds=the pattern 00101101
+id=B046 from=D004 adds=the pattern 00101110
+id=B047 from=D004 adds=the pattern 00101111
+id=B048 from=D004 adds=the pattern 00110000
+id=B049 from=D004 adds=the pattern 00110001
+id=B050 from=D004 adds=the pattern 00110010
+id=B051 from=D004 adds=the pattern 00110011
+id=B052 from=D004 adds=the pattern 00110100
+id=B053 from=D004 adds=the pattern 00110101
+id=B054 from=D004 adds=the pattern 00110110
+id=B055 from=D004 adds=the pattern 00110111
+id=B056 from=D004 adds=the pattern 00111000
+id=B057 from=D004 adds=the pattern 00111001
+id=B058 from=D004 adds=the pattern 00111010
+id=B059 from=D004 adds=the pattern 00111011
+id=B060 from=D004 adds=the pattern 00111100
+id=B061 from=D004 adds=the pattern 00111101
+id=B062 from=D004 adds=the pattern 00111110
+id=B063 from=D004 adds=the pattern 00111111
+id=B064 from=D004 adds=the pattern 01000000
+id=B065 from=D004 adds=the pattern 01000001
+id=B066 from=D004 adds=the pattern 01000010
+id=B067 from=D004 adds=the pattern 01000011
+id=B068 from=D004 adds=the pattern 01000100
+id=B069 from=D004 adds=the pattern 01000101
+id=B070 from=D004 adds=the pattern 01000110
+id=B071 from=D004 adds=the pattern 01000111
+id=B072 from=D004 adds=the pattern 01001000
+id=B073 from=D004 adds=the pattern 01001001
+id=B074 from=D004 adds=the pattern 01001010
+id=B075 from=D004 adds=the pattern 01001011
+id=B076 from=D004 adds=the pattern 01001100
+id=B077 from=D004 adds=the pattern 01001101
+id=B078 from=D004 adds=the pattern 01001110
+id=B079 from=D004 adds=the pattern 01001111
+id=B080 from=D004 adds=the pattern 01010000
+id=B081 from=D004 adds=the pattern 01010001
+id=B082 from=D004 adds=the pattern 01010010
+id=B083 from=D004 adds=the pattern 01010011
+id=B084 from=D004 adds=the pattern 01010100
+id=B085 from=D004 adds=the pattern 01010101
+id=B086 from=D004 adds=the pattern 01010110
+id=B087 from=D004 adds=the pattern 01010111
+id=B088 from=D004 adds=the pattern 01011000
+id=B089 from=D004 adds=the pattern 01011001
+id=B090 from=D004 adds=the pattern 01011010
+id=B091 from=D004 adds=the pattern 01011011
+id=B092 from=D004 adds=the pattern 01011100
+id=B093 from=D004 adds=the pattern 01011101
+id=B094 from=D004 adds=the pattern 01011110
+id=B095 from=D004 adds=the pattern 01011111
+id=B096 from=D004 adds=the pattern 01100000
+id=B097 from=D004 adds=the pattern 01100001
+id=B098 from=D004 adds=the pattern 01100010
+id=B099 from=D004 adds=the pattern 01100011
+id=B100 from=D004 adds=the pattern 01100100
+id=B101 from=D004 adds=the pattern 01100101
+id=B102 from=D004 adds=the pattern 01100110
+id=B103 from=D004 adds=the pattern 01100111
+id=B104 from=D004 adds=the pattern 01101000
+id=B105 from=D004 adds=the pattern 01101001
+id=B106 from=D004 adds=the pattern 01101010
+id=B107 from=D004 adds=the pattern 01101011
+id=B108 from=D004 adds=the pattern 01101100
+id=B109 from=D004 adds=the pattern 01101101
+id=B110 from=D004 adds=the pattern 01101110
+id=B111 from=D004 adds=the pattern 01101111
+id=B112 from=D004 adds=the pattern 01110000
+id=B113 from=D004 adds=the pattern 01110001
+id=B114 from=D004 adds=the pattern 01110010
+id=B115 from=D004 adds=the pattern 01110011
+id=B116 from=D004 adds=the pattern 01110100
+id=B117 from=D004 adds=the pattern 01110101
+id=B118 from=D004 adds=the pattern 01110110
+id=B119 from=D004 adds=the pattern 01110111
+id=B120 from=D004 adds=the pattern 01111000
+id=B121 from=D004 adds=the pattern 01111001
+id=B122 from=D004 adds=the pattern 01111010
+id=B123 from=D004 adds=the pattern 01111011
+id=B124 from=D004 adds=the pattern 01111100
+id=B125 from=D004 adds=the pattern 01111101
+id=B126 from=D004 adds=the pattern 01111110
+id=B127 from=D004 adds=the pattern 01111111
+id=B128 from=D004 adds=the pattern 10000000
+id=C033 from=B033 adds=the character !
+id=C034 from=B034 adds=the character "
+id=C035 from=B035 adds=the character #
+id=C036 from=B036 adds=the character $
+id=C037 from=B037 adds=the character %
+id=C038 from=B038 adds=the character &
+id=C039 from=B039 adds=the character '
+id=C040 from=B040 adds=the character (
+id=C041 from=B041 adds=the character )
+id=C042 from=B042 adds=the character *
+id=C043 from=B043 adds=the character +
+id=C044 from=B044 adds=the character ,
+id=C045 from=B045 adds=the character -
+id=C046 from=B046 adds=the character .
+id=C047 from=B047 adds=the character /
+id=C048 from=B048 adds=the character 0
+id=C049 from=B049 adds=the character 1
+id=C050 from=B050 adds=the character 2
+id=C051 from=B051 adds=the character 3
+id=C052 from=B052 adds=the character 4
+id=C053 from=B053 adds=the character 5
+id=C054 from=B054 adds=the character 6
+id=C055 from=B055 adds=the character 7
+id=C056 from=B056 adds=the character 8
+id=C057 from=B057 adds=the character 9
+id=C058 from=B058 adds=the character :
+id=C059 from=B059 adds=the character ;
+id=C060 from=B060 adds=the character <
+id=C061 from=B061 adds=the character =
+id=C062 from=B062 adds=the character >
+id=C063 from=B063 adds=the character ?
+id=C064 from=B064 adds=the character @
+id=C065 from=B065 adds=the character A
+id=C066 from=B066 adds=the character B
+id=C067 from=B067 adds=the character C
+id=C068 from=B068 adds=the character D
+id=C069 from=B069 adds=the character E
+id=C070 from=B070 adds=the character F
+id=C071 from=B071 adds=the character G
+id=C072 from=B072 adds=the character H
+id=C073 from=B073 adds=the character I
+id=C074 from=B074 adds=the character J
+id=C075 from=B075 adds=the character K
+id=C076 from=B076 adds=the character L
+id=C077 from=B077 adds=the character M
+id=C078 from=B078 adds=the character N
+id=C079 from=B079 adds=the character O
+id=C080 from=B080 adds=the character P
+id=C081 from=B081 adds=the character Q
+id=C082 from=B082 adds=the character R
+id=C083 from=B083 adds=the character S
+id=C084 from=B084 adds=the character T
+id=C085 from=B085 adds=the character U
+id=C086 from=B086 adds=the character V
+id=C087 from=B087 adds=the character W
+id=C088 from=B088 adds=the character X
+id=C089 from=B089 adds=the character Y
+id=C090 from=B090 adds=the character Z
+id=C091 from=B091 adds=the character [
+id=C092 from=B092 adds=the character \
+id=C093 from=B093 adds=the character ]
+id=C094 from=B094 adds=the character ^
+id=C095 from=B095 adds=the character _
+id=C096 from=B096 adds=the character `
+id=C097 from=B097 adds=the character a
+id=C098 from=B098 adds=the character b
+id=C099 from=B099 adds=the character c
+id=C100 from=B100 adds=the character d
+id=C101 from=B101 adds=the character e
+id=C102 from=B102 adds=the character f
+id=C103 from=B103 adds=the character g
+id=C104 from=B104 adds=the character h
+id=C105 from=B105 adds=the character i
+id=C106 from=B106 adds=the character j
+id=C107 from=B107 adds=the character k
+id=C108 from=B108 adds=the character l
+id=C109 from=B109 adds=the character m
+id=C110 from=B110 adds=the character n
+id=C111 from=B111 adds=the character o
+id=C112 from=B112 adds=the character p
+id=C113 from=B113 adds=the character q
+id=C114 from=B114 adds=the character r
+id=C115 from=B115 adds=the character s
+id=C116 from=B116 adds=the character t
+id=C117 from=B117 adds=the character u
+id=C118 from=B118 adds=the character v
+id=C119 from=B119 adds=the character w
+id=C120 from=B120 adds=the character x
+id=C121 from=B121 adds=the character y
+id=C122 from=B122 adds=the character z
+id=C123 from=B123 adds=the character {
+id=C124 from=B124 adds=the character |
+id=C125 from=B125 adds=the character }
+id=C126 from=B126 adds=the character ~
+id=C127 from=B127 adds=reserved: delete - refused with a name
+id=C128 from=B128 adds=reserved: outside 7-bit - never a character
+DEFINED 196
+REFERENCES 195
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ cp kct/school/STEP_003_CHARACTERS.cml.xml bench003/characters.xml
+exit 0
+$ sed 's@<name>B</name>\(.*\)<adds>the character B</adds>@<name>A</name>\1<adds>the character A</adds>@' kct/school/STEP_003_CHARACTERS.cml.xml > bench003/duplicate.xml
+exit 0
+$ sed '1s@</adds>@</adds><adds>second addition</adds>@' kct/school/STEP_003_CHARACTERS.cml.xml > bench003/two.xml
+exit 0
+$ bench003/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml bench003/characters.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml bench003/reverse.txt
+exit 1
+$ bench003/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml bench003/duplicate.xml bench003/duplicate.txt
+exit 1
+$ bench003/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml bench003/two.xml bench003/two.txt
+exit 1
+$ tail -n 7 bench003/reverse.txt
+DEFINED 196
+REFERENCES 195
+ROOTS 1
+OUT_OF_ORDER 96
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ tail -n 7 bench003/duplicate.txt
+DEFINED 196
+REFERENCES 195
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 1
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ tail -n 7 bench003/two.txt
+DEFINED 196
+REFERENCES 195
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 1
+MALFORMED 0
+exit 0
+$ sha256sum bench003/order.elf bench003/a.txt bench003/b.txt kct/school/STEP_003_CHARACTERS.cml.xml
+9d15f904c88af0a131ce9322efcb58cf183b198f40b4ee0a450040b8deeb4c15  bench003/order.elf
+5b3457bf07ace85a68dbd94845c43af83c87f3082af65eeb6d68a8bc5da0b5e7  bench003/a.txt
+5b3457bf07ace85a68dbd94845c43af83c87f3082af65eeb6d68a8bc5da0b5e7  bench003/b.txt
+c393a678a15fcb39ba020d9a562d6d593771263faa585dbc0f34f7ecc15e1856  kct/school/STEP_003_CHARACTERS.cml.xml
+exit 0
