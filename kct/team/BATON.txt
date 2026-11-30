@@ -1,0 +1,41 @@
+BATON - read this page first, in every new window, and nothing else until it says so. (Claude keeps it; the Architect
+rules order and content; Astra builds one step; Kimi checks the prints.) Rules behind it, already standing - do not
+restate: RULINGS_LIST.txt; kct/team/SCHOOL_SCHEMA_PROPOSAL_1.txt with AMENDMENT 1 (every record adds ONE new thing).
+
+CURRENT STEP: 001 - THE FIRST DAYS (wire, on/off, the edge, the 8-bit pattern). Last step's prints: none (first step).
+
+THE ACCEPTANCE FOR STEP 001
+A. File kct/school/STEP_001_FIRST_DAYS.cml.xml - exactly four records, in this order, nothing else:
+     <entity id="D001"><name>wire</name><adds>substance: something, where before there was nothing</adds></entity>
+     <entity id="D002"><name>on off</name><from>D001</from><adds>two states of the wire: on and off</adds></entity>
+     <entity id="D003"><name>edge</name><from>D002</from><adds>a change between the two states: a rise or a fall</adds></entity>
+     <entity id="D004"><name>byte</name><from>D003</from><adds>eight states in a fixed order: a pattern</adds></entity>
+   (Tag names id, name, from, adds are the proposal's; the Architect may rename them - a mechanical change later.
+    The wording inside <adds> is his to correct. D001 is the only record with no <from>: the root.)
+B. Program kct/school/kct_order_check.c - C99 through our compiler, run as
+     kct_order_check <file.cml.xml> <report.txt>
+   It reads the file top to bottom (only <entity>, <name>, <from>, <adds>; anything else in a record is refused and
+   counted as MALFORMED) and writes the report itself, one line per record (id, from, adds) then the counts:
+     DEFINED      records read
+     REFERENCES   <from> pointers
+     ROOTS        records with no <from>              must be 1
+     OUT_OF_ORDER a <from> naming an id not defined above it   must be 0
+     DUPLICATES   an id defined twice, or two records with the same <adds> text   must be 0
+     ADDS_NOT_ONE a record with zero <adds> or more than one, or an empty one        must be 0
+     MALFORMED    a record the reader cannot take                                     must be 0
+   Exit 0 only when every "must" holds; exit 1 otherwise; exit 2 for a file or argument it cannot read. It writes the
+   report with exclusive create (never over a file), as kct/team/vision/kct_eden_vision.c does.
+C. File kct/school/STEP_001_PRINTS.txt - FIRST your predictions (before any run), THEN every command with its exit code:
+   two builds the same bytes; the checker on STEP_001: DEFINED 4, REFERENCES 3, ROOTS 1, all others 0, exit 0; two runs
+   the same report; and three NEGATIVE CONTROLS on scratch copies (never committed), each predicted and each exit 1:
+   a <from> pointing to D004 from D002 (OUT_OF_ORDER 1); a record with two <adds> (ADDS_NOT_ONE 1); D003 defined twice
+   (DUPLICATES 1).
+
+HOW (breaking one fails the step): our frozen chain only - kct/lane_fixed/kct_cc_lane, layer5_m0/m0,
+layer3_hex2_gen2/hex2_gen2; long fn style, no static, no unsigned, no casts, no declaration-with-value; no heap, no
+float, 7-bit; never cc/gcc/g++/clang/Python/PowerShell/Node; model the file reading on kct/team/vision/kct_eden_vision.c.
+Deliver ONE pull request to main titled "STEP 001: the first days", new files only, all in kct/school/. Commit no
+built program. Report the prints; do not summarize them.
+
+AFTER STEP 001: Claude checks the prints against this acceptance, Kimi reviews, the Architect approves; then this
+baton names step 002 (the bit patterns of the characters: one record per pattern, each from D004).
