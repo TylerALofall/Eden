@@ -10,7 +10,15 @@ DONE: STEP 002 the bit patterns (PR #4, b904116; log 947) - B033..B128, each fro
 
 DONE: STEP 003 the characters (PR #5, 9bb2e2b; log 948) - C033..C128, each from its own pattern; all 96 recomputed
       independently, equal byte for byte.
-CURRENT STEP: 004 - THE VOICE, PRENATAL. The Architect: "Voice comes at 1/2 prenatal then vision then glyphs" - "she
+DONE: STEP 004 the voice (PR #6, 88798c8; log 949) - S001-S004 and S101-S137, one record per distinct sound; every
+      record byte-identical to the Architect's Sound_art file of the same name (73 files, 37 sounds, 0 mismatches).
+CURRENT STEP: 004b - THE OTHER TAKES: the colors (sound artifacts ALL69 16k 2.tar) and counting to a billion (founder
+      voice atoms 60.zip) - the same record form as S101-S137, ids from S138 on, each from S004, title = the file name
+      as written, adds only "the recording " + SHA-256, files kct/school/voice/S138.wav ...; colors first, each archive
+      in its own folder order; a sound already in the chain is not added again (DUPLICATES must stay 0). New file
+      kct/school/STEP_004B_TAKES.cml.xml (step 004's file stays as merged) and STEP_004B_PRINTS.txt; the chain
+      001, 002, 003, 004, 004b through kct_order_check_2.c. Claude checks every take against its source file by name.
+PREVIOUS STEP (reference): 004 - THE VOICE, PRENATAL. The Architect: "Voice comes at 1/2 prenatal then vision then glyphs" - "she
       hears voices before she opens her eyes" - "she will hear voice with no context first and flash of lights she
       later matches them ... context is not the first time she counts she hears counting first". So: sound only, NO
       meaning, NO pointer to any character, number or lesson. Lessons attach meaning later by pointing BACK at these.
