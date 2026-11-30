@@ -12,7 +12,15 @@ DONE: STEP 003 the characters (PR #5, 9bb2e2b; log 948) - C033..C128, each from 
       independently, equal byte for byte.
 DONE: STEP 004 the voice (PR #6, 88798c8; log 949) - S001-S004 and S101-S137, one record per distinct sound; every
       record byte-identical to the Architect's Sound_art file of the same name (73 files, 37 sounds, 0 mismatches).
-CURRENT STEP: 004b - THE OTHER TAKES: the colors (sound artifacts ALL69 16k 2.tar) and counting to a billion (founder
+CHANGE OF PLAN (the Architect, after log 949): "build the structure keep the wave included you know the names because
+      they all match different file format same name ... build everything first wave go last" - "don't take
+      everything you find just tell me what you need". STRUCTURE FIRST, BY NAME, FOR EVERY SENSE AND ITEM; voice files
+      are attached LAST, matched by name; a name with no recording is recorded by the Architect. Step 004b below is
+      WITHDRAWN - take nothing from the sibling archives. NEXT STEP: 005, vision prenatal, solid colors - WAITING on
+      the Architect's list of color names and their order. Known names (eden_out/Visual_art): the characters, case
+      pairs (Aa ...), the alphabet growing one letter at a time (A, AB, ABC ... and Aa, AaBb ...), punctuation by code
+      (ascii_033 ...), number words zero-ten - all glyphs, no colors, no shapes.
+WITHDRAWN: 004b - THE OTHER TAKES: the colors (sound artifacts ALL69 16k 2.tar) and counting to a billion (founder
       voice atoms 60.zip) - the same record form as S101-S137, ids from S138 on, each from S004, title = the file name
       as written, adds only "the recording " + SHA-256, files kct/school/voice/S138.wav ...; colors first, each archive
       in its own folder order; a sound already in the chain is not added again (DUPLICATES must stay 0). New file
