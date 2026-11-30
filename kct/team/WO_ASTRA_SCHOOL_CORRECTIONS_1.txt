@@ -1,0 +1,39 @@
+WORK ORDER FOR ASTRA - THE SCHOOL CORRECTIONS 1 (Claude for the Architect, 2026-11-30). You work WITH THE ARCHITECT on
+this; he writes the tables and holds the lesson order. Claude (Opus) reviews tonight. Read this whole page first.
+
+READ FIRST, IN EDEN (main): RULINGS_LIST.txt (his rulings word for word - read it BEFORE you write any rule; a rule
+already there is pointed to, never written again), kct/team/HANDOFF_TO_OPUS_2026_11_29.txt (the score and the frame),
+kct/team/PLAYER_QUICK_CARD_1.txt (the script contract).
+
+THE RULINGS THAT GOVERN THIS ORDER (already in the list - do not restate them, obey them)
+- No school or training content is built without the Architect (log 859 Shakti Order 1; log 873; log 945).
+- W3C - HTML, SVG, PNG - takes no part in any calculation (AM-14, log 849). The school board as a web page was out of
+  bounds; pixels are drawn by our own C through our compiler (KCT).
+- THE LESSONS ARE THE ORDER: lesson 1 counting establishes the digits; lesson 2 ABCs establishes the letters; each later
+  lesson may use only what earlier lessons established. A word before its letters forces copies - new tokens, a heap.
+  The smallest final count of atoms and tokens is the proof the order was right.
+
+WHAT TO BUILD WITH HIM
+1. THE TABLES (his CML/XML; you help him write and check them, you do not invent their content): lesson 1 then lesson 2,
+   each item defined once with a stable ID; every later use is a reference to an ID defined above it.
+2. THE ORDER CHECKER - one C99 program built by our compiler, kct/team/school/kct_order_check.c, run as
+     kct_order_check <table.cml.xml> <report.txt>
+   It walks the file top to bottom and writes the report itself: every ID defined (where), every reference (where it
+   points), and four counts - DEFINED, REFERENCES, OUT_OF_ORDER (a reference to an ID defined later or nowhere), and
+   DUPLICATES (an ID defined twice, or the same content defined under two IDs). Exit 0 only when OUT_OF_ORDER and
+   DUPLICATES are both 0. Fix the tag and attribute names WITH HIM from his first table before writing code.
+3. BILLBOARD-QUALITY GLYPHS (after he approves the style - one print style, or print plus handwriting): each character
+   stored as whole-number strokes in a 1000-unit box inside its record; our C draws them at any size (the world is 100
+   pixels a unit). The 5x7 and 8x8 grids are retired as the school's letters (he rejected both).
+
+NOT YOURS (Claude does these on the referee tonight): object pay (a 3d_item earns 5 silver once its script built and
+its picture is new - AM-6, AM-12) and enforcing the menu schema to the letter.
+
+HOW (house rules - breaking one fails the order)
+- C99 through the frozen chain only: kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2; two builds the
+  same bytes. Never cc, gcc, g++, clang, Python, PowerShell or Node. No heap, no float, every byte 7-bit. The compiler is
+  the judge: when it refuses, change the code.
+- Write predictions BEFORE each run (the checker's four counts on his table) and report every command with its exit
+  code. "Should work" is not a result.
+- Deliver on a branch as ONE pull request to main titled "WO_ASTRA_SCHOOL_CORRECTIONS_1"; new files only; never touch
+  state/, players/, the log, MANIFEST.sha256 or RULINGS_LIST.txt. Claude reviews and keeps the books after the merge.
