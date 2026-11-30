@@ -1,0 +1,4 @@
+<entity id="L001"><name>light</name><from>D002</from><adds>light: the wire's on and off seen as light and dark</adds></entity>
+<entity id="L002"><name>brightness</name><from>L001</from><adds>brightness: a level from 0 to 255</adds></entity>
+<entity id="L003"><name>color</name><from>L002</from><adds>color: three brightnesses together - red, green, blue</adds></entity>
+<entity id="L004"><name>flash</name><from>L003</from><adds>a flash: one solid color held for one sight slot, 32 slots a beat</adds></entity>
