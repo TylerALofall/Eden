@@ -42,7 +42,13 @@ C. File kct/school/STEP_004_PRINTS.txt - predictions FIRST, then every command w
    C065 instead of S004 placed before step 003 (OUT_OF_ORDER 1); one recording twice (DUPLICATES 1); S004 removed
    (OUT_OF_ORDER = the number of recordings). Say how the records were produced.
    Same HOW as every step; ONE pull request "STEP 004: the voice", new files only, in kct/school/.
-NEXT (his order): step 005 vision prenatal (flashes of light, no context), then the glyphs.
+   THE ARCHITECT ON THE TITLES AND THE TAKES: "All the file names are what's stated" - a recording's title is its
+   file name as written. After S137 come the takes in the two sibling archives (colors: sound artifacts ALL69 16k 2.tar;
+   counting to a billion: founder voice atoms 60.zip), PROPOSED: every distinct fingerprint, in each archive's own
+   folder order, colors first; a fingerprint already in the chain is not added again. His to correct.
+NEXT (his order): step 005 VISION PRENATAL - "colors at first are just flashes of solid colors no shapes or form until
+awake": one record per solid color (light only, no shape, no name of a thing), growing from the first days; then the
+glyphs.
 
 PREVIOUS STEP (kept for reference): 003 - THE CHARACTERS (one record per pattern, each grows from ITS OWN B record).
 
