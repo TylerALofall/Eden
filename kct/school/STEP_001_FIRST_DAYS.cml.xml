@@ -1,0 +1,4 @@
+<entity id="D001"><name>wire</name><adds>substance: something, where before there was nothing</adds></entity>
+<entity id="D002"><name>on off</name><from>D001</from><adds>two states of the wire: on and off</adds></entity>
+<entity id="D003"><name>edge</name><from>D002</from><adds>a change between the two states: a rise or a fall</adds></entity>
+<entity id="D004"><name>byte</name><from>D003</from><adds>eight states in a fixed order: a pattern</adds></entity>

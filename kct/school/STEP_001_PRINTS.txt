@@ -1,0 +1,196 @@
+PREDICTIONS BEFORE RUNNING
+Build A and B: lane 0, m0 0, hex2 0. cmp 0.
+Counts in order: DEFINED REFERENCES ROOTS OUT_OF_ORDER DUPLICATES ADDS_NOT_ONE MALFORMED.
+Good on A and on B: 4 3 1 0 0 0 0, exit 0. cmp reports 0.
+Forward, D002 from D004: 4 3 1 1 0 0 0, exit 1.
+Two adds in D002: 4 3 1 0 0 1 0, exit 1.
+Repeat the complete D003: 5 4 1 0 1 0 0, exit 1.
+Unknown field in D002: 4 3 1 0 0 0 1, exit 1.
+Existing output, missing input, wrong argument count: exit 2.
+Same adds with a fresh ID: 5 4 1 0 1 0 0, exit 1.
+Empty adds: 4 3 1 0 0 1 0, exit 1.
+
+ACCEPTANCE BENCH TRANSCRIPT
+Working directory: scratch Eden root. bench/kct_cc_lane, bench/m0 and
+bench/hex2_gen2 are copies of the three frozen trunk binaries, in order.
+$ mkdir -p step001
+exit 0
+$ bench/kct_cc_lane < kct/school/kct_order_check.c > step001/a.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+m2: error 20 at byte 1181
+exit 20
+Source revision after error 20: literal buffer extent, while loops.
+$ bench/kct_cc_lane < kct/school/kct_order_check.c > step001/a.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+m2: error 22 at byte 1179
+exit 22
+Source revision after error 22: reserve 1048576 bytes total including the sentinel.
+$ bench/kct_cc_lane < kct/school/kct_order_check.c > step001/a.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
+$ bench/m0 < step001/a.m1 > step001/a.hex2
+exit 0
+$ bench/hex2_gen2 < step001/a.hex2 > step001/a.elf
+exit 0
+$ bench/kct_cc_lane < kct/school/kct_order_check.c > step001/b.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
+$ bench/m0 < step001/b.m1 > step001/b.hex2
+exit 0
+$ bench/hex2_gen2 < step001/b.hex2 > step001/b.elf
+exit 0
+$ cmp step001/a.elf step001/b.elf
+exit 0
+$ chmod +x step001/a.elf step001/b.elf
+exit 0
+$ step001/a.elf kct/school/STEP_001_FIRST_DAYS.cml.xml step001/good_a.txt
+exit 0
+$ step001/b.elf kct/school/STEP_001_FIRST_DAYS.cml.xml step001/good_b.txt
+exit 0
+$ cmp step001/good_a.txt step001/good_b.txt
+exit 0
+$ cat step001/good_a.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D001 adds=two states of the wire: on and off
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+DEFINED 4
+REFERENCES 3
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ sed '2s/<from>D001/<from>D004/' kct/school/STEP_001_FIRST_DAYS.cml.xml > step001/forward.xml
+exit 0
+$ sed '2s@</entity>@<adds>second addition</adds></entity>@' kct/school/STEP_001_FIRST_DAYS.cml.xml > step001/two.xml
+exit 0
+$ sed '3p' kct/school/STEP_001_FIRST_DAYS.cml.xml > step001/duplicate.xml
+exit 0
+$ sed '2s@</entity>@<other>x</other></entity>@' kct/school/STEP_001_FIRST_DAYS.cml.xml > step001/unknown.xml
+exit 0
+$ sed '3{p;s/D003/D005/;}' kct/school/STEP_001_FIRST_DAYS.cml.xml > step001/same.xml
+exit 0
+$ sed '2s@<adds>.*</adds>@<adds></adds>@' kct/school/STEP_001_FIRST_DAYS.cml.xml > step001/empty.xml
+exit 0
+$ step001/a.elf step001/forward.xml step001/forward.txt
+exit 1
+$ cat step001/forward.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D004 adds=two states of the wire: on and off
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+DEFINED 4
+REFERENCES 3
+ROOTS 1
+OUT_OF_ORDER 1
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ step001/a.elf step001/two.xml step001/two.txt
+exit 1
+$ cat step001/two.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D001 adds=two states of the wire: on and off
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+DEFINED 4
+REFERENCES 3
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 1
+MALFORMED 0
+exit 0
+$ step001/a.elf step001/duplicate.xml step001/duplicate.txt
+exit 1
+$ cat step001/duplicate.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D001 adds=two states of the wire: on and off
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+DEFINED 5
+REFERENCES 4
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 1
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ step001/a.elf step001/unknown.xml step001/unknown.txt
+exit 1
+$ cat step001/unknown.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D001 adds=two states of the wire: on and off
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+DEFINED 4
+REFERENCES 3
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 1
+exit 0
+$ step001/a.elf step001/same.xml step001/same.txt
+exit 1
+$ cat step001/same.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D001 adds=two states of the wire: on and off
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D005 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+DEFINED 5
+REFERENCES 4
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 1
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ step001/a.elf step001/empty.xml step001/empty.txt
+exit 1
+$ cat step001/empty.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D001 adds=
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+DEFINED 4
+REFERENCES 3
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 1
+MALFORMED 0
+exit 0
+$ step001/a.elf kct/school/STEP_001_FIRST_DAYS.cml.xml step001/good_a.txt
+exit 2
+$ step001/a.elf step001/no-such-input step001/never-created.txt
+exit 2
+$ step001/a.elf
+exit 2
+$ cmp step001/good_a.txt step001/good_b.txt
+exit 0
+$ sha256sum step001/a.elf step001/b.elf step001/good_a.txt step001/good_b.txt
+e4e91468b0124c48a10495b6d11d8376992896aade60ae390fd7c87914389f1e  step001/a.elf
+e4e91468b0124c48a10495b6d11d8376992896aade60ae390fd7c87914389f1e  step001/b.elf
+72a1c60dc01d6446b7d3e36f4f990e2265eb204457df3ae6727ef5a0ce693017  step001/good_a.txt
+72a1c60dc01d6446b7d3e36f4f990e2265eb204457df3ae6727ef5a0ce693017  step001/good_b.txt
+exit 0
+$ git hash-object bench/kct_cc_lane bench/m0 bench/hex2_gen2
+47397e719501e303e84f4d53f9f16c036219f51c
+66b6791843ddc8edbfc8740691ee5ee8408442a6
+17fba1d9016d99c212b9769d40110126b4b6ba83
+exit 0
+All three object IDs match the frozen chain at Eden 464654e.
