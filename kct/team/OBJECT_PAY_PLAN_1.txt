@@ -1,0 +1,32 @@
+OBJECT PAY PLAN 1 - CShell 16 (Claude, 2026-11-30; the Architect: "Go"). Handoff item F1. PROPOSED for Captain Astra.
+Rule already ruled: AM-6 (an object moving by its own script = 5 silver), AM-11 (it mints even on another's script; the
+builder pays the right to use), AM-12 (only with its own drawn pixels).
+
+THE COUNTER NEEDS NO CHANGE. kct/lib/kct_autocount_core.c already takes
+  SUBMIT <model> <entity> O <has_pixels> <claimed_det> <lane> <m0> <hex2> <src_sha> <elf_fnv> <r1..r5> <probe_sig>
+         <calls_csv> [MENU_OK|MENU_NO]
+and mints AC_MINT_OBJECT (500 copper) when kind O and has_pixels 1 (lines ~446-470); copy checks run first on the
+entity name, src_sha and probe_sig. The referee (kct_cshell_15.c) simply never writes kind O.
+
+CSHELL 16 = CShell 15 + object lines, in two places:
+1. THE TURN (it holds the bundle): for every 3d_item record KEPT THIS TURN (MENU_<player>.cml.xml), fingerprint its
+   <image> file from the bundle and write one hand-off line to CURRENT_OBJECTS.txt (written before the turn's chain
+   line, like the other hand-offs): <player> <ID>_<name> <script name> <image sha256 or ->.
+2. THE COIN: for each CURRENT_OBJECTS line whose script is on REGISTER.txt (built and ran steady in this game), write
+     SUBMIT <Player> <ID>_<name> O <1 if the image sha is present, else 0> 0 <the script's lane m0 hex2> <image sha>
+            <the script's elf fnv> <the script's r1..r5> <image sha> <calls: the script's owner if not the player> MENU_OK
+   src_sha and probe_sig are the image fingerprint, so a picture reused under another item is a COPY (no pay); the
+   entity name ID_name is unique by the menu's own rule. A script not on the register: no line (no pay, no fine).
+BACK PAY (objects kept before CShell 16): at the first CShell 16 coin, for every kept 3d_item with no object SUBMIT yet,
+   find its image in the kept turn zips (TURN<n>_ZIP.zip, newest first, the owner's own bundle only), fingerprint it,
+   and submit as above. Written once; the next coin finds them already registered.
+
+PREDICTIONS TO WRITE FIRST (scratch, before any code): on main's state, every standing 3d_item listed with its
+player, script, script status and image fingerprint, and the exact coin each will mint - e.g. Opus O002 caliper_lamp
+runs lamp_glow (registered, built) with its own image: +500; Kimi K001-K007 run fn_bob4/fn_bob6/fn_sway12 (failed in
+turn 1; resubmitted?) - pay only if those scripts are now registered. Then: the sample turn == EXPECTED_TURN_CHAIN_3
+(no 3d_items there); an old game replayed under CShell 16 differs ONLY from the first coin that writes object lines
+(expected: a game is replayed with the trunk it was played on); two benches the same bytes; a reused picture = COPY;
+an object whose script failed = nothing.
+INSTALL as every CShell: source by the CShell's copy, program built in the trunk == the tested build, log, reseal,
+the proof workflow green, then watch the first live tick.
