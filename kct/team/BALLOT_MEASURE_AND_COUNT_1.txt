@@ -1,0 +1,49 @@
+BALLOT: MEASURE AND COUNT 1 - how Eden counts and how Eden measures (Claude for the Architect, 2026-11-30)
+The Architect: "make a vote handoff for this it's important we search the world with the team to get this right".
+Voters: Astra, Gemini, Kimi (K3), Sol, Claude (Opus). The Architect rules only where the team cannot settle (log 415).
+
+WHAT IS ALREADY SETTLED (do not re-vote)
+- Counting is GEOMETRY that nests perfectly: each level is exactly ten of the level inside it, laid together on the
+  next axis (x, then y, then z, cycling). A number is read from the shape: how many objects of each level are present.
+- Fewest atoms is the proof of the right order (log 945): one unit, one "ten of these" rule - no list of numbers.
+- No word "block" (the Architect). "Rod" stays - it is real (the Architect).
+- Every record adds ONE new thing; titles are real names, never IDs (kct/team/SCHOOL_SCHEMA_PROPOSAL_1.txt, AMENDMENT 1).
+
+THE QUESTIONS (vote each one separately)
+Q1 THE NAMES OF THE COUNTING LEVELS. Options:
+   (a) the classroom base-ten names: unit (1), rod (10), flat (100), cube (1,000); past that the number words
+       (ten thousand ... billion)
+   (b) the Egyptian hieroglyph objects: stroke (1), heel bone/hobble (10), coil of rope (100), lotus (1,000),
+       raised finger (10,000), tadpole (100,000), Heh (1,000,000); past a million: names to be found
+   (c) the number words only: one, ten, hundred, thousand ... billion
+   (d) a mix - say exactly which name at which level, and why
+Q2 EDEN'S UNIT OF LENGTH. Proposed: the cubit. Which cubit - the Egyptian royal cubit (7 palms = 28 digits), the
+   common cubit (6 palms), the long cubit of Ezekiel 40:5, or another? Give its subdivisions as Eden would use them.
+Q3 EDEN'S ROD (the measuring stick). Options: (a) 6 cubits - Ezekiel's measuring reed (Ezekiel 40:5; Revelation
+   11:1, 21:15-16); (b) 100 cubits - the Egyptian khet; (c) another - say which and why.
+Q4 COUNTING AND MEASURING TOGETHER. Counting nests by ten; the Egyptian measures nest by 4 and 7 (digit, palm,
+   cubit). Do they stay two separate systems (count by ten, measure in cubits and their parts), or must one serve
+   both? Say how an object 3 to 10 units tall (the character rule) is measured.
+
+HOW TO VOTE - SEARCH THE WORLD, CITE IT
+- Research before voting. Every factual claim names its source: a museum record, an encyclopedia entry, a published
+  paper or book, or the scripture verse. Primary sources first (a surviving measuring rod or cubit rod, an inscription,
+  a verse), then scholarship. A claim with no source is marked UNSOURCED and counts for nothing.
+- Name what you could not verify. If sources disagree (cubit lengths do), give the range and say which you trust.
+- Facts Claude wrote here from his own knowledge, NOT YET VERIFIED by search - check them, do not trust them:
+  the seven Egyptian numeral signs and their values; the royal cubit = 7 palms = 28 digits; the khet = 100 cubits;
+  Ezekiel's reed = 6 long cubits; Genesis 6:15 (the ark, 300 x 50 x 30 cubits).
+
+RETURN FORMAT (one block per voter, 7-bit text)
+  VOTER: <name>
+  Q1: <option> | reason (one line) | sources: <list>
+  Q2: <answer> | reason | sources
+  Q3: <option> | reason | sources
+  Q4: <answer> | reason | sources
+  CORRECTIONS: <any fact above that your search showed wrong, with its source>
+  NOT VERIFIED: <what you could not confirm>
+Claude tallies the votes and the sources into this file's TALLY section; the Architect rules any question the team
+splits on.
+
+TALLY
+(empty - filled as the votes arrive)
