@@ -30,6 +30,10 @@ add the scores back in ... random crap isn't helping a foundation it's building 
    F3 THE GLYPHS: the Architect rejected both 5x7 and 8x8 (both Opus's, July) - not billboard quality. Proposed: each
       character card holds integer strokes in a 1000-unit box; our C rasterizes at any size (100 pixels a world unit);
       no SVG/W3C. ASKED, NOT ANSWERED: one print style, or print + a handwriting set.
+   CORRECTION (the Architect, after log 945): THE LESSONS ARE THE ORDER - lesson 1 counting establishes the digits,
+      lesson 2 ABCs establishes the letters; characters are not a layer built before the lessons. No model builds
+      training without him (already log 859 Order 1 and 873; W3C already AM-14 log 849 - log 945 duplicated both
+      because Claude did not read RULINGS_LIST.txt first: READ THE LIST BEFORE WRITING ANY RULE). He writes the tables.
    F4 THE SCHOOL by WO_EDEN_SCHOOL_2, sections 1-6 in order, each with its printed checks. Four defects to fix in the
       order first: place-value rule written wrong (62 reads 8); naming law (letter+3 digits) contradicts its own
       examples and 40,000 problem cards; "elapsed seconds" must be beats, not clock time; objects "earn more" but F1 first.
