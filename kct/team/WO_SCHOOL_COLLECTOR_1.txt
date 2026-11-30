@@ -1,0 +1,95 @@
+WORK ORDER - THE SCHOOL COLLECTOR - WO_SCHOOL_COLLECTOR_1 (Claude, 2026-11-30; the Architect: "Build a work order
+... a team build real fast"). For Astra, Gemini, Kimi and Claude. Sol stays on the bench. Read this file whole; it is
+written for a reader with no earlier messages.
+
+0. WHAT AND WHY
+The Architect's school teaches in five lessons, in this order: 1 counting, 2 abc, 3 colors, 4 shapes, 5 math. Until
+now the order was typed by hand (numbers and "from" links) and broke as soon as anything arrived out of order. His
+ruling (log 953): the order is built by WHAT AN ITEM IS. Two files settle it (both DRAFT 1, his to fill):
+  kct/school/CLASS_LIST_1.txt  THE HOME - lessons, their layers, each layer's members in order. Closed: nothing that is
+                               not on it gets in.
+  kct/school/ITEM_SHAPE_1.xml  THE ONE ITEM SHAPE - exactly six tags in this order, each once: class, name, sound,
+                               sight, context, description. "I don't want more than one shape."
+An item's place is its ADDRESS lesson.layer.member (members counted from 1): red = 3.1.1, "3" = 1.1.4. It is computed
+from the class list, never typed, so the order items arrive in never matters.
+THE COLLECTOR files any package of items into one library, by address. Voice is not a worry: sound is a named slot;
+the file may be missing (the Architect: "don't worry about voice - just make the schema work").
+
+1. THE PIECES (B and C start now, in parallel; A starts now against B's interface below)
+  A  ASTRA  - kct/team/tools/kct_collect.c, the collector program (sections 2-4).
+  B  GEMINI - kct/lib/kct_zip.c and kct/lib/kct_zip.h: the zip reader as a library file, taken from the CShell's own
+              (kct/team/tools/kct_cshell_17.c: read_file line 500, inflate_mem line 770, cmd_zip line 943) - the
+              same logic, cut to the interface below, nothing new. Prove it: for every zip in kct/team/sample_turn_1/
+              and Opus bundle test zips, every entry's name and bytes == Info-ZIP unzip's (outside judge).
+  C  KIMI   - the test packages and their EXPECTED outputs, written BEFORE A's code runs (section 5), in
+              kct/school/collector_tests/. Then Kimi checks A's printed results against them.
+  D  CLAUDE - recomputes every expected address from the class list by hand-independent means, reads A's and B's
+              source whole, runs section 5, installs, logs. The Architect merges.
+
+2. B's INTERFACE (fixed now so A and B fit; all long, no heap - caller's buffers)
+  long kz_load(char *path, char *buf, long cap)       whole zip file into buf; its length, or -1
+  long kz_count(char *z, long n)                      number of entries, or -1 if not a sound zip
+  long kz_name(char *z, long n, long i, char *dst, long cap)   entry i's name into dst (0-ended); its length or -1
+  long kz_get(char *z, long n, long i, char *dst, long cap)    entry i's bytes (stored or deflated), CRC-32
+                                                               checked; its length, or -1 bad, -2 too big
+  A folder entry (name ending /) returns length 0. Entries in the zip's own order.
+
+3. THE COLLECTOR - what it does
+  Run from the trunk root:  kct/team/tools/kct_collect <absolute path of package.zip>
+  a. Read kct/school/CLASS_LIST_1.txt: lines "LESSON <n> <name>" and "LAYER <n> <name> <members...>"; members split on
+     spaces, a member of several words is in double quotes ("ten thousand"); anything in ( ) is a note and ignored;
+     "TO FILL" means the layer has no members yet. The class of a layer is spelled "<lesson n> <lesson name> /
+     <layer n> <layer name>", e.g. "3 colors / 1 base".
+  b. Open the package with B's reader. Every entry whose name ends in .xml is read; each <item>...</item> in it is
+     one item. sound and sight are paths relative to the folder of that .xml file inside the package.
+  c. Check every item (section 4). AT THE FIRST CONFLICT THE WHOLE PACKAGE IS REFUSED: nothing is written into the
+     library; kct/school/library/REFUSED.txt gets one line naming the package, the item and the reason; exit 1.
+  d. If no conflict: for each item, the library gets (written whole by the program, never by a host tool):
+       kct/school/library/items/<address>.xml   the item, its six tags, one per line, in the shape's order
+       kct/school/library/sight/<address>.ppm   the sight file, if it was in the package
+       kct/school/library/sound/<address>.wav   the sound file, if it was in the package
+     and then rewrites, from everything in items/:
+       kct/school/library/LIBRARY_INDEX.txt     one line per item, sorted by address:
+         <address> | <class> | <name> | sight <yes|missing> | sound <yes|missing> | <sha256 of items/<address>.xml>
+       kct/school/library/MISSING.txt           every named sight or sound not yet in the library, sorted by address
+     exit 0. Print one line: collected <n> new, <s> same, <f> files added, <m> missing.
+  e. The same item again (same six tags, same bytes after the shape's one-per-line layout) = "same", nothing changes.
+     A sight or sound file arriving later for an item already filed is added (that is how gaps fill).
+
+4. THE CHECKS - each failure is a conflict (stop, 3c), except MISSING
+  1 the item is exactly the shape: six tags, that order, each once, nothing else inside <item>, nothing empty
+  2 the class is a layer on the class list, spelled exactly; the name is a member of that layer
+  3 the same address already filed with DIFFERENT content (an address is permanent)
+  4 the same address twice in one package with different content
+  5 a sight file present but not a raw PPM (its first two bytes "P6"); a sound file present but not WAV ("RIFF" at
+    byte 0, "WAVE" at byte 8)
+  6 a sight or sound file already filed for that address with different bytes
+  7 a byte above 127 or a control byte (other than line ends) in any .xml entry
+  MISSING (not a conflict): a sight or sound named but not in the package - the item is filed, the file listed.
+
+5. THE TESTS (Kimi writes the packages and the expected files FIRST; Claude and Kimi run them)
+  T1 ONE OF EACH: an item from each lesson that has members (1.1.4 "3", 2.1.1 "A", 3.1.1 red, 4.1.1 triangle), sight
+     present for two, missing for two -> 4 new, LIBRARY_INDEX and MISSING exactly as written in advance.
+  T2 SCRAMBLED: the same 4 items split into two packages, collected in both orders, each into a fresh library ->
+     the two libraries identical, file for file (diff -r empty), and == T1's.
+  T3 FILL A GAP: T1, then a package with only the missing sight for "3" (the item again, same bytes, plus its file)
+     -> 0 new, 1 same, 1 file added; MISSING one line shorter.
+  T4 REFUSALS, each its own package, each -> exit 1, library unchanged (diff -r empty), the reason line as written:
+     a seventh tag; tags out of order; class not on the list; name not in its layer ("purple" in 3 colors / 1 base);
+     red again with a different context; a PNG as a sight; a byte above 127.
+  T5 SAME BYTES EVERYWHERE: kct_collect built twice through the frozen chain -> identical; T1-T4 on two benches ->
+     identical libraries.
+  T6 B ALONE: kz_get of every entry == Info-ZIP unzip's bytes on every test zip; a corrupted byte in a deflated entry
+     -> -1 (CRC-32).
+
+6. HOUSE RULES (breaking one fails the order)
+  - C99 through the frozen chain only: kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2; build
+    twice, the two programs identical. Includes only kct_ names from kct/lib (House Law Notice 1). No heap, no
+    floats, no Python, no PNG/SVG. Our compiler takes at most 1,024 string literals and 1,048,576 elements in one
+    array - plan buffers for it.
+  - Programs write their own output files whole (House Law Notice 2); host tools only start programs and compare.
+  - Write the expected outputs before running the code; report every run with its exit code; say what was not
+    checked. 7-bit text only.
+  - Do not edit kct/school/CLASS_LIST_1.txt or ITEM_SHAPE_1.xml (the Architect's), the CShell, or any lesson file.
+  - Deliver as a pull request to Eden main on a branch named for you (astra/collector, gemini/kct-zip,
+    kimi/collector-tests). Kimi checks the prints, Claude checks the source, the Architect merges.
