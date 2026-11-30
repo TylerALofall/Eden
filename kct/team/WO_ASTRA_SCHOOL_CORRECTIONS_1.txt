@@ -3,7 +3,10 @@ this; he writes the tables and holds the lesson order. Claude (Opus) reviews ton
 
 READ FIRST, IN EDEN (main): RULINGS_LIST.txt (his rulings word for word - read it BEFORE you write any rule; a rule
 already there is pointed to, never written again), kct/team/HANDOFF_TO_OPUS_2026_11_29.txt (the score and the frame),
-kct/team/PLAYER_QUICK_CARD_1.txt (the script contract).
+kct/team/PLAYER_QUICK_CARD_1.txt (the script contract), and kct/team/SCHOOL_SCHEMA_PROPOSAL_1.txt WITH ITS AMENDMENT 1 -
+the chain from the first days (wire, on/off, the edge) to bits to characters to lessons, the record form, and the
+Architect's law: every record adds exactly ONE new thing (<from> what it grows from, <adds> the one thing); titles are
+the actual glyphs, never IDs. The order checker below enforces it.
 
 THE RULINGS THAT GOVERN THIS ORDER (already in the list - do not restate them, obey them)
 - No school or training content is built without the Architect (log 859 Shakti Order 1; log 873; log 945).
@@ -20,8 +23,8 @@ WHAT TO BUILD WITH HIM
      kct_order_check <table.cml.xml> <report.txt>
    It walks the file top to bottom and writes the report itself: every ID defined (where), every reference (where it
    points), and four counts - DEFINED, REFERENCES, OUT_OF_ORDER (a reference to an ID defined later or nowhere), and
-   DUPLICATES (an ID defined twice, or the same content defined under two IDs). Exit 0 only when OUT_OF_ORDER and
-   DUPLICATES are both 0. Fix the tag and attribute names WITH HIM from his first table before writing code.
+   DUPLICATES (an ID defined twice, or the same content defined under two IDs), plus ADDS_NOT_ONE (a record whose
+   <adds> is missing or names more than one thing). Exit 0 only when OUT_OF_ORDER, DUPLICATES and ADDS_NOT_ONE are 0. Fix the tag and attribute names WITH HIM from his first table before writing code.
 3. BILLBOARD-QUALITY GLYPHS (after he approves the style - one print style, or print plus handwriting): each character
    stored as whole-number strokes in a 1000-unit box inside its record; our C draws them at any size (the world is 100
    pixels a unit). The 5x7 and 8x8 grids are retired as the school's letters (he rejected both).
