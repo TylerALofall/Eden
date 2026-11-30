@@ -1,0 +1,231 @@
+PREDICTIONS BEFORE RUNNING
+Generation and setup commands exit 0. The generator divides each code by
+successive powers of two to print its eight bits, most significant first.
+All three stages of each build exit 0. The two v2 builds compare equal.
+v1 and v2 on STEP_001 alone exit 0 and produce identical reports.
+In report order (DEFINED REFERENCES ROOTS OUT_OF_ORDER DUPLICATES ADDS_NOT_ONE MALFORMED):
+Ordered chain, both builds: 100 99 1 0 0 0 0, exit 0. Reports compare equal.
+Reversed files: 100 99 1 96 0 0 0, exit 1.
+B034 carrying B033's pattern: 100 99 1 0 1 0 0, exit 1.
+B033 from D005: 100 99 1 1 0 0 0, exit 1.
+Inspection, fixture generation, and comparison commands exit 0.
+
+ACCEPTANCE BENCH TRANSCRIPT
+$ mkdir -p bench
+exit 0
+$ git hash-object kct/lane_fixed/kct_cc_lane layer5_m0/m0 layer3_hex2_gen2/hex2_gen2
+47397e719501e303e84f4d53f9f16c036219f51c
+66b6791843ddc8edbfc8740691ee5ee8408442a6
+17fba1d9016d99c212b9769d40110126b4b6ba83
+exit 0
+$ awk 'BEGIN { for (n=33;n<=128;n++) { bits=""; for (p=128;p>=1;p/=2) bits=bits (int(n/p)%2); printf "<entity id=\"B%03d\"><name>%s</name><from>D004</from><adds>the pattern %s</adds></entity>\n",n,bits,bits } }' > kct/school/STEP_002_BIT_PATTERNS.cml.xml
+exit 0
+$ kct/lane_fixed/kct_cc_lane < kct/school/kct_order_check.c > bench/v1.m1
+kct_cc: the menu is read from kct/menu/ relative to where kct_cc starts - run it from the hypervision folder
+kct_cc: kct/menu/kct_master_definition_sec1.c
+kct_cc: error 66 at line 0 of 
+exit 66
+Restored the frozen compiler's kct/menu and kct/lib inputs from main.
+Prediction before retry: all build stages exit 0; remaining predictions stand.
+$ kct/lane_fixed/kct_cc_lane < kct/school/kct_order_check.c > bench/v1.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
+$ layer5_m0/m0 < bench/v1.m1 > bench/v1.hex2
+exit 0
+$ layer3_hex2_gen2/hex2_gen2 < bench/v1.hex2 > bench/v1.elf
+exit 0
+$ kct/lane_fixed/kct_cc_lane < kct/school/kct_order_check_2.c > bench/a.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
+$ layer5_m0/m0 < bench/a.m1 > bench/a.hex2
+exit 0
+$ layer3_hex2_gen2/hex2_gen2 < bench/a.hex2 > bench/a.elf
+exit 0
+$ kct/lane_fixed/kct_cc_lane < kct/school/kct_order_check_2.c > bench/b.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
+$ layer5_m0/m0 < bench/b.m1 > bench/b.hex2
+exit 0
+$ layer3_hex2_gen2/hex2_gen2 < bench/b.hex2 > bench/b.elf
+exit 0
+$ cmp bench/a.elf bench/b.elf
+exit 0
+$ chmod +x bench/v1.elf bench/a.elf bench/b.elf
+exit 0
+$ bench/v1.elf kct/school/STEP_001_FIRST_DAYS.cml.xml bench/old.txt
+exit 0
+$ bench/a.elf kct/school/STEP_001_FIRST_DAYS.cml.xml bench/one.txt
+exit 0
+$ cmp bench/old.txt bench/one.txt
+exit 0
+$ bench/a.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml bench/a.txt
+exit 0
+$ bench/b.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml bench/b.txt
+exit 0
+$ cmp bench/a.txt bench/b.txt
+exit 0
+$ cat bench/a.txt
+id=D001 from=- adds=substance: something, where before there was nothing
+id=D002 from=D001 adds=two states of the wire: on and off
+id=D003 from=D002 adds=a change between the two states: a rise or a fall
+id=D004 from=D003 adds=eight states in a fixed order: a pattern
+id=B033 from=D004 adds=the pattern 00100001
+id=B034 from=D004 adds=the pattern 00100010
+id=B035 from=D004 adds=the pattern 00100011
+id=B036 from=D004 adds=the pattern 00100100
+id=B037 from=D004 adds=the pattern 00100101
+id=B038 from=D004 adds=the pattern 00100110
+id=B039 from=D004 adds=the pattern 00100111
+id=B040 from=D004 adds=the pattern 00101000
+id=B041 from=D004 adds=the pattern 00101001
+id=B042 from=D004 adds=the pattern 00101010
+id=B043 from=D004 adds=the pattern 00101011
+id=B044 from=D004 adds=the pattern 00101100
+id=B045 from=D004 adds=the pattern 00101101
+id=B046 from=D004 adds=the pattern 00101110
+id=B047 from=D004 adds=the pattern 00101111
+id=B048 from=D004 adds=the pattern 00110000
+id=B049 from=D004 adds=the pattern 00110001
+id=B050 from=D004 adds=the pattern 00110010
+id=B051 from=D004 adds=the pattern 00110011
+id=B052 from=D004 adds=the pattern 00110100
+id=B053 from=D004 adds=the pattern 00110101
+id=B054 from=D004 adds=the pattern 00110110
+id=B055 from=D004 adds=the pattern 00110111
+id=B056 from=D004 adds=the pattern 00111000
+id=B057 from=D004 adds=the pattern 00111001
+id=B058 from=D004 adds=the pattern 00111010
+id=B059 from=D004 adds=the pattern 00111011
+id=B060 from=D004 adds=the pattern 00111100
+id=B061 from=D004 adds=the pattern 00111101
+id=B062 from=D004 adds=the pattern 00111110
+id=B063 from=D004 adds=the pattern 00111111
+id=B064 from=D004 adds=the pattern 01000000
+id=B065 from=D004 adds=the pattern 01000001
+id=B066 from=D004 adds=the pattern 01000010
+id=B067 from=D004 adds=the pattern 01000011
+id=B068 from=D004 adds=the pattern 01000100
+id=B069 from=D004 adds=the pattern 01000101
+id=B070 from=D004 adds=the pattern 01000110
+id=B071 from=D004 adds=the pattern 01000111
+id=B072 from=D004 adds=the pattern 01001000
+id=B073 from=D004 adds=the pattern 01001001
+id=B074 from=D004 adds=the pattern 01001010
+id=B075 from=D004 adds=the pattern 01001011
+id=B076 from=D004 adds=the pattern 01001100
+id=B077 from=D004 adds=the pattern 01001101
+id=B078 from=D004 adds=the pattern 01001110
+id=B079 from=D004 adds=the pattern 01001111
+id=B080 from=D004 adds=the pattern 01010000
+id=B081 from=D004 adds=the pattern 01010001
+id=B082 from=D004 adds=the pattern 01010010
+id=B083 from=D004 adds=the pattern 01010011
+id=B084 from=D004 adds=the pattern 01010100
+id=B085 from=D004 adds=the pattern 01010101
+id=B086 from=D004 adds=the pattern 01010110
+id=B087 from=D004 adds=the pattern 01010111
+id=B088 from=D004 adds=the pattern 01011000
+id=B089 from=D004 adds=the pattern 01011001
+id=B090 from=D004 adds=the pattern 01011010
+id=B091 from=D004 adds=the pattern 01011011
+id=B092 from=D004 adds=the pattern 01011100
+id=B093 from=D004 adds=the pattern 01011101
+id=B094 from=D004 adds=the pattern 01011110
+id=B095 from=D004 adds=the pattern 01011111
+id=B096 from=D004 adds=the pattern 01100000
+id=B097 from=D004 adds=the pattern 01100001
+id=B098 from=D004 adds=the pattern 01100010
+id=B099 from=D004 adds=the pattern 01100011
+id=B100 from=D004 adds=the pattern 01100100
+id=B101 from=D004 adds=the pattern 01100101
+id=B102 from=D004 adds=the pattern 01100110
+id=B103 from=D004 adds=the pattern 01100111
+id=B104 from=D004 adds=the pattern 01101000
+id=B105 from=D004 adds=the pattern 01101001
+id=B106 from=D004 adds=the pattern 01101010
+id=B107 from=D004 adds=the pattern 01101011
+id=B108 from=D004 adds=the pattern 01101100
+id=B109 from=D004 adds=the pattern 01101101
+id=B110 from=D004 adds=the pattern 01101110
+id=B111 from=D004 adds=the pattern 01101111
+id=B112 from=D004 adds=the pattern 01110000
+id=B113 from=D004 adds=the pattern 01110001
+id=B114 from=D004 adds=the pattern 01110010
+id=B115 from=D004 adds=the pattern 01110011
+id=B116 from=D004 adds=the pattern 01110100
+id=B117 from=D004 adds=the pattern 01110101
+id=B118 from=D004 adds=the pattern 01110110
+id=B119 from=D004 adds=the pattern 01110111
+id=B120 from=D004 adds=the pattern 01111000
+id=B121 from=D004 adds=the pattern 01111001
+id=B122 from=D004 adds=the pattern 01111010
+id=B123 from=D004 adds=the pattern 01111011
+id=B124 from=D004 adds=the pattern 01111100
+id=B125 from=D004 adds=the pattern 01111101
+id=B126 from=D004 adds=the pattern 01111110
+id=B127 from=D004 adds=the pattern 01111111
+id=B128 from=D004 adds=the pattern 10000000
+DEFINED 100
+REFERENCES 99
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ cp kct/school/STEP_001_FIRST_DAYS.cml.xml bench/first.xml
+exit 0
+$ cp kct/school/STEP_002_BIT_PATTERNS.cml.xml bench/second.xml
+exit 0
+$ sed '2s/00100010/00100001/g' kct/school/STEP_002_BIT_PATTERNS.cml.xml > bench/dup.xml
+exit 0
+$ sed '1s/D004/D005/' kct/school/STEP_002_BIT_PATTERNS.cml.xml > bench/missing.xml
+exit 0
+$ bench/a.elf bench/second.xml bench/first.xml bench/reversed.txt
+exit 1
+$ bench/a.elf bench/first.xml bench/dup.xml bench/dup.txt
+exit 1
+$ bench/a.elf bench/first.xml bench/missing.xml bench/missing.txt
+exit 1
+$ tail -n 7 bench/reversed.txt
+DEFINED 100
+REFERENCES 99
+ROOTS 1
+OUT_OF_ORDER 96
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ tail -n 7 bench/dup.txt
+DEFINED 100
+REFERENCES 99
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 1
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ tail -n 7 bench/missing.txt
+DEFINED 100
+REFERENCES 99
+ROOTS 1
+OUT_OF_ORDER 1
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ sha256sum bench/v1.elf bench/a.elf bench/b.elf bench/old.txt bench/one.txt bench/a.txt bench/b.txt
+e4e91468b0124c48a10495b6d11d8376992896aade60ae390fd7c87914389f1e  bench/v1.elf
+9d15f904c88af0a131ce9322efcb58cf183b198f40b4ee0a450040b8deeb4c15  bench/a.elf
+9d15f904c88af0a131ce9322efcb58cf183b198f40b4ee0a450040b8deeb4c15  bench/b.elf
+72a1c60dc01d6446b7d3e36f4f990e2265eb204457df3ae6727ef5a0ce693017  bench/old.txt
+72a1c60dc01d6446b7d3e36f4f990e2265eb204457df3ae6727ef5a0ce693017  bench/one.txt
+3602676077eb8ff6dae10bed3ac0130f9db67fc639f751934c2b2f79ac5b7356  bench/a.txt
+3602676077eb8ff6dae10bed3ac0130f9db67fc639f751934c2b2f79ac5b7356  bench/b.txt
+exit 0
