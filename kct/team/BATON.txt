@@ -12,7 +12,12 @@ DONE: STEP 003 the characters (PR #5, 9bb2e2b; log 948) - C033..C128, each from 
       independently, equal byte for byte.
 DONE: STEP 004 the voice (PR #6, 88798c8; log 949) - S001-S004 and S101-S137, one record per distinct sound; every
       record byte-identical to the Architect's Sound_art file of the same name (73 files, 37 sounds, 0 mismatches).
-CURRENT STEP: 005 - VISION PRENATAL: LIGHT AND SOLID COLOR (the Architect: "Go"). Structure only, by name; no list of
+DONE: STEP 005 light (PR #7, b6a5795; log 953) - L001 light, L002 brightness, L003 color, L004 flash.
+HOLD (the Architect, 2026-11-30, log 953): NO NEW STEP. The order is to be built by what an item IS, not by hand:
+      kct/school/CLASS_LIST_1.txt (the home - lessons 1 counting, 2 abc, 3 colors, 4 shapes, 5 math; layers; members
+      in order) and kct/school/ITEM_SHAPE_1.xml (the ONE item shape: class, name, sound, sight, context, description).
+      Both DRAFT 1, his to fill and correct. Next: the collector files every item at its class address.
+WAS CURRENT STEP: 005 - VISION PRENATAL: LIGHT AND SOLID COLOR (the Architect: "Go"). Structure only, by name; no list of
       colors (every color is generated from these); named colors and their pictures attach LAST, by name, after the
       pixel regenerator. File kct/school/STEP_005_LIGHT.cml.xml - exactly these four records, in order:
      <entity id="L001"><name>light</name><from>D002</from><adds>light: the wire's on and off seen as light and dark</adds></entity>

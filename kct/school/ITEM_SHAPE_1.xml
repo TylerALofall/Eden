@@ -1,0 +1,24 @@
+<!-- THE ONE ITEM SHAPE - DRAFT 1 (Claude, 2026-11-30, from the Architect's words: "each of these needs all the parts
+     and each one will be an xml objects pointing to files" - "I don't want more than one shape"). His to correct.
+
+     Every lesson item in Eden is this shape and no other: exactly these six tags, in this order, each once, nothing
+     else. One record = one item = one name. Its sound, its sight and its context are found together through this one
+     record, so each part can call the others ("this is milk, this is what it sounds like").
+
+     class        the lesson and layer, spelled exactly as kct/school/CLASS_LIST_1.txt spells them
+     name         the real word or glyph shown to the learner, never an ID; must be a member of that layer
+     sound        the voice file: WAV. Always named; the file itself may arrive in a later package
+     sight        the pixels file: raw PPM pixels, our own format (no PNG, SVG or other W3C - AM-14). Always named
+     context      where the item is met, in plain words
+     description  what the item is, in plain words
+
+     The item carries no number and no "from": its place is computed from its class and its order in the class list,
+     so the order it arrives in never matters. -->
+<item>
+  <class>3 colors / 1 base</class>
+  <name>red</name>
+  <sound>red.wav</sound>
+  <sight>red.ppm</sight>
+  <context>an apple; a fire; a stop sign</context>
+  <description>red: full red light, no green, no blue</description>
+</item>
