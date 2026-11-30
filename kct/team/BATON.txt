@@ -2,37 +2,35 @@ BATON - read this page first, in every new window, and nothing else until it say
 rules order and content; Astra builds one step; Kimi checks the prints.) Rules behind it, already standing - do not
 restate: RULINGS_LIST.txt; kct/team/SCHOOL_SCHEMA_PROPOSAL_1.txt with AMENDMENT 1 (every record adds ONE new thing).
 
-DONE: STEP 001 - the first days (PR #3, merged 84cba03; log 946): kct/school/STEP_001_FIRST_DAYS.cml.xml (D001 wire,
-D002 on off, D003 edge, D004 byte), kct/school/kct_order_check.c, kct/school/STEP_001_PRINTS.txt. Prints PASS (Kimi),
-source PASS (Claude: built twice identical, her report reproduced, 7 independent controls incl. MALFORMED and ROOTS).
+DONE: STEP 001 the first days (PR #3, 84cba03; log 946) - D001 wire, D002 on off, D003 edge, D004 byte.
+DONE: STEP 002 the bit patterns (PR #4, b904116; log 947) - B033..B128, each from D004; kct/school/kct_order_check_2.c
+      reads a chain of step files in order. Claude recomputed all 96 records independently: equal byte for byte.
 
-CURRENT STEP: 002 - THE BIT PATTERNS (one record per pattern, each grows from D004, the byte).
+CURRENT STEP: 003 - THE CHARACTERS (one record per pattern, each grows from ITS OWN B record).
 
-THE ACCEPTANCE FOR STEP 002
-A. File kct/school/STEP_002_BIT_PATTERNS.cml.xml - exactly 96 records, codes 33 to 128 ascending, nothing else.
-   Record for code n: id "B" + n as three digits; name = n as eight binary digits (the title is the pattern itself);
-   from D004; adds "the pattern " + those eight digits. Examples (first, A, last):
-     <entity id="B033"><name>00100001</name><from>D004</from><adds>the pattern 00100001</adds></entity>
-     <entity id="B065"><name>01000001</name><from>D004</from><adds>the pattern 01000001</adds></entity>
-     <entity id="B128"><name>10000000</name><from>D004</from><adds>the pattern 10000000</adds></entity>
-   (No characters yet - B065 is a pattern, not "A". Characters are step 003, each growing from its pattern.
-    127 and 128 are patterns like the rest; their reservation is a character-step matter.)
-B. kct_order_check learns ONE new thing: a chain across steps. Run as
-     kct_order_check <step file> [<step file> ...] <report.txt>
-   the files read in the order given, as one sequence; with one file it behaves exactly as in step 001. New source
-   kct/school/kct_order_check_2.c (step 001's file stays as the record); everything else unchanged.
-C. File kct/school/STEP_002_PRINTS.txt - predictions FIRST, then every command with its exit code: two builds the same
-   bytes; v2 on STEP_001 alone == v1's report (cmp); v2 on STEP_001 then STEP_002: DEFINED 100, REFERENCES 99, ROOTS 1,
-   all others 0, exit 0; two runs the same report; THREE NEGATIVE CONTROLS on scratch copies, each predicted, each
-   exit 1: STEP_002 given BEFORE STEP_001 (OUT_OF_ORDER 96); one pattern twice under two ids (DUPLICATES 1); a record
-   from D005, which does not exist (OUT_OF_ORDER 1).
-   Claude and Kimi will recompute all 96 records independently; write nothing by hand that a program could compute -
-   say in the prints how the file was produced.
+THE ACCEPTANCE FOR STEP 003
+A. File kct/school/STEP_003_CHARACTERS.cml.xml - exactly 96 records, codes 33 to 128 ascending, nothing else.
+   Record for code n: id "C" + n as three digits; from "B" + n as three digits (its own pattern, never another);
+   name = the character itself (the title is the glyph, never an ID); adds "the character " + that same character.
+   Examples:
+     <entity id="C065"><name>A</name><from>B065</from><adds>the character A</adds></entity>
+     <entity id="C048"><name>0</name><from>B048</from><adds>the character 0</adds></entity>
+   FIVE CHARACTERS ARE WRITTEN AS XML ESCAPES, in both name and adds, exactly so:  & as &amp;   < as &lt;   > as &gt;
+   " as &quot;   ' as &apos;   e.g. <entity id="C060"><name>&lt;</name><from>B060</from><adds>the character &lt;</adds></entity>
+   THE TWO RESERVED CODES (wording PROPOSED - the Architect may correct it):
+     <entity id="C127"><name>DEL</name><from>B127</from><adds>reserved: delete - refused with a name</adds></entity>
+     <entity id="C128"><name>RESERVED</name><from>B128</from><adds>reserved: outside 7-bit - never a character</adds></entity>
+B. No new checker: step 003 is checked by kct/school/kct_order_check_2.c as merged.
+C. File kct/school/STEP_003_PRINTS.txt - predictions FIRST, then every command with its exit code: the chain 001, 002,
+   003: DEFINED 196, REFERENCES 195, ROOTS 1, all others 0, exit 0; two runs the same report; THREE NEGATIVE CONTROLS on
+   scratch copies, each predicted, each exit 1: STEP_003 given BEFORE STEP_002 (OUT_OF_ORDER 96); one character under
+   two ids (DUPLICATES 1); one record with two <adds> (ADDS_NOT_ONE 1). Say how the 96 records were produced; Claude
+   and Kimi recompute them independently - including that each C points at its OWN B, which the checker cannot see.
 
 HOW (breaking one fails the step): our frozen chain only - kct/lane_fixed/kct_cc_lane, layer5_m0/m0,
 layer3_hex2_gen2/hex2_gen2; no static, no unsigned, no casts, no declaration-with-value; no heap, no float, 7-bit;
-never cc/gcc/g++/clang/Python/PowerShell/Node. ONE pull request to main titled "STEP 002: the bit patterns", new
-files only, all in kct/school/. Commit no built program. Report the prints; do not summarize them.
+never cc/gcc/g++/clang/Python/PowerShell/Node. ONE pull request to main titled "STEP 003: the characters", new files
+only, all in kct/school/. Commit no built program. Report the prints; do not summarize them.
 
-AFTER STEP 002: Claude checks, Kimi reviews, the Architect approves; then step 003 - the characters, one record per
-pattern, each growing from its B record, the title the character itself.
+AFTER STEP 003: the Architect's call. Characters are the last layer before lessons; his tables and his order decide
+step 004 (by the proposal: the key bindings, then each glyph's shape, then his voice - one record each).
