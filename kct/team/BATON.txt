@@ -10,9 +10,31 @@ DONE: STEP 002 the bit patterns (PR #4, b904116; log 947) - B033..B128, each fro
 
 DONE: STEP 003 the characters (PR #5, 9bb2e2b; log 948) - C033..C128, each from its own pattern; all 96 recomputed
       independently, equal byte for byte.
-CURRENT STEP: 004 - NOT YET NAMED: the Architect chooses. His order (log 948): voice and colors are PRENATAL - their own
-      chains from the first days, independent of the characters. Candidates: the voice chain, the color chain, or
-      the glyph shapes (Kimi: shapes before key bindings). Build nothing until this line names the step.
+CURRENT STEP: 004 - THE VOICE, PRENATAL. The Architect: "Voice comes at 1/2 prenatal then vision then glyphs" - "she
+      hears voices before she opens her eyes" - "she will hear voice with no context first and flash of lights she
+      later matches them ... context is not the first time she counts she hears counting first". So: sound only, NO
+      meaning, NO pointer to any character, number or lesson. Lessons attach meaning later by pointing BACK at these.
+
+THE ACCEPTANCE FOR STEP 004
+A. File kct/school/STEP_004_VOICE.cml.xml - first these four records, in order:
+     <entity id="S001"><name>sample</name><from>D004</from><adds>a byte read as one pressure value</adds></entity>
+     <entity id="S002"><name>rate</name><from>S001</from><adds>a fixed pace: 64 hearing slices per beat</adds></entity>
+     <entity id="S003"><name>stream</name><from>S002</from><adds>an ordered run of samples: a sound</adds></entity>
+     <entity id="S004"><name>recording</name><from>S003</from><adds>a sound with a source: the Architect's voice</adds></entity>
+   then ONE record per voice recording, each from S004, ids S101, S102, ... in the order of the source list:
+     <entity id="S101"><name>(what is spoken, as text)</name><from>S004</from><adds>the recording (file) sha256 (64 hex)</adds></entity>
+   The recordings: the 62 WAV files of the Eden-School-KCT package (audio/), copied into kct/school/voice/ unchanged,
+   each fingerprinted; the <adds> text names its file and its SHA-256, so no two can be equal. If the Architect
+   supplies his counting recordings, they are recordings like the rest - he says where they go in the order.
+   A recording's name is only what is spoken; nothing in it points at C, B or any lesson.
+B. No new checker: the chain 001, 002, 003, 004 through kct/school/kct_order_check_2.c.
+C. File kct/school/STEP_004_PRINTS.txt - predictions FIRST, then every command with its exit code: every WAV's
+   SHA-256 against its source package (all equal); the chain: DEFINED 196 + 4 + (number of recordings), REFERENCES one
+   less, ROOTS 1, faults 0, exit 0; two runs the same; THREE NEGATIVE CONTROLS (scratch, exit 1): a recording from
+   C065 instead of S004 placed before step 003 (OUT_OF_ORDER 1); one recording twice (DUPLICATES 1); S004 removed
+   (OUT_OF_ORDER = the number of recordings). Say how the records were produced.
+   Same HOW as every step; ONE pull request "STEP 004: the voice", new files only, in kct/school/.
+NEXT (his order): step 005 vision prenatal (flashes of light, no context), then the glyphs.
 
 PREVIOUS STEP (kept for reference): 003 - THE CHARACTERS (one record per pattern, each grows from ITS OWN B record).
 
