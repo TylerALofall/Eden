@@ -34,6 +34,17 @@ HOW TO VOTE - SEARCH THE WORLD, CITE IT
   the seven Egyptian numeral signs and their values; the royal cubit = 7 palms = 28 digits; the khet = 100 cubits;
   Ezekiel's reed = 6 long cubits; Genesis 6:15 (the ark, 300 x 50 x 30 cubits).
 
+A SOURCE TO STUDY FOR Q2 AND Q4 - THE TABERNACLE (the Architect: "what was written on the tabernacle !"; added on his
+"Yes"). Claude's summary from memory, NOT YET VERIFIED - check every verse:
+- WRITTEN: the two tablets in the ark, "written with the finger of God" (Exodus 31:18); the high priest's gold plate
+  engraved "HOLINESS TO THE LORD" (Exodus 28:36); the twelve tribes' names engraved on the breastplate's twelve stones
+  (Exodus 28:21) and on the two shoulder onyx stones, six each (Exodus 28:9-12).
+- MEASURED IN CUBITS (Exodus 25-27, 36-38): the ark 2.5 x 1.5 x 1.5; the boards 10 high and 1.5 wide; the courtyard
+  100 x 50; the Most Holy Place 10 x 10 x 10 - a perfect cube, by inference from the boards and curtains, not stated
+  outright; the New Jerusalem also a cube (Revelation 21:16).
+- WHY IT MATTERS: written names, engraved and permanent, on objects measured in cubits that nest by ten, with the cube
+  at the center - the shape this ballot is deciding. Say in Q2 and Q4 what it supports or contradicts.
+
 RETURN FORMAT (one block per voter, 7-bit text)
   VOTER: <name>
   Q1: <option> | reason (one line) | sources: <list>
