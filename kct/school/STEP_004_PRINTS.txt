@@ -1,199 +1,162 @@
 PREDICTIONS BEFORE RUNNING
-62 WAVs compare equal to their package SHA-256 and match the source blob list.
-001 002 003 004 twice: 262 261 1 0 0 0 0, exit 0, cmp 0.
-C065 before 003: 262 261 1 1 0 0 0, exit 1.
-Repeated recording: 263 262 1 0 1 0 0, exit 1.
-Missing S004: 261 260 1 62 0 0 0, exit 1.
+Source: Tyler's attached Shakti-main ZIP, eden_out/Sound_art, in filename
+order (C locale). The outer ZIP has no readable central directory. Read
+its local headers and check each recovered member's length and ZIP CRC.
+73 WAV paths, 37 distinct SHA-256 values. Keep the first occurrence.
+S101..S137: one WAV and one record per digest. Source labels supply
+provisional titles for Gemini's listening review.
+Fingerprint columns: record, source, source SHA-256, deposited SHA-256.
+Commands below start at the Eden bench root with the prior PR files present.
+Ordered chain twice: 237 236 1 0 0 0 0, exit 0; cmp 0.
+C065 too soon: 237 236 1 1 0 0 0, exit 1.
+Identical sound, fresh ID: 238 237 1 0 1 0 0, exit 1.
+S004 absent: 236 235 1 37 0 0 0, exit 1.
 Columns: DEFINED REFERENCES ROOTS OUT_OF_ORDER DUPLICATES ADDS_NOT_ONE MALFORMED.
-All remaining commands exit 0. Each WAV is copied from Eden-School-KCT.zip.
-The archive member order is checked against SOURCE_BLOBS.txt. The generator
-uses the source labels to spell digit words and give both copies of each
-spoken letter the same title. New recording IDs follow source-list order.
-Fingerprint columns: file, package SHA-256, destination SHA-256.
+All other commands exit 0.
 
-ACCEPTANCE BENCH TRANSCRIPT
-$ mkdir -p bench004 kct/school/voice
+$ mkdir -p rev004/stage/kct/school/voice rev004/Sound_art
 exit 0
-$ sha256sum source004/Eden-School-KCT.zip
-5ae154a3300f9ccf62e59813287b575adadc122387d9cb74e925a3653027bc2c  source004/Eden-School-KCT.zip
+$ perl -MIO::Uncompress::RawInflate=rawinflate -MCompress::Zlib=crc32 -e '
+open F,"<",$ARGV[0] or die;
+while(read(F,$h,30)==30){
+ ($sig,$v,$f,$m,$t,$d,$crc,$c,$u,$n,$e)=unpack("VvvvvvVVVvv",$h);
+ last if $sig!=0x04034b50; read F,$name,$n; seek F,$e,1;
+ if($name =~ m{/eden_out/(Sound_art/[A-Za-z0-9_ -]+\.wav|[^/]+\.zip)$}i){
+  $out=$1; read(F,$data,$c)==$c or die "short $name"; if ($m==8){rawinflate(\$data,\$raw) or die;} elsif($m==0){$raw=$data}else{die}
+  length($raw)==$u && crc32($raw)==$crc or die "CRC $name"; open O,">","rev004/$out" or die; print O $raw; close O or die;
+ }else{seek F,$c,1 or die}
+}' 'upload/shakti_eden--Shakti-main 2(1).zip'
 exit 0
-$ unzip -oq source004/Eden-School-KCT.zip 'audio/*.wav' SOURCE_BLOBS.txt -d bench004
+$ sha256sum 'upload/shakti_eden--Shakti-main 2(1).zip'
+4645037d04fc9659b55a2c0816d8c379d1e6c81303b3780ced579321fbd36faf  upload/shakti_eden--Shakti-main 2(1).zip
 exit 0
-$ unzip -Z1 source004/Eden-School-KCT.zip 'audio/*.wav' > bench004/members
+$ LC_ALL=C sha256sum rev004/Sound_art/*.wav > rev004/hashlist
 exit 0
-$ test "$(wc -l < bench004/members)" -eq 62
+$ LC_ALL=C awk '!seen[$1]++ {printf "S%03d %s %s\n",++i+100,$1,$2} END {if(NR!=73 || i!=37) exit 1}' rev004/hashlist > rev004/unique
 exit 0
-$ cp bench004/audio/*.wav kct/school/voice/
+$ head -n 4 kct/school/STEP_004_VOICE.cml.xml > rev004/stage/kct/school/STEP_004_VOICE.cml.xml
 exit 0
 $ set -eu
-while read -r member; do
-    file=${member#audio/}
-    source_hash=$(sha256sum "bench004/$member")
-    copy_hash=$(sha256sum "kct/school/voice/$file")
-    source_hash=${source_hash%% *}
-    copy_hash=${copy_hash%% *}
-    test "$source_hash" = "$copy_hash"
-    printf '%s %s %s\n' "$file" "$source_hash" "$copy_hash"
-done < bench004/members > bench004/fingerprints
-cat bench004/fingerprints
-c048.wav a1c7659f9b81c3176d7c811ef5057531cc1b104a8cb6d5fad085086ffaa0b812 a1c7659f9b81c3176d7c811ef5057531cc1b104a8cb6d5fad085086ffaa0b812
-c049.wav 996e95e93ecc2de529a2760edd1ab6fb9b3694ecbbb5dc44f7c23c55877793c4 996e95e93ecc2de529a2760edd1ab6fb9b3694ecbbb5dc44f7c23c55877793c4
-c050.wav 6e8cf5a2c1a59b9ffb9d9dc6a8f6f8ebfffad5804373d40b466b4955bc26ab2d 6e8cf5a2c1a59b9ffb9d9dc6a8f6f8ebfffad5804373d40b466b4955bc26ab2d
-c051.wav 6867df8ece86568f8a7da97adcc5558cb274eae02257e0ca99fa18dc74b8335a 6867df8ece86568f8a7da97adcc5558cb274eae02257e0ca99fa18dc74b8335a
-c052.wav 05e3db5438433c1fdbc01631fe151c8698b1b031f38c49a62e177269bf53311f 05e3db5438433c1fdbc01631fe151c8698b1b031f38c49a62e177269bf53311f
-c053.wav 26aec4036b7f9e8376ee716ac0457be12b11873fddbb4c2178a184ae78b30b70 26aec4036b7f9e8376ee716ac0457be12b11873fddbb4c2178a184ae78b30b70
-c054.wav b30a2153da031a98c46999f045d9026aebd64dae7a438a441d4e6a85db7eeb54 b30a2153da031a98c46999f045d9026aebd64dae7a438a441d4e6a85db7eeb54
-c055.wav 78a34f5a129b41e865ff77af0417bf343d813a84381c58586cc064e80e444ea7 78a34f5a129b41e865ff77af0417bf343d813a84381c58586cc064e80e444ea7
-c056.wav 6ff2fed87deea6ba0fa7fdf83db798835ff4afdd6736c5ff9b1c68ab3def767c 6ff2fed87deea6ba0fa7fdf83db798835ff4afdd6736c5ff9b1c68ab3def767c
-c057.wav e081debe80199bc541180f151429e939a46c7bfa238f93059edcaa8a36250ee8 e081debe80199bc541180f151429e939a46c7bfa238f93059edcaa8a36250ee8
-c065.wav e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd
-c066.wav f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53 f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53
-c067.wav 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f
-c068.wav dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586 dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586
-c069.wav 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e
-c070.wav ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1 ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1
-c071.wav 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9
-c072.wav 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144
-c073.wav 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30
-c074.wav 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e
-c075.wav d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae
-c076.wav 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a
-c077.wav 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b
-c078.wav 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326
-c079.wav 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222
-c080.wav 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e
-c081.wav 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22
-c082.wav 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7
-c083.wav c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d
-c084.wav e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb
-c085.wav cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c
-c086.wav 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54
-c087.wav 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0
-c088.wav bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4 bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4
-c089.wav 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861
-c090.wav 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926
-c097.wav e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd
-c098.wav f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53 f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53
-c099.wav 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f
-c100.wav dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586 dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586
-c101.wav 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e
-c102.wav ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1 ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1
-c103.wav 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9
-c104.wav 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144
-c105.wav 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30
-c106.wav 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e
-c107.wav d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae
-c108.wav 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a
-c109.wav 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b
-c110.wav 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326
-c111.wav 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222
-c112.wav 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e
-c113.wav 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22
-c114.wav 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7
-c115.wav c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d
-c116.wav e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb
-c117.wav cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c
-c118.wav 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54
-c119.wav 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0
-c120.wav bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4 bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4
-c121.wav 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861
-c122.wav 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926
+while read -r id expected source; do
+    dest="rev004/stage/kct/school/voice/$id.wav"
+    cp "$source" "$dest"
+    actual=$(sha256sum "$dest")
+    test "${actual%% *}" = "$expected"
+    cmp "$source" "$dest"
+    printf '%s %s %s %s\n' "$id" "$source" "$expected" "${actual%% *}"
+done < rev004/unique
+S101 rev004/Sound_art/0.wav a1c7659f9b81c3176d7c811ef5057531cc1b104a8cb6d5fad085086ffaa0b812 a1c7659f9b81c3176d7c811ef5057531cc1b104a8cb6d5fad085086ffaa0b812
+S102 rev004/Sound_art/1.wav 996e95e93ecc2de529a2760edd1ab6fb9b3694ecbbb5dc44f7c23c55877793c4 996e95e93ecc2de529a2760edd1ab6fb9b3694ecbbb5dc44f7c23c55877793c4
+S103 rev004/Sound_art/2.wav 6e8cf5a2c1a59b9ffb9d9dc6a8f6f8ebfffad5804373d40b466b4955bc26ab2d 6e8cf5a2c1a59b9ffb9d9dc6a8f6f8ebfffad5804373d40b466b4955bc26ab2d
+S104 rev004/Sound_art/3.wav 6867df8ece86568f8a7da97adcc5558cb274eae02257e0ca99fa18dc74b8335a 6867df8ece86568f8a7da97adcc5558cb274eae02257e0ca99fa18dc74b8335a
+S105 rev004/Sound_art/4.wav 05e3db5438433c1fdbc01631fe151c8698b1b031f38c49a62e177269bf53311f 05e3db5438433c1fdbc01631fe151c8698b1b031f38c49a62e177269bf53311f
+S106 rev004/Sound_art/5.wav 26aec4036b7f9e8376ee716ac0457be12b11873fddbb4c2178a184ae78b30b70 26aec4036b7f9e8376ee716ac0457be12b11873fddbb4c2178a184ae78b30b70
+S107 rev004/Sound_art/6.wav b30a2153da031a98c46999f045d9026aebd64dae7a438a441d4e6a85db7eeb54 b30a2153da031a98c46999f045d9026aebd64dae7a438a441d4e6a85db7eeb54
+S108 rev004/Sound_art/7.wav 78a34f5a129b41e865ff77af0417bf343d813a84381c58586cc064e80e444ea7 78a34f5a129b41e865ff77af0417bf343d813a84381c58586cc064e80e444ea7
+S109 rev004/Sound_art/8.wav 6ff2fed87deea6ba0fa7fdf83db798835ff4afdd6736c5ff9b1c68ab3def767c 6ff2fed87deea6ba0fa7fdf83db798835ff4afdd6736c5ff9b1c68ab3def767c
+S110 rev004/Sound_art/9.wav e081debe80199bc541180f151429e939a46c7bfa238f93059edcaa8a36250ee8 e081debe80199bc541180f151429e939a46c7bfa238f93059edcaa8a36250ee8
+S111 rev004/Sound_art/A.wav e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd
+S112 rev004/Sound_art/B.wav f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53 f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53
+S113 rev004/Sound_art/C.wav 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f
+S114 rev004/Sound_art/D.wav dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586 dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586
+S115 rev004/Sound_art/E.wav 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e
+S116 rev004/Sound_art/F.wav ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1 ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1
+S117 rev004/Sound_art/G.wav 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9
+S118 rev004/Sound_art/H.wav 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144
+S119 rev004/Sound_art/I.wav 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30
+S120 rev004/Sound_art/J.wav 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e
+S121 rev004/Sound_art/K.wav d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae
+S122 rev004/Sound_art/L.wav 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a
+S123 rev004/Sound_art/M.wav 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b
+S124 rev004/Sound_art/N.wav 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326
+S125 rev004/Sound_art/O.wav 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222
+S126 rev004/Sound_art/P.wav 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e
+S127 rev004/Sound_art/Q.wav 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22
+S128 rev004/Sound_art/R.wav 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7
+S129 rev004/Sound_art/S.wav c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d
+S130 rev004/Sound_art/T.wav e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb
+S131 rev004/Sound_art/U.wav cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c
+S132 rev004/Sound_art/V.wav 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54
+S133 rev004/Sound_art/W.wav 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0
+S134 rev004/Sound_art/X.wav bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4 bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4
+S135 rev004/Sound_art/Y.wav 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861
+S136 rev004/Sound_art/Z.wav 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926
+S137 rev004/Sound_art/ten.wav b53bc9084833f8874001d88b70c2bc2acee254eec6cfc4e538f7e2e5d2d3ac6f b53bc9084833f8874001d88b70c2bc2acee254eec6cfc4e538f7e2e5d2d3ac6f
 exit 0
-$ awk '/\.wav$/ {print $1}' bench004/SOURCE_BLOBS.txt > bench004/expected.blobs
+$ awk 'BEGIN {split("zero one two three four five six seven eight nine",d)}
+{title=$3; sub(/^.*\//,"",title); sub(/\.wav$/,"",title); if(title ~ /^[0-9]$/) title=d[title+1];
+printf "<entity id=\"%s\"><name>%s</name><from>S004</from><adds>the recording %s</adds></entity>\n",$1,title,$2}' rev004/unique >> rev004/stage/kct/school/STEP_004_VOICE.cml.xml
 exit 0
-$ while read -r member; do git hash-object "bench004/$member" || exit 1; done < bench004/members > bench004/actual.blobs
+$ awk 'NR==FNR {id[$1]=$1; fp[$1]=$2; next} FNR>4 {i=sprintf("S%03d",FNR+96); if (!index($0,"<entity id=\"" i "\">") || !index($0,"<from>S004</from><adds>the recording " fp[i] "</adds></entity>") || !(i in id)) bad++} END {print FNR-4,"recordings,",bad+0,"mapping faults"; exit (bad || FNR!=41)}' rev004/unique rev004/stage/kct/school/STEP_004_VOICE.cml.xml
+37 recordings, 0 mapping faults
 exit 0
-$ cmp bench004/expected.blobs bench004/actual.blobs
-exit 0
-$ cut -d ' ' -f 2 bench004/fingerprints | sort -u | wc -l
-36
-exit 0
-$ cat > kct/school/STEP_004_VOICE.cml.xml <<'ROWS'
-<entity id="S001"><name>sample</name><from>D004</from><adds>a byte read as one pressure value</adds></entity>
-<entity id="S002"><name>rate</name><from>S001</from><adds>a fixed pace: 64 hearing slices per beat</adds></entity>
-<entity id="S003"><name>stream</name><from>S002</from><adds>an ordered run of samples: a sound</adds></entity>
-<entity id="S004"><name>recording</name><from>S003</from><adds>a sound with a source: the Architect's voice</adds></entity>
-ROWS
-exit 0
-$ LC_ALL=C awk 'BEGIN { split("zero one two three four five six seven eight nine", digits) }
-NR==FNR {files[FNR]=$1; hash[$1]=$2; next}
-$2 ~ /\.wav$/ {
-    token=$2; sub(/^.*\//,"",token); sub(/\.wav$/,"",token)
-    count++
-    title=(token ~ /^[0-9]$/ ? digits[token+1] : toupper(token))
-    file=files[count]
-    if (!(file in hash)) exit 1
-    printf "<entity id=\"S%03d\"><name>%s</name><from>S004</from><adds>the recording voice/%s sha256 %s</adds></entity>\n", 100+count,title,file,hash[file]
-}
-END { if (count!=62) exit 1 }' bench004/fingerprints bench004/SOURCE_BLOBS.txt >> kct/school/STEP_004_VOICE.cml.xml
-exit 0
-$ kct/lane_fixed/kct_cc_lane < kct/school/kct_order_check_2.c > bench004/order.m1
+$ kct/lane_fixed/kct_cc_lane < kct/school/kct_order_check_2.c > rev004/order.m1
 kct_cc: our atom kct/lib/kct_argc.c
 kct_cc: our atom kct/lib/kct_arg.c
 kct_cc: report includes 2 tree 0 pragmas 0
 exit 0
-$ layer5_m0/m0 < bench004/order.m1 > bench004/order.hex2
+$ layer5_m0/m0 < rev004/order.m1 > rev004/order.hex2
 exit 0
-$ layer3_hex2_gen2/hex2_gen2 < bench004/order.hex2 > bench004/order.elf
+$ layer3_hex2_gen2/hex2_gen2 < rev004/order.hex2 > rev004/order.elf
 exit 0
-$ chmod +x bench004/order.elf
+$ chmod +x rev004/order.elf
 exit 0
-$ bench004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml kct/school/STEP_004_VOICE.cml.xml bench004/a.txt
+$ rev004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml rev004/stage/kct/school/STEP_004_VOICE.cml.xml rev004/one.txt
 exit 0
-$ bench004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml kct/school/STEP_004_VOICE.cml.xml bench004/b.txt
+$ rev004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml rev004/stage/kct/school/STEP_004_VOICE.cml.xml rev004/two.txt
 exit 0
-$ cmp bench004/a.txt bench004/b.txt
+$ cmp rev004/one.txt rev004/two.txt
 exit 0
-$ tail -n 7 bench004/a.txt
-DEFINED 262
-REFERENCES 261
+$ tail -n 7 rev004/one.txt
+DEFINED 237
+REFERENCES 236
 ROOTS 1
 OUT_OF_ORDER 0
 DUPLICATES 0
 ADDS_NOT_ONE 0
 MALFORMED 0
 exit 0
-$ sed '5s/<from>S004/<from>C065/' kct/school/STEP_004_VOICE.cml.xml > bench004/premature.xml
+$ sed '5s/<from>S004/<from>C065/' rev004/stage/kct/school/STEP_004_VOICE.cml.xml > rev004/early.xml
 exit 0
-$ sed '5p' kct/school/STEP_004_VOICE.cml.xml > bench004/duplicate.xml
+$ awk '{print} NR==5 {sub(/id="S101"/,"id=\"S999\"");print}' rev004/stage/kct/school/STEP_004_VOICE.cml.xml > rev004/dup.xml
 exit 0
-$ sed '/^<entity id="S004">/d' kct/school/STEP_004_VOICE.cml.xml > bench004/missing.xml
+$ sed '4d' rev004/stage/kct/school/STEP_004_VOICE.cml.xml > rev004/no-parent.xml
 exit 0
-$ bench004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml bench004/premature.xml kct/school/STEP_003_CHARACTERS.cml.xml bench004/premature.txt
+$ rev004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml rev004/early.xml kct/school/STEP_003_CHARACTERS.cml.xml rev004/early.txt
 exit 1
-$ bench004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml bench004/duplicate.xml bench004/duplicate.txt
+$ rev004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml rev004/dup.xml rev004/dup.txt
 exit 1
-$ bench004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml bench004/missing.xml bench004/missing.txt
+$ rev004/order.elf kct/school/STEP_001_FIRST_DAYS.cml.xml kct/school/STEP_002_BIT_PATTERNS.cml.xml kct/school/STEP_003_CHARACTERS.cml.xml rev004/no-parent.xml rev004/no-parent.txt
 exit 1
-$ tail -n 7 bench004/premature.txt
-DEFINED 262
-REFERENCES 261
+$ tail -n 7 rev004/early.txt
+DEFINED 237
+REFERENCES 236
 ROOTS 1
 OUT_OF_ORDER 1
 DUPLICATES 0
 ADDS_NOT_ONE 0
 MALFORMED 0
 exit 0
-$ tail -n 7 bench004/duplicate.txt
-DEFINED 263
-REFERENCES 262
+$ tail -n 7 rev004/dup.txt
+DEFINED 238
+REFERENCES 237
 ROOTS 1
 OUT_OF_ORDER 0
 DUPLICATES 1
 ADDS_NOT_ONE 0
 MALFORMED 0
 exit 0
-$ tail -n 7 bench004/missing.txt
-DEFINED 261
-REFERENCES 260
+$ tail -n 7 rev004/no-parent.txt
+DEFINED 236
+REFERENCES 235
 ROOTS 1
-OUT_OF_ORDER 62
+OUT_OF_ORDER 37
 DUPLICATES 0
 ADDS_NOT_ONE 0
 MALFORMED 0
 exit 0
-$ sha256sum bench004/a.txt bench004/b.txt bench004/order.elf
-1b13d9d9602350f895683ecb8b02f28b4d8f292552cf508525bfa1c338aef54e  bench004/a.txt
-1b13d9d9602350f895683ecb8b02f28b4d8f292552cf508525bfa1c338aef54e  bench004/b.txt
-9d15f904c88af0a131ce9322efcb58cf183b198f40b4ee0a450040b8deeb4c15  bench004/order.elf
+$ sha256sum rev004/one.txt rev004/two.txt rev004/order.elf
+7206a64d9c11b0caab4f99d7a198d59bdcbb847f5f2734eb0255aa1ae0afdf75  rev004/one.txt
+7206a64d9c11b0caab4f99d7a198d59bdcbb847f5f2734eb0255aa1ae0afdf75  rev004/two.txt
+9d15f904c88af0a131ce9322efcb58cf183b198f40b4ee0a450040b8deeb4c15  rev004/order.elf
 exit 0
