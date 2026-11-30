@@ -12,6 +12,18 @@ DONE: STEP 003 the characters (PR #5, 9bb2e2b; log 948) - C033..C128, each from 
       independently, equal byte for byte.
 DONE: STEP 004 the voice (PR #6, 88798c8; log 949) - S001-S004 and S101-S137, one record per distinct sound; every
       record byte-identical to the Architect's Sound_art file of the same name (73 files, 37 sounds, 0 mismatches).
+CURRENT STEP: 005 - VISION PRENATAL: LIGHT AND SOLID COLOR (the Architect: "Go"). Structure only, by name; no list of
+      colors (every color is generated from these); named colors and their pictures attach LAST, by name, after the
+      pixel regenerator. File kct/school/STEP_005_LIGHT.cml.xml - exactly these four records, in order:
+     <entity id="L001"><name>light</name><from>D002</from><adds>light: the wire's on and off seen as light and dark</adds></entity>
+     <entity id="L002"><name>brightness</name><from>L001</from><adds>brightness: a level from 0 to 255</adds></entity>
+     <entity id="L003"><name>color</name><from>L002</from><adds>color: three brightnesses together - red, green, blue</adds></entity>
+     <entity id="L004"><name>flash</name><from>L003</from><adds>a flash: one solid color held for one sight slot, 32 slots a beat</adds></entity>
+      Nothing points at a character, a sound or a lesson. Prints kct/school/STEP_005_PRINTS.txt: predictions first; the
+      chain 001-004 then 005 through kct_order_check_2.c - DEFINED 241, REFERENCES 240, ROOTS 1, faults 0, exit 0; two runs
+      the same; three negative controls (exit 1): L003 before L002 (OUT_OF_ORDER 1); L004 with two adds (ADDS_NOT_ONE 1);
+      a second L001 under a new id (DUPLICATES 1). Same HOW as every step; ONE pull request "STEP 005: light", new
+      files only, in kct/school/.
 CHANGE OF PLAN (the Architect, after log 949): "build the structure keep the wave included you know the names because
       they all match different file format same name ... build everything first wave go last" - "don't take
       everything you find just tell me what you need". STRUCTURE FIRST, BY NAME, FOR EVERY SENSE AND ITEM; voice files
