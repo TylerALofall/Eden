@@ -1,0 +1,114 @@
+EDEN COUNT AND MEASURE 1
+30 November 2026
+
+BALLOT RECORD
+
+Five seats: Astra, Gemini, Kimi (K3), Claude (Opus), Sol.
+
+Voter   Q1       Q2           Q3                 Q4
+Astra   a        24 digits    a, 168 digits      coupled; half-cubit
+Gemini  a        24 digits    a, gave 144/168    coupled; half-cubit
+Kimi    a        24 digits    a, six cubits      AYE, with supplement
+Claude  a        24 digits    a                  coupled; half-cubit
+Sol     a        24 digits    a, 168 digits      coupled; half-cubit
+
+Filed tally: Q1 a, 5-0. Q2 common cubit, 5-0. Q3 a, 5-0.
+Q4 coupled integer systems, 5-0. The Q3 tally is for option (a), the
+instrument named in Ezekiel 40:5. Its six cubits each include the extra
+handbreadth. Six common cubits are 144 digits. The reed is 168 digits.
+
+Source record: TylerALofall/Eden, kct/team/BALLOT_MEASURE_AND_COUNT_1.txt,
+commit 2a926246df. It labels Gemini's 24-digit vote UPDATED FINAL and
+records Claude's vote. The Gemini ballot pasted with Astra's vote uses
+28 digits for Q2 and 14 digits per half-cubit for Q4. Substituting that
+version makes Q2 4-1 for 24 digits, with the same choices on Q1, Q3 and
+Q4. Astra's explicit change to 168 digits supersedes the earlier 144.
+Kimi's Q3 AYE and Q4 supplement are recorded as stated.
+
+VOTER: Sol
+Q1: (a). Each new level groups ten of the preceding shape. Reference:
+Education Development Center, Elementary Math, base-ten manipulatives.
+Q2: Common cubit, 6 palms, 24 digits. Halves, thirds, quarters, sixths,
+eighths and twelfths are whole digits in the Eden definition.
+Q3: (a). Six long cubits, 168 digits. Reference: Ezekiel 40:5.
+Q4: Two coupled integer systems. One height unit is half an Eden cubit.
+Reference for the use of half-cubits in building: Exodus 25:10.
+NOT VERIFIED: Absolute cubit length. No centimetre value is assigned.
+
+COUNTING RULE
+
+Start with one unit cell. Each next level takes ten copies of the
+previous shape and places them edge to edge along the next axis.
+Cycle x, y, z throughout. The previous level and the shared rule are
+enough to build the next named level. Each name is the display title.
+
+Level  Name              Cells          X     Y     Z  Axis
+0      unit                  1          1     1     1  seed
+1      rod                  10         10     1     1  x
+2      flat                100         10    10     1  y
+3      cube              1,000         10    10    10  z
+4      ten thousand     10,000        100    10    10  x
+5      hundred thousand 100,000       100   100    10  y
+6      million        1,000,000       100   100   100  z
+7      ten million   10,000,000     1,000   100   100  x
+8      hundred million 100,000,000  1,000 1,000   100  y
+9      billion    1,000,000,000     1,000 1,000 1,000  z
+
+A count stores between zero and nine pieces at each level. Ten pieces
+carry into one piece of the next level. Zero is the empty count.
+Example: 2 cubes + 3 flats + 4 rods + 5 units = 2,345.
+Levels are generated on demand, without allocating a grid of cells.
+The implementation uses ten decimal places. Its usable count range is
+0 through 9,999,999,999. Ten billion would need an eleventh level.
+
+MEASUREMENT RULE
+
+The stored length increment is one digit. A palm is 4 digits. The Eden
+cubit is 6 palms or 24 digits. A long cubit is 7 palms or 28 digits.
+One measuring reed is 6 long cubits = 7 Eden cubits = 42 palms = 168
+digits. The label rod denotes the count of ten. The measuring instrument
+is named measuring reed.
+
+Store one whole height h from 3 through 10. Each height unit is 12
+digits (one half-cubit). To display the height in cubits, show h / 2
+whole cubits and add one half-cubit when h has remainder 1.
+
+h                  3   4   5   6   7   8    9   10
+height in digits   36  48  60  72  84  96  108  120
+
+The 20-cubit room example remains available as a physical layout.
+One edge measures 480 digits. Three bays give 60 cubits of length,
+1,200 square cubits of footprint and 24,000 cubic cubits through the
+lower 20-cubit tier. The decimal counting rule still uses ten.
+Kimi's verified sum 3^3 + 4^3 + 5^3 = 216 = 6^3 is a ballot observation.
+
+RUN FROM THE PACKAGE DIRECTORY
+
+cc -std=c99 -O2 @Eden_Count_and_Measure.manifest.txt -o eden-count
+./eden-count levels
+./eden-count count 2345
+./eden-count compose 2 3 4 5
+./eden-count units
+./eden-count height 8
+./eden-count length 168
+
+Commands take whole decimal arguments. Count accepts one through ten
+decimal characters. Compose accepts one through ten one-digit piece
+counts, highest level first and units last. Leading zeroes are accepted
+and the displayed count is canonical. Length accepts an unsigned long
+number of digits. Status 0 means success, 2 means invalid command or
+value, and 3 means output failure.
+
+Reuse eden_count.c and eden_count.h together. The caller owns each
+fixed-size buffer. Measurement uses the ballot's integer conversions.
+The command-line program writes its report to stdout and opens no files.
+
+VERIFICATION
+
+Strict hosted C99 build and command-line checks passed. The portable
+core witness passed through the hosted C99 compiler and the local KCT
+lane (kct_cc_lane, m0, hex2_gen2, witness exit codes 0/0/0/0). It checks
+all ten geometries, the ten-place ceiling, leading zero normalization,
+reconstruction, refusal without mutation, both cubits, the reed, and
+all eight valid character heights. Run the included witness to repeat
+the core checks. GitHub integration and independent acceptance are open.
