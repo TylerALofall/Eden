@@ -1,0 +1,6 @@
+order T2a then T2b into a fresh library:
+collected 2 new, 0 same, 3 files added, 1 missing
+collected 2 new, 0 same, 3 files added, 1 missing
+exit 0, exit 0
+diff -r lib_ab lib_ba: (empty)
+diff -r lib_ab expected/T1_library: (empty)

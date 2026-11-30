@@ -1,0 +1,2 @@
+collected 4 new, 0 same, 6 files added, 2 missing
+exit 0

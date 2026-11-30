@@ -1,0 +1,6 @@
+<class>3 colors / 1 base</class>
+<name>red</name>
+<sound>red.wav</sound>
+<sight>red.ppm</sight>
+<context>an apple; a fire; a stop sign</context>
+<description>red: full red light, no green, no blue</description>

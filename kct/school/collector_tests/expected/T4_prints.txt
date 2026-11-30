@@ -1,0 +1,3 @@
+each of T4a..T4g, against a fresh copy of the T1 library:
+exit 1 for each; library unchanged apart from REFUSED.txt (diff -r -x REFUSED.txt empty)
+kct/school/library/REFUSED.txt holds exactly the line in expected/T4x_REFUSED.txt for that package

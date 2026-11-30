@@ -1,0 +1,5 @@
+run T1 into a fresh library, then T3:
+collected 4 new, 0 same, 6 files added, 2 missing  (exit 0)
+collected 0 new, 1 same, 1 file added, 1 missing  (exit 0)
+MISSING.txt after T3 has exactly one line: 4.1.1 sight triangle.ppm
+items/1.1.4.xml unchanged (sha256 as in the T1 expected index)
