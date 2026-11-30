@@ -1,0 +1,82 @@
+REVIEW OF THE SCHOOL COLLECTOR - PRs #8 (Astra, kct_collect.c), #9 (Gemini, kct_zip), #10 (Kimi, tests)
+Claude, 2026-11-30, piece D of kct/team/WO_SCHOOL_COLLECTOR_1.txt. Everything below was run here; exit codes printed.
+
+INTAKE
+  Kimi's upload KIMI_COLLECTOR_TESTS_1.tar.gz sha256 78449e65a5943c79... == her stated; 40 files == PR #10, 0 differ.
+  Gemini's upload 2026_11_30_GEMINI_KCT_ZIP_1.tar.gz sha256 0923b621e734a4bf... == his stated; kct_zip.c and
+  kct_zip.h == PR #9. PR #9's kct_zip_t6.c differs from his evidence copy in two places, both Astra's: (1) his test
+  declared sys_read(buf, fd, n) - arguments swapped; corrected to sys_read(fd, buf, n), as kct_zip.h and the CShell
+  declare it; (2) the corruption check also covers stored entries. His README names Python's "zipfile" beside Info-ZIP
+  as a judge - not counted here (Python is never proof, log 115); Info-ZIP alone judged below.
+
+SOURCE READ WHOLE: kct_zip.c (541 lines), kct_zip.h, kct_collect.c (804 lines).
+  kct_zip: bounds checked before every read; CRC-32 checked on stored and deflated entries; an entry over the
+  caller's room -> -2; each call walks the central directory from the start (fine at package sizes).
+  kct_collect: the whole package is checked before anything is written; item and media files are created with
+  O_EXCL (never written over); LIBRARY_INDEX and MISSING rewritten whole; REFUSED.txt holds the LAST refusal only
+  (rewritten each time - the history of refusals is not kept).
+
+RUNS (a worktree of main 79ab871 + the three PRs; the frozen chain; nothing in the trunk touched)
+  B  kct_collect built twice: lane 0 m0 0 hex2 0, identical (6e6b4cdfd12ab3be...). kct_zip_t6 built: 0 0 0.
+  T6 14 zips (Kimi's 11, SAMPLE_TURN_1, two Info-ZIP-deflated Opus bundles): 39 entries, every one == Info-ZIP
+     unzip -p byte for byte (0 differ); every run exit 0, so the bad-zip, too-big (-2) and corrupted-byte (-1)
+     checks held on each. Deflated and stored entries both covered.
+  T1 exit 0, "collected 4 new, 0 same, 6 files added, 2 missing"; LIBRARY_INDEX and MISSING == Kimi's expected
+     byte for byte; the four items == her golden items; the six media == her golden media BY ADDRESS.
+  T2 both orders: libraries identical to each other and to T1's.   T3 exit 0, "0 new, 1 same, 1 file added,
+     1 missing"; MISSING one line (4.1.1 sight triangle.ppm); items/1.1.4.xml unchanged.
+  T4 a-g: each exit 1, REFUSED.txt == her expected line, the library otherwise unchanged.
+  T5 a second bench, the second build: T1 library identical.
+  M1 (Claude's own, a fixture not shipped): nine deeper members - "2", "9", ten, "hundred million" (quoted, on the
+     class list's continued line after a bracketed note), billion, Z, z, blue, hexagon -> addresses 1.1.3 1.1.10
+     1.2.1 1.3.9 1.3.10 2.1.26 2.2.26 3.1.3 4.1.4, == the addresses worked out by hand from CLASS_LIST_1 first.
+
+FINDINGS
+  F1 DEFECT (PR #8; Kimi's README pinned it): the index is sorted as TEXT, so 1.1.10 (the digit 9) comes before
+     1.1.3 (the digit 2), billion before hundred million; with 10 digits and 26 letters the index would read A J K
+     ... B. The order of the address IS the order of learning (CLASS_LIST_1, log 953), so each dotted part must
+     compare as a number. FIX, built twice identical (d3f2caaa84b80c51...) and run: M1 now 1.1.3 1.1.10 1.2.1
+     1.3.9 1.3.10 ...; T1, T2, T3 and T4 a-g give exactly the same results as before. The patch, for Astra:
+       collect_before compares each dotted part as a number (the patch below).
+  F2 RULING on the golden tree (Astra's open point): the work order pins file names by ADDRESS
+     (sight/<address>.ppm, sound/<address>.wav); Kimi's README says "where the work order pinned a format, its pin
+     holds". So the collector is right; expected/T1_library must name its media by address (sight/2.1.1.ppm,
+     sight/3.1.1.ppm, sound/1.1.4.wav, sound/2.1.1.wav, sound/3.1.1.wav, sound/4.1.1.wav) and its four .sha256
+     sidecars move out of the tree (into expected/), so diff -r against it is exact. For Kimi.
+  F3 Kimi's README: "HOW TO RUN" uses a kct_unzip.sh that does not exist - the collector takes the zip itself
+     (work order 3): kct/team/tools/kct_collect <absolute path of package.zip>, run from the trunk root. "sorted by
+     address as a string" -> "sorted by address, each part as a number". For Kimi.
+  F4 INSTALL NOTE: our programs cannot make folders, so kct/school/library/items, sight and sound must exist in
+     the trunk before the first run - the install puts a README.txt in each (the collector reads only address
+     names, so they are never read or listed).
+
+THE PATCH (F1), against PR #8 b264197:
+--- kct/team/tools/kct_collect.c
++++ kct/team/tools/kct_collect.c
+@@ -639,14 +639,24 @@
+-/* Piece C pins lexical address order in both reports. */
++/* Address order is the order of learning: each dotted part compared as a number (1.1.3 before 1.1.10). */
+ long collect_before(long a,long b) {
+     char *x;
+     char *y;
++    long u;
++    long v;
+     x=collect_pool+collect_addresses[a];
+     y=collect_pool+collect_addresses[b];
+-    while (*x && *x==*y) { x++; y++; }
+-    return *x<*y;
++    while (*x && *y) {
++        u=0;
++        while (*x>='0' && *x<='9') { u=u*10+*x-'0'; x++; }
++        v=0;
++        while (*y>='0' && *y<='9') { v=v*10+*y-'0'; y++; }
++        if (u!=v) return u<v;
++        if (*x=='.') x++;
++        if (*y=='.') y++;
++    }
++    return *y!=0;
+ }
+
+VERDICT: PR #9 (kct_zip) PASS - merge. PR #8 PASS WITH F1 - Astra applies the patch, then merge. PR #10 PASS WITH
+F2 and F3 - Kimi renames the golden media and moves the sidecars, then merge. After the three merges Claude installs:
+builds kct/team/tools/kct_collect in the trunk == the tested build, adds the library folders (F4), logs, seals.
