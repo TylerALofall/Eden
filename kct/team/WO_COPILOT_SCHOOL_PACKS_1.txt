@@ -1,0 +1,60 @@
+WORK ORDER - SCHOOL PICTURE PACKS OF 50 - WO_COPILOT_SCHOOL_PACKS_1 (Claude, 2026-11-30; the Architect: "we make a
+bundle of school pics ... run the pixel converter and package them into WO and let copilot build them in 50 packs" -
+"leave the teaching to the masters" - "Go baby go"). For GitHub Copilot. Read this file whole; it is written for a
+reader with no earlier messages.
+
+0. WHAT AND WHY
+The Architect's school teaches five lessons in order: 1 counting, 2 abc, 3 colors, 4 shapes, 5 math. The teaching
+comes from the masters - pictures made by people who teach children - not from us. Our job is plumbing: turn each
+picture into our own binary picture format, give it the one item shape, and pack 50 at a time so the collector can file
+each by what it is. Two files rule everything (read them first):
+  kct/school/CLASS_LIST_1.txt  the CLOSED home: lessons, layers, members in order. A picture whose subject is not a
+                               member there is NOT packed as an item (see 4).
+  kct/school/ITEM_SHAPE_1.xml  the ONE item shape: class, name, sound, sight, context, description - exactly six tags,
+                               that order, each once, nothing else.
+
+1. WHERE THE PACKS LIVE: NOT IN THE PUBLIC EDEN REPOSITORY. The source pictures and the packs go only where the
+   Architect names (a private repository or his own machine). Never commit a source picture or a pack to
+   TylerALofall/Eden. The tools below come from Eden; the pictures never go back into it.
+
+2. THE TOOLS (all built by our own compiler from Eden; you only RUN them; never use ImageMagick, Python, gcc or any
+   other program to make or change a picture or a pack file):
+  kct/team/tools/kct_png <in.png> <out.ppm>      PNG -> our full-size binary picture (P6)        [being built]
+  kct/team/tools/kct_jpg <in.jpg> <out.ppm>      JPG -> our full-size binary picture            [being built]
+  kct/team/tools/kct_fit100 <in.ppm> <out.ppm>   any picture -> 100 x 100 = one foot, centered on white [being built]
+  kct/team/tools/kct_collect <package.zip>        the judge: files the pack by address or refuses it whole [PR #8]
+  kct/team/tools/kct_cshell  (command "pack")     our own zip writer                                   [installed]
+  Build each tool with the frozen chain if it is not built: kct/lane_fixed/kct_cc_lane < X.c > x.M1 ; layer5_m0/m0 <
+  x.M1 > x.hex2 ; layer3_hex2_gen2/hex2_gen2 < x.hex2 > X ; chmod +x - every stage exit 0. All paths absolute.
+  WAIT for the tools marked [being built] and [PR #8] to be on Eden main before the first pack.
+
+3. ONE PACK = 50 PICTURES, folder pack_<NNNN>/ (NNNN = 0001, 0002 ...), holding:
+  sight/<name>.ppm   each picture converted (kct_png or kct_jpg) then fitted (kct_fit100): 30,015 bytes each
+  items.xml          one <item> per picture in the one shape:
+                       <class>  the layer exactly as CLASS_LIST_1.txt spells it, e.g. 4 shapes / 1 flat
+                       <name>   the member, exactly as on the list, e.g. triangle
+                       <sound>  sound/<name>.wav  (named; the file is not part of this order and may be missing)
+                       <sight>  sight/<name>.ppm
+                       <context> where a child meets it, from the source picture's own words, plain 7-bit text
+                       <description> what it is, plain 7-bit text
+  SOURCES.txt        one line per picture: <sight file> | <original file name> | <where it came from> |
+                     <sha256 of the original file>
+  PROPOSED_MEMBERS.txt  every picture of the 50 whose subject is NOT on the class list: <original file> |
+                     <subject in plain words> | <the lesson and layer it would belong to> - for the Architect to add
+                     to the list or not. These pictures get no item and no sight file in the pack.
+  One picture per member per pack; the same member never twice in one pack.
+
+4. THE CLOSED LIST: never invent a class, a layer or a member, and never edit CLASS_LIST_1.txt or ITEM_SHAPE_1.xml -
+   they are the Architect's. A subject that is not there goes to PROPOSED_MEMBERS.txt only.
+
+5. PROVE EACH PACK BEFORE HANDING IT IN:
+  a. every sight file: 30,015 bytes, first bytes "P6\n100 100\n255\n";
+  b. zip the pack with the CShell's pack command;
+  c. run kct_collect on it in a fresh bench (a folder holding kct/school/CLASS_LIST_1.txt and empty
+     kct/school/library/items, sight, sound) -> exit 0, and keep its one printed line;
+  d. run it a second time on the same bench -> "0 new, <n> same ...", exit 0.
+  Hand in: the pack's zip, its sha256, the two printed lines, the count of PROPOSED_MEMBERS lines.
+
+6. HOUSE RULES: no Python, no gcc/cc/clang/make, no ImageMagick or other host program touching a picture or a pack;
+   programs write their own files; 7-bit text in every .xml and .txt; say what was not checked; never claim a run you
+   did not make; stop at the first refusal and report it rather than working around it.
