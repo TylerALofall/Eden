@@ -1,4 +1,6 @@
-BATON - read this page first, in every new window, and nothing else until it says so. (Claude keeps it; the Architect
+BATON - start every new window here instead of re-reading the repository (to save your context). You are free to use
+the internet and any reference you need to research a step; only the step's files are built with our compiler and
+nothing else. (Programs we build have no network door - that rule is for the programs, not for you.) (Claude keeps it; the Architect
 rules order and content; Astra builds one step; Kimi checks the prints.) Rules behind it, already standing - do not
 restate: RULINGS_LIST.txt; kct/team/SCHOOL_SCHEMA_PROPOSAL_1.txt with AMENDMENT 1 (every record adds ONE new thing).
 
