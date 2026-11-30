@@ -1,0 +1,1 @@
+T4g.zip | red | reason 7: a byte above 127 or a control byte in an .xml entry

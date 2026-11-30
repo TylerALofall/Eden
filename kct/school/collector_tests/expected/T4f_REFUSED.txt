@@ -1,0 +1,1 @@
+T4f.zip | red | reason 5: sight file is not a raw PPM (first two bytes P6)
