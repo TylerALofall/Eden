@@ -48,7 +48,11 @@ C. File kct/school/STEP_004_PRINTS.txt - predictions FIRST, then every command w
    folder order, colors first; a fingerprint already in the chain is not added again. His to correct.
 NEXT (his order): step 005 VISION PRENATAL - "colors at first are just flashes of solid colors no shapes or form until
 awake": one record per solid color (light only, no shape, no name of a thing), growing from the first days; then the
-glyphs.
+glyphs. SOURCE (the Architect): the shakti_eden- repository, branch Shakti-main, folder eden_out - Visual_art (217
+SVG) and Visual_text (218); every one of Sound_art's 74 names has a picture of the SAME NAME in Visual_art, so a later
+lesson pairs sound and picture by name. The SVGs are W3C (AM-14): each passes once through the pixel regenerator into
+our own pixels or strokes, fingerprinted; the SVG is kept only as the record. Take the files from the repository
+itself - an uploaded zip of it arrived cut off (no directory, last file truncated).
 
 PREVIOUS STEP (kept for reference): 003 - THE CHARACTERS (one record per pattern, each grows from ITS OWN B record).
 
