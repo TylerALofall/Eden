@@ -1,0 +1,52 @@
+SCHOOL SCHEMA PROPOSAL 1 - BINARY TO CHARACTERS TO SCHEMA TO OUTPUT (Claude for the Architect, 2026-11-30; PROPOSED,
+his to correct; the tables and the lesson content are his - log 859, 873). Every record is an <entity> in the form of
+kct/team/CML_MENU_SCHEMA_1.xml (id, name, type, form, description, metadata); a record may point only at a record
+defined ABOVE it. A layer adds only what cannot be written as pointers - so its count of new tokens is the proof of
+order. The school file is its own namespace (school.cml.xml), apart from the game's player letters.
+
+THE ORDER - each layer exists only because the one above made it possible
+  L0 BITS        the machine's sense. One record per 8-bit pattern that means something. Not a lesson.
+  L1 CHARACTERS  made BY a bit pattern: a character record points at its L0 row and adds its readings. Not a lesson.
+  L2 GLYPH+VOICE each character's shape (whole-number strokes, 1000-unit box) and the Architect's voice file, attached
+                 to the character. Still no meaning - shape and sound only.
+  ---- lessons start here: understanding is possible once characters exist and can be used ----
+  LESSON 1  COUNTING     the digits gain quantity: objects counted, glyph, voice on one tick. New tokens: the numbers
+                         (one record each for zero..ten), each pointing at its digit character and a count of objects.
+  LESSON 2  ABCS         the letters gain names and sounds. New tokens: none beyond the letter-name records.
+  LESSON 3  COLORS       patches; each color word is a WORD (Lesson 6 form) introduced with its patch.
+  LESSON 4  SHAPES       outlines first, name second.
+  LESSON 5  BASIC MATH   expressions: numbers + operator characters (+ - =) whose meaning is an action on objects.
+  LESSON 6  WORDS        a word is ONE new token: its meaning. Its spelling is an ordered array of character
+                         pointers (no new characters); its meaning points at an object or context already shown.
+  LESSON 7  PHRASES      ordered arrays of word pointers; one new token per phrase meaning.
+  ...
+  LESSON X  SPEECH AND COMPREHENSION   the Architect's voice of whole sentences checked against what was seen
+                         (sight validates hearing; hearing validates sight); the reverse test - she produces it.
+
+THE RECORDS (one example each; tag names his to change)
+  L0  <entity id="B065"><name>bits_01000001</name><type>data</type><bits>01000001</bits>
+        <description>the bit pattern of A</description></entity>
+      A pattern with no record is refused, never guessed: the school has not heard of it.
+  L1  <entity id="C065"><name>A</name><type>data</type><from>B065</from><decimal>65</decimal><hex>41</hex>
+        <unicode>U+0041</unicode><description>capital A</description></entity>
+  L2  <entity id="G065"><name>A_glyph</name><type>data</type><of>C065</of>
+        <stroke>100 1000 500 0 90</stroke><stroke>500 0 900 1000 90</stroke><stroke>250 550 750 550 80</stroke>
+        <voice>school/voice/C065.wav</voice><description>capital A - two slants and a bar</description></entity>
+      (a stroke: x1 y1 x2 y2 thickness, whole numbers, 1000-unit box; our C draws it at any size, 100 pixels a unit)
+  L1  <entity id="N003"><name>three</name><type>data</type><digit>C051</digit><count>3</count>
+        <voice>school/voice/N003.wav</voice><lesson>L001</lesson><description>the number three</description></entity>
+  L6  <entity id="W001"><name>cat</name><type>data</type><form>array</form>
+        <spell>C099</spell><spell>C097</spell><spell>C116</spell>
+        <means>an object already shown: a fuzzy mammal with claws</means>
+        <voice>school/voice/W001.wav</voice><lesson>L006</lesson><description>the word cat</description></entity>
+  LESSON <entity id="L001"><name>counting</name><type>data</type><form>array</form>
+        <uses>C048</uses> ... <uses>C057</uses><teaches>N000</teaches> ... <teaches>N010</teaches>
+        <description>lesson 1 - uses only L0-L2; teaches the numbers</description></entity>
+
+THE COUNT THAT PROVES THE ORDER (what the order checker prints)
+  CAT, built in order: new characters 0, new glyphs 0, new tokens 1 (W001). Built before its letters: 1 + 3 copies.
+  Per layer: DEFINED (new tokens), REFERENCES (pointers), OUT_OF_ORDER 0, DUPLICATES 0 - the smallest DEFINED with
+  zero out-of-order references is the best order.
+
+OPEN FOR THE ARCHITECT: the tag names; one print glyph style or print + handwriting; which bit patterns L0 holds
+(proposed: the 96 codes 33-128, with 127 and 128 reserved by name); whether numbers (N) come before letters' names.
