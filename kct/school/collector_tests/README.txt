@@ -8,9 +8,9 @@ files pin it, and Claude arbitrates ties.
 THE FOUR TESTS
   T1  T1.zip            4 items, both sight cases. Expect: exit 0,
                       print "collected 4 new, 0 same, 6 files added, 2 missing",
-                      library == expected/T1_library (diff -r),
-                      LIBRARY_INDEX == expected/T1_LIBRARY_INDEX.txt,
-                      MISSING == expected/T1_MISSING.txt.
+                      library == expected/T1_library (diff -r, exact: it
+                      holds LIBRARY_INDEX.txt and MISSING.txt at its root and
+                      names every file by address, as the collector does).
   T2  T2a.zip, T2b.zip  the 4 items split; collect both orders into fresh
                       libraries. Expect: diff -r empty between the two
                       libraries AND between either and expected/T1_library.
@@ -22,12 +22,15 @@ THE FOUR TESTS
                       seventh tag; tags out of order; class not on the
                       list; name not in layer; red again with different
                       context; PNG as sight; byte above 127 in an .xml.
-                      Expect: exit 1 each, library unchanged, REFUSED.txt
+                      Expect: exit 1 each, library unchanged apart from
+                      REFUSED.txt (diff -r -x REFUSED.txt), REFUSED.txt
                       exactly the expected/T4x_REFUSED.txt line.
 
 HOW TO RUN (house rules: our tools only; no host programs on game files)
-  sh kct/team/tools/kct_unzip.sh <package> kct/school/unpacked_<n>
-  kct/team/tools/kct_collect kct/school/unpacked_<n>
+  from a bench folder holding kct/school/CLASS_LIST_1.txt and empty
+  kct/school/library/items, sight and sound folders:
+  <trunk>/kct/team/tools/kct_collect <ABSOLUTE path of the package .zip>
+  (the collector opens the zip itself; a relative path exits 2)
   # T2: two fresh kct/school/library dirs, one per order
   # T4: seed the library with T1 first, copy it aside, refuse against the copy
 
@@ -41,7 +44,7 @@ FORMATS PINNED BY THESE EXPECTED FILES
     whitespace to this layout before comparing.
   LIBRARY_INDEX line:
     <address> | <class> | <name> | sight yes|missing | sound yes|missing | <sha256 of items/<address>.xml>
-    sorted by address as a string.
+    sorted by address, each dotted part as a number (1.1.3 before 1.1.10).
   MISSING line:  <address> <sight|sound> <named path>   sorted by address.
   REFUSED line:  <package basename> | <item name> | <reason as in expected>
   Print line:    collected <n> new, <s> same, <f> files added, <m> missing
