@@ -31,6 +31,7 @@ long collect_sound_name[COLLECT_ROWS];
 long collect_sight_name[COLLECT_ROWS];
 long collect_staged[12288];
 long collect_pending[12288];
+long collect_submitted[COLLECT_ROWS];
 long collect_entries;
 long collect_archive_size;
 char collect_package[4096];
@@ -317,12 +318,34 @@ long collect_load_classes(void) {
     return collect_rows>0 && !collect_problem;
 }
 
-long collect_fields(void) {
+/* A refusal should identify the item even if its first tag is misplaced. */
+char collect_bad_name[4096];
+void collect_identify(char *p) {
+    long n;
+    while (*p && !collect_starts(p,"</item>")) {
+        if (collect_starts(p,"<name>")) {
+            p=p+6;
+            n=0;
+            while (p[n]>=32 && p[n]<=126 && p[n]!='<' && n<4095) {
+                collect_bad_name[n]=p[n];
+                n++;
+            }
+            if (n && collect_starts(p+n,"</name>")) {
+                collect_bad_name[n]=0;
+                collect_subject=collect_bad_name;
+            }
+            return;
+        }
+        p++;
+    }
+}
+
+long collect_fields(long wrapped) {
     char *begin;
     char *end;
     long i;
     char tag[64];
-    collect_cursor=collect_cursor+6;
+    if (wrapped) collect_cursor=collect_cursor+6;
     i=0;
     while (i<6) {
         collect_cursor=collect_skip(collect_cursor);
@@ -330,7 +353,7 @@ long collect_fields(void) {
         collect_append(tag,64,"<");
         collect_append(tag,64,collect_tags[i]);
         collect_append(tag,64,">");
-        if (!collect_starts(collect_cursor,tag)) return collect_fail("tags out of order or missing");
+        if (!collect_starts(collect_cursor,tag)) return collect_fail("reason 1: tags out of order");
         begin=collect_cursor+collect_length_of(tag);
         end=begin;
         while (*end && *end!='<')end++;
@@ -347,7 +370,8 @@ long collect_fields(void) {
         i++;
     }
     collect_cursor=collect_skip(collect_cursor);
-    if (!collect_starts(collect_cursor,"</item>")) return collect_fail("extra or unclosed tag");
+    if (!wrapped) return !*collect_cursor;
+    if (!collect_starts(collect_cursor,"</item>")) return collect_fail("reason 1: item is not exactly the shape (six tags, that order, each once, nothing else)");
     collect_cursor=collect_cursor+7;
     return 1;
 }
@@ -364,8 +388,13 @@ long collect_lookup(void) {
         }
         i++;
     }
-    if (known)collect_fail("name not in layer");
-    else collect_fail("class not on list");
+    if (known) {
+        collect_label[0]=0;
+        collect_append(collect_label,4096,"reason 2: name is not a member of ");
+        collect_append(collect_label,4096,collect_values[0]);
+        collect_fail(collect_label);
+    }
+    else collect_fail("reason 2: class is not a layer on the class list");
     return -1;
 }
 char collect_formatted[COLLECT_LIMIT];
@@ -373,10 +402,9 @@ char collect_formatted[COLLECT_LIMIT];
 long collect_format_item(void) {
     long i;
     collect_formatted[0]=0;
-    collect_append(collect_formatted,COLLECT_LIMIT,"<item>\n");
     i=0;
     while (i<6 && !collect_problem) {
-        collect_append(collect_formatted,COLLECT_LIMIT,"  <");
+        collect_append(collect_formatted,COLLECT_LIMIT,"<");
         collect_append(collect_formatted,COLLECT_LIMIT,collect_tags[i]);
         collect_append(collect_formatted,COLLECT_LIMIT,">");
         collect_append(collect_formatted,COLLECT_LIMIT,collect_values[i]);
@@ -385,7 +413,7 @@ long collect_format_item(void) {
         collect_append(collect_formatted,COLLECT_LIMIT,">\n");
         i++;
     }
-    return collect_append(collect_formatted,COLLECT_LIMIT,"</item>\n") && !collect_problem;
+    return !collect_problem;
 }
 
 long collect_location(long row,long kind) {
@@ -418,7 +446,7 @@ long collect_existing(void) {
             if (n<0) return collect_fail("cannot read filed item");
             collect_xml[n]=0;
             collect_cursor=collect_xml;
-            if (!collect_starts(collect_cursor,"<item>") || !collect_fields() || collect_lookup()!=i || !collect_format_item()) return collect_fail("bad filed item");
+            if (!collect_fields(0) || collect_lookup()!=i || !collect_format_item()) return collect_fail("bad filed item");
             if (collect_length_of(collect_formatted)!=n || !collect_equal(collect_skip(collect_cursor),"")) return collect_fail("bad filed layout");
             if (!collect_remember(i)) return 0;
         }
@@ -488,7 +516,7 @@ long collect_media(long row,long kind,char *name) {
         if (!collect_ends(collect_candidate,"/") && !collect_starts(collect_candidate,"/") && collect_normalize(collect_candidate) && collect_equal(collect_candidate,collect_relative)) {
             n=kz_get(collect_archive,collect_archive_size,i,collect_bytes,COLLECT_LIMIT);
             if (n<0) return collect_fail("bad media entry");
-            if (kind==1 && (n<2 || !collect_match(collect_bytes,"P6",2))) return collect_fail("invalid PPM");
+            if (kind==1 && (n<2 || !collect_match(collect_bytes,"P6",2))) return collect_fail("reason 5: sight file is not a raw PPM (first two bytes P6)");
             if (kind==2 && (n<12 || !collect_match(collect_bytes,"RIFF",4) || !collect_match(collect_bytes+8,"WAVE",4))) return collect_fail("invalid WAV");
             if (collect_staged[slot]) {
                 prev=kz_get(collect_archive,collect_archive_size,collect_staged[slot]-1,collect_prior,COLLECT_LIMIT);
@@ -519,7 +547,13 @@ long collect_scan_items(long entry_no) {
     collect_xml[n]=0;
     i=0;
     while (i<n) {
-        if ((collect_xml[i]<32 && collect_xml[i]!=10 && collect_xml[i]!=13)||collect_xml[i]>126) return collect_fail("non-text XML byte");
+        if ((collect_xml[i]<32 && collect_xml[i]!=10 && collect_xml[i]!=13)||collect_xml[i]>126) {
+            long start;
+            start=i;
+            while (start>0 && !collect_starts(collect_xml+start,"<item>")) start--;
+            if (collect_starts(collect_xml+start,"<item>")) collect_identify(collect_xml+start+6);
+            return collect_fail("reason 7: a byte above 127 or a control byte in an .xml entry");
+        }
         i++;
     }
     collect_cursor=collect_xml;
@@ -533,11 +567,20 @@ long collect_scan_items(long entry_no) {
         }
         else if (collect_starts(collect_cursor,"<item>")) {
             collect_subject=collect_entry;
-            if (!collect_fields()) return 0;
+            collect_identify(collect_cursor+6);
+            if (!collect_fields(1)) return 0;
             row=collect_lookup();
             if (row<0 || !collect_format_item()) return 0;
+            collect_submitted[row]=1;
             if (collect_canonical[row]) {
-                if (!collect_equal(collect_pool+collect_canonical[row],collect_formatted)) return collect_fail("different item at address");
+                if (!collect_equal(collect_pool+collect_canonical[row],collect_formatted)) {
+                    if (collect_pending[row*3]) return collect_fail("reason 4: different content for repeated address");
+                    collect_label[0]=0;
+                    collect_append(collect_label,4096,"reason 3: address ");
+                    collect_append(collect_label,4096,collect_pool+collect_addresses[row]);
+                    collect_append(collect_label,4096," already filed with different content (an address is permanent)");
+                    return collect_fail(collect_label);
+                }
                 collect_same_count++;
             }
             else {
@@ -577,6 +620,8 @@ long collect_report_media(long row,long kind) {
         tag="sound";
         name=collect_pool+collect_sound_name[row];
     }
+    /* Console counts this package; MISSING.txt describes the whole library. */
+    if (collect_submitted[row] && !collect_staged[row*3+kind]) collect_missing_count++;
     present=collect_available(row,kind);
     if (present<0) return collect_fail("cannot read library");
     collect_append(collect_index_text,COLLECT_LIMIT," | ");
@@ -584,27 +629,53 @@ long collect_report_media(long row,long kind) {
     if (present)collect_append(collect_index_text,COLLECT_LIMIT," yes");
     else {
         collect_append(collect_index_text,COLLECT_LIMIT," missing");
-        collect_missing_count++;
         collect_append(collect_missing_text,COLLECT_LIMIT,collect_pool+collect_addresses[row]);
-        collect_append(collect_missing_text,COLLECT_LIMIT," | ");
+        collect_append(collect_missing_text,COLLECT_LIMIT," ");
         collect_append(collect_missing_text,COLLECT_LIMIT,tag);
-        collect_append(collect_missing_text,COLLECT_LIMIT," | ");
+        collect_append(collect_missing_text,COLLECT_LIMIT," ");
         collect_append(collect_missing_text,COLLECT_LIMIT,name);
         collect_append(collect_missing_text,COLLECT_LIMIT,"\n");
     }
     return !collect_problem;
 }
 
+/* Piece C pins lexical address order in both reports. */
+long collect_before(long a,long b) {
+    char *x;
+    char *y;
+    x=collect_pool+collect_addresses[a];
+    y=collect_pool+collect_addresses[b];
+    while (*x && *x==*y) { x++; y++; }
+    return *x<*y;
+}
 long collect_reports(void) {
     char *alphabet;
     long i;
     long j;
     long b;
     char *item;
-    alphabet="0123456789abcdef";
+    long order[4096];
+    long count;
+    long pos;
+    count=0;
     i=0;
     while (i<collect_rows) {
         if (collect_canonical[i]) {
+            pos=count;
+            while (pos && collect_before(i,order[pos-1])) {
+                order[pos]=order[pos-1];
+                pos--;
+            }
+            order[pos]=i;
+            count++;
+        }
+        i++;
+    }
+    alphabet="0123456789abcdef";
+    pos=0;
+    while (pos<count) {
+        i=order[pos];
+        {
             item=collect_pool+collect_canonical[i];
             kct_sha256(item,collect_length_of(item),collect_digest);
             j=0;
@@ -625,7 +696,7 @@ long collect_reports(void) {
             collect_append(collect_index_text,COLLECT_LIMIT,"\n");
             if (collect_problem) return 0;
         }
-        i++;
+        pos++;
     }
     return 1;
 }
@@ -665,7 +736,9 @@ long collect_refused(void) {
     char line[16384];
     long i;
     line[0]=0;
-    collect_append(line,16384,collect_package);
+    i=collect_length_of(collect_package);
+    while (i && collect_package[i-1]!='/') i--;
+    collect_append(line,16384,collect_package+i);
     collect_append(line,16384," | ");
     collect_append(line,16384,collect_subject);
     collect_append(line,16384," | ");
@@ -722,9 +795,10 @@ int main(void) {
     collect_number(summary,256,collect_same_count);
     collect_append(summary,256," same, ");
     collect_number(summary,256,collect_file_count);
-    collect_append(summary,256," files added, ");
+    if (collect_file_count==1) collect_append(summary,256," file added, ");
+    else collect_append(summary,256," files added, ");
     collect_number(summary,256,collect_missing_count);
-    collect_append(summary,256," missing.\n");
+    collect_append(summary,256," missing\n");
     if (!collect_write_all(1,summary,collect_length_of(summary))) return 2;
     return 0;
 }
