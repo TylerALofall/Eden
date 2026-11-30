@@ -1,0 +1,86 @@
+Predictions before running
+Frozen build stages 0/0/0. Both ordered runs exit 0; cmp exits 0.
+241 definitions, 240 references, 1 root, all faults 0.
+Reorder L003 before L002: OUT_OF_ORDER 1. Second adds on L004: ADDS_NOT_ONE 1.
+Repeat L001 with id L005: DUPLICATES 1, 242 definitions and 241 references.
+Each negative exits 1. All other fault counts stay 0.
+
+Four records copied in order from CURRENT STEP in BATON at 24688bb.
+
+$ bench/kct_cc_lane < light005/kct_order_check_2.c > light005/check.m1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
+$ bench/m0 < light005/check.m1 > light005/check.hex
+
+exit 0
+$ bench/hex2_gen2 < light005/check.hex > light005/check.elf
+
+exit 0
+$ chmod +x light005/check.elf
+
+exit 0
+$ light005/check.elf light005/STEP_001_FIRST_DAYS.cml.xml light005/STEP_002_BIT_PATTERNS.cml.xml light005/STEP_003_CHARACTERS.cml.xml light005/STEP_004_VOICE.cml.xml light005/STEP_005_LIGHT.cml.xml light005/a.txt
+
+exit 0
+$ tail -n 7 light005/a.txt
+DEFINED 241
+REFERENCES 240
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ light005/check.elf light005/STEP_001_FIRST_DAYS.cml.xml light005/STEP_002_BIT_PATTERNS.cml.xml light005/STEP_003_CHARACTERS.cml.xml light005/STEP_004_VOICE.cml.xml light005/STEP_005_LIGHT.cml.xml light005/b.txt
+
+exit 0
+$ tail -n 7 light005/b.txt
+DEFINED 241
+REFERENCES 240
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ light005/check.elf light005/STEP_001_FIRST_DAYS.cml.xml light005/STEP_002_BIT_PATTERNS.cml.xml light005/STEP_003_CHARACTERS.cml.xml light005/STEP_004_VOICE.cml.xml light005/reorder.xml light005/order.txt
+
+exit 1
+$ tail -n 7 light005/order.txt
+DEFINED 241
+REFERENCES 240
+ROOTS 1
+OUT_OF_ORDER 1
+DUPLICATES 0
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ light005/check.elf light005/STEP_001_FIRST_DAYS.cml.xml light005/STEP_002_BIT_PATTERNS.cml.xml light005/STEP_003_CHARACTERS.cml.xml light005/STEP_004_VOICE.cml.xml light005/adds.xml light005/adds.txt
+
+exit 1
+$ tail -n 7 light005/adds.txt
+DEFINED 241
+REFERENCES 240
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 0
+ADDS_NOT_ONE 1
+MALFORMED 0
+exit 0
+$ light005/check.elf light005/STEP_001_FIRST_DAYS.cml.xml light005/STEP_002_BIT_PATTERNS.cml.xml light005/STEP_003_CHARACTERS.cml.xml light005/STEP_004_VOICE.cml.xml light005/dup.xml light005/dup.txt
+
+exit 1
+$ tail -n 7 light005/dup.txt
+DEFINED 242
+REFERENCES 241
+ROOTS 1
+OUT_OF_ORDER 0
+DUPLICATES 1
+ADDS_NOT_ONE 0
+MALFORMED 0
+exit 0
+$ cmp light005/a.txt light005/b.txt
+
+exit 0
