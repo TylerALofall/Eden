@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- HER WORD LIST, level 3, made by kct_herwords (our compiler) from the school library's index and the big
+     dictionary (log 1002: school words only for now, in teaching order). Each word is spelled key by key - every
+     step a ref to its key in the key tree, /keys/<seven bits> - and its end points at the dictionary entry
+     (/forms/.../end), with its teaching order and the lessons that teach it (citations). Nothing copied: it points.
+     A word, once here, is never taken away. -->
+<item name="eden">
+  <item name="words">
+    <item name="b" ref="/keys/1/1/0/0/0/1/0">
+      <item name="i" ref="/keys/1/1/0/1/0/0/1">
+        <item name="l" ref="/keys/1/1/0/1/1/0/0">
+          <item name="l" ref="/keys/1/1/0/1/1/0/0">
+            <item name="i" ref="/keys/1/1/0/1/0/0/1">
+              <item name="o" ref="/keys/1/1/0/1/1/1/1">
+                <item name="n" ref="/keys/1/1/0/1/1/1/0">
+                  <item name="end">
+                    <item name="dictionary" ref="/forms/b/i/l/l/i/o/n/end"/>
+                    <item name="order" value="30"/>
+                    <item name="taught">
+                      <item name="1" value="1.4.10"/>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="l" ref="/keys/1/1/0/1/1/0/0">
+        <item name="a" ref="/keys/1/1/0/0/0/0/1">
+          <item name="c" ref="/keys/1/1/0/0/0/1/1">
+            <item name="k" ref="/keys/1/1/0/1/0/1/1">
+              <item name="end">
+                <item name="dictionary" ref="/forms/b/l/a/c/k/end"/>
+                <item name="order" value="19"/>
+                <item name="taught">
+                  <item name="1" value="0.1.45"/>
+                  <item name="2" value="0.2.8"/>
+                  <item name="3" value="0.3.8"/>
+                  <item name="4" value="3.2.5"/>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+        <item name="u" ref="/keys/1/1/1/0/1/0/1">
+          <item name="e" ref="/keys/1/1/0/0/1/0/1">
+            <item name="end">
+              <item name="dictionary" ref="/forms/b/l/u/e/end"/>
+              <item name="order" value="14"/>
+              <item name="taught">
+                <item name="1" value="0.1.40"/>
+                <item name="2" value="0.2.3"/>
+                <item name="3" value="0.3.3"/>
+                <item name="4" value="3.1.3"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="c" ref="/keys/1/1/0/0/0/1/1">
+      <item name="u" ref="/keys/1/1/1/0/1/0/1">
+        <item name="b" ref="/keys/1/1/0/0/0/1/0">
+          <item name="e" ref="/keys/1/1/0/0/1/0/1">
+            <item name="end">
+              <item name="dictionary" ref="/forms/c/u/b/e/end"/>
+              <item name="order" value="24"/>
+              <item name="taught">
+                <item name="1" value="1.4.4"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="y" ref="/keys/1/1/1/1/0/0/1">
+        <item name="a" ref="/keys/1/1/0/0/0/0/1">
+          <item name="n" ref="/keys/1/1/0/1/1/1/0">
+            <item name="end">
+              <item name="dictionary" ref="/forms/c/y/a/n/end"/>
+              <item name="order" value="16"/>
+              <item name="taught">
+                <item name="1" value="0.1.42"/>
+                <item name="2" value="0.2.5"/>
+                <item name="3" value="0.3.5"/>
+                <item name="4" value="3.2.2"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="d" ref="/keys/1/1/0/0/1/0/0">
+      <item name="o" ref="/keys/1/1/0/1/1/1/1">
+        <item name="t" ref="/keys/1/1/1/0/1/0/0">
+          <item name="end">
+            <item name="dictionary" ref="/forms/d/o/t/end"/>
+            <item name="order" value="20"/>
+            <item name="taught">
+              <item name="1" value="1.1.1"/>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="e" ref="/keys/1/1/0/0/1/0/1">
+      <item name="i" ref="/keys/1/1/0/1/0/0/1">
+        <item name="g" ref="/keys/1/1/0/0/1/1/1">
+          <item name="h" ref="/keys/1/1/0/1/0/0/0">
+            <item name="t" ref="/keys/1/1/1/0/1/0/0">
+              <item name="end">
+                <item name="dictionary" ref="/forms/e/i/g/h/t/end"/>
+                <item name="order" value="9"/>
+                <item name="taught">
+                  <item name="1" value="0.1.9"/>
+                  <item name="2" value="2.3.9"/>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="f" ref="/keys/1/1/0/0/1/1/0">
+      <item name="i" ref="/keys/1/1/0/1/0/0/1">
+        <item name="v" ref="/keys/1/1/1/0/1/1/0">
+          <item name="e" ref="/keys/1/1/0/0/1/0/1">
+            <item name="end">
+              <item name="dictionary" ref="/forms/f/i/v/e/end"/>
+              <item name="order" value="6"/>
+              <item name="taught">
+                <item name="1" value="0.1.6"/>
+                <item name="2" value="2.3.6"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="l" ref="/keys/1/1/0/1/1/0/0">
+        <item name="a" ref="/keys/1/1/0/0/0/0/1">
+          <item name="t" ref="/keys/1/1/1/0/1/0/0">
+            <item name="end">
+              <item name="dictionary" ref="/forms/f/l/a/t/end"/>
+              <item name="order" value="23"/>
+              <item name="taught">
+                <item name="1" value="1.4.3"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="o" ref="/keys/1/1/0/1/1/1/1">
+        <item name="u" ref="/keys/1/1/1/0/1/0/1">
+          <item name="r" ref="/keys/1/1/1/0/0/1/0">
+            <item name="end">
+              <item name="dictionary" ref="/forms/f/o/u/r/end"/>
+              <item name="order" value="5"/>
+              <item name="taught">
+                <item name="1" value="0.1.5"/>
+                <item name="2" value="2.3.5"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="g" ref="/keys/1/1/0/0/1/1/1">
+      <item name="r" ref="/keys/1/1/1/0/0/1/0">
+        <item name="e" ref="/keys/1/1/0/0/1/0/1">
+          <item name="e" ref="/keys/1/1/0/0/1/0/1">
+            <item name="n" ref="/keys/1/1/0/1/1/1/0">
+              <item name="end">
+                <item name="dictionary" ref="/forms/g/r/e/e/n/end"/>
+                <item name="order" value="13"/>
+                <item name="taught">
+                  <item name="1" value="0.1.39"/>
+                  <item name="2" value="0.2.2"/>
+                  <item name="3" value="0.3.2"/>
+                  <item name="4" value="3.1.2"/>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="h" ref="/keys/1/1/0/1/0/0/0">
+      <item name="e" ref="/keys/1/1/0/0/1/0/1">
+        <item name="x" ref="/keys/1/1/1/1/0/0/0">
+          <item name="a" ref="/keys/1/1/0/0/0/0/1">
+            <item name="g" ref="/keys/1/1/0/0/1/1/1">
+              <item name="o" ref="/keys/1/1/0/1/1/1/1">
+                <item name="n" ref="/keys/1/1/0/1/1/1/0">
+                  <item name="end">
+                    <item name="dictionary" ref="/forms/h/e/x/a/g/o/n/end"/>
+                    <item name="order" value="34"/>
+                    <item name="taught">
+                      <item name="1" value="4.1.4"/>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="u" ref="/keys/1/1/1/0/1/0/1">
+        <item name="n" ref="/keys/1/1/0/1/1/1/0">
+          <item name="d" ref="/keys/1/1/0/0/1/0/0">
+            <item name="r" ref="/keys/1/1/1/0/0/1/0">
+              <item name="e" ref="/keys/1/1/0/0/1/0/1">
+                <item name="d" ref="/keys/1/1/0/0/1/0/0">
+                  <item name=" " ref="/keys/0/1/0/0/0/0/0">
+                    <item name="m" ref="/keys/1/1/0/1/1/0/1">
+                      <item name="i" ref="/keys/1/1/0/1/0/0/1">
+                        <item name="l" ref="/keys/1/1/0/1/1/0/0">
+                          <item name="l" ref="/keys/1/1/0/1/1/0/0">
+                            <item name="i" ref="/keys/1/1/0/1/0/0/1">
+                              <item name="o" ref="/keys/1/1/0/1/1/1/1">
+                                <item name="n" ref="/keys/1/1/0/1/1/1/0">
+                                  <item name="end">
+                                    <item name="dictionary" ref="/forms/h/u/n/d/r/e/d/ /m/i/l/l/i/o/n/end"/>
+                                    <item name="order" value="29"/>
+                                    <item name="taught">
+                                      <item name="1" value="1.4.9"/>
+                                    </item>
+                                  </item>
+                                </item>
+                              </item>
+                            </item>
+                          </item>
+                        </item>
+                      </item>
+                    </item>
+                    <item name="t" ref="/keys/1/1/1/0/1/0/0">
+                      <item name="h" ref="/keys/1/1/0/1/0/0/0">
+                        <item name="o" ref="/keys/1/1/0/1/1/1/1">
+                          <item name="u" ref="/keys/1/1/1/0/1/0/1">
+                            <item name="s" ref="/keys/1/1/1/0/0/1/1">
+                              <item name="a" ref="/keys/1/1/0/0/0/0/1">
+                                <item name="n" ref="/keys/1/1/0/1/1/1/0">
+                                  <item name="d" ref="/keys/1/1/0/0/1/0/0">
+                                    <item name="end">
+                                      <item name="dictionary" ref="/forms/h/u/n/d/r/e/d/ /t/h/o/u/s/a/n/d/end"/>
+                                      <item name="order" value="26"/>
+                                      <item name="taught">
+                                        <item name="1" value="1.4.6"/>
+                                      </item>
+                                    </item>
+                                  </item>
+                                </item>
+                              </item>
+                            </item>
+                          </item>
+                        </item>
+                      </item>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="m" ref="/keys/1/1/0/1/1/0/1">
+      <item name="a" ref="/keys/1/1/0/0/0/0/1">
+        <item name="g" ref="/keys/1/1/0/0/1/1/1">
+          <item name="e" ref="/keys/1/1/0/0/1/0/1">
+            <item name="n" ref="/keys/1/1/0/1/1/1/0">
+              <item name="t" ref="/keys/1/1/1/0/1/0/0">
+                <item name="a" ref="/keys/1/1/0/0/0/0/1">
+                  <item name="end">
+                    <item name="dictionary" ref="/forms/m/a/g/e/n/t/a/end"/>
+                    <item name="order" value="17"/>
+                    <item name="taught">
+                      <item name="1" value="0.1.43"/>
+                      <item name="2" value="0.2.6"/>
+                      <item name="3" value="0.3.6"/>
+                      <item name="4" value="3.2.3"/>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="i" ref="/keys/1/1/0/1/0/0/1">
+        <item name="l" ref="/keys/1/1/0/1/1/0/0">
+          <item name="l" ref="/keys/1/1/0/1/1/0/0">
+            <item name="i" ref="/keys/1/1/0/1/0/0/1">
+              <item name="o" ref="/keys/1/1/0/1/1/1/1">
+                <item name="n" ref="/keys/1/1/0/1/1/1/0">
+                  <item name="end">
+                    <item name="dictionary" ref="/forms/m/i/l/l/i/o/n/end"/>
+                    <item name="order" value="27"/>
+                    <item name="taught">
+                      <item name="1" value="1.4.7"/>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="n" ref="/keys/1/1/0/1/1/1/0">
+      <item name="i" ref="/keys/1/1/0/1/0/0/1">
+        <item name="n" ref="/keys/1/1/0/1/1/1/0">
+          <item name="e" ref="/keys/1/1/0/0/1/0/1">
+            <item name="end">
+              <item name="dictionary" ref="/forms/n/i/n/e/end"/>
+              <item name="order" value="10"/>
+              <item name="taught">
+                <item name="1" value="0.1.10"/>
+                <item name="2" value="2.3.10"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="o" ref="/keys/1/1/0/1/1/1/1">
+      <item name="n" ref="/keys/1/1/0/1/1/1/0">
+        <item name="e" ref="/keys/1/1/0/0/1/0/1">
+          <item name="end">
+            <item name="dictionary" ref="/forms/o/n/e/end"/>
+            <item name="order" value="2"/>
+            <item name="taught">
+              <item name="1" value="0.1.2"/>
+              <item name="2" value="2.3.2"/>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="p" ref="/keys/1/1/1/0/0/0/0">
+      <item name="e" ref="/keys/1/1/0/0/1/0/1">
+        <item name="n" ref="/keys/1/1/0/1/1/1/0">
+          <item name="t" ref="/keys/1/1/1/0/1/0/0">
+            <item name="a" ref="/keys/1/1/0/0/0/0/1">
+              <item name="g" ref="/keys/1/1/0/0/1/1/1">
+                <item name="o" ref="/keys/1/1/0/1/1/1/1">
+                  <item name="n" ref="/keys/1/1/0/1/1/1/0">
+                    <item name="end">
+                      <item name="dictionary" ref="/forms/p/e/n/t/a/g/o/n/end"/>
+                      <item name="order" value="33"/>
+                      <item name="taught">
+                        <item name="1" value="4.1.3"/>
+                      </item>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="r" ref="/keys/1/1/1/0/0/1/0">
+      <item name="e" ref="/keys/1/1/0/0/1/0/1">
+        <item name="d" ref="/keys/1/1/0/0/1/0/0">
+          <item name="end">
+            <item name="dictionary" ref="/forms/r/e/d/end"/>
+            <item name="order" value="12"/>
+            <item name="taught">
+              <item name="1" value="0.1.38"/>
+              <item name="2" value="0.2.1"/>
+              <item name="3" value="0.3.1"/>
+              <item name="4" value="3.1.1"/>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="o" ref="/keys/1/1/0/1/1/1/1">
+        <item name="d" ref="/keys/1/1/0/0/1/0/0">
+          <item name="end">
+            <item name="dictionary" ref="/forms/r/o/d/end"/>
+            <item name="order" value="22"/>
+            <item name="taught">
+              <item name="1" value="1.4.2"/>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="s" ref="/keys/1/1/1/0/0/1/1">
+      <item name="e" ref="/keys/1/1/0/0/1/0/1">
+        <item name="v" ref="/keys/1/1/1/0/1/1/0">
+          <item name="e" ref="/keys/1/1/0/0/1/0/1">
+            <item name="n" ref="/keys/1/1/0/1/1/1/0">
+              <item name="end">
+                <item name="dictionary" ref="/forms/s/e/v/e/n/end"/>
+                <item name="order" value="8"/>
+                <item name="taught">
+                  <item name="1" value="0.1.8"/>
+                  <item name="2" value="2.3.8"/>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="i" ref="/keys/1/1/0/1/0/0/1">
+        <item name="x" ref="/keys/1/1/1/1/0/0/0">
+          <item name="end">
+            <item name="dictionary" ref="/forms/s/i/x/end"/>
+            <item name="order" value="7"/>
+            <item name="taught">
+              <item name="1" value="0.1.7"/>
+              <item name="2" value="2.3.7"/>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="q" ref="/keys/1/1/1/0/0/0/1">
+        <item name="u" ref="/keys/1/1/1/0/1/0/1">
+          <item name="a" ref="/keys/1/1/0/0/0/0/1">
+            <item name="r" ref="/keys/1/1/1/0/0/1/0">
+              <item name="e" ref="/keys/1/1/0/0/1/0/1">
+                <item name="end">
+                  <item name="dictionary" ref="/forms/s/q/u/a/r/e/end"/>
+                  <item name="order" value="32"/>
+                  <item name="taught">
+                    <item name="1" value="4.1.2"/>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="t" ref="/keys/1/1/1/0/1/0/0">
+      <item name="e" ref="/keys/1/1/0/0/1/0/1">
+        <item name="n" ref="/keys/1/1/0/1/1/1/0">
+          <item name="end">
+            <item name="dictionary" ref="/forms/t/e/n/end"/>
+            <item name="order" value="11"/>
+            <item name="taught">
+              <item name="1" value="0.1.11"/>
+              <item name="2" value="1.3.1"/>
+              <item name="3" value="2.3.11"/>
+            </item>
+          </item>
+          <item name=" " ref="/keys/0/1/0/0/0/0/0">
+            <item name="m" ref="/keys/1/1/0/1/1/0/1">
+              <item name="i" ref="/keys/1/1/0/1/0/0/1">
+                <item name="l" ref="/keys/1/1/0/1/1/0/0">
+                  <item name="l" ref="/keys/1/1/0/1/1/0/0">
+                    <item name="i" ref="/keys/1/1/0/1/0/0/1">
+                      <item name="o" ref="/keys/1/1/0/1/1/1/1">
+                        <item name="n" ref="/keys/1/1/0/1/1/1/0">
+                          <item name="end">
+                            <item name="dictionary" ref="/forms/t/e/n/ /m/i/l/l/i/o/n/end"/>
+                            <item name="order" value="28"/>
+                            <item name="taught">
+                              <item name="1" value="1.4.8"/>
+                            </item>
+                          </item>
+                        </item>
+                      </item>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+            <item name="t" ref="/keys/1/1/1/0/1/0/0">
+              <item name="h" ref="/keys/1/1/0/1/0/0/0">
+                <item name="o" ref="/keys/1/1/0/1/1/1/1">
+                  <item name="u" ref="/keys/1/1/1/0/1/0/1">
+                    <item name="s" ref="/keys/1/1/1/0/0/1/1">
+                      <item name="a" ref="/keys/1/1/0/0/0/0/1">
+                        <item name="n" ref="/keys/1/1/0/1/1/1/0">
+                          <item name="d" ref="/keys/1/1/0/0/1/0/0">
+                            <item name="end">
+                              <item name="dictionary" ref="/forms/t/e/n/ /t/h/o/u/s/a/n/d/end"/>
+                              <item name="order" value="25"/>
+                              <item name="taught">
+                                <item name="1" value="1.4.5"/>
+                              </item>
+                            </item>
+                          </item>
+                        </item>
+                      </item>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="h" ref="/keys/1/1/0/1/0/0/0">
+        <item name="r" ref="/keys/1/1/1/0/0/1/0">
+          <item name="e" ref="/keys/1/1/0/0/1/0/1">
+            <item name="e" ref="/keys/1/1/0/0/1/0/1">
+              <item name="end">
+                <item name="dictionary" ref="/forms/t/h/r/e/e/end"/>
+                <item name="order" value="4"/>
+                <item name="taught">
+                  <item name="1" value="0.1.4"/>
+                  <item name="2" value="2.3.4"/>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="r" ref="/keys/1/1/1/0/0/1/0">
+        <item name="i" ref="/keys/1/1/0/1/0/0/1">
+          <item name="a" ref="/keys/1/1/0/0/0/0/1">
+            <item name="n" ref="/keys/1/1/0/1/1/1/0">
+              <item name="g" ref="/keys/1/1/0/0/1/1/1">
+                <item name="l" ref="/keys/1/1/0/1/1/0/0">
+                  <item name="e" ref="/keys/1/1/0/0/1/0/1">
+                    <item name="end">
+                      <item name="dictionary" ref="/forms/t/r/i/a/n/g/l/e/end"/>
+                      <item name="order" value="31"/>
+                      <item name="taught">
+                        <item name="1" value="4.1.1"/>
+                      </item>
+                    </item>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="w" ref="/keys/1/1/1/0/1/1/1">
+        <item name="o" ref="/keys/1/1/0/1/1/1/1">
+          <item name="end">
+            <item name="dictionary" ref="/forms/t/w/o/end"/>
+            <item name="order" value="3"/>
+            <item name="taught">
+              <item name="1" value="0.1.3"/>
+              <item name="2" value="2.3.3"/>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="u" ref="/keys/1/1/1/0/1/0/1">
+      <item name="n" ref="/keys/1/1/0/1/1/1/0">
+        <item name="i" ref="/keys/1/1/0/1/0/0/1">
+          <item name="t" ref="/keys/1/1/1/0/1/0/0">
+            <item name="end">
+              <item name="dictionary" ref="/forms/u/n/i/t/end"/>
+              <item name="order" value="21"/>
+              <item name="taught">
+                <item name="1" value="1.4.1"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="w" ref="/keys/1/1/1/0/1/1/1">
+      <item name="h" ref="/keys/1/1/0/1/0/0/0">
+        <item name="i" ref="/keys/1/1/0/1/0/0/1">
+          <item name="t" ref="/keys/1/1/1/0/1/0/0">
+            <item name="e" ref="/keys/1/1/0/0/1/0/1">
+              <item name="end">
+                <item name="dictionary" ref="/forms/w/h/i/t/e/end"/>
+                <item name="order" value="18"/>
+                <item name="taught">
+                  <item name="1" value="0.1.44"/>
+                  <item name="2" value="0.2.7"/>
+                  <item name="3" value="0.3.7"/>
+                  <item name="4" value="3.2.4"/>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="y" ref="/keys/1/1/1/1/0/0/1">
+      <item name="e" ref="/keys/1/1/0/0/1/0/1">
+        <item name="l" ref="/keys/1/1/0/1/1/0/0">
+          <item name="l" ref="/keys/1/1/0/1/1/0/0">
+            <item name="o" ref="/keys/1/1/0/1/1/1/1">
+              <item name="w" ref="/keys/1/1/1/0/1/1/1">
+                <item name="end">
+                  <item name="dictionary" ref="/forms/y/e/l/l/o/w/end"/>
+                  <item name="order" value="15"/>
+                  <item name="taught">
+                    <item name="1" value="0.1.41"/>
+                    <item name="2" value="0.2.4"/>
+                    <item name="3" value="0.3.4"/>
+                    <item name="4" value="3.2.1"/>
+                  </item>
+                </item>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="z" ref="/keys/1/1/1/1/0/1/0">
+      <item name="e" ref="/keys/1/1/0/0/1/0/1">
+        <item name="r" ref="/keys/1/1/1/0/0/1/0">
+          <item name="o" ref="/keys/1/1/0/1/1/1/1">
+            <item name="end">
+              <item name="dictionary" ref="/forms/z/e/r/o/end"/>
+              <item name="order" value="1"/>
+              <item name="taught">
+                <item name="1" value="0.1.1"/>
+                <item name="2" value="2.3.1"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+  </item>
+  <item name="in_order">
+    <item name="1" ref="/words/z/e/r/o/end"/>
+    <item name="2" ref="/words/o/n/e/end"/>
+    <item name="3" ref="/words/t/w/o/end"/>
+    <item name="4" ref="/words/t/h/r/e/e/end"/>
+    <item name="5" ref="/words/f/o/u/r/end"/>
+    <item name="6" ref="/words/f/i/v/e/end"/>
+    <item name="7" ref="/words/s/i/x/end"/>
+    <item name="8" ref="/words/s/e/v/e/n/end"/>
+    <item name="9" ref="/words/e/i/g/h/t/end"/>
+    <item name="10" ref="/words/n/i/n/e/end"/>
+    <item name="11" ref="/words/t/e/n/end"/>
+    <item name="12" ref="/words/r/e/d/end"/>
+    <item name="13" ref="/words/g/r/e/e/n/end"/>
+    <item name="14" ref="/words/b/l/u/e/end"/>
+    <item name="15" ref="/words/y/e/l/l/o/w/end"/>
+    <item name="16" ref="/words/c/y/a/n/end"/>
+    <item name="17" ref="/words/m/a/g/e/n/t/a/end"/>
+    <item name="18" ref="/words/w/h/i/t/e/end"/>
+    <item name="19" ref="/words/b/l/a/c/k/end"/>
+    <item name="20" ref="/words/d/o/t/end"/>
+    <item name="21" ref="/words/u/n/i/t/end"/>
+    <item name="22" ref="/words/r/o/d/end"/>
+    <item name="23" ref="/words/f/l/a/t/end"/>
+    <item name="24" ref="/words/c/u/b/e/end"/>
+    <item name="25" ref="/words/t/e/n/ /t/h/o/u/s/a/n/d/end"/>
+    <item name="26" ref="/words/h/u/n/d/r/e/d/ /t/h/o/u/s/a/n/d/end"/>
+    <item name="27" ref="/words/m/i/l/l/i/o/n/end"/>
+    <item name="28" ref="/words/t/e/n/ /m/i/l/l/i/o/n/end"/>
+    <item name="29" ref="/words/h/u/n/d/r/e/d/ /m/i/l/l/i/o/n/end"/>
+    <item name="30" ref="/words/b/i/l/l/i/o/n/end"/>
+    <item name="31" ref="/words/t/r/i/a/n/g/l/e/end"/>
+    <item name="32" ref="/words/s/q/u/a/r/e/end"/>
+    <item name="33" ref="/words/p/e/n/t/a/g/o/n/end"/>
+    <item name="34" ref="/words/h/e/x/a/g/o/n/end"/>
+  </item>
+</item>

@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- THE KEY TREE, version 3, made by kct_keytree (our compiler), in the one shape. From the absolute bottom: on/off,
+     then 0 / 1 at every level. Seven levels down, each path IS one key - its bits are the key's code; the leaf's value is
+     its class (space, mark, digit, capital, small, control). Only her keys exist (ASCII 32-127): a branch that reaches
+     none of them is not written. No IDs: a key is found by its path, /keys/<seven bits>; its code, hex and Unicode
+     number are read from the path. The words grow on these leaves (her list points at them). -->
+<item name="eden">
+  <item name="keys">
+    <item name="0">
+      <item name="1">
+        <item name="0">
+          <item name="0">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="space"/>
+                  <item name="1" value="mark"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+          </item>
+          <item name="1">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+          </item>
+        </item>
+        <item name="1">
+          <item name="0">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="digit"/>
+                  <item name="1" value="digit"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="digit"/>
+                  <item name="1" value="digit"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="digit"/>
+                  <item name="1" value="digit"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="digit"/>
+                  <item name="1" value="digit"/>
+              </item>
+            </item>
+          </item>
+          <item name="1">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="digit"/>
+                  <item name="1" value="digit"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+    <item name="1">
+      <item name="0">
+        <item name="0">
+          <item name="0">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="capital"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+            </item>
+          </item>
+          <item name="1">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+            </item>
+          </item>
+        </item>
+        <item name="1">
+          <item name="0">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+            </item>
+          </item>
+          <item name="1">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="capital"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="capital"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+      <item name="1">
+        <item name="0">
+          <item name="0">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="small"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+            </item>
+          </item>
+          <item name="1">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+            </item>
+          </item>
+        </item>
+        <item name="1">
+          <item name="0">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+            </item>
+          </item>
+          <item name="1">
+            <item name="0">
+              <item name="0">
+                  <item name="0" value="small"/>
+                  <item name="1" value="small"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="small"/>
+                  <item name="1" value="mark"/>
+              </item>
+            </item>
+            <item name="1">
+              <item name="0">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="mark"/>
+              </item>
+              <item name="1">
+                  <item name="0" value="mark"/>
+                  <item name="1" value="control"/>
+              </item>
+            </item>
+          </item>
+        </item>
+      </item>
+    </item>
+  </item>
+</item>
