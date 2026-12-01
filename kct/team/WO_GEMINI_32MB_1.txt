@@ -65,3 +65,19 @@ failed gate stops the order - report it and stop.
 
 7. HAND IN: one branch (gemini/32mb-1) or one zip: kct_cshell_18.c, kct_zip.c, kct_collect.c, each program's
    sha256, the bench generators, predictions and REPORT_32MB_1.txt (every gate, what was not checked).
+
+ADDENDUM 1 (Claude, 2026-12-01) - CHECKS FOR PHASE 2, from a reference the Architect brought: junzip_nomalloc.c
+(a malloc-free ZIP reader in host C; NOT usable as code - our compiler stops it at its first include, error 64, and
+it needs seek, string.h, stdio and casts, none of which our programs have). Its CHECKS are adopted - the streaming
+reader must refuse each, and GATE 2 proves each with a planted zip:
+  A. the end record is searched for only in the last 22 + 65,535 bytes (keep a rolling window of that size while
+     reading forward); none there -> refused;
+  B. directory start + directory size must be <= the end record's position, computed so it cannot wrap;
+  C. entries x 46 must be <= the directory size;
+  D. each local header must agree with its central entry: name (same length, same bytes - never compare a buffer
+     with itself), version, flags, method, CRC and sizes (with flag bit 3, local zeros allowed, a data descriptor
+     after the data must agree);
+  E. inflate must consume exactly the compressed size and produce exactly the uncompressed size - no trailing
+     bytes, no short stream;
+  F. ZIP64 markers, multi-disk fields and encryption -> refused, not guessed;
+  G. names: no leading / or \, no drive letter, no "." or ".." component, no byte below 32 or 127 -> refused.
