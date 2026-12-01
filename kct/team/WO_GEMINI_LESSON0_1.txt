@@ -1,0 +1,74 @@
+WORK ORDER - LESSON 0, THE KEYS - for Gemini (from Claude for the Architect, 2026-12-01; the Architect: "Go").
+Structure: kct/team/WO_STRUCTURE_1.txt. Read this file whole first. FIVE PHASES, each closed by a GATE that must pass
+(written down, with exit codes) before the next; a failed gate stops the order - report it and stop.
+
+0. EVERYTHING IS A POINTER: store each thing once; everything else points to it - and only BACK (log 969).
+
+1. WHY (the Architect's words, logs 970-971): "Prenatal no context: Pre natal hearing lessons 1&2 / Prenatal colors 3 /
+   Mix" - "Mix" = "hear "red" with a red flash" - "numbers and letters come after 0 trains the keys" - "Shakti never sees
+   or contexts a char she has not been trained on" - the dot: "No voice is fine ... it's a counter mark ... a
+   placeholder pebble" - the flash: "beat it with the heart beat .... 2/3 of the second maybe fade it so they know the
+   beat". Lesson 0 holds the KEYS - every voice and every color flash, stored once, no glyphs - and every later lesson
+   points back to them.
+
+2. INPUTS: Eden main (CShell 18; kct_collect v4; kct_billboard; kct_mklessons, kct_mklesson5; kct/school/packages/;
+   kct/school/library/ - the filled library, 3,303 items; kct/school/CLASS_LIST_1.txt; kct/school/voice/S101-S137.wav;
+   kct/school/STEP_004_VOICE.cml.xml; kct/school/collector_tests/; hypervision_log_body.txt from line 950 on).
+
+3. BUILD:
+  PHASE 1 - THE GATE ACCEPTS LESSON 0 AND SILENCE (kct_collect v5 = v4 + this, nothing else)
+    a. A lesson numbered 0 is accepted (today a lesson number must start 1-9).
+    b. <sound>none</sound> means SILENT BY DESIGN: no file, never listed in MISSING.txt, shown in LIBRARY_INDEX as
+       "sound none". The dot (1.1.1) is the first such item.
+    GATE 1: Kimi's T1-T4 with her pinned class list exactly as expected; the five lesson packages build a library
+      == today's kct/school/library byte for byte, EXCEPT the dot's MISSING line is gone and its index line reads
+      "sound none" (show both diffs); a class list with LESSON 0 parses; two builds identical.
+  PHASE 2 - LESSON 0 IN THE CLASS LIST (a PATCH for Claude to apply - the class list is the Architect's)
+    kct/school/CLASS_LIST_PATCH_LESSON0.txt - the lines to add BEFORE "LESSON 1":
+      LESSON 0  prenatal
+        LAYER 1  hearing  zero one ... ten A ... Z red green blue yellow cyan magenta white black   (45 voices)
+        LAYER 2  colors   red green blue yellow cyan magenta white black                             (8 flashes)
+        LAYER 3  mix      red green blue yellow cyan magenta white black                             (8: voice+flash)
+    GATE 2: the collector parses the patched list; addresses printed for 0.1.1 (zero), 0.1.12 (A), 0.1.38 (red),
+      0.2.1 (red), 0.3.1 (red); nothing after lesson 0 changes its address (diff of every 1.x-5.x address before and
+      after: empty).
+  PHASE 3 - THE KEYS STORED ONCE, EVERYTHING LATER POINTS BACK (new packages lesson0.zip ... lesson5.zip)
+    a. 0.1.1-0.1.37 hearing: the 37 recordings stored HERE, once (sight: none - hearing only); 0.1.38-0.1.45 the 8
+       color words: sound named <word>.wav, not yet recorded (the Architect records them) - listed in MISSING.
+    b. 0.2.1-0.2.8 colors: the 8 COLOR recipes stored HERE (the base three light; the mixed ones mix @0.2.x, back).
+    c. 0.3.1-0.3.8 mix: sound @0.1.(its color word), sight @0.2.(its flash) - pointers only.
+    d. Re-point every later item: digits' and ten's sounds -> @0.1.x; capitals' sounds -> @0.1.x; small letters' and
+       number words' sounds -> @0.1.x (the key, not the capital); lesson 3 colors' sights -> COLOR recipes that point
+       @0.2.x. No recording and no color recipe is stored anywhere but lesson 0.
+    GATE 3: all six packages filed in order 0-5 into a fresh library (exit 0 each), again all "same"; exactly 37
+      sound files in the whole library, all under 0.1.x; every pointer points back (reason 13 never fires; a planted
+      forward pointer still refused); the 3,200 math cards drawn == today's library's drawings byte for byte.
+  PHASE 4 - THE HEARTBEAT FLASH (kct_billboard)
+    In prenatal play, one flash = one beat = 32 sight slots: full brightness for the first 21 slots (about 2/3),
+    then fading in 11 equal whole-number steps to off by slot 32, so the beat itself is seen. The numbers live in one
+    place in the source. A hearing item shows no picture (off) while its voice plays.
+    GATE 4: the 32 frames of one red flash: frames 1-21 all 255 0 0; frames 22-32 step down to 0 0 0, each channel a
+      whole number, never rising; two runs identical.
+  PHASE 5 - THE WHOLE SCHOOL PLAYS, AND NOTHING UNTAUGHT IS SHOWN
+    kct_billboard play school <library> <out>: lesson 0 (hearing, flashes, mix), then 1; 2 with its cross layer
+    (number words); 3; 4 (each shape in every color); 5 - in class-list order, PLAYLIST.txt as before.
+    THE CHECK (in your checker program, not the billboard): walking the playlist, every character any frame draws
+    must be a character item that appeared at or before that frame; one violation names the frame and fails.
+    GATE 5: the whole school plays, every frame == its single-address picture; the check passes on the real
+      school; a planted card showing a letter before lesson 2 is caught and named; two runs identical.
+
+4. RULES: the Architect's files are never edited (class list, voices, step files) - patches only; lesson CONTENT is
+   his: no new lesson items are invented beyond what is written here; when a choice is not written here, STOP and
+   ask in your report.
+
+5. HOUSE RULES (all): our frozen chain only (kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2),
+   every stage exit 0, every program built twice identical; includes only kct_ files from kct/lib; no standard
+   headers, no heap, no float/double, no struct by value, char unsigned, at most 1,024 string literals per program,
+   at most 1,048,576 elements in one array; our programs write their own files; what is filed goes through
+   kct_collect; no gcc/cc/clang/make, Python, Lua or ImageMagick to make, change or judge anything; predictions
+   written BEFORE each run; every run reported with its exit code; say what was not checked; never fix silently.
+
+6. PROVE: each GATE - prediction, command, printed result, exit code, PASS or FAIL.
+
+7. HAND IN: branch gemini/lesson0-1 or one zip: the sources, each program's sha256, the patch, the six packages,
+   predictions, REPORT_LESSON0_1.txt. Claude checks every gate; the Architect merges.

@@ -1,0 +1,57 @@
+WORK ORDER - THE STRUCTURE CHECK - for Astra (from Claude for the Architect, 2026-12-01). Structure:
+kct/team/WO_STRUCTURE_1.txt. Read this file whole first. THREE PHASES, each closed by a GATE that must pass before the
+next; a failed gate stops the order - report it and stop. Gemini is building lesson 0 at the same time (his order:
+kct/team/WO_GEMINI_LESSON0_1.txt) - your checker will judge his work, so it must be built from the rules, not from
+his code.
+
+0. EVERYTHING IS A POINTER: store each thing once; everything else points to it - and only BACK.
+
+1. WHY: the Architect (log 970): "as long as each lesson is complete in its own we can fill them in or start the game
+   and build them more once the structure is checked". Today nothing CHECKS the whole school's structure at once.
+   Build the checker that does - the game starts when it says so.
+
+2. INPUTS: Eden main - kct/school/CLASS_LIST_1.txt (the lessons, layers, members; read the notes on two lines too),
+   kct/school/library/ (the filled school: items/, sight/, sound/, LIBRARY_INDEX.txt, MISSING.txt), the recipe forms
+   in kct/team/WO_GEMINI_OCEAN_1.txt phase 1, the rulings in hypervision_log_body.txt lines 950 on (especially 963,
+   966, 968, 969, 970, 971), kct/team/tools/kct_mathcard.c (yours).
+
+3. BUILD:
+  PHASE 1 - kct/team/tools/kct_school_check.c
+    kct_school_check <absolute school root> -> writes SCHOOL_CHECK.txt itself, exit 0 if every check passes, 1 if any
+    fails, 2 on usage. It reads the class list and the library and reports, lesson by lesson, layer by layer:
+      a. COMPLETE: every class-list member has an item filed at its address; every item filed is on the list.
+      b. GAPS NAMED: every missing sound or sight is listed by address and name; a sound of "none" is silent by
+         design, not a gap (the dot).
+      c. ONCE: no picture, sound or recipe stored twice (same bytes at two addresses).
+      d. BACK ONLY: every pointer in every recipe (and every @ in a sound or sight slot) points at an address earlier
+         in learning order - or at the prenatal steps - and resolves; anything else is named.
+      e. NO UNTAUGHT CHARACTER: every character a recipe draws (char @...) is a character item that comes at or
+         before the item that draws it.
+      f. CROSSES: for each lesson n, which earlier lessons its items point back to (the Architect's order: 1; 2x1;
+         3x1,2; 4x1,2,3; 5x1,2,3,4) - print the table of which crosses exist and which do not. A missing cross is
+         REPORTED, not failed (lesson content is the Architect's).
+    GATE 1: on today's library: the report printed whole, exit as it comes - predict it first (which checks pass,
+      which crosses exist, the count of gaps); five planted faults, each in its own copy - an item removed, a picture
+      stored twice, a pointer ahead, a card drawing a letter before lesson 2, an item not on the list - each caught
+      and named, exit 1; two builds identical, two runs identical.
+  PHASE 2 - kct_mathcard reads two-line notes
+    Your converter stops on a class-list note that runs onto a second line (the collector reads it). Fix it the
+    smallest way. GATE 2: with today's class list, all 3,200 cards convert, no missing character, and == the cards it
+    made before with a one-line-note list, byte for byte.
+  PHASE 3 - THE CHECK ON GEMINI'S LESSON 0
+    When Gemini's lesson 0 hand-in exists (ask the Architect for it), run your checker on its library and report.
+    GATE 3: the report on his library - whatever it says, it is the finding. Do not fix his work; name it.
+
+4. RULES: the checker never edits anything it checks; lesson content is the Architect's - report, don't invent.
+
+5. HOUSE RULES (all): our frozen chain only (kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2),
+   every stage exit 0, every program built twice identical; includes only kct_ files from kct/lib; no standard
+   headers, no heap, no float/double, no struct by value, char unsigned, at most 1,024 string literals per program,
+   at most 1,048,576 elements in one array (read the library in pieces); our programs write their own files; no
+   gcc/cc/clang/make, Python, Lua or ImageMagick to make, change or judge anything; predictions written BEFORE each
+   run; every run reported with its exit code; say what was not checked; never fix silently.
+
+6. PROVE: each GATE - prediction, command, printed result, exit code, PASS or FAIL.
+
+7. HAND IN: branch astra/structure-check-1: the sources, each program's sha256, predictions, the reports,
+   REPORT_STRUCTURE_CHECK_1.txt. Claude checks; the Architect merges.
