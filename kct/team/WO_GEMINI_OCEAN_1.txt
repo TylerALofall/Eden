@@ -37,6 +37,11 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
     b. Every address inside a recipe must resolve: filed in the library or filed in this same package, with a sight
        of the kind the line needs. Otherwise the whole package is refused ("reason 11: <file> points at <address>,
        which does not resolve"). No cycles: a recipe may never reach itself through its pointers ("reason 12").
+       NOTHING TAUGHT OUT OF ORDER, NOTHING AN ORPHAN (the Architect, log 969): every pointer must point BACK - at an
+       address EARLIER in learning order than the item that holds it (compare lesson, then layer, then member, each
+       as a number) - or at the prenatal steps, which are always already taught (step 001 D001-D004 wire, on off, edge,
+       byte; step 004 voices; step 005 L001-L004 light, brightness, color, flash; written @D002, @L004 ...). A pointer
+       to anything later is refused: "reason 13: <file> points ahead at <address> - taught out of order".
     c. A recipe is filed at sight/<address>.<kind>, written whole by the gate in its own clean layout (one space
        between words, LF, nothing after the last line). The same recipe again = "same".
     d. LIBRARY_INDEX shows "sight <kind>" for a recipe (e.g. "sight card"). Reason 8 (copies) also covers recipes:
@@ -46,7 +51,8 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
       COLOR 1 / mix @<address> @<address> [...]         a mixed color: each channel the LARGEST of its parts
       DOT 1 / radius <r>                                the dot - NO color in it (lesson 1 teaches it black)
       SHAPE 1 / sides <n>                               a regular polygon (rule in phase 5) - NO color in it
-      LEVEL 1 / unit / ink @<color> / paper @<color>    the counting unit: one cell
+      LEVEL 1 / unit                                    the counting unit: one cell, drawn off (0 0 0) on on
+                                                         (255 255 255) - step 001's on/off, already taught
       LEVEL 1 / repeat 10 @<address> along <x|y|z>      ten of the level below, edge to edge
       WORD 1 / char @<address> [char @<address> ...] (one per line; a space is the line "space")   a row of characters
       CARD 1 / size <w> <h> / background <r> <g> <b> / dot @1.1.1 @<color> <cx> <cy> ... / text <x> <y> middle /
@@ -67,8 +73,12 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
 
   PHASE 3 - LESSON 1, COUNTING
     0. 1.1.1 the dot (log 968: "dots are taught in counting as black dots then every lesson cross trains"): sight = a
-       DOT recipe (radius 8, the cards' own radius) - no color in it; lesson 1 shows it BLACK (@3.2.5) on white
-       (@3.2.4). Every later dot anywhere points at 1.1.1 plus a lesson 3 color - the dot is never stored again.
+       DOT recipe (radius 8, the cards' own radius) - no color in it; lesson 1 shows it as OFF (0 0 0) on ON
+       (255 255 255) - step 001's on/off, taught before birth - NEVER as lesson 3's black and white, which come later
+       (that would point ahead, reason 13). Every later dot anywhere points at 1.1.1 plus a lesson 3 color (pointing
+       back) - the dot is never stored again. THE ORDER OF COUNTING (the Architect): one dot, then the numeral 1; the
+       voice "one" was heard before birth (step 004) and the flash seen before birth (step 005); the written word
+       "one" comes only when lessons 2 and 1 cross (phase 4 c).
     a. 1.2.1-1.2.10 (0-9): sight = its glyph picture (phase 2); sound = its recording from kct/school/voice (zero ...
        nine), each stored once.
     b. 1.3.1 ten: sight = a WORD recipe "char @1.2.2 / char @1.2.1" (the characters 1 0 - pointers, no picture);
@@ -89,8 +99,13 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
     a. Capitals 2.1.1-2.1.26: sight = glyph; sound = its recording (A ... Z), stored once.
     b. Small letters 2.2.1-2.2.26: sight = its glyph; sound = A POINTER to its capital's sound (@2.1.k) - step 004
        proved the small and capital recordings are the same sound (STEP_004 records, read them). Never a copy.
-    GATE 4: filed and again "same"; 26 sounds stored, 26 pointers; no sound/2.2.*.wav file exists; a deliberate copy
-      (a small letter shipping the capital's .wav bytes) refused with reason 8.
+    c. NUMBER WORDS 2.3.1-2.3.11 (zero one two ... ten - lessons 2 and 1 crossing, log 969): sight = a WORD recipe
+       pointing at its small letters ("one" = char @2.2.15 / char @2.2.14 / char @2.2.5 - letters, all earlier);
+       sound = a POINTER to that number's voice already filed in lesson 1 (one -> @1.2.2, ten -> @1.3.1) - never a
+       copy. Every pointer points back; none ahead.
+    GATE 4: filed and again "same"; 26 sounds stored, 26 + 11 pointers; no sound/2.2.*.wav or sound/2.3.*.wav file
+      exists; a deliberate copy (a small letter shipping the capital's .wav bytes) refused with reason 8; a number
+      word pointing at a lesson 3 or later address refused with reason 13 (points ahead).
 
   PHASE 5 - LESSON 3 COLORS AND LESSON 4 SHAPES
     a. 3.1.1-3.1.3 red green blue: your COLOR recipes (light 255 0 0 ...). The mixed colors (yellow cyan magenta

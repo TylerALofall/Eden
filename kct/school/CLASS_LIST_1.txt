@@ -27,6 +27,8 @@ LESSON 1  counting
 LESSON 2  abc
   LAYER 1  capitals    A B C D E F G H I J K L M N O P Q R S T U V W X Y Z   (voice on file: A ... Z)
   LAYER 2  small       a b c d e f g h i j k l m n o p q r s t u v w x y z
+  LAYER 3  "number words" zero one two three four five six seven eight nine ten   (log 969: lessons 2 and 1
+                                                             cross - each word points back to its letters and voice)
 LESSON 3  colors
   LAYER 1  base        red green blue                            (step 005: color = three brightnesses)
   LAYER 2  mixed       yellow cyan magenta white black       (approved by the Architect, log 966: two lights,
