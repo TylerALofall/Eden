@@ -1,7 +1,9 @@
-Lesson 5 math - proposed class members for Tyler's approval
+Lesson 5 math - class membership proposal for integration
 All addresses below belong to Lesson 5.
 The sight column identifies the original picture in the question (q) or answer (a) archive.
-The 190 subtraction answers below zero are included for review. Tyler decides when they are taught.
+Teach all 190 negative answers in Layer 3, in numeric order beside their questions.
+At 5.3.4, read 1 - 2 = -1 as one minus two equals negative one. Start at one and take two steps down: zero, then negative one.
+Between the operands, minus means subtract. In front of the answer, minus means the number is below zero.
 
 Layer 1 marks
 Address | Member
