@@ -1,0 +1,54 @@
+POCKET DICTIONARY PLAN 1 (Claude, 2026-12-01, for the Architect; nothing built yet)
+
+WHAT IT IS (the Architect, log 988): a backend checker. Shakti can check a meaning she does not know, inside the house,
+with no delay and no outside lookup - but it is NOT brought into her knowledge or her context now. A pocket dictionary:
+a tool under her awareness, there when needed; she never handles its tokens herself. Once it is built, nobody builds
+words from scratch again: lessons and records POINT into it.
+
+1. THE SOURCE: Open English WordNet 2025 (released 2025-12-31), https://en-word.net/downloads
+   english-wordnet-2025.xml.gz, 11,363,503 bytes, sha256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe
+   (89,237,271 bytes unpacked). License CC BY 4.0 - free to use and change, crediting Princeton WordNet and the Open
+   English Wordnet team; its license travels with it, like the GNU files'. Measured: 135,969 entries, 140,442 written
+   forms (131,798 different), 185,129 senses, 107,519 meanings each with a definition; relations: is-a both ways 88,075,
+   word-from-word 73,540, similar 23,178, opposite 7,988, part-of 5,387 and more. Current words are in: CPU, byte, bit,
+   compiler, pixel, keyboard, internet, software, smartphone, emoji, blog.
+
+2. THE SHAPE: the one shape (log 986): every thing is an item - a name (its place under its parent), a value or a ref
+   (a path from the root), and its own children. No IDs: a thing is found by its path.
+   forms     every written word spelled key by key on kct/school/KEY_TREE_2.cml.xml (the space is key 32 now, so
+             "ten thousand" is spelled straight through); the end of a spelling holds its senses, in the source's order.
+   meanings  each meaning once, under the spelling of its first word; every other word with that meaning points at it.
+             Holds: part of speech, definition, examples. The source's own number (e.g. oewn-02086723-n) is kept only as
+             a citation value, never how a meaning is found (log 987, ruling 2).
+   relations is-a, part-of, opposite and the rest: refs from one meaning's path to another's.
+   A caller walks only as deep as it needs (log 987): "dog" can stop at the word; its meanings wait below.
+
+3. THE FOREIGN CHARACTERS (the Architect's idea, log 988): 112 different characters above her keyboard, 198,737 uses.
+   One item for each, named by the number Unicode gave it (U+00F1 - the name it came with), holding:
+     picture  the character as a visual artifact (drawn later, as the school's glyphs are)
+     plain    its version in her keys, used in context: a with acute -> a, n with tilde -> n, curly quotes -> ' ,
+              long dash -> - , three-dot ellipsis -> ... ; one with no plain letter gets its Unicode name in plain
+              words (Greek alpha -> alpha) - Unicode's published tables decide, nobody guesses
+     mark     foreign
+   In every converted definition, example and word the plain version stands in the text and points at the foreign item,
+   so the original is never lost and can be rebuilt byte for byte. Our compiler never codes with them: bytes above 127
+   live only in the UTF-8 branch (log 229).
+   Where they sit: 60 only in pronunciation guides (43,534 lines - sound symbols; she has her own voices), 62 in
+   definitions and examples (curly quotes 2,905, long dash 234, ellipsis 220, accented letters, a few math, Greek and
+   Cyrillic signs), 7 in words themselves. PROPOSED: the pronunciation guides are kept as received in the UTF-8 branch
+   and not converted now.
+
+4. THE BUILD: one program, kct_pocketdict.c, C99 through our frozen chain (no heap, no float, streams the file in
+   pieces - an array holds at most 1,048,576 elements). It writes the tree one file per first key (96 at most), so no
+   file passes GitHub's 100 MB limit; the one shape runs across them. Builder: the Architect's pick (Gemini, as big
+   builds go, with Claude checking; or Claude).
+
+5. THE PROOF (predictions written before each run):
+   - every entry, sense, meaning and relation has a fate: converted, or set aside with its reason - the counts add up
+     to the source's
+   - round trip: each word's spelling, part of speech, definitions and examples rebuilt from the tree == the source,
+     byte for byte (the foreign refs restore the originals)
+   - every ref resolves to exactly one item; no name twice under one parent
+   - two builds identical, two runs identical; xmllint (eyes only) reads every file well-formed
+
+6. NOT IN THIS PLAN: the 2025+ edition's proper names; drawing the foreign characters' pictures; any lesson using it.
