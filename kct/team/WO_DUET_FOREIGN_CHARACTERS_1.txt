@@ -1,0 +1,68 @@
+WORK ORDER - THE FOREIGN CHARACTERS IN THE POCKET DICTIONARY - for a Claude Duet task (from Claude for the Architect,
+2026-12-01; plan: kct/school/POCKET_DICTIONARY_PLAN_1.txt point 3 and ADDENDUM 1; logs 988-995)
+0. EVERYTHING IS A POINTER: store each thing ONCE; everything else points to it. Anything stored twice is refused
+   by the gate (kct_collect). A picture, sound, character or dot that already exists is pointed to, never copied.
+1. WHY: Shakti's keyboard is ASCII 32-127 and nothing else (log 983). The pocket dictionary's text holds 112 different
+   characters above it - curly quotes, long dashes, accented letters, a few Greek, Cyrillic and math signs. The
+   Architect (log 988): give each one item, "assign the regular version in the context" or "add a control that indicates
+   foreign" - and "it doesn't mean our compiler has to code with them". So: each foreign character gets ONE item, the
+   text shows its plain version in her keys, and points back at the item so the original is never lost.
+2. INPUTS (Eden main, current; check every fingerprint against MANIFEST.sha256 first):
+   - the render to convert: made on your bench exactly as kct/team/WO_TEAM_STRESS_DICTIONARY_1.txt section 3 says -
+     DICTIONARY_2.cml.xml, 146,397,009 bytes, sha256 c7789be1902ea34274b52b5ac1373256c05f74ba005f728a153200cbea1b6c48.
+     Do not start until yours matches.
+   - Unicode's own tables, fetched by you, kept as received with their license, every fingerprint written in your report:
+     UnicodeData.txt (https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt - name the version) and CLDR's
+     Latin-ASCII transform (https://github.com/unicode-org/cldr, common/transforms/Latin-ASCII.xml - name the release).
+     Both are under the Unicode License (permissive); its text goes beside them.
+   - kct/team/tools/kct_dict_audit.c (Gemini's auditor) and kct/team/tools/check_dictcml_render_2.sh (the outside checker)
+3. BUILD (our frozen chain only; two programs, each built twice, identical):
+   A. kct_foreign  <render 2> <UnicodeData.txt> <Latin-ASCII.xml> <out render 3>
+      writes render 3: the same tree plus a branch /foreign, and every converted value rewritten (rule 4).
+   B. kct_unforeign <render 3> <out>
+      puts every original character back. Its output must be render 2, byte for byte - that is the proof.
+   exit codes 0 ok / 1 refused (the reason on standard error) / 2 usage; never write over an existing file.
+4. THE RULE:
+   4.1 WHICH TEXT: every value= in the render EXCEPT (a) pronunciation guides - WordNet's pronunciation/<j> and
+       Wiktionary's sounds/... - kept as received (plan ADDENDUM 1: read-only audio for readers), and (b) spellings - the
+       item NAMES under /forms are keys and stay as they are.
+   4.2 A FOREIGN CHARACTER is any code point above 127 (decode UTF-8 exactly; a broken sequence is refused).
+   4.3 ITS PLAIN VERSION, the first rule that gives one, and the result must be bytes 32-126 only:
+       (1) CLDR Latin-ASCII's mapping for that character; (2) else its Unicode canonical decomposition (UnicodeData field
+       6) when that begins with an ASCII letter - take that letter; (3) else the LAST WORD of its Unicode name (field 2),
+       in small letters (GREEK SMALL LETTER ALPHA -> alpha; INFINITY -> infinity). Nobody types a mapping by hand.
+   4.4 ONE ITEM EACH: /foreign/U+XXXX (four or more upper-case hex digits) with children: plain (value), mark (value
+       "foreign"), name (the Unicode name), rule (cldr, decomposition or name). Picture: not now. /foreign comes after
+       /forms in the root, items in code-point order.
+   4.5 A CONVERTED VALUE: value= holds the plain text; the item gets a FIRST child named foreign holding one child per
+       replaced character, in order, named 1, 2, ...: ref="/foreign/U+XXXX" with a child at (value = the byte offset in
+       the plain text where that replacement starts). An item that was self-closing becomes open. If an item already has
+       a child named foreign, REFUSE - do not rename.
+   4.6 Every other byte of the render stays exactly as it was.
+5. HOUSE RULES (always all of them):
+   - our frozen chain only: kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2; every stage
+     exit 0; build twice, identical
+   - includes only kct_ files from kct/lib; no standard headers, no heap, no float/double, no struct by value,
+     char unsigned, at most 1,024 string literals, arrays at most 1,048,576 elements
+   - our programs write their own output files; what gets filed goes through kct_collect (the gate purifies - it
+     is the double check, never the excuse: best habits stay at the source)
+   - no gcc/cc/clang/make, Python, Lua or ImageMagick to make, change or judge anything
+   - predictions written BEFORE each run; every run reported with its exit code; say what was not checked;
+     never fix silently; stop at the first refusal and report it
+   - host tools (awk, jq, xmllint, sha256sum, cmp, grep) are eyes only: they look and report, never write what ships
+   - the renders are NOT committed (over GitHub's 100 MB); only programs, tables, fingerprints and the report come back
+6. PROVE (expected answers written first):
+   P1 both programs built twice, identical; fingerprints reported.
+   P2 kct_unforeign(render 3) == render 2, cmp 0 - every original character restored.
+   P3 the /foreign branch holds exactly the distinct code points above 127 found in the converted text (Claude measured
+      about 62 in definitions and examples before Wiktionary was added - your count is the truth; say how you counted).
+   P4 the replacements number exactly the occurrences of those characters in the converted text (counted by your eyes,
+      independently of kct_foreign).
+   P5 outside pronunciation guides and spellings, render 3 holds no byte above 127 (grep as eyes).
+   P6 every plain version is bytes 32-126 only; every /foreign ref lands on exactly one item (kct_dict_audit: unresolved
+      0); xmllint --stream well-formed.
+   P7 planted: a render 2 copy with one foreign character changed to another - render 3 differs exactly there, and
+      unforeign restores the changed copy (not the original); a copy with a broken UTF-8 byte - refused.
+7. HAND IN: the two sources and their fingerprints, the two Unicode tables as received with their license and
+   fingerprints, render 3's size and sha256, the predictions, every command with its exit code, what you did not check -
+   as a zip. Claude checks it on his bench; the Architect merges.
