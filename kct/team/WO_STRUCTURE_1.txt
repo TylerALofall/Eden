@@ -1,0 +1,24 @@
+THE WORK ORDER STRUCTURE - every work order in this house uses it (Claude, 2026-12-01; the Architect: "the whole
+system is supposed to be pointers that's the point of it" - "enforce it"). A teammate may start cold: the order must
+carry every rule itself. Copy this, fill the angle brackets, keep sections 0 and 4 whole.
+
+WORK ORDER - <NAME> - for <TEAMMATE> (from <writer> for the Architect, <date>)
+0. EVERYTHING IS A POINTER: store each thing ONCE; everything else points to it. Anything stored twice is refused
+   by the gate (kct_collect). A picture, sound, character or dot that already exists is pointed to, never copied.
+1. WHY: what it is for, in plain words, for a reader with no earlier messages.
+2. INPUTS: exact files and where they are (repository, path, fingerprints).
+3. BUILD: each program's name, its command line, what it writes, exit codes 0 ok / 1 refused / 2 usage.
+4. THE RULE: the exact math or layout, so anyone can recompute it.
+5. HOUSE RULES (always all of them):
+   - our frozen chain only: kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2; every stage
+     exit 0; build twice, identical
+   - includes only kct_ files from kct/lib; no standard headers, no heap, no float/double, no struct by value,
+     char unsigned, at most 1,024 string literals, arrays at most 1,048,576 elements
+   - our programs write their own output files; what gets filed goes through kct_collect (the gate purifies - it
+     is the double check, never the excuse: best habits stay at the source)
+   - no gcc/cc/clang/make, Python, Lua or ImageMagick to make, change or judge anything
+   - predictions written BEFORE each run; every run reported with its exit code; say what was not checked;
+     never fix silently; stop at the first refusal and report it
+6. PROVE: the checks that decide it, each with its expected answer written first.
+7. HAND IN: the source, each program's sha256, predictions, the report - as a branch or a zip. Claude checks; the
+   Architect merges.
