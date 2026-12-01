@@ -95,8 +95,8 @@ paths resolve. Each real picture supplies its own RGB, including its
 background. The renderer samples it into a centered 18 by 30 cell with
 integer nearest-neighbor sampling. This is a placement choice for review.
 The caption sidecar ends in LF. The missing sidecar contains one entry
-per occurrence and may be empty. The proposal reserves 5.5.1 through
-5.5.6 for marks; a future approved single-digit math layer named marks
+per occurrence and may be empty. The proposal reserves 5.1.1 through
+5.1.6 for marks; a future approved single-digit math layer named marks
 is recognized by reading its member row. The authoritative list was not
 modified. The proposal's 3,200 unique addresses, order and question-first
 adjacency were independently checked.
