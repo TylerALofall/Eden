@@ -16,6 +16,10 @@ THE TEACHING ORDER (PROPOSED): walking the list from the top, each step adds ONE
   then the next member. The organizer saves each item's name set together on one line - name | sound | sight |
   context - so any part calls the other three.
 
+LESSON 0  prenatal
+  LAYER 1  hearing     zero one two three four five six seven eight nine ten A B C D E F G H I J K L M N O P Q R S T U V W X Y Z red green blue yellow cyan magenta white black
+  LAYER 2  colors      red green blue yellow cyan magenta white black
+  LAYER 3  mix         red green blue yellow cyan magenta white black
 LESSON 1  counting
   LAYER 1  dots        dot                                       (the Architect, log 968: dots are taught in counting
                                                              as black dots; every later lesson cross-trains with them)

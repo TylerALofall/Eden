@@ -26,6 +26,8 @@ long sys_close(long fd);
 long timing_slots_per_beat;
 long timing_item_beats;
 long timing_color_flash_slots;
+long timing_flash_hold_slots;
+long timing_flash_fade_slots;
 
 /* PAPER RULE (in one place): white paper (255,255,255); for white ink, black paper (0,0,0) */
 void shape_paper(long ir, long ig, long ib, long *pr, long *pg, long *pb)
@@ -48,8 +50,8 @@ char auxbuf[8192];
 char picture[65536];
 char pixels[1048576];
 char outbuf[1048576];
-char idxbuf[524288];
-char playbuf[524288];
+char idxbuf[1048576];
+char playbuf[1048576];
 long playlen;
 
 /* Card state */
@@ -992,6 +994,32 @@ long render_card(long rlen)
 }
 
 /* ==================== UNIFIED SINGLE-ITEM DISPATCHER ==================== */
+long render_off_to_file(char *dst_file)
+{
+    cw = 100; ch = 100;
+    fill_bg(100, 100, 0, 0, 0);
+    return write_ppm(dst_file, 100, 100);
+}
+
+long render_flash_slot_to_file(char *addr, long slot, char *dst_file)
+{
+    long rr;
+    long gg;
+    long bb;
+    long rem;
+    if (resolve_color(addr, 0, &rr, &gg, &bb) < 0) return -1;
+    if (slot > timing_flash_hold_slots) {
+        rem = timing_slots_per_beat - slot;
+        if (rem < 0) rem = 0;
+        rr = (rr * rem) / timing_flash_fade_slots;
+        gg = (gg * rem) / timing_flash_fade_slots;
+        bb = (bb * rem) / timing_flash_fade_slots;
+    }
+    cw = 100; ch = 100;
+    fill_bg(100, 100, rr, gg, bb);
+    return write_ppm(dst_file, 100, 100);
+}
+
 long render_item_to_file(char *addr, char *opt_color, char *dst_file)
 {
     long n;
@@ -1089,6 +1117,31 @@ long split_pipe(char *line, long llen, long idx, char *dst, long cap)
     return o;
 }
 
+long emit_frame_path(char *dst, long frame_no)
+{
+    long at;
+    at = 0;
+    at = app(dst, at, 4096, out_path);
+    if (at > 0 && dst[at - 1] != 47) at = app(dst, at, 4096, "/");
+    at = app(dst, at, 4096, "frame_");
+    at = appn(dst, at, 4096, frame_no);
+    app(dst, at, 4096, ".ppm");
+    return 0;
+}
+
+long run_flash_one(char *c_addr)
+{
+    long s;
+    char fpath[4096];
+    s = 1;
+    while (s <= timing_slots_per_beat) {
+        emit_frame_path(fpath, s);
+        if (render_flash_slot_to_file(c_addr, s, fpath) < 0) return 1;
+        s++;
+    }
+    return 0;
+}
+
 long run_play(char *lesson_str)
 {
     long n;
@@ -1097,6 +1150,9 @@ long run_play(char *lesson_str)
     long llen;
     long frame_no;
     long lsn_len;
+    long is_school;
+    long is_l0;
+    long s;
     long c_idx;
     long n_cols;
     char l3_addrs[256];
@@ -1112,13 +1168,14 @@ long run_play(char *lesson_str)
     char skind[32];
     char snd[64];
     char fpath[4096];
+    char *flash_addr;
     long at;
 
     at = 0;
     at = app(pathbuf, at, 8192, lib_root);
     if (at > 0 && pathbuf[at - 1] != 47) at = app(pathbuf, at, 8192, "/");
     app(pathbuf, at, 8192, "LIBRARY_INDEX.txt");
-    n = read_all(pathbuf, idxbuf, 524288);
+    n = read_all(pathbuf, idxbuf, 1048576);
     if (n <= 0) return 1;
 
     /* Collect Lesson 3 color addresses in Lesson 3 order (for Lesson 4 shapes) */
@@ -1142,6 +1199,7 @@ long run_play(char *lesson_str)
         p = lend + 1;
     }
 
+    is_school = seq(lesson_str, "school");
     lsn_len = slen(lesson_str);
     playlen = 0;
     playbuf[0] = 0;
@@ -1152,78 +1210,97 @@ long run_play(char *lesson_str)
         lend = p;
         while (lend < n && idxbuf[lend] != 10) lend++;
         llen = lend - p;
-        if (llen > lsn_len + 1 && match(idxbuf + p, lesson_str) && idxbuf[p + lsn_len] == 46) {
+        if (llen > 0 && (is_school || (llen > lsn_len + 1 && match(idxbuf + p, lesson_str) && idxbuf[p + lsn_len] == 46))) {
             split_pipe(idxbuf + p, llen, 0, f_addr, 64);
             split_pipe(idxbuf + p, llen, 2, f_name, 128);
             split_pipe(idxbuf + p, llen, 3, f_sight, 64);
             split_pipe(idxbuf + p, llen, 4, f_sound, 64);
 
-            /* f_sight is "sight <kind>"; extract <kind> */
             if (match(f_sight, "sight ")) app(skind, 0, 32, f_sight + 6);
             else app(skind, 0, 32, f_sight);
-            /* f_sound is "sound <val>"; extract <val> */
             if (match(f_sound, "sound ")) {
                 if (seq(f_sound + 6, "yes")) app(snd, 0, 64, f_addr);
                 else app(snd, 0, 64, f_sound + 6);
             } else app(snd, 0, 64, f_sound);
 
-            if (seq(lesson_str, "4") && seq(skind, "shape") && n_cols > 0) {
+            is_l0 = (f_addr[0] == 48 && f_addr[1] == 46);
+
+            if (is_l0 && (seq(skind, "color") || skind[0] == 64)) {
+                if (skind[0] == 64) flash_addr = skind + 1;
+                else flash_addr = f_addr;
+                s = 1;
+                while (s <= timing_slots_per_beat) {
+                    frame_no++;
+                    emit_frame_path(fpath, frame_no);
+                    if (render_flash_slot_to_file(flash_addr, s, fpath) < 0) return 1;
+
+                    playlen = appn(playbuf, playlen, 1048576, frame_no);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = app(playbuf, playlen, 1048576, f_addr);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = app(playbuf, playlen, 1048576, f_name);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = app(playbuf, playlen, 1048576, skind);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = app(playbuf, playlen, 1048576, snd);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = appn(playbuf, playlen, 1048576, s);
+                    playlen = app(playbuf, playlen, 1048576, "/");
+                    playlen = appn(playbuf, playlen, 1048576, timing_slots_per_beat);
+                    playlen = app(playbuf, playlen, 1048576, "\n");
+                    s++;
+                }
+            } else if (f_addr[0] == 52 && f_addr[1] == 46 && seq(skind, "shape") && n_cols > 0) {
                 /* Lesson 4: play each shape once in every Lesson 3 color */
                 c_idx = 0;
                 while (c_idx < n_cols) {
                     frame_no++;
-                    at = 0;
-                    at = app(fpath, at, 4096, out_path);
-                    if (at > 0 && fpath[at - 1] != 47) at = app(fpath, at, 4096, "/");
-                    at = app(fpath, at, 4096, "frame_");
-                    at = appn(fpath, at, 4096, frame_no);
-                    app(fpath, at, 4096, ".ppm");
+                    emit_frame_path(fpath, frame_no);
                     if (render_item_to_file(f_addr, l3_addrs + l3_aoff[c_idx], fpath) < 0) return 1;
 
-                    playlen = appn(playbuf, playlen, 524288, frame_no);
-                    playlen = app(playbuf, playlen, 524288, " | ");
-                    playlen = app(playbuf, playlen, 524288, f_addr);
-                    playlen = app(playbuf, playlen, 524288, " | ");
-                    playlen = app(playbuf, playlen, 524288, f_name);
-                    playlen = app(playbuf, playlen, 524288, " (");
-                    playlen = app(playbuf, playlen, 524288, l3_names + l3_noff[c_idx]);
-                    playlen = app(playbuf, playlen, 524288, ") | ");
-                    playlen = app(playbuf, playlen, 524288, skind);
-                    playlen = app(playbuf, playlen, 524288, " | ");
-                    playlen = app(playbuf, playlen, 524288, snd);
-                    playlen = app(playbuf, playlen, 524288, " | ");
-                    playlen = appn(playbuf, playlen, 524288, timing_item_beats);
-                    playlen = app(playbuf, playlen, 524288, "\n");
+                    playlen = appn(playbuf, playlen, 1048576, frame_no);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = app(playbuf, playlen, 1048576, f_addr);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = app(playbuf, playlen, 1048576, f_name);
+                    playlen = app(playbuf, playlen, 1048576, " (");
+                    playlen = app(playbuf, playlen, 1048576, l3_names + l3_noff[c_idx]);
+                    playlen = app(playbuf, playlen, 1048576, ") | ");
+                    playlen = app(playbuf, playlen, 1048576, skind);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = app(playbuf, playlen, 1048576, snd);
+                    playlen = app(playbuf, playlen, 1048576, " | ");
+                    playlen = appn(playbuf, playlen, 1048576, timing_item_beats);
+                    playlen = app(playbuf, playlen, 1048576, "\n");
                     c_idx++;
                 }
             } else {
                 frame_no++;
-                at = 0;
-                at = app(fpath, at, 4096, out_path);
-                if (at > 0 && fpath[at - 1] != 47) at = app(fpath, at, 4096, "/");
-                at = app(fpath, at, 4096, "frame_");
-                at = appn(fpath, at, 4096, frame_no);
-                app(fpath, at, 4096, ".ppm");
-                if (render_item_to_file(f_addr, "", fpath) < 0) return 1;
-
-                playlen = appn(playbuf, playlen, 524288, frame_no);
-                playlen = app(playbuf, playlen, 524288, " | ");
-                playlen = app(playbuf, playlen, 524288, f_addr);
-                playlen = app(playbuf, playlen, 524288, " | ");
-                playlen = app(playbuf, playlen, 524288, f_name);
-                playlen = app(playbuf, playlen, 524288, " | ");
-                playlen = app(playbuf, playlen, 524288, skind);
-                playlen = app(playbuf, playlen, 524288, " | ");
-                playlen = app(playbuf, playlen, 524288, snd);
-                playlen = app(playbuf, playlen, 524288, " | ");
-                if (seq(skind, "color")) {
-                    playlen = appn(playbuf, playlen, 524288, timing_color_flash_slots);
-                    playlen = app(playbuf, playlen, 524288, "/");
-                    playlen = appn(playbuf, playlen, 524288, timing_slots_per_beat);
+                emit_frame_path(fpath, frame_no);
+                if (seq(skind, "none")) {
+                    if (render_off_to_file(fpath) < 0) return 1;
                 } else {
-                    playlen = appn(playbuf, playlen, 524288, timing_item_beats);
+                    if (render_item_to_file(f_addr, "", fpath) < 0) return 1;
                 }
-                playlen = app(playbuf, playlen, 524288, "\n");
+
+                playlen = appn(playbuf, playlen, 1048576, frame_no);
+                playlen = app(playbuf, playlen, 1048576, " | ");
+                playlen = app(playbuf, playlen, 1048576, f_addr);
+                playlen = app(playbuf, playlen, 1048576, " | ");
+                playlen = app(playbuf, playlen, 1048576, f_name);
+                playlen = app(playbuf, playlen, 1048576, " | ");
+                playlen = app(playbuf, playlen, 1048576, skind);
+                playlen = app(playbuf, playlen, 1048576, " | ");
+                playlen = app(playbuf, playlen, 1048576, snd);
+                playlen = app(playbuf, playlen, 1048576, " | ");
+                if (seq(skind, "color")) {
+                    playlen = appn(playbuf, playlen, 1048576, timing_color_flash_slots);
+                    playlen = app(playbuf, playlen, 1048576, "/");
+                    playlen = appn(playbuf, playlen, 1048576, timing_slots_per_beat);
+                } else {
+                    playlen = appn(playbuf, playlen, 1048576, timing_item_beats);
+                }
+                playlen = app(playbuf, playlen, 1048576, "\n");
             }
         }
         p = lend + 1;
@@ -1245,7 +1322,7 @@ long main(void)
     struct kct_obj a4;
     long ac;
 
-    timing_slots_per_beat = 32; timing_item_beats = 1; timing_color_flash_slots = 1; q30 = 1073741824; halfpi_q30 = 1686629713; pi_q30 = halfpi_q30 * 2; twopi_q30 = halfpi_q30 * 4; ac = kct_argc();
+    timing_slots_per_beat = 32; timing_item_beats = 1; timing_color_flash_slots = 1; timing_flash_hold_slots = 21; timing_flash_fade_slots = 11; q30 = 1073741824; halfpi_q30 = 1686629713; pi_q30 = halfpi_q30 * 2; twopi_q30 = halfpi_q30 * 4; ac = kct_argc();
     if (ac == 4) {
         a1.base = lib_root; a1.cap = 4096;
         a2.base = addr_arg; a2.cap = 256;
@@ -1259,6 +1336,15 @@ long main(void)
     if (ac == 5) {
         a1.base = addr_arg; a1.cap = 256;
         if (kct_arg(1, &a1) <= 0) return 2;
+        if (seq(addr_arg, "flash")) {
+            a2.base = lib_root; a2.cap = 4096;
+            a3.base = color_arg; a3.cap = 256;
+            a4.base = out_path; a4.cap = 4096;
+            if (kct_arg(2, &a2) <= 0 || lib_root[0] != 47) return 2;
+            if (kct_arg(3, &a3) <= 0) return 2;
+            if (kct_arg(4, &a4) <= 0 || out_path[0] != 47) return 2;
+            return run_flash_one(color_arg);
+        }
         if (seq(addr_arg, "play")) {
             a2.base = lib_root; a2.cap = 4096;
             a3.base = color_arg; a3.cap = 256;

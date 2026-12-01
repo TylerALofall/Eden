@@ -1,0 +1,6 @@
+PREDICTION PHASE 4 (written before running Gate 4):
+1. kct_billboard flash <lib> 0.2.1 <out> writes 32 PPM frames (frame_1.ppm..frame_32.ppm) of size 100x100.
+2. Frames 1..21 have every pixel = (255, 0, 0).
+3. Frames 22..32 step down monotonically in whole numbers via 255 * (32 - s) / 11:
+   231, 208, 185, 162, 139, 115, 92, 69, 46, 23, 0 (with G=0, B=0).
+4. Two runs produce byte-for-byte identical output across all 32 frames.

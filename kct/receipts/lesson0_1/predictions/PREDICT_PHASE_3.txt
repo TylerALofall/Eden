@@ -1,0 +1,6 @@
+PREDICTION PHASE 3 (written before running Gate 3):
+1. kct_mklessons builds Lesson 0..4 (plus Lesson 5 from trunk) so all 37 .wav recordings and all 8 base/mix COLOR 1 recipes live ONLY in Lesson 0 (0.1.1-0.1.37, 0.2.1-0.2.8).
+2. Collecting lesson0.zip..lesson5.zip in order 0-5 into a fresh library exits 0 for all 6 packages; re-collecting all 6 reports 0 new and all same.
+3. Exactly 37 .wav files exist in kct/school/library/sound/, all named 0.1.1.wav..0.1.37.wav.
+4. reason 13 never fires on any of the 6 real packages; a planted forward pointer in Lesson 0 pointing to @1.1.1 is refused with exit 1 and reason 13.
+5. All 3,200 math cards (5.2.1..5.5.800) in sight/ and items/ are byte-for-byte identical to trunk kct/school/library.

@@ -1,0 +1,5 @@
+PREDICTION PHASE 2 (written before running Gate 2):
+1. Patching CLASS_LIST_1.txt by inserting CLASS_LIST_PATCH_LESSON0.txt immediately before 'LESSON 1  counting' produces a valid class list.
+2. kct_collect v5 parses the patched class list and files Lesson 0 probe items at exact addresses:
+   0.1.1 = zero, 0.1.12 = A, 0.1.38 = red, 0.2.1 = red, 0.3.1 = red.
+3. Collecting lesson1.zip..lesson5.zip against the patched class list assigns the EXACT same 1.x..5.x addresses as against unpatched CLASS_LIST_1.txt (diff of 1.x..5.x addresses: empty).

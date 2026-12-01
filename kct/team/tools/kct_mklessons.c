@@ -149,6 +149,131 @@ char *num_word(long k)
     return "ten";
 }
 
+char *color_name(long k)
+{
+    if (k == 1) return "red";
+    if (k == 2) return "green";
+    if (k == 3) return "blue";
+    if (k == 4) return "yellow";
+    if (k == 5) return "cyan";
+    if (k == 6) return "magenta";
+    if (k == 7) return "white";
+    return "black";
+}
+
+char *color_wav(long k)
+{
+    if (k == 1) return "red.wav";
+    if (k == 2) return "green.wav";
+    if (k == 3) return "blue.wav";
+    if (k == 4) return "yellow.wav";
+    if (k == 5) return "cyan.wav";
+    if (k == 6) return "magenta.wav";
+    if (k == 7) return "white.wav";
+    return "black.wav";
+}
+
+long make_lesson0(void)
+{
+    long k;
+    char nm[32];
+    char snd[32];
+    char sgt[32];
+
+    xlen = 0; xml[0] = 0;
+    xadd("<items>\n");
+
+    /* 0.1.1..0.1.10 zero..nine (S101..S110) */
+    k = 0;
+    while (k < 10) {
+        app(snd, appn(snd, app(snd, 0, 32, "S"), 32, 101 + k), 32, ".wav");
+        add_item("0 prenatal / 1 hearing", num_word(k), snd, "none",
+                 "lesson 0 prenatal, layer 1 hearing",
+                 "number voice recording stored once in lesson 0");
+        k++;
+    }
+
+    /* 0.1.11 ten (S137) */
+    add_item("0 prenatal / 1 hearing", "ten", "S137.wav", "none",
+             "lesson 0 prenatal, layer 1 hearing",
+             "ten voice recording stored once in lesson 0");
+
+    /* 0.1.12..0.1.37 A..Z (S111..S136) */
+    k = 0;
+    while (k < 26) {
+        nm[0] = 65 + k; nm[1] = 0;
+        app(snd, appn(snd, app(snd, 0, 32, "S"), 32, 111 + k), 32, ".wav");
+        add_item("0 prenatal / 1 hearing", nm, snd, "none",
+                 "lesson 0 prenatal, layer 1 hearing",
+                 "letter voice recording stored once in lesson 0");
+        k++;
+    }
+
+    /* 0.1.38..0.1.45 color words (not yet recorded) */
+    k = 1;
+    while (k <= 8) {
+        add_item("0 prenatal / 1 hearing", color_name(k), color_wav(k), "none",
+                 "lesson 0 prenatal, layer 1 hearing",
+                 "color word voice key awaiting recording");
+        k++;
+    }
+
+    /* 0.2.1..0.2.8 color flashes */
+    rlen = app(rbuf, 0, 4096, "COLOR 1\nlight 255 0 0\n");
+    if (save_in("lesson0", "0.2.1.color", rbuf, rlen) < 0) return -1;
+    add_item("0 prenatal / 2 colors", "red", "none", "0.2.1.color",
+             "lesson 0 prenatal, layer 2 colors", "base color red light 255 0 0");
+
+    rlen = app(rbuf, 0, 4096, "COLOR 1\nlight 0 255 0\n");
+    if (save_in("lesson0", "0.2.2.color", rbuf, rlen) < 0) return -1;
+    add_item("0 prenatal / 2 colors", "green", "none", "0.2.2.color",
+             "lesson 0 prenatal, layer 2 colors", "base color green light 0 255 0");
+
+    rlen = app(rbuf, 0, 4096, "COLOR 1\nlight 0 0 255\n");
+    if (save_in("lesson0", "0.2.3.color", rbuf, rlen) < 0) return -1;
+    add_item("0 prenatal / 2 colors", "blue", "none", "0.2.3.color",
+             "lesson 0 prenatal, layer 2 colors", "base color blue light 0 0 255");
+
+    rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @0.2.1 @0.2.2\n");
+    if (save_in("lesson0", "0.2.4.color", rbuf, rlen) < 0) return -1;
+    add_item("0 prenatal / 2 colors", "yellow", "none", "0.2.4.color",
+             "lesson 0 prenatal, layer 2 colors", "mixed color yellow from red and green");
+
+    rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @0.2.2 @0.2.3\n");
+    if (save_in("lesson0", "0.2.5.color", rbuf, rlen) < 0) return -1;
+    add_item("0 prenatal / 2 colors", "cyan", "none", "0.2.5.color",
+             "lesson 0 prenatal, layer 2 colors", "mixed color cyan from green and blue");
+
+    rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @0.2.1 @0.2.3\n");
+    if (save_in("lesson0", "0.2.6.color", rbuf, rlen) < 0) return -1;
+    add_item("0 prenatal / 2 colors", "magenta", "none", "0.2.6.color",
+             "lesson 0 prenatal, layer 2 colors", "mixed color magenta from red and blue");
+
+    rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @0.2.1 @0.2.2 @0.2.3\n");
+    if (save_in("lesson0", "0.2.7.color", rbuf, rlen) < 0) return -1;
+    add_item("0 prenatal / 2 colors", "white", "none", "0.2.7.color",
+             "lesson 0 prenatal, layer 2 colors", "mixed color white from all three base lights");
+
+    rlen = app(rbuf, 0, 4096, "COLOR 1\nlight 0 0 0\n");
+    if (save_in("lesson0", "0.2.8.color", rbuf, rlen) < 0) return -1;
+    add_item("0 prenatal / 2 colors", "black", "none", "0.2.8.color",
+             "lesson 0 prenatal, layer 2 colors", "color black with no light 0 0 0");
+
+    /* 0.3.1..0.3.8 mix: voice + flash pointers only */
+    k = 1;
+    while (k <= 8) {
+        appn(snd, app(snd, 0, 32, "@0.1."), 32, 37 + k);
+        appn(sgt, app(sgt, 0, 32, "@0.2."), 32, k);
+        add_item("0 prenatal / 3 mix", color_name(k), snd, sgt,
+                 "lesson 0 prenatal, layer 3 mix",
+                 "color word voice paired with color flash");
+        k++;
+    }
+
+    xadd("</items>\n");
+    return save_in("lesson0", "ITEMS.xml", xml, xlen);
+}
+
 long make_lesson1(void)
 {
     long k;
@@ -171,7 +296,7 @@ long make_lesson1(void)
     k = 0;
     while (k < 10) {
         nm[0] = 48 + k; nm[1] = 0;
-        app(snd, appn(snd, app(snd, 0, 32, "S"), 32, 101 + k), 32, ".wav");
+        appn(snd, app(snd, 0, 32, "@0.1."), 32, k + 1);
         app(sgt, appn(sgt, app(sgt, 0, 32, "1.2."), 32, k + 1), 32, ".ppm");
         add_item("1 counting / 2 digits", nm, snd, sgt,
                  "lesson 1 counting, layer 2 digits",
@@ -182,7 +307,7 @@ long make_lesson1(void)
     /* 1.3.1 ten */
     rlen = app(rbuf, 0, 4096, "WORD 1\nchar @1.2.2\nchar @1.2.1\n");
     if (save_in("lesson1", "1.3.1.word", rbuf, rlen) < 0) return -1;
-    add_item("1 counting / 3 ten", "ten", "S137.wav", "1.3.1.word",
+    add_item("1 counting / 3 ten", "ten", "@0.1.11", "1.3.1.word",
              "lesson 1 counting, layer 3 ten",
              "ten written by pointers to digits 1 and 0");
 
@@ -230,7 +355,7 @@ long make_lesson2(void)
     k = 0;
     while (k < 26) {
         nm[0] = 65 + k; nm[1] = 0;
-        app(snd, appn(snd, app(snd, 0, 32, "S"), 32, 111 + k), 32, ".wav");
+        appn(snd, app(snd, 0, 32, "@0.1."), 32, 12 + k);
         app(sgt, appn(sgt, app(sgt, 0, 32, "2.1."), 32, k + 1), 32, ".ppm");
         add_item("2 abc / 1 capitals", nm, snd, sgt,
                  "lesson 2 abc, layer 1 capitals",
@@ -242,7 +367,7 @@ long make_lesson2(void)
     k = 0;
     while (k < 26) {
         nm[0] = 97 + k; nm[1] = 0;
-        appn(snd, app(snd, 0, 32, "@2.1."), 32, k + 1);
+        appn(snd, app(snd, 0, 32, "@0.1."), 32, 12 + k);
         app(sgt, appn(sgt, app(sgt, 0, 32, "2.2."), 32, k + 1), 32, ".ppm");
         add_item("2 abc / 2 small", nm, snd, sgt,
                  "lesson 2 abc, layer 2 small",
@@ -265,8 +390,7 @@ long make_lesson2(void)
         }
         app(sgt, appn(sgt, app(sgt, 0, 32, "2.3."), 32, k + 1), 32, ".word");
         if (save_in("lesson2", sgt, rbuf, rlen) < 0) return -1;
-        if (k < 10) appn(snd, app(snd, 0, 32, "@1.2."), 32, k + 1);
-        else app(snd, 0, 32, "@1.3.1");
+        appn(snd, app(snd, 0, 32, "@0.1."), 32, k + 1);
         add_item("2 abc / 3 number words", w, snd, sgt,
                  "lesson 2 abc, layer 3 number words",
                  "number word pointing back to small letters and lesson 1 voice");
@@ -279,48 +403,36 @@ long make_lesson2(void)
 
 long make_lesson3(void)
 {
+    long k;
+    char snd[32];
+    char sgt[32];
+
     xlen = 0; xml[0] = 0;
     xadd("<items>\n");
 
-    rlen = app(rbuf, 0, 4096, "COLOR 1\nlight 255 0 0\n");
-    if (save_in("lesson3", "3.1.1.color", rbuf, rlen) < 0) return -1;
-    add_item("3 colors / 1 base", "red", "red.wav", "3.1.1.color",
-             "lesson 3 colors, layer 1 base", "base color red light 255 0 0");
-
-    rlen = app(rbuf, 0, 4096, "COLOR 1\nlight 0 255 0\n");
-    if (save_in("lesson3", "3.1.2.color", rbuf, rlen) < 0) return -1;
-    add_item("3 colors / 1 base", "green", "green.wav", "3.1.2.color",
-             "lesson 3 colors, layer 1 base", "base color green light 0 255 0");
-
-    rlen = app(rbuf, 0, 4096, "COLOR 1\nlight 0 0 255\n");
-    if (save_in("lesson3", "3.1.3.color", rbuf, rlen) < 0) return -1;
-    add_item("3 colors / 1 base", "blue", "blue.wav", "3.1.3.color",
-             "lesson 3 colors, layer 1 base", "base color blue light 0 0 255");
-
-    rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @3.1.1 @3.1.2\n");
-    if (save_in("lesson3", "3.2.1.color", rbuf, rlen) < 0) return -1;
-    add_item("3 colors / 2 mixed", "yellow", "yellow.wav", "3.2.1.color",
-             "lesson 3 colors, layer 2 mixed", "mixed color yellow from red and green");
-
-    rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @3.1.2 @3.1.3\n");
-    if (save_in("lesson3", "3.2.2.color", rbuf, rlen) < 0) return -1;
-    add_item("3 colors / 2 mixed", "cyan", "cyan.wav", "3.2.2.color",
-             "lesson 3 colors, layer 2 mixed", "mixed color cyan from green and blue");
-
-    rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @3.1.1 @3.1.3\n");
-    if (save_in("lesson3", "3.2.3.color", rbuf, rlen) < 0) return -1;
-    add_item("3 colors / 2 mixed", "magenta", "magenta.wav", "3.2.3.color",
-             "lesson 3 colors, layer 2 mixed", "mixed color magenta from red and blue");
-
-    rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @3.1.1 @3.1.2 @3.1.3\n");
-    if (save_in("lesson3", "3.2.4.color", rbuf, rlen) < 0) return -1;
-    add_item("3 colors / 2 mixed", "white", "white.wav", "3.2.4.color",
-             "lesson 3 colors, layer 2 mixed", "mixed color white from all three base lights");
-
-    rlen = app(rbuf, 0, 4096, "COLOR 1\nlight 0 0 0\n");
-    if (save_in("lesson3", "3.2.5.color", rbuf, rlen) < 0) return -1;
-    add_item("3 colors / 2 mixed", "black", "black.wav", "3.2.5.color",
-             "lesson 3 colors, layer 2 mixed", "color black with no light 0 0 0");
+    k = 1;
+    while (k <= 8) {
+        rlen = app(rbuf, 0, 4096, "COLOR 1\nmix @0.2.");
+        rlen = appn(rbuf, rlen, 4096, k);
+        rlen = app(rbuf, rlen, 4096, "\n");
+        if (k <= 3) {
+            app(sgt, appn(sgt, app(sgt, 0, 32, "3.1."), 32, k), 32, ".color");
+        } else {
+            app(sgt, appn(sgt, app(sgt, 0, 32, "3.2."), 32, k - 3), 32, ".color");
+        }
+        if (save_in("lesson3", sgt, rbuf, rlen) < 0) return -1;
+        appn(snd, app(snd, 0, 32, "@0.1."), 32, 37 + k);
+        if (k <= 3) {
+            add_item("3 colors / 1 base", color_name(k), snd, sgt,
+                     "lesson 3 colors, layer 1 base",
+                     "color pointing back to lesson 0 key");
+        } else {
+            add_item("3 colors / 2 mixed", color_name(k), snd, sgt,
+                     "lesson 3 colors, layer 2 mixed",
+                     "color pointing back to lesson 0 key");
+        }
+        k++;
+    }
 
     xadd("</items>\n");
     return save_in("lesson3", "ITEMS.xml", xml, xlen);
@@ -361,6 +473,7 @@ long main(void)
     if (kct_argc() != 2) return 2;
     o.base = out_root; o.cap = 4096;
     if (kct_arg(1, &o) <= 0 || out_root[0] != 47) return 2;
+    if (make_lesson0() < 0) return 1;
     if (make_lesson1() < 0) return 1;
     if (make_lesson2() < 0) return 1;
     if (make_lesson3() < 0) return 1;
