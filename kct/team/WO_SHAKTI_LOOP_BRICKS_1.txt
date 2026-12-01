@@ -1,0 +1,87 @@
+WORK ORDER - SHAKTI'S RESPONSE LOOP, BRICKS 1-5 - for Gemini or any builder (from Claude for the Architect, 2026-12-01;
+ordered by the Architect, log 1007; design: kct/team/SHAKTI_RESPONSE_DESIGN_1.txt - you do NOT need to read it).
+Each brick stands alone: read sections 0-3 and 8-10, then ONLY your brick. Build one brick, prove it, hand it in.
+0. EVERYTHING IS A POINTER: store each thing ONCE; everything else points to it. Anything stored twice is refused
+   by the gate (kct_collect). A picture, sound, character or dot that already exists is pointed to, never copied.
+1. WHY: Shakti answers by COUNTING in whole numbers, never by decimals: counts choose, CHECKS OVERRULE counts, and every
+   act is SEALED as a capsule (a small record) that later recalls come back to whole. These bricks are the machinery.
+   No training data is made here; Shakti's Order 1 (no Shakti training without the Architect) is kept because he ordered
+   this machinery himself.
+2. THE ONE SHAPE (every file these bricks write):
+   - every element is <item name="..."> ; it may carry value="..." OR ref="/a/b/c" (a path from the root's children),
+     never both, and may hold child items; sibling names are unique; one item per line; no indentation needed.
+   - written 7-bit (bytes 9, 10, 32-126); in a value, & < > " are written &amp; &lt; &gt; &quot; .
+   - example:  <item name="capsule">
+               <item name="beat" value="41"/>
+               <item name="in" value="1 + 1 = ?"/>
+               </item>
+3. WHERE THINGS ARE: the Eden repository (public, github.com/TylerALofall/Eden, branch main). Our compiler chain from
+   its root: kct/lane_fixed/kct_cc_lane < x.c > x.M1 ; layer5_m0/m0 < x.M1 > x.hex2 ; layer3_hex2_gen2/hex2_gen2 <
+   x.hex2 > x . A program may #include "kct_arg.c", "kct_argc.c", "kct_sha256.c" (all in kct/lib; read kct_sha256.c for
+   its calls). System calls: only sys_open, sys_read, sys_write, sys_close (flags: 0 read; 193 = create new, refuse if
+   it exists; 1089 = append). There is no directory listing, no delete, no seek.
+
+BRICK 1 - THE CAPSULE STORE (kct_capsule.c)
+   A store is a folder holding capsule files and one chain file. Capsules are never edited and never deleted.
+   kct_capsule seal <store> <draft>  : the draft is a one-shape file whose root is <item name="capsule">. Writes it as
+       <store>/capsule_<n>.cml.xml (n = 8 digits, 00000001 first) with ONE added first child <item name="prev"
+       value="<sha256 of capsule n-1's file, or none>"/>, then appends to <store>/CHAIN.txt the line
+       "<n> <sha256 of the new capsule file> <sha256 of the previous CHAIN line, or none>". Never writes over a file.
+   kct_capsule verify <store>         : walks CHAIN.txt from line 1, recomputes every fingerprint and every prev; exit 0
+       if all hold, else exit 1 naming the first line that fails.
+   kct_capsule copy <store> <n> <out> : copies capsule n to <out> byte for byte (a COPY - the original never moves).
+   PROVE: seal three drafts, verify 0; change one byte of capsule 2 - verify 1 naming line 2; change a CHAIN line - verify
+   1; a draft that is not well-formed one shape - seal refuses, nothing written; copy == the capsule file (cmp 0).
+
+BRICK 2 - RECALL BY HER WORDS (kct_recall.c)
+   kct_recall <store> <words file> <N> <out> : the words file holds one word a line. A capsule's SCORE = the number of
+   distinct listed words that appear as whole words (between spaces or ends) in its values. Output: a one-shape list of
+   the N best capsules - <item name="1" ref="/store/capsule_00000007"> with a child <item name="score" value="3"/> -
+   highest score first; a tie goes to the LOWER capsule number; score 0 never listed. Whole numbers only.
+   PROVE: a hand-made store of five capsules with predicted scores and order, written before the run; two runs
+   identical; N larger than the store lists only scoring capsules; a broken CHAIN (brick 1 verify fails) - refused.
+
+BRICK 3 - THE COUNTS (kct_counts.c)
+   Facts are stored once: an append-only SENTENCE LOG (one sentence a line, bytes 32-126). Counts are never stored -
+   they are recomputed from the log, so they can never drift from it.
+   kct_counts add <log> <sentence>  : appends the sentence (refuses any byte outside 32-126, or an empty sentence).
+   kct_counts next <log> <word> <out>: every word that followed <word> anywhere in the log, with how many times -
+       highest count first; a tie goes to the word that appeared in the log FIRST. One-shape output.
+   PROVE: a hand-made log with predicted tallies; a word never seen - an empty list, exit 0; a bad byte - refused,
+   the log unchanged; two runs identical.
+
+BRICK 4 - THE MATH CHECK (kct_mathcheck.c)
+   The checks overrule the counts. This is the first check: arithmetic she can work out herself.
+   kct_mathcheck <sentence> : a sentence of the form "a op b = c" or "a op b = ?" (whole numbers, op one of + - * /, one
+   space between parts - lesson 5's own form, e.g. "17 + 18 = 35", "140 / 10 = 14"). Prints the computed answer;
+   exit 0 if c is right, 1 if c is wrong, 2 if it is not such a sentence, 3 for "?" (answer printed). Division only when
+   exact; b = 0 for / is refused (exit 2). Negative answers allowed ("1 - 3 = -2", lesson 5's subtract cards).
+   PROVE: every card in kct/school/library/LIBRARY_INDEX.txt lesson 5 layers 2-5 (3,200 names, "?" and answered) -
+   predict the exit counts first; then "2 + 2 = 5" exits 1 however many times it appears anywhere.
+
+BRICK 5 - SELF-PLAY, MATH (kct_selfplay.c)
+   Practice she can check herself. kct_selfplay <beat> <count> <log> : makes <count> problems from the beat number alone
+   (no randomness, no clock: the same beat makes the same problems), answers each by computing, CHECKS each with the
+   brick 4 rule, and appends to the brick 3 log ONLY the sentences that pass. Prints made, passed, appended.
+   PROVE: the same beat twice - identical logs; every appended line passes brick 4; a planted wrong answer never
+   reaches the log.
+
+NOT IN THIS ORDER - waiting on the Architect's three answers (the capacity limit, the impact scale, the 13 self-reflection
+questions word for word): the loop driver that wires the bricks to the heartbeat gate, and the reflection writer. Do not
+invent them, and do not invent values for them.
+
+8. HOUSE RULES (always all of them):
+   - our frozen chain only: kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2; every stage
+     exit 0; build twice, identical
+   - includes only kct_ files from kct/lib; no standard headers, no heap, no float/double, no struct by value,
+     char unsigned, at most 1,024 string literals, arrays at most 1,048,576 elements; no casts (our compiler refuses them)
+   - our programs write their own output files; what gets filed goes through kct_collect (the gate purifies - it
+     is the double check, never the excuse: best habits stay at the source)
+   - no gcc/cc/clang/make, Python, Lua or ImageMagick to make, change or judge anything
+   - predictions written BEFORE each run; every run reported with its exit code; say what was not checked;
+     never fix silently; stop at the first refusal and report it
+   - host tools (awk, grep, sha256sum, cmp, xmllint) are eyes only: they look and report, never write what ships
+9. EXIT CODES: 0 ok / 1 refused or failed check (the reason on standard error) / 2 usage, unless the brick says more.
+10. HAND IN, per brick: the source, its program's sha256 (two builds identical), the predictions, every command with its
+   exit code, the planted tests and what they did, what you did not check - as a zip. Claude checks it on his bench;
+   the Architect merges.
