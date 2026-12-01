@@ -1,0 +1,18 @@
+PREDICTIONS - 32MB PHASE 2: Streaming kct_zip.c (port of junzip_nomalloc + P1-P3 + Addendum 1 A-G) (written BEFORE building or running)
+
+1. Build: kct_zip_test (including updated kct_zip.c/h) builds via frozen KCT chain 0/0/0 twice, cmp=0.
+2. Old 4 calls regression (kz_load, kz_count, kz_name, kz_get) on all kct/school/collector_tests/*.zip:
+   - Identical entry counts, names, and byte-for-byte payloads as original kct/lib/kct_zip.c.
+3. Streaming pass-1 + pass-2 proofs (compared with Info-ZIP unzip as eyes only):
+   - All kct/school/collector_tests/*.zip and kct/school/packages/lesson1..5.zip: every entry matches Info-ZIP unzip byte-for-byte.
+   - 40 MB zip (containing a 40,000,000-byte entry, both stored and deflated): kzs_open + kzs_extract_to_fd extracts all 40,000,000 bytes, SHA-256 matches original and Info-ZIP unzip (eyes only), exit 0.
+   - 20,000-entry zip (20,000 distinct files): kzs_open reports 20,000 entries; single-pass walk extracts and CRC-verifies all 20,000 entries, exit 0, matches Info-ZIP unzip.
+4. Damage & Addendum 1 (A-G) planted refusal tests (every test runs under timeout 10; expect clean non-zero refusal, zero crash/hang):
+   - A (EOCD outside last 22+65535 bytes / missing EOCD) -> refused cleanly.
+   - B (cd_off + cd_size > eocd_pos, including 32-bit wrap) -> refused cleanly.
+   - C (entries * 46 > cd_size) -> refused cleanly.
+   - D (local header mismatch: name, flags, method, CRC, size, and bit-3 data descriptor mismatch) -> each refused cleanly.
+   - E (inflate truncated stream or extra trailing bytes) -> refused cleanly.
+   - F (ZIP64 marker, multi-disk field, encryption bit 0) -> each refused cleanly.
+   - G (unsafe names: leading /, leading \, drive C:, ".", "..", control byte <32, 0x7f) -> each refused cleanly.
+   - Truncated archive & bad CRC-32 -> refused cleanly.
