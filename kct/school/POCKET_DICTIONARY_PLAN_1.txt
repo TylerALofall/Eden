@@ -52,3 +52,18 @@ words from scratch again: lessons and records POINT into it.
    - two builds identical, two runs identical; xmllint (eyes only) reads every file well-formed
 
 6. NOT IN THIS PLAN: the 2025+ edition's proper names; drawing the foreign characters' pictures; any lesson using it.
+
+ADDENDUM 1 (Claude, 2026-12-01, the Architect's ruling, log 989) - THE PRONUNCIATION GUIDES STAY, AS READ-ONLY AUDIO
+   Replaces the PROPOSED line of point 3 ("not converted now"). The guides are in the International Phonetic Alphabet,
+   the symbols speech readers use to know which sounds to make; many speech engines speak straight from them. So all
+   are kept: 32,473 words have one, in eight accents (variety GB 13,600, US 12,588, AU 210, CA 177, NZ 120, IE 18,
+   ZA 3, SG 2) plus 16,816 with no accent named. Not every word has one ("red" has none).
+   - Each guide is an item under its word: pronunciation, with its accent as a child; the bytes as received, in the
+     UTF-8 branch (log 229).
+   - ISOLATED: read-only data, spoken only through readers - never inside the code that runs, never something our
+     compiler codes with. The product is read aloud; the running code does not touch it.
+   - WHY (the Architect): different voices reading the same word give the "convergence" - many voices, one text.
+     The text stays deterministic (the floor); the audio is slightly fuzzy (a top coat, log 760) - so a word spoken a
+     little differently each time, his voice included, still calls the one word.
+   - No speech reader is installed in this container (checked: espeak-ng, espeak, festival - none). Choosing one is a
+     later step; Claude cannot listen, so whether a reader says a word right is for ears.
