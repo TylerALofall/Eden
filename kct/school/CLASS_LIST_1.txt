@@ -27,7 +27,8 @@ LESSON 2  abc
   LAYER 2  small       a b c d e f g h i j k l m n o p q r s t u v w x y z
 LESSON 3  colors
   LAYER 1  base        red green blue                            (step 005: color = three brightnesses)
-  LAYER 2  more        TO FILL
+  LAYER 2  mixed       yellow cyan magenta white black       (approved by the Architect, log 966: two lights,
+                                                             then all three, then none)
 LESSON 4  shapes
   LAYER 1  flat        triangle square pentagon hexagon          (by number of sides, 3 4 5 6)
   LAYER 2  more        TO FILL

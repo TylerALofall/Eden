@@ -45,7 +45,7 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
       COLOR 1 / light <r> <g> <b>                       one base color (every pixel this triple)
       COLOR 1 / mix @<address> @<address> [...]         a mixed color: each channel the LARGEST of its parts
       DOT 1 / radius <r> / color <r> <g> <b>            one dot
-      SHAPE 1 / sides <n> / ink @<color address> / paper @<color address>   a regular polygon (rule in phase 5)
+      SHAPE 1 / sides <n>                               a regular polygon (rule in phase 5) - NO color in it
       LEVEL 1 / unit / ink @<color> / paper @<color>    the counting unit: one cell
       LEVEL 1 / repeat 10 @<address> along <x|y|z>      ten of the level below, edge to edge
       WORD 1 / char @<address> [char @<address> ...] (one per line; a space is the line "space")   a row of characters
@@ -91,20 +91,23 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
 
   PHASE 5 - LESSON 3 COLORS AND LESSON 4 SHAPES
     a. 3.1.1-3.1.3 red green blue: your COLOR recipes (light 255 0 0 ...). The mixed colors (yellow cyan magenta
-       white black) are NOT approved yet - build their recipes and test them on a bench, do not put them in the
-       library package.
+       white black) are APPROVED (log 966; 3.2.1-3.2.5 in CLASS_LIST_1.txt): file them as COLOR mix recipes -
+       yellow = mix @3.1.1 @3.1.2, cyan = mix @3.1.2 @3.1.3, magenta = mix @3.1.1 @3.1.3, white = mix of all three,
+       black = light 0 0 0 (no light). Colors are learned as solid flashes only - never as a shape.
     b. 4.1.1-4.1.4 triangle square pentagon hexagon: SHAPE recipes, sides = member + 2. RULE (exact): card 100 x 100;
        center (50,50) in pixel-edge coordinates; circumradius 45; vertex j at angle 2*pi*j/n (+ pi/n when n is even),
        position (50 + 45*sin, 50 - 45*cos); a pixel is ink iff its center is inside or on the polygon; integer math
-       only (integer sin/cos to 2^30, your method named); exact left-right mirror symmetry. Ink and paper point at
-       colors: ink black and paper white are MIXED colors, which are not approved yet. So the shapes are NOT filed
-       in the library: draw and prove them on a bench only, with ink and paper pointing at bench-only black and white
-       recipes, and put the question "file the shapes once black and white are approved?" in your report. Never
-       invent a color into the library.
+       only (integer sin/cos to 2^30, your method named); exact left-right mirror symmetry.
+       ONE THING AT A TIME (the Architect, log 966: "the colors are all shapes all colors so there's no thinking green
+       is a triangle"): a SHAPE recipe holds no color. The billboard shows each shape in EVERY color of lesson 3, in
+       lesson 3 order (red green blue yellow cyan magenta white black) - so the shape is the only thing that stays the
+       same and no color sticks to a shape. Paper is white; for white ink the paper is black. Write the paper rule in
+       one place in the source.
     c. 4.2.x dots: your two DOT recipes - PROPOSED (the Architect has not approved lesson 4 layer 2): bench only.
-    GATE 5: colors filed and "same"; shapes drawn on a bench: mirror symmetric, each row one unbroken run, black
-      pixel counts against (n/2)*45^2*sin(2*pi/n) computed with bc, within the perimeter in pixels; the mixed
-      colors' recipes drawn on a bench equal their expected triples on all 10,000 pixels.
+    GATE 5: all 8 colors filed and "same", each drawn equal to its triple on all 10,000 pixels (yellow 255 255 0,
+      cyan 0 255 255, magenta 255 0 255, white 255 255 255, black 0 0 0); the 4 shapes filed and "same"; every shape
+      in every one of the 8 colors (32 pictures): mirror symmetric, each row one unbroken run, ink pixel count equal
+      across all 8 colors of one shape and within the perimeter in pixels of (n/2)*45^2*sin(2*pi/n) computed with bc.
 
   PHASE 6 - LESSON 5, MATH, AS POINTERS
     a. 5.1.1-5.1.6 marks = + - * / ?: sight = glyph (phase 2); sounds named, missing.
@@ -129,6 +132,8 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
       PLAYLIST.txt - one line per item: <n> | <address> | <name> | <sight kind> | <sound address or missing> |
         <beats>
       frame_<n>.ppm - each item drawn (the same picture the single-address command draws).
+    LESSON 4 plays each shape once in every color of lesson 3, in lesson 3 order (8 frames a shape, PLAYLIST says
+    which color) - one thing at a time: the shape stays, the color changes.
     TIMING (PROPOSED - the Architect decides): each item holds for 1 beat = 32 sight slots; a color flash holds 1 slot
     (step 005: a flash is one sight slot). Put the numbers in one place in the source so they change in one line.
     GATE 8: play lessons 1-5 on the full library; every frame == the single-address picture of its item; PLAYLIST
