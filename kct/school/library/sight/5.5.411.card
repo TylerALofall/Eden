@@ -1,0 +1,14 @@
+CARD 1
+size 340 130
+background 15 23 42
+text 170 46 middle
+char @1.2.10
+char @1.2.1
+space
+char @5.1.5
+space
+char @1.2.6
+space
+char @5.1.1
+space
+char @5.1.6

@@ -1,0 +1,6 @@
+<class>1 counting / 3 ten</class>
+<name>ten</name>
+<sound>S137.wav</sound>
+<sight>1.3.1.word</sight>
+<context>lesson 1 counting, layer 3 ten</context>
+<description>ten written by pointers to digits 1 and 0</description>

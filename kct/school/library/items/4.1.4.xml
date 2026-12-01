@@ -1,0 +1,6 @@
+<class>4 shapes / 1 flat</class>
+<name>hexagon</name>
+<sound>hexagon.wav</sound>
+<sight>4.1.4.shape</sight>
+<context>lesson 4 shapes, layer 1 flat</context>
+<description>regular 6-sided polygon, no color stored</description>

@@ -1,0 +1,6 @@
+<class>1 counting / 1 dots</class>
+<name>dot</name>
+<sound>none</sound>
+<sight>1.1.1.dot</sight>
+<context>lesson 1 counting, layer 1 dots</context>
+<description>a dot of radius 8, drawn off on on</description>
