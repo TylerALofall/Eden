@@ -1,0 +1,6 @@
+PREDICTIONS - OCEAN PHASE 7: CLASS_LIST_PATCH_LESSON5.txt (written BEFORE running)
+
+1. kct_mklesson5 generates kct/school/CLASS_LIST_PATCH_LESSON5.txt containing exact lines for Lesson 5 Layer 1 (marks) and Layers 2-5 (add, subtract, multiply, divide; 3,200 quoted card names).
+2. Replacing "  LAYER 1  TO FILL" in a bench copy of CLASS_LIST_1.txt with CLASS_LIST_PATCH_LESSON5.txt:
+   - diff -u trunk CLASS_LIST_1.txt vs patched copy shows ONLY the replacement of "  LAYER 1  TO FILL" with the added Lesson 5 lines (zero edits to Lessons 1-4).
+   - kct_collect parses the patched copy and finds all 3,303 total class members (< 4,096 cap: 22 + 63 + 8 + 4 + 3,206 = 3,303).

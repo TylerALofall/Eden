@@ -416,15 +416,53 @@ long collect_format_item(void) {
     return !collect_problem;
 }
 
+/* ================= COLLECTOR V3: RECIPES, POINTERS, CYCLES, ORDER ================= */
+
+long collect_sight_kind(char *name) {
+    if (name[0]=='@') return 0;
+    if (collect_ends(name,".card")) return 1;
+    if (collect_ends(name,".color")) return 2;
+    if (collect_ends(name,".dot")) return 3;
+    if (collect_ends(name,".shape")) return 4;
+    if (collect_ends(name,".level")) return 5;
+    if (collect_ends(name,".word")) return 6;
+    return 0;
+}
+
+char *collect_kind_ext(long sk) {
+    if (sk==1) return ".card";
+    if (sk==2) return ".color";
+    if (sk==3) return ".dot";
+    if (sk==4) return ".shape";
+    if (sk==5) return ".level";
+    if (sk==6) return ".word";
+    return ".ppm";
+}
+
+char *collect_kind_word(long sk) {
+    if (sk==1) return "card";
+    if (sk==2) return "color";
+    if (sk==3) return "dot";
+    if (sk==4) return "shape";
+    if (sk==5) return "level";
+    if (sk==6) return "word";
+    return "yes";
+}
+
 long collect_location(long row,long kind) {
+    long sk;
     collect_path[0]=0;
     collect_append(collect_path,4096,"kct/school/library/");
-    if (!kind)collect_append(collect_path,4096,"items/");
-    if (kind==1)collect_append(collect_path,4096,"sight/");
-    if (kind==2)collect_append(collect_path,4096,"sound/");
+    if (!kind) collect_append(collect_path,4096,"items/");
+    if (kind==1) collect_append(collect_path,4096,"sight/");
+    if (kind==2) collect_append(collect_path,4096,"sound/");
     collect_append(collect_path,4096,collect_pool+collect_addresses[row]);
     if (!kind) return collect_append(collect_path,4096,".xml");
-    if (kind==1) return collect_append(collect_path,4096,".ppm");
+    if (kind==1) {
+        sk=0;
+        if (collect_sight_name[row]) sk=collect_sight_kind(collect_pool+collect_sight_name[row]);
+        return collect_append(collect_path,4096,collect_kind_ext(sk));
+    }
     return collect_append(collect_path,4096,".wav");
 }
 
@@ -454,7 +492,6 @@ long collect_existing(void) {
     }
     return 1;
 }
-/* Resolve dot components within the package, never against host paths. */
 
 long collect_normalize(char *p) {
     long read_at;
@@ -465,14 +502,14 @@ long collect_normalize(char *p) {
     read_at=0;
     write_at=0;
     while (p[read_at]) {
-        while (p[read_at]=='/')read_at++;
+        while (p[read_at]=='/') read_at++;
         first=read_at;
-        while (p[read_at] && p[read_at]!='/')read_at++;
+        while (p[read_at] && p[read_at]!='/') read_at++;
         n=read_at-first;
         if (n==2 && p[first]=='.' && p[first+1]=='.') {
             if (!write_at) return collect_fail("media path escapes package");
-            while (write_at && p[write_at-1]!='/')write_at--;
-            if (write_at)write_at--;
+            while (write_at && p[write_at-1]!='/') write_at--;
+            if (write_at) write_at--;
         }
         else if (n && !(n==1 && p[first]=='.')) {
             if (write_at) {
@@ -490,19 +527,336 @@ long collect_normalize(char *p) {
     p[write_at]=0;
     return 1;
 }
-char collect_candidate[4096];
 
+char collect_candidate[4096];
+char collect_rclean[65536];
+
+long r_fail10(char *fname,long lineno,char *why) {
+    collect_label[0]=0;
+    collect_append(collect_label,4096,"reason 10: ");
+    collect_append(collect_label,4096,fname);
+    collect_append(collect_label,4096," line ");
+    collect_number(collect_label,4096,lineno);
+    collect_append(collect_label,4096,": ");
+    collect_append(collect_label,4096,why);
+    collect_fail(collect_label);
+    return -1;
+}
+
+long r_tok(char *s,long *pp,long end,char *dst,long cap) {
+    long p;
+    long o;
+    p=*pp;
+    while (p<end && (s[p]==32 || s[p]==9 || s[p]==13)) p++;
+    o=0;
+    while (p<end && s[p]!=32 && s[p]!=9 && s[p]!=13 && s[p]!=10) {
+        if (o>=cap-1) return -1;
+        dst[o]=s[p];
+        o++;
+        p++;
+    }
+    dst[o]=0;
+    *pp=p;
+    return o;
+}
+
+long r_int(char *tok,long *outv) {
+    long i;
+    long v;
+    if (!tok[0]) return 0;
+    i=0;
+    v=0;
+    while (tok[i]) {
+        if (tok[i]<48 || tok[i]>57) return 0;
+        v=v*10+(tok[i]-48);
+        if (v>1000000) return 0;
+        i++;
+    }
+    *outv=v;
+    return 1;
+}
+
+long r_is_at(char *tok) {
+    if (tok[0]!='@' || !tok[1]) return 0;
+    return 1;
+}
+
+/* Validate and canonicalize recipe bytes into dst (<= 65535 bytes). Returns length or -1 (reason 10). */
+long collect_clean_recipe(long sk,char *fname,char *src,long n,char *dst) {
+    long p;
+    long lend;
+    long lno;
+    long o;
+    long lp;
+    long v1;
+    long v2;
+    long v3;
+    long cnt;
+    long got_body;
+    long got_size;
+    long got_bg;
+    long got_text;
+    long nchars;
+    char t0[64];
+    char t1[64];
+    char t2[64];
+    char t3[64];
+    char t4[64];
+    char extra[64];
+
+    if (n<=0 || n>=65535) return r_fail10(fname,1,"empty or oversized recipe");
+    p=0;
+    while (p<n) {
+        if ((src[p]<32 && src[p]!=10 && src[p]!=13 && src[p]!=9) || src[p]>126) {
+            return r_fail10(fname,1,"non-7-bit or control byte");
+        }
+        p++;
+    }
+    dst[0]=0;
+    o=0;
+    p=0;
+    lno=0;
+    got_body=0;
+    got_size=0;
+    got_bg=0;
+    got_text=0;
+    nchars=0;
+
+    while (p<n) {
+        lno++;
+        lend=p;
+        while (lend<n && src[lend]!=10) lend++;
+        lp=p;
+        if (r_tok(src,&lp,lend,t0,64)<=0) {
+            if (lend>=n-1 && lno>1) { p=lend+1; continue; }
+            return r_fail10(fname,lno,"blank line");
+        }
+        if (lno==1) {
+            if (r_tok(src,&lp,lend,t1,64)<=0 || !collect_equal(t1,"1") || r_tok(src,&lp,lend,extra,64)>0) {
+                return r_fail10(fname,1,"bad header version");
+            }
+            if ((sk==1 && !collect_equal(t0,"CARD")) ||
+                (sk==2 && !collect_equal(t0,"COLOR")) ||
+                (sk==3 && !collect_equal(t0,"DOT")) ||
+                (sk==4 && !collect_equal(t0,"SHAPE")) ||
+                (sk==5 && !collect_equal(t0,"LEVEL")) ||
+                (sk==6 && !collect_equal(t0,"WORD"))) {
+                return r_fail10(fname,1,"wrong recipe kind header");
+            }
+            collect_append(dst,65536,t0);
+            collect_append(dst,65536," 1\n");
+            p=lend+1;
+            continue;
+        }
+
+        if (sk==2) { /* COLOR 1 */
+            if (got_body) return r_fail10(fname,lno,"extra line in COLOR");
+            if (collect_equal(t0,"light")) {
+                if (r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,t2,64)<=0 || r_tok(src,&lp,lend,t3,64)<=0 || r_tok(src,&lp,lend,extra,64)>0)
+                    return r_fail10(fname,lno,"light expects 3 numbers");
+                if (!r_int(t1,&v1) || !r_int(t2,&v2) || !r_int(t3,&v3) || v1>255 || v2>255 || v3>255)
+                    return r_fail10(fname,lno,"light RGB out of 0..255");
+                collect_append(dst,65536,"light ");
+                collect_number(dst,65536,v1); collect_append(dst,65536," ");
+                collect_number(dst,65536,v2); collect_append(dst,65536," ");
+                collect_number(dst,65536,v3); collect_append(dst,65536,"\n");
+                got_body=1;
+            }
+            else if (collect_equal(t0,"mix")) {
+                collect_append(dst,65536,"mix");
+                cnt=0;
+                while (r_tok(src,&lp,lend,t1,64)>0) {
+                    if (!r_is_at(t1)) return r_fail10(fname,lno,"mix requires @address");
+                    collect_append(dst,65536," ");
+                    collect_append(dst,65536,t1);
+                    cnt++;
+                }
+                if (cnt<2) return r_fail10(fname,lno,"mix requires at least 2 @pointers");
+                collect_append(dst,65536,"\n");
+                got_body=1;
+            }
+            else return r_fail10(fname,lno,"unknown COLOR directive");
+        }
+        else if (sk==3) { /* DOT 1 */
+            if (got_body) return r_fail10(fname,lno,"extra line in DOT");
+            if (!collect_equal(t0,"radius") || r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,extra,64)>0)
+                return r_fail10(fname,lno,"DOT expects radius <r>");
+            if (!r_int(t1,&v1) || v1<=0) return r_fail10(fname,lno,"bad radius");
+            collect_append(dst,65536,"radius ");
+            collect_number(dst,65536,v1);
+            collect_append(dst,65536,"\n");
+            got_body=1;
+        }
+        else if (sk==4) { /* SHAPE 1 */
+            if (got_body) return r_fail10(fname,lno,"extra line in SHAPE");
+            if (!collect_equal(t0,"sides") || r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,extra,64)>0)
+                return r_fail10(fname,lno,"SHAPE expects sides <n>");
+            if (!r_int(t1,&v1) || v1<3) return r_fail10(fname,lno,"sides must be >= 3");
+            collect_append(dst,65536,"sides ");
+            collect_number(dst,65536,v1);
+            collect_append(dst,65536,"\n");
+            got_body=1;
+        }
+        else if (sk==5) { /* LEVEL 1 */
+            if (got_body) return r_fail10(fname,lno,"extra line in LEVEL");
+            if (collect_equal(t0,"unit")) {
+                if (r_tok(src,&lp,lend,extra,64)>0) return r_fail10(fname,lno,"unit takes no args");
+                collect_append(dst,65536,"unit\n");
+                got_body=1;
+            }
+            else if (collect_equal(t0,"repeat")) {
+                if (r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,t2,64)<=0 ||
+                    r_tok(src,&lp,lend,t3,64)<=0 || r_tok(src,&lp,lend,t4,64)<=0 ||
+                    r_tok(src,&lp,lend,extra,64)>0)
+                    return r_fail10(fname,lno,"repeat expects 10 @addr along x|y|z");
+                if (!collect_equal(t1,"10") || !r_is_at(t2) || !collect_equal(t3,"along"))
+                    return r_fail10(fname,lno,"bad repeat syntax");
+                if (!collect_equal(t4,"x") && !collect_equal(t4,"y") && !collect_equal(t4,"z"))
+                    return r_fail10(fname,lno,"axis must be x, y, or z");
+                collect_append(dst,65536,"repeat 10 ");
+                collect_append(dst,65536,t2);
+                collect_append(dst,65536," along ");
+                collect_append(dst,65536,t4);
+                collect_append(dst,65536,"\n");
+                got_body=1;
+            }
+            else return r_fail10(fname,lno,"unknown LEVEL directive");
+        }
+        else if (sk==6) { /* WORD 1 */
+            if (collect_equal(t0,"space")) {
+                if (r_tok(src,&lp,lend,extra,64)>0) return r_fail10(fname,lno,"space takes no args");
+                collect_append(dst,65536,"space\n");
+                got_body=1;
+            }
+            else if (collect_equal(t0,"char")) {
+                if (r_tok(src,&lp,lend,t1,64)<=0 || !r_is_at(t1) || r_tok(src,&lp,lend,extra,64)>0)
+                    return r_fail10(fname,lno,"char expects @address");
+                collect_append(dst,65536,"char ");
+                collect_append(dst,65536,t1);
+                collect_append(dst,65536,"\n");
+                got_body=1;
+            }
+            else return r_fail10(fname,lno,"WORD expects char @addr or space");
+        }
+        else if (sk==1) { /* CARD 1 */
+            if (collect_equal(t0,"size")) {
+                if (got_size || r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,t2,64)<=0 || r_tok(src,&lp,lend,extra,64)>0)
+                    return r_fail10(fname,lno,"bad size line");
+                if (!r_int(t1,&v1) || !r_int(t2,&v2) || v1<=0 || v2<=0 || v1*v2>349525)
+                    return r_fail10(fname,lno,"invalid card size");
+                collect_append(dst,65536,"size ");
+                collect_number(dst,65536,v1); collect_append(dst,65536," ");
+                collect_number(dst,65536,v2); collect_append(dst,65536,"\n");
+                got_size=1;
+            }
+            else if (collect_equal(t0,"background")) {
+                if (got_bg || r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,t2,64)<=0 || r_tok(src,&lp,lend,t3,64)<=0 || r_tok(src,&lp,lend,extra,64)>0)
+                    return r_fail10(fname,lno,"bad background line");
+                if (!r_int(t1,&v1) || !r_int(t2,&v2) || !r_int(t3,&v3) || v1>255 || v2>255 || v3>255)
+                    return r_fail10(fname,lno,"background RGB out of range");
+                collect_append(dst,65536,"background ");
+                collect_number(dst,65536,v1); collect_append(dst,65536," ");
+                collect_number(dst,65536,v2); collect_append(dst,65536," ");
+                collect_number(dst,65536,v3); collect_append(dst,65536,"\n");
+                got_bg=1;
+            }
+            else if (collect_equal(t0,"dot")) {
+                if (!got_size || !got_bg || got_text) return r_fail10(fname,lno,"dot out of order");
+                if (r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,t2,64)<=0 ||
+                    r_tok(src,&lp,lend,t3,64)<=0 || r_tok(src,&lp,lend,t4,64)<=0 ||
+                    r_tok(src,&lp,lend,extra,64)>0)
+                    return r_fail10(fname,lno,"dot expects @dot @color cx cy");
+                if (!r_is_at(t1) || !r_is_at(t2) || !r_int(t3,&v1) || !r_int(t4,&v2))
+                    return r_fail10(fname,lno,"bad dot arguments");
+                collect_append(dst,65536,"dot ");
+                collect_append(dst,65536,t1); collect_append(dst,65536," ");
+                collect_append(dst,65536,t2); collect_append(dst,65536," ");
+                collect_number(dst,65536,v1); collect_append(dst,65536," ");
+                collect_number(dst,65536,v2); collect_append(dst,65536,"\n");
+            }
+            else if (collect_equal(t0,"text")) {
+                if (!got_size || !got_bg || got_text) return r_fail10(fname,lno,"text out of order");
+                if (r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,t2,64)<=0 ||
+                    r_tok(src,&lp,lend,t3,64)<=0 || r_tok(src,&lp,lend,extra,64)>0)
+                    return r_fail10(fname,lno,"text expects x y middle");
+                if (!r_int(t1,&v1) || !r_int(t2,&v2) || !collect_equal(t3,"middle"))
+                    return r_fail10(fname,lno,"bad text arguments");
+                collect_append(dst,65536,"text ");
+                collect_number(dst,65536,v1); collect_append(dst,65536," ");
+                collect_number(dst,65536,v2); collect_append(dst,65536," middle\n");
+                got_text=1;
+            }
+            else if (collect_equal(t0,"space")) {
+                if (!got_text || r_tok(src,&lp,lend,extra,64)>0) return r_fail10(fname,lno,"bad space line");
+                collect_append(dst,65536,"space\n");
+                nchars++;
+            }
+            else if (collect_equal(t0,"char")) {
+                if (!got_text || r_tok(src,&lp,lend,t1,64)<=0 || r_tok(src,&lp,lend,extra,64)>0)
+                    return r_fail10(fname,lno,"bad char line");
+                if (collect_equal(t1,"space")) {
+                    collect_append(dst,65536,"space\n");
+                }
+                else if (r_is_at(t1)) {
+                    collect_append(dst,65536,"char ");
+                    collect_append(dst,65536,t1);
+                    collect_append(dst,65536,"\n");
+                }
+                else return r_fail10(fname,lno,"char expects @address or space");
+                nchars++;
+            }
+            else return r_fail10(fname,lno,"unknown CARD directive");
+        }
+        p=lend+1;
+    }
+
+    if (sk==1) {
+        if (!got_size || !got_bg || !got_text || nchars==0) return r_fail10(fname,lno,"incomplete CARD");
+    }
+    else {
+        if (!got_body) return r_fail10(fname,lno,"incomplete recipe");
+    }
+    return collect_length_of(dst);
+}
+
+char collect_znames[262144];
+long collect_zoff[4096];
+long collect_zok[4096];
+long collect_zused;
+long collect_index_zip(void) {
+    long i;
+    long n;
+    long j;
+    if (collect_entries > 4096) return collect_fail("too many zip entries");
+    collect_zused = 0;
+    i = 0;
+    while (i < collect_entries) {
+        collect_zok[i] = 0;
+        collect_zoff[i] = collect_zused;
+        if (kz_name(collect_archive, collect_archive_size, i, collect_candidate, 4096) < 0) return collect_fail("bad entry name");
+        if (!collect_ends(collect_candidate, "/") && !collect_starts(collect_candidate, "/") && collect_normalize(collect_candidate)) {
+            n = collect_length_of(collect_candidate);
+            if (collect_zused + n + 1 >= 262144) return collect_fail("zip names too large");
+            j = 0;
+            while (j <= n) { collect_znames[collect_zused + j] = collect_candidate[j]; j++; }
+            collect_zused = collect_zused + n + 1;
+            collect_zok[i] = 1;
+        }
+        i++;
+    }
+    return 1;
+}
 long collect_media(long row,long kind,char *name) {
     long i;
     long n;
     long prev;
     long slot;
     long prefix;
-    /* A pointer @<address> names a file already stored; it is resolved after the whole package is read. */
+    long sk;
     if (name[0]=='@') return 1;
     collect_relative[0]=0;
     prefix=collect_length_of(collect_entry);
-    while (prefix && collect_entry[prefix-1]!='/')prefix--;
+    while (prefix && collect_entry[prefix-1]!='/') prefix--;
     i=0;
     while (i<prefix) {
         collect_relative[i]=collect_entry[i];
@@ -511,17 +865,26 @@ long collect_media(long row,long kind,char *name) {
     collect_relative[i]=0;
     if (!collect_append(collect_relative,4096,name)) return 0;
     if (name[0]=='/' || !collect_normalize(collect_relative)) return collect_fail("invalid relative path");
+    sk=0;
+    if (kind==1) sk=collect_sight_kind(name);
     i=0;
     slot=row*3+kind;
     while (i<collect_entries) {
-        if (kz_name(collect_archive,collect_archive_size,i,collect_candidate,4096)<0) return collect_fail("bad entry name");
-        if (!collect_ends(collect_candidate,"/") && !collect_starts(collect_candidate,"/") && collect_normalize(collect_candidate) && collect_equal(collect_candidate,collect_relative)) {
+        if (collect_zok[i] && collect_equal(collect_znames + collect_zoff[i], collect_relative)) {
             n=kz_get(collect_archive,collect_archive_size,i,collect_bytes,COLLECT_LIMIT);
             if (n<0) return collect_fail("bad media entry");
-            if (kind==1 && (n<2 || !collect_match(collect_bytes,"P6",2))) return collect_fail("reason 5: sight file is not a raw PPM (first two bytes P6)");
+            if (kind==1 && sk==0 && (n<2 || !collect_match(collect_bytes,"P6",2))) return collect_fail("reason 5: sight file is not a raw PPM (first two bytes P6)");
+            if (kind==1 && sk>0) {
+                n=collect_clean_recipe(sk,name,collect_bytes,n,collect_rclean);
+                if (n<0) return 0;
+                /* copy canonical recipe into collect_bytes for comparison */
+                prefix=0;
+                while (prefix<n) { collect_bytes[prefix]=collect_rclean[prefix]; prefix++; }
+            }
             if (kind==2 && (n<12 || !collect_match(collect_bytes,"RIFF",4) || !collect_match(collect_bytes+8,"WAVE",4))) return collect_fail("invalid WAV");
             if (collect_staged[slot]) {
                 prev=kz_get(collect_archive,collect_archive_size,collect_staged[slot]-1,collect_prior,COLLECT_LIMIT);
+                if (kind==1 && sk>0 && prev>=0) prev=collect_clean_recipe(sk,name,collect_prior,prev,collect_prior);
             }
             else {
                 if (!collect_location(row,kind)) return 0;
@@ -561,9 +924,9 @@ long collect_scan_items(long entry_no) {
     collect_cursor=collect_xml;
     while (*collect_cursor) {
         if (collect_starts(collect_cursor,"<!--") || collect_starts(collect_cursor,"<![CDATA[")) {
-            if (collect_starts(collect_cursor,"<!--"))end="-->";
+            if (collect_starts(collect_cursor,"<!--")) end="-->";
             else end="]]>";
-            while (*collect_cursor && !collect_starts(collect_cursor,end))collect_cursor++;
+            while (*collect_cursor && !collect_starts(collect_cursor,end)) collect_cursor++;
             if (!*collect_cursor) return collect_fail("unterminated XML section");
             collect_cursor=collect_cursor+3;
         }
@@ -612,6 +975,7 @@ long collect_available(long row,long kind) {
 
 long collect_report_media(long row,long kind) {
     long present;
+    long sk;
     char *tag;
     char *name;
     if (kind==1) {
@@ -629,13 +993,19 @@ long collect_report_media(long row,long kind) {
         collect_append(collect_index_text,COLLECT_LIMIT,name);
         return !collect_problem;
     }
-    /* Console counts this package; MISSING.txt describes the whole library. */
     if (collect_submitted[row] && !collect_staged[row*3+kind]) collect_missing_count++;
     present=collect_available(row,kind);
     if (present<0) return collect_fail("cannot read library");
     collect_append(collect_index_text,COLLECT_LIMIT," | ");
     collect_append(collect_index_text,COLLECT_LIMIT,tag);
-    if (present)collect_append(collect_index_text,COLLECT_LIMIT," yes");
+    if (present) {
+        if (kind==1) {
+            sk=collect_sight_kind(name);
+            collect_append(collect_index_text,COLLECT_LIMIT," ");
+            collect_append(collect_index_text,COLLECT_LIMIT,collect_kind_word(sk));
+        }
+        else collect_append(collect_index_text,COLLECT_LIMIT," yes");
+    }
     else {
         collect_append(collect_index_text,COLLECT_LIMIT," missing");
         collect_append(collect_missing_text,COLLECT_LIMIT,collect_pool+collect_addresses[row]);
@@ -648,18 +1018,34 @@ long collect_report_media(long row,long kind) {
     return !collect_problem;
 }
 
-/* Everything is a pointer: no file's bytes are stored twice. Slot = row*3+kind (kind 1 sight, 2 sound). */
 char collect_sums[393216];
 long collect_held[12288];
 
-/* The bytes a slot will hold once this package is filed: from the package if it files it, else the library. */
 long collect_slot_bytes(long slot,char *dst) {
-    if (collect_pending[slot]) return kz_get(collect_archive,collect_archive_size,collect_staged[slot]-1,dst,COLLECT_LIMIT);
-    if (!collect_location(slot/3,slot%3)) return -1;
+    long row;
+    long kind;
+    long sk;
+    long n;
+    row=slot/3;
+    kind=slot%3;
+    if (collect_pending[slot]) {
+        n=kz_get(collect_archive,collect_archive_size,collect_staged[slot]-1,dst,COLLECT_LIMIT);
+        if (n<0) return -1;
+        if (kind==1 && collect_sight_name[row]) {
+            sk=collect_sight_kind(collect_pool+collect_sight_name[row]);
+            if (sk>0) {
+                n=collect_clean_recipe(sk,collect_pool+collect_sight_name[row],dst,n,collect_rclean);
+                if (n<0) return -1;
+                sk=0;
+                while (sk<n) { dst[sk]=collect_rclean[sk]; sk++; }
+            }
+        }
+        return n;
+    }
+    if (!collect_location(row,kind)) return -1;
     return collect_read_local(collect_path,dst,COLLECT_LIMIT);
 }
 
-/* 1 no copy, 0 refused (reason 8), -1 error. Found by sha256, every match confirmed byte for byte. */
 long collect_copies(void) {
     long s;
     long t;
@@ -707,44 +1093,6 @@ long collect_copies(void) {
     return 1;
 }
 
-/* 1 every pointer of this package resolves, 0 refused (reason 9), -1 error. A pointer resolves to a FILE of its
- * kind at that address, in the library or in this package - never to another pointer. */
-long collect_pointers(void) {
-    long row;
-    long kind;
-    long t;
-    long present;
-    char *name;
-    row=0;
-    while (row<collect_rows) {
-        kind=1;
-        while (collect_submitted[row] && kind<3) {
-            if (kind==1) name=collect_pool+collect_sight_name[row];
-            else name=collect_pool+collect_sound_name[row];
-            if (name[0]=='@') {
-                t=0;
-                while (t<collect_rows && !collect_equal(collect_pool+collect_addresses[t],name+1)) t++;
-                present=0;
-                if (t<collect_rows) present=collect_available(t,kind);
-                if (present<0) return -1;
-                if (!present) {
-                    collect_subject=collect_pool+collect_names[row];
-                    collect_label[0]=0;
-                    collect_append(collect_label,4096,"reason 9: pointer ");
-                    collect_append(collect_label,4096,name);
-                    collect_append(collect_label,4096," does not resolve");
-                    collect_fail(collect_label);
-                    return 0;
-                }
-            }
-            kind++;
-        }
-        row++;
-    }
-    return 1;
-}
-
-/* Address order is the order of learning: each dotted part compared as a number (1.1.3 before 1.1.10). */
 long collect_before(long a,long b) {
     char *x;
     char *y;
@@ -763,6 +1111,224 @@ long collect_before(long a,long b) {
     }
     return *y!=0;
 }
+
+long collect_is_prenatal(char *addr) {
+    long v;
+    if ((addr[0]=='D' || addr[0]=='L') && addr[1]=='0' && addr[2]=='0' && addr[3]>='1' && addr[3]<='4' && !addr[4]) return 1;
+    if (addr[0]=='S' && r_int(addr+1,&v)) {
+        if ((v>=1 && v<=4) || (v>=101 && v<=137)) return 1;
+    }
+    return 0;
+}
+
+long collect_find_addr(char *addr) {
+    long t;
+    t=0;
+    while (t<collect_rows) {
+        if (collect_equal(collect_pool+collect_addresses[t],addr)) return t;
+        t++;
+    }
+    return -1;
+}
+
+/* Cycle check for a recipe starting at start_row (DFS depth <= 16) */
+long collect_vis[4096];
+long collect_check_cycle(long row,long depth) {
+    char rbuf[65536];
+    long n;
+    long sk;
+    long p;
+    long lend;
+    long lp;
+    long t;
+    char tok[64];
+    if (depth>16) return 1;
+    if (!collect_sight_name[row]) return 0;
+    sk=collect_sight_kind(collect_pool+collect_sight_name[row]);
+    if (sk==0) return 0;
+    n=collect_slot_bytes(row*3+1,rbuf);
+    if (n<=0) return 0;
+    rbuf[n]=0;
+    collect_vis[row]=1;
+    p=0;
+    while (p<n) {
+        lend=p;
+        while (lend<n && rbuf[lend]!=10) lend++;
+        lp=p;
+        while (r_tok(rbuf,&lp,lend,tok,64)>0) {
+            if (tok[0]=='@' && tok[1] && !collect_is_prenatal(tok+1)) {
+                t=collect_find_addr(tok+1);
+                if (t>=0) {
+                    if (collect_vis[t]) {
+                        collect_vis[row]=0;
+                        return 1;
+                    }
+                    if (collect_check_cycle(t,depth+1)) {
+                        collect_vis[row]=0;
+                        return 1;
+                    }
+                }
+            }
+        }
+        p=lend+1;
+    }
+    collect_vis[row]=0;
+    return 0;
+}
+
+/* Check all @pointers in item tags (reason 9 + reason 13) and inside recipes (reason 11, 12, 13) */
+long collect_pointers(void) {
+    long row;
+    long kind;
+    long t;
+    long present;
+    long sk;
+    long tsk;
+    long req_sk;
+    long n;
+    long p;
+    long lend;
+    long lp;
+    long tok_i;
+    char *name;
+    char *fname;
+    char t0[64];
+    char tok[64];
+
+    /* 1. Item-level @pointers in <sight> and <sound> */
+    row=0;
+    while (row<collect_rows) {
+        kind=1;
+        while (collect_submitted[row] && kind<3) {
+            if (kind==1) name=collect_pool+collect_sight_name[row];
+            else name=collect_pool+collect_sound_name[row];
+            if (name[0]=='@') {
+                if (!collect_is_prenatal(name+1)) {
+                    t=collect_find_addr(name+1);
+                    present=0;
+                    if (t>=0) present=collect_available(t,kind);
+                    if (present<0) return -1;
+                    if (!present) {
+                        collect_subject=collect_pool+collect_names[row];
+                        collect_label[0]=0;
+                        collect_append(collect_label,4096,"reason 9: pointer ");
+                        collect_append(collect_label,4096,name);
+                        collect_append(collect_label,4096," does not resolve");
+                        collect_fail(collect_label);
+                        return 0;
+                    }
+                    if (!collect_before(t,row)) {
+                        collect_subject=collect_pool+collect_names[row];
+                        collect_label[0]=0;
+                        collect_append(collect_label,4096,"reason 13: ");
+                        collect_append(collect_label,4096,collect_pool+collect_addresses[row]);
+                        collect_append(collect_label,4096," points ahead at ");
+                        collect_append(collect_label,4096,name+1);
+                        collect_append(collect_label,4096," - taught out of order");
+                        collect_fail(collect_label);
+                        return 0;
+                    }
+                }
+            }
+            kind++;
+        }
+        row++;
+    }
+
+    /* 2. Recipe-internal @pointers: resolve (reason 11), cycles (reason 12), order (reason 13) */
+    row=0;
+    while (row<collect_rows) {
+        if (collect_submitted[row] && collect_sight_name[row]) {
+            fname=collect_pool+collect_sight_name[row];
+            sk=collect_sight_kind(fname);
+            if (sk>0 && collect_available(row,1)==1) {
+                n=collect_slot_bytes(row*3+1,collect_bytes);
+                if (n<=0) return -1;
+                collect_bytes[n]=0;
+
+                /* First verify every @pointer resolves to the right sight kind (reason 11) */
+                p=0;
+                while (p<n) {
+                    lend=p;
+                    while (lend<n && collect_bytes[lend]!=10) lend++;
+                    lp=p;
+                    if (r_tok(collect_bytes,&lp,lend,t0,64)>0) {
+                        tok_i=0;
+                        while (r_tok(collect_bytes,&lp,lend,tok,64)>0) {
+                            tok_i++;
+                            if (tok[0]=='@' && tok[1] && !collect_is_prenatal(tok+1)) {
+                                req_sk=-1;
+                                if (sk==2 && collect_equal(t0,"mix")) req_sk=2;
+                                else if (sk==5 && collect_equal(t0,"repeat")) req_sk=5;
+                                else if (sk==6 && collect_equal(t0,"char")) req_sk=0;
+                                else if (sk==1 && collect_equal(t0,"char")) req_sk=0;
+                                else if (sk==1 && collect_equal(t0,"dot") && tok_i==1) req_sk=3;
+                                else if (sk==1 && collect_equal(t0,"dot") && tok_i==2) req_sk=2;
+                                t=collect_find_addr(tok+1);
+                                present=0;
+                                if (t>=0 && collect_available(t,1)==1 && collect_sight_name[t]) {
+                                    tsk=collect_sight_kind(collect_pool+collect_sight_name[t]);
+                                    if (req_sk<0 || tsk==req_sk) present=1;
+                                }
+                                if (!present) {
+                                    collect_subject=collect_pool+collect_names[row];
+                                    collect_label[0]=0;
+                                    collect_append(collect_label,4096,"reason 11: ");
+                                    collect_append(collect_label,4096,fname);
+                                    collect_append(collect_label,4096," points at ");
+                                    collect_append(collect_label,4096,tok+1);
+                                    collect_append(collect_label,4096,", which does not resolve");
+                                    collect_fail(collect_label);
+                                    return 0;
+                                }
+                            }
+                        }
+                    }
+                    p=lend+1;
+                }
+
+                /* Next check cycles (reason 12) BEFORE order so mutual cycles report reason 12 */
+                if (collect_check_cycle(row,0)) {
+                    collect_subject=collect_pool+collect_names[row];
+                    collect_label[0]=0;
+                    collect_append(collect_label,4096,"reason 12: ");
+                    collect_append(collect_label,4096,fname);
+                    collect_append(collect_label,4096," has a pointer cycle");
+                    collect_fail(collect_label);
+                    return 0;
+                }
+
+                /* Finally check backward-only learning order (reason 13) */
+                p=0;
+                while (p<n) {
+                    lend=p;
+                    while (lend<n && collect_bytes[lend]!=10) lend++;
+                    lp=p;
+                    while (r_tok(collect_bytes,&lp,lend,tok,64)>0) {
+                        if (tok[0]=='@' && tok[1] && !collect_is_prenatal(tok+1)) {
+                            t=collect_find_addr(tok+1);
+                            if (t>=0 && !collect_before(t,row)) {
+                                collect_subject=collect_pool+collect_names[row];
+                                collect_label[0]=0;
+                                collect_append(collect_label,4096,"reason 13: ");
+                                collect_append(collect_label,4096,fname);
+                                collect_append(collect_label,4096," points ahead at ");
+                                collect_append(collect_label,4096,tok+1);
+                                collect_append(collect_label,4096," - taught out of order");
+                                collect_fail(collect_label);
+                                return 0;
+                            }
+                        }
+                    }
+                    p=lend+1;
+                }
+            }
+        }
+        row++;
+    }
+    return 1;
+}
+
 long collect_reports(void) {
     char *alphabet;
     long i;
@@ -790,27 +1356,25 @@ long collect_reports(void) {
     pos=0;
     while (pos<count) {
         i=order[pos];
-        {
-            item=collect_pool+collect_canonical[i];
-            kct_sha256(item,collect_length_of(item),collect_digest);
-            j=0;
-            while (j<32) {
-                b=collect_digest[j]&255;
-                collect_hex[2*j]=alphabet[b/16];
-                collect_hex[2*j+1]=alphabet[b%16];
-                j++;
-            }
-            collect_append(collect_index_text,COLLECT_LIMIT,collect_pool+collect_addresses[i]);
-            collect_append(collect_index_text,COLLECT_LIMIT," | ");
-            collect_append(collect_index_text,COLLECT_LIMIT,collect_pool+collect_classes[i]);
-            collect_append(collect_index_text,COLLECT_LIMIT," | ");
-            collect_append(collect_index_text,COLLECT_LIMIT,collect_pool+collect_names[i]);
-            if (!collect_report_media(i,1)||!collect_report_media(i,2)) return 0;
-            collect_append(collect_index_text,COLLECT_LIMIT," | ");
-            collect_append(collect_index_text,COLLECT_LIMIT,collect_hex);
-            collect_append(collect_index_text,COLLECT_LIMIT,"\n");
-            if (collect_problem) return 0;
+        item=collect_pool+collect_canonical[i];
+        kct_sha256(item,collect_length_of(item),collect_digest);
+        j=0;
+        while (j<32) {
+            b=collect_digest[j]&255;
+            collect_hex[2*j]=alphabet[b/16];
+            collect_hex[2*j+1]=alphabet[b%16];
+            j++;
         }
+        collect_append(collect_index_text,COLLECT_LIMIT,collect_pool+collect_addresses[i]);
+        collect_append(collect_index_text,COLLECT_LIMIT," | ");
+        collect_append(collect_index_text,COLLECT_LIMIT,collect_pool+collect_classes[i]);
+        collect_append(collect_index_text,COLLECT_LIMIT," | ");
+        collect_append(collect_index_text,COLLECT_LIMIT,collect_pool+collect_names[i]);
+        if (!collect_report_media(i,1)||!collect_report_media(i,2)) return 0;
+        collect_append(collect_index_text,COLLECT_LIMIT," | ");
+        collect_append(collect_index_text,COLLECT_LIMIT,collect_hex);
+        collect_append(collect_index_text,COLLECT_LIMIT,"\n");
+        if (collect_problem) return 0;
         pos++;
     }
     return 1;
@@ -831,7 +1395,7 @@ long collect_commit_files(void) {
                 if (!collect_location(row,kind)) return 0;
                 if (kind) {
                     src=collect_bytes;
-                    n=kz_get(collect_archive,collect_archive_size,collect_staged[slot]-1,src,COLLECT_LIMIT);
+                    n=collect_slot_bytes(slot,src);
                 }
                 else {
                     src=collect_pool+collect_canonical[row];
@@ -861,12 +1425,13 @@ long collect_refused(void) {
     collect_append(line,16384,"\n");
     i=0;
     while (line[i+1]) {
-        if (line[i]==10 || line[i]==13)line[i]=32;
+        if (line[i]==10 || line[i]==13) line[i]=32;
         i++;
     }
     if (!collect_save("kct/school/library/REFUSED.txt",line,collect_length_of(line),577)) return 2;
     return 1;
 }
+
 int main(void) {
     struct kct_obj arg;
     long i;
@@ -892,6 +1457,7 @@ int main(void) {
         collect_fail("invalid package");
         return collect_refused();
     }
+    if (!collect_index_zip()) return collect_refused();
     i=0;
     while (i<collect_entries) {
         collect_subject=collect_entry;

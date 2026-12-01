@@ -1,0 +1,14 @@
+PREDICTIONS - OCEAN PHASE 3: Lesson 1 Counting (written BEFORE running)
+
+1. Package lesson1.zip contains 22 items:
+   - 1.1.1 dot (DOT 1 / radius 8, sound none)
+   - 1.2.1..1.2.10 digits 0..9 (sight = Phase 2 glyph PPMs, sound = S101.wav..S110.wav from kct/school/voice)
+   - 1.3.1 ten (WORD 1 / char @1.2.2 / char @1.2.1, sound = S137.wav)
+   - 1.4.1..1.4.10 levels unit..billion (LEVEL 1 recipes per EDEN_COUNT_AND_MEASURE_1.txt, sound = named missing)
+2. Gate 3 checks:
+   - kct_collect lesson1.zip into fresh bench -> exit 0, "collected 22 new, 0 same, 33 files added, 11 missing" (Wait: dot sound is "none", 10 levels have named missing sounds -> 10 missing, or 11 if dot is missing; dot sound = "none" so 10 missing!).
+   - Re-file lesson1.zip -> exit 0, "collected 0 new, 22 same, 0 files added, 10 missing".
+   - LIBRARY_INDEX.txt lists 1.1.1 .. 1.4.10 in learning order.
+   - MISSING.txt lists ONLY the 10 levels' sounds (1.4.1..1.4.10).
+   - kct_billboard renders all 22 Lesson 1 items -> exit 0 each.
+   - kct_ocean_check level on unit, rod, flat, cube -> exact cell counts 1, 10, 100, 1000 (exit 0 each).

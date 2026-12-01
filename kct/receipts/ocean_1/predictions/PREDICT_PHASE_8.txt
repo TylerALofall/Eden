@@ -1,0 +1,10 @@
+PREDICTIONS - OCEAN PHASE 8: kct_billboard play mode (written BEFORE running)
+
+1. Run kct_billboard play <abs lib root> <lesson> <abs out dir> for Lessons 1, 2, 3, 4, 5:
+   - Lesson 1: exit 0, 22 frames (frame_1.ppm..frame_22.ppm), PLAYLIST.txt matches Lesson 1 LIBRARY_INDEX order.
+   - Lesson 2: exit 0, 63 frames, PLAYLIST.txt matches Lesson 2 LIBRARY_INDEX order.
+   - Lesson 3: exit 0, 8 frames, PLAYLIST.txt matches Lesson 3 LIBRARY_INDEX order (timing 1/32 beat per color flash).
+   - Lesson 4: exit 0, 32 frames (4 shapes x 8 Lesson 3 colors in red..black order), PLAYLIST.txt lists each shape with its color.
+   - Lesson 5: exit 0, 3,206 frames (6 marks + 3,200 cards), PLAYLIST.txt matches Lesson 5 LIBRARY_INDEX order.
+2. Spot/full frame equality: every frame in Lessons 1-4 (125 frames) and sampled/full frames in Lesson 5 equal the single-address kct_billboard render byte-for-byte (cmp=0).
+3. Determinism: two independent play runs of Lessons 1-4 (and Lesson 5) produce byte-identical directories (diff -r = 0).

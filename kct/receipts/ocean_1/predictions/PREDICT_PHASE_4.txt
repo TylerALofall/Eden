@@ -1,0 +1,12 @@
+PREDICTIONS - OCEAN PHASE 4: Lesson 2 ABC + Number Words (written BEFORE running)
+
+1. Package lesson2.zip contains 63 items:
+   - 2.1.1..2.1.26 capitals A..Z (sight = Phase 2 glyph PPMs, sound = S111.wav..S136.wav)
+   - 2.2.1..2.2.26 small a..z (sight = Phase 2 glyph PPMs, sound = @2.1.1..@2.1.26 pointers)
+   - 2.3.1..2.3.11 number words zero..ten (sight = WORD 1 pointing at small letters 2.2.*, sound = @1.2.1..@1.2.10 and @1.3.1)
+2. Gate 4 checks (filed on top of Lesson 1 bench):
+   - kct_collect lesson2.zip -> exit 0, "collected 63 new, 0 same, 89 files added, 10 missing" (63 sights + 26 capital sounds = 89 files; 0 new missing).
+   - Re-file lesson2.zip -> exit 0, "collected 0 new, 63 same, 0 files added, 10 missing".
+   - Exactly 26 sound files under sound/2.1.*.wav; 0 files under sound/2.2.*.wav or sound/2.3.*.wav; 37 sound pointers (26 + 11) in LIBRARY_INDEX.txt.
+   - Deliberate copy test (small letter shipping capital A's S111.wav bytes) -> exit 1, reason 8, library unchanged.
+   - Deliberate forward pointer test (number word pointing to Lesson 3 address @3.1.1) -> exit 1, reason 13 (or 11 if not filed; we test with 3.1.1 filed so reason 13 fires!), library unchanged.

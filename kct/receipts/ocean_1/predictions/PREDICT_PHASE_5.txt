@@ -1,0 +1,19 @@
+PREDICTIONS - OCEAN PHASE 5: Lesson 3 Colors & Lesson 4 Shapes (written BEFORE running)
+
+1. Lesson 3 (lesson3.zip, 8 COLOR 1 recipes):
+   - kct_collect lesson3.zip -> exit 0, "collected 8 new, 0 same, 8 files added, 8 missing"
+   - Re-file lesson3.zip -> exit 0, "collected 0 new, 8 same, 0 files added, 8 missing"
+   - kct_billboard renders all 8 colors; kct_ocean_check color verifies every pixel (10,000/10,000) matches:
+     3.1.1 red=(255,0,0), 3.1.2 green=(0,255,0), 3.1.3 blue=(0,0,255),
+     3.2.1 yellow=(255,255,0), 3.2.2 cyan=(0,255,255), 3.2.3 magenta=(255,0,255),
+     3.2.4 white=(255,255,255), 3.2.5 black=(0,0,0).
+2. Lesson 4 (lesson4.zip, 4 SHAPE 1 recipes: triangle 3, square 4, pentagon 5, hexagon 6):
+   - kct_collect lesson4.zip -> exit 0, "collected 4 new, 0 same, 4 files added, 4 missing"
+   - Re-file lesson4.zip -> exit 0, "collected 0 new, 4 same, 0 files added, 4 missing"
+   - Render every shape in all 8 Lesson 3 colors (4 x 8 = 32 pictures; white ink uses black paper, all others use white paper).
+   - For all 32 pictures: kct_ocean_check shape exits 0 (sym=1, unbroken=1, colors_ok=1).
+   - Ink pixel count is IDENTICAL across all 8 colors for each shape, and within the perimeter in pixels of (n/2)*45^2*sin(2*pi/n) computed with bc:
+     - triangle (n=3): exact area ~ 2630.55 px^2, perimeter ~ 233.8 px
+     - square (n=4): exact area = 4050.00 px^2, perimeter ~ 254.6 px
+     - pentagon (n=5): exact area ~ 4814.53 px^2, perimeter ~ 264.5 px
+     - hexagon (n=6): exact area ~ 5261.10 px^2, perimeter ~ 270.0 px
