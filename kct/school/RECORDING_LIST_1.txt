@@ -1,0 +1,36 @@
+RECORDING LIST 1 - every voice the school still needs, to record in one sitting (Claude, 2026-12-01).
+Format of every file: WAV, 16,000 Hz, mono, 16-bit - the same as kct/school/voice/S101.wav and the ALL69 set.
+One word per file. Name each file exactly as below. Say the word plainly, once.
+
+Already found (not on this list): red, green, blue, yellow, equals, plus, minus, times, divide - in
+eden_out/"sound artifacts ALL69 16k 2.tar"; zero ... ten and A ... Z - in eden_out/Sound_art.
+(Found by FILE NAME only - Claude cannot listen. If a file says something else, add it here.)
+
+COLORS (lesson 0 hearing, 0.1.42 - 0.1.45)
+  cyan.wav            "cyan"
+  magenta.wav         "magenta"
+  white.wav           "white"
+  black.wav           "black"
+
+MARKS (lesson 5, 5.1.6)
+  question.wav        "question"
+
+SHAPES (lesson 4, 4.1.1 - 4.1.4)
+  triangle.wav        "triangle"
+  square.wav          "square"
+  pentagon.wav        "pentagon"
+  hexagon.wav         "hexagon"
+
+COUNTING BLOCKS (lesson 1, 1.4.1 - 1.4.10 - the voted standard: each ten of the one before)
+  unit.wav                "unit"
+  rod.wav                 "rod"
+  flat.wav                "flat"
+  cube.wav                "cube"
+  ten_thousand.wav        "ten thousand"
+  hundred_thousand.wav    "hundred thousand"
+  million.wav             "million"
+  ten_million.wav         "ten million"
+  hundred_million.wav     "hundred million"
+  billion.wav             "billion"
+
+19 files in all. Hand them in together (one zip); they are filed into their slots, each stored once.
