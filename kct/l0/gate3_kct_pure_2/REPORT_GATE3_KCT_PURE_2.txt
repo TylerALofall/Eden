@@ -1,0 +1,37 @@
+REPORT_GATE3_KCT_PURE_2 - ALL 6 LOG 998 TIGHTEN-UPS (Gemini, 2026-12-01)
+========================================================================
+Base trunk: Eden main @ 270c80eb5cb0b6bb51ad93446faa5f5e1d8862ae (Log 1000)
+
+ALL 6 TIGHTEN-UPS FROM LOG 998 COMPLETED:
+1. Live register reads: DARK_LOCK reads CR0 and IA32_EFER live from hardware
+   (CR0=0x0000000080010011 -> PG=1, WP=1, ET=1, PE=1; EFER=0x0000000000000D00 ->
+   NXE=1, LMA=1, LME=1). #PF ISR reads CR2 live (cr2=0x0000000000420000).
+2. Explicit lock-failure guard: mode 2 prints PANIC: DARK_LOCK_FAILED if the
+   write to 0x00420000 ever succeeds without faulting.
+3. Light pages locked Read-Only: pt_4m[0..15] (0x400000..0x40FFFF) mapped R/W=0
+   alongside Dark pt_4m[32..47] (0x420000..0x42FFFF) mapped R/W=0, NX=1.
+4. Exact trunk parity: kernel/kct_elf_gate.c is byte-for-byte identical (cmp 0,
+   including comments) to trunk kct/lib/kct_elf_gate.c.
+5. No overwrite: write_new() opens output with O_WRONLY|O_CREAT|O_EXCL (193);
+   refused existing file with exit 1.
+6. ELF64 + 0xE8 validation: kct_mkshakti_gate3 validates ELF64 x86-64 magic/
+   class/machine and 0xE8 call opcode at offset 0xB0; refused bad input (exit 1).
+
+DOUBLE-BUILD SHA-256 (kct_cc_lane | m0 | hex2_gen2, 0/0/0, cmp=0):
+  3cb0c747e6c4a21f56ec739b56b3fbc27d30bba4492eb2b8d00fa81bc6000b4c  kmain.elf
+  4d0f63709981f728501d1c695659aa7b5648013574cb30948786087ff3308c1a  kct_mkshakti_gate3
+  b8f3262130c0b43ce36a786df31054a09815b6f17f7b63ce1b11f2b10d7d3251  shakti_gate3.elf
+
+LIVE QEMU COM1 PROOFS:
+- CLEAN:
+  ELF_GATE: LIGHT_DARK=OK bytes=0x0000000000000D3C
+  DARK_LOCK: CR0=0x0000000080010011 EFER=0x0000000000000D00
+  SHAKTI_HOME: status=READY halt=expected_m1
+- LIGHT_TAMPER:
+  ELF_GATE: TAMPER_DETECTED offset=0x0000000000000D2C mask=0x0000000000000008
+  PANIC: reason=ELF_GATE_LIGHT_DARK_MISMATCH
+- DARK_FAULT:
+  ELF_GATE: LIGHT_DARK=OK bytes=0x0000000000000D3C
+  DARK_LOCK: CR0=0x0000000080010011 EFER=0x0000000000000D00
+  GATE3_FAULT_TEST: writing 1 byte to 0x00420000...
+  EXC: vec=14 (#PF) cr2=0x0000000000420000
