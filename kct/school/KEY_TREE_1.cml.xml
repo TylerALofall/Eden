@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- THE KEY TREE, made by kct_keytree (our compiler). From the absolute bottom: on/off, then 0 / 1 at every level.
+     Seven levels down, each path IS one key - its bits are the key's code. Only her keys exist (ASCII 33-127): a branch
+     that reaches none of them is not written. No IDs: a thing's place is its path, and the same keys always reach the same
+     place. No words here: the word tree grows from these keys later, filled from the dictionary; her lessons point
+     into this tree. Each key: its code, bits, hex, Unicode (the same number as ASCII for these keys), class. -->
+<cml>
+  <tree name="keys" bottom="on off" first="33" last="127">
+    <bit v="0" path="0">
+      <bit v="1" path="01">
+        <bit v="0" path="010">
+          <bit v="0" path="0100">
+            <bit v="0" path="01000">
+              <bit v="0" path="010000">
+                  <key code="33" bits="0100001" hex="21" unicode="U+0021" class="mark">!</key>
+              </bit>
+              <bit v="1" path="010001">
+                  <key code="34" bits="0100010" hex="22" unicode="U+0022" class="mark">&quot;</key>
+                  <key code="35" bits="0100011" hex="23" unicode="U+0023" class="mark">#</key>
+              </bit>
+            </bit>
+            <bit v="1" path="01001">
+              <bit v="0" path="010010">
+                  <key code="36" bits="0100100" hex="24" unicode="U+0024" class="mark">$</key>
+                  <key code="37" bits="0100101" hex="25" unicode="U+0025" class="mark">%</key>
+              </bit>
+              <bit v="1" path="010011">
+                  <key code="38" bits="0100110" hex="26" unicode="U+0026" class="mark">&amp;</key>
+                  <key code="39" bits="0100111" hex="27" unicode="U+0027" class="mark">&apos;</key>
+              </bit>
+            </bit>
+          </bit>
+          <bit v="1" path="0101">
+            <bit v="0" path="01010">
+              <bit v="0" path="010100">
+                  <key code="40" bits="0101000" hex="28" unicode="U+0028" class="mark">(</key>
+                  <key code="41" bits="0101001" hex="29" unicode="U+0029" class="mark">)</key>
+              </bit>
+              <bit v="1" path="010101">
+                  <key code="42" bits="0101010" hex="2A" unicode="U+002A" class="mark">*</key>
+                  <key code="43" bits="0101011" hex="2B" unicode="U+002B" class="mark">+</key>
+              </bit>
+            </bit>
+            <bit v="1" path="01011">
+              <bit v="0" path="010110">
+                  <key code="44" bits="0101100" hex="2C" unicode="U+002C" class="mark">,</key>
+                  <key code="45" bits="0101101" hex="2D" unicode="U+002D" class="mark">-</key>
+              </bit>
+              <bit v="1" path="010111">
+                  <key code="46" bits="0101110" hex="2E" unicode="U+002E" class="mark">.</key>
+                  <key code="47" bits="0101111" hex="2F" unicode="U+002F" class="mark">/</key>
+              </bit>
+            </bit>
+          </bit>
+        </bit>
+        <bit v="1" path="011">
+          <bit v="0" path="0110">
+            <bit v="0" path="01100">
+              <bit v="0" path="011000">
+                  <key code="48" bits="0110000" hex="30" unicode="U+0030" class="digit">0</key>
+                  <key code="49" bits="0110001" hex="31" unicode="U+0031" class="digit">1</key>
+              </bit>
+              <bit v="1" path="011001">
+                  <key code="50" bits="0110010" hex="32" unicode="U+0032" class="digit">2</key>
+                  <key code="51" bits="0110011" hex="33" unicode="U+0033" class="digit">3</key>
+              </bit>
+            </bit>
+            <bit v="1" path="01101">
+              <bit v="0" path="011010">
+                  <key code="52" bits="0110100" hex="34" unicode="U+0034" class="digit">4</key>
+                  <key code="53" bits="0110101" hex="35" unicode="U+0035" class="digit">5</key>
+              </bit>
+              <bit v="1" path="011011">
+                  <key code="54" bits="0110110" hex="36" unicode="U+0036" class="digit">6</key>
+                  <key code="55" bits="0110111" hex="37" unicode="U+0037" class="digit">7</key>
+              </bit>
+            </bit>
+          </bit>
+          <bit v="1" path="0111">
+            <bit v="0" path="01110">
+              <bit v="0" path="011100">
+                  <key code="56" bits="0111000" hex="38" unicode="U+0038" class="digit">8</key>
+                  <key code="57" bits="0111001" hex="39" unicode="U+0039" class="digit">9</key>
+              </bit>
+              <bit v="1" path="011101">
+                  <key code="58" bits="0111010" hex="3A" unicode="U+003A" class="mark">:</key>
+                  <key code="59" bits="0111011" hex="3B" unicode="U+003B" class="mark">;</key>
+              </bit>
+            </bit>
+            <bit v="1" path="01111">
+              <bit v="0" path="011110">
+                  <key code="60" bits="0111100" hex="3C" unicode="U+003C" class="mark">&lt;</key>
+                  <key code="61" bits="0111101" hex="3D" unicode="U+003D" class="mark">=</key>
+              </bit>
+              <bit v="1" path="011111">
+                  <key code="62" bits="0111110" hex="3E" unicode="U+003E" class="mark">&gt;</key>
+                  <key code="63" bits="0111111" hex="3F" unicode="U+003F" class="mark">?</key>
+              </bit>
+            </bit>
+          </bit>
+        </bit>
+      </bit>
+    </bit>
+    <bit v="1" path="1">
+      <bit v="0" path="10">
+        <bit v="0" path="100">
+          <bit v="0" path="1000">
+            <bit v="0" path="10000">
+              <bit v="0" path="100000">
+                  <key code="64" bits="1000000" hex="40" unicode="U+0040" class="mark">@</key>
+                  <key code="65" bits="1000001" hex="41" unicode="U+0041" class="capital">A</key>
+              </bit>
+              <bit v="1" path="100001">
+                  <key code="66" bits="1000010" hex="42" unicode="U+0042" class="capital">B</key>
+                  <key code="67" bits="1000011" hex="43" unicode="U+0043" class="capital">C</key>
+              </bit>
+            </bit>
+            <bit v="1" path="10001">
+              <bit v="0" path="100010">
+                  <key code="68" bits="1000100" hex="44" unicode="U+0044" class="capital">D</key>
+                  <key code="69" bits="1000101" hex="45" unicode="U+0045" class="capital">E</key>
+              </bit>
+              <bit v="1" path="100011">
+                  <key code="70" bits="1000110" hex="46" unicode="U+0046" class="capital">F</key>
+                  <key code="71" bits="1000111" hex="47" unicode="U+0047" class="capital">G</key>
+              </bit>
+            </bit>
+          </bit>
+          <bit v="1" path="1001">
+            <bit v="0" path="10010">
+              <bit v="0" path="100100">
+                  <key code="72" bits="1001000" hex="48" unicode="U+0048" class="capital">H</key>
+                  <key code="73" bits="1001001" hex="49" unicode="U+0049" class="capital">I</key>
+              </bit>
+              <bit v="1" path="100101">
+                  <key code="74" bits="1001010" hex="4A" unicode="U+004A" class="capital">J</key>
+                  <key code="75" bits="1001011" hex="4B" unicode="U+004B" class="capital">K</key>
+              </bit>
+            </bit>
+            <bit v="1" path="10011">
+              <bit v="0" path="100110">
+                  <key code="76" bits="1001100" hex="4C" unicode="U+004C" class="capital">L</key>
+                  <key code="77" bits="1001101" hex="4D" unicode="U+004D" class="capital">M</key>
+              </bit>
+              <bit v="1" path="100111">
+                  <key code="78" bits="1001110" hex="4E" unicode="U+004E" class="capital">N</key>
+                  <key code="79" bits="1001111" hex="4F" unicode="U+004F" class="capital">O</key>
+              </bit>
+            </bit>
+          </bit>
+        </bit>
+        <bit v="1" path="101">
+          <bit v="0" path="1010">
+            <bit v="0" path="10100">
+              <bit v="0" path="101000">
+                  <key code="80" bits="1010000" hex="50" unicode="U+0050" class="capital">P</key>
+                  <key code="81" bits="1010001" hex="51" unicode="U+0051" class="capital">Q</key>
+              </bit>
+              <bit v="1" path="101001">
+                  <key code="82" bits="1010010" hex="52" unicode="U+0052" class="capital">R</key>
+                  <key code="83" bits="1010011" hex="53" unicode="U+0053" class="capital">S</key>
+              </bit>
+            </bit>
+            <bit v="1" path="10101">
+              <bit v="0" path="101010">
+                  <key code="84" bits="1010100" hex="54" unicode="U+0054" class="capital">T</key>
+                  <key code="85" bits="1010101" hex="55" unicode="U+0055" class="capital">U</key>
+              </bit>
+              <bit v="1" path="101011">
+                  <key code="86" bits="1010110" hex="56" unicode="U+0056" class="capital">V</key>
+                  <key code="87" bits="1010111" hex="57" unicode="U+0057" class="capital">W</key>
+              </bit>
+            </bit>
+          </bit>
+          <bit v="1" path="1011">
+            <bit v="0" path="10110">
+              <bit v="0" path="101100">
+                  <key code="88" bits="1011000" hex="58" unicode="U+0058" class="capital">X</key>
+                  <key code="89" bits="1011001" hex="59" unicode="U+0059" class="capital">Y</key>
+              </bit>
+              <bit v="1" path="101101">
+                  <key code="90" bits="1011010" hex="5A" unicode="U+005A" class="capital">Z</key>
+                  <key code="91" bits="1011011" hex="5B" unicode="U+005B" class="mark">[</key>
+              </bit>
+            </bit>
+            <bit v="1" path="10111">
+              <bit v="0" path="101110">
+                  <key code="92" bits="1011100" hex="5C" unicode="U+005C" class="mark">\</key>
+                  <key code="93" bits="1011101" hex="5D" unicode="U+005D" class="mark">]</key>
+              </bit>
+              <bit v="1" path="101111">
+                  <key code="94" bits="1011110" hex="5E" unicode="U+005E" class="mark">^</key>
+                  <key code="95" bits="1011111" hex="5F" unicode="U+005F" class="mark">_</key>
+              </bit>
+            </bit>
+          </bit>
+        </bit>
+      </bit>
+      <bit v="1" path="11">
+        <bit v="0" path="110">
+          <bit v="0" path="1100">
+            <bit v="0" path="11000">
+              <bit v="0" path="110000">
+                  <key code="96" bits="1100000" hex="60" unicode="U+0060" class="mark">`</key>
+                  <key code="97" bits="1100001" hex="61" unicode="U+0061" class="small">a</key>
+              </bit>
+              <bit v="1" path="110001">
+                  <key code="98" bits="1100010" hex="62" unicode="U+0062" class="small">b</key>
+                  <key code="99" bits="1100011" hex="63" unicode="U+0063" class="small">c</key>
+              </bit>
+            </bit>
+            <bit v="1" path="11001">
+              <bit v="0" path="110010">
+                  <key code="100" bits="1100100" hex="64" unicode="U+0064" class="small">d</key>
+                  <key code="101" bits="1100101" hex="65" unicode="U+0065" class="small">e</key>
+              </bit>
+              <bit v="1" path="110011">
+                  <key code="102" bits="1100110" hex="66" unicode="U+0066" class="small">f</key>
+                  <key code="103" bits="1100111" hex="67" unicode="U+0067" class="small">g</key>
+              </bit>
+            </bit>
+          </bit>
+          <bit v="1" path="1101">
+            <bit v="0" path="11010">
+              <bit v="0" path="110100">
+                  <key code="104" bits="1101000" hex="68" unicode="U+0068" class="small">h</key>
+                  <key code="105" bits="1101001" hex="69" unicode="U+0069" class="small">i</key>
+              </bit>
+              <bit v="1" path="110101">
+                  <key code="106" bits="1101010" hex="6A" unicode="U+006A" class="small">j</key>
+                  <key code="107" bits="1101011" hex="6B" unicode="U+006B" class="small">k</key>
+              </bit>
+            </bit>
+            <bit v="1" path="11011">
+              <bit v="0" path="110110">
+                  <key code="108" bits="1101100" hex="6C" unicode="U+006C" class="small">l</key>
+                  <key code="109" bits="1101101" hex="6D" unicode="U+006D" class="small">m</key>
+              </bit>
+              <bit v="1" path="110111">
+                  <key code="110" bits="1101110" hex="6E" unicode="U+006E" class="small">n</key>
+                  <key code="111" bits="1101111" hex="6F" unicode="U+006F" class="small">o</key>
+              </bit>
+            </bit>
+          </bit>
+        </bit>
+        <bit v="1" path="111">
+          <bit v="0" path="1110">
+            <bit v="0" path="11100">
+              <bit v="0" path="111000">
+                  <key code="112" bits="1110000" hex="70" unicode="U+0070" class="small">p</key>
+                  <key code="113" bits="1110001" hex="71" unicode="U+0071" class="small">q</key>
+              </bit>
+              <bit v="1" path="111001">
+                  <key code="114" bits="1110010" hex="72" unicode="U+0072" class="small">r</key>
+                  <key code="115" bits="1110011" hex="73" unicode="U+0073" class="small">s</key>
+              </bit>
+            </bit>
+            <bit v="1" path="11101">
+              <bit v="0" path="111010">
+                  <key code="116" bits="1110100" hex="74" unicode="U+0074" class="small">t</key>
+                  <key code="117" bits="1110101" hex="75" unicode="U+0075" class="small">u</key>
+              </bit>
+              <bit v="1" path="111011">
+                  <key code="118" bits="1110110" hex="76" unicode="U+0076" class="small">v</key>
+                  <key code="119" bits="1110111" hex="77" unicode="U+0077" class="small">w</key>
+              </bit>
+            </bit>
+          </bit>
+          <bit v="1" path="1111">
+            <bit v="0" path="11110">
+              <bit v="0" path="111100">
+                  <key code="120" bits="1111000" hex="78" unicode="U+0078" class="small">x</key>
+                  <key code="121" bits="1111001" hex="79" unicode="U+0079" class="small">y</key>
+              </bit>
+              <bit v="1" path="111101">
+                  <key code="122" bits="1111010" hex="7A" unicode="U+007A" class="small">z</key>
+                  <key code="123" bits="1111011" hex="7B" unicode="U+007B" class="mark">{</key>
+              </bit>
+            </bit>
+            <bit v="1" path="11111">
+              <bit v="0" path="111110">
+                  <key code="124" bits="1111100" hex="7C" unicode="U+007C" class="mark">|</key>
+                  <key code="125" bits="1111101" hex="7D" unicode="U+007D" class="mark">}</key>
+              </bit>
+              <bit v="1" path="111111">
+                  <key code="126" bits="1111110" hex="7E" unicode="U+007E" class="mark">~</key>
+                  <key code="127" bits="1111111" hex="7F" unicode="U+007F" class="control"/>
+              </bit>
+            </bit>
+          </bit>
+        </bit>
+      </bit>
+    </bit>
+  </tree>
+</cml>
