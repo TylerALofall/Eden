@@ -498,6 +498,8 @@ long collect_media(long row,long kind,char *name) {
     long prev;
     long slot;
     long prefix;
+    /* A pointer @<address> names a file already stored; it is resolved after the whole package is read. */
+    if (name[0]=='@') return 1;
     collect_relative[0]=0;
     prefix=collect_length_of(collect_entry);
     while (prefix && collect_entry[prefix-1]!='/')prefix--;
@@ -620,6 +622,13 @@ long collect_report_media(long row,long kind) {
         tag="sound";
         name=collect_pool+collect_sound_name[row];
     }
+    if (name[0]=='@') {
+        collect_append(collect_index_text,COLLECT_LIMIT," | ");
+        collect_append(collect_index_text,COLLECT_LIMIT,tag);
+        collect_append(collect_index_text,COLLECT_LIMIT," ");
+        collect_append(collect_index_text,COLLECT_LIMIT,name);
+        return !collect_problem;
+    }
     /* Console counts this package; MISSING.txt describes the whole library. */
     if (collect_submitted[row] && !collect_staged[row*3+kind]) collect_missing_count++;
     present=collect_available(row,kind);
@@ -637,6 +646,102 @@ long collect_report_media(long row,long kind) {
         collect_append(collect_missing_text,COLLECT_LIMIT,"\n");
     }
     return !collect_problem;
+}
+
+/* Everything is a pointer: no file's bytes are stored twice. Slot = row*3+kind (kind 1 sight, 2 sound). */
+char collect_sums[393216];
+long collect_held[12288];
+
+/* The bytes a slot will hold once this package is filed: from the package if it files it, else the library. */
+long collect_slot_bytes(long slot,char *dst) {
+    if (collect_pending[slot]) return kz_get(collect_archive,collect_archive_size,collect_staged[slot]-1,dst,COLLECT_LIMIT);
+    if (!collect_location(slot/3,slot%3)) return -1;
+    return collect_read_local(collect_path,dst,COLLECT_LIMIT);
+}
+
+/* 1 no copy, 0 refused (reason 8), -1 error. Found by sha256, every match confirmed byte for byte. */
+long collect_copies(void) {
+    long s;
+    long t;
+    long n;
+    long m;
+    s=0;
+    while (s<collect_rows*3) {
+        collect_held[s]=0;
+        if (s%3) {
+            n=collect_slot_bytes(s,collect_bytes);
+            if (n>=0) {
+                collect_held[s]=1;
+                if (collect_pending[s]) collect_held[s]=2;
+                kct_sha256(collect_bytes,n,collect_sums+s*32);
+            }
+            else if (n!=-2 || collect_pending[s]) return -1;
+        }
+        s++;
+    }
+    s=0;
+    while (s<collect_rows*3) {
+        t=0;
+        while (collect_held[s]==2 && t<collect_rows*3) {
+            if (t!=s && (collect_held[t]==1 || (collect_held[t]==2 && t<s)) && collect_match(collect_sums+s*32,collect_sums+t*32,32)) {
+                n=collect_slot_bytes(s,collect_bytes);
+                m=collect_slot_bytes(t,collect_prior);
+                if (n<0 || m<0) return -1;
+                if (n==m && collect_match(collect_bytes,collect_prior,n)) {
+                    collect_subject=collect_pool+collect_names[s/3];
+                    collect_label[0]=0;
+                    collect_append(collect_label,4096,"reason 8: the same bytes are already stored at ");
+                    collect_append(collect_label,4096,collect_pool+collect_addresses[t/3]);
+                    if (t%3==1) collect_append(collect_label,4096," sight");
+                    else collect_append(collect_label,4096," sound");
+                    collect_append(collect_label,4096," - store it once and point to it with @");
+                    collect_append(collect_label,4096,collect_pool+collect_addresses[t/3]);
+                    collect_fail(collect_label);
+                    return 0;
+                }
+            }
+            t++;
+        }
+        s++;
+    }
+    return 1;
+}
+
+/* 1 every pointer of this package resolves, 0 refused (reason 9), -1 error. A pointer resolves to a FILE of its
+ * kind at that address, in the library or in this package - never to another pointer. */
+long collect_pointers(void) {
+    long row;
+    long kind;
+    long t;
+    long present;
+    char *name;
+    row=0;
+    while (row<collect_rows) {
+        kind=1;
+        while (collect_submitted[row] && kind<3) {
+            if (kind==1) name=collect_pool+collect_sight_name[row];
+            else name=collect_pool+collect_sound_name[row];
+            if (name[0]=='@') {
+                t=0;
+                while (t<collect_rows && !collect_equal(collect_pool+collect_addresses[t],name+1)) t++;
+                present=0;
+                if (t<collect_rows) present=collect_available(t,kind);
+                if (present<0) return -1;
+                if (!present) {
+                    collect_subject=collect_pool+collect_names[row];
+                    collect_label[0]=0;
+                    collect_append(collect_label,4096,"reason 9: pointer ");
+                    collect_append(collect_label,4096,name);
+                    collect_append(collect_label,4096," does not resolve");
+                    collect_fail(collect_label);
+                    return 0;
+                }
+            }
+            kind++;
+        }
+        row++;
+    }
+    return 1;
 }
 
 /* Address order is the order of learning: each dotted part compared as a number (1.1.3 before 1.1.10). */
@@ -797,6 +902,12 @@ int main(void) {
         if (collect_ends(collect_entry,".xml") && !collect_scan_items(i)) return collect_refused();
         i++;
     }
+    i=collect_copies();
+    if (i<0) return 2;
+    if (!i) return collect_refused();
+    i=collect_pointers();
+    if (i<0) return 2;
+    if (!i) return collect_refused();
     if (!collect_reports() || !collect_commit_files()) return 2;
     summary[0]=0;
     collect_append(summary,256,"collected ");
