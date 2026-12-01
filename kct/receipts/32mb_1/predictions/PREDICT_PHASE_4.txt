@@ -1,0 +1,12 @@
+PREDICTIONS - 32MB PHASE 4: The Filled School Library Seals (written BEFORE running)
+
+1. In a bench copy of Eden trunk: file all 5 lesson packages (kct/school/packages/lesson1..5.zip)
+   into kct/school/library using kct_collect v4 (adding 6,645 files: 3,303 items + 3,303 sights +
+   37 sounds + LIBRARY_INDEX.txt + MISSING.txt).
+2. Write RESEAL + all 6,645 new library file paths into MANIFEST_ADD.txt and run CShell 18 check:
+   - CShell 18 check + reseal -> exit 1 (added 6,645, changed 0, missing 0), total files ~11,853
+     (5,208 + 6,645), MANIFEST.sha256 rewritten (~1.25 MB > 1,048,576-byte old limit!).
+   - CShell 18 check again -> exit 0, all ~11,853 files "same", 0 changed, 0 added, 0 missing.
+3. Run CShell 17 (trunk kct/team/tools/kct_cshell) on the EXACT SAME sealed tree:
+   - CShell 17 check MANIFEST.sha256 -> refuses (exit 2: manifest too big > 1,000,000 bytes),
+     proving the old 1 MB limit was real and CShell 18 lifted it.

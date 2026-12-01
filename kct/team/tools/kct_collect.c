@@ -15,7 +15,6 @@ long sys_close(long fd);
 #include "kct_zip.c"
 #define COLLECT_LIMIT 1048576
 #define COLLECT_ROWS 4096
-char collect_archive[COLLECT_LIMIT];
 char collect_xml[COLLECT_LIMIT];
 char collect_bytes[COLLECT_LIMIT];
 char collect_prior[COLLECT_LIMIT];
@@ -33,7 +32,6 @@ long collect_staged[12288];
 long collect_pending[12288];
 long collect_submitted[COLLECT_ROWS];
 long collect_entries;
-long collect_archive_size;
 char collect_package[4096];
 char collect_entry[4096];
 char collect_path[4096];
@@ -819,160 +817,6 @@ long collect_clean_recipe(long sk,char *fname,char *src,long n,char *dst) {
     return collect_length_of(dst);
 }
 
-char collect_znames[262144];
-long collect_zoff[4096];
-long collect_zok[4096];
-long collect_zused;
-long collect_index_zip(void) {
-    long i;
-    long n;
-    long j;
-    if (collect_entries > 4096) return collect_fail("too many zip entries");
-    collect_zused = 0;
-    i = 0;
-    while (i < collect_entries) {
-        collect_zok[i] = 0;
-        collect_zoff[i] = collect_zused;
-        if (kz_name(collect_archive, collect_archive_size, i, collect_candidate, 4096) < 0) return collect_fail("bad entry name");
-        if (!collect_ends(collect_candidate, "/") && !collect_starts(collect_candidate, "/") && collect_normalize(collect_candidate)) {
-            n = collect_length_of(collect_candidate);
-            if (collect_zused + n + 1 >= 262144) return collect_fail("zip names too large");
-            j = 0;
-            while (j <= n) { collect_znames[collect_zused + j] = collect_candidate[j]; j++; }
-            collect_zused = collect_zused + n + 1;
-            collect_zok[i] = 1;
-        }
-        i++;
-    }
-    return 1;
-}
-long collect_media(long row,long kind,char *name) {
-    long i;
-    long n;
-    long prev;
-    long slot;
-    long prefix;
-    long sk;
-    if (name[0]=='@') return 1;
-    collect_relative[0]=0;
-    prefix=collect_length_of(collect_entry);
-    while (prefix && collect_entry[prefix-1]!='/') prefix--;
-    i=0;
-    while (i<prefix) {
-        collect_relative[i]=collect_entry[i];
-        i++;
-    }
-    collect_relative[i]=0;
-    if (!collect_append(collect_relative,4096,name)) return 0;
-    if (name[0]=='/' || !collect_normalize(collect_relative)) return collect_fail("invalid relative path");
-    sk=0;
-    if (kind==1) sk=collect_sight_kind(name);
-    i=0;
-    slot=row*3+kind;
-    while (i<collect_entries) {
-        if (collect_zok[i] && collect_equal(collect_znames + collect_zoff[i], collect_relative)) {
-            n=kz_get(collect_archive,collect_archive_size,i,collect_bytes,COLLECT_LIMIT);
-            if (n<0) return collect_fail("bad media entry");
-            if (kind==1 && sk==0 && (n<2 || !collect_match(collect_bytes,"P6",2))) return collect_fail("reason 5: sight file is not a raw PPM (first two bytes P6)");
-            if (kind==1 && sk>0) {
-                n=collect_clean_recipe(sk,name,collect_bytes,n,collect_rclean);
-                if (n<0) return 0;
-                /* copy canonical recipe into collect_bytes for comparison */
-                prefix=0;
-                while (prefix<n) { collect_bytes[prefix]=collect_rclean[prefix]; prefix++; }
-            }
-            if (kind==2 && (n<12 || !collect_match(collect_bytes,"RIFF",4) || !collect_match(collect_bytes+8,"WAVE",4))) return collect_fail("invalid WAV");
-            if (collect_staged[slot]) {
-                prev=kz_get(collect_archive,collect_archive_size,collect_staged[slot]-1,collect_prior,COLLECT_LIMIT);
-                if (kind==1 && sk>0 && prev>=0) prev=collect_clean_recipe(sk,name,collect_prior,prev,collect_prior);
-            }
-            else {
-                if (!collect_location(row,kind)) return 0;
-                prev=collect_read_local(collect_path,collect_prior,COLLECT_LIMIT);
-            }
-            if (prev==-2) {
-                collect_pending[slot]=1;
-                collect_file_count++;
-            }
-            else if (prev!=n || !collect_match(collect_prior,collect_bytes,n)) return collect_fail("different filed media");
-            collect_staged[slot]=i+1;
-        }
-        i++;
-    }
-    return 1;
-}
-
-long collect_scan_items(long entry_no) {
-    long n;
-    long i;
-    long row;
-    char *end;
-    n=kz_get(collect_archive,collect_archive_size,entry_no,collect_xml,COLLECT_LIMIT-1);
-    if (n<0) return collect_fail("bad XML entry");
-    collect_xml[n]=0;
-    i=0;
-    while (i<n) {
-        if ((collect_xml[i]<32 && collect_xml[i]!=10 && collect_xml[i]!=13)||collect_xml[i]>126) {
-            long start;
-            start=i;
-            while (start>0 && !collect_starts(collect_xml+start,"<item>")) start--;
-            if (collect_starts(collect_xml+start,"<item>")) collect_identify(collect_xml+start+6);
-            return collect_fail("reason 7: a byte above 127 or a control byte in an .xml entry");
-        }
-        i++;
-    }
-    collect_cursor=collect_xml;
-    while (*collect_cursor) {
-        if (collect_starts(collect_cursor,"<!--") || collect_starts(collect_cursor,"<![CDATA[")) {
-            if (collect_starts(collect_cursor,"<!--")) end="-->";
-            else end="]]>";
-            while (*collect_cursor && !collect_starts(collect_cursor,end)) collect_cursor++;
-            if (!*collect_cursor) return collect_fail("unterminated XML section");
-            collect_cursor=collect_cursor+3;
-        }
-        else if (collect_starts(collect_cursor,"<item>")) {
-            collect_subject=collect_entry;
-            collect_identify(collect_cursor+6);
-            if (!collect_fields(1)) return 0;
-            row=collect_lookup();
-            if (row<0 || !collect_format_item()) return 0;
-            collect_submitted[row]=1;
-            if (collect_canonical[row]) {
-                if (!collect_equal(collect_pool+collect_canonical[row],collect_formatted)) {
-                    if (collect_pending[row*3]) return collect_fail("reason 4: different content for repeated address");
-                    collect_label[0]=0;
-                    collect_append(collect_label,4096,"reason 3: address ");
-                    collect_append(collect_label,4096,collect_pool+collect_addresses[row]);
-                    collect_append(collect_label,4096," already filed with different content (an address is permanent)");
-                    return collect_fail(collect_label);
-                }
-                collect_same_count++;
-            }
-            else {
-                if (!collect_remember(row)) return 0;
-                collect_pending[row*3]=1;
-                collect_new_count++;
-            }
-            if (!collect_media(row,1,collect_values[3]) || !collect_media(row,2,collect_values[2])) return 0;
-        }
-        else {
-            if (collect_starts(collect_cursor,"</item>") || (collect_starts(collect_cursor,"<item") && (collect_white(collect_cursor[5]) || collect_cursor[5]=='/'))) return collect_fail("invalid item tag");
-            collect_cursor++;
-        }
-    }
-    return 1;
-}
-
-long collect_available(long row,long kind) {
-    long fd;
-    if (collect_staged[row*3+kind]) return 1;
-    if (!collect_location(row,kind)) return -1;
-    fd=sys_open(collect_path,0,0);
-    if (fd==-2) return 0;
-    if (fd<0 || sys_close(fd)<0) return -1;
-    return 1;
-}
-
 long collect_report_media(long row,long kind) {
     long present;
     long sk;
@@ -1018,18 +862,284 @@ long collect_report_media(long row,long kind) {
     return !collect_problem;
 }
 
+
+/* ================= COLLECTOR V4: STREAMING ZIP (32 MB+ PACKAGES) ================= */
+char collect_znames[262144];
+long collect_zoff[8192];
+long collect_zok[8192];
+long collect_zused;
+
+/* Linked list: ZIP entry idx -> all slots (row*3+kind) referencing idx */
+long collect_ehead[8192];
+long collect_snext[12288];
+long collect_sseen[12288];
+
+/* 4 MB canonical recipe cache across four 1 MB arrays */
+char crp0[1048576];
+char crp1[1048576];
+char crp2[1048576];
+char crp3[1048576];
+long crp_cur_blk;
+long crp_cur_off;
+long crp_blk[4096];
+long crp_off[4096];
+long crp_len[4096];
+
+char *crp_arr(long b) {
+    if (b==0) return crp0;
+    if (b==1) return crp1;
+    if (b==2) return crp2;
+    return crp3;
+}
+
+long crp_store(long row,char *buf,long n) {
+    char *dst;
+    long i;
+    if (n<0 || n>65536) return -1;
+    if (crp_cur_off+n+1>1048576) {
+        crp_cur_blk++;
+        crp_cur_off=0;
+    }
+    if (crp_cur_blk>=4) return -1;
+    crp_blk[row]=crp_cur_blk;
+    crp_off[row]=crp_cur_off;
+    crp_len[row]=n;
+    dst=crp_arr(crp_cur_blk)+crp_cur_off;
+    i=0;
+    while (i<n) { dst[i]=buf[i]; i++; }
+    dst[n]=0;
+    crp_cur_off+=n+1;
+    return 0;
+}
+
+long collect_index_zip(void) {
+    long i;
+    long n;
+    long j;
+    if (collect_entries>8192) return collect_fail("too many zip entries");
+    collect_zused=0;
+    i=0;
+    while (i<collect_entries) {
+        collect_zok[i]=0;
+        collect_ehead[i]=0;
+        collect_zoff[i]=collect_zused;
+        if (kzs_name(i,collect_candidate,4096)<0) return collect_fail("bad entry name");
+        if (!collect_ends(collect_candidate,"/") && !collect_starts(collect_candidate,"/") && collect_normalize(collect_candidate)) {
+            n=collect_length_of(collect_candidate);
+            if (collect_zused+n+1>=262144) return collect_fail("zip names too large");
+            j=0;
+            while (j<=n) { collect_znames[collect_zused+j]=collect_candidate[j]; j++; }
+            collect_zused=collect_zused+n+1;
+            collect_zok[i]=1;
+        }
+        i++;
+    }
+    return 1;
+}
+
+/* During Walk 1 (XML scan): only match relative path to ZIP entry index; defer extraction to Walk 2 */
+long collect_media(long row,long kind,char *name) {
+    long i;
+    long slot;
+    long prefix;
+    if (name[0]=='@') return 1;
+    collect_relative[0]=0;
+    prefix=collect_length_of(collect_entry);
+    while (prefix && collect_entry[prefix-1]!='/') prefix--;
+    i=0;
+    while (i<prefix) {
+        collect_relative[i]=collect_entry[i];
+        i++;
+    }
+    collect_relative[i]=0;
+    if (!collect_append(collect_relative,4096,name)) return 0;
+    if (name[0]=='/' || !collect_normalize(collect_relative)) return collect_fail("invalid relative path");
+    slot=row*3+kind;
+    i=0;
+    while (i<collect_entries) {
+        if (collect_zok[i] && collect_equal(collect_znames+collect_zoff[i],collect_relative)) {
+            if (collect_staged[slot] && collect_staged[slot]!=i+1) {
+                return collect_fail("different filed media");
+            }
+            if (!collect_staged[slot]) {
+                collect_staged[slot]=i+1;
+                collect_snext[slot]=collect_ehead[i];
+                collect_ehead[i]=slot+1;
+            }
+        }
+        i++;
+    }
+    return 1;
+}
+
+long collect_scan_items_buf(long n) {
+    long i;
+    long row;
+    char *end;
+    collect_xml[n]=0;
+    i=0;
+    while (i<n) {
+        if ((collect_xml[i]<32 && collect_xml[i]!=10 && collect_xml[i]!=13)||collect_xml[i]>126) {
+            long start;
+            start=i;
+            while (start>0 && !collect_starts(collect_xml+start,"<item>")) start--;
+            if (collect_starts(collect_xml+start,"<item>")) collect_identify(collect_xml+start+6);
+            return collect_fail("reason 7: a byte above 127 or a control byte in an .xml entry");
+        }
+        i++;
+    }
+    collect_cursor=collect_xml;
+    while (*collect_cursor) {
+        if (collect_starts(collect_cursor,"<!--") || collect_starts(collect_cursor,"<![CDATA[")) {
+            if (collect_starts(collect_cursor,"<!--")) end="-->";
+            else end="]]>";
+            while (*collect_cursor && !collect_starts(collect_cursor,end)) collect_cursor++;
+            if (!*collect_cursor) return collect_fail("unterminated XML section");
+            collect_cursor=collect_cursor+3;
+        }
+        else if (collect_starts(collect_cursor,"<item>")) {
+            collect_subject=collect_entry;
+            collect_identify(collect_cursor+6);
+            if (!collect_fields(1)) return 0;
+            row=collect_lookup();
+            if (row<0 || !collect_format_item()) return 0;
+            if (collect_canonical[row]) {
+                if (!collect_equal(collect_pool+collect_canonical[row],collect_formatted)) {
+                    collect_label[0]=0;
+                    collect_append(collect_label,4096,"reason 3: address ");
+                    collect_append(collect_label,4096,collect_pool+collect_addresses[row]);
+                    collect_append(collect_label,4096," already filed with different content (an address is permanent)");
+                    return collect_fail(collect_label);
+                }
+                if (!collect_submitted[row]) collect_same_count++;
+            }
+            else {
+                if (!collect_remember(row)) return 0;
+                collect_pending[row*3]=1;
+                collect_new_count++;
+            }
+            collect_submitted[row]=1;
+            if (!collect_media(row,1,collect_values[3]) || !collect_media(row,2,collect_values[2])) return 0;
+        }
+        else collect_cursor++;
+    }
+    return 1;
+}
+
+
+long collect_available(long row,long kind) {
+    long slot;
+    long n;
+    slot=row*3+kind;
+    if (collect_pending[slot]) return 1;
+    if (!collect_location(row,kind)) return -1;
+    n=collect_read_local(collect_path,collect_prior,COLLECT_LIMIT);
+    if (n==-2) return 0;
+    if (n<0) return -1;
+    return 1;
+}
+
 char collect_sums[393216];
 long collect_held[12288];
+
+/* Walk 2: stream all referenced media entries in one forward pass, validate, hash, and cache recipes */
+long collect_validate_media(void) {
+    long k;
+    long idx;
+    long cur;
+    long slot;
+    long row;
+    long kind;
+    long sk;
+    long raw_n;
+    long n;
+    long prev;
+    long j;
+    char *name;
+    char *bufp;
+
+    crp_cur_blk=0;
+    crp_cur_off=0;
+    k=0;
+    while (k<collect_rows) { crp_len[k]=-1; k++; }
+
+    if (kzs_walk_begin(collect_package)<0) return collect_fail("unreadable package");
+    k=0;
+    while (k<collect_entries) {
+        idx=kzs_walk_order(k);
+        if (collect_ehead[idx]>0) {
+            raw_n=kzs_walk_read_mem(idx,collect_bytes,COLLECT_LIMIT);
+            if (raw_n<0) { kzs_walk_end(); return collect_fail("bad media entry"); }
+            cur=collect_ehead[idx];
+            while (cur>0) {
+                slot=cur-1;
+                row=slot/3;
+                kind=slot%3;
+                collect_subject=collect_pool+collect_names[row];
+                if (kind==1) name=collect_pool+collect_sight_name[row];
+                else name=collect_pool+collect_sound_name[row];
+                sk=0;
+                if (kind==1) sk=collect_sight_kind(name);
+                n=raw_n;
+                bufp=collect_bytes;
+                if (kind==1 && sk==0 && (n<2 || !collect_match(collect_bytes,"P6",2))) {
+                    kzs_walk_end();
+                    return collect_fail("reason 5: sight file is not a raw PPM (first two bytes P6)");
+                }
+                if (kind==1 && sk>0) {
+                    n=collect_clean_recipe(sk,name,collect_bytes,raw_n,collect_rclean);
+                    if (n<0) { kzs_walk_end(); return 0; }
+                    bufp=collect_rclean;
+                }
+                if (kind==2 && (n<12 || !collect_match(collect_bytes,"RIFF",4) || !collect_match(collect_bytes+8,"WAVE",4))) {
+                    kzs_walk_end();
+                    return collect_fail("invalid WAV");
+                }
+                if (!collect_location(row,kind)) { kzs_walk_end(); return 0; }
+                prev=collect_read_local(collect_path,collect_prior,COLLECT_LIMIT);
+                if (prev==-2) {
+                    collect_pending[slot]=1;
+                    collect_file_count++;
+                    collect_held[slot]=2;
+                }
+                else if (prev!=n || !collect_match(collect_prior,bufp,n)) {
+                    kzs_walk_end();
+                    return collect_fail("different filed media");
+                }
+                else {
+                    collect_held[slot]=1;
+                }
+                kct_sha256(bufp,n,collect_sums+slot*32);
+                if (kind==1 && sk>0) {
+                    if (crp_store(row,bufp,n)<0) { kzs_walk_end(); return collect_fail("recipe cache full"); }
+                }
+                cur=collect_snext[slot];
+            }
+        }
+        k++;
+    }
+    kzs_walk_end();
+    return 1;
+}
 
 long collect_slot_bytes(long slot,char *dst) {
     long row;
     long kind;
     long sk;
     long n;
+    long i;
+    char *src;
     row=slot/3;
     kind=slot%3;
+    if (kind==1 && crp_len[row]>=0) {
+        n=crp_len[row];
+        src=crp_arr(crp_blk[row])+crp_off[row];
+        i=0;
+        while (i<n) { dst[i]=src[i]; i++; }
+        return n;
+    }
     if (collect_pending[slot]) {
-        n=kz_get(collect_archive,collect_archive_size,collect_staged[slot]-1,dst,COLLECT_LIMIT);
+        n=kzs_get_mem(collect_package,collect_staged[slot]-1,dst,COLLECT_LIMIT);
         if (n<0) return -1;
         if (kind==1 && collect_sight_name[row]) {
             sk=collect_sight_kind(collect_pool+collect_sight_name[row]);
@@ -1053,15 +1163,13 @@ long collect_copies(void) {
     long m;
     s=0;
     while (s<collect_rows*3) {
-        collect_held[s]=0;
-        if (s%3) {
+        if ((s%3) && collect_held[s]==0) {
             n=collect_slot_bytes(s,collect_bytes);
             if (n>=0) {
                 collect_held[s]=1;
-                if (collect_pending[s]) collect_held[s]=2;
                 kct_sha256(collect_bytes,n,collect_sums+s*32);
             }
-            else if (n!=-2 || collect_pending[s]) return -1;
+            else if (n!=-2) return -1;
         }
         s++;
     }
@@ -1380,33 +1488,72 @@ long collect_reports(void) {
     return 1;
 }
 
+
+/* Walk 3: commit pending item XMLs, then stream pending media entries in one forward pass */
 long collect_commit_files(void) {
     long row;
     long kind;
-    long n;
-    char *src;
+    long k;
+    long idx;
+    long cur;
     long slot;
+    long sk;
+    long raw_n;
+    long n;
+    long need;
+    char *src;
+    char *name;
+
     row=0;
     while (row<collect_rows) {
-        kind=0;
-        while (kind<3) {
-            slot=row*3+kind;
-            if (collect_pending[slot]) {
-                if (!collect_location(row,kind)) return 0;
-                if (kind) {
-                    src=collect_bytes;
-                    n=collect_slot_bytes(slot,src);
-                }
-                else {
-                    src=collect_pool+collect_canonical[row];
-                    n=collect_length_of(src);
-                }
-                if (n<0 || !collect_save(collect_path,src,n,193)) return 0;
-            }
-            kind++;
+        if (collect_pending[row*3]) {
+            if (!collect_location(row,0)) return 0;
+            src=collect_pool+collect_canonical[row];
+            n=collect_length_of(src);
+            if (!collect_save(collect_path,src,n,193)) return 0;
         }
         row++;
     }
+
+    if (kzs_walk_begin(collect_package)<0) return 0;
+    k=0;
+    while (k<collect_entries) {
+        idx=kzs_walk_order(k);
+        cur=collect_ehead[idx];
+        need=0;
+        while (cur>0) {
+            if (collect_pending[cur-1]) need=1;
+            cur=collect_snext[cur-1];
+        }
+        if (need) {
+            raw_n=kzs_walk_read_mem(idx,collect_bytes,COLLECT_LIMIT);
+            if (raw_n<0) { kzs_walk_end(); return 0; }
+            cur=collect_ehead[idx];
+            while (cur>0) {
+                slot=cur-1;
+                if (collect_pending[slot]) {
+                    row=slot/3;
+                    kind=slot%3;
+                    if (!collect_location(row,kind)) { kzs_walk_end(); return 0; }
+                    src=collect_bytes;
+                    n=raw_n;
+                    if (kind==1 && collect_sight_name[row]) {
+                        name=collect_pool+collect_sight_name[row];
+                        sk=collect_sight_kind(name);
+                        if (sk>0) {
+                            n=collect_clean_recipe(sk,name,collect_bytes,raw_n,collect_rclean);
+                            if (n<0) { kzs_walk_end(); return 0; }
+                            src=collect_rclean;
+                        }
+                    }
+                    if (!collect_save(collect_path,src,n,193)) { kzs_walk_end(); return 0; }
+                }
+                cur=collect_snext[slot];
+            }
+        }
+        k++;
+    }
+    kzs_walk_end();
     if (!collect_save("kct/school/library/LIBRARY_INDEX.txt",collect_index_text,collect_length_of(collect_index_text),577)) return 0;
     return collect_save("kct/school/library/MISSING.txt",collect_missing_text,collect_length_of(collect_missing_text),577);
 }
@@ -1435,6 +1582,8 @@ long collect_refused(void) {
 int main(void) {
     struct kct_obj arg;
     long i;
+    long idx;
+    long n;
     char summary[256];
     collect_tags[0]="class";
     collect_tags[1]="name";
@@ -1447,27 +1596,43 @@ int main(void) {
     if (kct_argc()!=2 || kct_arg(1,&arg)<=0 || collect_package[0]!='/') return 2;
     collect_subject="package";
     if (!collect_load_classes() || !collect_existing()) return 2;
-    collect_archive_size=kz_load(collect_package,collect_archive,COLLECT_LIMIT);
-    if (collect_archive_size<0) {
-        collect_fail("unreadable package");
-        return collect_refused();
-    }
-    collect_entries=kz_count(collect_archive,collect_archive_size);
+    collect_entries=kzs_open(collect_package);
     if (collect_entries<0) {
         collect_fail("invalid package");
         return collect_refused();
     }
     if (!collect_index_zip()) return collect_refused();
+    /* Walk 1: scan all .xml entries in ascending offset order */
+    if (kzs_walk_begin(collect_package)<0) {
+        collect_fail("unreadable package");
+        return collect_refused();
+    }
     i=0;
     while (i<collect_entries) {
+        idx=kzs_walk_order(i);
         collect_subject=collect_entry;
-        if (kz_name(collect_archive,collect_archive_size,i,collect_entry,4096)<0) {
+        if (kzs_name(idx,collect_entry,4096)<0) {
+            kzs_walk_end();
             collect_fail("bad entry name");
             return collect_refused();
         }
-        if (collect_ends(collect_entry,".xml") && !collect_scan_items(i)) return collect_refused();
+        if (collect_ends(collect_entry,".xml")) {
+            n=kzs_walk_read_mem(idx,collect_xml,COLLECT_LIMIT-1);
+            if (n<0) {
+                kzs_walk_end();
+                collect_fail("bad XML entry");
+                return collect_refused();
+            }
+            if (!collect_scan_items_buf(n)) {
+                kzs_walk_end();
+                return collect_refused();
+            }
+        }
         i++;
     }
+    kzs_walk_end();
+    /* Walk 2: validate media, hash, and cache recipes */
+    if (!collect_validate_media()) return collect_refused();
     i=collect_copies();
     if (i<0) return 2;
     if (!i) return collect_refused();

@@ -1,0 +1,14 @@
+PREDICTIONS - 32MB PHASE 3: kct_collect v4 streaming reader (written BEFORE building or running)
+
+1. Build: kct_collect.c v4 (using kct_zip.c streaming kzs_* API) builds twice via frozen KCT chain 0/0/0, cmp=0.
+2. Kimi T1-T4 regression (with pinned kct/school/collector_tests/CLASS_LIST_1.txt):
+   - T1 -> exit 0, diff -r == expected/T1_library.
+   - T2a+T2b == T2b+T2a == expected/T1_library.
+   - T3 -> exit 0, 1.1.4.xml unchanged.
+   - T4a-T4g -> all 7 exit 1, library unchanged apart from REFUSED.txt, REFUSED.txt exact.
+3. Ocean 5-package parity (kct/school/packages/lesson1..5.zip filed in order into fresh bench):
+   - All 5 exit 0; total 3,303 items, 7,685,538 bytes; diff -r == library built by trunk kct_collect v3 (0 differences).
+4. Single 32 MB+ package of all 5 lessons (all5_32mb.zip, > 33 MB, containing all 5 lessons + 33 MB padding entry):
+   - kct_collect v4 all5_32mb.zip into fresh bench -> exit 0, "collected 3303 new, 0 same, 3340 files added, 3229 missing".
+   - diff -r vs 5-package library -> exit 0 (byte-for-byte identical!).
+   - Re-file all5_32mb.zip -> exit 0, "collected 0 new, 3303 same, 0 files added, 3229 missing".
