@@ -79,3 +79,38 @@ ADDENDUM 2 (Claude, 2026-12-01, the Architect's ruling, log 990) - ONE BIG FILE 
      her lessons already teach. A test copy may leave the definitions out.
    - The full one-shape conversion of all 140,442 forms is not built now; if it is ever needed it is ONE file, zipped
      if it passes GitHub's 100 MB limit.
+
+ADDENDUM 3 (Claude, 2026-12-01, the Architect's ruling, log 992) - THE BIG DICTIONARY AS CML, AND HOW SHE USES IT
+   His words: "Leave it there . Long as it's not smashing your repo pull from its size but you're going to have to put
+   it into useable cml /xml for us to use on the code." and before: she reads the dictionary on his device and moves
+   words over herself as she discovers them ("This will force her to ground these terms as she discovers them and
+   that's more important than anything"); he can slip in words of his own ("dingaling king").
+   - THE ZIP STAYS ON GITHUB (11,363,503 bytes; GitHub warns at 50 MB and blocks at 100 MB).
+   - THE CML IS RENDERED, NOT COMMITTED: kct_dictcml (C99, our chain) reads kct_gunzip's copy and writes ONE file,
+     DICTIONARY_1.cml.xml, on the device. Its sha256 is logged, so anyone renders the same bytes from the same zip and
+     program; the repo carries the 11 MB zip, never the render (estimated 60-70 MB; measured when built).
+   - SHE MOVES WORDS OVER HERSELF: a later tool copies one word's branch from the big CML into her small working
+     dictionary when she discovers it - nobody pre-fills it. The Architect's own words go in marked as his.
+   MEASURED FOR THE BUILD: 645,833 letter nodes (131,798 distinct spellings by exact bytes, longest 71 keys; keys used:
+   space & ' + - . / 0-9 ; A-Z a-z); 135,969 entries; 53 spellings carry two entries of one part of speech (bass the
+   sound, pronounced "beis", and bass the fish, "baes"); 185,129 senses; 107,519 meanings, 4 with two definitions;
+   6,305,956 bytes of definitions, 1,857,514 of examples; 234,810 meaning-to-meaning and 120,254 sense-to-sense links;
+   4,473 inflected forms (redder, reddest).
+   THE SHAPE (one item per line, no indentation, to keep the render small):
+     /forms/<key>/.../<key>/end            a written word; its spelling is its path; case kept (Red and red differ)
+       end/<pos>/<k>                       the k-th entry of that part of speech (n v a s r, the source's letters) -
+                                           almost always 1; bass/n has 1 and 2
+         <k>/pronunciation/<j>             as received (UTF-8), its accent as a child (Addendum 1)
+         <k>/<j>                           its j-th sense, in the source's order; the sense that first names a meaning
+                                           holds it: definition (value), example/<i> (values), cite (the source's
+                                           number, a citation only), and the meaning's links <relType>/<i> as refs;
+                                           every later sense of that meaning is a ref to it
+         <j>/<relType>/<i>                 sense-to-sense links (antonym, derivation ...), refs to the target sense
+     an inflected form (redder) is a word whose end holds form_of, a ref to its entry
+     In a ref path a segment that is "/" or "%" is written %2F or %25 (21 spellings hold a "/").
+   STAGED, NOT SKIPPED: the first render keeps every text byte as received; step 2 adds the foreign items of point 3
+   (plain versions from Unicode's published transliteration tables) - a separate run with its own predictions.
+   PREDICTIONS TO MEET (written before the code): two builds and two renders identical; word ends == 131,798; entries
+   == 135,969; senses == 185,129; meanings held == 107,519; every one of the 354,064 links and every sense ref resolves
+   to exactly one item; xmllint well-formed; every entry rebuilt from the render (spelling, part of speech, senses in
+   order, definitions, examples, pronunciations) == the source (host tools as eyes); the size, measured.
