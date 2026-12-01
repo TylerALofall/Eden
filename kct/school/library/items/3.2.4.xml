@@ -1,6 +1,6 @@
 <class>3 colors / 2 mixed</class>
 <name>white</name>
-<sound>white.wav</sound>
+<sound>@0.1.44</sound>
 <sight>3.2.4.color</sight>
 <context>lesson 3 colors, layer 2 mixed</context>
-<description>mixed color white from all three base lights</description>
+<description>color pointing back to lesson 0 key</description>

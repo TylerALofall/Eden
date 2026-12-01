@@ -1,6 +1,6 @@
 <class>3 colors / 1 base</class>
 <name>green</name>
-<sound>green.wav</sound>
+<sound>@0.1.39</sound>
 <sight>3.1.2.color</sight>
 <context>lesson 3 colors, layer 1 base</context>
-<description>base color green light 0 255 0</description>
+<description>color pointing back to lesson 0 key</description>

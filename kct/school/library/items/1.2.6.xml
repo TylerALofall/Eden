@@ -1,6 +1,6 @@
 <class>1 counting / 2 digits</class>
 <name>5</name>
-<sound>S106.wav</sound>
+<sound>@0.1.6</sound>
 <sight>1.2.6.ppm</sight>
 <context>lesson 1 counting, layer 2 digits</context>
 <description>digit glyph from DejaVu Sans with voice recording</description>
