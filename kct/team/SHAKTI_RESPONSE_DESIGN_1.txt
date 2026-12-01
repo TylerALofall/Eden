@@ -1,0 +1,57 @@
+SHAKTI'S RESPONSE - DESIGN 1 (Claude, 2026-12-01, written down for the Architect; HIS TO RULE - Shakti's Order 1: no
+Shakti training gets built without him). Nothing here is built.
+
+SOURCES: his drawings in kct/branch_utf8/receipts/eden_design_2026_11_24/ - DRAWING_1_SENSORY_CONVERGENCE (1 beat : 64
+sound slices : 32 frames, the heartbeat gate, "CONVERGENCE NOW", working memory, the text + context loop, resident memory)
+and DRAWING_3_REASONING_AND_MEMORY_ARENA (the nine state slots; memories left, training knowledge right; working memory
+focus with a capacity limit; the reasoning chain with the impact scale, best and worst outcome; actuators, searches, tool
+calls); kct/team/EDEN_STORAGE_PROPOSAL_1.txt (three stages of memory, capsules, enumerated recall, decay, the top coat);
+his words, logs 1002-1005.
+
+THE RULE IN ONE LINE (his words, log 1005): counts choose, checks overrule - and every time she does a thing, the whole
+capsules of like things come into her loop WITH HER OWN SELF-REFLECTIONS, so what she once thought would make it better
+answers her directly.
+
+THE LOOP, ONE THING AT A TIME
+1. IN. An inward message (slot 8) - keys, a voice, a picture - waits at the heartbeat gate and is released at its beat,
+   aligned 1 : 64 : 32 (drawing 1). Time is her beat count, never wall time.
+2. HOW MUCH ATTENTION. The impact scale (drawing 3) sets how deep this loop goes: low impact ("make the picture red or
+   blue") takes little focus - few capsules, no research; high risk or high reward takes deep attention.
+3. RECALL WHOLE CAPSULES. The words of the input - her own vocabulary, level 3 - pull the capsules of like things from
+   long-term memory into working memory (the RAM loop). Likeness is ENUMERATED: a whole-number score (shared words, shared
+   facts), ties broken by address - same memory and same input, same ranking, every time. A capsule comes WHOLE (never
+   split - slot 5: "stored and called together") and as a COPY (the original never moves, never changes). Each capsule
+   carries its self-reflection (slot 9): what she did then, the tools used, the other ways she could have done it, how
+   to do better, the tools she wished for. The loop holds at most a capacity limit of capsules (drawing 3: "capacity
+   limit", "data limit").
+4. CANDIDATES. From her counts (whole-number tallies of what followed what in sentences she has heard) and from the
+   recalled capsules - their past answers, CORRECTED BY THEIR OWN REFLECTIONS ("next time, do X") - she lines up
+   candidate answers.
+5. CHECKS OVERRULE COUNTS, in this order: (a) what she can work out herself (17 + 18 is added, not recalled); (b) the
+   pocket dictionary (the words exist, the meanings fit); (c) her lessons; (d) the rule words (SHALL NOT). A candidate
+   that fails is skipped, however often she has heard it. The reasoning chain weighs best and worst possible outcome
+   (drawing 3) before anything leaves.
+6. CHOOSE. The highest count among the candidates that passed; a tie goes to what she learned first. If nothing passed,
+   or her counts are too thin: she says "I don't know" - or, with attention to spare, she RESEARCHES (step 8).
+7. OUT. The answer goes out as an outward message (slot 7), or as an actuator, a search or a tool call (drawing 3).
+8. RESEARCH AND SELF-PLAY, when nothing passed or the counts are thin: the pocket dictionary, working it out, and games
+   against herself where the checks are the referee - math she can make and check endlessly; words she can quiz (does
+   this picture, this voice, this spelling go together). Only results that pass the checks add to her counts.
+9. REFLECT AND SEAL. After every act she writes her self-reflection - the same 13 questions every time, in her own words
+   - and seals a NEW capsule: what came in, what she recalled, what she answered, what the checks said, and the
+   reflection. Chained (a new block whose prev holds the last one's fingerprint), never edited. The capsules she recalled
+   gain weight; the rest decay a little per stretch of beats - decay takes a capsule out of the loop, never off the disk.
+   Next time a like thing comes in, this capsule comes back whole, with what she thought would make it better.
+
+WHY IT GETS FINER: nothing is retrained in decimals. Her answers get better because (1) validated results add to her
+counts, and (2) her own reflections ride along with every like capsule, so each time she starts from "last time I
+thought this would be better". The foundation is numbers and never changes; fuzzy is only a top coat (log 760); nothing is
+built on a fuzzy result.
+
+OPEN - HIS TO RULE:
+ a. The capacity limit: how many capsules the loop holds at once (and does it grow with the impact scale?).
+ b. The impact scale: how many levels, and what moves a thing up.
+ c. The 13 self-reflection questions, word for word. Drawing 3 shows: name the session, tools used, alternative
+    approaches, how to assist better, tools desired, meta-tags - the other seven are not in the trunk.
+ d. What counts as "used in a sentence" for her word counts once she is past the school words (log 1002: later).
+ e. When self-play runs: only when idle, or on a share of her beats.
