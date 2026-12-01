@@ -1,11 +1,3 @@
-0.1.38 sound red.wav
-0.1.39 sound green.wav
-0.1.40 sound blue.wav
-0.1.41 sound yellow.wav
-0.1.42 sound cyan.wav
-0.1.43 sound magenta.wav
-0.1.44 sound white.wav
-0.1.45 sound black.wav
 1.4.1 sound unit.wav
 1.4.2 sound rod.wav
 1.4.3 sound flat.wav

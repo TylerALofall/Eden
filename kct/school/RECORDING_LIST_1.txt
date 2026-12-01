@@ -6,11 +6,8 @@ Already found (not on this list): red, green, blue, yellow, equals, plus, minus,
 eden_out/"sound artifacts ALL69 16k 2.tar"; zero ... ten and A ... Z - in eden_out/Sound_art.
 (Found by FILE NAME only - Claude cannot listen. If a file says something else, add it here.)
 
-COLORS (lesson 0 hearing, 0.1.42 - 0.1.45)
-  cyan.wav            "cyan"
-  magenta.wav         "magenta"
-  white.wav           "white"
-  black.wav           "black"
+COLORS - DONE (log 977): all 8 color words recorded by the Architect (Assets.zip), filed in lesson 0 hearing
+  0.1.38-0.1.45 from kct/school/packages/voices_1.zip.
 
 MARKS (lesson 5, 5.1.6)
   question.wav        "question"
@@ -33,4 +30,6 @@ COUNTING BLOCKS (lesson 1, 1.4.1 - 1.4.10 - the voted standard: each ten of the 
   hundred_million.wav     "hundred million"
   billion.wav             "billion"
 
-19 files in all. Hand them in together (one zip); they are filed into their slots, each stored once.
+15 files still to record. The Architect: "when you get about 300 I'll read them" - this list grows with the school;
+he records them all in one sitting. Also received and NOT yet placed: pulse.wav (Assets.zip) - its place is his to
+name (the heartbeat under the prenatal flashes?).
