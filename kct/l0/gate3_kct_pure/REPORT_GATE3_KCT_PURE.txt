@@ -1,0 +1,28 @@
+REPORT_GATE3_KCT_PURE - SHAKTI GATE 3 VIA FROZEN KCT CHAIN (2026-12-01)
+=========================================================================
+Fixes all 5 items from Log 997:
+1. kernel/kmain.c: zero casts, zero ULL, zero volatile, builds 0/0/0 on frozen KCT chain.
+2. include/kct_elf_gate.h: zero <stdint.h>, pure KCT long/char declarations.
+3. tools/build_kct_gate3.sh + tools/kct_mkshakti_gate3.c: zero gcc, zero as, zero ld;
+   builds kmain.elf and kct_mkshakti_gate3 twice identical via kct_cc_lane | m0 | hex2_gen2.
+4. kernel/kct_elf_gate.c: grep-filter rule removed; matches trunk kct/lib/kct_elf_gate.c.
+5. Kernel ELFs included: shakti_gate3.elf, shakti_gate3_light_tamper.elf, shakti_gate3_dark_fault.elf.
+
+DOUBLE-BUILD SHA-256 (0/0/0, cmp=0):
+  3cb0c747e6c4a21f56ec739b56b3fbc27d30bba4492eb2b8d00fa81bc6000b4c  kmain.elf
+  993e19629b36f3fdc784438455e1ee6d64525665c1f1043cd78c643eb953ebd8  kct_mkshakti_gate3
+  011ca3a11d5cce51477dbdf265d3c175c05246d10e33409d76eeade1713e033a  shakti_gate3.elf
+
+LIVE QEMU COM1 PROOFS (verified via grub-mkrescue + qemu-system-x86_64):
+- CLEAN (shakti_gate3.elf):
+  ELF_GATE: LIGHT_DARK=OK bytes=0x0000000000000D3C
+  DARK_LOCK: CR0.WP=1 NX=1 night_start=0x00420000
+  SHAKTI_HOME: status=READY halt=expected_m1
+- LIGHT_TAMPER (shakti_gate3_light_tamper.elf, 1-bit flip mask 0x08 at offset 0x0D2C):
+  ELF_GATE: TAMPER_DETECTED offset=0x0000000000000D2C mask=0x0000000000000008
+  PANIC: reason=ELF_GATE_LIGHT_DARK_MISMATCH
+- DARK_FAULT (shakti_gate3_dark_fault.elf, 1-byte write to locked 0x00420000):
+  ELF_GATE: LIGHT_DARK=OK bytes=0x0000000000000D3C
+  DARK_LOCK: CR0.WP=1 NX=1 night_start=0x00420000
+  GATE3_FAULT_TEST: writing 1 byte to 0x00420000...
+  EXC: vec=14 (#PF) cr2=0x00420000 halt=immutable_dark

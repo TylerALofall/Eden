@@ -1,0 +1,6 @@
+Booting `Shakti (DARK_FAULT)'
+
+ELF_GATE: LIGHT_DARK=OK bytes=0x0000000000000D3C
+DARK_LOCK: CR0.WP=1 NX=1 night_start=0x00420000
+GATE3_FAULT_TEST: writing 1 byte to 0x00420000...
+EXC: vec=14 (#PF) cr2=0x00420000 halt=immutable_dark

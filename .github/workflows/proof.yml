@@ -22,3 +22,5 @@ jobs:
         run: |
           sh kct/team/tools/kct_turn.sh "$GITHUB_WORKSPACE/kct/team/sample_turn_1/SAMPLE_TURN_1.zip" "$RUNNER_TEMP/sample_turn"
           cmp "$RUNNER_TEMP/sample_turn/TURN_CHAIN.txt" kct/team/sample_turn_1/EXPECTED_TURN_CHAIN_3.txt
+      - name: Shakti Gate 3 rebuilt by our compiler chain, every program and kernel byte for byte (log 998)
+        run: sh kct/l0/gate3_kct_pure/tools/build_kct_gate3.sh "$GITHUB_WORKSPACE"

@@ -1,32 +1,20 @@
-/* kct_elf_gate.c - Shakti OS Day/Night Elf Gate & Immutable Dark Lock (3-Way Covenant).
+/* kct_elf_gate.c - Shakti OS Day/Night Elf Gate (3-Way Covenant).
  *
  * THREAT MODEL:
  *   A stable pair exposes damage whenever a Light byte and its Night twin
  *   cease to be complements. Consistently changed twins still agree. Step 3
  *   checks the pair against the independent TREE_PIN / MANIFEST.sha256
  *   anchor (Ledger A-7). The immutable-image path also relies on the boot
- *   mapper to enforce RO and NX, including aliases. Gate 3 tests that path.
+ *   mapper to enforce RO and NX, including aliases.
  *
  * ALIASING & LANE CONTRACT:
  *   The byte-loop implementation below is the canonical KCT lane source (zero
  *   casts, zero standard headers, zero heap, zero float/SIMD, char unsigned).
- *   Do NOT replace the canonical byte loop with unaligned pointer casts; any
- *   hosted x86-64 u64 fast path must live in a separate arch-specific module
- *   guarded by strict alignment checks.
- *
- * GATE 0 (LAW-BY-GREP):
- *   elf_seal_write() is the writer for guarded mutable Day slots.
- *   elf_seal_pair() reads an existing Day and initializes its writable Night.
- *   Gate 0 lints single-line named stores in kernel and tests. Review aliases
- *   and other write paths separately.
  *
  * CALLER CONTRACT:
  *   len is nonnegative; each supplied range spans at least len bytes.
  *   Keep Day and Night disjoint. An output may share its exact range with
  *   an input; avoid partial overlaps. The diff destination may be zero.
- *   Readers need a stable pair; the two stores are separate. Serialize
- *   mutation and inspection when a pair is shared. Initialize image Night
- *   before locking it; mutable slots need their own writable twins.
  */
 
 /* Verify every byte satisfies (day ^ night) == 255.
@@ -80,8 +68,7 @@ void elf_seal_pair(char *day, char *night, long len)
     }
 }
 
-/* The ONLY legal writer for mutable guarded slot buffers (enforced by Gate 0).
- * Copies src[0..len) into dst_day and writes exact complement into dst_night. */
+/* Writer for mutable guarded slot buffers: writes dst_day and dst_night together. */
 void elf_seal_write(char *dst_day, char *dst_night, char *src, long len)
 {
     long i;
