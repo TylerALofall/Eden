@@ -1,0 +1,16 @@
+PREDICTIONS - LESSON0 PHASE 1: kct_collect v5 (Lesson 0 + silent by design) (written BEFORE building or running)
+
+1. Build: kct_cc_lane -> m0 -> hex2_gen2 exits 0/0/0 twice; cmp=0 (identical binaries).
+2. Kimi T1-T4 regression (with pinned kct/school/collector_tests/CLASS_LIST_1.txt):
+   - T1 -> exit 0, diff -r == expected/T1_library.
+   - T2a+T2b == T2b+T2a == expected/T1_library.
+   - T3 -> exit 0, 1.1.4.xml unchanged.
+   - T4a-T4g -> all 7 exit 1, library unchanged apart from REFUSED.txt, REFUSED.txt exact.
+3. Trunk 5-package Ocean library parity (kct/school/packages/lesson1..5.zip vs trunk kct/school/library):
+   - All 5 packages exit 0; lesson1 prints "10 missing" (10 levels only, not 11).
+   - diff -r vs trunk kct/school/library shows ONLY two expected differences:
+     (a) MISSING.txt: "1.1.1 sound none" line is removed.
+     (b) LIBRARY_INDEX.txt: 1.1.1 reads "sound none" instead of "sound missing".
+   - Every other file (all 3,303 items/*.xml, all sights, all sounds) is byte-for-byte identical.
+4. Class list with LESSON 0:
+   - kct_collect parses a class list starting with LESSON 0 and files a 0.1.1 item (exit 0), with LIBRARY_INDEX showing "sight none | sound yes".

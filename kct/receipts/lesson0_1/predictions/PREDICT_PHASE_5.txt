@@ -1,0 +1,6 @@
+PREDICTION PHASE 5 (written before running Gate 5):
+1. kct_billboard play school <lib> <out> exits 0 and emits 3,888 frames (557 in Lesson 0 + 22 in Lesson 1 + 63 in Lesson 2 + 8 in Lesson 3 + 32 in Lesson 4 + 3206 in Lesson 5) and PLAYLIST.txt.
+2. Two runs of play school produce byte-for-byte identical output across all 3,888 frames and PLAYLIST.txt.
+3. Every non-fade frame matches its single-address picture byte-for-byte.
+4. kct_school_play_check <lib> <out> walks PLAYLIST.txt, checks every char @addr in .word and .card recipes, and exits 0 on the real school.
+5. A planted card in Lesson 1 drawing @2.1.1 (before Lesson 2) is caught and named by kct_school_play_check with exit 1.

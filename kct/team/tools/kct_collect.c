@@ -270,7 +270,7 @@ long collect_load_classes(void) {
             if (collect_starts(p,"LESSON ")) {
                 p=collect_token(p+7,lesson_no);
                 collect_token(p,lesson);
-                if (!collect_numeric(lesson_no)) return collect_fail("bad lesson number");
+                if (!collect_equal(lesson_no, "0") && !collect_numeric(lesson_no)) return collect_fail("bad lesson number");
                 active=1;
                 collect_class_name[0]=0;
             }
@@ -669,7 +669,7 @@ long collect_clean_recipe(long sk,char *fname,char *src,long n,char *dst) {
                     collect_append(dst,65536,t1);
                     cnt++;
                 }
-                if (cnt<2) return r_fail10(fname,lno,"mix requires at least 2 @pointers");
+                if (cnt<1) return r_fail10(fname,lno,"mix requires at least 1 @pointer");
                 collect_append(dst,65536,"\n");
                 got_body=1;
             }
@@ -829,6 +829,12 @@ long collect_report_media(long row,long kind) {
     else {
         tag="sound";
         name=collect_pool+collect_sound_name[row];
+    }
+    if (collect_equal(name,"none")) {
+        collect_append(collect_index_text,COLLECT_LIMIT," | ");
+        collect_append(collect_index_text,COLLECT_LIMIT,tag);
+        collect_append(collect_index_text,COLLECT_LIMIT," none");
+        return !collect_problem;
     }
     if (name[0]=='@') {
         collect_append(collect_index_text,COLLECT_LIMIT," | ");
@@ -1314,8 +1320,10 @@ long collect_pointers(void) {
                 if (!collect_is_prenatal(name+1)) {
                     t=collect_find_addr(name+1);
                     present=0;
-                    if (t>=0) present=collect_available(t,kind);
-                    if (present<0) return -1;
+                    if (t>=0 && (collect_submitted[t] || collect_canonical[t])) {
+                        if (kind==1 && collect_sight_name[t] && !collect_equal(collect_pool+collect_sight_name[t],"none")) present=1;
+                        if (kind==2 && collect_sound_name[t] && !collect_equal(collect_pool+collect_sound_name[t],"none")) present=1;
+                    }
                     if (!present) {
                         collect_subject=collect_pool+collect_names[row];
                         collect_label[0]=0;
