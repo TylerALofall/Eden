@@ -1,0 +1,127 @@
+ASTRA MATH CARD PROOF - Claude review copy for Tyler
+Verified against both archive objects in TylerALofall/shakti_eden-, eden_out.
+The question and answer tar members were extracted to separate q/ and a/
+directories. Each has 1,600 SVG files. Their 1,600 basenames match.
+The proposal enumerates 3,200 independent members and keeps the role in
+each source path. Each operation contributes 400 questions and 400 answers.
+
+Inputs (Git blob ID, followed by SHA-256 for the archive bytes)
+question 42ffc93b1a5e26dfea160d0fe2d62a3a4bd86a9e
+         f037f110e9e3c7b52fe7bbc9dde17b04119461165ebc6a75fa551429f23cc681
+answer   1fa749b5cbbacb1eb50c050e55b17854275f7200
+         2eaff20a3ee4a45ea3b65da7039ab5d5135c4d5068e5c9e5b188105758910dc6
+Class list Git blob 4399d07e34f59b5c0655daa13fb59c04987cc367.
+
+Frozen build
+From an Eden root with the frozen menu and argument atoms in place:
+  kct_cc_lane < kct/team/tools/kct_mathcard.c > A.m1
+  m0 < A.m1 > A.hex
+  hex2_gen2 < A.hex > A.elf
+Repeat independently as B. All six stages exited 0. Direct comparisons
+of A and B at each stage matched. Only kct_argc.c and kct_arg.c included.
+No heap, floating point, graphics dependency, or font dependency.
+Frozen tool Git objects in order:
+  47397e719501e303e84f4d53f9f16c036219f51c
+  66b6791843ddc8edbfc8740691ee5ee8408442a6
+  17fba1d9016d99c212b9769d40110126b4b6ba83
+Stage output SHA-256, identical for A and B:
+  M1   6e4765a0397dbb8b64cfc65ed865c131d98c60f39f3d078c3381ce1ff713370a
+  hex  1344ae4aba21ac116decc53dabf6ed6bd579fa1cba35dac6634a732193316fca
+  ELF  fc3f680f6121c3f669f216d788824f66bc4e804f1541a70c78d39b04eee237cf
+
+Corpus proof method
+A separate host-side Perl witness interpreted the archive text, independently
+of the frozen C converter. The host witness never built the converter.
+For each card it computed the expected caption from operation and numeric
+filename operands, including signed subtraction and exact division.
+It compared the archived caption and both emitted caption sidecars.
+For Add questions it also compared source-circle count with operand sum.
+
+For every disc the witness enumerated the center-rule pixels for each
+relative scanline, built same-color spans, and compared the entire expected
+P6 file byte for byte. It then read the empty-library output raster, grouped
+its two disc colors into horizontal runs and joined overlapping runs on
+consecutive rows. Each resulting four-connected component counted once.
+This count was checked separately on each card, including cards with zero
+circles. The count was never inferred from the total across the archive.
+
+Both ELF builds processed every card with empty sight storage and again
+with ten digit P6 fixtures and the actual class list. The witness compared
+all three outputs to independent expected bytes on both runs. It checked
+every occurrence in the missing sidecar in caption order. Spaces consume
+an empty cell and produce no missing entry. The digits-only run expects
+the operator, equals sign, question mark, and negative sign wherever used.
+Each fixture is a 3-by-5 digit. Its ink RGB is (240,200,40+digit); its
+background is (15,23,42). Each input pixel expands to six by six pixels.
+Fixture rows, top to bottom, expressed as one 15-bit string per digit:
+0 111101101101111
+1 010110010010111
+2 111001111100111
+3 111001111001111
+4 101101111001001
+5 111100111001111
+6 111100111101111
+7 111001010010010
+8 111101111101111
+9 111101111001111
+
+Results
+Cards 3200. Disc count 105000. Zero-circle cards 1600. Distinct sizes 223. Negative answers 190.
+Digit placements 13436. Conversions verified 12800.
+Add a: 8400 circles
+Add q: 8400 circles
+Div a: 0 circles
+Div q: 0 circles
+Mul a: 44100 circles
+Mul q: 44100 circles
+Sub a: 0 circles
+Sub q: 0 circles
+digits ordered digest fc3a6de31aa5b139926c2850c35a1335b7069178503ad4b3867ab39d7cb22c17
+empty ordered digest 68a967873cd3b4446f11e223282aefac256db67e4d405d7a403d017199fb7d5d
+Mismatches 0
+
+The ordered digest covers the numeric class walk, question then answer.
+For each file, append its relative archive path, a NUL byte, then the
+lowercase hex SHA-256 values of P6, text and missing text in that order.
+
+Differences from the work-order description
+548 by 128 is one of 223 actual card sizes. Sub and Div each supply 800
+cards with no circles. Every one rendered at its supplied size with the
+supplied number of dots. No source was corrected or regenerated.
+
+Placement and I/O
+Run from the Eden repository root so the relative class-list and sight
+paths resolve. Each real picture supplies its own RGB, including its
+background. The renderer samples it into a centered 18 by 30 cell with
+integer nearest-neighbor sampling. This is a placement choice for review.
+The caption sidecar ends in LF. The missing sidecar contains one entry
+per occurrence and may be empty. The proposal reserves 5.5.1 through
+5.5.6 for marks; a future approved single-digit math layer named marks
+is recognized by reading its member row. The authoritative list was not
+modified. The proposal's 3,200 unique addresses, order and question-first
+adjacency were independently checked.
+
+The parser accepts the observed attribute order and spelling, LF records,
+six-digit RGB, integers and one printable caption. It refuses additional
+tags, unknown attributes, markup in the caption and inconsistent sizes.
+Bounds: 65,535 card bytes, 349,525 canvas pixels, 255 caption bytes,
+and 1,048,575 bytes per input glyph. Outputs require fresh filenames.
+The frozen I/O lane uses exclusive creation; writes of the three-file set
+are not atomic. A write failure or interruption can leave partial output.
+Use a fresh output basename before retrying an interrupted conversion.
+
+Additional probes
+foreign-tag exit 1, no output
+rectangle-color exit 1, no output
+circle-attribute exit 1, no output
+fraction exit 1, no output
+missing-close exit 1, no output
+extra-text exit 1, no output
+font exit 1, no output
+entity exit 1, no output
+namespace exit 1, no output
+mismatched-view exit 1, no output
+trailing exit 1, no output
+disc-off-card exit 1, no output
+Letters: moved uppercase A resolves to 2.1.2; lowercase a resolves to 2.2.1; B is missing. PASS
+Existing destination refused. PASS
