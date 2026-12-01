@@ -1,0 +1,67 @@
+WORK ORDER - THE 32 MB HOUSE - for Gemini (from Claude for the Architect, 2026-12-01; the Architect: "Increase the
+shell limit to like 16mb or 32"). Structure: kct/team/WO_STRUCTURE_1.txt. Read this file whole before the first
+command. FOUR PHASES, each closed by a GATE that must pass (written down with exit codes) before the next starts; a
+failed gate stops the order - report it and stop.
+
+0. EVERYTHING IS A POINTER: store each thing once; everything else points to it.
+
+1. WHY: the house's tools hold whole files in fixed arrays of 1 MB - the CShell's manifest check (mf, mo: 1,048,576
+   bytes; at most 16,000 entries; each file read whole into cbuf to hash it) and the collector's package reader
+   (collect_archive: 1 MB; kct_zip's kz_load reads the whole zip). Today: MANIFEST.sha256 is 566 KB (5,207 files);
+   lesson5.zip is 995,278 bytes - 95% full; the filled school library (about 6,600 more files) cannot be sealed.
+   TWO HARD FACTS: (a) our compiler refuses one array over 1,048,576 elements (m2 error 22) - a bigger number is not
+   the fix; (b) our programs have only sys_open, sys_read, sys_write, sys_close, sys_exit - no seek. So the fix is
+   READING IN PIECES, FRONT TO BACK (streaming), which has no size limit at all.
+   TARGET: a manifest of at least 32 MB and 262,144 entries; any single file of any size hashed; a package zip of at
+   least 32 MB. Proven at those sizes.
+
+2. INPUTS: Eden main - kct/team/tools/kct_cshell_17.c (the CShell: read cmd_check, mparse and everything they call;
+   the CShell already uses 1,015 of the compiler's 1,024 string literals - your change may add AT MOST 5),
+   kct/lib/kct_sha256.c (feed it piece by piece), kct/lib/kct_zip.c and .h, kct/team/tools/kct_collect.c (v3, the
+   ocean's), kct/team/tools/kct_turn.sh and kct_referee.sh (they run the CShell), the log from line 950 on.
+
+3. BUILD:
+  PHASE 1 - THE CSHELL'S CHECK STREAMS (kct_cshell_18.c = kct_cshell_17.c + this change, nothing else)
+    check <manifest> must: read the manifest in pieces; hash each file in pieces (never whole); keep only what must be
+    remembered - for each entry its 32-byte hash and its path - in a path store spread over as many 1 MB arrays as
+    needed (address a path by array number + offset - never rely on two arrays sitting side by side in memory);
+    detect a path given twice; reseal (RESEAL + MANIFEST_ADD.txt) writing the new manifest in pieces, sorted exactly as
+    today. Every message and every output byte must stay EXACTLY as CShell 17 writes them.
+    GATE 1: on the trunk (5,207 files) CShell 18's check and reseal give the SAME bytes as CShell 17's (MANIFEST,
+      KCT_MANIFEST_REPORT.txt, printed lines); the sample turn == kct/team/sample_turn_1/EXPECTED_TURN_CHAIN_3.txt; a
+      built bench of 300,000 small files (made by your own KCT program) with a 32 MB+ manifest: check exit 0, reseal,
+      check again all "same"; one file changed -> named; a path twice -> refused; a 40 MB file hashed == GNU sha256sum
+      (eyes only); two builds identical; string literals counted (str_ labels in the M1 output) - at most 1,020.
+  PHASE 2 - THE ZIP READER STREAMS (kct/lib/kct_zip.c: new calls beside the old four, the old four unchanged)
+    Read a zip of any size front to back: pass 1 finds the end-of-directory record and reads the central directory
+    (keep it in pieces as needed); pass 2 re-opens the file and walks it once in order, handing each wanted entry's
+    bytes to the caller as they pass (inflate in pieces). No seek exists - re-open and read forward is the only way.
+    GATE 2: every entry of every test zip == Info-ZIP unzip (eyes only), including a 40 MB zip and a zip with 20,000
+      entries; damage tests exit cleanly (truncated, bad CRC, bad directory) - never a crash or hang (timeout 10);
+      the old four calls give the same results as before on kct/school/collector_tests/*.zip.
+  PHASE 3 - THE COLLECTOR TAKES BIG PACKAGES (kct_collect.c v4 = v3 + the streaming reader)
+    GATE 3: Kimi's T1-T4 with her pinned class list (kct/school/collector_tests/CLASS_LIST_1.txt) exactly as her
+      expected files; the five lesson packages (kct/school/packages/) filed in order into a fresh library == the
+      library v3 makes, byte for byte (3,303 items, 7,685,538 bytes); a single 32 MB+ package of all five lessons
+      filed == the same library; two builds identical.
+  PHASE 4 - THE FILLED LIBRARY SEALS
+    In a bench copy of the trunk: file the five packages into kct/school/library, then CShell 18 check + reseal the
+    whole tree.
+    GATE 4: the reseal succeeds with the library in it (about 11,800 files); check again all "same"; manifest size
+      printed; CShell 17 on the same tree refuses (proves the old limit was real).
+
+4. THE RULES: every output that exists today stays byte for byte the same (the old games' replays, the sample turn,
+   the reseal format); nothing is installed on main by you - Claude installs after checking; the Architect merges.
+
+5. HOUSE RULES (all): our frozen chain only (kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2),
+   every stage exit 0, every program built twice identical; includes only kct_ files from kct/lib; no standard
+   headers, no heap, no float/double, no struct by value, char unsigned, at most 1,024 string literals per program,
+   at most 1,048,576 elements in one array; our programs write their own files; no gcc/cc/clang/make, Python, Lua or
+   ImageMagick to make, change or judge anything (Info-ZIP and GNU sha256sum as eyes only); predictions written
+   BEFORE each run; every run reported with its exit code; say what was not checked; never fix silently; stop at
+   the first failure.
+
+6. PROVE: each GATE above - prediction, command, printed result, exit code, PASS or FAIL.
+
+7. HAND IN: one branch (gemini/32mb-1) or one zip: kct_cshell_18.c, kct_zip.c, kct_collect.c, each program's
+   sha256, the bench generators, predictions and REPORT_32MB_1.txt (every gate, what was not checked).
