@@ -44,12 +44,12 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
     THE RECIPE FORMS (each file 7-bit, first line is the kind and its version, then only these lines):
       COLOR 1 / light <r> <g> <b>                       one base color (every pixel this triple)
       COLOR 1 / mix @<address> @<address> [...]         a mixed color: each channel the LARGEST of its parts
-      DOT 1 / radius <r> / color <r> <g> <b>            one dot
+      DOT 1 / radius <r>                                the dot - NO color in it (lesson 1 teaches it black)
       SHAPE 1 / sides <n>                               a regular polygon (rule in phase 5) - NO color in it
       LEVEL 1 / unit / ink @<color> / paper @<color>    the counting unit: one cell
       LEVEL 1 / repeat 10 @<address> along <x|y|z>      ten of the level below, edge to edge
       WORD 1 / char @<address> [char @<address> ...] (one per line; a space is the line "space")   a row of characters
-      CARD 1 / size <w> <h> / background <r> <g> <b> / dot @<address> <cx> <cy> ... / text <x> <y> middle /
+      CARD 1 / size <w> <h> / background <r> <g> <b> / dot @1.1.1 @<color> <cx> <cy> ... / text <x> <y> middle /
                char @<address> ... (one per line; "space")  - your .card form, with @ on every address
     GATE 1: Kimi's T1-T4 exactly as her expected files; the collect-v2 proofs P2-P5 exactly as on pull request #14;
       for EACH recipe kind: one good recipe filed (exit 0, "sight <kind>"), filed again ("same"), one with a bad line
@@ -57,7 +57,7 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
       other), each refusal leaving the library unchanged apart from REFUSED.txt; two builds identical.
 
   PHASE 2 - THE CHARACTERS, ONCE EACH
-    Extend kct_glyphs so the CLASS LIST decides which characters it draws: every member of "1 counting / 1 digits",
+    Extend kct_glyphs so the CLASS LIST decides which characters it draws: every member of "1 counting / 2 digits",
     "2 abc / 1 capitals", "2 abc / 2 small" and "5 math / 1 marks" (that last layer is in the class list only after
     4.c - until then use the approved list from log 959: = + - * / ?). Same font, same one scale for every character,
     100 x 100, light ink on the cards' dark background (as kct_glyphs does now - read why in its source).
@@ -66,11 +66,14 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
       report it: the gate will refuse the second as a copy, and the Architect decides); two runs identical.
 
   PHASE 3 - LESSON 1, COUNTING
-    a. 1.1.1-1.1.10 (0-9): sight = its glyph picture (phase 2); sound = its recording from kct/school/voice (zero ...
+    0. 1.1.1 the dot (log 968: "dots are taught in counting as black dots then every lesson cross trains"): sight = a
+       DOT recipe (radius 8, the cards' own radius) - no color in it; lesson 1 shows it BLACK (@3.2.5) on white
+       (@3.2.4). Every later dot anywhere points at 1.1.1 plus a lesson 3 color - the dot is never stored again.
+    a. 1.2.1-1.2.10 (0-9): sight = its glyph picture (phase 2); sound = its recording from kct/school/voice (zero ...
        nine), each stored once.
-    b. 1.2.1 ten: sight = a WORD recipe "char @1.1.2 / char @1.1.1" (the characters 1 0 - pointers, no picture);
+    b. 1.3.1 ten: sight = a WORD recipe "char @1.2.2 / char @1.2.1" (the characters 1 0 - pointers, no picture);
        sound = the "ten" recording.
-    c. 1.3.x levels (unit rod flat cube "ten thousand" ... billion): LEVEL recipes - unit is one cell; rod = repeat 10
+    c. 1.4.x levels (unit rod flat cube "ten thousand" ... billion): LEVEL recipes - unit is one cell; rod = repeat 10
        @unit along x; flat = repeat 10 @rod along y; cube = repeat 10 @flat along z; then x, y, z again (the voted
        standard, kct/team/count_measure/EDEN_COUNT_AND_MEASURE_1.txt - read it; the axes and names come from there,
        never from you). Sounds: named, missing (none recorded).
@@ -78,7 +81,7 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
        by a fixed whole-number oblique projection you define and write down exactly (e.g. each z step moves a cell 1/2
        right and 1/2 up, in whole pixels) - the same rule for every level. Levels too big to show every cell (above
        cube) draw their outline box only - say so in the rule.
-    GATE 3: the lesson 1 package filed (exit 0) and again ("same"); LIBRARY_INDEX lists 1.1.1 ... 1.3.10 in learning
+    GATE 3: the lesson 1 package filed (exit 0) and again ("same"); LIBRARY_INDEX lists 1.1.1 ... 1.4.10 in learning
       order; the billboard draws every lesson 1 item; unit, rod, flat and cube pictures: cell counts 1, 10, 100, 1000
       visible faces counted by your own checker program; MISSING lists only the levels' sounds.
 
@@ -103,7 +106,7 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
        lesson 3 order (red green blue yellow cyan magenta white black) - so the shape is the only thing that stays the
        same and no color sticks to a shape. Paper is white; for white ink the paper is black. Write the paper rule in
        one place in the source.
-    c. 4.2.x dots: your two DOT recipes - PROPOSED (the Architect has not approved lesson 4 layer 2): bench only.
+    c. NO dots in lesson 4 (the Architect: "lesson 4 is shapes lesson 5 is math") - the dot is lesson 1's (1.1.1).
     GATE 5: all 8 colors filed and "same", each drawn equal to its triple on all 10,000 pixels (yellow 255 255 0,
       cyan 0 255 255, magenta 255 0 255, white 255 255 255, black 0 0 0); the 4 shapes filed and "same"; every shape
       in every one of the 8 colors (32 pictures): mirror symmetric, each row one unbroken run, ink pixel count equal
@@ -113,10 +116,12 @@ ahead, do not work around it. Hand in after any phase if you stop; hand in every
     a. 5.1.1-5.1.6 marks = + - * / ?: sight = glyph (phase 2); sounds named, missing.
     b. The 3,200 cards: one CARD recipe each (every character and dot an @pointer), filed at the addresses of the
        approved list (layer 2 add, 3 subtract, 4 multiply, 5 divide; each answer right after its question; members
-       named by their own words: "1 + 1 = ?" then "1 + 1 = 2"). The dots point at the dot recipes - bench only until
-       the Architect approves them (if that blocks filing, stop and say so).
-    GATE 6: kct_billboard draws ALL 3,200 cards from the library, every one BYTE FOR BYTE equal to kct_mathcard's
-      baked card (the oracle); size: all recipes vs all baked pictures, both totals; one pointer, many cards: swap
+       named by their own words: "1 + 1 = ?" then "1 + 1 = 2"). Every dot line is "dot @1.1.1 @<color> <cx> <cy>":
+       the July cards' rose (244 63 94) becomes lesson 3 red @3.1.1 and their cyan (34 211 238) becomes lesson 3
+       cyan @3.2.2 (the Architect: the July colors are "visual artifacts" - lessons cross-train by pointers).
+    GATE 6: kct_billboard draws ALL 3,200 cards from the library, every one equal to kct_mathcard's baked card (the
+      oracle) BYTE FOR BYTE once the oracle's two dot colors are mapped the same way (rose -> 255 0 0, cyan ->
+      0 255 255) - nothing else may differ; size: all recipes vs all baked pictures, both totals; one pointer, many cards: swap
       the "3" glyph on a bench -> only the 3s change, swap back -> identical.
 
   PHASE 7 - THE CLASS LIST PATCH (for Claude to apply - the class list is the Architect's)

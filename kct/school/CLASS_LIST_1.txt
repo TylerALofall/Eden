@@ -6,7 +6,7 @@ have every item 1 counting 2 abc 3 colors 4 shapes 5 math".
 HOW IT IS READ
 - Lessons in order, layers in order inside a lesson, members in order inside a layer. That order IS the order of
   learning. Nobody types a number or a "from": an item's place is where its class puts it.
-- An item's address: lesson.layer.member, members counted from 1 (red = 3.1.1, "3" = 1.1.4).
+- An item's address: lesson.layer.member, members counted from 1 (red = 3.1.1, the dot = 1.1.1, "3" = 1.2.4).
 - The list is CLOSED: an item whose layer or name is not here is refused and brought to the Architect. Nothing is
   invented to fill a gap.
 - "TO FILL" marks a place only the Architect fills.
@@ -17,9 +17,11 @@ THE TEACHING ORDER (PROPOSED): walking the list from the top, each step adds ONE
   context - so any part calls the other three.
 
 LESSON 1  counting
-  LAYER 1  digits      0 1 2 3 4 5 6 7 8 9                       (voice on file: zero ... nine)
-  LAYER 2  ten         ten                                       (voice on file: ten)
-  LAYER 3  levels      unit rod flat cube "ten thousand" "hundred thousand" million "ten million"
+  LAYER 1  dots        dot                                       (the Architect, log 968: dots are taught in counting
+                                                             as black dots; every later lesson cross-trains with them)
+  LAYER 2  digits      0 1 2 3 4 5 6 7 8 9                       (voice on file: zero ... nine)
+  LAYER 3  ten         ten                                       (voice on file: ten)
+  LAYER 4  levels      unit rod flat cube "ten thousand" "hundred thousand" million "ten million"
                        "hundred million" billion                 (the voted standard, kct/team/count_measure/,
                                                                   log 950: each level ten of the one before)
 LESSON 2  abc

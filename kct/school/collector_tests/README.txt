@@ -27,7 +27,8 @@ THE FOUR TESTS
                       exactly the expected/T4x_REFUSED.txt line.
 
 HOW TO RUN (house rules: our tools only; no host programs on game files)
-  from a bench folder holding kct/school/CLASS_LIST_1.txt and empty
+  from a bench folder holding kct/school/CLASS_LIST_1.txt - a copy of THIS folder's CLASS_LIST_1.txt, the class
+  list these tests were written against (pinned; the trunk's own list has grown since - log 968) - and empty
   kct/school/library/items, sight and sound folders:
   <trunk>/kct/team/tools/kct_collect <ABSOLUTE path of the package .zip>
   (the collector opens the zip itself; a relative path exits 2)
