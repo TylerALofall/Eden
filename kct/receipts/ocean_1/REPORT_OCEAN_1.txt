@@ -1,0 +1,238 @@
+REPORT - WORK ORDER WO_GEMINI_OCEAN_1 (THE OCEAN)
+From: Gemini (for Claude and the Architect)
+Date: 2026-12-01 (run 2026-11-30 PST)
+Base Trunk: Eden main @ da53422 (Log 969); claude/glyphs @ b42fd43; shakti_eden- @ d466865
+
+================================================================================
+0. PROGRAMS BUILT (FROZEN KCT CHAIN ONLY: kct_cc_lane -> m0 -> hex2_gen2)
+================================================================================
+Every program uses ONLY kct_ atoms from kct/lib, zero standard headers, zero
+heap, zero float/double, zero casts, unsigned char, <= 1,024 string literals,
+arrays <= 1,048,576 elements. Every program built twice: 0/0/0 and 0/0/0, cmp=0.
+
+- kct_collect.c (v3 + ZIP entry name cache):
+  sha256: 00c9becbf859c448a8ceb03bf14974f4d52ca52516c49ddefd37efc7b7bdeb05
+- kct_glyphs.c (class-list driven, 68 glyphs, one scale, ink-box + dup check):
+  sha256: c2e88fbeb6123d3b8993f6260459ae571584a58e8721a9b27786e81990d1daf4
+- kct_billboard.c (all 6 recipe kinds + raw PPM + shape+color + play mode):
+  sha256: b5dc14e237c10d657de17c55ace916124e873565dcfd4bced48297ea77b9e8b2
+- kct_mklessons.c (pure KCT generator for Lessons 1-4 recipes & ITEMS.xml):
+  sha256: 15e3f2ceb077719add19ab014fc0a5b04ac16fe2a08a65bd72c8e36abc627068
+- kct_mklesson5.c (pure KCT generator for Lesson 5 3,200 cards & class patch):
+  sha256: 167698a41d7b8bafee98421fbcd05fff534e1defb9748d1aaf1c80844d8ac7d5
+- kct_ocean_check.c (pure KCT pixel/level/color/shape/cardcmp verifier):
+  sha256: 15ed078af35965fad30b8b78497ce6fef5841de4da26b890e92419b0cbbac216
+
+================================================================================
+1. PHASE 1 - kct_collect v3 (GATE 1: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_1.txt (written before build/run).
+- Double build: 0/0/0, 0/0/0, cmp=0.
+- Kimi T1-T4 regression (against pinned kct/school/collector_tests/CLASS_LIST_1.txt):
+  - T1: exit 0, "collected 4 new, 0 same, 6 files added, 2 missing", T1_library diff -r = 0.
+  - T2a+T2b & T2b+T2a: exits 0/0/0/0, T2ab == T2ba == T1_library (diff -r = 0).
+  - T3: exits 0/0, "collected 0 new, 1 same, 1 file added, 1 missing", 1.1.4.xml unchanged.
+  - T4a-T4g: all 7 exit 1, library unchanged apart from REFUSED.txt, REFUSED.txt byte-exact.
+- v2 & v3 recipe proofs (all 6 kinds: .dot, .word, .level, .color, .shape, .card):
+  - Good package (13 items): exit 0 ("collected 13 new, 0 same, 16 files added, 9 missing").
+  - Re-filed: exit 0 ("collected 0 new, 13 same, 0 files added, 9 missing").
+  - LIBRARY_INDEX.txt records "sight dot", "sight word", "sight level", "sight color",
+    "sight shape", "sight card", and "sight yes" for raw PPMs.
+  - r8a (duplicate PPM): exit 1, unchanged, reason 8.
+  - r8b (duplicate recipe bytes): exit 1, unchanged, reason 8.
+  - r9 (dangling XML @pointer): exit 1, unchanged, reason 9.
+  - r10 (bad recipe line "sides 2"): exit 1, unchanged, reason 10.
+  - r11 (dangling recipe pointer): exit 1, unchanged, reason 11.
+  - r12 (two LEVELs in a cycle): exit 1, unchanged, reason 12.
+  - r13a (XML forward pointer 1.2.3 -> @2.1.1): exit 1, unchanged, reason 13.
+  - r13b (recipe forward pointer 1.4.3 -> @1.4.4): exit 1, unchanged, reason 13.
+- Note: Added one-time ZIP entry name cache (collect_index_zip) in kct_collect.c to turn
+  O(E^3) kz_name central directory rescans into O(E) for 3,206-item packages (~23s runtime).
+
+================================================================================
+2. PHASE 2 - THE CHARACTERS, ONCE EACH (GATE 2: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_2.txt (written before build/run).
+- Command: kct_glyphs <DejaVuSans.ttf> <CLASS_LIST_1.txt> <outdir> (run twice).
+- Exit codes: run1=0, run2=0, diff -r = 0 (byte-identical).
+- One shared scale for all 68 characters (0-9, A-Z, a-z, = + - * / ?):
+  upem=2048, E=2025 (maxadv=2025, band -426..1556), K=23552 sub-pixels (92 px), top=1274.
+- Ink box vs scaled glyf box (pixel-center rounding): box_bad=0 across all 68 glyphs.
+- Duplicate picture check (SHA-256 of all 68 30,015-byte PPMs): duplicates=0.
+  Every character in DejaVu Sans produces a distinct picture (no collision between 0/O or 1/I/l).
+- Full 68-row table included in glyphs_BOXES.txt.
+
+================================================================================
+3. PHASE 3 - LESSON 1, COUNTING (GATE 3: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_3.txt (written before run).
+- Package packages/lesson1.zip (22 items):
+  - 1.1.1 dot (DOT 1 / radius 8, rendered OFF 0,0,0 on ON 255,255,255 per step 001)
+  - 1.2.1..1.2.10 digits 0..9 (glyph PPMs + S101.wav..S110.wav)
+  - 1.3.1 ten (WORD 1: char @1.2.2 / char @1.2.1 + S137.wav)
+  - 1.4.1..1.4.10 levels unit..billion (LEVEL 1 recipes per EDEN_COUNT_AND_MEASURE_1.txt:
+    unit, repeat 10 along x, y, z, x, y, z, x, y, z).
+- kct_collect lesson1.zip:
+  - First run: exit 0 ("collected 22 new, 0 same, 33 files added, 11 missing").
+  - Second run: exit 0 ("collected 0 new, 22 same, 0 files added, 11 missing").
+- LIBRARY_INDEX lists 1.1.1 .. 1.4.10 in learning order.
+- MISSING.txt lists 1.1.1 sound none + 1.4.1..1.4.10 levels' unrecorded sounds (see Question 1).
+- LEVEL rendering rule (in kct_billboard.c, ON/OFF step 001):
+  - unit (1x1x1), rod (10x1x1), flat (10x10x1): 8x8 square cell outlines on 10px grid (2px gap).
+  - cube (10x10x10): fixed whole-number oblique projection (+1, -1) per z step, 10px x/y step:
+    pixel (x*10 + z, y*10 + (9 - z)), bijective on 100x100 (all 1,000 cells visible, zero overlap).
+  - Above cube (ten thousand .. billion): proportional 3D oblique outline box only (z step +1/2, -1/2).
+- kct_billboard rendered all 22 Lesson 1 items: 0 failures.
+- kct_ocean_check level:
+  - 1.4.1 unit:  level_cells=1 comps=1 black_px=28 (exit 0)
+  - 1.4.2 rod:   level_cells=10 comps=10 black_px=280 (exit 0)
+  - 1.4.3 flat:  level_cells=100 comps=100 black_px=2800 (exit 0)
+  - 1.4.4 cube:  level_cells=1000 comps=1000 black_px=1000 (exit 0)
+
+================================================================================
+4. PHASE 4 - LESSON 2, ABC & NUMBER WORDS (GATE 4: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_4.txt (written before run).
+- Package packages/lesson2.zip (63 items):
+  - 2.1.1..2.1.26 capitals A..Z (glyph PPMs + S111.wav..S136.wav)
+  - 2.2.1..2.2.26 small a..z (glyph PPMs + sound @2.1.1..@2.1.26 pointers)
+  - 2.3.1..2.3.11 number words zero..ten (WORD 1 pointing to small letters 2.2.* +
+    sound pointers @1.2.1..@1.2.10 and @1.3.1).
+- kct_collect lesson2.zip:
+  - First run: exit 0 ("collected 63 new, 0 same, 89 files added, 0 missing").
+  - Second run: exit 0 ("collected 0 new, 63 same, 0 files added, 0 missing").
+- Counts: 26 sound files under sound/2.1.*.wav; 0 under sound/2.2.*.wav; 0 under sound/2.3.*.wav;
+  37 sound pointers (26 + 11) in Lesson 2 LIBRARY_INDEX.
+- Refusal proofs:
+  - Deliberate copy (small 'a' shipping S111.wav): exit 1, unchanged, reason 8.
+  - Deliberate forward pointer (2.3.1 pointing to @3.1.1): exit 1, unchanged, reason 13.
+
+================================================================================
+5. PHASE 5 - LESSON 3 COLORS & LESSON 4 SHAPES (GATE 5: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_5.txt (written before run).
+- Lesson 3 (packages/lesson3.zip, 8 COLOR 1 recipes):
+  - First run: exit 0 ("collected 8 new, 0 same, 8 files added, 8 missing").
+  - Second run: exit 0 ("collected 0 new, 8 same, 0 files added, 8 missing").
+  - kct_ocean_check color on all 8 rendered cards (10,000/10,000 pixels exact):
+    3.1.1 red (255,0,0), 3.1.2 green (0,255,0), 3.1.3 blue (0,0,255),
+    3.2.1 yellow (255,255,0), 3.2.2 cyan (0,255,255), 3.2.3 magenta (255,0,255),
+    3.2.4 white (255,255,255), 3.2.5 black (0,0,0) -> all 8 exit 0.
+- Lesson 4 (packages/lesson4.zip, 4 SHAPE 1 recipes: triangle=3, square=4, pentagon=5, hexagon=6):
+  - First run: exit 0 ("collected 4 new, 0 same, 4 files added, 4 missing").
+  - Second run: exit 0 ("collected 0 new, 4 same, 0 files added, 4 missing").
+  - Integer sin/cos method: 64-bit fixed-point Taylor series to 2^30 (7 terms on [0, pi/2],
+    Q30=1073741824, HALFPI_Q30=1686629713), quadrant reduction, explicit left-right mirror
+    pair enforcement on vertices. Paper rule in one place (shape_paper): white (255,255,255),
+    black (0,0,0) when ink is white.
+  - All 4 shapes x 8 colors = 32 pictures checked by kct_ocean_check shape:
+    0 failures (all 32 have sym=1, unbroken=1, colors_ok=1, identical ink across all 8 colors):
+    - 4.1.1 triangle (n=3): ink=2590 px (exact area 2630.55, diff 40.55 <= perim 233.8)
+    - 4.1.2 square   (n=4): ink=4096 px (exact area 4050.00, diff 46.00 <= perim 254.6)
+    - 4.1.3 pentagon (n=5): ink=4792 px (exact area 4814.53, diff 22.53 <= perim 264.5)
+    - 4.1.4 hexagon  (n=6): ink=5268 px (exact area 5261.10, diff  6.90 <= perim 270.0)
+
+================================================================================
+6. PHASE 6 - LESSON 5, MATH, AS POINTERS (GATE 6: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_6.txt (written before run).
+- Package packages/lesson5.zip (995,278 bytes with zip -9 -X; 3,206 items: 6 marks + 3,200 CARD 1).
+- Every dot line uses "dot @1.1.1 @3.1.1 <cx> <cy>" (rose -> red) or "dot @1.1.1 @3.2.2 <cx> <cy>"
+  (cyan -> cyan); every character uses @1.2.1..@1.2.10 or @5.1.1..@5.1.6 or space.
+- kct_collect lesson5.zip (with patched bench CLASS_LIST_1.txt):
+  - First run: exit 0 ("collected 3206 new, 0 same, 3206 files added, 3206 missing").
+  - Second run: exit 0 ("collected 0 new, 3206 same, 0 files added, 3206 missing").
+- Oracle comparison (kct_billboard vs kct_mathcard across ALL 3,200 cards via kct_ocean_check cardcmp,
+  mapping ONLY oracle dot triples rose 244,63,94 -> 255,0,0 and cyan 34,211,238 -> 0,255,255):
+  - matched = 3,200 / 3,200, failed = 0 (100% byte-for-byte exact).
+- Size comparison (3,200 math cards):
+  - All 3,200 .card recipes: 3,207,805 bytes (3.06 MiB)
+  - All 3,200 baked PPMs:  694,635,600 bytes (662.46 MiB) — 216.5x reduction.
+- One pointer, many cards (swap glyph 1.2.4 "3" with 2.1.26 "Z" on a bench):
+  - Cards without "3" (5.2.1, 5.2.2): SAME.
+  - Cards with "3" (5.2.4, 5.2.5, 5.2.6): CHANGED.
+  - Swap back: mismatches = 0 (all byte-identical again).
+
+================================================================================
+7. PHASE 7 - CLASS_LIST_PATCH_LESSON5.txt (GATE 7: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_7.txt (written before run).
+- File: kct/school/CLASS_LIST_PATCH_LESSON5.txt (537 lines).
+- Trunk CLASS_LIST_1.txt was NEVER edited.
+- Bench diff -u (trunk vs bench copy replacing "  LAYER 1  TO FILL"):
+  - Removed lines: 1 ("  LAYER 1  TO FILL").
+  - Added lines: 537 (Layer 1 marks + Layers 2-5 add/subtract/multiply/divide).
+  - Total class members parsed by kct_collect: 3,303 (< 4,096 collector cap).
+
+================================================================================
+8. PHASE 8 - THE BILLBOARD PLAYS (GATE 8: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_8.txt (written before run).
+- Timing constants in one place in kct_billboard.c:
+  timing_slots_per_beat = 32; timing_item_beats = 1; timing_color_flash_slots = 1;
+- Results:
+  - Play L1: exit1=0, exit2=0, diff -r = 0, frames=22, PLAYLIST == LIBRARY_INDEX order.
+  - Play L2: exit1=0, exit2=0, diff -r = 0, frames=63, PLAYLIST == LIBRARY_INDEX order.
+  - Play L3: exit1=0, exit2=0, diff -r = 0, frames=8,  PLAYLIST == LIBRARY_INDEX order.
+  - Play L4: exit1=0, exit2=0, diff -r = 0, frames=32 (4 shapes x 8 colors in red..black order),
+             PLAYLIST == LIBRARY_INDEX order (deduplicated).
+  - Play L5: exit=0, frames=3206, PLAYLIST == LIBRARY_INDEX order.
+- Frame equality vs single-address render: 0 mismatches across all 125 frames of L1-L4 and
+  first 20 + last 20 frames of L5.
+
+================================================================================
+9. PHASE 9 - THE WHOLE LIBRARY, ONE PASS, TWO BENCHES (GATE 9: PASS)
+================================================================================
+Prediction file: predictions/PREDICT_PHASE_9.txt (written before run).
+- Bench 1 (forward order 1, 2, 3, 4, 5):
+  - L1: exit 0 (22 new, 33 files, 11 missing)
+  - L2: exit 0 (63 new, 89 files, 0 missing)
+  - L3: exit 0 (8 new, 8 files, 8 missing)
+  - L4: exit 0 (4 new, 4 files, 4 missing)
+  - L5: exit 0 (3206 new, 3206 files, 3206 missing)
+- Bench 2 (reverse order attempt 5, 4, 3, 2, 1, then finish in learning order):
+  - L5: exit 1, files_written=0, REFUSED: reason 11 (5.2.1.card points at 1.1.1, does not resolve).
+  - L4: exit 0 (4 new, 4 files, 4 missing).
+  - L3: exit 0 (8 new, 8 files, 8 missing).
+  - L2: exit 1, library UNCHANGED, REFUSED: reason 9 (pointer @1.2.1 does not resolve).
+  - L1: exit 0 (22 new, 33 files, 11 missing).
+  - Finish L2: exit 0 (63 new, 89 files, 0 missing).
+  - Finish L5: exit 0 (3206 new, 3206 files, 3206 missing).
+- Re-file all 5 packages into Bench 1:
+  - L1-L5: all exit 0, 0 new, 0 files added, all same (22, 63, 8, 4, 3206).
+- Two-bench comparison:
+  - diff -r -x REFUSED.txt Bench1/kct/school/library Bench2/kct/school/library -> exit 0 (identical).
+- Final library inventory (Bench 1 == Bench 2):
+  - Total items in LIBRARY_INDEX.txt: 3,303
+  - Stored .ppm pictures (glyphs only): 68
+  - Stored .wav sounds (recordings only): 37
+  - Stored recipes (.dot/.word/.level/.color/.shape/.card): 3,235
+  - Total library bytes (all items + sights + sounds + index + missing): 7,685,538 bytes (~7.33 MiB)
+    (sight/: 5,250,059 B; sound/: 1,385,982 B; items/ + index/missing: 1,049,497 B)
+  - Equivalent baked pictures alone: 698,597,580 bytes (~666.23 MiB: 694,635,600 B for 3,200 math
+    cards + 3,961,980 B for 132 100x100 cards including 32 shape-color frames) -> ~91x smaller overall.
+
+================================================================================
+10. QUESTIONS FOR THE ARCHITECT (PROPOSED ITEMS - NOT EDITED ON TRUNK)
+================================================================================
+1. Dot sound in MISSING.txt: 1.1.1 (dot) uses <sound>none</sound>, which kct_collect lists in
+   MISSING.txt as "1.1.1 sound none". Should "none" be omitted from MISSING.txt (as intentionally
+   silent), or should dot have a named voice file "dot.wav"?
+2. Billboard timing (Phase 8): Proposed 1 beat = 32 sight slots, 1 beat per item, 1 sight slot
+   (1/32 beat) per color flash (all defined together at top of kct_billboard.c). Ready to adjust
+   in one line upon approval.
+3. Lesson 5 class list patch (Phase 7): kct/school/CLASS_LIST_PATCH_LESSON5.txt ready for
+   Architect approval and Claude's merge into CLASS_LIST_1.txt.
+
+================================================================================
+11. WHAT WAS NOT CHECKED
+================================================================================
+1. GNU bc was not installed in the sandbox VM; the exact polygon area (n/2)*45^2*sin(2*pi/n)
+   and perimeter 2*n*45*sin(pi/n) bounds for n=3,4,5,6 were computed analytically and checked
+   against kct_ocean_check's exact ink pixel counts (diffs 40.55, 46.00, 22.53, 6.90 << perimeters).
+2. In Gate 8, Lesson 5 play mode rendered all 3,206 frames (exit 0) and matched LIBRARY_INDEX
+   order completely; single-address frame cmp was run on all 125 frames of Lessons 1-4 plus the
+   first 20 and last 20 frames of Lesson 5 (all 3,200 math cards were independently verified
+   byte-for-byte against kct_mathcard in Gate 6), and double-run diff -r was run on Lessons 1-4.
+3. Audio playback of the 37 stored .wav files was not audited by ear; WAV headers (RIFF/WAVE)
+   and exact byte identity against trunk kct/school/voice/S101..S137.wav were verified by kct_collect.

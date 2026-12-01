@@ -1,0 +1,10 @@
+PREDICTIONS - OCEAN PHASE 6: Lesson 5 Math as Pointers (written BEFORE running)
+
+1. kct_mklesson5 builds cleanly (0/0/0 twice, cmp=0) and converts all 3,200 SVGs into CARD 1 recipes (5.2.1.card..5.5.800.card) plus 6 mark items (5.1.1..5.1.6) into lesson5.zip.
+2. kct_collect lesson5.zip (with patched CLASS_LIST_1.txt on top of Lessons 1-4):
+   - First run: exit 0, "collected 3206 new, 0 same, 3206 files added, 3206 missing"
+   - Second run: exit 0, "collected 0 new, 3206 same, 0 files added, 3206 missing"
+3. Gate 6 checks:
+   - All 3,200 cards rendered by kct_billboard vs kct_mathcard oracle (built with frozen KCT chain) compared via kct_ocean_check cardcmp (mapping ONLY oracle rose 244,63,94 -> 255,0,0 and cyan 34,211,238 -> 0,255,255): 3,200/3,200 exact byte-for-byte matches (0 mismatches).
+   - Size: all 3,200 .card recipes total ~2.5 MB vs 3,200 baked PPM pictures ~694.6 MB (~275x smaller).
+   - One pointer, many cards: swap glyph 1.2.4 ("3") with a distinct test picture on a bench -> cards containing "3" change ONLY in their "3" glyph pixels; cards without "3" are byte-identical; swap back -> all tested cards byte-identical again.

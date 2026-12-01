@@ -1,0 +1,12 @@
+PREDICTIONS - OCEAN PHASE 2: kct_glyphs driven by CLASS_LIST_1.txt (written BEFORE building or running)
+
+1. Build: kct_cc_lane -> m0 -> hex2_gen2 exits 0/0/0 twice; cmp=0 (identical binaries).
+2. Run: kct_glyphs <abs DejaVuSans.ttf> <abs CLASS_LIST_1.txt> <abs outdir> exits 0 and draws all 68 characters:
+   - 10 digits (1 counting / 2 digits: 0..9 -> 1.2.1..1.2.10)
+   - 26 capitals (2 abc / 1 capitals: A..Z -> 2.1.1..2.1.26)
+   - 26 small letters (2 abc / 2 small: a..z -> 2.2.1..2.2.26)
+   - 6 math marks (5 math / 1 marks: = + - * / ? -> 5.1.1..5.1.6; read from class list if present, else approved log 959 list)
+3. Gate 2 checks:
+   - Every character's drawn ink box [x0, y0, x1, y1] matches its scaled TrueType glyf box within 1 pixel on all 4 edges (verified by kct_glyphs BOXES.txt and checked across all 68 glyphs).
+   - Duplicate check: compare SHA-256 of all 68 30,015-byte PPM pictures; predict 0 duplicates in DejaVu Sans (capital I, lowercase l, digit 1, capital O, digit 0 are all distinct in DejaVu Sans). If any duplicate appears, report it immediately.
+   - Determinism: two independent runs into two directories produce byte-identical outputs (diff -r = 0).

@@ -1,0 +1,18 @@
+PREDICTIONS - OCEAN PHASE 1: kct_collect v3 (written BEFORE building or running)
+
+1. Build: kct_cc_lane -> m0 -> hex2_gen2 exits 0/0/0 twice; cmp=0 (identical binaries).
+2. Regression on Kimi's T1-T4 (with Kimi's pinned class list in a fresh bench):
+   - T1 -> exit 0, matches expected T1_print.txt and T1_library exactly.
+   - T2a+T2b and T2b+T2a -> exit 0, identical libraries == T1_library.
+   - T3 -> exit 0, gap filled cleanly.
+   - T4a-T4g -> each exit 1, library unchanged apart from REFUSED.txt.
+3. Collect-v2 proofs (P2-P5):
+   - Duplicate file bytes under a second address -> exit 1 (reason 8).
+   - Valid @pointer (e.g. sound @2.1.1) -> exit 0; dangling @pointer -> exit 1 (reason 9).
+4. Phase 1 recipe proofs (all 6 recipe kinds: .color, .dot, .shape, .level, .word, .card):
+   - Each good recipe filed -> exit 0, LIBRARY_INDEX shows "sight <kind>", filed again -> "same".
+   - Bad recipe line -> exit 1 (reason 10), library unchanged apart from REFUSED.txt.
+   - Dangling pointer inside recipe -> exit 1 (reason 11), library unchanged.
+   - Cycle (two LEVELs repeating each other) -> exit 1 (reason 12), library unchanged.
+   - Forward pointer (pointing ahead in learning order) -> exit 1 (reason 13), library unchanged.
+   - Duplicate recipe bytes under a second address -> exit 1 (reason 8), library unchanged.

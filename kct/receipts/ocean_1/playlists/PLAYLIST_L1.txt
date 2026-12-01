@@ -1,0 +1,22 @@
+1 | 1.1.1 | dot | dot | missing | 1
+2 | 1.2.1 | 0 | yes | 1.2.1 | 1
+3 | 1.2.2 | 1 | yes | 1.2.2 | 1
+4 | 1.2.3 | 2 | yes | 1.2.3 | 1
+5 | 1.2.4 | 3 | yes | 1.2.4 | 1
+6 | 1.2.5 | 4 | yes | 1.2.5 | 1
+7 | 1.2.6 | 5 | yes | 1.2.6 | 1
+8 | 1.2.7 | 6 | yes | 1.2.7 | 1
+9 | 1.2.8 | 7 | yes | 1.2.8 | 1
+10 | 1.2.9 | 8 | yes | 1.2.9 | 1
+11 | 1.2.10 | 9 | yes | 1.2.10 | 1
+12 | 1.3.1 | ten | word | 1.3.1 | 1
+13 | 1.4.1 | unit | level | missing | 1
+14 | 1.4.2 | rod | level | missing | 1
+15 | 1.4.3 | flat | level | missing | 1
+16 | 1.4.4 | cube | level | missing | 1
+17 | 1.4.5 | ten thousand | level | missing | 1
+18 | 1.4.6 | hundred thousand | level | missing | 1
+19 | 1.4.7 | million | level | missing | 1
+20 | 1.4.8 | ten million | level | missing | 1
+21 | 1.4.9 | hundred million | level | missing | 1
+22 | 1.4.10 | billion | level | missing | 1
