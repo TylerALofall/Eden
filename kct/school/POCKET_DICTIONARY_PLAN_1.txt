@@ -67,3 +67,15 @@ ADDENDUM 1 (Claude, 2026-12-01, the Architect's ruling, log 989) - THE PRONUNCIA
      little differently each time, his voice included, still calls the one word.
    - No speech reader is installed in this container (checked: espeak-ng, espeak, festival - none). Choosing one is a
      later step; Claude cannot listen, so whether a reader says a word right is for ears.
+
+ADDENDUM 2 (Claude, 2026-12-01, the Architect's ruling, log 990) - ONE BIG FILE ZIPPED, ONE SMALL FILE TO WORK IN
+   Replaces point 4's one-file-per-first-key split: splitting breaks a compound across files ("pre-render" under p,
+   "render" under r) and stops meanings being looked up together. ONE FILE.
+   - THE BIG DICTIONARY sits zipped and rarely runs: the source exactly as received, english-wordnet-2025.xml.gz, with
+     its LICENSE.md, in kct/branch_utf8/dictionary/ (its text holds bytes above 127, so the UTF-8 branch, log 229).
+     When a run needs it, our own program unpacks a copy (scratch, never committed) and checks its fingerprint.
+   - THE WORKING DICTIONARY is small: our program pulls in only the words Shakti has learned, as she learns them, in
+     the one shape, with their meanings. That is the file we work off; it grows with her. The first pull is the words
+     her lessons already teach. A test copy may leave the definitions out.
+   - The full one-shape conversion of all 140,442 forms is not built now; if it is ever needed it is ONE file, zipped
+     if it passes GitHub's 100 MB limit.
