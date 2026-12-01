@@ -125,3 +125,28 @@ trailing exit 1, no output
 disc-off-card exit 1, no output
 Letters: moved uppercase A resolves to 2.1.2; lowercase a resolves to 2.2.1; B is missing. PASS
 Existing destination refused. PASS
+
+REPLAY OF THE DELIVERED ZIP - 2026-11-30
+Archive: Lesson_5_Math_Cards.zip
+SHA-256: b3fa06a90c98fa64897c0d308b225c3b8f361bbd30629a7c4a030deb84c73902
+Producer: kct/team/tools/kct_mathcard.c
+SHA-256: 91abff96c5b82137f0f6aadc955d7ebb70c5458752f21f6d1968df3636199299
+Rebuilt ELF: fc3f680f6121c3f669f216d788824f66bc4e804f1541a70c78d39b04eee237cf
+
+Fetch the converter from this branch and build with the frozen stages above.
+Use the recorded class list and empty sight directory. Unpack the two input
+tars in separate q and a directories. Run the ELF from the Eden root once
+per source, with absolute input and unused output paths. Keep the same stem
+and role for each output. Extract the delivered ZIP separately. Compare both
+fresh role directories recursively with the corresponding Lesson_5/q and
+Lesson_5/a directories extracted from the ZIP.
+
+Observed: 3,200 conversions exited 0. Recursive byte comparisons of both
+directories exited 0. All 3,200 pictures and 6,400 text sidecars match.
+Every archived P6 width and height also equals its source card's dimensions.
+There are 223 sizes, including 600 cards at 548 x 150 and 200 at 548 x 128.
+The height difference is already present in the source cards. Examples:
+q/math_Add_3-9.ppm    source 548 x 128    ZIP 548 x 128
+SHA-256 e494d81d352498f8b06d900c51ba1064babb9b6f5ba0444c732e0ba39eb0c28e
+q/math_Add_4-19.ppm   source 548 x 150    ZIP 548 x 150
+SHA-256 05224949c9c1e932f0ee835ad5d52a0e1b1817c07d4e4e0c00d175a5d3a84782
