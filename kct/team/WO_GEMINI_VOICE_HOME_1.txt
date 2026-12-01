@@ -1,0 +1,77 @@
+WORK ORDER - THE VOICE HOME (ONE HOME, CALLED BY WORD) - for Gemini (from Claude for the Architect, 2026-12-01)
+0. EVERYTHING IS A POINTER: store each thing ONCE; everything else points to it. Anything stored twice is refused
+   by the gate (kct_collect). A picture, sound, character or dot that already exists is pointed to, never copied.
+1. WHY: the Architect records voices, and they kept getting lost. Today they live in two places: 50 inside the
+   school library, filed by lesson address (kct/school/library/sound/0.1.2.wav), and 122 in a vault, filed by word
+   (kct/school/vault/voices/one_take2.wav). His words: "it should have all those together that way it calls them
+   easy" - "they need to auto callable like a keybinding" - and he chose "One home, lessons point". So:
+   ONE folder holds every voice once, named by the word it says. A word is the voice's KEY: calling the word gives
+   that voice, the way pressing a key gives its letter. The lessons stop keeping their own copies and POINT at
+   the home.
+2. INPUTS (Eden main, commit after log 980):
+   - kct/school/vault/VAULT_INDEX.txt (sha256 3cd996f55c8938f6...): all 172 recordings, one line each:
+     name | where it is stored now | sha256 | copies received. 50 lines point into kct/school/library/sound/,
+     122 into kct/school/vault/voices/.
+   - kct/team/tools/kct_collect.c v5 (198315c37fb67af8...) - the gate; reasons 1-13 in use.
+   - kct/school/packages/lesson0.zip (b307df3c...), voices_1.zip (06fb85db...), voices_2.zip (efd51449...) - the
+     three packages that carry wav files today; lesson1-5.zip carry none (they point: sound @0.1.2).
+   - kct/school/CLASS_LIST_1.txt - the Architect's; NOT to be edited.
+3. BUILD (two programs, our chain only):
+   A. kct_voice (new, kct/team/tools/kct_voice.c):
+      kct_voice file <zip>      files the voices in a zip into kct/school/voices/ by their KEY (rule 4.1). A voice
+                                whose sha256 is already in the home is refused (reason 8, copy). A new recording
+                                of a key already there becomes <key>_take2, _take3 ... Writes KEYMAP.txt (4.2).
+      kct_voice call <word> [n] checks the voice's sha256 against KEYMAP.txt, then writes its bytes to standard
+                                output (take n if given, else the first). exit 1 if the key is not in the map or
+                                the bytes differ from the map.
+      kct_voice check           every KEYMAP line: the file exists and its sha256 matches; no file in the folder
+                                that the map does not name.
+      exit codes 0 ok / 1 refused / 2 usage.
+   B. kct_collect v6 (from v5): a new <sound> form, voice:<key> (example <sound>voice:one</sound>). The gate
+      looks the key up in kct/school/voices/KEYMAP.txt, checks the file's sha256, and copies NOTHING into the
+      library. A key that is not in the map, or whose bytes differ: reason 14, "voice <key> not in the home". The
+      @address pointers (sound @0.1.2) keep working exactly as now. LIBRARY_INDEX.txt prints "sound voice:one".
+4. THE RULE:
+   4.1 THE KEY of a voice = the word it says, spelled the way the hearing lesson spells it:
+       numbers as words: 0-20 zero ... twenty; 30 ... 90 thirty ... ninety; 21 -> twenty_one;
+       100 one_hundred, 1000 one_thousand, 1000000 one_million, 1000000000 one_billion;
+       letters as capitals: a and A -> A; colors as words: red ... black;
+       marks by the word said (a / cannot be in a file name): = equals, + plus, - minus, * times, / divide.
+       Anything else keeps its file name (hundred, and, hurray, gray, pulse, heartbeat_phi7_90s,
+       greeting_shakti_welcome_to_eden ...). The library voice is take 1; vault takes keep their VAULT_INDEX number.
+   4.2 KEYMAP.txt, one line per voice, sorted by key then take:  <key> <take> <file> <sha256>
+       e.g. "one 1 one.wav <sha256>" and "one 2 one_take2.wav <sha256>". CALLING IS ALIASED like a keyboard's
+       shift: "call 1" and "call one" give the same voice; "call a" and "call A" the same. The aliases are the
+       4.1 table, in the program, not extra files.
+   4.3 THE MOVE: build kct/school/voices/ from the 172 in VAULT_INDEX.txt. Then re-make lesson0.zip, voices_1.zip
+       and voices_2.zip so each item's <sound> says voice:<key> and the zip holds NO wav. Every address, name,
+       class, sight, context and description stays exactly as it is - only <sound> changes. Rebuild the library
+       from all eight packages with v6. kct/school/library/sound/ ends EMPTY; kct/school/vault/ is retired (Claude
+       removes it at install, after the checks).
+5. HOUSE RULES (always all of them):
+   - our frozen chain only: kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2; every stage
+     exit 0; build twice, identical
+   - includes only kct_ files from kct/lib; no standard headers, no heap, no float/double, no struct by value,
+     char unsigned, at most 1,024 string literals, arrays at most 1,048,576 elements
+   - our programs write their own output files; what gets filed goes through kct_collect (the gate purifies - it
+     is the double check, never the excuse: best habits stay at the source)
+   - no gcc/cc/clang/make, Python, Lua or ImageMagick to make, change or judge anything
+   - predictions written BEFORE each run; every run reported with its exit code; say what was not checked;
+     never fix silently; stop at the first refusal and report it
+   - the class list and the lesson addresses are the Architect's: no address changes, nothing new placed in a
+     lesson (training is his: "no one touches training without me")
+6. PROVE (expected answers written first):
+   P1 kct/school/voices/ holds exactly 172 wav files; KEYMAP.txt 172 lines; every sha256 in it is one of
+      VAULT_INDEX.txt's 172, none twice. kct_voice check exit 0.
+   P2 filing the same zip again: 0 filed, every voice refused as a copy (reason 8), exit 1, the folder unchanged.
+   P3 call one and call 1: the same bytes as VAULT_INDEX's "one" line (cmp 0); call one 2 ==
+      the one_take2 line; call A == call a; call plus == 5.1.2's voice; call nosuchword exit 1, no output.
+   P4 one byte changed in a copy of one.wav: call one exit 1, kct_voice check exit 1 naming it.
+   P5 the library rebuilt with v6 from the eight packages: every LIBRARY_INDEX line equal to today's except the
+      sound column of the 50 voice items ("sound yes" -> "sound voice:<key>") and their item fingerprints;
+      lessons 1-5 lines unchanged; MISSING.txt unchanged (15 still to record); library/sound/ empty.
+   P6 a package item with <sound>voice:nosuchword</sound>: refused, reason 14, nothing written.
+   P7 the three re-made packages hold 0 wav files; no voice exists twice anywhere under kct/school.
+   P8 two builds of each program identical (cmp 0); two full runs give identical folders.
+7. HAND IN: kct_voice.c, kct_collect.c v6, each program's sha256, the re-made packages, the predictions, the
+   report with every exit code - as a branch or a zip. Claude checks; the Architect merges.
