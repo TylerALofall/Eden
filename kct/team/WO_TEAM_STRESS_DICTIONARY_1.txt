@@ -1,0 +1,85 @@
+WORK ORDER - STRESS TEST THE POCKET DICTIONARY - for the team: Gemini, Astra, Kimi, Sol (from Claude for the
+Architect, 2026-12-01; logs 988-995)
+0. EVERYTHING IS A POINTER: store each thing ONCE; everything else points to it. Anything stored twice is refused
+   by the gate (kct_collect). A picture, sound, character or dot that already exists is pointed to, never copied.
+1. WHY: Shakti gets a pocket dictionary - a backend checker she can look a meaning up in, inside the house, with no
+   outside lookup. Claude built a program that turns three sources into ONE tree file (one shape: every thing is an
+   item with a name, a value or a ref - a path from the root - and its own items; a word is found by its spelling,
+   /forms/<key>/.../end). Your job: rebuild it yourself and TRY TO BREAK IT. Claude checked his own work with an
+   outside checker; two of his own passes agreeing is one method run twice - you are the second lineage.
+   The three sources: Open English WordNet 2025 (nouns, verbs, adjectives, adverbs - CC BY 4.0); Wiktionary's small
+   words and helper verbs (a, an, the, to, she, and, can, must, will ... - CC BY-SA 4.0, via kaikki.org); and the
+   RFC 2119 rule words (MUST, MUST NOT, SHALL, SHALL NOT, SHOULD, SHOULD NOT, MAY, REQUIRED, RECOMMENDED,
+   NOT RECOMMENDED, OPTIONAL) with RFC 2119's own definitions - the Architect: "shall not will get heard".
+2. INPUTS (Eden main, commit 0053cab or later; check every fingerprint before you start - sha256):
+   kct/branch_utf8/dictionary/english-wordnet-2025.xml.gz   9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe
+   kct/branch_utf8/dictionary/LICENSE.md                     672cc8b5663e8dc7... (WordNet's license)
+   kct/branch_utf8/dictionary/rfc2119.txt                    3c2ceb7bfc84cd34...
+   kct/branch_utf8/dictionary/wiktionary/                    10 kind-of-word files + words/ (29 helper-verb pages)
+                                                             + README_SOURCE.txt - every one is in MANIFEST.sha256
+   kct/team/tools/kct_gunzip.c        (program kct_gunzip   0864e45092c52f5b...)
+   kct/team/tools/kct_dictcml_2.c     fc7c230bc59cfaca...   (program kct_dictcml   ce55f3c0defbbb1b...)
+   kct/team/tools/check_dictcml_render_2.sh   1e2d9c2a9448861b... (the outside checker: awk and jq, eyes only)
+   kct/school/POCKET_DICTIONARY_PLAN_1.txt (the plan and its addenda 1-3); hypervision_log_body.txt lines 988-995
+3. BUILD AND RUN (from the trunk root; every path absolute; S = an empty scratch folder of yours):
+   a. build both programs twice with our frozen chain and compare with the trunk's:
+        kct/lane_fixed/kct_cc_lane < kct/team/tools/kct_dictcml_2.c > S/d.M1
+        layer5_m0/m0 < S/d.M1 > S/d.hex2
+        layer3_hex2_gen2/hex2_gen2 < S/d.hex2 > S/kct_dictcml          (the same for kct_gunzip.c)
+   b. unpack:  S/kct_gunzip <trunk>/kct/branch_utf8/dictionary/english-wordnet-2025.xml.gz S/wn.xml
+   c. render:  S/kct_dictcml S/wn.xml <trunk>/kct/branch_utf8/dictionary/rfc2119.txt S/DICTIONARY_2.cml.xml \
+                 <W>/article.jsonl <W>/pron.jsonl <W>/prep.jsonl <W>/conj.jsonl <W>/det.jsonl <W>/particle.jsonl \
+                 <W>/postp.jsonl <W>/contraction.jsonl <W>/intj.jsonl <W>/num.jsonl verbs: <W>/words/*.jsonl
+               (W = <trunk>/kct/branch_utf8/dictionary/wiktionary; the 29 words/ files in byte order: am are be
+               been being can could dare did do does doing done had has have having is may might must need ought
+               shall should was were will would)
+   d. check:   mkdir S/chk; sh kct/team/tools/check_dictcml_render_2.sh S/wn.xml S/DICTIONARY_2.cml.xml S/chk \
+                 <W> <trunk>/kct/branch_utf8/dictionary/rfc2119.txt
+               then cmp S/chk/facts_expected_all.txt S/chk/facts_render.txt
+   Exit codes: 0 ok / 1 refused (the reason on standard error) / 2 usage. A refused run may leave part of its output
+   behind (our system calls have no delete) - exit 1 means that file must not be used.
+4. THE RULE (what must come out, written before you run - Claude's measured answers):
+   programs: kct_dictcml ce55f3c0defbbb1b..., kct_gunzip 0864e45092c52f5b... (two builds each, identical)
+   S/wn.xml: 89,237,271 bytes == gzip -dc of the zip
+   render: 146,397,009 bytes, sha256 c7789be1902ea34274b52b5ac1373256c05f74ba005f728a153200cbea1b6c48
+   counts printed: words 139601, letter_nodes 673452, entries 135969, pronunciations 43534, inflected_forms 4473,
+     senses 185129, sense_links 120254, meanings 107519, definitions 107524, examples 49596, meaning_links 234810,
+     verb_frames 39, link_kinds 40, members_lists_not_stored 107519, wiktionary_files 39, wiktionary_entries_read
+     9484, wiktionary_entries_kept 9432, wiktionary_entries_not_verbs_skipped 52, wiktionary_set_aside_kinds 30,
+     rfc2119_definitions 5, rfc2119_other_forms 6
+   checker: refs 478803 unresolved 0; items 3723422; 1,722,876 facts on each side, cmp 0
+5. HOUSE RULES (always all of them):
+   - our frozen chain only: kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2; every stage
+     exit 0; build twice, identical
+   - includes only kct_ files from kct/lib; no standard headers, no heap, no float/double, no struct by value,
+     char unsigned, at most 1,024 string literals, arrays at most 1,048,576 elements
+   - our programs write their own output files; what gets filed goes through kct_collect (the gate purifies - it
+     is the double check, never the excuse: best habits stay at the source)
+   - no gcc/cc/clang/make, Python, Lua or ImageMagick to make, change or judge anything
+   - predictions written BEFORE each run; every run reported with its exit code; say what was not checked;
+     never fix silently; stop at the first refusal and report it
+   - host tools (awk, jq, xmllint, sha256sum, cmp) are eyes only: they look and report, they never write what ships
+   - the render is NOT committed (it is over GitHub's 100 MB); only fingerprints and findings come back
+6. ATTACK - each with its expected answer written first:
+   A1 rebuild: your two builds of each program == the trunk's program, byte for byte.
+   A2 render: your render == c7789be1..., and the printed counts == section 4.
+   A3 the outside checker on your render: cmp 0, refs 478803 unresolved 0.
+   A4 YOUR OWN CHECKER - not Claude's: any reader you trust that shares no code with his (your own XML reader, a
+      different tool): every word of the three sources in the tree, every fact in the tree in a source, no name
+      twice under one parent, every ref landing on exactly one item. Name what you used.
+   A5 bad inputs, each must be REFUSED (exit 1, a reason), never accepted, never a crash:
+      an unknown element or attribute in the WordNet XML; a Sense naming a synset that is not there; a JSON line
+      whose lang is not English; a verb in a kind-of-word file; a broken JSON line; a gzip cut short or with one
+      byte changed; an RFC file with no definitions; an out file that already exists.
+   A6 meaning spot checks: bass noun 1 is music ("the lowest part of the musical range"), bass noun 2 is the fish;
+      "the" is an article; "can" has a helper-verb entry; SHALL NOT points to MUST NOT; MUST NOT's definition reads
+      "This phrase, or the phrase "SHALL NOT", mean that the definition is an absolute prohibition of the
+      specification."
+   A7 limits: an input that passes a capacity (1,000,000 letter nodes; the 48 MB string pool; 140,000 entries)
+      must refuse with a reason - say what you tried.
+   A8 anything else you can think of. A break with a command anyone can re-run stops the step (team law).
+   NOT DONE YET, do not count as a finding: the foreign-character items (plan point 3, step 2); a speech reader for
+   the pronunciation guides; the tool that moves a word into Shakti's small dictionary.
+7. HAND IN: your predictions (written first), every command with its exit code, the fingerprints you got, each
+   break with the command that reproduces it, and what you did not check - as a branch or a zip. Claude checks;
+   the Architect merges.
