@@ -1,0 +1,10 @@
+SECTION-N PORT BATCH 3 (5 files)
+Source: github.com/TylerALofall/Shakti_No_Dream_WithOut_The_Team @ 77d4af3 (originals untouched)
+Builder: Gemini (2026-12-02 UTC)
+
+file       | old_refusal | new_sha256                                                       | what_changed                                                      | proof
+orbits.c   | m2 err 20   | 734dafe27080782e8f2299f402055f2a61618af3e2fd921e61707ef8282aa76d | stdio.h->sys_write, const arrays->organ_name/init_periods, while  | 0/0/0 twice kct_same_g 0; lcm=210, 80 cells->15120, exit 0
+handoff.c  | m2 err 5    | 73f4a7eedca3a47df0b890b6a62594feb65baf84db692193ece70723e7841db7 | stdio/string/FILE*->sys_open/read/write/close (193), while        | 0/0/0 twice kct_same_g 0; KCT list+bundle test exit 0
+unjson.c   | m2 err 5    | 1fa5f74d56c577c87c7455405184f60666ad4d59bebb79c2d360db89743ee5fe | stdio/stdlib/string/ungetc->buffered sys_read/write, while        | 0/0/0 twice kct_same_g 0; KCT jsonl line 2 decode exit 0
+unpaste.c  | m2 err 20   | adf0cf05e3c080ec59bff30cfd2b5c132706ae319a08f49c203616b5e6deef14 | stdio/string/fseek/ftell/struct->1MB buffer + sys_open 193        | 0/0/0 twice kct_same_g 0; KCT paste.txt->demo.c exit 0
+wheelart.c | err 64      | c2a29b65c854c907728dd5dbb0dafd92ab6ae6f8ba072a6c8a7a5b1977b41b47 | math.h/decimal sin/cos->whole-number Bhaskara isin_10k/icos_10k    | 0/0/0 twice kct_same_g 0; 3 mirror checks PASS + svg, exit 0
