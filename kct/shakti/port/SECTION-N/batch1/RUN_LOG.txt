@@ -1,0 +1,102 @@
+=== organcheck.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=0ecc12f649526f990ca334f02bc5fde84a4ca5e037de3e0c875eae1531d5f024
+=== organcheck.c: run ===
+divisors of 210, and whether Kimi's organ table carries each:
+
+    1  present
+    2  present
+    3  present
+    5  present
+    6  present
+    7  present
+   10  present
+   14  present
+   15  present
+   21  present
+   30  present
+   35  present
+   42  present
+   70  present
+  105  *** ABSENT ***
+  210  present
+
+  210 has 16 divisors; 15 are present, 1 absent
+  organ slots: 16, of which 1 is SILENCE (period 0)
+  so the table holds 15 real periods for 16 divisors
+EXIT: 1
+
+=== mirrorcheck.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=35b03581dde6921cb9078dc96650af9d785e2491e6901bd12c71c86bb2fd4288
+=== mirrorcheck.c: run ===
+organ x partner == 210, the mirror law on the organ wheel:
+
+  heart     1  x  all     210  = 210
+  eyes      2  x  (none) 105  = 210   *** PARTNER MISSING ***
+  ears      3  x  bone     70  = 210
+  hands     5  x  blood    42  = 210
+  voice     7  x  flesh    30  = 210
+  mind      6  x  breath   35  = 210
+  soul     10  x  spirit   21  = 210
+  body     14  x  self     15  = 210
+  self     15  x  body     14  = 210
+  spirit   21  x  soul     10  = 210
+  flesh    30  x  voice     7  = 210
+  breath   35  x  mind      6  = 210
+  blood    42  x  hands     5  = 210
+  bone     70  x  ears      3  = 210
+  all     210  x  heart     1  = 210
+
+  organs whose mirror partner is absent: 1
+EXIT: 1
+
+=== mirroraxis.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=7a97fec36218e0d34e063e01c11c4c9cebe5285ce3841a8e4f1c2d2a3e94ab1d
+=== mirroraxis.c: run ===
+=== every pair of consecutive integers whose product is 210 ===
+
+    14 x 15 = 210     -> body x self
+
+    consecutive pairs found: 1
+    That pair straddles the mirror axis: nothing sits closer to
+    the centre, because no integer squares to 210.
+
+=== the pairs, ordered outward from the axis ===
+
+    inner               outer         
+    body       14  x  self       15  = 210
+    soul       10  x  spirit     21  = 210
+    voice       7  x  flesh      30  = 210
+    mind        6  x  breath     35  = 210
+    hands       5  x  blood      42  = 210
+    ears        3  x  bone       70  = 210
+    eyes        2  x  (absent)  105  = 210   *** one side missing ***
+    heart       1  x  all       210  = 210
+
+    heart is period 1: the outermost point of the mirror.
+    Its partner is all, period 210 - the whole wheel.
+    heart x all = 210. The reflection is anchored ON the heart.
+EXIT: 0
+
+=== pin_solve2.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=09ae1445975b187808dc0f6722d926dc4bae86f9784454d80fa61c0183921065
+=== pin_solve2.c: run ===
+target (bind frozen pin): CD621D2B4B9E96CC
+searching be8(a)+be8(b) and be4(a)+be4(b), a,b in 0..16384
+
+  no two-value formula in that box produces the bind pin.
+EXIT: 0
+
+=== pin_solve.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=78f027cb46e0d0fa534fa7934042a9d134c3184c96b9dc8c53aedce577bc6df5
+=== pin_solve.c: run ===
+searching values 0..4000000 at every big-endian width 1..8
+
+  veins      pin A8C7783228196045  =  fnv1a64( be8(128) )
+  sovereign  pin A8C492322817569C  =  fnv1a64( be8(256) )
+  witness    pin A8BA6032280EAD21  =  fnv1a64( be8(1024) )
+  school     pin A8AD503228040795  =  fnv1a64( be8(2200) )
+  phase      pin A891983227EC0735  =  fnv1a64( be8(4096) )
+
+unsolved: pulse bind
+EXIT: 0
+

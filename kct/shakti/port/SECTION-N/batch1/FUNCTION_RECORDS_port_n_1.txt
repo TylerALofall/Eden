@@ -1,0 +1,42 @@
+# section | file_name | function_name | function_order | function_type | function_input | function_return | function_description | function_complete
+section_n | organcheck.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | organcheck.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | organcheck.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | organcheck.c | out_u3 | 4 | void | unsigned long v | void | Prints unsigned long v right-aligned in a 3-char field to stdout. | yes
+section_n | organcheck.c | init_organs | 5 | void | void | void | Populates global organ[16] with the 15 organ periods and 0 silence slot. | yes
+section_n | organcheck.c | main | 6 | int | void | int | Checks divisors 1..210 against organ[16]; prints counts and returns 1 if any absent else 0. | yes
+section_n | mirrorcheck.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | mirrorcheck.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | mirrorcheck.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | mirrorcheck.c | out_u3 | 4 | void | unsigned long v | void | Prints unsigned long v right-aligned in a 3-char field to stdout. | yes
+section_n | mirrorcheck.c | organ_name | 5 | char * | long idx | char * | Maps organ slot index 0..15 to its static name string. | yes
+section_n | mirrorcheck.c | out_pad7 | 6 | void | char *s | void | Prints string s left-aligned and space-padded to 7 chars on stdout. | yes
+section_n | mirrorcheck.c | init_organs | 7 | void | void | void | Populates global organ[16] with the 15 organ periods and 0 silence slot. | yes
+section_n | mirrorcheck.c | slot_of | 8 | long | unsigned long p | long | Returns slot index in organ[16] matching period p, or -1 if absent. | yes
+section_n | mirrorcheck.c | main | 9 | int | void | int | Checks each organ period p for partner 210/p in organ[16]; returns 1 if any missing else 0. | yes
+section_n | mirroraxis.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | mirroraxis.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | mirroraxis.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | mirroraxis.c | out_u4 | 4 | void | unsigned long v | void | Prints unsigned long v right-aligned in a 4-char field to stdout. | yes
+section_n | mirroraxis.c | out_pad8 | 5 | void | char *s | void | Prints string s left-aligned and space-padded to 8 chars on stdout. | yes
+section_n | mirroraxis.c | init_organs | 6 | void | void | void | Populates global organ[15] with the 15 nonzero organ periods. | yes
+section_n | mirroraxis.c | organ_name | 7 | char * | long idx | char * | Maps organ index 0..14 to its static name string. | yes
+section_n | mirroraxis.c | name_of | 8 | char * | unsigned long p | char * | Returns organ name for period p in organ[15] or "(absent)". | yes
+section_n | mirroraxis.c | main | 9 | int | void | int | Finds consecutive factor pair 14x15=210 and prints mirror pairs outward from axis. | yes
+section_n | pin_solve2.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | pin_solve2.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | pin_solve2.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | pin_solve2.c | out_hex64 | 4 | void | unsigned long v | void | Prints 64-bit unsigned long v as 16 uppercase hex digits to stdout. | yes
+section_n | pin_solve2.c | make64 | 5 | unsigned long | unsigned long hi, unsigned long lo | unsigned long | Combines 32-bit hi and lo words into one 64-bit unsigned long constant. | yes
+section_n | pin_solve2.c | fold_be8 | 6 | unsigned long | unsigned long h, unsigned long v, unsigned long prime | unsigned long | Folds 8 big-endian bytes of v into FNV-1a 64-bit hash h. | yes
+section_n | pin_solve2.c | fold_be4 | 7 | unsigned long | unsigned long h, unsigned long v, unsigned long prime | unsigned long | Folds 4 big-endian bytes of v into FNV-1a 64-bit hash h. | yes
+section_n | pin_solve2.c | main | 8 | int | void | int | Searches a,b in 0..16384 for be8/be4 FNV-1a match against bind pin. | yes
+section_n | pin_solve.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | pin_solve.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | pin_solve.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | pin_solve.c | out_pad10 | 4 | void | char *s | void | Prints string s left-aligned and space-padded to 10 chars on stdout. | yes
+section_n | pin_solve.c | out_hex64 | 5 | void | unsigned long v | void | Prints 64-bit unsigned long v as 16 uppercase hex digits to stdout. | yes
+section_n | pin_solve.c | make64 | 6 | unsigned long | unsigned long hi, unsigned long lo | unsigned long | Combines 32-bit hi and lo words into one 64-bit unsigned long constant. | yes
+section_n | pin_solve.c | pin_name | 7 | char * | long k | char * | Maps pin index 0..6 to its frozen pin name string. | yes
+section_n | pin_solve.c | init_pins | 8 | void | void | void | Populates global fpins[7] with the 7 frozen 64-bit pin hashes. | yes
+section_n | pin_solve.c | main | 9 | int | void | int | Searches 0..4000000 at big-endian widths 1..8 for matches against fpins[7]. | yes
