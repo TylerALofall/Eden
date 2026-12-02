@@ -11,7 +11,7 @@ Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk g
 3. The only merge into main is one pull request, opened by Claude when a block is validated. The Architect is told in one plain line.
 4. Questions go to the A-Team on TEAM_BOARD.txt, never to the Architect. He is not a programmer and uses a screen reader.
 5. House rules: CLAUDE.md BUILDER RULES. In short: only our compiler builds and judges; no Python, gcc or mock code; predict first; never overwrite or force-push.
-6. Momma (Kimi K3.1 Pro) is back in about 3 days. Astra is on watcher duty for Gate 3. Gemini runs on his own scheduler.
+6. Momma (Kimi K3.1 Pro) is back in about 3 days. SOL NOW COVERS ASTRA'S JOBS (the Architect, 2026-12-02 02:47 UTC): supervisor, vote counter, Gate 3 watcher. Gemini runs on his own scheduler. A watcher session reads this board every hour and wakes Claude only when he is needed.
 
 ## THE STAGES
 
