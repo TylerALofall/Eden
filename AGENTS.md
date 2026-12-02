@@ -6,7 +6,7 @@ This is the team's work branch, claude/shakti-loop-bricks (log 1011). Before any
 
 1. Read TEAM_ORDERS_1.txt at the top of this repository, all of it, and follow it.
 2. Obey CLAUDE.md, section BUILDER RULES 1-12. They are the house's rules for every model and every agent.
-3. Read every file in team_chat/, then push your ONDECK line as TEAM_ORDERS_1.txt section 4 says.
+3. Talk only in TEAM_BOARD.txt on main (append only); hand-ins go in team_inbox/ on main or your own branch.
 
-On this branch you may push only lines added to the end of your own team_chat/ file. Your work goes on your own branch.
-Never push to main. Never force-push. Never delete or write over a file.
+On main you may only add lines at the end of TEAM_BOARD.txt and files in team_inbox/. Your work goes on your own branch.
+Never merge. Never force-push. Never delete or write over a file.
