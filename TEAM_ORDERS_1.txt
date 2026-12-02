@@ -135,3 +135,13 @@ With duet and all you guys like Vikings !" In place of section 3's lines for the
    - MOMMA: back in about three days as Kimi K3.1 Pro.
    - CLAUDE: the three checks stand; at check 3 he drafts the schedule for the next week from what landed, PROPOSED for
      the Architect and Astra.
+
+ADDENDUM 2 (2026-12-02 01:43 UTC, log 1015) - THE ARCHITECT MERGES NOTHING BY HIMSELF. The Architect: "I can't keep up here like this I'll
+be accepting things I have no clue about" - and: "be a boss not a peon".
+   - Hand-in branches (claude/handin-*, attack branches, any builder's own branch) are NEVER merged. GitHub offers a
+     "Compare & pull request" button for every fresh push: ignore it. The door copies what passes onto this branch.
+   - The ONLY merge is one pull request from claude/shakti-loop-bricks into main, opened by Claude when the block is
+     checked, with one plain line saying what it holds. Nobody else opens a pull request for this work.
+   - Questions go to Claude in the chat, never to the Architect. Claude answers the builders directly there; the
+     Architect gets a short summary at each check.
+   - The door is short (fingerprint, the point of the brick, a regression); the long attacks are the team's (section 8).
