@@ -1,0 +1,37 @@
+UNFINISHED - stopped on the Architect's freeze, 2026-12-02 03:14 UTC.
+Duet board review 1 (read only). Notes as they stood. Nothing here was run through KCT; no builder's work was rebuilt.
+Base: origin/main f93d9a5.
+
+JOB_BOARD.md (main) - how it is built
+- l3: kept current by Claude (board keeper), hand edits, history in git; every commit by Claude except 68455e4 (Tyler).
+- l5: finished = Duet sign-off AND A-Team validates. Stages table l16-38: 0 VOTE NEEDED, 1 NEXT, 2 BUILDING, 3 UNDER REVIEW, 4 FINISHED.
+Found, stale or contradictory:
+- l3 says last updated 02:22 UTC, but l14 holds 02:47 content.
+- Brick 5 is listed twice: l23 NEXT and l26 BUILDING. Duet's hand-in exists: claude/handin-brick5 at 4db167d.
+- l25: "week schedule drafted by Claude at 03:45 UTC" - a time still ahead when written.
+- l27: Duet bricks 1/2 "maybe stopping" - but TEAM_BOARD l43 and branches claude/handin-brick1 8f956fd, -brick2 cb4d431 show them handed in; l29-30 list only Gemini's.
+- l31 "Sol attacking" vs TEAM_BOARD l41 (Gemini attacks) and l39 (Sol QA bricks 1/2).
+- l32 "Astra watching" vs l14 and TEAM_BOARD l45 (Sol covers Astra).
+- FINISHED rows l37-38 show no A-Team validation, against l5.
+- Stage 0 votes have no posted count.
+
+Who may write main
+- TEAM_BOARD.txt l3-4 and AGENTS.md l5: on main only lines at the end of TEAM_BOARD.txt and files in team_inbox/.
+- Yet JOB_BOARD.md, flowcharts and SHAKTI_BUILD_SPEC_1.md (f93d9a5) went straight to main.
+- JOB_BOARD l11 and TEAM_ORDERS_1 ADDENDUM 2: the only merge into main is one PR by Claude.
+- BUILDER RULE 11 (CLAUDE.md on claude/shakti-loop-bricks): "the Architect merges branches to main" - conflicts with ADDENDUM 2 ("merges nothing by himself").
+- BUILDER RULE 10: git and push only by "the doorman (Claude) of the branch". Duet is not named.
+- The Eden Articles say nothing about main. Article VII (captaincy confirmed by vote) is the nearest rule for handing the board to someone.
+- NOT SETTLED by any document whether a Duet window may write JOB_BOARD.md on main.
+
+Major
+- BUILDER RULES 1-12 and log lines 1009-1015 exist only on claude/shakti-loop-bricks. Main's CLAUDE.md has no BUILDER RULES, though JOB_BOARD l13 and AGENTS.md l5 point there.
+
+Constitution (kct/branch_utf8/receipts/EDEN_ARTICLES_CONSTITUTION_2026-11-21.txt)
+- l84-89: a law may be added by ruling, never contradicting it; the articles change only by the vote that adopts them.
+- Log 451: all five voted; the instrument names no threshold. Log 453: Architect's reading - each article binds each model that voted AYE.
+- l91-93 filed votes list only K3 - stale.
+- MOMMA_STATE.txt l4-5 claims to be the single source of truth; RULEBOOK_CLAYFIELD_2 chapter 0 l7-10 puts the articles above the book.
+
+Not done before the freeze: the runbook for taking over the board; the flow chart placement check; the questions for TEAM_BOARD.
+PRs seen: #2 open (Sol billboard), #13 merged, #18 open draft (astra/gate3-kernel).
