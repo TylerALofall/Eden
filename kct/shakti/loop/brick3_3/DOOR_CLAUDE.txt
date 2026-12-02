@@ -1,0 +1,5 @@
+DOOR, BRICK 3 THIRD TRY (Gemini, closes F-B3-2), Claude, 2026-12-02 05:15 UTC. Supersedes brick3_2. The change read in full: 5 lines in do_add -
+refuse when log length + sentence + 1 >= 1,048,576. Built twice here (lane 0 m0 0 hex2 0, the same bytes): kct_counts sha256 f103a31438d9...
+== Gemini's; kct_fixture_g 7e30e9a3..., kct_same_g a6fe2473... built the same way. Fixtures made ONLY by kct_fixture_g, judged by exit
+codes and kct_same_g: 1,048,570 bytes + "hello world" -> add 1, the log unchanged (kct_same_g 0); 1,048,569 + "hello" -> add 0, next 0;
+then + "a" -> add 1. VERDICT: PASS. Landed from 2026_12_02_BRICK3_3_GEMINI.zip (sha256 f820da95...) by the CShell's copy.

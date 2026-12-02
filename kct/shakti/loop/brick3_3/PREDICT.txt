@@ -1,0 +1,33 @@
+PREDICTIONS - BRICK 3_3 (kct_counts.c with F-B3-2 fix) - written BEFORE any build or test run (Gemini, 2026-12-02)
+
+B1 Double-build from trunk root via frozen KCT chain (kct_cc_lane, m0, hex2_gen2):
+   kct_counts.c: 0/0/0 twice, kct_same_g exit 0.
+   kct_fixture_g.c: 0/0/0 twice, kct_same_g exit 0.
+   kct_same_g.c: 0/0/0 twice, kct_same_g exit 0.
+
+P1 F-B3-2 refusal at 1,048,570 + "hello world" (12 bytes -> 1,048,582 > 1,048,575):
+   - kct_fixture_g logbytes nearmax_1048570.log 1048570 -> exit 0.
+   - kct_fixture_g logbytes nearmax_ref.log 1048570 -> exit 0.
+   - kct_counts add nearmax_1048570.log "hello world" -> exit 1 (refused before open/append).
+   - kct_same_g nearmax_1048570.log nearmax_ref.log -> exit 0 (log byte-for-byte unchanged).
+   - kct_counts next nearmax_1048570.log a out_p1.xml -> exit 0 (log still readable!).
+
+P2 Boundary accept at 1,048,560 + "hello" (6 bytes -> 1,048,566 <= 1,048,575):
+   - kct_fixture_g logbytes ok_1048560.log 1048560 -> exit 0.
+   - kct_counts add ok_1048560.log "hello" -> exit 0.
+   - kct_counts next ok_1048560.log a out_p2.xml -> exit 0.
+
+P3 Exact 1,048,575 cap boundary: 1,048,569 + "hello" (6 bytes -> 1,048,575):
+   - kct_counts add exact_1048569.log "hello" -> exit 0.
+   - kct_counts next exact_1048569.log a out_p3.xml -> exit 0.
+   - kct_counts add exact_1048569.log "a" (2 bytes -> 1,048,577 > 1,048,575) -> exit 1.
+
+P4 F-B3-1 preserved (damaged log without trailing newline):
+   - kct_fixture_g fill bad_end.log 97 3 -> exit 0.
+   - kct_fixture_g fill bad_end_ref.log 97 3 -> exit 0.
+   - kct_counts add bad_end.log "cat sat" -> exit 1.
+   - kct_same_g bad_end.log bad_end_ref.log -> exit 0.
+
+P5 Normal add + next determinism (pure KCT):
+   - add "the cat sat", "the dog sat", "the cat ran" to fresh log -> all exit 0.
+   - next log the out1.xml -> exit 0; next log the out2.xml -> exit 0; kct_same_g out1.xml out2.xml -> exit 0.

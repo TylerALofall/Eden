@@ -1,0 +1,47 @@
+=== P1a make 1048570 ===
+EXIT: 0
+=== P1b make ref ===
+EXIT: 0
+=== P1c add hello world (must refuse) ===
+kct_counts: refused: appending would make the log larger than 1,048,575 bytes
+EXIT: 1
+=== P1d kct_same_g unchanged ===
+EXIT: 0
+=== P1e next still works ===
+EXIT: 0
+=== P2a make 1048560 ===
+EXIT: 0
+=== P2b add hello (must pass) ===
+EXIT: 0
+=== P2c next ok560 ===
+EXIT: 0
+=== P3a make 1048569 ===
+EXIT: 0
+=== P3b add hello -> 1048575 ===
+EXIT: 0
+=== P3c next exact ===
+EXIT: 0
+=== P3d add a -> refuse ===
+kct_counts: refused: appending would make the log larger than 1,048,575 bytes
+EXIT: 1
+=== P4a make bad_end ===
+EXIT: 0
+=== P4b make bad_end_ref ===
+EXIT: 0
+=== P4c add refused ===
+kct_counts: refused: the log is not whole sentences of bytes 32-126 each ended by byte 10
+EXIT: 1
+=== P4d kct_same_g unchanged ===
+EXIT: 0
+=== P5a add 1 ===
+EXIT: 0
+=== P5b add 2 ===
+EXIT: 0
+=== P5c add 3 ===
+EXIT: 0
+=== P5d next 1 ===
+EXIT: 0
+=== P5e next 2 ===
+EXIT: 0
+=== P5f kct_same_g det ===
+EXIT: 0
