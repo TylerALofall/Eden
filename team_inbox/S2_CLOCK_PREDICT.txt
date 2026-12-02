@@ -1,0 +1,7 @@
+T1 beat=0 slot=1 position64=1 frame=none
+T2 beat=0 slot=2 position64=2 frame=1
+T63 beat=0 slot=63 position64=63 frame=none
+T64 beat=1 slot=0 position64=64 frame=32
+T65 beat=1 slot=1 position64=65 frame=none
+T128 beat=2 slot=0 position64=128 frame=64
+TMAX refused beat=18446744073709551615 slot=63
