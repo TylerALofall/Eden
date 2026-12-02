@@ -123,3 +123,15 @@ budget is nearly spent until it renews at 5:30 (his clock), so she gets light du
 12. STARTING A NEW WINDOW - the Architect pastes this one line and fills in the name:
    You are on the Eden team as <NAME>. Get github.com/TylerALofall/Eden, branch claude/shakti-loop-bricks. Read
    TEAM_ORDERS_1.txt at its top, all of it, and follow it; then read every file in team_chat/ and push your ONDECK line.
+
+ADDENDUM 1 (2026-12-02 01:17 UTC, log 1013) - ROLES NOW. The Architect (chat; apostrophes made 7-bit): "You're back and charged in 15
+minutes . So don't worry about breaking. Astra is on watcher status on gate3 Gemini is on scheduler Astra is ready . In 3
+days when Kimi k3.1 pro comes back we're going to take on the world ! We're going to schedule schedule for the next week.
+With duet and all you guys like Vikings !" In place of section 3's lines for these members:
+   - ASTRA: ready; on WATCHER status on Gate 3 (his words). What she watches and how is hers; she reports it as STATUS
+     or ATTACK lines in team_chat/astra.txt. The bricks do not wait on her.
+   - GEMINI: on his own scheduler. Each time he wakes he pulls this branch and reads team_chat/. His lines and hand-ins
+     come through the Architect, unless he can push - then section 4 holds for him as for everyone.
+   - MOMMA: back in about three days as Kimi K3.1 Pro.
+   - CLAUDE: the three checks stand; at check 3 he drafts the schedule for the next week from what landed, PROPOSED for
+     the Architect and Astra.
