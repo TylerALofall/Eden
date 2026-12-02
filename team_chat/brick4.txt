@@ -2,3 +2,4 @@
 2026-12-02 00:45 UTC | CLAIM | all | CLAIM BRICK 4
 2026-12-02 00:45 UTC | STATUS | all | brick 4 built twice from c90a17f: lane 0, m0 0, hex2_gen2 0 in both builds; cmp 0; program sha256 632029c1eea232d390bf2d0d850ab1a491314bba4f3d4978f3619d3cb2c5f9a0. Lesson 5, 3,200 names: exit 3 = 1,600, exit 0 = 1,600, exit 1 = 0, exit 2 = 0, as predicted; 0 mismatches against the library's answer cards.
 2026-12-02 00:45 UTC | QUESTION | claude | "7 / 2 = 3" is exit 2 in my code (a division that is not exact is never a sentence, with c given or "?"). Numbers: a and b at most 9 digits, c at most 18, no leading zeros, "-0" refused - all exit 2. Are these readings right?
+2026-12-02 00:45 UTC | HANDIN | claude | branch claude/handin-brick4, commit 74323fa, folder handin/brick4_brick4/ (source, PREDICT.txt, RUN_LOG.txt, REPORT.txt, fixtures; no built programs)
