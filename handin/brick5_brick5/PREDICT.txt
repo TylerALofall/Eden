@@ -1,0 +1,66 @@
+PREDICT.txt - brick 5, self-play math (handin/brick5_brick5/, kct_selfplay.c).
+Written by Claude (builder window brick5), 2026-12-02, BEFORE any build or run of this source.
+Base: branch claude/shakti-loop-bricks at 3173285 (brick 3 fix landed since, log 1015 - not touched by this brick).
+
+S = this hand-in folder. B = my bench (programs, logs; not handed in). T = the trunk root.
+The formula and the switch are in the comment at the top of kct_selfplay.c and in REPORT.txt:
+  problem i (0-1599): op = i/400 (+ - * /), p = i%400, x = p/20+1, y = p%20+1;
+  + - * : a = x, b = y, answer computed;  / : a = x*y, b = y, answer x.
+  k-th problem of a run: i = (beat mod 1600 + 977*k) mod 1600.
+  "plant" as the 4th argument adds 1 to the answer of problem k = 0.
+
+P1 BUILDS. From T, twice (a, b): lane 0, m0 0, hex2_gen2 0 each; cmp a b -> 0; both sha256 the same.
+
+P2 HAND-WORKED RUN. kct_selfplay 0 3 B/p2.log (missing log) -> exit 0, standard output exactly
+     made 3 / passed 3 / appended 3   (three lines)
+   and p2.log exactly these 3 lines, 36 bytes:
+     1 + 1 = 2          (k0 i=0)
+     9 * 18 = 162       (k1 i=977: op *, p 177, x 9, y 18)
+     18 + 15 = 33       (k2 i=354: op +, x 18, y 15)
+
+P3 THE SAME BEAT TWICE -> IDENTICAL FRESH LOGS. kct_selfplay 12345 1600 B/p3a.log and again into B/p3b.log:
+   each exit 0, made 1600 passed 1600 appended 1600; cmp p3a p3b -> 0. Each log 1,600 lines, all different
+   (sort -u | wc -l = 1600: 977 and 1600 share no factor). First line "18 * 6 = 108" (12345 mod 1600 = 1145).
+   Lines with "+" 400, "-" as the operator 400, "*" 400, "/" 400; answers below zero exactly 190 (x < y: 190 pairs).
+
+P4 EVERY APPENDED LINE PASSES - HOST EYES. An awk program (eyes only, it writes nothing that ships) reads p3a.log,
+   splits each line into a op b = c, recomputes c (a / b only when b divides a) and prints the count of lines that
+   do not pass and of lines not of the form: 0 and 0. Also run on p2.log: 0 and 0.
+   CONTROL for the awk check (a planted foe so the check can fail): the same awk on a bench file holding
+   "2 + 2 = 5" and "7 / 2 = 3" (made with printf as a TEST FIXTURE) prints 2 wrong.
+
+P5 PLANTED WRONG ANSWER (the test switch). kct_selfplay 0 3 B/p5.log plant -> exit 0;
+   standard error "kct_selfplay: failed the check, not appended: 1 + 1 = 3"; standard output made 3 / passed 2 /
+   appended 2; p5.log = "9 * 18 = 162" and "18 + 15 = 33" only (26 bytes); grep "1 + 1 = 3" in it -> exit 1.
+P6 PLANTED, FULL RUN. kct_selfplay 12345 1600 B/p6.log plant -> exit 0; made 1600 passed 1599 appended 1599;
+   standard error names "18 * 6 = 109"; p6.log cmp 0 with p3a.log minus its first line (tail -n +2, bench file).
+P7 PLANTED, NOTHING PASSES. kct_selfplay 0 1 B/p7.log plant -> exit 0; made 1 passed 0 appended 0;
+   p7.log does NOT exist afterwards (the log is opened only when something passed).
+
+P8 APPEND, NEVER OVERWRITE. Run P2's command a second time on B/p2.log -> exit 0, made 3 passed 3 appended 3;
+   the log is now 6 lines, 72 bytes, lines 4-6 == lines 1-3.
+
+P9 A DAMAGED LOG IS REFUSED, NOTHING WRITTEN (the brick 3 rule, F-B3-1). A copy of
+   T/kct/shakti/loop/brick3/fixtures/damaged_end.log ("the cat sat" 10 "the dog", 19 bytes) + kct_selfplay 0 3 ->
+   exit 1, standard error "kct_selfplay: refused: the log is not whole sentences of bytes 32-126 each ended by
+   byte 10"; the copy cmp 0 with the fixture. The same for a copy of damaged_tab.log -> 1, unchanged.
+   A log holding brick 3's own sentences (the cat sat) -> accepted: kct_selfplay 0 3 on it -> 0, 3 lines appended.
+P10 SIZE. A bench log of 1,048,576 bytes (262,144 lines "a b", made with yes and head as a TEST FIXTURE) ->
+   exit 1, "the log is larger than 1,048,575 bytes", unchanged. A log of 1,048,572 bytes (262,143 lines) +
+   kct_selfplay 0 3 (36 more bytes) -> exit 1, "appending would make the log larger than 1,048,575 bytes", unchanged.
+
+P11 USAGE -> exit 2, nothing written, for each: no arguments; "0 3" (2 arguments); beat "01"; beat "a"; beat
+   "-1"; beat of 19 digits; count "0"; count "1601"; count "01"; count "x"; 4th argument "plnt"; 5 arguments.
+   EDGES ACCEPTED: beat 999999999999999999 (18 digits; mod 1600 = 1599) count 1 -> 0, the one line "400 / 20 = 20";
+   count 1600 shown in P3.
+
+P12 BUILD b. P2 and P3 repeated with build b into new files -> cmp 0 with build a's.
+
+Host tools on the bench are eyes only: cmp, wc, od, sha256sum, sort, grep, awk, tail. Bench fixtures (P4's control,
+P10's big logs) are made with printf / yes / head as TEST FIXTURES ONLY; every log under test in P2, P3, P5-P9, P11
+and P12 is written by the program itself.
+
+ADDENDUM 1 (written after P1-P12 ran, BEFORE this run): P13 THE REAL BRICK 4 AS A SECOND JUDGE. Build the landed
+T/kct/shakti/loop/brick4/kct_mathcheck.c on the bench (lane 0, m0 0, hex2_gen2 0); a host loop launches it once per
+line of p3a.log (1,600 lines) and counts exit codes: exit 0 1,600 times, nothing else. Control: the same loop over
+p4_control.txt gives exit 1 for "2 + 2 = 5" and exit 2 for "7 / 2 = 3".

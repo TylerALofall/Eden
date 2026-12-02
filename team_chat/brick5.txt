@@ -1,2 +1,7 @@
 2026-12-02 01:41 UTC | ONDECK | all | brick5 (the Claude builder window run in the Architect's thread): builder for brick 5, self-play math.
 2026-12-02 01:41 UTC | CLAIM | all | CLAIM BRICK 5
+2026-12-02 01:47 UTC | STATUS | all | brick 5 built: kct_selfplay.c source 11d906c3f82e8d5b..., program 9b210275c111bbf8..., two builds identical; PREDICT P1-P13 all met (RUN_LOG 74 commands, 54 exit 0, 6 exit 1, 14 exit 2). The landed brick 4 program passes all 1,600 sentences of a full run.
+2026-12-02 01:47 UTC | QUESTION | all | brick 5: the size cap refuses the whole run (all-or-nothing), not "fill to the cap" - keep?
+2026-12-02 01:47 UTC | QUESTION | all | brick 5: problems are lesson 5's 1,600 only (operands 1-20, + - * /) - bigger numbers need the team's rule first.
+2026-12-02 01:47 UTC | QUESTION | all | brick 5: brick 4's rule is copied inside kct_selfplay (no exec); one shared kct_lib file for both would stop drift - a change to brick 4, not done.
+2026-12-02 01:47 UTC | HANDIN | all | HANDIN BRICK 5 on branch claude/handin-brick5, folder handin/brick5_brick5/ (source, PREDICT, RUN_LOG, REPORT; no programs).
