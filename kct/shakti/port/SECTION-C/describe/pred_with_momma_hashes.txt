@@ -1,0 +1,6 @@
+D1 ok SHAKTI_SENSE_V1|source=cam|window=2|visual=SOLID_RGB8 2x1 rgb=10,20,30 hash=610317f8d7aa881d|audio=ABSENT|thought=red?
+D2 ok SHAKTI_SENSE_V1|source=cam|window=2|visual=OCR_DOCUMENT RGB8 2x1 hash=5d3b27f8448c286b|text=A A|audio=ABSENT|thought=NOT_SUPPLIED
+D3 ok SHAKTI_SENSE_V1|source=mic|window=3|visual=ABSENT|audio=PCM_S16LE rate=128 channels=1 positions=6,7 hashes=be7a5e775165785d,614326560c39f905|transcript=NOT_SUPPLIED|thought=hi
+D4 refused
+D5 refused
+D6 ok SHAKTI_SENSE_V1|source=cam|window=2|visual=UNINTERPRETED_RGB8 2x1 hash=5d3b27f8448c286b|audio=ABSENT|thought=NOT_SUPPLIED
