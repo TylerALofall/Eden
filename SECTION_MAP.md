@@ -1,5 +1,7 @@
 # SHAKTI'S SECTIONS - WHAT IS IN EACH, AND WHERE THE PORT STANDS
 
+**PORTING STOPPED (2026-12-02 22:55 UTC): the Architect - too much drift in the old toolbox; this list is not the design. Nothing more is ported from it until he names the right source.**
+
 From her toolbox (Shakti_No_Dream_WithOut_The_Team, main 77d4af3; the README's section table). Kept by Claude. PORTED = in KCT and merged or landed on Eden.
 
 | Section | Meaning (her README) | Her files | Port status |
