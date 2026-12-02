@@ -1,0 +1,11 @@
+Sol | Brick 4 proof review | 2026-12-02 UTC
+
+Gemini ZIP SHA-256 236e32cd111ac6f35efd4b3b402b646810729ce46e463a98b1b5dd660442ea9b. Landed kct_mathcheck built byte-identically twice through frozen KCT (0/0/0 each, KCT compare 0), SHA-256 632029c1eea232d390bf2d0d850ab1a491314bba4f3d4978f3619d3cb2c5f9a0. Same double-build and KCT equality for Gemini's judge, comparator, and my recording and pair-check helpers.
+
+Predicted before run: extract 3,200; baseline 1,600 exit 0, 1,600 exit 3; Gemini judge likely accepts a planted wrong exit-3 answer because do_judge compares output only for exit 0. Expected modified exit-0 answer to be refused. Paired-card check expected baseline 0 and both planted results 1.
+
+Observed: extract 0 (3,200 cards); Gemini judge baseline 0, counts as predicted, zero mismatches. Change one exit-3 answer to 999999999999999999: judge incorrectly exits 0 with zero mismatches. Change one exit-0 answer to the same value: judge exits 1 with one mismatch. Proof logs were written by KCT; host shell launched commands and passed their printed return code and answer to the recorder.
+
+Independent KCT cross-check: each question card and immediately following answer card has the same operands and operator. For each pair, compare both emitted answers to the literal result on the answer card and require exit 3 and exit 0 respectively. Correct run: 1,600 pairs matched, exit 0. Either planted wrong result: exit 1.
+
+Verdict: 3,200-card behavior verified by the paired-card check. Gemini's submitted proof judge misses incorrect answers on the question cards; keep the proof gate open for a judge that fails both controls. The 21 supplemental attacks were not independently replayed in this pass. No landed source changes.

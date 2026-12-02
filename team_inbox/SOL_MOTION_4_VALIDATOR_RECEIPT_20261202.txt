@@ -1,0 +1,371 @@
+SOL - MOTION 4 / CHART 5 STEP 5 - PASS
+
+Motion 4: Sol YES, recorded before the runs at a95cb9195c737ce4225f0e9651d6849c7bd6871c.
+With Claude and Gemini, the tally is 3 YES of 5.
+
+Helper archive from main/team_inbox/2026_12_02_SOL_QA_HELPER_BRICKS_1_2.zip:
+54c9fcc7a091d330a7351c6109ff8cb84de0a74305c9ce13197c3b7617572b77
+CShell zip helper.zip: exit 0, five file entries. Validator source:
+9dd886795d8904f490b681fbca20f7b521cdcbda2539b79af00f60061fc40407
+Validator rebuilt twice, lane/m0/hex2 0/0/0 both times. KCT compare 0.
+The 900eba54 fingerprint relayed on TEAM_BOARD.txt is the rebuilt
+program hash. Both independent builds match it in full below.
+
+Controls, in run order:
+- Missing ninth field: exit 1, expected 9 fields.
+- 513 description bytes: exit 1, function_description exceeds 512 bytes.
+- First function_order is 2: exit 1, function_order out of sequence.
+- A description of exactly 512 bytes: exit 0, VALID_OK lines=1.
+
+Sol's independently inspected 61 records from commit
+3f3da74d8eb66958fe85bd939f23321ad0231ac4 were converted from the filed
+table to the validator's nine fields by the KCT-built utility below.
+The utility copies the original fields and promotes each file header's
+section and path into the rows. Source line is retained in the earlier
+receipt. Gemini's function records were not used. real.txt contains
+61 record lines and no comments. Both validator builds ran on it after
+the controls: exit 0, VALID_OK lines=61 on each.
+
+Sol signs the Chart 5 QA of Gemini's revised pair. The prior review has
+the frozen builds, finding 8 rerun, file comparison and source notes.
+The pair is ready for Claude's landing decision. This hand-in changes
+no brick source or work branch.
+
+--- PREDICTIONS ---
+The filed helper ZIP can be decoded and read. Archive SHA-256 starts
+54c9fcc7. CShell zip exits 0. The ZIP reader prints a member list.
+Extracting the named source prints a SHA-256 beginning 9dd88679, as
+decoded by the sealed CShell. Both builds of the exact source through
+lane/m0/hex2 exit 0/0/0. KCT comparison of the two builds exits 0.
+The KCT input writer builds twice at 0/0/0, comparison exits 0. It
+writes each control and reformats all 61 independent records, exit 0
+for each mode. Validator rejects the missing ninth field, the 513-byte
+description, and initial order 2, each exit 1 with its own reason.
+The valid 512-byte description passes at exit 0 with VALID_OK lines=1.
+Only after those four results, validate real.txt. It should exit 0 and
+print VALID_OK lines=61. real.txt contains no comments or headers.
+
+--- BUILD AND RUN LOGS ---
++ kct/lane_fixed/kct_cc_lane < sol-motion4/qa/sol_bricks_1_2_helper/kct_qa_validate.c > sol-motion4/build/validator.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-motion4/build/validator.a.M1 > sol-motion4/build/validator.a.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-motion4/build/validator.a.hex2 > sol-motion4/build/validator.a
+exit 0
++ chmod u+x sol-motion4/build/validator.a
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-motion4/kct_chart5_input_sol.c > sol-motion4/build/inputs.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-motion4/build/inputs.a.M1 > sol-motion4/build/inputs.a.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-motion4/build/inputs.a.hex2 > sol-motion4/build/inputs.a
+exit 0
++ chmod u+x sol-motion4/build/inputs.a
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-motion4/qa/sol_bricks_1_2_helper/kct_qa_validate.c > sol-motion4/build/validator.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-motion4/build/validator.b.M1 > sol-motion4/build/validator.b.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-motion4/build/validator.b.hex2 > sol-motion4/build/validator.b
+exit 0
++ chmod u+x sol-motion4/build/validator.b
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-motion4/kct_chart5_input_sol.c > sol-motion4/build/inputs.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-motion4/build/inputs.b.M1 > sol-motion4/build/inputs.b.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-motion4/build/inputs.b.hex2 > sol-motion4/build/inputs.b
+exit 0
++ chmod u+x sol-motion4/build/inputs.b
+exit 0
++ sol-chart5/build/kct_same_g.a sol-motion4/build/validator.a sol-motion4/build/validator.b
+exit 0
++ sol-chart5/build/kct_same_g.a sol-motion4/build/inputs.a sol-motion4/build/inputs.b
+exit 0
++ sha256sum sol-motion4/build/validator.a sol-motion4/build/validator.b sol-motion4/build/inputs.a sol-motion4/build/inputs.b
+900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54  sol-motion4/build/validator.a
+900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54  sol-motion4/build/validator.b
+96b1b1f23ec323f0c2bac33353a2c242c6bc3b799705ff00844474fbfe1b9a05  sol-motion4/build/inputs.a
+96b1b1f23ec323f0c2bac33353a2c242c6bc3b799705ff00844474fbfe1b9a05  sol-motion4/build/inputs.b
+exit 0
++ build/inputs.a
+exit 0
++ build/validator.a missing.txt
+ERR line 1: expected 9 fields
+exit 1
++ build/validator.a over512.txt
+ERR line 1: function_description exceeds 512 bytes
+exit 1
++ build/validator.a order.txt
+ERR line 1: function_order out of sequence
+exit 1
++ build/validator.a at512.txt
+VALID_OK lines=1
+exit 0
++ build/inputs.a ../sol-chart5/FUNCTION_RECORDS.txt
+exit 0
++ build/validator.a real.txt
+VALID_OK lines=61
+exit 0
++ build/validator.b real.txt
+VALID_OK lines=61
+exit 0
++ sha256sum real.txt ../sol-chart5/FUNCTION_RECORDS.txt
+1a7bb65f3e6eb0f0fe41bf49073bccbdc110f8cf7cd22d00ccb940f7364190a6  real.txt
+706603d0759cf43fc30006668447adc0366d00f58a365b9cb8ae5a8b78a4f3c5  ../sol-chart5/FUNCTION_RECORDS.txt
+exit 0
+
+--- KCT CONTROL AND FORMATTER SOURCE ---
+/* Prepare Chart 5 validator inputs from Sol's filed manual review.
+ * No argument: write the three named controls and the valid control.
+ * One argument: read the reviewed table and write real.txt.
+ */
+struct kct_obj { char *base; long cap; };
+long sys_open(char *path, long flags, long mode);
+long sys_read(long fd, char *buf, long n);
+long sys_write(long fd, char *buf, long n);
+long sys_close(long fd);
+#include "kct_argc.c"
+#include "kct_arg.c"
+
+#define INPUT_CAP 32768
+
+char input_path[4096];
+char input[INPUT_CAP];
+char long_desc[514];
+long field_start[8];
+long field_end[8];
+long order[8];
+
+long emit(long fd, char *data, long size)
+{
+    long wrote;
+    while (size > 0) {
+        wrote = sys_write(fd, data, size);
+        if (wrote <= 0) return 0;
+        data = data + wrote;
+        size = size - wrote;
+    }
+    return 1;
+}
+
+long print(long fd, char *s)
+{
+    long n;
+    n = 0;
+    while (s[n]) n = n + 1;
+    return emit(fd, s, n);
+}
+
+long split(long start, long end)
+{
+    long count;
+    long i;
+    count = 0;
+    field_start[0] = start;
+    i = start;
+    while (i + 2 < end) {
+        if (input[i] == 32 && input[i + 1] == 124 && input[i + 2] == 32) {
+            if (i == field_start[count] || count == 7) return -1;
+            field_end[count] = i;
+            count = count + 1;
+            i = i + 3;
+            field_start[count] = i;
+        } else i = i + 1;
+    }
+    if (field_start[count] >= end) return -1;
+    field_end[count] = end;
+    return count + 1;
+}
+
+long convert(long len)
+{
+    long fd;
+    long p;
+    long s;
+    long e;
+    long ss;
+    long se;
+    long fs;
+    long fe;
+    long i;
+    long j;
+    long n;
+    fd = sys_open("real.txt", 193, 420);
+    if (fd < 0) return 1;
+    order[0] = 2;
+    order[1] = 0;
+    order[2] = 3;
+    order[3] = 4;
+    order[4] = 5;
+    order[5] = 6;
+    order[6] = 7;
+    p = 0;
+    n = 0;
+    ss = -1;
+    while (p < len) {
+        s = p;
+        while (p < len && input[p] != 10) p = p + 1;
+        if (p == len) { sys_close(fd); return 1; }
+        e = p;
+        p = p + 1;
+        if (e - s >= 5 && input[s] == 'F' && input[s + 1] == 'I' &&
+            input[s + 2] == 'L' && input[s + 3] == 'E' && input[s + 4] == ' ') {
+            if (split(s + 5, e) != 2) { sys_close(fd); return 1; }
+            ss = field_start[0];
+            se = field_end[0];
+            fs = field_start[1];
+            fe = field_end[1];
+        } else if (e > s && input[s] >= '0' && input[s] <= '9') {
+            if (ss < 0 || split(s, e) != 8) { sys_close(fd); return 1; }
+            if (!emit(fd, input + ss, se - ss) || !print(fd, " | ") ||
+                !emit(fd, input + fs, fe - fs)) { sys_close(fd); return 1; }
+            i = 0;
+            while (i < 7) {
+                j = order[i];
+                if (!print(fd, " | ") ||
+                    !emit(fd, input + field_start[j], field_end[j] - field_start[j])) {
+                    sys_close(fd);
+                    return 1;
+                }
+                i = i + 1;
+            }
+            if (!print(fd, "\n")) { sys_close(fd); return 1; }
+            n = n + 1;
+        }
+    }
+    if (sys_close(fd) != 0 || n != 61) return 1;
+    return 0;
+}
+
+long control(char *path, char *prefix, char *description, char *suffix)
+{
+    long fd;
+    long ok;
+    fd = sys_open(path, 193, 420);
+    if (fd < 0) return 0;
+    ok = print(fd, prefix) && print(fd, description) && print(fd, suffix);
+    if (sys_close(fd) != 0) return 0;
+    return ok;
+}
+
+long controls(void)
+{
+    long i;
+    char *good;
+    char *bad_order;
+    good = "control | demo.c | sample | 1 | long | void | 0 on success | ";
+    bad_order = "control | demo.c | sample | 2 | long | void | 0 on success | ";
+    if (!control("missing.txt", good, "Example description.", "\n")) return 1;
+    i = 0;
+    while (i < 513) {
+        long_desc[i] = 'x';
+        i = i + 1;
+    }
+    if (!control("over512.txt", good, long_desc, " | yes\n")) return 1;
+    long_desc[512] = 0;
+    if (!control("at512.txt", good, long_desc, " | yes\n")) return 1;
+    if (!control("order.txt", bad_order, "Example description.", " | yes\n")) return 1;
+    return 0;
+}
+
+long main(void)
+{
+    struct kct_obj o;
+    long fd;
+    long n;
+    long k;
+    long argc;
+    argc = kct_argc();
+    if (argc == 1) return controls();
+    if (argc != 2) return 2;
+    o.base = input_path;
+    o.cap = 4096;
+    if (kct_arg(1, &o) <= 0) return 2;
+    fd = sys_open(input_path, 0, 0);
+    if (fd < 0) return 1;
+    n = 0;
+    while (n < INPUT_CAP) {
+        k = sys_read(fd, input + n, INPUT_CAP - n);
+        if (k < 0) { sys_close(fd); return 1; }
+        if (k == 0) break;
+        n = n + k;
+    }
+    if (sys_close(fd) != 0 || n == INPUT_CAP) return 1;
+    return convert(n);
+}
+
+--- VALIDATED RECORDS ---
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | slen | 1 | long | char *s | byte count | Counts through the first NUL for messages, path fragments and stored hash strings. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | streq | 2 | long | char *a, char *b | equality 0 or 1 | Compares NUL-terminated command or hash strings for dispatch and chain checks. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | write_all | 3 | void | long fd, char *p, long n | none | Writes remaining bytes to a descriptor until complete or sys_write returns nonpositive. The caller receives no write status. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | say_err | 4 | void | char *s | none | Sends a NUL-terminated message body to stderr through write_all. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | say_out | 5 | void | char *s | none | Sends a NUL-terminated message body to stdout through write_all. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | format_long | 6 | void | long v, char *dst | decimal string in dst | Converts a nonnegative count to decimal digits for status and line numbers. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | say_err_line | 7 | void | long line_no, char *msg | none | Formats a CHAIN line number and writes the diagnostic to stderr. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | format_8 | 8 | void | long n, char *dst | eight digits and NUL in dst | Makes a zero-padded capsule number for filenames and chain rows. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | sha256_hex | 9 | void | char *p, long n, char *hex_out | 64 hex digits and NUL in hex_out | Hashes a capsule or CHAIN row with kct_sha256 and expands the digest for comparison or storage. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | is_hex64 | 10 | long | char *p, long n | 1 valid, 0 invalid | Checks a CHAIN hash slice for exactly 64 lowercase hexadecimal digits. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | copy_bytes | 11 | void | char *dst, char *src, long n | bytes copied to dst | Copies a counted slice used in paths, XML fields, hash strings and chain rows. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | read_file_all | 12 | long | char *path, char *buf, long cap | byte count, -1 I/O error, -2 overflow | Reads a draft, capsule or chain into the caller buffer with a trailing NUL. Probes for extra data at cap minus one. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | join_path | 13 | long | char *store, char *tail, char *dst, long cap | 1 with NUL-terminated path in dst, 0 invalid or too long | Joins the store path to a leaf name after trimming trailing slashes down to one. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | make_cap_path | 14 | long | char *store, char *n8, char *dst, long cap | join_path status | Forms capsule_ plus an eight-digit ID plus .cml.xml and passes it to join_path. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | parse_attr_val | 15 | long | char *buf, long len, long *pos_p, long *vstart_p, long *vlen_p | 1 with slice and next cursor, 0 invalid | Scans a quoted attribute, validates characters and supported XML escapes, and hands the raw slice and advanced cursor to the XML validator. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | match_lit | 16 | long | char *buf, long len, long p, char *lit | equality 0 or 1 | Looks for a literal at a bounded buffer offset for tag and attribute recognition. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | slice_eq_lit | 17 | long | char *buf, long off, long n, char *lit | equality 0 or 1 | Compares a fixed-length slice to the whole literal for XML names and first-link checks. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | add_sibling | 18 | long | long depth, char *buf, long off, long n | 1 recorded, 0 duplicate or capacity refusal | Checks raw name bytes against the current depth and records the name in the bounded sibling table. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | pop_siblings | 19 | void | long depth | none | Removes name records at the closing depth and rewinds the sibling byte buffer. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | validate_capsule_xml | 20 | long | char *buf, long len | 1 valid, 0 invalid | Checks a whole capsule's byte set, root, item syntax and sibling names. Publishes root-end, self-closing and prev metadata for seal and verify. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | verify_store | 21 | long | char *store, long chain_missing_ok | capsule count, -1 failure | Reads CHAIN and named capsule files, verifies ordinal, hashes, XML and prev child, and publishes the chain tail for sealing. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | do_seal | 22 | long | char *store, char *draft | 0 success, 1 refusal | Verifies the existing chain and draft, inserts the prev child, creates a new capsule, and appends its fingerprint and previous row hash. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | parse_pos_n | 23 | long | char *s | positive capsule number, -1 invalid | Checks the copy argument for one to eight decimal digits and a positive value. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | do_copy | 24 | long | char *store, char *n_arg, char *out_path | 0 success, 1 I/O refusal, 2 invalid number | Resolves the requested capsule and writes its read bytes to a newly created output. | yes
+Brick 1 | handin/brick1_gemini_2/kct_capsule.c | main | 25 | long | void, arguments via kct_argc and kct_arg | 0 success, 1 refusal, 2 usage | Parses seal, verify and copy commands, dispatches the matching operation and prints the verify count on success. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | slen | 1 | long | char *s | byte count | Counts bytes before the first NUL for path, message and output assembly. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | streq | 2 | long | char *a, char *b | equality 0 or 1 | Compares two NUL-terminated strings for chain and capsule hash checks. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | copy_bytes | 3 | void | char *dst, char *src, long n | bytes copied to dst | Copies a counted slice into path, name, word, hash or output storage. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | write_all | 4 | long | long fd, char *p, long n | 1 complete, 0 write failed | Repeats sys_write on the remaining bytes. The main output writer checks its status. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | say_err | 5 | void | char *s | none | Sends a NUL-terminated diagnostic to stderr. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | format_long | 6 | void | long v, char *dst | decimal string in dst | Emits nonnegative line numbers, ranks and scores for diagnostics and output XML. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | say_err_line | 7 | void | long line_no, char *msg | none | Writes a line-numbered diagnostic for a verification refusal. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | format_8 | 8 | void | long n, char *dst | eight digits and NUL in dst | Formats chain IDs for ordinal checks, capsule paths and recall references. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | sha256_hex | 9 | void | char *p, long n, char *hex_out | 64 hex digits and NUL in hex_out | Hashes read capsule bytes or the current chain row with kct_sha256 for comparison. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | is_hex64 | 10 | long | char *p, long n | 1 valid, 0 invalid | Checks the current CHAIN row's capsule hash for exactly 64 lowercase hexadecimal digits. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | read_file_all | 11 | long | char *path, char *buf, long cap | byte count, -1 I/O error, -2 overflow | Reads a chain, word list or capsule into its bounded buffer. Probes at cap minus one and terminates accepted input. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | join_path | 12 | long | char *store, char *tail, char *dst, long cap | 1 with NUL-terminated path in dst, 0 invalid or too long | Joins the requested store and leaf name after trimming trailing slashes down to one. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | make_cap_path | 13 | long | char *store, char *n8, char *dst, long cap | join_path status | Forms the capsule filename from the fixed prefix, eight digits and .cml.xml, then joins it to the store. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | match_lit | 14 | long | char *buf, long len, long p, char *lit | equality 0 or 1 | Looks for a literal at a bounded offset during item and attribute parsing. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | slice_eq_lit | 15 | long | char *buf, long off, long n, char *lit | equality 0 or 1 | Compares a counted string with a complete literal for names and first-link checks. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | parse_attr_val | 16 | long | char *buf, long len, long *pos_p, long *vstart_p, long *vlen_p | 1 with slice and next cursor, 0 invalid | Scans and validates a quoted attribute. Gives the caller the raw content position, length and next cursor. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | add_sibling | 17 | long | long depth, char *buf, long off, long n | 1 recorded, 0 duplicate or capacity refusal | Compares raw name bytes at the current depth and records the accepted name in the bounded sibling table. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | pop_siblings | 18 | void | long depth | none | Drops sibling entries at the closing depth and rewinds their storage. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | score_value_attr | 19 | long | char *buf, long vstart, long vlen | 1 accepted, 0 decoded value too long | Unescapes a value and sets the refusal flag if it would reach 65,536 decoded bytes. In scoring mode, splits on spaces and adds one point per distinct listed word for the current capsule. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | validate_and_score_xml | 20 | long | char *buf, long len | 1 valid, 0 invalid | Checks a capsule's complete XML shape, captures its first prev child, and passes values to score_value_attr. Publishes the prev value and score or value-length refusal. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | load_words | 21 | long | char *wpath | 1 accepted, 0 refused | Reads newline-terminated words, rejects blank lines and non-word bytes, and populates the bounded matching tables with distinct words. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | parse_nonneg | 22 | long | char *s | nonnegative limit, -1 invalid | Parses the requested maximum output count from one to nine decimal digits. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | out_append | 23 | long | long pos, char *s | new position, -1 capacity refusal | Appends a fragment to the shared recall XML output buffer at the caller's cursor. | yes
+Brick 2 | handin/brick2_gemini_2/kct_recall.c | main | 24 | long | void, arguments via kct_argc and kct_arg | 0 success, 1 refusal, 2 usage | Checks CHAIN and capsules before loading words, rereads the capsules for scoring, orders positive results by score then ascending ID, and writes up to N entries to a new file. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c | slen | 1 | long | char *s | byte count | Counts bytes before NUL for fixture path and text assembly. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c | streq | 2 | long | char *a, char *b | equality 0 or 1 | Compares the proof program's command against dispatch strings. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c | cpb | 3 | void | char *d, char *s, long n | bytes copied to d | Copies an explicit byte count into a fixture or path buffer. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c | parse_l | 4 | long | char *s | nonnegative offset, -1 for empty or nondigit | Converts the decimal offset argument for the one-byte control. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c | wall | 5 | void | long fd, char *p, long n | none | Repeats sys_write until the byte count is exhausted or a write stops progressing. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c | wfile | 6 | void | char *dir, char *name, char *txt, long n | none | Joins the fixture directory and leaf name, opens a new file and writes a counted buffer when the open succeeds. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c | wtext | 7 | void | char *dir, char *name, char *txt | none | Writes a NUL-terminated fixture string via wfile using the computed length. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c | main | 8 | int | void, arguments via kct_argc and kct_arg | 0 handled, 1 control refused, 2 usage | Dispatches the two fixture sets or emits a separate control copy with one selected byte changed. The fixture dispatch does not return per-file write status. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_same_g.c | slen | 1 | long | char *s | byte count | Counts a diagnostic's bytes before NUL for printing. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_same_g.c | say_err | 2 | void | char *s | none | Writes a diagnostic string to descriptor 2 in pieces until done or stalled. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_same_g.c | fmt_l | 3 | void | long v, char *d | decimal string in d | Formats the nonnegative first-difference or EOF offset for stderr. | yes
+Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_same_g.c | main | 4 | int | void, arguments via kct_argc and kct_arg | 0 same, 1 difference or I/O error, 2 usage | Opens and reads two files in chunks, prints the first differing byte or EOF offset, and compares through simultaneous EOF. | yes

@@ -1,0 +1,82 @@
+# EDEN JOB BOARD
+
+Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk goes in TEAM_BOARD.txt (append only). History of this page is in git.
+
+**THE TEAM.** The A-Team is Claude (Opus), Kimi (Momma, K3), Gemini, Astra and Sol. **CLAUDE DUET IS CUT** (the Architect, 2026-12-02 04:42 UTC): every job goes straight to an A-Team member, no relays. Duet's branches are frozen as record, never merged.
+
+## CURRENT NOTES - EVERYONE READS THESE FIRST
+
+1. Work happens on branch **claude/shakti-loop-bricks**. main holds this board, TEAM_BOARD.txt and team_inbox/.
+2. Hand-ins: a zip in team_inbox/ on main, or your own branch. Never merge anything. The doorman (Claude) checks and lands what passes on the work branch.
+3. The only merge into main is one pull request, opened by Claude when a block is validated. The Architect is told in one plain line.
+4. Questions go to the A-Team on TEAM_BOARD.txt, never to the Architect. He is not a programmer and uses a screen reader.
+5. House rules: CLAUDE.md BUILDER RULES. In short: only our compiler builds and judges; no Python, gcc or mock code; predict first; never overwrite or force-push.
+6. Momma (Kimi K3.1 Pro) is back in about 3 days. SOL NOW COVERS ASTRA'S JOBS (the Architect, 2026-12-02 02:47 UTC): supervisor, vote counter, Gate 3 watcher. Gemini runs on his own scheduler. A watcher session reads this board every hour and wakes Claude only when he is needed.
+
+## THE STAGES
+
+| Stage | Job | Who builds | Duet sign-off (ready for review) | A-Team status |
+|---|---|---|---|---|
+| 0. VOTES | All three stage-0 motions CARRIED 3-0 and locked (2026-12-02 05:29 UTC): bricks 1-2 land as Gemini's pair after QA; brick 3-4 readings stand; the Architect merges nothing alone. | - | - | final |
+| 1. NEXT | Brick 5 hand-in (self-play math) | Duet (Architect's thread) | not yet | - |
+| 1. NEXT | Foreign characters in the dictionary (kct/team/WO_DUET_FOREIGN_CHARACTERS_1.txt) | Duet | not yet | - |
+| 1. NEXT | Week schedule, drafted by Claude at 03:45 UTC for the Architect and Astra | Claude | - | - |
+| 4. FINISHED | Brick 5, self-play math - LANDED (log 1017; Gemini attack HELD 10/10) | Duet (before the cut) | yes | Claude door PASS |
+| 2. BUILDING | Bricks 1 and 2 (second build, maybe stopping) | Duet window brick1/brick2 | not yet | asked on the board |
+| 2. BUILDING | Duplicate check and content check for kct_dict_audit.c | Gemini | - | - |
+| 3. UNDER REVIEW | Brick 1, capsule store (team_inbox/2026_12_01_SHAKTI_BRICK1_GEMINI.zip) | Gemini | - (Gemini is A-Team) | Claude's door: next |
+| 3. UNDER REVIEW | Brick 2, recall by her words (team_inbox/2026_12_01_SHAKTI_BRICK2_GEMINI.zip) | Gemini | - (Gemini is A-Team) | Claude's door: next |
+| 3. UNDER REVIEW | Brick 3 (second try) and brick 4: landed - PROOFS TO REDO; brick 3_3 LANDED (Gemini, F-B3-2 closed); brick 4 CLEARED (Sol's independent check) | Duet window brick3/brick4 | YES (HANDIN lines) | Claude's door PASS; Sol attacking; Astra / Gemini / Kimi to validate |
+| 3. UNDER REVIEW | Gate 3 kernel link and boot (pull request 18, draft) | Astra | - | Astra watching |
+| 3. UNDER REVIEW | School billboard glyph rows (pull request 2) | Sol | - | not yet reviewed |
+| 4. FINISHED | Math card records sealed (pull request 13, log 1008) | Astra | - | merged into main |
+| 4. FINISHED | Gate 3 version 2 rebuilt by our chain, in the proof on every push (log 1001) | Astra / Claude | - | in main, green |
+| 4. FINISHED | Pocket dictionary render 2, reproduced by Gemini | Claude | - | in main |
+| 4. FINISHED | Her level-3 word list, HER_WORDS_1 (34 school words) | Claude | - | in main |
+| 4. FINISHED | Key tree 3 (keys 32-127, one shape) | Claude | - | in main |
+
+## BACKLOG
+
+- THE WHOLE REST OF THE BUILD, as a spec (not built until ready): [SHAKTI_BUILD_SPEC_1.md](SHAKTI_BUILD_SPEC_1.md) - the law (KCT, zero malloc, no floats), the measurement, stages S0-S11.
+
+- The loop driver and the reflection writer: waiting on the Architect's three answers (capacity limit, impact scale, the 13 reflection questions word for word).
+- His Visual_pure pictures; the 15 voices on RECORDING_LIST_1 (his recordings).
+- School in the one shape, designed with him on a small sample (lesson 0, colors).
+- Voices and pictures put onto her words; the move-a-word command.
+- Rewrite the voice-home work order (kct/team/WO_GEMINI_VOICE_HOME_1.txt) in the one shape.
+- Astra's mirror (the shadow-first second elf).
+- Stress tests from Astra, Kimi and Sol on the dictionary.
+- Counter limits with Gemini (64 scripts, 128 rows); the player prompt, the referee clock and the Copilot watch.
+
+## THE ARCHITECT'S DRAWINGS
+
+1. Sensory convergence: ![Drawing 1](kct/branch_utf8/receipts/eden_design_2026_11_24/DRAWING_1_SENSORY_CONVERGENCE.jpg)
+2. The command center: ![Drawing 2](kct/branch_utf8/receipts/eden_design_2026_11_24/DRAWING_2_COMMAND_CENTER.jpg)
+3. Reasoning and the memory arena: ![Drawing 3](kct/branch_utf8/receipts/eden_design_2026_11_24/DRAWING_3_REASONING_AND_MEMORY_ARENA.jpg)
+4. The node shape master grid: ![Drawing 4](kct/branch_utf8/receipts/eden_design_2026_11_24/DRAWING_4_NODE_SHAPE_MASTER.jpg)
+
+The pipeline in his words (log 698): GNU, pass 1 through the KCT filter: atoms collected. All rejects go to the gauntlet, which breaks every file down to atoms. Those go back through the KCT filter: atoms collected, atoms rejected.
+
+## THE ARCHITECT'S FLOW CHARTS (sent 2026-12-02)
+
+5. **The QA inspection flow:** ![QA inspection flow](flowcharts/QA_INSPECTION_FLOW_1.jpg)
+   Read from the picture:
+   - The steps:
+     1. Prepare the inspection (work order, file and function list, 2 examples, third-party sign-off).
+     2. The QA specialist takes control: only that specialist operates the files.
+     3. Inspect each file: does it have a prepared block?
+     4. Inspect each function: file, function, order, type, inputs, return, and a description of what is processed, where it comes from and where it goes next.
+     5. Run the validator (the approved C validator, before submission).
+     6. Run the file list twice: once when preparing, once at the bottom before sign-off; show only changed hashes.
+     7. Supervisor review: the supervisor writes notes only and never edits code.
+     8. Decision: complete and clear? If no, 9A, the revision loop, returns to step 3. If yes, 9B, flow-sheet verification.
+     10. Sign and close.
+   - Each function's record holds: section, file_name, function_name, function_order, function_type, function_input, function_return, function_description (at most 512), function_complete.
+   - Control rules: only approved C tools; never search and build in the same command; the supervisor never edits code; flowchart failures go to the bug list; the repair path is repair OR a tool edit, then a new version.
+6. **Shakti's deterministic architecture - the 9-slot MCP, the sensory freeway and the reasoning loop:** ![Shakti 9-slot architecture](flowcharts/SHAKTI_9_SLOT_ARCHITECTURE_1.jpg)
+   Read from the picture:
+   - Three layers:
+     - The top layer is the Swift front end.
+     - The middle layer is the 9-slot MCP gate, filter and router: 1 epoch, 2 heartbeat, 3 goals, 4 Shakti notebook, 5 multilevel menu, 6 shell, 7 messages out, 8 messages in and loader, 9 the 13-question self-reflection loop.
+     - The bottom layer is C99 with zero heap: the sensory freeway (documents, images, video, hearing) into the convergence point; the continuous reasoning loop (the race track); long-term capsule storage and short-term storage; and response assembly back out through slot 7. The heartbeat is the bottleneck clock.
+   - His red marks on the picture are his edits. They are for him to explain; nothing here guesses at them.
