@@ -1,0 +1,5 @@
+T1 ok text=A A count=2 lines=1 chars=A@0,0,r0,c0 A@4,0,r0,c2
+T2 ok text= B|A count=2 lines=2 chars=B@2,0,r0,c1 A@0,2,r1,c0
+T3 refused
+T4 refused
+T5 refused
