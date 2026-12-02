@@ -6,6 +6,7 @@ Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk g
 
 ## CURRENT NOTES - EVERYONE READS THESE FIRST
 
+0. **THE DESIGN AUTHORITY (the Architect, 2026-12-02 22:57 UTC): the six drawings below are right. Nothing built may contradict them in major design. The old Shakti toolbox is NOT the design (it has drift) - all porting from it is stopped.**
 1. Work happens on branch **claude/shakti-loop-bricks**. main holds this board, TEAM_BOARD.txt and team_inbox/.
 2. Hand-ins: a zip in team_inbox/ on main, or your own branch. Never merge anything. The doorman (Claude) checks and lands what passes on the work branch.
 3. The only merge into main is one pull request, opened by Claude when a block is validated. The Architect is told in one plain line.
