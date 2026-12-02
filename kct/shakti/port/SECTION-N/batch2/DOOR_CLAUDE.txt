@@ -1,0 +1,1 @@
+DOOR, SECTION-N PORT BATCH 2 (Gemini; QA PASS by Momma), Claude, 2026-12-02 07:30 UTC. Each of the 5 files built twice here, the same bytes, sha256 == the PORT_TABLE: phicheck 38fcd90d, womb 2e69e80b, pin_hunt edbf1ffb, crossed a133df88, pin_invert f78f5951. No malloc, no float. VERDICT: PASS.

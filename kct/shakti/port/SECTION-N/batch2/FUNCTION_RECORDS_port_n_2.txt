@@ -1,0 +1,39 @@
+# section | file_name | function_name | function_order | function_type | function_input | function_return | function_description | function_complete
+section_n | phicheck.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | phicheck.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | phicheck.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | phicheck.c | out_u_r4 | 4 | void | unsigned long v | void | Prints unsigned long v right-aligned in 4 chars to stdout. | yes
+section_n | phicheck.c | out_u_l2 | 5 | void | unsigned long v | void | Prints unsigned long v left-aligned in 2 chars to stdout. | yes
+section_n | phicheck.c | out_u_l4 | 6 | void | unsigned long v | void | Prints unsigned long v left-aligned in 4 chars to stdout. | yes
+section_n | phicheck.c | is_fib | 7 | long | unsigned long n, unsigned long *which | long | Checks whether n is a Fibonacci number and stores its index in which. | yes
+section_n | phicheck.c | init_tables | 8 | void | void | void | Populates global womb and wheel prime/exponent tables. | yes
+section_n | phicheck.c | main | 9 | int | void | int | Tests womb and wheel exponents against Fibonacci and prints 12 scaled ratios. | yes
+section_n | womb.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | womb.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | womb.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | womb.c | ipow | 4 | unsigned long | unsigned long b, unsigned long e | unsigned long | Computes integer power b^e by repeated multiplication. | yes
+section_n | womb.c | main | 5 | int | void | int | Computes 2^8*3^3*5^2*7*19=22982400, verifies 432 divisors and innermost pair. | yes
+section_n | pin_hunt.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | pin_hunt.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | pin_hunt.c | out_pad58 | 3 | void | char *s | void | Prints string s left-aligned and space-padded to 58 chars on stdout. | yes
+section_n | pin_hunt.c | out_hex64 | 4 | void | unsigned long v | void | Prints 64-bit unsigned long v as 16 uppercase hex digits to stdout. | yes
+section_n | pin_hunt.c | make64 | 5 | unsigned long | unsigned long hi, unsigned long lo | unsigned long | Combines 32-bit hi and lo words into one 64-bit unsigned long constant. | yes
+section_n | pin_hunt.c | fnv | 6 | unsigned long | unsigned long h, char *d, long n | unsigned long | Folds n bytes of d into 64-bit FNV-1a hash h. | yes
+section_n | pin_hunt.c | be8 | 7 | void | char *o, unsigned long v | void | Encodes 64-bit v as 8 big-endian bytes into o[0..7]. | yes
+section_n | pin_hunt.c | be4 | 8 | void | char *o, unsigned long v | void | Encodes low 32 bits of v as 4 big-endian bytes into o[0..3]. | yes
+section_n | pin_hunt.c | show | 9 | void | char *what, unsigned long got | void | Prints candidate label, 64-bit hex hash, and frozen bind pin match flag. | yes
+section_n | pin_hunt.c | main | 10 | int | void | int | Evaluates candidate FNV-1a encodings A-H against frozen bind pin. | yes
+section_n | crossed.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | crossed.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | crossed.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | crossed.c | in_list | 4 | long | unsigned long v, unsigned long *l, long n | long | Returns 1 if v appears in l[0..n-1] else 0. | yes
+section_n | crossed.c | main | 5 | int | void | int | Compares binary and Fibonacci ladders, checks 5040=7! and 60 divisors. | yes
+section_n | pin_invert.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | pin_invert.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | pin_invert.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | pin_invert.c | out_hex8 | 4 | void | unsigned long v | void | Prints low 32 bits of v as 8 uppercase hex digits to stdout. | yes
+section_n | pin_invert.c | make64 | 5 | unsigned long | unsigned long hi, unsigned long lo | unsigned long | Combines 32-bit hi and lo words into one 64-bit unsigned long constant. | yes
+section_n | pin_invert.c | prime_inverse | 6 | unsigned long | void | unsigned long | Computes multiplicative inverse of FNV_PRIME mod 2^64 via Newton steps. | yes
+section_n | pin_invert.c | sort_back | 7 | void | void | void | Iterative bottom-up merge sort on g_state/g_low[0..65535]. | yes
+section_n | pin_invert.c | solve32 | 8 | long | char *label, unsigned long start, unsigned long target, unsigned long pinv | long | Meet-in-the-middle search over all 2^32 values from start to target. | yes
+section_n | pin_invert.c | main | 9 | int | void | int | Verifies prime inverse and exhaustively checks 32-bit be4 and be8 framings. | yes

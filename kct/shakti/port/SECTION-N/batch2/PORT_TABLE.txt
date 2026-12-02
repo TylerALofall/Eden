@@ -1,0 +1,10 @@
+SECTION-N PORT BATCH 2 (5 files)
+Source: github.com/TylerALofall/Shakti_No_Dream_WithOut_The_Team @ 77d4af3 (originals untouched)
+Builder: Gemini (2026-12-02 UTC)
+
+file         | old_refusal | new_sha256                                                       | what_changed                                                       | proof
+phicheck.c   | m2 err 20   | 38fcd90d5511a8ea990fbd2161cfd6b1bb3628a0ba08fa58533b60ae40297fb6 | stdio.h->sys_write, const arrays->init_tables, for/++->while       | 0/0/0 twice kct_same_g 0; womb yes, wheel 4 NO, 12 ratios, exit 0
+womb.c       | m2 err 20   | 2e69e80bd7045bb382735b1c9c2b7e12e56a7ce33748fe4fea8a01f788cfa9db | stdio.h->sys_write, for/++->while, UL suffixes removed             | 0/0/0 twice kct_same_g 0; 22982400==TET_WOMB, 432 divisors, exit 0
+pin_hunt.c   | m2 err 20   | edbf1ffbee3d396c5246968c599760e01769d5b80a2543d5f120d88a3813883c | stdio/stdint/stddef->sys_write, ULL/casts->make64, while           | 0/0/0 twice kct_same_g 0; A-H candidates vs CD621D2B4B9E96CC, exit 0
+crossed.c    | m2 err 5    | a133df88c4c748ecf8ff14be920dd50122a4b7bb07f406293f2c7ad06b0fc1bb | stdio.h->sys_write, const ptr/joined literals->while & out_s       | 0/0/0 twice kct_same_g 0; agree 1 2 8, 7!=5040 (60 divisors), exit 0
+pin_invert.c | m2 err 20   | f78f5951e2e2c99b94c4d54ea0109d874eddb09367f47528ef913f306485100c | stdio/stdlib/stdint/qsort/structs/casts->parallel arrays+mergesort | 0/0/0 twice kct_same_g 0; P*Pinv=1, 2^32 be4/be8 0 found, exit 0
