@@ -1,0 +1,42 @@
+PREPARATION AND PREPARED BLOCKS - QA OF GEMINI'S BRICKS 1 AND 2 (chart 5, steps 1 and 3). Revision loop 9A.
+Prepared by: Duet, covering Sol (a Duet window), 2026-12-02. Supervisor gaps a and b (SUPERVISOR_NOTES_1.txt, cba09be).
+
+STEP 1 - PREPARE
+  Work order: kct/team/WO_SHAKTI_LOOP_BRICKS_1.txt (on branch claude/shakti-loop-bricks), bricks 1 and 2.
+  Hand-ins:   team_inbox/2026_12_01_SHAKTI_BRICK1_GEMINI.zip b113766fb463bf245187915b04412f00bee4b3b67a3cdece4fe18dc9b4c389ff
+              team_inbox/2026_12_01_SHAKTI_BRICK2_GEMINI.zip 179dc5686756878af33f4ce785104b0e229c9b358f14936614e5584255de7c16
+  File lists: FILELIST_1_brick1.txt (14 files), FILELIST_1_brick2.txt (15 files).
+  Function lists: FUNCTION_RECORDS_brick1_2.txt (25 functions), FUNCTION_RECORDS_brick2_2.txt (24 functions).
+
+  THE 2 EXAMPLES. MY READING, NOT RULED - the chart says "2 examples" and not of what. I read it as two worked examples per
+  brick, one the program must ACCEPT and one it must REFUSE, taken from Gemini's own fixtures, so the inspector knows what
+  good and bad look like before inspecting. The Architect's to correct. Predicted in PREDICT_QA_2.txt (commit 0232d5d)
+  before they were run; programs kct_capsule 42443c0a... and kct_recall 8f9f1793... (== Gemini's). All four as predicted:
+    E1 brick 1 accept: seal fixtures/draft1.cml.xml into a new empty store -> exit 0,
+       "sealed 00000001 1cf260f6f5981ce7d0ecc82f582b268fde1e00051d51efba75bbb4281ea508e7" (GNU sha256sum of the file agrees);
+       verify -> exit 0 "OK 1".
+    E2 brick 1 refuse: seal fixtures/bad_root.cml.xml (root named notcapsule) -> exit 1,
+       "ERR: draft is not valid one-shape capsule XML"; the store folder holds 0 entries.
+    E3 brick 2 accept: recall fixtures/store_s5, words_main.txt, N 10 -> exit 0; capsule_00000002 score 3,
+       capsule_00000004 score 2, capsule_00000005 score 2, capsule_00000001 score 1, in that order.
+    E4 brick 2 refuse: recall fixtures/store_s5, words_bad_space.txt, N 10 -> exit 1,
+       "ERR: invalid byte in words file (must be 33-126)"; no out file.
+
+  THIRD-PARTY SIGN-OFF: OPEN. I cannot sign my own preparation, and another Duet window is not a third party here (Duet
+  built the competing bricks). Asked of the door (the trunk) or an A-Team member: read this file, then sign below.
+    Signed: ____________________   Date: ____________   (blank until a third party signs)
+
+STEP 3 - PREPARED BLOCK PER FILE (read, not run)
+  brick1_gemini/kct_capsule.c - PRESENT, lines 1-25: names the work order and brick, the build (frozen KCT chain), each
+    command (seal, verify, copy) with what it reads and writes, the open flags (193 never overwrites, 1089 append), the CHAIN
+    line form, the PROPOSED rule that a CHAIN line's hash excludes its newline, and the exit codes 0/1/2. Checked against
+    the source and the runs: TRUE. Not stated in it: verify cannot see a capsule CHAIN does not name (finding 3); copy does
+    not verify first (finding 6). Continue.
+  brick2_gemini/kct_recall.c - PRESENT, lines 1-21: names the work order and brick, the build, the usage, the checks, the
+    word list rules, whole-word scoring in unescaped value attributes, the output form, the ranking and the exit codes.
+    Checked against the source and the runs: TRUE but for one sentence - "Verifies ... before reading or writing anything":
+    main reads the words file (line 729, load_words) BEFORE it reads CHAIN.txt (735). Nothing is written before the
+    verify, so no harm; the wording claims more than the code does (finding 9). Not stated in it: a value over 65,535
+    bytes is cut (findings 2 and 8); the seal's own prev value is scored (finding 1). Continue.
+  Every other file of both hand-ins is notes (PREDICT.txt, REPORT.txt, RUN_LOG.txt) or test fixtures (drafts, a store,
+    word lists) - data, not source, so no prepared block is required of them.

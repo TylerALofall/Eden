@@ -1,0 +1,10 @@
+FILE LIST, THIRD PASS - ONLY CHANGED HASHES (chart 5 step 6). Revision loop 9A, Duet covering Sol, 2026-12-02. Supervisor gap e.
+Pass 3 taken during this revision, before its sign-off, the same way as passes 1 and 2 (GNU sha256sum as eyes, the hand-in
+folders as unpacked from the two team_inbox zips). Full lists beside this file: FILELIST_3_brick1.txt, FILELIST_3_brick2.txt.
+Predicted in PREDICT_QA_2.txt (commit 0232d5d) before the pass.
+
+brick 1 (14 files), pass 3 against pass 1: changed 0, added 0, removed 0.
+brick 2 (15 files), pass 3 against pass 1: changed 0, added 0, removed 0.
+
+Changed hashes: none - the lists are byte for byte the same (cmp 0, both bricks). Nothing in either hand-in moved
+between the first inspection and this revision.

@@ -1,0 +1,63 @@
+RESULTS 2 - REVISION LOOP 9A ON THE QA OF GEMINI'S BRICKS 1 AND 2. Duet covering Sol, 2026-12-02.
+Supervisor notes: branch claude/supervise-qa-bricks-1-2, commit cba09be, qa/gemini_bricks_1_2_supervisor/SUPERVISOR_NOTES_1.txt
+(decision 9A). Predictions: PREDICT_QA_2.txt, committed ALONE in 0232d5d before any run below. Every prediction met.
+First pass (RESULTS_QA.txt, 1690e7e) stands; this file adds to it. KCT chain only (lane, m0, hex2_gen2); host tools as eyes.
+
+GAPS CLOSED
+  a step 1  PREPARATION_1.txt: the work order, file lists, function lists, two worked examples per brick (E1-E4 below).
+            "2 examples" = one accept and one refuse per brick - MY READING, NOT RULED, the Architect's to correct.
+            THIRD-PARTY SIGN-OFF: STILL OPEN - a line left blank for the door or an A-Team member (not a Duet window).
+  b step 3  PREPARATION_1.txt: a prepared-block record per source file. Both present and true, but for one sentence of
+            kct_recall.c's block (finding 9).
+  c step 4  FUNCTION_RECORDS_brick1_2.txt (25) and FUNCTION_RECORDS_brick2_2.txt (24): every description stands alone -
+            what it processes, where the input comes from, where the result goes, why - with the calling lines.
+            None over 512 characters; 0 bytes above 126. The first-pass files are kept.
+  d step 5  NO APPROVED C VALIDATOR IN THE REPOSITORY (searched origin/main and origin/claude/shakti-loop-bricks:
+            "approved C validator" appears only on JOB_BOARD.md line 71, chart 5's own step; "function_complete" only on
+            JOB_BOARD.md; the one C file naming a validator is a Multiboot2 memory-map parser in an old receipt). Nothing
+            run; function_complete stays a hand judgment. On the bug list as V1.
+  e step 6  FILE_LIST_CHANGES_3.txt: pass 3 against pass 1 - brick 1 0 changed / 0 added / 0 removed of 14,
+            brick 2 0 / 0 / 0 of 15 (cmp 0). Full lists FILELIST_3_brick1.txt, FILELIST_3_brick2.txt.
+  f order   predictions committed alone (0232d5d) before this results commit.
+  g LEFT OUT ON PURPOSE: reviewing Duet's own two builds. A Duet window reviewing Duet's competing bricks is a conflict -
+            back to the team (the door or an A-Team member).
+
+THE FOUR EXAMPLES (step 1), as predicted
+  E1 brick 1 accept  seal draft1 -> exit 0 "sealed 00000001 1cf260f6f5981ce7d0ecc82f582b268fde1e00051d51efba75bbb4281ea508e7";
+                     verify exit 0 "OK 1".
+  E2 brick 1 refuse  seal bad_root -> exit 1 "ERR: draft is not valid one-shape capsule XML"; store holds 0 entries.
+  E3 brick 2 accept  recall store_s5, words_main, N 10 -> exit 0: capsule 2 score 3, 4 score 2, 5 score 2, 1 score 1.
+  E4 brick 2 refuse  recall store_s5, words_bad_space -> exit 1 "ERR: invalid byte in words file (must be 33-126)"; no out file.
+
+FINDING 8 (the supervisor's S6) - BRICK 2, A FALSE MATCH PAST THE 65,535-BYTE CUT. Reproduced, as predicted.
+  Cause: score_value_attr copies at most VAL_CAP - 1 = 65,535 bytes of one value (kct_recall.c line 386) and scores the
+  copy; the cut can fall inside a word, and the piece before the cut is then read as a whole word.
+  F8a draft f8a.xml (65,603 bytes, 0b277630...): one child "note", value = 65,529 "a", a space, "zebrafish more".
+      seal exit 0 "sealed 00000001 90457ed52919eb2e6ab48ac08308711c6e59a18405bc696252af242d89fd7a10"; verify "OK 1".
+      recall words "zebra"     -> exit 0, ONE entry capsule_00000001 score 1   - FALSE: the value holds no word "zebra".
+      recall words "zebrafish" -> exit 0, EMPTY list                            - the real word is lost.
+      two runs of the "zebra" recall: cmp 0 (the false match is steady, not chance).
+  F8b control f8b.xml (77 bytes, fe5cfc4a...): the same with 3 "a".
+      seal "sealed 00000001 1e3cf1d8af075dec99518f9c09aefeb08b9ea80af688a993500b6f5ddab02cf2"; "zebra" -> empty;
+      "zebrafish" -> capsule_00000001 score 1. Correct.
+  Words files: wz.txt "zebra" (3dc3ae00...), wzf.txt "zebrafish" (3a45845a...). Bench: scratch bench/r9a.
+  For Gemini (a suggestion, his to choose): refuse a capsule whose value is longer than the buffer, as read_file_all
+  already refuses a file too large, instead of scoring a cut copy.
+
+FINDING 9 - BRICK 2, PREPARED BLOCK WORDING (note only). The header says it "Verifies <store>/CHAIN.txt and every capsule
+  ... before reading or writing anything"; main parses N (line 723) and reads her words file (729, load_words) before
+  it reads CHAIN.txt (735). Nothing is written before the verify, so no harm - the sentence claims more than the code.
+
+BUG LIST (adds to the supervisor's B1-B7)
+  V1  no approved C validator for function records exists; chart 5 step 5 cannot be run as written. The team's to build
+      or to name.
+  F8  as above (joins B2, the 65,535 cut, as its proof of harm).
+  F9  as above.
+
+UPDATED VERDICTS (the door decides)
+  brick 1 kct_capsule.c: PASS. Findings 3 (orphan capsule if the CHAIN append fails), 5 (write_all silent on a short
+          write), 6 (copy does not verify first) stand as notes; nothing new in 9A.
+  brick 2 kct_recall.c: PASS WITH ONE DEFECT TO FIX - findings 2 + 8 (a value over 65,535 bytes is cut and can give a
+          false match, steady across runs); findings 1, 5, 9 notes.
+
+OPEN: the third-party sign-off of step 1; gap g (Duet's own builds) to the team; "2 examples" reading to the Architect.
