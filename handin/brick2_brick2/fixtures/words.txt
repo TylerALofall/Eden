@@ -1,0 +1,7 @@
+apple
+red
+tree
+river
+a&b
+red
+none

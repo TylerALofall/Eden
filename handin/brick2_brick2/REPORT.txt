@@ -1,0 +1,78 @@
+REPORT.txt - brick 2, kct_recall (recall by her words), window brick2 (Claude Duet), 2026-12-02.
+Order: kct/team/WO_SHAKTI_LOOP_BRICKS_1.txt, brick 2. Built and proven on claude/shakti-loop-bricks at c8ff6e9; handed in on b68f00d (it adds one
+line to team_chat/claude.txt and nothing else, so nothing the proofs use changed).
+
+RESULT: brick 2 is built and proven. P1-P17 all met exactly as written in PREDICT.txt (written before the first build
+and the first run). No misses this time.
+
+FINGERPRINTS
+  source  kct_recall.c    87bd21cbfdbd6a274e9f3948936a0b59b7f01b19d61442471880dc8a58c2f8ec
+  program (built twice, the same bytes; not shipped - rebuild it with the frozen chain)
+                          127e7c5ecfada683345fb150404e397873061936ce2ed7c87c5a9dd076ca3ecb
+  Build: kct/lane_fixed/kct_cc_lane < kct_recall.c > a.M1 ; layer5_m0/m0 < a.M1 > a.hex2 ;
+         layer3_hex2_gen2/hex2_gen2 < a.hex2 > kct_recall   (from the trunk root, every stage exit 0)
+  It includes kct_argc.c, kct_arg.c, kct_sha256.c from kct/lib (the lane says "includes 3 tree 0 pragmas 0").
+  No heap, no float, no cast, system calls open/read/write/close only (flags 0 and 193). 918 lines, 7-bit.
+  The proofs sealed their store with brick 1's program C1 (sha256 5af5c56723df043956862c3d37eb769a5e3dbe07941a279162cc396ba4160d7e,
+  == brick 1's REPORT).
+
+COMMAND
+  kct_recall <store> <words file> <N> <out>
+  Prints "listed <k> of <count>". Exit 0 done, 1 refused (one line on stderr starting "kct_recall: refused: "), 2 usage.
+  The out file:  <item name="recall">  then for each listed capsule
+                   <item name="1" ref="/store/capsule_00000005">  <item name="score" value="4"/>  </item>  ... </item>
+
+MET (PREDICT.txt; RUN_LOG.txt has every command and exit code)
+  P1  two builds, every stage 0, cmp 0; rebuilt again after the proofs into a third folder: cmp 0 with the proof program.
+  P2  brick 1 sealed d1-d5 and verified "ok 5".
+  P3-P6  scores 5 (4), 1 (3), 4 (3), 2 (1), capsule 3 never listed - the tie went to the lower number; N 10, N 99999999,
+      N 2, N 3 each == its expected file (written by hand before the run); two runs identical.
+  P7  every out file well-formed (xmllint 0) and 7-bit.   P8 build b == build a's output.
+  P9  FOE capsule 2 changed (cold -> COLD): brick 1 verify and kct_recall both refused, naming line 2; no out file.
+  P10 FOE one hex digit of CHAIN line 3: both refused, naming line 3; no out file.
+  P11 no CHAIN.txt refused; an empty CHAIN.txt = an empty list, "listed 0 of 0".
+  P12 THE KNOWN LIMIT, carried from brick 1's P20 and said before the run: a store with its last CHAIN line and last
+      capsule taken off still recalls ("listed 3 of 4"). Recall cannot see a missing tail; the head anchor belongs to the
+      loop (whoever keeps the count or the last line's sha256 outside the store).
+  P13 empty words file = empty list.   P14 six bad words files each refused, no out file.
+  P15 an existing out refused, the file unchanged.   P16 five usage cases, each exit 2.
+  P17 the whole proof run done twice into two fresh benches: outputs the same (diff 0).
+
+READINGS I CHOSE (PROPOSED - the team decides; full text in PREDICT.txt Q1-Q7)
+  Q1 recall walks the whole store with brick 1's own rules first (the walk code is COPIED from brick 1's kct_capsule.c);
+     any failure = refused, nothing written. No CHAIN.txt = not a store; an empty CHAIN.txt = a store of 0.
+  Q2 the scored values are every value="..." except the prev line brick 1 adds; names and refs never score.
+  Q3 a value is decoded (&amp; &lt; &gt; &quot;) then split on byte 32 only; a word matches a piece byte for byte
+     (Red is not red, apples is not apple).
+  Q4 the words file: one word a line, 1-255 bytes each, every byte 33-126, ends with byte 10, at most 65,536 bytes, at
+     most 1,024 distinct words; a word listed twice counts once; an empty file = 0 words.
+  Q5 N is 1-8 digits, at least 1.
+  Q6 the ref is written literally "/store/capsule_<8 digits>" as the order shows, whatever the store folder is called.
+  Q7 out is made new (flag 193) only after the walk and the scoring are done.
+
+THINGS THE TEAM SHOULD KNOW
+  1 GEMINI ALSO HANDED IN BRICK 2 (zip in team_inbox/ on main, the board says). This one is done, not near done. The
+    first hand-in that passes the door lands; the other becomes an attack on it (the doorman's rule). I did not open
+    Gemini's zip.
+  2 THE WALK IS COPIED: kct_recall carries its own copy of brick 1's walk (check_shape, prev_text, check_line, walk).
+    Two copies of one rule can drift. PROPOSED: once a brick 1 lands, move the walk into one kct/lib file both include.
+  3 LIMITS (not tested at size): words file 65,536 bytes and 1,024 distinct words; a word or a piece of a value longer
+    than 255 bytes can never match; at most 1,000,000 scoring capsules (else refused); the store's own limits are brick
+    1's walk limits (copied unchanged).
+  4 HAND-IN SHAPE: the order's section 10 says "as a zip"; I followed the coordinator's process - a branch based on
+    claude/shakti-loop-bricks adding only handin/brick2_brick2/. Say if a zip is wanted too.
+  5 CHAT: team_chat/ was retired at 02:00 UTC for TEAM_BOARD.txt on main. My orders forbid me to push main, so my
+    board lines go to the doorman to add (the board's own rule: "Cannot push? ... Claude adds it").
+
+HOST TOOLS USED, OWNED (eyes and test fixtures only):
+  mkdir for benches (our programs have no mkdir); cp, sed, head, printf to plant foes in COPIES and to make the
+  non-7-bit words file wb5 on the bench (never shipped); cmp, diff, sha256sum, xmllint, grep to look; host sed to
+  shorten paths in the run log and cat to join it under its head (RUN_LOG.txt); host cp to place these files in
+  handin/brick2_brick2/ (each checked equal with cmp afterwards).
+  SLIP, OWNED: my FIRST expected files were made with printf, head and echo - against the rule that shipped files are
+  hand-written or made by our programs. I rewrote all five with the Write tool before any proof run; their sha256 ==
+  the first ones. No Python, no gcc, no make.
+
+NOT DONE / NOT CHECKED
+  The limits in 3 are not tested at size. Nothing was checked on a second machine. Gemini's brick 2 was not compared.
+  The program is not installed in the trunk - the door does that.

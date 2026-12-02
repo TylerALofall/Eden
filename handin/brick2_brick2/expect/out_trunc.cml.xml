@@ -1,0 +1,11 @@
+<item name="recall">
+  <item name="1" ref="/store/capsule_00000001">
+    <item name="score" value="3"/>
+  </item>
+  <item name="2" ref="/store/capsule_00000004">
+    <item name="score" value="3"/>
+  </item>
+  <item name="3" ref="/store/capsule_00000002">
+    <item name="score" value="1"/>
+  </item>
+</item>

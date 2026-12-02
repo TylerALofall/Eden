@@ -1,0 +1,77 @@
+PREDICT.txt - brick 2, kct_recall (recall by her words), window brick2 (Claude Duet), 2026-12-02.
+Written before the first build and before the first run. Nothing below is changed after a run; misses are reported in
+REPORT.txt as misses.
+
+THE ORDER (kct/team/WO_SHAKTI_LOOP_BRICKS_1.txt, brick 2): kct_recall <store> <words file> <N> <out>. A capsule's
+SCORE = the number of distinct listed words that appear as whole words (between spaces or ends) in its values. Output a
+one-shape list of the N best capsules, highest score first, a tie to the LOWER capsule number, score 0 never listed.
+PROVE: five capsules with predicted scores and order; two runs identical; N larger than the store lists only scoring
+capsules; a broken CHAIN (brick 1 verify fails) refused.
+
+READINGS I CHOSE (marked PROPOSED; the team decides - each is also a QUESTION line in team_chat/brick2.txt)
+  Q1 THE WALK IS BRICK 1's: kct_recall walks the store with brick 1's own rules (every CHAIN line, every capsule's
+     sha256, prev and shape - the same code, copied from handin/brick1_brick1/kct_capsule.c) before it writes anything;
+     any failure = exit 1, no out file. A folder with no CHAIN.txt = not a store (exit 1); an empty CHAIN.txt = a store
+     of 0 (an empty list, exit 0).
+  Q2 WHICH VALUES: every value="..." of the capsule EXCEPT the prev line brick 1 added (its value is a hash or "none",
+     not her words). Names and refs are not values and never score.
+  Q3 WHOLE WORDS: a value is decoded first (&amp; &lt; &gt; &quot; back to & < > "), then split on byte 32 only. A word
+     matches a piece exactly, byte for byte (case counts: Red is not red; apples is not apple).
+  Q4 THE WORDS FILE: one word a line, each line 1-255 bytes, every byte 33-126 (no space, no tab), ended by byte 10;
+     at most 65,536 bytes. A blank line, a tab, a space, a byte above 126 or a missing last byte 10 = refused (exit 1).
+     A word listed twice counts once (distinct). At most 1,024 distinct words. An EMPTY words file (0 bytes) = 0 words:
+     an empty list, exit 0.
+  Q5 N: 1 to 8 digits, at least 1. N = 0, a non-digit, 9+ digits or a wrong argument count = usage (exit 2).
+  Q6 THE REF: ref="/store/capsule_<8 digits>" written literally as the order shows ("/store", no .cml.xml), whatever
+     the store folder is called.
+  Q7 out is created new (open flag 193): an existing out = exit 1, the file unchanged. Nothing is written until the
+     walk and the scoring are done.
+
+OUTPUT on success, stdout "listed <k> of <count>" (k = capsules listed, count = capsules in the store). The out file:
+  <item name="recall">
+    <item name="1" ref="/store/capsule_00000005">
+      <item name="score" value="4"/>
+    </item>
+    ...
+  </item>
+An empty list is the two lines <item name="recall"> and </item>. On refusal: one line on standard error starting
+"kct_recall: ", exit 1. Usage: exit 2.
+
+THE STORE (ST, sealed with brick 1's program from fixtures d1-d5, in order) and words.txt (apple red tree river a&b red
+none - 7 lines, 6 distinct):
+  capsule 1  d1 "the red apple fell from the tree"                         red apple tree         = 3 (prev "none" not read)
+  capsule 2  d2 "a cold river"; name apple and ref /red/apple not values   river                  = 1
+  capsule 3  d3 "nothing here", "redapple apples Red TREE"                  (no whole match)       = 0
+  capsule 4  d4 "tree", "red  river" (two spaces)                           tree red river         = 3
+  capsule 5  d5 "apple a&amp;b river apple" (a&b decoded), "red"            apple a&b river red    = 4
+ORDER: 5 (4), 1 (3), 4 (3) - the tie goes to the lower number, 2 (1). Capsule 3 never listed.
+
+NAMES: SRC = handin/brick2_brick2/kct_recall.c; P = its program built at B/kct_recall_a, PB = build b; C1 = brick 1's
+program (kct_capsule, built from handin/brick1_brick1/kct_capsule.c with the frozen chain); B = a new bench folder
+(host mkdir - our programs have no mkdir). expect/ written by hand with the Write tool before any run.
+
+P1  Two builds (lane, m0, hex2_gen2) each stage exit 0, both times; cmp of the two programs exit 0. The lane names 3
+    includes (kct_argc.c kct_arg.c kct_sha256.c), 0 tree, 0 pragmas.
+P2  C1 seal ST d1..d5 -> five times exit 0; C1 verify ST -> exit 0 "ok 5" (the capsule hashes are not predicted here -
+    brick 1 is proven; they are printed in the run log).
+P3  P ST words.txt 10 B/all -> exit 0, stdout "listed 4 of 5"; cmp B/all expect/out_all.cml.xml exit 0.
+P4  The same command into B/all2 -> exit 0, the same stdout; cmp B/all B/all2 exit 0 (two runs identical).
+P5  N = 99999999 (larger than the store) -> "listed 4 of 5", cmp with expect/out_all.cml.xml exit 0 (only scoring
+    capsules listed; capsule 3 absent).
+P6  N = 2 -> "listed 2 of 5", cmp expect/out_2.cml.xml exit 0. N = 3 -> "listed 3 of 5", cmp expect/out_3.cml.xml 0.
+P7  xmllint --noout on every out file: exit 0. Every out file 7-bit (grep for a byte outside 10, 32-126 finds none).
+P8  PB on the same inputs -> the same stdout, cmp with B/all exit 0.
+P9  FOE 1: a copy of ST (T1) with "cold" changed to "COLD" in capsule 2 (host sed on the copy, a test fixture) ->
+    C1 verify T1 exit 1, and P T1 ... -> exit 1, the message names line 2, no out file made.
+P10 FOE 2: a copy (T2) with one hex digit of CHAIN line 3's third field changed -> exit 1 naming line 3, no out.
+P11 A folder with no CHAIN.txt -> exit 1, no out. A folder with an empty CHAIN.txt -> exit 0 "listed 0 of 0", cmp
+    expect/out_empty.cml.xml exit 0.
+P12 THE KNOWN LIMIT (brick 1's P20 carried over): a copy (T5) with CHAIN line 5 and capsule 5 taken off -> exit 0
+    "listed 3 of 4" (capsules 1, 4, 2), cmp expect/out_trunc.cml.xml exit 0. Recall cannot see a missing tail; the anchor
+    is the loop's (brick 1 REPORT).
+P13 The empty words file w0_empty.txt -> exit 0 "listed 0 of 5", cmp expect/out_empty.cml.xml exit 0.
+P14 Bad words files, each -> exit 1, no out: wb1 (a blank line), wb2 (a tab), wb3 (no last byte 10), wb4 (a space),
+    wb5 (a byte above 126 - made on the bench with printf, never shipped), a words file that does not exist.
+P15 out already exists (B/all again) -> exit 1, B/all unchanged (cmp with expect exit 0).
+P16 Usage, each exit 2: no arguments; three arguments; N = 0; N = x; N = 123456789 (9 digits).
+P17 The proof run done twice into two fresh benches: the two run outputs the same (diff 0).

@@ -1,0 +1,5 @@
+<item name="capsule">
+  <item name="moment" value="a cold river"/>
+  <item name="apple" value="x"/>
+  <item name="seen" ref="/red/apple"/>
+</item>

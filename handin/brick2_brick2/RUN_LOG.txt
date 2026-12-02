@@ -1,0 +1,203 @@
+RUN_LOG.txt - brick 2, kct_recall, window brick2 (Claude Duet), 2026-12-02. Every command with its exit code.
+Run from the trunk root (Eden, branch claude/shakti-loop-bricks at c8ff6e9). SRC = kct_recall.c in this folder.
+Names in the proof run are shortened: BENCH = a new bench folder the script made; P = build a of kct_recall, PB = build
+b; C1 = brick 1's program (kct_capsule, sha256 5af5c56723df0439..., == brick 1's REPORT); b2 = this hand-in folder.
+The proof run's output was captured by a host shell redirect, its paths shortened with host sed, and joined under this
+head with cat (owned in REPORT.txt). Run 2 (a second fresh bench) gave the same output: diff exit 0.
+
+== BUILD (before any proof; PREDICT.txt P1). The same commands were run again after the proofs into a third folder:
+== the same output, both programs cmp 0 with the program the proofs ran.
+$ kct/lane_fixed/kct_cc_lane < SRC > a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+exit 0
+$ layer5_m0/m0 < a.M1 > a.hex2
+exit 0
+$ layer3_hex2_gen2/hex2_gen2 < a.hex2 > kct_recall_a
+exit 0
+$ kct/lane_fixed/kct_cc_lane < SRC > b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+exit 0
+$ layer5_m0/m0 < b.M1 > b.hex2
+exit 0
+$ layer3_hex2_gen2/hex2_gen2 < b.hex2 > kct_recall_b
+exit 0
+$ cmp kct_recall_a kct_recall_b
+exit 0
+$ sha256sum kct_recall_a
+127e7c5ecfada683345fb150404e397873061936ce2ed7c87c5a9dd076ca3ecb  kct_recall_a
+exit 0
+
+== THE PROOF RUN: sh b2/run_tests.sh P PB C1 b2 BENCH (exit 0)
+== P2 seal d1..d5 with brick 1, verify
+$ C1 seal BENCH/store b2/fixtures/d1.cml.xml
+sealed 00000001 32c7c33a3086b77c6b78fbd0f0d0da079fa1f160bc75e9fdf75e1a062626ce92
+exit 0
+$ C1 seal BENCH/store b2/fixtures/d2.cml.xml
+sealed 00000002 57b297f07844ee784077a8bdceca87bcb2e82c6e3eda20f239c6938f4a6770e1
+exit 0
+$ C1 seal BENCH/store b2/fixtures/d3.cml.xml
+sealed 00000003 faa0a60ee2f2d0f0dabdfd488800a02891ddddc3a5d8ccc273483a218d165ff0
+exit 0
+$ C1 seal BENCH/store b2/fixtures/d4.cml.xml
+sealed 00000004 6ac2d6922b34a021b43d6e9676bac970f248f72f2b8520058646eb5b19a00fff
+exit 0
+$ C1 seal BENCH/store b2/fixtures/d5.cml.xml
+sealed 00000005 de94009f88f9edb510280d8a062bff229b63be27beb6427385621c48b7783aab
+exit 0
+$ C1 verify BENCH/store
+ok 5
+exit 0
+$ cat BENCH/store/CHAIN.txt
+00000001 32c7c33a3086b77c6b78fbd0f0d0da079fa1f160bc75e9fdf75e1a062626ce92 none
+00000002 57b297f07844ee784077a8bdceca87bcb2e82c6e3eda20f239c6938f4a6770e1 10a13a85a52b9abf315e93db223800631e9af079a26d73f931a38350f9f7140c
+00000003 faa0a60ee2f2d0f0dabdfd488800a02891ddddc3a5d8ccc273483a218d165ff0 0f996a533d497b76ae211edeb4dd4b2fc16f62fe712d745db0999ef40918557b
+00000004 6ac2d6922b34a021b43d6e9676bac970f248f72f2b8520058646eb5b19a00fff e6d48d278de2c914830666779282658bfca0969fa2e87d465f95754494717b97
+00000005 de94009f88f9edb510280d8a062bff229b63be27beb6427385621c48b7783aab 41a9e74e58d5b5a1f1411b50df3fe2997e72d1e636f49d663f09161a61ffdb22
+exit 0
+== P3 N 10
+$ P BENCH/store b2/fixtures/words.txt 10 BENCH/all
+listed 4 of 5
+exit 0
+$ cmp BENCH/all b2/expect/out_all.cml.xml
+exit 0
+== P4 a second run
+$ P BENCH/store b2/fixtures/words.txt 10 BENCH/all2
+listed 4 of 5
+exit 0
+$ cmp BENCH/all BENCH/all2
+exit 0
+== P5 N larger than the store
+$ P BENCH/store b2/fixtures/words.txt 99999999 BENCH/big
+listed 4 of 5
+exit 0
+$ cmp BENCH/big b2/expect/out_all.cml.xml
+exit 0
+== P6 N 2 and N 3
+$ P BENCH/store b2/fixtures/words.txt 2 BENCH/two
+listed 2 of 5
+exit 0
+$ cmp BENCH/two b2/expect/out_2.cml.xml
+exit 0
+$ P BENCH/store b2/fixtures/words.txt 3 BENCH/three
+listed 3 of 5
+exit 0
+$ cmp BENCH/three b2/expect/out_3.cml.xml
+exit 0
+== P8 build b
+$ PB BENCH/store b2/fixtures/words.txt 10 BENCH/allb
+listed 4 of 5
+exit 0
+$ cmp BENCH/all BENCH/allb
+exit 0
+== P9 foe 1: cold -> COLD in capsule 2
+$ cmp BENCH/T1/capsule_00000002.cml.xml BENCH/store/capsule_00000002.cml.xml
+BENCH/T1/capsule_00000002.cml.xml BENCH/store/capsule_00000002.cml.xml differ: char 149, line 3
+exit 1
+$ C1 verify BENCH/T1
+kct_capsule: refused: verify: line 2 fails: the capsule's fingerprint differs from its CHAIN line
+exit 1
+$ P BENCH/T1 b2/fixtures/words.txt 10 BENCH/t1out
+kct_recall: refused: the store does not verify: line 2 fails: the capsule's fingerprint differs from its CHAIN line
+exit 1
+$ test -e BENCH/t1out
+exit 1
+== P10 foe 2: one hex digit of CHAIN line 3's third field
+$ cmp BENCH/T2/CHAIN.txt BENCH/store/CHAIN.txt
+BENCH/T2/CHAIN.txt BENCH/store/CHAIN.txt differ: char 293, line 3
+exit 1
+$ C1 verify BENCH/T2
+kct_capsule: refused: verify: line 3 fails: the previous-line fingerprint differs
+exit 1
+$ P BENCH/T2 b2/fixtures/words.txt 10 BENCH/t2out
+kct_recall: refused: the store does not verify: line 3 fails: the previous-line fingerprint differs
+exit 1
+$ test -e BENCH/t2out
+exit 1
+== P11 no CHAIN, empty CHAIN
+$ P BENCH/N b2/fixtures/words.txt 10 BENCH/nout
+kct_recall: refused: the store has no CHAIN.txt
+exit 1
+$ test -e BENCH/nout
+exit 1
+$ P BENCH/Z b2/fixtures/words.txt 10 BENCH/zout
+listed 0 of 0
+exit 0
+$ cmp BENCH/zout b2/expect/out_empty.cml.xml
+exit 0
+== P12 the known limit: line 5 and capsule 5 taken off
+$ P BENCH/T5 b2/fixtures/words.txt 10 BENCH/t5out
+listed 3 of 4
+exit 0
+$ cmp BENCH/t5out b2/expect/out_trunc.cml.xml
+exit 0
+== P13 the empty words file
+$ P BENCH/store b2/fixtures/w0_empty.txt 10 BENCH/w0out
+listed 0 of 5
+exit 0
+$ cmp BENCH/w0out b2/expect/out_empty.cml.xml
+exit 0
+== P14 bad words files
+$ P BENCH/store b2/fixtures/wb1_blank_line.txt 10 BENCH/wbout
+kct_recall: refused: the words file, line 2: a blank line
+exit 1
+$ test -e BENCH/wbout
+exit 1
+$ P BENCH/store b2/fixtures/wb2_tab.txt 10 BENCH/wbout
+kct_recall: refused: the words file, line 1: a byte outside 33-126 (a space, a tab, or not 7-bit)
+exit 1
+$ test -e BENCH/wbout
+exit 1
+$ P BENCH/store b2/fixtures/wb3_no_end_byte.txt 10 BENCH/wbout
+kct_recall: refused: the words file does not end with byte 10
+exit 1
+$ test -e BENCH/wbout
+exit 1
+$ P BENCH/store b2/fixtures/wb4_space.txt 10 BENCH/wbout
+kct_recall: refused: the words file, line 1: a byte outside 33-126 (a space, a tab, or not 7-bit)
+exit 1
+$ test -e BENCH/wbout
+exit 1
+$ P BENCH/store BENCH/wb5_not_7bit.txt 10 BENCH/wbout
+kct_recall: refused: the words file, line 2: a byte outside 33-126 (a space, a tab, or not 7-bit)
+exit 1
+$ test -e BENCH/wbout
+exit 1
+$ P BENCH/store BENCH/no_such_words.txt 10 BENCH/wbout
+kct_recall: refused: cannot read the words file
+exit 1
+$ test -e BENCH/wbout
+exit 1
+== P15 out already exists
+$ P BENCH/store b2/fixtures/words.txt 10 BENCH/all
+kct_recall: refused: the output file exists or cannot be made
+exit 1
+$ cmp BENCH/all b2/expect/out_all.cml.xml
+exit 0
+== P16 usage
+$ P
+usage: kct_recall <store> <words file> <N> <out>
+exit 2
+$ P BENCH/store b2/fixtures/words.txt 10
+usage: kct_recall <store> <words file> <N> <out>
+exit 2
+$ P BENCH/store b2/fixtures/words.txt 0 BENCH/u0
+usage: kct_recall <store> <words file> <N> <out>
+exit 2
+$ P BENCH/store b2/fixtures/words.txt x BENCH/ux
+usage: kct_recall <store> <words file> <N> <out>
+exit 2
+$ P BENCH/store b2/fixtures/words.txt 123456789 BENCH/u9
+usage: kct_recall <store> <words file> <N> <out>
+exit 2
+== P7 xmllint and 7-bit on every out file
+$ xmllint --noout BENCH/all BENCH/all2 BENCH/big BENCH/two BENCH/three BENCH/allb BENCH/zout BENCH/t5out BENCH/w0out
+exit 0
+$ grep -lP [^\x0a\x20-\x7e] BENCH/all BENCH/all2 BENCH/big BENCH/two BENCH/three BENCH/allb BENCH/zout BENCH/t5out BENCH/w0out
+exit 1
+== done
