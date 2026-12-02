@@ -1,0 +1,28 @@
+FUNCTION RECORDS - BRICK 2, kct_recall.c (Gemini), source sha256 in FILELIST_1_brick2.txt. QA: Duet covering Sol, 2026-12-02.
+Fields per chart 5: section | file_name | function_name | function_order | function_type | function_input | function_return | function_description (at most 512) | function_complete
+Lines 89-361 are near-copies of brick 1's helpers (order differs; no say_out). Their records are the same as brick 1's and are named only.
+
+brick2 | kct_recall.c | slen | 1 (line 89) | long | char *s | length | As brick 1. | yes
+brick2 | kct_recall.c | streq | 2 (97) | long | char *a, char *b | 1 or 0 | As brick 1. | yes
+brick2 | kct_recall.c | copy_bytes | 3 (105) | void | char *dst, char *src, long n | none | As brick 1. | yes
+brick2 | kct_recall.c | write_all | 4 (115) | void | long fd, char *p, long n | none | As brick 1: a write error is not reported, so a short write leaves a partial recall list with exit 0 (finding 5, read only). | partial
+brick2 | kct_recall.c | say_err | 5 (126) | void | char *s | none | As brick 1. | yes
+brick2 | kct_recall.c | format_long | 6 (131) | void | long v, char *dst | none | As brick 1; also writes the score text. | yes
+brick2 | kct_recall.c | say_err_line | 7 (155) | void | long line_no, char *msg | none | As brick 1. | yes
+brick2 | kct_recall.c | format_8 | 8 (165) | void | long n, char *dst | none | As brick 1. | yes
+brick2 | kct_recall.c | sha256_hex | 9 (179) | void | char *p, long n, char *hex_out | none | As brick 1. | yes
+brick2 | kct_recall.c | is_hex64 | 10 (200) | long | char *p, long n | 1 or 0 | As brick 1. | yes
+brick2 | kct_recall.c | read_file_all | 11 (214) | long | char *path, char *buf, long cap | length, -1, -2 | As brick 1. | yes
+brick2 | kct_recall.c | join_path | 12 (243) | long | store, tail, dst, cap | 1 or 0 | As brick 1. | yes
+brick2 | kct_recall.c | make_cap_path | 13 (259) | long | store, n8, dst, cap | 1 or 0 | As brick 1. | yes
+brick2 | kct_recall.c | match_lit | 14 (269) | long | buf, len, p, lit | 1 or 0 | As brick 1. | yes
+brick2 | kct_recall.c | slice_eq_lit | 15 (281) | long | buf, off, n, lit | 1 or 0 | As brick 1. | yes
+brick2 | kct_recall.c | parse_attr_val | 16 (295) | long | buf, len, pos_p, vstart_p, vlen_p | 1 or 0 | As brick 1. | yes
+brick2 | kct_recall.c | add_sibling | 17 (330) | long | depth, buf, off, n | 1 or 0 | As brick 1. | yes
+brick2 | kct_recall.c | pop_siblings | 18 (362) | void | long depth | none | As brick 1. | yes
+brick2 | kct_recall.c | score_value_attr | 19 (370) | void | char *buf, long vstart, long vlen | none (marks words seen for the current capsule) | Unescapes one value="..." into a 65,536-byte buffer and marks each listed word found as a whole word between spaces (byte 32) or the ends. A value longer than 65,535 bytes is cut silently, so a word past that point is never counted (finding 2, R6). Scores EVERY value, including the prev value the seal wrote, so "none" or a capsule hash scores (finding 1, R1 R2). | partial
+brick2 | kct_recall.c | validate_and_score_xml | 20 (447) | long | char *buf, long len | 1 valid, 0 not | Brick 1's one-shape check with scoring added at each value attribute. Input a capsule file; output the seen-word marks for that capsule. | yes
+brick2 | kct_recall.c | load_words | 21 (570) | long | char *wpath | 1 ok, 0 refused | Reads her word list: one word a line, bytes 33-126, last byte LF, no empty line, duplicates dropped, at most 4,096 words and 262,144 bytes. An empty file is an empty list (exit 0, empty recall). | yes
+brick2 | kct_recall.c | parse_nonneg | 22 (656) | long | char *s | 0..999999999, or -1 | N: digits only, 1 to 9 of them; 0 allowed (empty list, P4). | yes
+brick2 | kct_recall.c | out_append | 23 (673) | long | long pos, char *s | new position, or -1 if full | Builds the recall file in a 1 MB buffer before anything is written. | yes
+brick2 | kct_recall.c | main | 24 (682) | long | store, words file, N, out (through kct_arg) | exit code | Verifies the whole chain exactly as brick 1 verify, scoring as it goes; refuses the whole run on any break before writing; ranks score above 0, higher score first, tie to the lower capsule; writes min(N, count) items to a new file (flags 193). | yes

@@ -1,0 +1,29 @@
+FUNCTION RECORDS - BRICK 1, kct_capsule.c (Gemini), source sha256 in FILELIST_1_brick1.txt. QA: Duet covering Sol, 2026-12-02.
+Fields per chart 5: section | file_name | function_name | function_order | function_type | function_input | function_return | function_description (at most 512) | function_complete
+Read from the source, line numbers as handed in. "complete" = does what the work order asks, as far as the runs and the reading show.
+
+brick1 | kct_capsule.c | slen | 1 (line 79) | long | char *s | length up to the first 0 byte | Counts bytes of a 0-ended string. Used by every caller that needs a length. | yes
+brick1 | kct_capsule.c | streq | 2 (87) | long | char *a, char *b | 1 equal, 0 not | Byte compare of two 0-ended strings. Used by main to pick the command word. | yes
+brick1 | kct_capsule.c | write_all | 3 (95) | void | long fd, char *p, long n | none | Writes n bytes in a loop until done. Stops on a write result of 0 or less WITHOUT telling the caller: a short write leaves a file whose hash differs from what CHAIN records (finding 5, read only, not run). | partial
+brick1 | kct_capsule.c | say_err | 4 (106) | void | char *s | none | Writes a message to fd 2. | yes
+brick1 | kct_capsule.c | say_out | 5 (111) | void | char *s | none | Writes a message to fd 1 (the "sealed" and "OK" lines). | yes
+brick1 | kct_capsule.c | format_long | 6 (116) | void | long v, char *dst | none (text in dst) | Decimal text of a whole number, for line numbers in messages. | yes
+brick1 | kct_capsule.c | say_err_line | 7 (140) | void | long line_no, char *msg | none | Writes "ERR line <n>: <msg>" to fd 2; names the first CHAIN line that fails. | yes
+brick1 | kct_capsule.c | format_8 | 8 (150) | void | long n, char *dst | none | Eight-digit zero-padded capsule number (00000001) for file names and CHAIN. | yes
+brick1 | kct_capsule.c | sha256_hex | 9 (164) | void | char *p, long n, char *hex_out | none (64 small hex + 0) | SHA-256 of n bytes through the library kct_sha256.c, written as small hex. | yes
+brick1 | kct_capsule.c | is_hex64 | 10 (185) | long | char *p, long n | 1 or 0 | True only for exactly 64 small hex digits; capitals refused (attack A3). | yes
+brick1 | kct_capsule.c | copy_bytes | 11 (199) | void | char *dst, char *src, long n | none | Plain byte copy. | yes
+brick1 | kct_capsule.c | read_file_all | 12 (210) | long | char *path, char *buf, long cap | length, -1 cannot open, -2 too large | Reads a whole file into a static buffer (at most cap-1 bytes, 1 MB caps). Input from the store or the draft; output to the validators and hashers. | yes
+brick1 | kct_capsule.c | join_path | 13 (241) | long | char *store, char *tail, char *dst, long cap | 1 ok, 0 too long | Builds <store>/<tail>. | yes
+brick1 | kct_capsule.c | make_cap_path | 14 (259) | long | char *store, char *n8, char *dst, long cap | 1 ok, 0 too long | Builds <store>/capsule_<8 digits>.cml.xml. | yes
+brick1 | kct_capsule.c | parse_attr_val | 15 (274) | long | char *buf, long len, long *pos_p, long *vstart_p, long *vlen_p | 1 ok, 0 bad | Reads one quoted attribute value: 7-bit only, the four escapes &amp; &lt; &gt; &quot;; returns where the value starts and its length. | yes
+brick1 | kct_capsule.c | match_lit | 16 (310) | long | char *buf, long len, long p, char *lit | 1 if lit starts at p | Literal match inside the XML scan. | yes
+brick1 | kct_capsule.c | slice_eq_lit | 17 (322) | long | char *buf, long off, long n, char *lit | 1 or 0 | A slice equals a literal exactly (used for name="capsule" and name="prev"). | yes
+brick1 | kct_capsule.c | add_sibling | 18 (336) | long | long depth, char *buf, long off, long n | 1 added, 0 duplicate or full | Records a child name at a depth; refuses the same name twice under one parent (one-shape rule), and refuses when 4,096 names or 262,144 bytes are used. | yes
+brick1 | kct_capsule.c | pop_siblings | 19 (368) | void | long depth | none | Forgets the names recorded at a depth when its parent closes. | yes
+brick1 | kct_capsule.c | validate_capsule_xml | 20 (379) | long | char *buf, long len | 1 valid, 0 not | One-shape check: root <item name="capsule">, items only, unique sibling names, LF only (CRLF and a missing last LF refused, A6 A7), 7-bit, depth at most 64. Feeds seal (draft) and verify (each capsule). | yes
+brick1 | kct_capsule.c | verify_store | 21 (519) | long | char *store, long chain_missing_ok | K capsules, or -1 | Walks CHAIN.txt from line 1: line form, capsule file hash, previous line hash, XML, first child prev == previous capsule hash. Names the first failing line. Cannot see a capsule file that CHAIN does not name (finding 3, A4). | yes
+brick1 | kct_capsule.c | do_seal | 22 (658) | long | char *store, char *draft | exit code 0/1 | Verifies the store, checks the draft (no top-level prev), writes capsule n+1 with prev first (flags 193, never overwrite), then appends the CHAIN line (flags 1089). Capsule is written BEFORE the CHAIN append, so a failed append leaves an orphan (finding 3). | yes
+brick1 | kct_capsule.c | parse_pos_n | 23 (782) | long | char *s | n 1..99999999, or -1 | Digits only, 1 to 8 of them, not 0. | yes
+brick1 | kct_capsule.c | do_copy | 24 (800) | long | char *store, char *n_arg, char *out_path | 0, 1 or 2 | Copies capsule n byte for byte to a new file (flags 193). Does not verify the store first; the work order does not ask it to (finding 6, note only). | yes
+brick1 | kct_capsule.c | main | 25 (830) | long | command line through kct_argc/kct_arg | exit code | Picks seal, verify or copy; wrong argument count or unknown word is exit 2. | yes

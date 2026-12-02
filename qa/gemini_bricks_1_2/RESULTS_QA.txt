@@ -1,0 +1,71 @@
+QA RESULTS - GEMINI'S BRICKS 1 AND 2 - Duet covering Sol (TEAM_BOARD 02:35 UTC task), 2026-12-02.
+Flow: chart 5 (JOB_BOARD.md). Predictions: PREDICT_QA.txt, written before any build or run. Every prediction met.
+Hand-ins: team_inbox/2026_12_01_SHAKTI_BRICK1_GEMINI.zip b113766fb463bf245187915b04412f00bee4b3b67a3cdece4fe18dc9b4c389ff
+          team_inbox/2026_12_01_SHAKTI_BRICK2_GEMINI.zip 179dc5686756878af33f4ce785104b0e229c9b358f14936614e5584255de7c16
+Trunk: origin/main 36fa4e6. Chain only: kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2. No gcc, no Python.
+
+VERDICT
+  BRICK 1 kct_capsule: PASS - every work-order proof met, no house-rule breach found; findings 3, 4, 5, 6 for the team.
+  BRICK 2 kct_recall:  PASS - every work-order proof met, no house-rule breach found; findings 1, 2, 5 for the team.
+
+BUILDS (Q1, Q2)
+  kct_capsule.c twice: lane 0 m0 0 hex2 0, both; cmp 0; 42443c0ab285c02003b8b7268bba48359c1632f8cdb15364b18196f5f525eab0 == Gemini's.
+  kct_recall.c  twice: lane 0 m0 0 hex2 0, both; cmp 0; 8f9f1793d5da975ee0091557b0c3bfe21197c1ab2fd3cd73a2496bfe10d7bb94 == Gemini's.
+  Each build: "report includes 3 tree 0 pragmas 0" (kct_argc.c, kct_arg.c, kct_sha256.c - our library only).
+
+FILE LIST (chart 5 step 6): FILELIST_1_* at preparation, FILELIST_2_* before sign-off: 29 files, 0 changed hashes (cmp 0).
+
+BRICK 1 - GEMINI'S OWN PROOFS RERUN
+  P1 seal 3 drafts exit 0 (00000001 1cf260f6..., 00000002 86ceaf3c..., 00000003 ccee1a52...); verify exit 0 "OK 3"; xmllint 0.
+  P2 empty draft exit 0, verify "OK 1", capsule holds prev none.   P3 copy 2 == capsule 2 (cmp 0); copy onto an existing file exit 1, unchanged; store still OK 3.
+  F1 exit 1 "ERR line 2: capsule file sha256 mismatch".   F2 exit 1 "ERR line 2: invalid capsule sha256 hex".
+  F3 verify and seal exit 1 "ERR line 3: CHAIN.txt line missing trailing newline", store unchanged.
+  F4 six bad drafts exit 1, store empty (bad_8bit not in the zip - finding 4).   F5 exit 1 "ERR line 2: capsule prev child mismatch".   U1 exit 2 x6.
+BRICK 1 - MY ATTACKS (every refusal: sha256 of every store file the same before and after)
+  A1 CHAIN prev-line field one digit changed: exit 1 "ERR line 2: prev chain line sha256 mismatch".
+  A2 capsule 3 file missing: exit 1 "ERR line 3: missing or unreadable capsule file".
+  A3 capsule hash in capitals: exit 1 "ERR line 1: invalid capsule sha256 hex".
+  A4 ORPHAN capsule_00000004 not on CHAIN: verify exit 0 "OK 3"; seal exit 1 "cannot create capsule file (already exists or bad store)" - finding 3.
+  A5 copy 0 and 123456789 exit 2; copy 4 exit 1; no out files; copy from a tampered store exit 0, cmp 0 (finding 6).
+  A6 CRLF draft exit 1; A7 no last LF exit 1; A9 byte 0xC3 exit 1 - 0 files written each.
+  A8 item named prev one level down: exit 0 (sealed 451513d3...), verify OK 1.   A10 seal into a tampered store exit 1 line 2, unchanged.
+
+BRICK 2 - GEMINI'S OWN PROOFS RERUN (store_s5 verified by brick 1 first: OK 5)
+  P1 N 10: cap2 3, cap4 2, cap5 2, cap1 1; two runs cmp 0.   P3 N 2: the top two.   P4 N 0: empty list.
+  P5 empty and unseen word files: empty list.   P6 "&" word: cap4 score 1.
+  F1 exit 1 "ERR line 2: capsule file sha256 mismatch", no out.   F2 exit 1 "ERR line 3: invalid capsule sha256 hex", no out.
+  F3 out exists: exit 1, unchanged.   F4 exit 1 "ERR: invalid byte in words file (must be 33-126)", no out.   U1 exit 2 x2.
+BRICK 2 - MY ATTACKS
+  R1 words "none": cap1 score 1 (finding 1). R7 two runs of R1 cmp 0.
+  R2 words = capsule 1's sha256: cap2 score 1 (finding 1).
+  R3 capsule 3 tampered: exit 1 "ERR line 3: capsule file sha256 mismatch", no out.
+  R4 N "1234567890" and "-1": exit 2 "ERR: invalid N", no out.
+  R5 words file without last LF: exit 1; with byte 0xC3: exit 1; no out.
+  R6 a 70,059-byte value sealed by brick 1 (exit 0): "zebra" at the end -> empty list (finding 2); "zebra" at the start -> score 1.
+
+SECOND JUDGE (Duet's build, branch claude/handin-brick2, its kct_recall.c built by our chain lane 0 m0 0 hex2 0, 127e7c5e...)
+  On Gemini's store_s5 it refuses, exit 1: "the store does not verify: line 1 fails: the capsule's prev line differs".
+  Cause: Duet's capsules indent children two spaces ("  <item name="prev" .../>"), Gemini's do not. The two builds' stores
+  are NOT interchangeable - whichever brick 1 lands, the other build's stores will not verify. For the stage-0 vote. Scores not compared.
+
+FINDINGS (none is a work-order breach; each is for the team to rule on)
+  1 B2 scores the value the SEAL wrote. prev's value ("none", or the previous capsule's sha256) is scored like her own words.
+    Repro: recall store_s5 with a words file holding "none" -> cap1 score 1 (R1); with capsule 1's sha256 -> cap2 score 1 (R2).
+    Fix if the team wants: skip the top-level prev child when scoring.
+  2 B2 cuts a value over 65,535 bytes silently (VAL_CAP 65536 in score_value_attr). A word past the cut never counts, exit 0.
+    Repro: seal a draft with one 70,000-byte value ending " zebra"; recall "zebra" -> empty list (R6). Refuse or score in pieces.
+  3 B1 orphan capsule. do_seal writes the capsule (flags 193) BEFORE appending CHAIN. If the append fails, or a stray
+    capsule_<n+1> appears, verify still says OK (it reads only what CHAIN names) and every later seal refuses - the store is stuck.
+    Repro: copy a good 3-capsule store, add any file capsule_00000004.cml.xml, run verify (exit 0 OK 3) then seal (exit 1) (A4).
+  4 B1's hand-in names fixtures/bad_8bit.cml.xml (PREDICT F4, RUN_LOG line 103) but the zip does not hold it, so F4's 8-bit case
+    cannot be rerun from the hand-in. My own 0xC3 draft (A9) is refused as his log says.
+  5 Both write_all loops stop on a write result of 0 or less and tell no one (read from the source, NOT run). A short write
+    (full disk) would leave a capsule whose hash differs from CHAIN, or a partial recall file, with exit 0.
+  6 B1 copy does not verify the store first (A5: copies a tampered capsule, exit 0). The work order (line 32) does not ask it to. Note only.
+  7 House-rule pointer: JOB_BOARD note 5 sends readers to "CLAUDE.md BUILDER RULES", which exist only on the work branch
+    claude/shakti-loop-bricks, not in main's CLAUDE.md.
+
+FUNCTION RECORDS: FUNCTION_RECORDS_brick1.txt (25 functions), FUNCTION_RECORDS_brick2.txt (24 functions).
+
+OWNED: test inputs (CRLF, no-LF, 8-bit, deep and 70,059-byte drafts, word files) were made with host printf, sed, head and tr,
+and test stores copied with cp - all in scratch, as test input only; nothing of them is a hand-in.

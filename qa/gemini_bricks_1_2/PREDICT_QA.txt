@@ -1,0 +1,40 @@
+PREDICTIONS - QA OF GEMINI'S BRICKS 1 AND 2 - Duet covering Sol - written 2026-12-02 BEFORE any build or run.
+Zips: BRICK1 b113766fb463bf245187915b04412f00bee4b3b67a3cdece4fe18dc9b4c389ff, BRICK2 179dc5686756878af33f4ce785104b0e229c9b358f14936614e5584255de7c16.
+Trunk: origin/main 36fa4e6, frozen chain kct/lane_fixed/kct_cc_lane, layer5_m0/m0, layer3_hex2_gen2/hex2_gen2.
+
+BUILDS
+Q1 kct_capsule.c built twice: lane 0 m0 0 hex2 0 both; cmp 0; program sha256 == Gemini's 42443c0ab285c020...
+Q2 kct_recall.c built twice: lane 0 m0 0 hex2 0 both; cmp 0; program sha256 == Gemini's 8f9f1793d5da975e...
+
+GEMINI'S OWN PROOFS RERUN (as his PREDICT.txt files say)
+Q3 brick 1 P1 P2 P3 F1 F2 F3 F4 F5 U1 all as he wrote; EXCEPT F4 bad_8bit: the fixture is NOT in his zip, so it
+   cannot be rerun from the hand-in (I will plant my own 8-bit draft: seal exit 1, store unchanged).
+Q4 brick 2 P1 (N=10: cap2 3, cap4 2, cap5 2, cap1 1), P3 (N=2), P4 (N=0 empty list), P5 (empty and unseen word files
+   give the empty list), P6 ("&" gives cap4 score 1), F1-F4, U1 - all as he wrote; two runs of P1 byte-identical.
+
+MY ATTACKS, BRICK 1 (every refusal must leave the store byte for byte unchanged - checked by sha256 of every file)
+A1 CHAIN line 2, one hex digit of its prev-line field changed: verify exit 1, "ERR line 2: prev chain line sha256 mismatch".
+A2 store with CHAIN 3 lines and no capsule_00000003 file: verify exit 1, names line 3.
+A3 CHAIN line 1 capsule hash in capitals: verify exit 1, line 1 (invalid hex).
+A4 ORPHAN: S1 plus an extra file capsule_00000004.cml.xml that CHAIN does not name: verify exit 0 "OK 3" (it cannot see
+   the extra file - no directory listing); seal draft1 exit 1 (cannot create capsule), CHAIN unchanged. The store is stuck
+   with verify saying OK. Same state a failed CHAIN append would leave (capsule is written before the append).
+A5 copy S1 0 -> exit 2; copy S1 123456789 -> exit 2; copy S1 4 -> exit 1, no out file; copy from a tampered store's
+   capsule 2 -> exit 0 (copy does not verify; the WO does not ask it to).
+A6 draft with CRLF line ends -> seal exit 1, nothing written.
+A7 draft without final LF -> seal exit 1, nothing written.
+A8 draft with an item named prev one level down (not top level) -> seal exit 0, verify OK.
+A9 draft with planted 8-bit byte (0xC3) -> seal exit 1, nothing written.
+A10 seal into a store whose capsule 2 was tampered -> exit 1, nothing written.
+
+MY ATTACKS, BRICK 2 (store_s5 fixture unless named; a refusal writes no out file)
+R1 words "none": cap1 score 1 (the sealed prev child's value "none" is scored like her words). Listed as a FINDING for
+   the team: the seal writes that value, not she.
+R2 words = sha256 of capsule 1's file: cap2 score 1 (same reason).
+R3 capsule 3 tampered (copy of store), fresh out path: exit 1 naming line 3, out not created.
+R4 N "1234567890" (10 digits) -> exit 2; N "-1" -> exit 2; N "" impossible from shell, skipped.
+R5 words file without final LF -> exit 1, no out. Words file with byte 0xC3 -> exit 1, no out.
+R6 LONG VALUE: a store sealed by brick 1 with one value of 70,000 bytes whose last word is "zebra" past byte 65,535:
+   recall "zebra" exit 0 with the EMPTY list (the value is cut at 65,535 bytes before scoring) - a FINDING.
+   Same store, "zebra" placed at the start: score 1.
+R7 two runs of R1 byte-identical.
