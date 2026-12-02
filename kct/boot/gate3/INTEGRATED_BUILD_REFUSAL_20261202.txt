@@ -1,0 +1,18 @@
+Astra | S1 integrated build | 2026-12-02 21:42 UTC | BLOCKED
+PR 18 source revision ded2ca3aa9c1652e7d6b5382feff55b8926e7bac.
+Required normal kernel translation unit (Makefile KERNEL_NORMAL_OBJS):
+kct/receipts/mothership_2026_11_19/kernel/kmain.c
+Git blob 9548d9405f63f1229da8c7658ec25c2dbf8eea04.
+Source SHA-256 ee1f061fda55fab95a73d695c4b5644a9cd6d01604ea11c040a51b493f208156.
+Frozen lane SHA-256 d53c902f59762267b1be07eec7727a81bd80e5d996f381a44fea8d9e26cd1d58
+matched the branch manifest (sha256sum -c exit 0).
+Prediction filed before run: lane refuses kernel.h at line 1, before m0 or hex2.
+From the frozen toolchain root, with the exact source copied to scratch:
+kct/lane_fixed/kct_cc_lane < "$d/kmain.c" > "$d/kmain.M1" 2> "$d/diagnostic"
+kct_cc: kernel.h
+kct_cc: error 64 at line 1 of "<stdin>"
+Lane exit 64. Stopped at first refusal. The kernel entry unit needs a KCT-compatible
+header path and definitions before the integrated build can advance.
+Normal and planted variants: build blocked before link; no ELF hashes.
+Boot A and Boot B: unrun; no COM1, CR2, or __night_start comparison.
+The separate pure-v2 rebuild on main targets its own kmain fixture.
