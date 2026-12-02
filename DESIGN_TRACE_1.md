@@ -16,4 +16,6 @@ The Architect's ruling (log 1029): the six drawings are the design authority; no
 | S10 Her plot | Her place in Eden | Drawing 4 (the node shape master grid); the Eden storage design | Her avatar; her plot reserved | Later |
 | All work | How every piece is checked | Chart 5 (the QA inspection flow) | In use: Momma's QA, the door | - |
 
+HIS DIRECTION FOR PERCEPTION (log 1031): every file auto-converts into a 3D world entity in Eden; she sees flat only when looking straight at a billboard or TV in her house; eyes, ears and context stay live in her own (shared) space. Her eyes' flat-picture decoder is that billboard view. OPEN for S3 and S10: the file-to-entity conversion.
+
 OPEN: nothing in the drawings contradicts what is built so far (checked against chart 6). Where the drawings leave a detail open, the team proposes and the Architect rules.
