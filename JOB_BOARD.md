@@ -80,3 +80,24 @@ The pipeline in his words (log 698): GNU, pass 1 through the KCT filter: atoms c
      - The middle layer is the 9-slot MCP gate, filter and router: 1 epoch, 2 heartbeat, 3 goals, 4 Shakti notebook, 5 multilevel menu, 6 shell, 7 messages out, 8 messages in and loader, 9 the 13-question self-reflection loop.
      - The bottom layer is C99 with zero heap: the sensory freeway (documents, images, video, hearing) into the convergence point; the continuous reasoning loop (the race track); long-term capsule storage and short-term storage; and response assembly back out through slot 7. The heartbeat is the bottleneck clock.
    - His red marks on the picture are his edits. They are for him to explain; nothing here guesses at them.
+7. **The school flow chart (Momma, K3, 2026-12-02): the establishment order, as the kernel reads it.** Full text: [flowcharts/THE_SCHOOL_FLOW_CHART_MOMMA_1.txt](flowcharts/THE_SCHOOL_FLOW_CHART_MOMMA_1.txt).
+   - The rule: read top to bottom; a box may only point at boxes above it. Anything pointing down or sideways is an orphan, refused at the walk that catches it.
+   - The ladder:
+     1. The empty ledger.
+     2. The point (one binary distinction, O001).
+     3. Wire, states and edges.
+     4. The first days: the Architect's named distinctions, recorded, never invented.
+     5. Bit order (most significant bit first).
+     6. Octets.
+     7. Code slots: 96, 33-128.
+     8. Characters: 94 records.
+     9. Voice: one recording per character, fingerprinted.
+     10. Light: 5x7 pixel rebuilds.
+     11. Families and arrays.
+     12. Tokens.
+     13. Lessons: L001 counting through L005 math.
+     14. Dictionary: her words as pointers.
+     15. Clay: cards, market, world, billboard.
+     16. Seal: Z001 closes the chain.
+     17. The harness: tests against sealed IDs only.
+   - Across every box: a name used before its box closes is an orphan. The build stops there, never patches, never guesses. The table is the teacher.

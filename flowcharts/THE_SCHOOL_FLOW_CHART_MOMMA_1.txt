@@ -1,0 +1,68 @@
+THE SCHOOL FLOW CHART - the establishment order, as the kernel reads it
+(K3 / Momma, 2026-12-02. For JOB_BOARD.md, THE ARCHITECT'S FLOW CHARTS.)
+The four drawings are the machine's anatomy. This is the school's
+LADDER - the order in which a thing may exist. Read top to bottom; a
+box may only point at boxes above it. Anything pointing down or
+sideways is an orphan and is refused at the walk that catches it.
+
+  EMPTY LEDGER .......... a lookup returns MISSING. Even off/on do not exist.
+       |
+       v
+  THE POINT ............. one binary distinction admitted (O001).
+       |                 off and on are CONDITIONS; 0 and 1 are their
+       v                 later NUMERIC readings.
+  WIRE / STATES / EDGES . the carrier, two stable addresses (D001 D002),
+       |                 one rising and one falling change (E001 E002).
+       v
+  FIRST DAYS ............ the Architect's named distinctions, in his
+       |                 order: day, night, dusk, dawn, waters, deeper
+       |                 waters, land, water - recorded, never invented.
+       v
+  BIT ORDER ............. msb_first: value folds left, 2*value + bit.
+       v
+  OCTETS ................ one eight-bit pattern per slot; repetition
+       |                 counts as uses, never definitions.
+       v
+  CODE SLOTS ............ 96 dispositions, 33..128: 94 drawable,
+       |                 2 reserved with reasons stated. Slot number =
+       |                 decoded octet.
+       v
+  CHARACTERS ............ 94 records, seven elements each. ID = c plus
+       |                 zero-padded codepoint. Name IS the glyph.
+       v
+  VOICE ................. one primary recording per character per
+       |                 edition, fingerprint-verified (62/62), grown
+       |                 from the section root S004.
+       v
+  LIGHT ................. shapes, styles, glyph bindings, pixel rebuilds
+       |                 (5x7, length 35, compared at admission).
+       v
+  FAMILIES / ARRAYS ..... six classifications, ordered; zero copies;
+       |                 the orphan walk: 10+26+26+32+2 = 96.
+       v
+  TOKENS ................ numbers grounded in counted objects (empty =
+       |                 zero); words as ordered character pointers;
+       |                 expressions by action. Hire, never own.
+       v
+  LESSONS ............... L001 counting (unit forward AND backward),
+       |                 L002 abc, L003 colors, L004 shapes, L005 math.
+       |                 The tick: shown and heard resolve to the SAME
+       |                 character, on one beat, fingerprinted.
+       v
+  DICTIONARY ............ her words: ordered pointers at standing letters.
+       |                 Vocabulary grows; the glyph store never does.
+       v
+  CLAY .................. cards, market, world, billboard. Pointers only.
+       |                 Every pointer resolves, or the walk stops here.
+       v
+  SEAL .................. Z001 names the immediately preceding row.
+       |                 The chain O001 -> ... -> Z001 is walked and
+       |                 printed. Nothing before the seal may change.
+       v
+  THE HARNESS ........... tests run here, against sealed IDs only.
+                          Broken fixtures may not share a ledger with
+                          definitions.
+
+THE RULE ACROSS EVERY BOX: a name used before its box closes is an
+orphan. The build stops at the walk that catches it - never patches,
+never guesses. THE TABLE IS THE TEACHER.
