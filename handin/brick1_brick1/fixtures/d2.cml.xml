@@ -1,0 +1,6 @@
+<item name="capsule">
+  <item name="moment" value="2 + 2 = 4"/>
+  <item name="checks">
+    <item name="math" value="4 &amp; 4 agree"/>
+  </item>
+</item>

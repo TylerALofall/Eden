@@ -1,0 +1,6 @@
+<item name="capsule">
+  <item name="a">
+    <item name="b" value="x"/>
+  </item>
+  <item name="a" value="y"/>
+</item>

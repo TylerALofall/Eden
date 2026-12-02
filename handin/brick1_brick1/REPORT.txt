@@ -1,0 +1,69 @@
+REPORT.txt - brick 1, kct_capsule (the capsule store), window brick1 (Claude Duet), 2026-12-02.
+Order: kct/team/WO_SHAKTI_LOOP_BRICKS_1.txt, brick 1. Base: claude/shakti-loop-bricks.
+
+RESULT: brick 1 is built and proven. P1-P20 as predicted, with the two misses of P1 below (first two build attempts).
+
+FINGERPRINTS
+  source  kct_capsule.c   ec8c5d5a125d6137b4c268e9c4f9937e4493b89c4efc053b48592a65c6316c99
+  program (built twice, the same bytes; not shipped - rebuild it with the frozen chain)
+                          5af5c56723df043956862c3d37eb769a5e3dbe07941a279162cc396ba4160d7e
+  Build: kct/lane_fixed/kct_cc_lane < kct_capsule.c > a.M1 ; layer5_m0/m0 < a.M1 > a.hex2 ;
+         layer3_hex2_gen2/hex2_gen2 < a.hex2 > kct_capsule   (from the trunk root, every stage exit 0)
+  It includes kct_argc.c, kct_arg.c, kct_sha256.c from kct/lib (the lane says "includes 3 tree 0 pragmas 0").
+  No heap, no float, no cast, system calls open/read/write/close only (flags 0, 193, 1089).
+
+COMMANDS
+  kct_capsule seal <store> <draft>     seal the draft as the next capsule; prints "sealed <n> <sha256>"
+  kct_capsule verify <store>           walk the whole CHAIN; prints "ok <count>"
+  kct_capsule copy <store> <n> <out>   copy capsule n whole to a new file (never over an existing one)
+  Exit 0 done, 1 refused (one line on stderr starting "kct_capsule: "), 2 usage.
+
+MET / MISSED (PREDICT.txt was written before the first build)
+  P1  MISSED TWICE, then met. Attempt 1: lane exit 78 - my function was named name_free and the heap gate refuses
+      any name holding "free"; renamed name_unused. Attempt 2: lane exit 20 (m2 error 20 at byte 6028) - an array
+      size written "D + 2"; the compiler takes a plain number or a macro of one; now MARK_CAP 66. Attempt 3: all
+      stages 0, both builds, cmp 0. Rebuilt again after the proofs into a fresh folder: cmp 0 with the program the
+      proofs ran.
+  P2-P20 all met, exactly as written (RUN_LOG.txt has every command and exit code). Highlights:
+      P5 capsules and CHAIN byte for byte == expect/ (written by hand before the run);
+      P9-P11 every planted foe refused, naming the right line;
+      P12 seal and copy refuse a broken store and write nothing (CHAIN sha256 the same before and after);
+      P13 all 11 malformed drafts refused, store unchanged;
+      P18 a second store by build b == the first (diff -r 0);
+      P20 THE KNOWN LIMIT, said before the run: a store with its last CHAIN line and last capsule taken off still
+      verifies ("ok 2"). The tail has no anchor outside the store. Whoever holds the head (the count, or the last
+      line's sha256) elsewhere closes it - brick 2 or the loop must keep that anchor, not this program.
+  The proof run was done twice into two fresh benches; outputs the same (diff 0).
+
+READINGS I CHOSE (PROPOSED - each is a QUESTION line in team_chat/brick1.txt; the team decides)
+  R1 CHAIN line = "<n 8 digits> <sha256 of capsule file> <sha256 of previous line without its byte 10 | none>".
+  R2 Draft grammar: one item per line, the line forms listed in PREDICT.txt R2; no tab, no blank line, depth <= 64.
+  R3 prev is the capsule's second line; a draft that already has a top-level prev is refused.
+  R4 seal walks the whole store first; capsule file written create-new first, then the CHAIN line appended.
+  R5 copy walks the whole store first.
+  R6 no CHAIN.txt = not a store (exit 1); an empty CHAIN.txt = a store of 0.
+  R7 verify also checks every capsule's shape.
+
+THINGS THE TEAM SHOULD KNOW
+  1 TAB: the order's 7-bit allows byte 9; R2 refuses a tab in a draft (one indentation, spaces only). A QUESTION.
+  2 ORPHAN CAPSULE: seal writes the capsule file, then appends the CHAIN line. If the append fails in between,
+    the capsule file is left with no CHAIN line, and the next seal is refused ("the capsule file exists") until a
+    person looks. Nothing is lost or overwritten; it stops loud. Not tested (I could not make an append fail
+    from inside a test without host tricks). Said here so nobody is surprised.
+  3 FIXTURE m07 (a draft holding UTF-8 bytes, which must be refused) is NOT shipped - a shipped file must be 7-bit.
+    run_tests.sh makes it on the bench with printf octal escapes (the same bytes as my first fixture, cmp 0). The
+    rerun with the bench-made m07 gave the same results as the first run.
+  4 HAND-IN SHAPE: the order's section 10 says "as a zip"; I followed the coordinator's process - a branch based
+    on claude/shakti-loop-bricks adding only handin/brick1_brick1/ and my chat file. Say if the zip is wanted too.
+  5 SLIP, OWNED: my claim commit 56f7ea9 put two chat files (brick1.txt and brick2.txt) in one commit; the rule is
+    one file per chat commit. No other file was touched.
+
+HOST TOOLS USED, OWNED (eyes and test fixtures only, nothing that ships):
+  sed on my own source to make the two build fixes above; mkdir for benches (our programs have no mkdir); cp, sed,
+  head to plant foes in COPIES; cmp, diff, sha256sum, xmllint, grep to look; printf for the bench-made m07; cat to
+  join the run output under the RUN_LOG head. Expected files and fixtures were written with the Write tool.
+  No Python, no gcc, no make.
+
+NOT DONE / NOT CHECKED
+  The orphan-capsule case (2 above) is not tested. Nothing was checked on a second machine. The program is not
+  installed in the trunk - the door does that.

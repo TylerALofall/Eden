@@ -1,0 +1,235 @@
+RUN_LOG.txt - brick 1, kct_capsule, window brick1 (Claude Duet), 2026-12-02. Every command with its exit code.
+Run from the trunk root (Eden, branch claude/shakti-loop-bricks at 3173285). SRC = kct_capsule.c in this folder.
+Paths in the proof run are shortened: BENCH = a new bench folder the script made; b1 = this hand-in folder.
+The proof run's output was captured by a host shell redirect and joined under this head with cat (owned in REPORT.txt).
+
+== BUILD ATTEMPT 1 (before any proof)
+$ kct/lane_fixed/kct_cc_lane < SRC > a.M1
+kct_cc: name_free / error 78 at line 855
+exit 78
+  The heap gate refuses any name holding "free" (law 1, log 185 and 717). My function name_free was renamed
+  name_unused (host sed on my own source). Nothing else changed.
+
+== BUILD ATTEMPT 2
+$ kct/lane_fixed/kct_cc_lane < SRC > a.M1
+m2: error 20 at byte 6028
+exit 20
+  Found by cutting the source after each function and adding a stub main (first failing cut at line 95), then a
+  probe of one line, "long mark[D + 2];", which gave error 20 at byte 17: an array size must be a plain number
+  or a macro of one. Fixed: #define MARK_CAP 66 and long mark[MARK_CAP]; (host sed on my own source).
+
+== BUILD 3, twice (the hand-in source, sha256 ec8c5d5a125d6137b4c268e9c4f9937e4493b89c4efc053b48592a65c6316c99),
+   rebuilt again into a fresh folder after the proofs, output as printed:
+$ kct/lane_fixed/kct_cc_lane < SRC > a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+exit 0
+$ layer5_m0/m0 < a.M1 > a.hex2
+exit 0
+$ layer3_hex2_gen2/hex2_gen2 < a.hex2 > kct_capsule_a
+exit 0
+$ kct/lane_fixed/kct_cc_lane < SRC > b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+exit 0
+$ layer5_m0/m0 < b.M1 > b.hex2
+exit 0
+$ layer3_hex2_gen2/hex2_gen2 < b.hex2 > kct_capsule_b
+exit 0
+$ cmp kct_capsule_a kct_capsule_b
+exit 0
+$ cmp kct_capsule_a (this rebuild) kct_capsule_a (the program the proofs ran)
+exit 0
+$ sha256sum
+5af5c56723df043956862c3d37eb769a5e3dbe07941a279162cc396ba4160d7e  kct_capsule_a
+5af5c56723df043956862c3d37eb769a5e3dbe07941a279162cc396ba4160d7e  kct_capsule_b
+
+== THE PROOF RUN: sh run_tests.sh <kct_capsule_a> <kct_capsule_b> <this folder> <new bench>   (script exit 0)
+   Run twice into two fresh benches; the two outputs, paths shortened, are the same (diff exit 0). The second run:
+== P2-P4 seal d1 d2 d3
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/d1.cml.xml
+sealed 00000001 14764aa3927a7c6886583d821422dd31604ed9b55eabdedb956f9eddba0f55cd
+exit 0
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/d2.cml.xml
+sealed 00000002 55f84cabfcab9abb12a806cbd905ee8c000bd991bb7b5cb2211f5fea1b02b268
+exit 0
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/d3.cml.xml
+sealed 00000003 b7f008397810b65420bc35e4c614d4b48ecbaa09bbde34371a52bdf2f6799f08
+exit 0
+== P5 cmp against expect
+$ cmp BENCH/store/capsule_00000001.cml.xml b1/expect/capsule_00000001.cml.xml
+exit 0
+$ cmp BENCH/store/capsule_00000002.cml.xml b1/expect/capsule_00000002.cml.xml
+exit 0
+$ cmp BENCH/store/capsule_00000003.cml.xml b1/expect/capsule_00000003.cml.xml
+exit 0
+$ cmp BENCH/store/CHAIN.txt b1/expect/CHAIN.txt
+exit 0
+== P6 verify
+$ bench1/kct_capsule_a verify BENCH/store
+ok 3
+exit 0
+== P7 xmllint
+$ xmllint --noout BENCH/store/capsule_00000001.cml.xml BENCH/store/capsule_00000002.cml.xml BENCH/store/capsule_00000003.cml.xml
+exit 0
+== P8 copy
+$ bench1/kct_capsule_a copy BENCH/store 2 BENCH/c2
+exit 0
+$ cmp BENCH/c2 BENCH/store/capsule_00000002.cml.xml
+exit 0
+$ bench1/kct_capsule_a copy BENCH/store 2 BENCH/c2
+kct_capsule: refused: the output file exists or cannot be made
+exit 1
+$ cmp BENCH/c2 BENCH/store/capsule_00000002.cml.xml
+exit 0
+$ bench1/kct_capsule_a copy BENCH/store 4 BENCH/c4
+kct_capsule: refused: the store has no capsule with that number
+exit 1
+$ test -e BENCH/c4
+exit 1
+$ bench1/kct_capsule_a copy BENCH/store 00000003 BENCH/c3
+exit 0
+$ cmp BENCH/c3 BENCH/store/capsule_00000003.cml.xml
+exit 0
+== P9 foe 1: one byte of capsule 2
+$ cmp BENCH/T1/capsule_00000002.cml.xml BENCH/store/capsule_00000002.cml.xml
+BENCH/T1/capsule_00000002.cml.xml BENCH/store/capsule_00000002.cml.xml differ: char 155, line 3
+exit 1
+$ bench1/kct_capsule_a verify BENCH/T1
+kct_capsule: refused: verify: line 2 fails: the capsule's fingerprint differs from its CHAIN line
+exit 1
+== P10 foe 2: CHAIN line 3 third field; foe 3: line 1 second field
+$ cmp BENCH/T2/CHAIN.txt BENCH/store/CHAIN.txt
+BENCH/T2/CHAIN.txt BENCH/store/CHAIN.txt differ: char 293, line 3
+exit 1
+$ bench1/kct_capsule_a verify BENCH/T2
+kct_capsule: refused: verify: line 3 fails: the previous-line fingerprint differs
+exit 1
+$ cmp BENCH/T3/CHAIN.txt BENCH/store/CHAIN.txt
+BENCH/T3/CHAIN.txt BENCH/store/CHAIN.txt differ: char 10, line 1
+exit 1
+$ bench1/kct_capsule_a verify BENCH/T3
+kct_capsule: refused: verify: line 1 fails: the capsule's fingerprint differs from its CHAIN line
+exit 1
+== P11 foe 4: CHAIN lost its last byte 10
+$ bench1/kct_capsule_a verify BENCH/T4
+kct_capsule: refused: verify: line 3 fails: the last CHAIN line is not ended by byte 10
+exit 1
+== P12 seal and copy refuse a broken store
+2ede404bcf57e98513f9270e18d489f91e153d1881b73f94580af52bbf4755ee  BENCH/T1/CHAIN.txt
+$ bench1/kct_capsule_a seal BENCH/T1 b1/fixtures/d1.cml.xml
+kct_capsule: refused: the store does not verify: line 2 fails: the capsule's fingerprint differs from its CHAIN line
+exit 1
+2ede404bcf57e98513f9270e18d489f91e153d1881b73f94580af52bbf4755ee  BENCH/T1/CHAIN.txt
+$ test -e BENCH/T1/capsule_00000004.cml.xml
+exit 1
+$ bench1/kct_capsule_a copy BENCH/T1 1 BENCH/x1
+kct_capsule: refused: the store does not verify: line 2 fails: the capsule's fingerprint differs from its CHAIN line
+exit 1
+$ test -e BENCH/x1
+exit 1
+== P13 malformed drafts
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m01_root_not_capsule.cml.xml
+kct_capsule: refused: the draft's first line is not <item name="capsule">
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m02_value_and_ref.cml.xml
+kct_capsule: refused: the draft is not well-formed one shape: line 2 fails: not one item in the one shape
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m03_unclosed.cml.xml
+kct_capsule: refused: the draft is not well-formed one shape: line 2 fails: the root is not closed
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m04_twin_siblings.cml.xml
+kct_capsule: refused: the draft is not well-formed one shape: line 3 fails: two siblings with one name
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m05_has_prev.cml.xml
+kct_capsule: refused: the draft is not well-formed one shape: line 2 fails: two siblings with one name
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m06_bare_amp.cml.xml
+kct_capsule: refused: the draft is not well-formed one shape: line 2 fails: a value holds a byte it may not hold or is not closed
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store BENCH/m07_not_7bit.cml.xml
+kct_capsule: refused: the draft is not bytes 10 and 32-126 ended by byte 10
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m08_no_end_byte.cml.xml
+kct_capsule: refused: the draft is not bytes 10 and 32-126 ended by byte 10
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m09_after_root.cml.xml
+kct_capsule: refused: the draft is not well-formed one shape: line 3 fails: a line after the root closed
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m10_ref_not_rooted.cml.xml
+kct_capsule: refused: the draft is not well-formed one shape: line 2 fails: a ref does not start with /
+exit 1
+$ bench1/kct_capsule_a seal BENCH/store b1/fixtures/m11_twin_after_children.cml.xml
+kct_capsule: refused: the draft is not well-formed one shape: line 5 fails: two siblings with one name
+exit 1
+$ cmp BENCH/store/CHAIN.txt b1/expect/CHAIN.txt
+exit 0
+$ test -e BENCH/store/capsule_00000004.cml.xml
+exit 1
+== P14 the same name under two parents
+$ bench1/kct_capsule_a seal BENCH/G b1/fixtures/g01_same_name_other_parent.cml.xml
+sealed 00000001 7ca2f3963a63d5da5ca90a5d3bae251107e1faafa8de06b0fd7a7d928c636921
+exit 0
+$ bench1/kct_capsule_a verify BENCH/G
+ok 1
+exit 0
+== P15 a capsule file already there, no CHAIN
+$ bench1/kct_capsule_a seal BENCH/E b1/fixtures/d1.cml.xml
+kct_capsule: refused: the capsule file exists or cannot be made
+exit 1
+$ cmp BENCH/E/capsule_00000001.cml.xml b1/fixtures/d1.cml.xml
+exit 0
+$ test -e BENCH/E/CHAIN.txt
+exit 1
+== P16 no CHAIN, empty CHAIN
+$ bench1/kct_capsule_a verify BENCH/N
+kct_capsule: refused: the store has no CHAIN.txt
+exit 1
+$ bench1/kct_capsule_a verify BENCH/Z
+ok 0
+exit 0
+== P17 usage
+$ bench1/kct_capsule_a
+usage: kct_capsule seal <store> <draft>
+       kct_capsule verify <store>
+       kct_capsule copy <store> <n> <out>
+exit 2
+$ bench1/kct_capsule_a seal BENCH/store
+usage: kct_capsule seal <store> <draft>
+       kct_capsule verify <store>
+       kct_capsule copy <store> <n> <out>
+exit 2
+$ bench1/kct_capsule_a fly BENCH/store
+usage: kct_capsule seal <store> <draft>
+       kct_capsule verify <store>
+       kct_capsule copy <store> <n> <out>
+exit 2
+$ bench1/kct_capsule_a copy BENCH/store x BENCH/y
+usage: kct_capsule seal <store> <draft>
+       kct_capsule verify <store>
+       kct_capsule copy <store> <n> <out>
+exit 2
+== P18 a second store by build b
+$ bench1/kct_capsule_b seal BENCH/ST2 b1/fixtures/d1.cml.xml
+sealed 00000001 14764aa3927a7c6886583d821422dd31604ed9b55eabdedb956f9eddba0f55cd
+exit 0
+$ bench1/kct_capsule_b seal BENCH/ST2 b1/fixtures/d2.cml.xml
+sealed 00000002 55f84cabfcab9abb12a806cbd905ee8c000bd991bb7b5cb2211f5fea1b02b268
+exit 0
+$ bench1/kct_capsule_b seal BENCH/ST2 b1/fixtures/d3.cml.xml
+sealed 00000003 b7f008397810b65420bc35e4c614d4b48ecbaa09bbde34371a52bdf2f6799f08
+exit 0
+$ diff -r BENCH/store BENCH/ST2
+exit 0
+== P19 7-bit
+$ grep -rlP [^\x09\x0a\x20-\x7e] BENCH/store BENCH/ST2 BENCH/G BENCH/c2 BENCH/c3
+exit 1
+== P20 the limit: last line and capsule taken off
+$ bench1/kct_capsule_a verify BENCH/T5
+ok 2
+exit 0
+== done

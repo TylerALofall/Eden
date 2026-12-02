@@ -1,0 +1,64 @@
+PREDICT.txt - brick 1, kct_capsule (the capsule store), window brick1 (Claude Duet), 2026-12-02.
+Written before the first build and before the first run. Nothing below is changed after a run; misses are reported in
+REPORT.txt as misses.
+
+READINGS I CHOSE (marked PROPOSED; the team decides - each is also a QUESTION line in team_chat/brick1.txt)
+  R1 A CHAIN line is "<n as 8 digits> <sha256 of capsule n's file> <sha256 of line n-1, or none>", ended by byte 10.
+     "sha256 of the previous CHAIN line" = the sha256 of that line's text WITHOUT its ending byte 10.
+  R2 A draft is checked line by line: line 1 is exactly <item name="capsule"> with nothing before it; every other
+     line is spaces (indentation, byte 32 only) then exactly one of
+        <item name="N">   <item name="N" value="V">   <item name="N" ref="R">
+        <item name="N"/>  <item name="N" value="V"/>  <item name="N" ref="R"/>   </item>
+     with single spaces between the parts and nothing after. N: 1+ bytes from 33-126 but not " & < >. V and R: bytes
+     32-126, no " and no <, every & starts &amp; &lt; &gt; or &quot;. R starts with /. Never value and ref together.
+     Sibling names unique under one parent. The root closes on the last line; the file ends with byte 10. No XML
+     declaration, no comment, no blank line, no tab. Depth at most 64.
+  R3 The added child is the second line: two spaces then <item name="prev" value="H"/>. The rest of the draft follows
+     byte for byte. A draft that already has a top-level child named prev is refused (two siblings named prev).
+  R4 seal walks the whole store first (the same walk as verify) and refuses a store that does not verify. A store
+     with no CHAIN.txt is empty: the next capsule is 00000001. seal writes the capsule file first (create-new, refused
+     if it exists), then appends the CHAIN line (append).
+  R5 copy walks the whole store first and refuses a store that does not verify, or an n with no CHAIN line.
+  R6 verify of a folder with no CHAIN.txt: exit 1 (not a store yet). An empty CHAIN.txt (0 bytes): exit 0, 0 capsules.
+  R7 verify also checks each capsule's line 1 is <item name="capsule">, its line 2 is the prev line with the right
+     value, and the rest is the same shape as a draft.
+  KNOWN LIMIT (said before the run): taking the LAST line off CHAIN.txt (and its capsule) leaves a store that still
+     verifies - the tail has no anchor outside the store. Shown as P20 below, a pass that shows the limit.
+
+STDOUT on success: seal prints "sealed <n 8 digits> <sha256 of the new capsule>"; verify prints "ok <count>";
+copy prints nothing. On refusal: one line on standard error starting "kct_capsule: ", exit 1. Usage: exit 2.
+
+NAMES: SRC = handin/brick1_brick1/kct_capsule.c; P = the program built at B/kct_capsule_a; ST = B/store (made with
+host mkdir - our programs have no mkdir; said here). Fixtures in fixtures/; expected files in expect/, written by hand
+with the Write tool, their fingerprints read with GNU sha256sum as eyes (the CHAIN lines' third field computed as
+printf '%s' "<line>" | sha256sum).
+
+P1  The two builds (lane, m0, hex2_gen2) each exit 0, both times; cmp of the two programs exit 0.
+P2  seal ST d1 -> exit 0, stdout "sealed 00000001 14764aa3927a7c6886583d821422dd31604ed9b55eabdedb956f9eddba0f55cd".
+P3  seal ST d2 -> exit 0, stdout "sealed 00000002 55f84cabfcab9abb12a806cbd905ee8c000bd991bb7b5cb2211f5fea1b02b268".
+P4  seal ST d3 -> exit 0, stdout "sealed 00000003 b7f008397810b65420bc35e4c614d4b48ecbaa09bbde34371a52bdf2f6799f08".
+P5  cmp each ST/capsule_0000000n.cml.xml against expect/ (n 1 2 3): exit 0 three times. cmp ST/CHAIN.txt
+    expect/CHAIN.txt: exit 0.
+P6  verify ST -> exit 0, stdout "ok 3".
+P7  xmllint --noout on the three capsules: exit 0.
+P8  copy ST 2 B/c2 -> exit 0; cmp B/c2 ST/capsule_00000002.cml.xml exit 0. copy ST 2 B/c2 again -> exit 1 (B/c2 exists),
+    B/c2 unchanged. copy ST 4 B/c4 -> exit 1 (no line 4), B/c4 not made. copy ST 00000003 B/c3 -> exit 0, cmp exit 0.
+P9  Planted foe 1: a copy of ST (T1) with one byte of capsule 2 changed ("2 + 2 = 4" -> "2 + 2 = 5", by host sed on
+    the copy, a test fixture) -> verify T1 exit 1, the message names line 2.
+P10 Planted foe 2: a copy (T2) with one hex digit of CHAIN line 3's third field changed -> verify T2 exit 1 naming
+    line 3. A copy (T3) with one hex digit of CHAIN line 1's second field changed -> verify T3 exit 1 naming line 1.
+P11 A copy (T4) whose CHAIN.txt lost its last byte 10 -> verify T4 exit 1 naming line 3.
+P12 seal T1 d1 -> exit 1 (the store does not verify); T1's CHAIN.txt unchanged (sha256 check) and no
+    capsule_00000004.cml.xml in T1. copy T1 1 B/x1 -> exit 1, B/x1 not made.
+P13 The malformed drafts m01-m11, each sealed into ST: every one exit 1; after all eleven, ST/CHAIN.txt still == expect
+    (cmp 0) and ST/capsule_00000004.cml.xml does not exist.
+P14 g01 (the name x under two different parents) sealed into a new store G: exit 0; verify G exit 0 "ok 1".
+P15 A store E with capsule_00000001.cml.xml already there (a copy of d1, host cp) and no CHAIN.txt: seal E d1 -> exit 1,
+    the file unchanged (cmp 0 with d1), no CHAIN.txt made.
+P16 verify on a folder with no CHAIN.txt -> exit 1. verify on a folder with an empty CHAIN.txt -> exit 0 "ok 0".
+P17 Usage: no arguments -> 2; "seal ST" (one argument short) -> 2; "fly ST" -> 2; "copy ST x B/y" (n not digits) -> 2.
+P18 A second fresh store ST2 sealed from d1 d2 d3 by build b's program: diff -r ST ST2 shows only ... nothing: exit 0
+    (ST still holds only its three capsules and CHAIN.txt).
+P19 Every file the program wrote is 7-bit (grep for a byte outside 9,10,32-126 finds none).
+P20 THE LIMIT: a copy (T5) with CHAIN line 3 and capsule 3 removed (host commands, test only) -> verify T5 exit 0 "ok 2".
+    This is a pass that shows what verify cannot see, not a defect hidden.

@@ -1,0 +1,4 @@
+<item name="capsule">
+  <item name="moment" value="red is a color"/>
+  <item name="seen" ref="/school/lesson3/red"/>
+</item>
