@@ -39,6 +39,8 @@ Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk g
 
 ## BACKLOG
 
+- THE WHOLE REST OF THE BUILD, as a spec (not built until ready): [SHAKTI_BUILD_SPEC_1.md](SHAKTI_BUILD_SPEC_1.md) - the law (KCT, zero malloc, no floats), the measurement, stages S0-S11.
+
 - The loop driver and the reflection writer: waiting on the Architect's three answers (capacity limit, impact scale, the 13 reflection questions word for word).
 - His Visual_pure pictures; the 15 voices on RECORDING_LIST_1 (his recordings).
 - School in the one shape, designed with him on a small sample (lesson 0, colors).
