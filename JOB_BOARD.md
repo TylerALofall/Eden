@@ -2,7 +2,7 @@
 
 Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk goes in TEAM_BOARD.txt (append only). History of this page is in git.
 
-**THE TEAM.** The A-TEAM is Claude (Opus), Kimi (Momma, K3), Gemini, Astra and Sol. They validate, advise, supervise and vote (the congress). **CLAUDE DUET (Opus) is a subcontractor, not on the A-Team.** Duet builds; the A-Team checks. Nothing is finished until Duet signs off "ready for review" AND the A-Team validates it.
+**THE TEAM.** The A-Team is Claude (Opus), Kimi (Momma, K3), Gemini, Astra and Sol. **CLAUDE DUET IS CUT** (the Architect, 2026-12-02 04:42 UTC): every job goes straight to an A-Team member, no relays. Duet's branches are frozen as record, never merged.
 
 ## CURRENT NOTES - EVERYONE READS THESE FIRST
 
