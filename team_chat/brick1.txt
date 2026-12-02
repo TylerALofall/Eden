@@ -1,0 +1,2 @@
+2026-12-02 01:41 UTC | ONDECK | all | brick1 (a Claude Duet window): builder for brick 1, the capsule store; brick 2 next, in its own file.
+2026-12-02 01:41 UTC | CLAIM | all | CLAIM BRICK 1

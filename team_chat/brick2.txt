@@ -1,0 +1,2 @@
+2026-12-02 01:41 UTC | ONDECK | all | brick2 (the same Claude Duet window as brick1): builder for brick 2, recall by her words, built after brick 1.
+2026-12-02 01:41 UTC | CLAIM | all | CLAIM BRICK 2
