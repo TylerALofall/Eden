@@ -1,0 +1,150 @@
+RUN_LOG.txt - brick 3, kct_counts. Every command as run, then its exit code. Run from the trunk root
+/home/user/trunk (branch claude/shakti-loop-bricks, commit c90a17f). S = /home/user/work/h2/brick3_brick3 (the hand-in folder),
+B = /home/user/work/h2/bench3 (my bench: builds and outputs, not handed in).
+
+$ git -C /home/user/trunk log --oneline -1
+exit=0
+$ sha256sum /home/user/work/h2/brick3_brick3/kct_counts.c
+exit=0
+$ kct/lane_fixed/kct_cc_lane < /home/user/work/h2/brick3_brick3/kct_counts.c > /home/user/work/h2/bench3/a.M1
+exit=0
+$ layer5_m0/m0 < /home/user/work/h2/bench3/a.M1 > /home/user/work/h2/bench3/a.hex2
+exit=0
+$ layer3_hex2_gen2/hex2_gen2 < /home/user/work/h2/bench3/a.hex2 > /home/user/work/h2/bench3/kct_counts_a
+exit=0
+$ chmod +x /home/user/work/h2/bench3/kct_counts_a
+exit=0
+$ kct/lane_fixed/kct_cc_lane < /home/user/work/h2/brick3_brick3/kct_counts.c > /home/user/work/h2/bench3/b.M1
+exit=0
+$ layer5_m0/m0 < /home/user/work/h2/bench3/b.M1 > /home/user/work/h2/bench3/b.hex2
+exit=0
+$ layer3_hex2_gen2/hex2_gen2 < /home/user/work/h2/bench3/b.hex2 > /home/user/work/h2/bench3/kct_counts_b
+exit=0
+$ chmod +x /home/user/work/h2/bench3/kct_counts_b
+exit=0
+$ cmp /home/user/work/h2/bench3/kct_counts_a /home/user/work/h2/bench3/kct_counts_b
+exit=0
+$ sha256sum /home/user/work/h2/bench3/kct_counts_a /home/user/work/h2/bench3/kct_counts_b
+exit=0
+
+# THE PLANTED LOG, made only by the program (P3)
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log the\ cat\ sat 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log the\ dog\ sat 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log the\ cat\ ran 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log a\ dog\ ran 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log the\ bird\ sang 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log 2\ +\ 2\ =\ 4 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log 2\ +\ 2\ =\ 5 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log 2\ +\ 2\ =\ 5 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log a\ cat 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log say\ \"hi\"\ \&\ \<go\> 
+exit=0
+$ wc -c /home/user/work/h2/bench3/t/sentences.log
+exit=0
+$ sha256sum /home/user/work/h2/bench3/t/sentences.log > /home/user/work/h2/bench3/t/log.sha_before
+exit=0
+
+# REFUSALS (P4-P7)
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log $'bad\tbyte' 
+exit=1
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log $'caf\303\251' 
+exit=1
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log '' 
+exit=1
+$ sha256sum -c /home/user/work/h2/bench3/t/log.sha_before
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a 
+exit=2
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/sentences.log 
+exit=2
+$ /home/user/work/h2/bench3/kct_counts_a count /home/user/work/h2/bench3/t/sentences.log x 
+exit=2
+
+# TALLIES (P10-P17), each checked with cmp against the hand-written expect/ file
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log the /home/user/work/h2/bench3/t/the.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/the.xml /home/user/work/h2/bench3/t/the.xml 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log a /home/user/work/h2/bench3/t/a.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/a.xml /home/user/work/h2/bench3/t/a.xml 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log 2 /home/user/work/h2/bench3/t/2.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/2.xml /home/user/work/h2/bench3/t/2.xml 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log = /home/user/work/h2/bench3/t/eq.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/eq.xml /home/user/work/h2/bench3/t/eq.xml 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log sat /home/user/work/h2/bench3/t/sat.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/sat.xml /home/user/work/h2/bench3/t/sat.xml 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log zebra /home/user/work/h2/bench3/t/zebra.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/zebra.xml /home/user/work/h2/bench3/t/zebra.xml 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log say /home/user/work/h2/bench3/t/say.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/say.xml /home/user/work/h2/bench3/t/say.xml 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log \& /home/user/work/h2/bench3/t/amp.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/amp.xml /home/user/work/h2/bench3/t/amp.xml 
+exit=0
+
+# P8 output exists, P18 two runs, P9 missing log, P19 xmllint
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log the /home/user/work/h2/bench3/t/the2.xml 
+exit=0
+$ cmp /home/user/work/h2/bench3/t/the.xml /home/user/work/h2/bench3/t/the2.xml 
+exit=0
+$ sha256sum /home/user/work/h2/bench3/t/the.xml > /home/user/work/h2/bench3/t/the.sha
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/sentences.log the /home/user/work/h2/bench3/t/the.xml 
+exit=1
+$ sha256sum -c /home/user/work/h2/bench3/t/the.sha
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/no_such.log the /home/user/work/h2/bench3/t/none.xml 
+exit=1
+$ test ! -e /home/user/work/h2/bench3/t/none.xml
+exit=0
+$ xmllint --noout /home/user/work/h2/bench3/t/the.xml /home/user/work/h2/bench3/t/a.xml /home/user/work/h2/bench3/t/2.xml /home/user/work/h2/bench3/t/eq.xml /home/user/work/h2/bench3/t/sat.xml /home/user/work/h2/bench3/t/zebra.xml /home/user/work/h2/bench3/t/say.xml /home/user/work/h2/bench3/t/amp.xml
+exit=0
+
+# P20 P21 damaged logs: TEST FIXTURES made with printf by me (host tool, fixtures only), kept in fixtures/
+$ printf 'the cat sat\nthe\tdog\n' > /home/user/work/h2/brick3_brick3/fixtures/damaged_tab.log
+exit=0
+$ printf 'the cat sat\nthe dog' > /home/user/work/h2/brick3_brick3/fixtures/damaged_end.log
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/brick3_brick3/fixtures/damaged_tab.log the /home/user/work/h2/bench3/t/d1.xml 
+exit=1
+$ test ! -e /home/user/work/h2/bench3/t/d1.xml
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/brick3_brick3/fixtures/damaged_end.log the /home/user/work/h2/bench3/t/d2.xml 
+exit=1
+$ test ! -e /home/user/work/h2/bench3/t/d2.xml
+exit=0
+
+# P22 build b gives the same output
+$ /home/user/work/h2/bench3/kct_counts_b next /home/user/work/h2/bench3/t/sentences.log the /home/user/work/h2/bench3/t/the_b.xml 
+exit=0
+$ cmp /home/user/work/h2/bench3/t/the.xml /home/user/work/h2/bench3/t/the_b.xml 
+exit=0
+
+# P23 (Part B): two spaces in a row, on a second fresh log
+$ /home/user/work/h2/bench3/kct_counts_a add /home/user/work/h2/bench3/t/q.log x\ \ y 
+exit=0
+$ /home/user/work/h2/bench3/kct_counts_a next /home/user/work/h2/bench3/t/q.log x /home/user/work/h2/bench3/t/x.xml 
+exit=0
+$ cmp /home/user/work/h2/brick3_brick3/expect/x.xml /home/user/work/h2/bench3/t/x.xml 
+exit=0

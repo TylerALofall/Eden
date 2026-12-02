@@ -1,0 +1,37 @@
+DOOR PREDICTIONS, BRICK 3 (Claude, written before any run of brick 3, 2026-12-02 ~01:35 UTC)
+B1 two builds from the trunk root at 73a99bd: lane 0, m0 0, hex2_gen2 0 each; cmp 0; sha256 1c5215f065cb44df57644f56aee134b51260d70b2dd8c40303e43a690ecafda7.
+B2 the builder's planted log rebuilt by my build (their 10 adds) and their q.log ("x  y"): next the, a, 2, =, sat, zebra, say, &, x -> each cmp 0 with their expect/*.xml.
+MY LOG L, made only by add: "the cat sat" / "the dog sat" / "the cat ran" / "a  cat   sat" / "cat the" / x <y> & "z"
+N1 next the  -> 1 cat 2 ; 2 dog 1                      N2 next cat -> 1 sat 2 ; 2 the 1 ; 3 ran 1 (tie: "the" seen first)
+N3 next sat  -> empty list, exit 0                     N4 next zebra -> empty list, exit 0
+N5 next a    -> 1 cat 1                                N6 next x -> 1 "&lt;y&gt;" 1
+N7 next <y>  -> root value "&lt;y&gt;", 1 "&amp;" 1     N8 next & -> 1 "&quot;z&quot;" 1
+R1 add refused, exit 1, log byte for byte unchanged: a tab; byte 127; bytes 195 169; the empty sentence.
+R2 add of 4,095 bytes -> 0 ; 4,096 bytes -> 1.
+R3 THE GAP: a copy of damaged_end.log (ends "the dog", no byte 10) + add "cat sat" -> exit 0, NOT refused; the file becomes
+   "the cat sat" / "the dogcat sat"; next the -> 1 cat 1 ; 2 dogcat 1. (add never reads the log.)
+R4 next on damaged_tab.log -> 1 ; on damaged_end.log -> 1.     R5 next to an output that exists -> 1, that file unchanged.
+R6 next on a missing log -> 1.
+U1 exit 2: no arguments; "add L"; "next L w"; "bogus"; next with word "a b"; next with word ""; add with one argument too many.
+D1 next the twice into two files -> cmp 0.        E1 a 0-byte log (fixture made with the shell) -> next w -> empty list, exit 0.
+BIG1 fixture of "a b" lines, 1,048,576 bytes -> next a -> 1.   BIG2 1,048,572 bytes -> next a -> 0, 1 b 262143.
+X1 xmllint --noout: every output of an exit-0 next is well-formed.
+
+RESULTS (Claude's bench, 2026-12-02 01:3x UTC; host tools as eyes only: cmp, od, xmllint, sha256sum; the fixtures E0, BIG1,
+BIG2 made with the shell as TEST FIXTURES ONLY):
+B1 MET - build a: lane 0 m0 0 hex2 0; build b: lane 0 m0 0 hex2 0; cmp 0;
+   sha256 1c5215f065cb44df57644f56aee134b51260d70b2dd8c40303e43a690ecafda7 == the builder's.
+B2 MET - 9 of 9 outputs cmp 0 with the builder's expect/*.xml.
+N1-N8 MET (ties by first appearance anywhere; & < > " escaped in the root value and in the list).
+R1 MET (4 refusals, exit 1, log unchanged). R2 MET (4,095 bytes 0; 4,096 bytes 1, no file made).
+R3 MET - AND IT IS THE FINDING BELOW. R4 MET (1, 1). R5 MET (1, the file still "keep"). R6 MET (1).
+U1 MET (seven usages, all 2, no output file made). D1 MET (cmp 0). E1 MET (empty list, exit 0).
+BIG1 MET (refused, 1). BIG2 MET (exit 0, b 262143, 0.018 s). X1 MET (every output well-formed).
+FINDING F-B3-1 (open; asked of the builder as handin/brick3_brick3_2/): add never reads the log, so a log whose last byte
+   is not 10 - a write cut short, or a file damaged from outside - takes the next sentence glued onto its last line, and the
+   damage is then hidden: "the dog" + add "cat sat" became the sentence "the dogcat sat" (R3), and next counts "dogcat".
+   PROPOSED fix: add reads the log first (at most 1,048,575 bytes, as next does) and refuses, writing nothing, unless the
+   log is missing, empty, or passes the same whole-sentences check next uses. Note, not a failure: a sentence of spaces
+   only ("   ") is accepted and holds no words.
+VERDICT: PASS, finding F-B3-1 open. Landed from branch claude/handin-brick3, commit 1333528, folder handin/brick3_brick3/,
+copied by the CShell's copy (15 of 15, diff -r identical).
