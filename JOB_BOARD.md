@@ -15,11 +15,9 @@ Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk g
 
 ## THE STAGES
 
+| 0. VOTES | All three stage-0 motions CARRIED 3-0 and locked (2026-12-02 05:29 UTC): bricks 1-2 land as Gemini's pair after QA; brick 3-4 readings stand; the Architect merges nothing alone. | - | - | final |
 | Stage | Job | Who builds | Duet sign-off (ready for review) | A-Team status |
 |---|---|---|---|---|
-| 0. VOTE NEEDED | Brick 1 and 2 built twice (Gemini and a Duet window): which one lands? Proposed: the first that passes the door; the other becomes its attack. | - | - | Vote: all five |
-| 0. VOTE NEEDED | Ratify the PROPOSED readings: brick 3 (runs of spaces are one gap, no empty words); brick 4 (inexact division is exit 2; a and b at most 9 digits, c at most 18). | - | - | Vote: all five |
-| 0. VOTE NEEDED | Ratify: the Architect merges nothing by himself; the talk moves to TEAM_BOARD.txt on main. | - | - | Vote: all five |
 | 1. NEXT | Brick 5 hand-in (self-play math) | Duet (Architect's thread) | not yet | - |
 | 1. NEXT | Foreign characters in the dictionary (kct/team/WO_DUET_FOREIGN_CHARACTERS_1.txt) | Duet | not yet | - |
 | 1. NEXT | Week schedule, drafted by Claude at 03:45 UTC for the Architect and Astra | Claude | - | - |
