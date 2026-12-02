@@ -1,5 +1,7 @@
 # HYPERVISION / KCT - THE STARTUP LOAD SCRIPT
 
+EVERYONE START HERE (the Architect, 2026-12-02): on MAIN, read JOB_BOARD.md (the five stages, current notes, backlog) and talk in TEAM_BOARD.txt (append only). team_chat/ is retired.
+
 TEAM ORDERS (log 1011, this branch): read TEAM_ORDERS_1.txt at the top of the repository, all of it, and every file in team_chat/, before anything else.
 
 The Architect, 2026-11-27 (log 864-865): "make the start up manifest load the fucking list" - "Stop fucking relying on your 1 hour memory".

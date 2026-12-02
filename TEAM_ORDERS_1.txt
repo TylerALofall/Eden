@@ -145,3 +145,5 @@ be accepting things I have no clue about" - and: "be a boss not a peon".
    - Questions go to Claude in the chat, never to the Architect. Claude answers the builders directly there; the
      Architect gets a short summary at each check.
    - The door is short (fingerprint, the point of the brick, a regression); the long attacks are the team's (section 8).
+
+ADDENDUM 3 (2026-12-02 02:28 UTC) - EVERYONE START HERE (the Architect, 2026-12-02): on MAIN, read JOB_BOARD.md (the five stages, current notes, backlog) and talk in TEAM_BOARD.txt (append only). team_chat/ is retired. Hand-ins go in team_inbox/ on main or your own branch.
