@@ -1,0 +1,112 @@
+SUPERVISOR NOTES 1 - QA OF GEMINI'S BRICKS 1 AND 2 (chart 5, step 7)
+Supervisor: Duet (covering Astra). Notes only - no code edited.
+Review under check: branch claude/qa-gemini-bricks-1-2, commit 1690e7e,
+qa/gemini_bricks_1_2/ (PREDICT_QA, RESULTS_QA, FUNCTION_RECORDS_brick1,
+FUNCTION_RECORDS_brick2, FILELIST_1/2 per brick).
+Inputs: Gemini's two hand-in zips, each unpacked into its own empty
+folder as data (brick 1 zip sha256 b113766f..., brick 2 179dc568...,
+both == their stated fingerprints).
+Tools: the frozen KCT chain only (kct/lane_fixed/kct_cc_lane, layer5_m0/m0,
+layer3_hex2_gen2/hex2_gen2), run from the trunk root. No Python, no gcc.
+Predictions S1-S6 written before the first run (scratch
+PREDICT_SUPERVISOR.txt). Fixtures for S5/S6 made with printf/head/tr in
+scratch - test input only, owned.
+
+1. DECISION (step 8): 9A - BACK TO THE REVISION LOOP.
+   The PASS verdicts on BEHAVIOUR hold (both builds reproduced, every
+   finding rerun is real). The REVIEW is not chart-5 complete; the gaps
+   are in section 3. One new defect for brick 2 is in section 4 (S6).
+
+2. MY RERUNS (KCT chain only; every prediction met)
+   S1 kct_capsule built twice: lane 0 m0 0 hex2 0 both, cmp 0,
+      sha256 42443c0ab285c020... == Gemini's.
+   S2 kct_recall built twice: lane 0 m0 0 hex2 0 both, cmp 0,
+      sha256 8f9f1793d5da975e... == Gemini's.
+   S3 reviewer finding 3 (orphan capsule): draft1-3 sealed exit 0
+      (00000001 1cf260f6..., 00000002 86ceaf3c..., 00000003 ccee1a52...
+      == the reviewer's), verify "OK 3"; a stray capsule_00000004 added:
+      verify still exit 0 "OK 3" (blind to it); next seal exit 1
+      "cannot create capsule file"; CHAIN.txt unchanged (sha256 -c OK).
+      CONFIRMED.
+   S4 reviewer finding 1 (recall scores seal's prev value): store_s5,
+      words "none", N 10 -> exit 0, capsule 00000001 score 1 (the word
+      is in no value the builder wrote; it is the first capsule's
+      prev="none"). CONFIRMED.
+   S5 reviewer finding 2 (value cut at 65,535): one value of 70,000
+      "a" + " zebra" sealed exit 0; recall "zebra" exit 0, EMPTY list.
+      CONFIRMED - the word is silently lost.
+   S6 NEW (not in the review): one value of 65,529 "a", a space, then
+      "zebrafish more" - so the cut at byte 65,535 falls inside
+      "zebrafish". Sealed exit 0; recall "zebra" exit 0, SCORE 1 - a
+      FALSE whole-word match (the value never holds the word "zebra");
+      recall "zebrafish" exit 0, EMPTY list. So finding 2 is worse than
+      "words lost": the cut also INVENTS a match. Fix direction for the
+      builder: refuse (exit 2) a value over the cap, or score the whole
+      value in pieces - never score a cut word.
+
+3. CHART 5 STEP BY STEP
+   Step 1 PREPARE - GAP. The work order and the file and function lists
+      are there. NOT there: the 2 examples, and the third-party sign-off
+      before the review began. The review does not name who prepared it.
+   Step 2 ONE OPERATOR - holds (one Duet window), BUT see INDEPENDENCE.
+   Step 3 PREPARED BLOCK PER FILE - GAP. Both sources carry a header
+      comment block; the review neither records nor checks it per file.
+   Step 4 EACH FUNCTION - PARTLY. All 25 (brick 1) and 24 (brick 2)
+      functions are recorded; the 9 fields are filled. I checked
+      file, order, type, inputs and return against the source for 7:
+      write_all (95), is_hex64 (185), add_sibling (336), parse_pos_n
+      (782), do_copy (800), do_seal (658), score_value_attr (brick 2)
+      - all TRUE TO SOURCE; the line order of all 49 heads matches.
+      GAP: function_description must say what is processed, WHERE IT
+      COMES FROM and WHERE IT GOES NEXT. Many do not: e.g. "Plain byte
+      copy.", and in brick 2 about 17 records read only "As brick 1."
+      Each record must stand alone.
+   Step 5 APPROVED C VALIDATOR - GAP. No validator was run; the
+      function_complete field was set by hand. Name the approved C
+      validator and print its run and exit code, or say none exists
+      yet and send that to the bug list.
+   Step 6 FILE LIST TWICE, ONLY CHANGED HASHES - substance holds
+      (0 changed, both bricks), FORM GAP: full lists are printed where
+      the chart asks for only the changed hashes.
+   Step 7 / PREDICTIONS FIRST - NOT PROVABLE. Predictions and results
+      sit in one commit (1690e7e); git cannot show the order. Commit
+      predictions alone next time, then results.
+   SCOPE - GAP. CHECK 2 on the board (02:46) asked for all FOUR builds
+      (Gemini's bricks 1 and 2, Duet's claude/handin-brick1 and
+      claude/handin-brick2) and which of each pair passes. The review
+      covers Gemini's two only; Duet's recall appears only as a second
+      judge.
+   INDEPENDENCE - FLAG. The reviewer is a Duet window; Duet built the
+      competing bricks. The door should know that, and should weigh the
+      SECOND JUDGE result (Duet's recall refuses Gemini's store_s5:
+      Duet capsules indent two spaces - stores not interchangeable) as
+      a format clash between two builds, not a defect of either, until
+      the work order says which layout is the law.
+
+4. WHAT GOES TO THE BUG LIST (for the builder, not fixed here)
+   B1 brick 2 - prev value scored as a word (finding 1, S4).
+   B2 brick 2 - value cut at 65,535: words lost (finding 2, S5) AND a
+      false match from a cut word (NEW, S6).
+   B3 brick 1 - capsule file written before the CHAIN append; a stray
+      capsule is invisible to verify and stops every later seal
+      (finding 3, S3).
+   B4 brick 1 - bad_8bit fixture missing (finding 4; confirmed: not in
+      the zip).
+   B5 brick 1 - write_all returns silently on a short write (finding 5;
+      source read: "if (k <= 0) return;").
+   B6 brick 1 - copy does not verify (finding 6; source read).
+   B7 the two stores' layouts differ (second judge) - a work-order
+      question, not a code defect.
+
+5. WHAT THE REVIEW NEEDS FOR 9B
+   a. the 2 examples and the third-party sign-off (step 1);
+   b. the prepared block recorded per file (step 3);
+   c. every function_description self-standing: what, from where,
+      to where (step 4);
+   d. the approved C validator run, or its absence on the bug list
+      (step 5);
+   e. file lists showing only changed hashes (step 6);
+   f. predictions committed before results (step 7);
+   g. Duet's two builds reviewed the same way and a pass/fail per pair
+      (CHECK 2 scope);
+   h. S6 added to finding 2.
