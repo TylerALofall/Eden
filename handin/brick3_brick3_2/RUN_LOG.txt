@@ -1,0 +1,265 @@
+RUN_LOG.txt - brick 3 second hand-in. Every command as run, then its exit code. Run from the trunk root /home/user/eden
+(branch claude/shakti-loop-bricks, commit 2226969). S = the hand-in folder, B = my bench (not handed in),
+BR = the landed brick 3 folder in the trunk.
+S=/tmp/claude-0/-home-user-eden/f0783faa-e820-502c-9ce8-7e2ae70d082a/scratchpad/b3_2/S
+B=/tmp/claude-0/-home-user-eden/f0783faa-e820-502c-9ce8-7e2ae70d082a/scratchpad/b3_2/B
+
+# FIXTURE (handed in), made with printf as a test fixture only
+$ printf 'a b\n\nc d\n' > $S/fixtures/empty_line.log
+exit=0
+
+# P1 BUILDS
+$ chmod +x kct/lane_fixed/kct_cc_lane layer5_m0/m0 layer3_hex2_gen2/hex2_gen2
+exit=0
+$ sha256sum $S/kct_counts.c
+exit=0
+$ kct/lane_fixed/kct_cc_lane < $S/kct_counts.c > $B/a.M1
+exit=0
+$ layer5_m0/m0 < $B/a.M1 > $B/a.hex2
+exit=0
+$ layer3_hex2_gen2/hex2_gen2 < $B/a.hex2 > $B/kct_counts_a
+exit=0
+$ chmod +x $B/kct_counts_a
+exit=0
+$ kct/lane_fixed/kct_cc_lane < $S/kct_counts.c > $B/b.M1
+exit=0
+$ layer5_m0/m0 < $B/b.M1 > $B/b.hex2
+exit=0
+$ layer3_hex2_gen2/hex2_gen2 < $B/b.hex2 > $B/kct_counts_b
+exit=0
+$ chmod +x $B/kct_counts_b
+exit=0
+$ cmp $B/kct_counts_a $B/kct_counts_b
+exit=0
+$ sha256sum $B/kct_counts_a $B/kct_counts_b
+exit=0
+
+# CONTROL BUILD: the landed brick 3 source, built on my bench
+$ kct/lane_fixed/kct_cc_lane < $BR/kct_counts.c > $B/old.M1
+exit=0
+$ layer5_m0/m0 < $B/old.M1 > $B/old.hex2
+exit=0
+$ layer3_hex2_gen2/hex2_gen2 < $B/old.hex2 > $B/kct_counts_old
+exit=0
+$ chmod +x $B/kct_counts_old
+exit=0
+$ sha256sum $B/kct_counts_old
+exit=0
+
+# P2 a missing log
+$ $B/kct_counts_a add $B/t/m.log 'the cat sat'
+exit=0
+$ wc -c < $B/t/m.log
+exit=0
+$ od -c $B/t/m.log
+exit=0
+
+# P3 the landed tests
+$ $B/kct_counts_a add $B/t/s.log the\ cat\ sat
+exit=0
+$ $B/kct_counts_a add $B/t/s.log the\ dog\ sat
+exit=0
+$ $B/kct_counts_a add $B/t/s.log the\ cat\ ran
+exit=0
+$ $B/kct_counts_a add $B/t/s.log a\ dog\ ran
+exit=0
+$ $B/kct_counts_a add $B/t/s.log the\ bird\ sang
+exit=0
+$ $B/kct_counts_a add $B/t/s.log 2\ +\ 2\ =\ 4
+exit=0
+$ $B/kct_counts_a add $B/t/s.log 2\ +\ 2\ =\ 5
+exit=0
+$ $B/kct_counts_a add $B/t/s.log 2\ +\ 2\ =\ 5
+exit=0
+$ $B/kct_counts_a add $B/t/s.log a\ cat
+exit=0
+$ $B/kct_counts_a add $B/t/s.log say\ \"hi\"\ \&\ \<go\>
+exit=0
+$ wc -c < $B/t/s.log
+exit=0
+$ $B/kct_counts_a next $B/t/s.log the $B/t/out_the.xml
+exit=0
+$ cmp $B/t/out_the.xml $BR/expect/the.xml
+exit=0
+$ $B/kct_counts_a next $B/t/s.log a $B/t/out_a.xml
+exit=0
+$ cmp $B/t/out_a.xml $BR/expect/a.xml
+exit=0
+$ $B/kct_counts_a next $B/t/s.log 2 $B/t/out_2.xml
+exit=0
+$ cmp $B/t/out_2.xml $BR/expect/2.xml
+exit=0
+$ $B/kct_counts_a next $B/t/s.log = $B/t/out_eq.xml
+exit=0
+$ cmp $B/t/out_eq.xml $BR/expect/eq.xml
+exit=0
+$ $B/kct_counts_a next $B/t/s.log sat $B/t/out_sat.xml
+exit=0
+$ cmp $B/t/out_sat.xml $BR/expect/sat.xml
+exit=0
+$ $B/kct_counts_a next $B/t/s.log zebra $B/t/out_zebra.xml
+exit=0
+$ cmp $B/t/out_zebra.xml $BR/expect/zebra.xml
+exit=0
+$ $B/kct_counts_a next $B/t/s.log say $B/t/out_say.xml
+exit=0
+$ cmp $B/t/out_say.xml $BR/expect/say.xml
+exit=0
+$ $B/kct_counts_a next $B/t/s.log \& $B/t/out_amp.xml
+exit=0
+$ cmp $B/t/out_amp.xml $BR/expect/amp.xml
+exit=0
+$ $B/kct_counts_a add $B/t/q.log 'x  y'
+exit=0
+$ $B/kct_counts_a next $B/t/q.log x $B/t/out_x.xml
+exit=0
+$ cmp $B/t/out_x.xml $BR/expect/x.xml
+exit=0
+
+# P4 an empty log (fixture made with the shell)
+$ : > $B/t/e.log
+exit=0
+$ $B/kct_counts_a add $B/t/e.log 'a b'
+exit=0
+$ od -c $B/t/e.log
+exit=0
+
+# P5 THE GAP: damaged_end.log
+$ cp $S/fixtures/damaged_end.log $B/t/d5.log
+exit=0
+$ $B/kct_counts_a add $B/t/d5.log 'cat sat' 2> $B/t/err5.txt
+exit=1
+$ cat $B/t/err5.txt
+exit=0
+$ cmp $B/t/d5.log $S/fixtures/damaged_end.log
+exit=0
+$ wc -c < $B/t/d5.log
+exit=0
+
+# P5 CONTROL: the landed program on the same damaged log
+$ cp $S/fixtures/damaged_end.log $B/t/d5c.log
+exit=0
+$ $B/kct_counts_old add $B/t/d5c.log 'cat sat'
+exit=0
+$ wc -c < $B/t/d5c.log
+exit=0
+$ od -c $B/t/d5c.log
+exit=0
+
+# P6 damaged_tab.log
+$ cp $S/fixtures/damaged_tab.log $B/t/d6.log
+exit=0
+$ $B/kct_counts_a add $B/t/d6.log 'cat sat'
+exit=1
+$ cmp $B/t/d6.log $S/fixtures/damaged_tab.log
+exit=0
+
+# P7 empty_line.log
+$ cp $S/fixtures/empty_line.log $B/t/d7.log
+exit=0
+$ $B/kct_counts_a add $B/t/d7.log 'e f'
+exit=1
+$ cmp $B/t/d7.log $S/fixtures/empty_line.log
+exit=0
+
+# P8 a byte 200 (bench fixture only)
+$ printf 'a\310b\n' > $B/t/d8.log
+exit=0
+$ cp $B/t/d8.log $B/t/d8.orig
+exit=0
+$ $B/kct_counts_a add $B/t/d8.log 'e f'
+exit=1
+$ cmp $B/t/d8.log $B/t/d8.orig
+exit=0
+
+# P9 / P10 big logs (bench fixtures, made with a shell loop)
+$ yes 'a b' | head -n 262144 > $B/t/big1.log
+exit=0
+$ yes 'a b' | head -n 262143 > $B/t/big2.log
+exit=0
+$ wc -c < $B/t/big1.log
+exit=0
+$ wc -c < $B/t/big2.log
+exit=0
+$ cp $B/t/big1.log $B/t/big1.orig
+exit=0
+$ $B/kct_counts_a add $B/t/big1.log 'c d' 2> $B/t/err9.txt
+exit=1
+$ cat $B/t/err9.txt
+exit=0
+$ cmp $B/t/big1.log $B/t/big1.orig
+exit=0
+$ $B/kct_counts_a add $B/t/big2.log 'c d'
+exit=0
+$ wc -c < $B/t/big2.log
+exit=0
+$ $B/kct_counts_a next $B/t/big2.log a $B/t/out_big2.xml
+exit=1
+
+# P11 sentence refusals on a whole-sentence log
+$ $B/kct_counts_a add $B/t/r.log 'one two'
+exit=0
+$ cp $B/t/r.log $B/t/r.orig
+exit=0
+$ $B/kct_counts_a add $B/t/r.log $'bad\tbyte'
+exit=1
+$ $B/kct_counts_a add $B/t/r.log ''
+exit=1
+$ $B/kct_counts_a add $B/t/r.log $'caf\303\251'
+exit=1
+$ $B/kct_counts_a add $B/t/r.log $(printf 'x%.0s' $(seq 4096))
+exit=1
+$ cmp $B/t/r.log $B/t/r.orig
+exit=0
+$ $B/kct_counts_a add $B/t/r.log $(printf 'x%.0s' $(seq 4095))
+exit=0
+$ wc -c < $B/t/r.log
+exit=0
+
+# P12 usage
+$ $B/kct_counts_a
+exit=2
+$ $B/kct_counts_a add $B/t/r.log
+exit=2
+$ $B/kct_counts_a add $B/t/r.log a b
+exit=2
+$ $B/kct_counts_a bogus
+exit=2
+
+# P13 build b, the P3 sequence in a new folder
+$ $B/kct_counts_b add $B/u/s.log the\ cat\ sat
+exit=0
+$ $B/kct_counts_b add $B/u/s.log the\ dog\ sat
+exit=0
+$ $B/kct_counts_b add $B/u/s.log the\ cat\ ran
+exit=0
+$ $B/kct_counts_b add $B/u/s.log a\ dog\ ran
+exit=0
+$ $B/kct_counts_b add $B/u/s.log the\ bird\ sang
+exit=0
+$ $B/kct_counts_b add $B/u/s.log 2\ +\ 2\ =\ 4
+exit=0
+$ $B/kct_counts_b add $B/u/s.log 2\ +\ 2\ =\ 5
+exit=0
+$ $B/kct_counts_b add $B/u/s.log 2\ +\ 2\ =\ 5
+exit=0
+$ $B/kct_counts_b add $B/u/s.log a\ cat
+exit=0
+$ $B/kct_counts_b add $B/u/s.log say\ \"hi\"\ \&\ \<go\>
+exit=0
+$ cmp $B/u/s.log $B/t/s.log
+exit=0
+$ $B/kct_counts_b next $B/u/s.log the $B/u/out_the.xml
+exit=0
+$ cmp $B/u/out_the.xml $B/t/out_the.xml
+exit=0
+
+# P14 order of checks: damaged log + empty sentence
+$ cp $S/fixtures/damaged_end.log $B/t/d14.log
+exit=0
+$ $B/kct_counts_a add $B/t/d14.log '' 2> $B/t/err14.txt
+exit=1
+$ cat $B/t/err14.txt
+exit=0
+$ cmp $B/t/d14.log $S/fixtures/damaged_end.log
+exit=0

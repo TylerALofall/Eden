@@ -1,0 +1,57 @@
+REPORT.txt - brick 3, second hand-in (handin/brick3_brick3_2/), kct_counts with finding F-B3-1 fixed.
+Claude (builder window for this hand-in, run by the Architect's thread), 2026-12-02.
+
+VERDICT: every prediction in PREDICT.txt met, P1-P14. Nothing missed.
+
+THE CHANGE (7 lines added to do_add, nothing else changed - diff against the landed source shows only them):
+  add now reads the log first, with the same read_log() and log_ok() next uses, and refuses - exit 1, nothing
+  written - unless the log is missing, empty, or whole sentences of bytes 32-126 each ended by byte 10. A log over
+  1,048,575 bytes is refused too, with next's own words. The sentence is still checked first (P14).
+
+PROGRAM
+  source kct_counts.c sha256 5f0690d3f2e9ec47e74d169dc51e396b1c99537340673f31acb3bfce44f79166
+  program sha256 34f91f699281e4fede6f4bbdab5df5a9263fa05516d123b38dca5a82fc831ef9
+  Two builds identical: YES (cmp exit 0, both sha256 the same). From the trunk root, branch
+  claude/shakti-loop-bricks commit 2226969, frozen chain only; lane, m0, hex2_gen2 each exit 0 in both builds.
+  Control build of the LANDED source on the same bench: 1c5215f0...ecafda7 == the landed program.
+
+PROOFS (RUN_LOG.txt: 114 commands, 99 exit 0, 11 exit 1, 4 exit 2 - each where PREDICT.txt said)
+  P2  missing log: add 0, file made, 12 bytes "the cat sat" 10. MET.
+  P3  the landed 10 adds all 0, log 112 bytes; next the a 2 = sat zebra say & all 0, each cmp 0 with the landed
+      expect/*.xml; "x  y" then next x cmp 0 with expect/x.xml. MET.
+  P4  empty log: add "a b" 0, log "a b" 10. MET.
+  P5  THE GAP: damaged_end.log + add "cat sat" -> 1, "kct_counts: refused: the log is not whole sentences of bytes
+      32-126 each ended by byte 10", the copy cmp 0 (still 19 bytes). CONTROL, landed program: exit 0, the copy grew
+      to 27 bytes ending "the dogcat sat" 10 - the defect is real and this hand-in closes it. MET.
+  P6  damaged_tab.log -> 1, unchanged (cmp 0). MET.   P7 empty_line.log -> 1, unchanged. MET.
+  P8  a log with byte 200 -> 1, unchanged. MET.
+  P9  a log of 1,048,576 bytes -> 1, "the log is larger than 1,048,575 bytes", unchanged. MET.
+  P10 a log of 1,048,572 bytes + add "c d" -> 0, now 1,048,576 bytes; next a on it -> 1. MET (QUESTION 1).
+  P11 tab, empty, bytes 195 169, 4,096 bytes -> each 1, log cmp 0 unchanged; 4,095 bytes -> 0 (log 8 + 4,096). MET.
+  P12 usage: no arguments, "add L", "add L a b", "bogus" -> each 2. MET.
+  P13 build b: the P3 log cmp 0 with build a's; next the cmp 0. MET.
+  P14 damaged log + empty sentence -> 1 "the sentence is empty", log unchanged. MET.
+
+FIXTURES IN THIS FOLDER
+  fixtures/damaged_end.log, fixtures/damaged_tab.log: copied unchanged from the landed brick 3 (made there with
+    printf as test fixtures; damaged_tab.log holds a tab byte on purpose - still 7-bit).
+  fixtures/empty_line.log: made by me with printf, a test fixture only (its command is in RUN_LOG.txt).
+  Bench-only fixtures, not handed in: the 0-byte log (P4), the byte-200 log (P8, not 7-bit), the two big logs (P9,
+    P10, made with yes and head). Every log under test was written by the program itself.
+  Host tools on the bench were eyes only: cmp, wc, od, sha256sum, cat. The bench runner is a bash script that only
+    launches and records exit codes.
+
+QUESTIONS (readings, the team decides)
+  QUESTION 1. add can still grow a log PAST what next will read: a 1,048,572-byte log takes a 3-byte sentence and
+    becomes 1,048,576 bytes, which next then refuses (P10). The order asked only that add refuse a log next would
+    refuse, so I did not change this. A one-line fix if the team wants it: add also refuses when log length +
+    sentence + 1 would pass 1,048,575 bytes.
+  QUESTION 2. read_log answers -1 both for "missing" and "cannot be read"; with only open/read/write/close the
+    program cannot tell them apart. add treats -1 as missing and goes on; an unreadable log then fails at the append
+    open (refused, nothing written) in the usual case. I did not build an unreadable-file test (we run as root on the
+    bench, where permission bits do not stop a read).
+
+WHAT I DID NOT CHECK
+  An unreadable log (QUESTION 2). Two adds racing on one log at the same instant (the read and the append are two
+  steps; a second writer between them is not guarded - the same was true before). Logs between 1,048,573 and
+  1,048,575 bytes one by one (P9 and P10 bracket them).
