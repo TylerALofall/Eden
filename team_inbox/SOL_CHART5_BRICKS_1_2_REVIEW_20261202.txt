@@ -1,0 +1,319 @@
+SOL CHART 5 - INDEPENDENT QA HAND-IN - GEMINI BRICKS 1 AND 2, REVISION 2
+
+Manual source records and file comparison are ready. Chart 5 step 5
+is open. The latest TEAM_BOARD.txt through line 77 has no approval of
+kct_qa_validate.c. The proposed source and helper ZIP were not available
+to this bench. No validator pass, supervisor sign-off or landing claimed.
+
+Scope: both version-2 archives from main/team_inbox/; exact archive
+hashes match the earlier Sol functional receipt in commit 4f1612f.
+61 function definitions across four distinct C files, with both paths
+listed for the identical helper sources. Capsule and recall have
+prepared headers, and both packages include a report and predictions.
+Two functional examples and the planted oversized-value refusal follow.
+
+Initial CShell zip/check ran from sol-chart5/before1 and before2:
+  zip ../brick1.zip       exit 0, 15 files
+  check ZIP_LIST.sha256   exit 0, 15 same, 0 changed, 0 added, 0 missing
+  zip ../brick2.zip       exit 0, 22 files
+  check ZIP_LIST.sha256   exit 0, 22 same, 0 changed, 0 added, 0 missing
+The initial prediction split of 14/23 was wrong. The sealed CShell
+reported 15/22, 37 total. No file content mismatches.
+Final comparison found no changed hashes. The one-byte control in a
+separate copy detected kct_recall.c as the only changed hash, exit 1.
+
+Source inspection notes: when the first read fills the buffer, both
+read_file_all implementations probe one more byte. A negative probe
+is handled like EOF. The capsule store's void write_all does not
+propagate write failure to do_seal or do_copy. These observations are
+from source inspection. No fault-injected I/O run was performed.
+
+Host sha256sum reported transport and build fingerprints. The package
+file verdicts came from the sealed KCT CShell and the build/manifest
+byte verdicts from kct_same_g built by frozen KCT. Host awk counted 61
+records and found zero missing columns or descriptions over 512 bytes.
+That formatting check does not satisfy Chart 5 step 5.
+
+SOL - CHART 5 FUNCTION RECORDS FOR GEMINI BRICKS 1 AND 2
+Manual source inspection. Each FILE header supplies section and file_name
+for its rows. SHA256 is from the sealed CShell's ZIP_LIST.sha256.
+function_order | source line | function_name | function_type | function_input | function_return | function_description | function_complete
+function_type is the declared C return type. function_return records its
+meaning and any output passed back through an input buffer. "yes" means
+the manual record is filled in. Source prototypes and separately sealed
+library includes are outside the definition count. The two copies of each
+helper are byte-identical, so each helper's records apply to both paths.
+
+FILE Brick 1 | handin/brick1_gemini_2/kct_capsule.c
+SHA256 bb9ec175ecd85d738091960a829a4ee326cd65eb7772ee774c89c5482c5f21ae
+1 | 79 | slen | long | char *s | byte count | Counts through the first NUL for messages, path fragments and stored hash strings. | yes
+2 | 87 | streq | long | char *a, char *b | equality 0 or 1 | Compares NUL-terminated command or hash strings for dispatch and chain checks. | yes
+3 | 95 | write_all | void | long fd, char *p, long n | none | Writes remaining bytes to a descriptor until complete or sys_write returns nonpositive. The caller receives no write status. | yes
+4 | 106 | say_err | void | char *s | none | Sends a NUL-terminated message body to stderr through write_all. | yes
+5 | 111 | say_out | void | char *s | none | Sends a NUL-terminated message body to stdout through write_all. | yes
+6 | 116 | format_long | void | long v, char *dst | decimal string in dst | Converts a nonnegative count to decimal digits for status and line numbers. | yes
+7 | 140 | say_err_line | void | long line_no, char *msg | none | Formats a CHAIN line number and writes the diagnostic to stderr. | yes
+8 | 150 | format_8 | void | long n, char *dst | eight digits and NUL in dst | Makes a zero-padded capsule number for filenames and chain rows. | yes
+9 | 164 | sha256_hex | void | char *p, long n, char *hex_out | 64 hex digits and NUL in hex_out | Hashes a capsule or CHAIN row with kct_sha256 and expands the digest for comparison or storage. | yes
+10 | 185 | is_hex64 | long | char *p, long n | 1 valid, 0 invalid | Checks a CHAIN hash slice for exactly 64 lowercase hexadecimal digits. | yes
+11 | 199 | copy_bytes | void | char *dst, char *src, long n | bytes copied to dst | Copies a counted slice used in paths, XML fields, hash strings and chain rows. | yes
+12 | 210 | read_file_all | long | char *path, char *buf, long cap | byte count, -1 I/O error, -2 overflow | Reads a draft, capsule or chain into the caller buffer with a trailing NUL. Probes for extra data at cap minus one. | yes
+13 | 241 | join_path | long | char *store, char *tail, char *dst, long cap | 1 with NUL-terminated path in dst, 0 invalid or too long | Joins the store path to a leaf name after trimming trailing slashes down to one. | yes
+14 | 259 | make_cap_path | long | char *store, char *n8, char *dst, long cap | join_path status | Forms capsule_ plus an eight-digit ID plus .cml.xml and passes it to join_path. | yes
+15 | 274 | parse_attr_val | long | char *buf, long len, long *pos_p, long *vstart_p, long *vlen_p | 1 with slice and next cursor, 0 invalid | Scans a quoted attribute, validates characters and supported XML escapes, and hands the raw slice and advanced cursor to the XML validator. | yes
+16 | 310 | match_lit | long | char *buf, long len, long p, char *lit | equality 0 or 1 | Looks for a literal at a bounded buffer offset for tag and attribute recognition. | yes
+17 | 322 | slice_eq_lit | long | char *buf, long off, long n, char *lit | equality 0 or 1 | Compares a fixed-length slice to the whole literal for XML names and first-link checks. | yes
+18 | 336 | add_sibling | long | long depth, char *buf, long off, long n | 1 recorded, 0 duplicate or capacity refusal | Checks raw name bytes against the current depth and records the name in the bounded sibling table. | yes
+19 | 368 | pop_siblings | void | long depth | none | Removes name records at the closing depth and rewinds the sibling byte buffer. | yes
+20 | 379 | validate_capsule_xml | long | char *buf, long len | 1 valid, 0 invalid | Checks a whole capsule's byte set, root, item syntax and sibling names. Publishes root-end, self-closing and prev metadata for seal and verify. | yes
+21 | 519 | verify_store | long | char *store, long chain_missing_ok | capsule count, -1 failure | Reads CHAIN and named capsule files, verifies ordinal, hashes, XML and prev child, and publishes the chain tail for sealing. | yes
+22 | 658 | do_seal | long | char *store, char *draft | 0 success, 1 refusal | Verifies the existing chain and draft, inserts the prev child, creates a new capsule, and appends its fingerprint and previous row hash. | yes
+23 | 782 | parse_pos_n | long | char *s | positive capsule number, -1 invalid | Checks the copy argument for one to eight decimal digits and a positive value. | yes
+24 | 800 | do_copy | long | char *store, char *n_arg, char *out_path | 0 success, 1 I/O refusal, 2 invalid number | Resolves the requested capsule and writes its read bytes to a newly created output. | yes
+25 | 830 | main | long | void, arguments via kct_argc and kct_arg | 0 success, 1 refusal, 2 usage | Parses seal, verify and copy commands, dispatches the matching operation and prints the verify count on success. | yes
+
+FILE Brick 2 | handin/brick2_gemini_2/kct_recall.c
+SHA256 24a2ccf5bc054fc9d2fb73745bdce92d8d2314e3aeff16c2c1dc32f3620391a6
+1 | 93 | slen | long | char *s | byte count | Counts bytes before the first NUL for path, message and output assembly. | yes
+2 | 94 | streq | long | char *a, char *b | equality 0 or 1 | Compares two NUL-terminated strings for chain and capsule hash checks. | yes
+3 | 95 | copy_bytes | void | char *dst, char *src, long n | bytes copied to dst | Copies a counted slice into path, name, word, hash or output storage. | yes
+4 | 97 | write_all | long | long fd, char *p, long n | 1 complete, 0 write failed | Repeats sys_write on the remaining bytes. The main output writer checks its status. | yes
+5 | 109 | say_err | void | char *s | none | Sends a NUL-terminated diagnostic to stderr. | yes
+6 | 111 | format_long | void | long v, char *dst | decimal string in dst | Emits nonnegative line numbers, ranks and scores for diagnostics and output XML. | yes
+7 | 120 | say_err_line | void | long line_no, char *msg | none | Writes a line-numbered diagnostic for a verification refusal. | yes
+8 | 126 | format_8 | void | long n, char *dst | eight digits and NUL in dst | Formats chain IDs for ordinal checks, capsule paths and recall references. | yes
+9 | 133 | sha256_hex | void | char *p, long n, char *hex_out | 64 hex digits and NUL in hex_out | Hashes read capsule bytes or the current chain row with kct_sha256 for comparison. | yes
+10 | 147 | is_hex64 | long | char *p, long n | 1 valid, 0 invalid | Checks the current CHAIN row's capsule hash for exactly 64 lowercase hexadecimal digits. | yes
+11 | 160 | read_file_all | long | char *path, char *buf, long cap | byte count, -1 I/O error, -2 overflow | Reads a chain, word list or capsule into its bounded buffer. Probes at cap minus one and terminates accepted input. | yes
+12 | 184 | join_path | long | char *store, char *tail, char *dst, long cap | 1 with NUL-terminated path in dst, 0 invalid or too long | Joins the requested store and leaf name after trimming trailing slashes down to one. | yes
+13 | 198 | make_cap_path | long | char *store, char *n8, char *dst, long cap | join_path status | Forms the capsule filename from the fixed prefix, eight digits and .cml.xml, then joins it to the store. | yes
+14 | 208 | match_lit | long | char *buf, long len, long p, char *lit | equality 0 or 1 | Looks for a literal at a bounded offset during item and attribute parsing. | yes
+15 | 215 | slice_eq_lit | long | char *buf, long off, long n, char *lit | equality 0 or 1 | Compares a counted string with a complete literal for names and first-link checks. | yes
+16 | 223 | parse_attr_val | long | char *buf, long len, long *pos_p, long *vstart_p, long *vlen_p | 1 with slice and next cursor, 0 invalid | Scans and validates a quoted attribute. Gives the caller the raw content position, length and next cursor. | yes
+17 | 242 | add_sibling | long | long depth, char *buf, long off, long n | 1 recorded, 0 duplicate or capacity refusal | Compares raw name bytes at the current depth and records the accepted name in the bounded sibling table. | yes
+18 | 261 | pop_siblings | void | long depth | none | Drops sibling entries at the closing depth and rewinds their storage. | yes
+19 | 270 | score_value_attr | long | char *buf, long vstart, long vlen | 1 accepted, 0 decoded value too long | Unescapes a value and sets the refusal flag if it would reach 65,536 decoded bytes. In scoring mode, splits on spaces and adds one point per distinct listed word for the current capsule. | yes
+20 | 320 | validate_and_score_xml | long | char *buf, long len | 1 valid, 0 invalid | Checks a capsule's complete XML shape, captures its first prev child, and passes values to score_value_attr. Publishes the prev value and score or value-length refusal. | yes
+21 | 403 | load_words | long | char *wpath | 1 accepted, 0 refused | Reads newline-terminated words, rejects blank lines and non-word bytes, and populates the bounded matching tables with distinct words. | yes
+22 | 445 | parse_nonneg | long | char *s | nonnegative limit, -1 invalid | Parses the requested maximum output count from one to nine decimal digits. | yes
+23 | 455 | out_append | long | long pos, char *s | new position, -1 capacity refusal | Appends a fragment to the shared recall XML output buffer at the caller's cursor. | yes
+24 | 463 | main | long | void, arguments via kct_argc and kct_arg | 0 success, 1 refusal, 2 usage | Checks CHAIN and capsules before loading words, rereads the capsules for scoring, orders positive results by score then ascending ID, and writes up to N entries to a new file. | yes
+
+FILE Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_b12_fix.c
+IDENTICAL PATH handin/brick2_gemini_2/kct_b12_fix.c
+SHA256 83d166f057fb58fe559ed8ca745d23d23c88afe89581383696cb847d4184fe34
+1 | 22 | slen | long | char *s | byte count | Counts bytes before NUL for fixture path and text assembly. | yes
+2 | 23 | streq | long | char *a, char *b | equality 0 or 1 | Compares the proof program's command against dispatch strings. | yes
+3 | 24 | cpb | void | char *d, char *s, long n | bytes copied to d | Copies an explicit byte count into a fixture or path buffer. | yes
+4 | 25 | parse_l | long | char *s | nonnegative offset, -1 for empty or nondigit | Converts the decimal offset argument for the one-byte control. | yes
+5 | 31 | wall | void | long fd, char *p, long n | none | Repeats sys_write until the byte count is exhausted or a write stops progressing. | yes
+6 | 34 | wfile | void | char *dir, char *name, char *txt, long n | none | Joins the fixture directory and leaf name, opens a new file and writes a counted buffer when the open succeeds. | yes
+7 | 41 | wtext | void | char *dir, char *name, char *txt | none | Writes a NUL-terminated fixture string via wfile using the computed length. | yes
+8 | 43 | main | int | void, arguments via kct_argc and kct_arg | 0 handled, 1 control refused, 2 usage | Dispatches the two fixture sets or emits a separate control copy with one selected byte changed. The fixture dispatch does not return per-file write status. | yes
+
+FILE Bricks 1 and 2 proof | handin/brick1_gemini_2/kct_same_g.c
+IDENTICAL PATH handin/brick2_gemini_2/kct_same_g.c
+SHA256 b8d47c7cb1ff385b23a2fdc8efe2b1e3124a078b81e60b4f6f15dfc3370c55db
+1 | 20 | slen | long | char *s | byte count | Counts a diagnostic's bytes before NUL for printing. | yes
+2 | 21 | say_err | void | char *s | none | Writes a diagnostic string to descriptor 2 in pieces until done or stalled. | yes
+3 | 25 | fmt_l | void | long v, char *d | decimal string in d | Formats the nonnegative first-difference or EOF offset for stderr. | yes
+4 | 31 | main | int | void, arguments via kct_argc and kct_arg | 0 same, 1 difference or I/O error, 2 usage | Opens and reads two files in chunks, prints the first differing byte or EOF offset, and compares through simultaneous EOF. | yes
+
+--- PREDICTIONS ---
+Prediction 1: transport reconstitutes the main CShell and both revised archives.
+CShell SHA256 e1848dc67512ea28151aca4a01058ae6dfb1d00894a2fd2f1f1a35a7871ccd2f.
+Brick 1 archive SHA256 cc75b96f0cfcb171f7700ce75c69374201c57a1e94f659835698841a14c43630.
+Brick 2 archive SHA256 887cede02467e4123318d4207a8d1684b279d7415253319fead0e736054b7db1.
+Prediction 2: before inspection, CShell zip and check exit 0 for both archives,
+14 and 23 files respectively, zero changed, missing or added.
+Both KCT builds of kct_capsule, kct_recall, kct_b12_fix, and kct_same_g:
+each lane/m0/hex2 exit 0. The KCT comparator exits 0 for each build pair
+and each pair of helper source files, and 1 for the two distinct brick sources.
+Two examples for Chart 5: verify the five-capsule fixture, exit 0 OK 5.
+Run recall on words_main twice, both exit 0 and outputs compare 0;
+IDs 2,4,5,1 with scores 3,2,2,1.
+Use the revised long-value draft in a separate store. Seal exits 0;
+recall with zebra refuses with exit 1 and leaves the output path absent.
+Closeout: CShell zip and check exit 0 for both hand-ins, 15 and 22 files,
+zero changed, missing or added. The KCT comparator exits 0 for each
+before/after ZIP list. In a separate control copy, the KCT helper flips
+one byte of Brick 2's source (exit 0). CShell check then exits 1 and names
+exactly that changed file.
+
+--- BUILD COMMANDS AND RUN OUTPUT ---
++ kct/lane_fixed/kct_cc_lane < sol-chart5/handin/brick1_gemini_2/kct_capsule.c > sol-chart5/build/kct_capsule.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-chart5/build/kct_capsule.a.M1 > sol-chart5/build/kct_capsule.a.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-chart5/build/kct_capsule.a.hex2 > sol-chart5/build/kct_capsule.a
+exit 0
++ chmod u+x sol-chart5/build/kct_capsule.a
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-chart5/handin/brick1_gemini_2/kct_capsule.c > sol-chart5/build/kct_capsule.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-chart5/build/kct_capsule.b.M1 > sol-chart5/build/kct_capsule.b.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-chart5/build/kct_capsule.b.hex2 > sol-chart5/build/kct_capsule.b
+exit 0
++ chmod u+x sol-chart5/build/kct_capsule.b
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-chart5/handin/brick2_gemini_2/kct_recall.c > sol-chart5/build/kct_recall.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-chart5/build/kct_recall.a.M1 > sol-chart5/build/kct_recall.a.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-chart5/build/kct_recall.a.hex2 > sol-chart5/build/kct_recall.a
+exit 0
++ chmod u+x sol-chart5/build/kct_recall.a
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-chart5/handin/brick2_gemini_2/kct_recall.c > sol-chart5/build/kct_recall.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-chart5/build/kct_recall.b.M1 > sol-chart5/build/kct_recall.b.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-chart5/build/kct_recall.b.hex2 > sol-chart5/build/kct_recall.b
+exit 0
++ chmod u+x sol-chart5/build/kct_recall.b
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-chart5/handin/brick1_gemini_2/kct_b12_fix.c > sol-chart5/build/kct_b12_fix.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-chart5/build/kct_b12_fix.a.M1 > sol-chart5/build/kct_b12_fix.a.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-chart5/build/kct_b12_fix.a.hex2 > sol-chart5/build/kct_b12_fix.a
+exit 0
++ chmod u+x sol-chart5/build/kct_b12_fix.a
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-chart5/handin/brick1_gemini_2/kct_b12_fix.c > sol-chart5/build/kct_b12_fix.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-chart5/build/kct_b12_fix.b.M1 > sol-chart5/build/kct_b12_fix.b.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-chart5/build/kct_b12_fix.b.hex2 > sol-chart5/build/kct_b12_fix.b
+exit 0
++ chmod u+x sol-chart5/build/kct_b12_fix.b
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-chart5/handin/brick1_gemini_2/kct_same_g.c > sol-chart5/build/kct_same_g.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-chart5/build/kct_same_g.a.M1 > sol-chart5/build/kct_same_g.a.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-chart5/build/kct_same_g.a.hex2 > sol-chart5/build/kct_same_g.a
+exit 0
++ chmod u+x sol-chart5/build/kct_same_g.a
+exit 0
++ kct/lane_fixed/kct_cc_lane < sol-chart5/handin/brick1_gemini_2/kct_same_g.c > sol-chart5/build/kct_same_g.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+exit 0
++ layer5_m0/m0 < sol-chart5/build/kct_same_g.b.M1 > sol-chart5/build/kct_same_g.b.hex2
+exit 0
++ layer3_hex2_gen2/hex2_gen2 < sol-chart5/build/kct_same_g.b.hex2 > sol-chart5/build/kct_same_g.b
+exit 0
++ chmod u+x sol-chart5/build/kct_same_g.b
+exit 0
++ sol-chart5/build/kct_same_g.a sol-chart5/build/kct_capsule.a sol-chart5/build/kct_capsule.b
+exit 0
++ sol-chart5/build/kct_same_g.a sol-chart5/build/kct_recall.a sol-chart5/build/kct_recall.b
+exit 0
++ sol-chart5/build/kct_same_g.a sol-chart5/build/kct_b12_fix.a sol-chart5/build/kct_b12_fix.b
+exit 0
++ sol-chart5/build/kct_same_g.a sol-chart5/build/kct_same_g.a sol-chart5/build/kct_same_g.b
+exit 0
++ sol-chart5/build/kct_same_g.a sol-chart5/handin/brick1_gemini_2/kct_b12_fix.c sol-chart5/handin/brick2_gemini_2/kct_b12_fix.c
+exit 0
++ sol-chart5/build/kct_same_g.a sol-chart5/handin/brick1_gemini_2/kct_same_g.c sol-chart5/handin/brick2_gemini_2/kct_same_g.c
+exit 0
++ sol-chart5/build/kct_same_g.a sol-chart5/handin/brick1_gemini_2/kct_capsule.c sol-chart5/handin/brick2_gemini_2/kct_recall.c
+DIFF at offset 7
+exit 1
++ sha256sum sol-chart5/build/kct_b12_fix.a sol-chart5/build/kct_capsule.a sol-chart5/build/kct_recall.a sol-chart5/build/kct_same_g.a
+292991b193f6096c4b5e61dafaaab221c62845ede1f7c478f0614711a74d1b2d  sol-chart5/build/kct_b12_fix.a
+42443c0ab285c02003b8b7268bba48359c1632f8cdb15364b18196f5f525eab0  sol-chart5/build/kct_capsule.a
+b6840bbd3336bfa59a0ff2d2519f0e6ad53baf2542d60174db5698b72d8cffa0  sol-chart5/build/kct_recall.a
+a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92  sol-chart5/build/kct_same_g.a
+exit 0
++ build/kct_capsule.a verify handin/brick2_gemini_2/fixtures/store_s5
+OK 5
+exit 0
++ build/kct_recall.a handin/brick2_gemini_2/fixtures/store_s5 handin/brick2_gemini_2/fixtures/words_main.txt 10 proof/recall.a.xml
+exit 0
++ build/kct_recall.b handin/brick2_gemini_2/fixtures/store_s5 handin/brick2_gemini_2/fixtures/words_main.txt 10 proof/recall.b.xml
+exit 0
++ build/kct_same_g.a proof/recall.a.xml proof/recall.b.xml
+exit 0
++ cat proof/recall.a.xml
+<item name="recall">
+<item name="1" ref="/store/capsule_00000002">
+<item name="score" value="3"/>
+</item>
+<item name="2" ref="/store/capsule_00000004">
+<item name="score" value="2"/>
+</item>
+<item name="3" ref="/store/capsule_00000005">
+<item name="score" value="2"/>
+</item>
+<item name="4" ref="/store/capsule_00000001">
+<item name="score" value="1"/>
+</item>
+</item>
+exit 0
++ mkdir proof/long-store
+exit 0
++ build/kct_capsule.a seal proof/long-store handin/brick2_gemini_2/fixtures/f8a.cml.xml
+sealed 00000001 90457ed52919eb2e6ab48ac08308711c6e59a18405bc696252af242d89fd7a10
+exit 0
++ build/kct_recall.a proof/long-store handin/brick2_gemini_2/fixtures/words_unseen.txt 1 proof/partial.xml
+ERR line 1: capsule value exceeds 65535 bytes
+exit 1
++ test \! -e proof/partial.xml
+exit 0
++ cshell zip ../brick1.zip in /workspace/scratch/5420bbb50d63/sol-chart5/after1
+OK: zip ../brick1.zip files 15 nested_zips 0 bytes 13780 -> ZIP_LIST.sha256
+exit 0
++ cshell check ZIP_LIST.sha256 in /workspace/scratch/5420bbb50d63/sol-chart5/after1
+OK: check ZIP_LIST.sha256 files 15 same 15 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+exit 0
++ build/kct_same_g.a before1/ZIP_LIST.sha256 after1/ZIP_LIST.sha256
+exit 0
++ cshell zip ../brick2.zip in /workspace/scratch/5420bbb50d63/sol-chart5/after2
+OK: zip ../brick2.zip files 22 nested_zips 0 bytes 16537 -> ZIP_LIST.sha256
+exit 0
++ cshell check ZIP_LIST.sha256 in /workspace/scratch/5420bbb50d63/sol-chart5/after2
+OK: check ZIP_LIST.sha256 files 22 same 22 changed 0 added 0 missing 0 empty 1 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+exit 0
++ build/kct_same_g.a before2/ZIP_LIST.sha256 after2/ZIP_LIST.sha256
+exit 0
++ mv control/handin/brick2_gemini_2/kct_recall.c control/pristine-recall.c
+exit 0
++ build/kct_b12_fix.a flip1 control/pristine-recall.c control/handin/brick2_gemini_2/kct_recall.c 12
+exit 0
++ cshell check ../before2/ZIP_LIST.sha256 in /workspace/scratch/5420bbb50d63/sol-chart5/control
+OK: check ../before2/ZIP_LIST.sha256 files 22 same 21 changed 1 added 0 missing 0 empty 1 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+exit 1
++ cat KCT_MANIFEST_REPORT.txt
+EMPTY 0 handin/brick2_gemini_2/fixtures/words_empty.txt
+CHANGED handin/brick2_gemini_2/kct_recall.c
+TOTALS files 22 same 21 changed 1 added 0 missing 0 empty 1 text_no_final_newline 0
+exit 0
