@@ -81,3 +81,5 @@ ADDENDUM 1 (2026-12-02 21:10 UTC) - TWO OF THE THREE OPEN ITEMS ANSWERED; the Ar
     every 20 heartbeat seconds; the heartbeat never stops for reflection; question 12's words pull whole containers into RAM;
     question 13 links exact capsule ids; FIVE distinct completed reflections before a capsule enters long-term memory.
  b. THE IMPACT SCALE: not found in the toolbox or the trunk - still open (levels, and what moves a thing up).
+
+ADDENDUM 2 (2026-12-02 21:11 UTC) - "IMPACT SCALE" WITHDRAWN AS AN OPEN QUESTION. The Architect: "I don't know what impact scale is... this needs to be relooked at". It was Claude's reading of one label on Drawing 3 (near "best and worst outcome"), never his ruling. Step 2 of the loop above (HOW MUCH ATTENTION) is therefore Claude's proposal only, not a requirement. To be relooked at with him on Drawing 3 when S6 is built; dropped if she does not need it. Nothing of the Architect's is still owed for S6.
