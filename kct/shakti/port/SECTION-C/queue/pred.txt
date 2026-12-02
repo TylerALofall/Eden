@@ -1,0 +1,10 @@
+Q1 ok group=0 order=1 mask=1
+Q2 refused
+Q3 ok group=1 order=2 mask=2
+Q4 ok group=1 order=2 mask=6
+Q5 ok group=2 order=3 mask=2
+Q6 refused
+Q7 refused
+Q8 ok group=3 order=4 mask=1
+Q9 refused
+END submitted=5 rejected=4
