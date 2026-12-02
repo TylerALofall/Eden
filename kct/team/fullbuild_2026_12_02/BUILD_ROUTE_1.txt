@@ -1,0 +1,72 @@
+BUILD ROUTE 1 - THE WHOLE THING FROM THE SEED, 2026-12-02
+Duet window. Tyler: "Freeze everuthing and run the whole thing from build it will build or it won't".
+Not sealed in MANIFEST.sha256; this branch is a report, not a landing.
+
+WHAT RAN
+Fresh clone of tyleralofall/eden, main f93d9a5. Nothing from earlier scratch.
+Branches built: shakti-loop-bricks bef51e2, handin-brick1 8f956fd, handin-brick2 cb4d431,
+handin-brick3-2 e6da610, handin-brick5 4db167d; team_inbox Gemini zips on main.
+Predictions written first: PREDICT.txt. Every result: RESULTS.txt. Runners: chain.sh, bricks.sh.
+
+THE ROUTE, QUOTED FROM THE REPO
+NEXT_SESSION_BRIEF.txt line 60: "Rebuild the chain: seed -> hex1 -> hex2 -> catm -> m0 -> cc0
+  (commands in HANDOFF.txt section 2). Every cmp must exit 0."
+layer6_m2/VERIFY_step62l.sh lines 14-15: cc0 builds M2.c to m2; m2 rebuilds itself.
+log 811/819: m2 builds kct_cc_lane.c; the lane rebuilds itself (d53c902f).
+Builder rule 1 (shakti-loop-bricks CLAUDE.md line 28): kct_cc_lane < x.c > x.M1 ;
+  m0 < x.M1 > x.hex2 ; hex2_gen2 < x.hex2 > x, every stage exit 0, twice, cmp.
+Each step used the tools the steps before it built, never the stored ones.
+
+RESULT: 25 STEPS, 25 PASS, 0 FAIL. Every exit 0, every pair cmp 0, every output == prediction.
+C1-C2   seed        ea216a62... == stored
+C3-C4   hex1        fde452ab... == stored
+C5-C6   hex2        68ecc490... == stored
+C7      hex2_gen2   55d45828... == stored
+C8      catm        741a651a... == stored
+C9-C10  m0          c3d3f501... == stored
+C11     cc0         b631a88a... == stored
+C12-C13 m2          3d94ac02... == stored (version 10)
+C14-C15 lane        d53c902f... == stored
+SH1     CShell 18   e1848dc6... == stored kct/team/tools/kct_cshell
+B1 landed brick3 kct_counts.c        prog 1c5215f0...
+B2 landed brick3_2 kct_counts.c      prog 34f91f69...
+B3 landed brick4 kct_mathcheck.c     prog 632029c1...
+H1 handin-brick1 kct_capsule.c       prog 5af5c567...
+H2 handin-brick2 kct_recall.c        prog 127e7c5e...
+H3 handin-brick3-2 kct_counts.c      prog 34f91f69... (== B2)
+H4 handin-brick5 kct_selfplay.c      prog 9b210275...
+G1 Gemini brick1 zip b113766f        kct_capsule.c bb9ec175... prog 42443c0a...
+G2 Gemini brick2 zip 179dc568        kct_recall.c f7f92b14... prog 8f9f1793...
+Full fingerprints in RESULTS.txt. The whole chain from the seed took about 2 seconds.
+
+OPEN QUESTION - NOT PICKED
+Tyler asked for builders to use "our compiler and our shell". The compiler part holds:
+every program above was built by the KCT chain grown from the seed. The shell part does not
+exist yet: the CShell has no build command and no unpack command. Its help line:
+"help | zip | check | copy | rulings | passed | folders | ours | tally | turn | probes | coin |
+pack | gather | replay | replayed | find | codes | atoms | settle". So a brick is built by
+calling the frozen chain directly (builder rule 1), with a host shell running it.
+A proposal only, not built: a CShell "build <src> <out>" that writes the three-stage command
+list for a zero-logic launcher (the Option B pattern the turn already uses), runs it twice,
+and writes BUILD_REPORT.txt with exits, cmp and fingerprints itself. And an "unzip" command on
+kct_zip.c (the CShell can list a zip but not unpack one).
+
+HOST TOOLS USED - EYES OR HANDS - AND THE HOUSE ROUTE FOR EACH
+This run:
+  git clone / worktree (git writes the sources)        house route: none needed, git is transport
+  bash runners chain.sh, bricks.sh (launch only)       house route: the proposed CShell build
+  host unzip on Gemini's two zips (HANDS)              house route: a CShell unzip (proposed)
+  sha256sum, cmp, grep, stat (eyes)                    fine as eyes
+  symlinks for short CShell words                      fine
+Earlier hand-ins (from the audit before this run):
+  brick1: host sed on its own source; run_tests.sh printf, cp -r + sed -i foes, head, mkdir;
+          cat joined the run log
+  brick2: run_tests.sh cp -r + sed -i, sed/cut, head, printf; sed and cat on the run log;
+          host cp placed the hand-in files; first expected files made by printf/head/echo
+  brick3-2: printf made fixtures/empty_line.log (shipped), printf d8.log, yes|head big logs, cp
+  brick5: printf bench controls, yes|head, tail, cp, a bash loop launching brick4; awk (eyes)
+  QA windows: printf/sed/head/tr inputs, cp of stores
+House routes that exist: the Edit/Write tools for sources and small fixtures; our programs
+write their own outputs; the CShell copy command for placing files.
+House routes that do not exist yet: planting a foe in a copy, making a big fixture, unpacking
+a zip. Options: a small KCT fixture maker, a CShell unzip.

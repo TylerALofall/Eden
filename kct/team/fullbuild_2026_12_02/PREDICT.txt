@@ -1,0 +1,54 @@
+FULL BUILD FROM THE SEED - PREDICTIONS, WRITTEN BEFORE ANY RUN
+Duet window, 2026-12-02. Tyler: "Freeze everuthing and run the whole thing from build it will build or it won't".
+Fresh clone of tyleralofall/eden, main f93d9a5. Nothing from earlier scratch.
+Branches: shakti-loop-bricks bef51e2, handin-brick1 8f956fd, handin-brick2 cb4d431,
+handin-brick3-2 e6da610, handin-brick5 4db167d.
+
+ROUTE, quoted from the repo:
+  NEXT_SESSION_BRIEF.txt line 60: "Rebuild the chain: seed -> hex1 -> hex2 -> catm -> m0 -> cc0
+    (commands in HANDOFF.txt section 2). Every cmp must exit 0."
+  HANDOFF.txt section 2 (lines 218-251): the commands below.
+  layer6_m2/VERIFY_step62l.sh lines 14-15: cc0 < M2.c | m0 | hex2_gen2 == m2; m2 rebuilds itself.
+  log 811/819: m2 builds kct_cc_lane.c; the lane rebuilds itself (fixed point d53c902f).
+  Builder rule 1 (shakti-loop-bricks CLAUDE.md line 28): kct_cc_lane < x.c > x.M1 ;
+    m0 < x.M1 > x.hex2 ; hex2_gen2 < x.hex2 > x, from the trunk root, every stage exit 0, twice, cmp.
+Each step uses the tools built by the steps before it (out/), not the stored ones.
+Every step run twice; the two outputs cmp 0.
+
+STEP  COMMAND                                              PREDICT (exit, sha256 = the stored file)
+C1    seed < seed.hex0                                     0, ea216a62... == layer01_seed/seed (298 B)
+C2    out/seed < seed.hex0 (the new seed builds itself)    0, ea216a62...
+C3    out/seed < hex1.hex0                                 0, fde452ab... == layer2_hex1/hex1
+C4    out/hex1 < hex1.hex0                                 0, fde452ab...
+C5    out/hex1 < hex2.hex1                                 0, 68ecc490... == layer3_hex2/hex2
+C6    out/hex2 < hex2.hex1                                 0, 68ecc490...
+C7    out/hex1 < hex2_gen2.hex1                            0, 55d45828... == layer3_hex2_gen2/hex2_gen2
+C8    out/hex2 < catm.hex2                                 0, 741a651a... == layer4_catm/catm
+C9    out/hex2 < m0.hex2                                   0, c3d3f501... == layer5_m0/m0
+C10   out/m0 < m0.hex2 | out/hex2 (self-host)              0, c3d3f501...
+C11   out/m0 < cc0.m0 | out/hex2                           0, b631a88a... == layer6_m2/cc0
+C12   out/cc0 < M2.c | out/m0 | out/hex2_gen2              0 0 0, 3d94ac02... == layer6_m2/m2 (version 10)
+C13   out/m2 < M2.c | out/m0 | out/hex2_gen2 (fixed pt)    0 0 0, 3d94ac02...
+C14   out/m2 < kct_cc_lane.c | m0 | hex2_gen2              0 0 0, d53c902f... == kct/lane_fixed/kct_cc_lane
+C15   out/lane < kct_cc_lane.c | m0 | hex2_gen2 (fixed pt) 0 0 0, d53c902f...
+SH1   out/lane < kct_cshell_18.c | m0 | hex2_gen2          0 0 0, e1848dc6... == kct/team/tools/kct_cshell
+      (run from the clone root so its kct_ includes resolve)
+
+BRICKS (each built from its own branch's root, with out/ tools, twice, cmp):
+B1  landed brick3  kct/shakti/loop/brick3/kct_counts.c      src a5c8b632 -> prog 1c5215f0
+B2  landed brick3_2 kct/shakti/loop/brick3_2/kct_counts.c   src 5f0690d3 -> prog 34f91f69 (== hand-in 3-2)
+B3  landed brick4  kct/shakti/loop/brick4/kct_mathcheck.c   src 17c9342b -> prog 632029c1
+H1  handin-brick1  handin/brick1_brick1/kct_capsule.c        src ec8c5d5a -> prog 5af5c567
+H2  handin-brick2  handin/brick2_brick2/kct_recall.c         src 87bd21cb -> prog 127e7c5e
+H3  handin-brick3-2 handin/brick3_brick3_2/kct_counts.c      src 5f0690d3 -> prog 34f91f69
+H4  handin-brick5  handin/brick5_brick5/kct_selfplay.c       src 11d906c3 -> prog 9b210275
+G1  team_inbox Gemini brick1 zip (b113766f)                  prog 42443c0a (number from the QA window, not seen by me)
+G2  team_inbox Gemini brick2 zip (179dc568)                  prog 8f9f1793 (same source)
+    Zip members listed first by the CShell's own zip command (ZIP_LIST.sha256).
+    KNOWN GAP: the CShell lists a zip, it does not unpack one; no house unpacker exists.
+    Prediction: the zips are unpacked with Info-ZIP unzip (host tool, recorded), and every
+    unpacked file's sha256 == the CShell's ZIP_LIST line for it.
+
+OPEN QUESTION, predicted, not picked: the CShell has no build command (its help line has none),
+so "through the CShell's route" for a standalone program does not exist today; the bricks are
+built by the frozen chain directly, as builder rule 1 says.
