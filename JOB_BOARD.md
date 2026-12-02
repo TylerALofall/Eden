@@ -56,3 +56,27 @@ Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk g
 4. The node shape master grid: ![Drawing 4](kct/branch_utf8/receipts/eden_design_2026_11_24/DRAWING_4_NODE_SHAPE_MASTER.jpg)
 
 The pipeline in his words (log 698): GNU, pass 1 through the KCT filter: atoms collected. All rejects go to the gauntlet, which breaks every file down to atoms. Those go back through the KCT filter: atoms collected, atoms rejected.
+
+## THE ARCHITECT'S FLOW CHARTS (sent 2026-12-02)
+
+5. **The QA inspection flow:** ![QA inspection flow](flowcharts/QA_INSPECTION_FLOW_1.jpg)
+   Read from the picture:
+   - The steps:
+     1. Prepare the inspection (work order, file and function list, 2 examples, third-party sign-off).
+     2. The QA specialist takes control: only that specialist operates the files.
+     3. Inspect each file: does it have a prepared block?
+     4. Inspect each function: file, function, order, type, inputs, return, and a description of what is processed, where it comes from and where it goes next.
+     5. Run the validator (the approved C validator, before submission).
+     6. Run the file list twice: once when preparing, once at the bottom before sign-off; show only changed hashes.
+     7. Supervisor review: the supervisor writes notes only and never edits code.
+     8. Decision: complete and clear? If no, 9A, the revision loop, returns to step 3. If yes, 9B, flow-sheet verification.
+     10. Sign and close.
+   - Each function's record holds: section, file_name, function_name, function_order, function_type, function_input, function_return, function_description (at most 512), function_complete.
+   - Control rules: only approved C tools; never search and build in the same command; the supervisor never edits code; flowchart failures go to the bug list; the repair path is repair OR a tool edit, then a new version.
+6. **Shakti's deterministic architecture - the 9-slot MCP, the sensory freeway and the reasoning loop:** ![Shakti 9-slot architecture](flowcharts/SHAKTI_9_SLOT_ARCHITECTURE_1.jpg)
+   Read from the picture:
+   - Three layers:
+     - The top layer is the Swift front end.
+     - The middle layer is the 9-slot MCP gate, filter and router: 1 epoch, 2 heartbeat, 3 goals, 4 Shakti notebook, 5 multilevel menu, 6 shell, 7 messages out, 8 messages in and loader, 9 the 13-question self-reflection loop.
+     - The bottom layer is C99 with zero heap: the sensory freeway (documents, images, video, hearing) into the convergence point; the continuous reasoning loop (the race track); long-term capsule storage and short-term storage; and response assembly back out through slot 7. The heartbeat is the bottleneck clock.
+   - His red marks on the picture are his edits. They are for him to explain; nothing here guesses at them.
