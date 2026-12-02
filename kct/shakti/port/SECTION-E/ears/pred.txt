@@ -1,0 +1,8 @@
+W1 ok rate=128 channels=1 frames=3 bytes=6 pcm_at=44
+W2 refused
+W3 refused
+W4 refused
+S0 ok bytes=4 recorded=2: 10 20 30 40
+S1 ok bytes=4 recorded=1: 50 60 0 0
+S2 ok bytes=4 recorded=0: 0 0 0 0
+S3 refused
