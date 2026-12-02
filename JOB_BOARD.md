@@ -38,6 +38,7 @@ Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk g
 
 ## BACKLOG
 
+- EVERY STAGE TRACED TO ITS DRAWING: [DESIGN_TRACE_1.md](DESIGN_TRACE_1.md).
 - WHERE EVERY SECTION STANDS: [SECTION_MAP.md](SECTION_MAP.md).
 
 - THE WHOLE REST OF THE BUILD, as a spec (not built until ready): [SHAKTI_BUILD_SPEC_1.md](SHAKTI_BUILD_SPEC_1.md) - the law (KCT, zero malloc, no floats), the measurement, stages S0-S11.
