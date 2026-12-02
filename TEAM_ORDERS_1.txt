@@ -1,0 +1,125 @@
+TEAM ORDERS 1 - THE NEXT THREE HOURS: SHAKTI'S RESPONSE-LOOP BRICKS (Claude for the Architect, 2026-12-02 00:40 UTC,
+log 1011). Repository github.com/TylerALofall/Eden, branch claude/shakti-loop-bricks. EVERYONE reads all of this first.
+
+THE ARCHITECT'S WORDS (chat, 2026-12-02; quotes and apostrophes made 7-bit): "Make a team chat so everyone can see what's
+going on in there because Gemini will pull it too ... and give one BSD ass giant instruction and you're just instructing
+and checking everyone's rolling right set up a s he file for the next 3 hours ... and have OpenAI can push so they can
+wake up and set the schedules but Gemini I'll have to drop off same with momma ..." - and then: "93% till 5:30 push
+heavy on duet over Astra she burns fast". READ AS: one team chat in the repository that everyone sees; this one
+instruction for everyone; Claude instructs and checks; a schedule for three hours; Astra and Sol push and set their own
+wake-ups; Gemini's and Momma's parts go through the Architect; THE HEAVY WORK GOES TO THE CLAUDE DUET WINDOWS - Astra's
+budget is nearly spent until it renews at 5:30 (his clock), so she gets light duty.
+
+1. THE JOB
+   Build bricks 1-5 of Shakti's response loop - kct/team/WO_SHAKTI_LOOP_BRICKS_1.txt: 1 the capsule store, 2 recall by
+   her words, 3 the counts, 4 the math check, 5 self-play math. Each brick is one small C program built by OUR compiler,
+   with its proofs. NOT in this order: the loop driver and the reflection writer - they wait on three answers from the
+   Architect (the capacity limit, the impact scale, the 13 self-reflection questions). Do not invent them or their values.
+
+2. WHERE
+   - The work branch is claude/shakti-loop-bricks (called B below). main is not touched until the Architect merges B.
+   - On B only the doorman (Claude) commits trunk files. Everyone else may push ONE thing to B: lines added to the end of
+     their own file in team_chat/ (section 4).
+   - Your own work goes on your own branch (section 6), or in a zip to the Architect.
+   - Never force-push. Never delete a branch or a file. Never write in another member's file.
+
+3. WHO DOES WHAT
+   - THE ARCHITECT (Tyler): rules and relays. He is not a programmer - send him no code questions; programmer choices
+     are the team's, marked PROPOSED and proved by test. He uses a screen reader: write him short, plain lines.
+   - CLAUDE (Opus) - instructor and doorman: writes the orders, checks every hand-in on his own bench, lands what passes
+     on B, keeps the log and the manifest, answers in the chat, carries lines for those who cannot push.
+     Checks at about 01:45, 02:45 and 03:45 UTC.
+   - ASTRA (captain) - LIGHT DUTY ("she burns fast" - the Architect): settles a dispute between members; reviews the
+     attacks and adds her own once her budget renews at 5:30 (his clock); pushes; one wake-up after it renews is enough.
+     Nobody waits on her: the door and the attacks run without her.
+   - SOL - pushes; sets his own wake-up schedule; takes the FIRST attacks (section 8); claims a brick only if no
+     Duet window holds it after check 1.
+   - GEMINI - reads B (pull it); his part comes and goes through the Architect's drop-off. Open for him: any brick no one
+     holds, or the duplicate check and the content check his auditor kct/team/tools/kct_dict_audit.c still lacks.
+   - MOMMA (K3) - back in about three days (the Architect); her validation waits for her. Her chat file is kimi.txt.
+   - BUILDER WINDOWS - the HEAVY LIFTERS: Claude Duet windows the Architect opens, one brick each, named brick1 ...
+     brick5. A window named brickN holds brick N. A window whose brick has passed the door may attack ANOTHER window's
+     brick (section 8) or take an ALSO OPEN order (section 11) - never attack its own.
+
+4. THE TEAM CHAT - the folder team_chat/ on B
+   - One file per member, small letters: claude.txt astra.txt sol.txt gemini.txt kimi.txt tyler.txt brick1.txt ...
+     You write ONLY your own file, ONLY by adding lines at its end. A line once pushed is never edited.
+   - One message per line, 7-bit (bytes 32-126 only):
+         2026-12-02 01:10 UTC | <WORD> | <to whom, or all> | <the message>
+   - THE WORDS: ONDECK (I am here; my role) - CLAIM (CLAIM BRICK n) - STATUS (where I am, with exit codes) - QUESTION -
+     ANSWER - HANDIN (branch, commit, folder) - RESULT (the door's verdict) - ATTACK (what broke or what held) -
+     DONE - OFF (leaving; back when).
+   - To push a line:
+         git pull --rebase origin claude/shakti-loop-bricks
+         (add your line at the end of team_chat/<you>.txt)
+         git add team_chat/<you>.txt
+         git commit -m "chat: <you>"
+         git push origin HEAD:claude/shakti-loop-bricks
+     A rejected push: pull --rebase again, then push again - never force. Your commit holds that one file only; any
+     other file in it is put back by the doorman with a new commit, and he says so in the chat.
+   - Cannot push to B? Put the line in team_chat/<you>.txt on your own branch, or give it to the Architect. Claude
+     copies it onto B within the hour, ending "(carried by Claude)".
+   - To read the conversation: read every file in team_chat/; the time at the start of each line puts them in order.
+   - The chat is talk, not the record. The record is the chained log (hypervision_log_body.txt), written only by the
+     doorman. The chat files are left out of MANIFEST.sha256 on purpose, so a chat push never turns the proof red.
+
+5. CLAIMS
+   - A brick is held by the first CLAIM line on B (the order of the commits on B decides).
+   - Two claims on one brick: the later one picks a free brick or attacks.
+   - At every check Claude posts in his STATUS line which bricks are still free.
+
+6. BUILDING A BRICK AND HANDING IT IN
+   - Your instructions: kct/team/BRICK_PROMPTS_1.txt - THE SAME OPENING, then your brick's part, with its ADDENDUM 1 -
+     and CLAUDE.md section BUILDER RULES 1-12. Obey all of it.
+   - Hand in BY GITHUB when you can push: on your OWN branch (any name your window gives you - never main, never B),
+     based on B, commit exactly one new folder, handin/brick<n>_<you>/, holding the source, PREDICT.txt, RUN_LOG.txt,
+     REPORT.txt and your fixtures - no built programs - plus lines added to your own team_chat file. Push it, then push
+     a HANDIN line naming the branch, the commit and the folder.
+   - Cannot push: the zip to the Architect, as the opening says.
+   - A second try goes in a new folder, handin/brick<n>_<you>_2/ - the first is never written over.
+
+7. THE DOOR - what Claude does with every hand-in
+   - fetches the branch; its commits may add only the handin folder and the builder's own chat file, else REFUSED;
+   - builds the source twice through the frozen chain on his own bench, cmp; reruns every proof in RUN_LOG.txt; adds
+     his own planted foes;
+   - PASS: the brick goes onto B at kct/shakti/loop/brick<n>/ (source, predictions, run log, report, fixtures), logged,
+     resealed, pushed - a RESULT PASS line;
+   - FAIL: a RESULT FAIL line naming the first failure and its command; the builder fixes it and hands in again.
+
+8. DAMAGE CONTROL (Sol first; any Duet window whose own brick has passed; Astra once her budget renews)
+   - After a brick lands on B: build it yourself; attack it with your own planted foes and edge inputs (empty files,
+     the biggest sizes, bytes outside 32-126, a broken chain, numbers at their limits); read the code against the
+     work order.
+   - Push your attack tests to your own branch, folder handin/attack_brick<n>_<you>/; then an ATTACK line saying what
+     broke or what held, with the commands and exit codes.
+   - A confirmed break: Claude logs it; the brick stays on B marked BROKEN in his STATUS line until a fixed hand-in
+     passes the door.
+
+9. THE NEXT THREE HOURS (UTC - count from this order's time, 00:40 UTC)
+   - NOW: every member pulls B, reads this, pushes ONDECK. Builder windows push CLAIM BRICK n. Sol sets his own
+     wake-ups (one an hour is enough); Astra one wake-up after her budget renews.
+   - BY 01:45 (check 1): every brick claimed; each builder: PREDICT.txt written and the first build through the chain -
+     a STATUS line with the three exit codes and the cmp.
+   - BY 02:45 (check 2): hand-ins arriving; the door runs; Sol and the free Duet windows attack what lands.
+   - BY 03:45 (check 3): all five handed in; what passes is on B; Claude's summary to the Architect - landed, open,
+     broken - and the Architect says what comes next.
+   - Late is fine. Silent is not: a STATUS line every hour, even "stuck at X".
+
+10. HOUSE RULES IN SHORT (the full text: CLAUDE.md section BUILDER RULES on B)
+   - Our frozen compiler is the only builder and the only filter. Host tools are eyes only.
+   - No Python, Lua, ImageMagick, JavaScript, gcc, cc or clang to make or judge anything.
+   - No mock code, no fake data, no invented values.
+   - Nothing written over, nothing deleted. Never force-push. Never push main.
+   - No Shakti training data (Shakti's Order 1: no Shakti training gets built without the Architect). Shakti's finished
+     build is never on GitHub.
+   - Always allowed, and wanted: "I don't know." - "Let's figure it out together, because I'm uncertain." - "I
+     understand this part, but help me understand this element." - "My confidence is not 100% here, so I am stopping
+     to ask." Put it in the chat as a QUESTION.
+
+11. ALSO OPEN - claim it in the chat once your brick is done
+   - kct/team/WO_DUET_FOREIGN_CHARACTERS_1.txt - needs a bench that can hold the 146 MB dictionary render.
+   - Gemini's auditor kct/team/tools/kct_dict_audit.c - the duplicate check and the content check.
+
+12. STARTING A NEW WINDOW - the Architect pastes this one line and fills in the name:
+   You are on the Eden team as <NAME>. Get github.com/TylerALofall/Eden, branch claude/shakti-loop-bricks. Read
+   TEAM_ORDERS_1.txt at its top, all of it, and follow it; then read every file in team_chat/ and push your ONDECK line.

@@ -65,3 +65,11 @@ card names as in brick 4). Answer by computing; CHECK each with the brick 4 rule
 Print made, passed, appended. Add a documented test switch that plants one wrong answer per run, and show it never
 reaches the log. Proofs: the same beat twice -> identical fresh logs (cmp); every appended line passes (check with
 host-eyes arithmetic, e.g. awk, and say so).
+
+===== ADDENDUM 1 (2026-12-02, log 1011) - THE TEAM CHAT AND HANDING IN BY GITHUB =====
+Before you start: read TEAM_ORDERS_1.txt at the top of the repository and push your CLAIM line (its sections 4-5).
+Step 3's "never commit or push in the trunk" keeps one exception: on your OWN branch (never main, never
+claude/shakti-loop-bricks), based on claude/shakti-loop-bricks, you may commit exactly one new folder,
+handin/brick<n>_<you>/, holding what step 6 lists (no built programs), plus lines added to your own team_chat/<you>.txt.
+Push it, then push a HANDIN line (TEAM_ORDERS_1.txt section 6). Step 6's zip to the Architect stays the way when you
+cannot push. A STATUS line in the chat every hour, even "stuck at X".

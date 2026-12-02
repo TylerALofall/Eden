@@ -1,5 +1,7 @@
 # HYPERVISION / KCT - THE STARTUP LOAD SCRIPT
 
+TEAM ORDERS (log 1011, this branch): read TEAM_ORDERS_1.txt at the top of the repository, all of it, and every file in team_chat/, before anything else.
+
 The Architect, 2026-11-27 (log 864-865): "make the start up manifest load the fucking list" - "Stop fucking relying on your 1 hour memory".
 
 Claude Code loads this file at the start of every session. The line below loads the Architect's rulings and words, word for word, pulled out of the chained trunk log (hypervision_log_body.txt) by kct_cshell's `rulings` command - never written or edited by hand, regenerated once at the end of every reply that adds log lines (log 884 - the Architect left the timing to Claude: "Your call").
