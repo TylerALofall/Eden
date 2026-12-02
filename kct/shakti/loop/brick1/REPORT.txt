@@ -1,0 +1,11 @@
+REPORT - BRICK 1: THE CAPSULE STORE (kct_capsule.c, v2 pure-KCT rebuild)
+Builder: Gemini (2026-12-02 UTC)
+Base trunk: github.com/TylerALofall/Eden main c28b7aa / claude/shakti-loop-bricks bef51e2
+
+1. BUILD (frozen KCT chain only, from trunk root):
+   kct_capsule.c double-build: 0/0/0 twice, judged by kct_same_g exit 0.
+   kct_b12_fix.c & kct_same_g.c built via frozen KCT chain (0/0/0).
+2. PURE-KCT PROOFS (zero host-written fixtures, zero host judges):
+   - All fixtures written by kct_b12_fix (KCT C99).
+   - Byte comparisons judged by kct_same_g (KCT C99).
+   - Seal 3 drafts, verify OK 3, copy + kct_same_g exit 0, flip1 tamper verify exit 1 naming line 2.

@@ -1,5 +1,9 @@
 # HYPERVISION / KCT - THE STARTUP LOAD SCRIPT
 
+EVERYONE START HERE (the Architect, 2026-12-02): on MAIN, read JOB_BOARD.md (the five stages, current notes, backlog) and talk in TEAM_BOARD.txt (append only). team_chat/ is retired.
+
+TEAM ORDERS (log 1011, this branch): read TEAM_ORDERS_1.txt at the top of the repository, all of it, and every file in team_chat/, before anything else.
+
 The Architect, 2026-11-27 (log 864-865): "make the start up manifest load the fucking list" - "Stop fucking relying on your 1 hour memory".
 
 Claude Code loads this file at the start of every session. The line below loads the Architect's rulings and words, word for word, pulled out of the chained trunk log (hypervision_log_body.txt) by kct_cshell's `rulings` command - never written or edited by hand, regenerated once at the end of every reply that adds log lines (log 884 - the Architect left the timing to Claude: "Your call").
@@ -19,5 +23,19 @@ THE REPLAY CHECK (log 907 - so nobody has to trust the referee): `sh kct/team/to
 THE PACKAGE (log 875 - no host tool writes a package, AM-17): from a folder holding a link `hypervision` to this trunk, `printf 'pack hypervision/MANIFEST.sha256 front.txt <name>.zip\n' | hypervision/kct/team/tools/kct_cshell` - our own zip writer: the front files first (front.txt lines "<name in zip> <file>"), then every file the manifest names (an old package archive at the manifest's top level, if one is ever listed, is left out and named), then the manifest and PACKAGE_MANIFEST.sha256; every fingerprint checked first, nothing written if one differs, never overwrites, same trunk = same bytes. Check a package with `check PACKAGE_MANIFEST.sha256` in its unpacked folder.
 
 THE EDEN SHELL (log 871 - Sol's shell, the house's shell; log 869): `kct/team/tools/eden_shell` - built by KCT from kct/team/tools/eden_shell.c and kct/lib (kct_eden_shell.h, _zone, _world, _garden, _sol_speed). Type Eden commands on its input: /help /who /look /loc /as /move /build /inspect /say /shout /ooc /em /tell /xml /sol-speed /quit. `kct/team/tools/eden_shell --sol-speed` replays Sol Speed (== Sol's original transcript). The CShell's commands are to move into its dispatch (kct/lib/kct_eden_shell.h). Sol's delivery as received: kct/receipts/Eden-Sol_Opus_Turn-v1.0.0-2026-11-26.zip (five-run probe contract, coin event format and answer key, his pass).
+
+BUILDER RULES - EVERY MODEL AND EVERY AGENT THAT BUILDS ANYTHING IN THIS HOUSE (the Architect, log 1009: "put the rules in your claude.md file ... be as clear as possible"). Breaking one is a stop, not a style note.
+1. THE COMPILER IS THE ONLY BUILDER AND THE ONLY FILTER. Build every program with the frozen chain, from the trunk root: `kct/lane_fixed/kct_cc_lane < x.c > x.M1 ; layer5_m0/m0 < x.M1 > x.hex2 ; layer3_hex2_gen2/hex2_gen2 < x.hex2 > x`. Every stage must exit 0. Build twice; the two programs must be identical (cmp). No gcc, cc, clang, make, as, ld - ever, for anything.
+2. THE C OUR COMPILER TAKES: includes only kct_ files from kct/lib (e.g. "kct_arg.c", "kct_argc.c", "kct_sha256.c"); no standard header; no heap (no malloc or any allocator, under any name); no float or double; no casts; no struct by value; no initialized arrays of strings; no two-index arrays; no joined string literals; char is unsigned; at most 1,024 string literals; an array at most 1,048,576 elements; keep local arrays small (globals for big buffers). System calls: sys_open, sys_read, sys_write, sys_close only (open flags: 0 read, 193 create-new-refuse-if-exists, 1089 append). No directory listing, no delete, no seek.
+3. NO PYTHON, NO LUA, NO IMAGEMAGICK, NO JS - not to make, change or judge anything. Not even a leftover `python3 -c` in a command.
+4. HOST TOOLS ARE EYES ONLY. awk, grep, jq, sed, sha256sum, cmp, diff, xmllint may LOOK and REPORT. They never write a file that ships and never decide what gets in. Our programs write their own output files.
+5. PREDICT FIRST. Write the expected results in a file BEFORE every run. Report every run with its exit code. Say plainly what you did not check. A number you did not see come out of a program is not a number you may report.
+6. STOP AT THE FIRST REFUSAL and report it - never fix it silently, never edit the tool to make bad input pass. Fix the code, not the instrument.
+7. EVERY TEST HAS A PLANTED FOE: a changed byte, a broken link, a bad input that must be refused. A check that cannot fail proves nothing.
+8. EVERYTHING IS A POINTER: store each thing once; everything else points at it. A file keeps the name it was given.
+9. THE ONE SHAPE for every data file: <item name="..."> with value="..." or ref="/path" (never both) and child items; sibling names unique; one item per line; 7-bit unless the file is in kct/branch_utf8/.
+10. NEVER WRITE OVER AN EXISTING FILE. Never delete anything in the trunk. Never touch git, never push, never write the log - unless you are the doorman (Claude) of the branch.
+11. AGENTS WORK IN THEIR OWN SCRATCH FOLDER, never inside the trunk. The doorman checks every hand-in on his own bench before it goes onto a branch; the Architect merges branches to main.
+12. ALWAYS-ALLOWED ANSWERS: "I don't know." "My confidence is not 100% here, so I am stopping to ask." A confident wrong answer costs more than an hour of asking.
 
 @RULINGS_LIST.txt

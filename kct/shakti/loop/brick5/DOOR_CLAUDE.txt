@@ -1,0 +1,6 @@
+DOOR, BRICK 5 (self-play math; built by a Duet window before Duet was cut, attacked by Gemini), Claude, 2026-12-02 05:40 UTC.
+claude/handin-brick5 @ 4db167d adds only its own folder. Built twice here: kct_selfplay sha256 9b210275c111... == Gemini's attack report.
+Judged by programs only (exit codes, kct_same_g, brick 4's kct_mathcheck): beat 42 count 50 twice -> logs the same (kct_same_g 0);
+"plant" -> 3 + 3 = 7 caught, 49 of 50 appended, the wrong line never written; all 50 lines pass kct_mathcheck (0 failing).
+Gemini's attack (2026_12_02_GEMINI_ATTACK_BRICK5.zip, c521074f...): HELD 10 of 10 groups, 1,600-problem sweep 0 bad, cap refused unchanged.
+VERDICT: PASS. Landed by the CShell's copy.

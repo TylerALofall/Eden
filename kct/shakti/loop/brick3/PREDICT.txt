@@ -1,0 +1,71 @@
+PREDICT.txt - brick 3, kct_counts, window brick3 (Claude Duet).
+HOW THIS FILE WAS MADE, so nothing is hidden:
+  Part A below is my first prediction file, written 2026-12-02 before any build or run of kct_counts,
+  copied here unchanged (P20-P22 were added before their own run, as it says). Those runs (on main 52cf2f5) met every
+  prediction. The expected output files in expect/ were written by hand before those runs.
+  Part B was written 2026-12-02 00:42 UTC (this container's clock), after reading TEAM_ORDERS_1.txt and BRICK_PROMPTS_1.txt, BEFORE the
+  runs recorded in RUN_LOG.txt (the rerun on branch claude/shakti-loop-bricks, commit c90a17f). The source is the same
+  file, byte for byte (sha256 a5c8b632dcdb3482a045267d3749d7faaf8a119d1a3e312ed1941f27ba4f861a).
+
+PART B - ADDED FOR THIS HAND-IN (written before these runs)
+  B1. Build from the trunk c90a17f: lane, m0, hex2_gen2 each exit 0, twice; cmp exit 0. The compiler, kct/lib and
+      the source did not change from main 52cf2f5, so the program's sha256 is predicted to be the same as before:
+      1c5215f065cb44df57644f56aee134b51260d70b2dd8c40303e43a690ecafda7
+  B2. P23, planted to SHOW a reading the brick prompt leaves open ("Words split on single spaces" - QUESTION in
+      REPORT.txt): on a second, fresh log, add "x  y" (two spaces between x and y) -> exit 0 (all bytes are 32-126,
+      not empty). next "x" -> exactly expect/x.xml: one follower, y, count 1. My code treats a run of spaces as one
+      gap, so no empty word is ever made. If the team rules that two spaces make an empty word between them, this
+      test and the code both change.
+  B3. Every Part A prediction is predicted again, unchanged, for this rerun.
+
+PART A - THE FIRST PREDICTIONS, UNCHANGED
+BRICK 3 - kct_counts - PREDICTIONS, written 2026-12-02 before any build or run of kct_counts.
+
+BUILD (from the Eden root, frozen chain):
+P1  kct_cc_lane, m0, hex2_gen2: each exits 0, both builds.
+P2  build A and build B of the program are byte-identical (cmp exit 0, same sha256).
+
+THE PLANTED LOG - built only by "kct_counts add", one call per line, each predicted exit 0:
+  L1  the cat sat
+  L2  the dog sat
+  L3  the cat ran
+  L4  a dog ran
+  L5  the bird sang
+  L6  2 + 2 = 4
+  L7  2 + 2 = 5
+  L8  2 + 2 = 5
+  L9  a cat
+  L10 say "hi" & <go>
+P3  the log's size: line lengths 11,11,11,9,13,9,9,9,5,15 = 102 bytes, plus 10 newlines = 112 bytes.
+    (L1 "the cat sat" = 3+1+3+1+3 = 11; L4 "a dog ran" = 1+1+3+1+3 = 9; L5 "the bird sang" = 3+1+4+1+4 = 13;
+     L6 "2 + 2 = 4" = 9 single bytes; L9 "a cat" = 5; L10 say(3)+1+"hi"(4)+1+&(1)+1+<go>(4) = 15.
+     11+11+11+9+13+9+9+9+5+15 = 102.)
+
+REFUSALS (log must stay byte-identical: sha256 before = sha256 after):
+P4  add with a tab inside ("bad<TAB>byte")      : exit 1, log unchanged.
+P5  add with the bytes of "e-acute" (195 169)   : exit 1, log unchanged.
+P6  add with an empty sentence ""               : exit 1, log unchanged.
+P7  no arguments                                : exit 2.  "add" with 1 argument: exit 2.  unknown command "count": exit 2.
+P8  next into an output file that already exists: exit 1, that file unchanged.
+P9  next on a log that does not exist           : exit 1, no output file made.
+
+TALLIES (exact expected output files are written below, before the run; checked with cmp):
+P10 next "the"  : cat 2, dog 1, bird 1.  dog before bird: tie at 1, dog first appears on L2, bird on L5.
+P11 next "a"    : cat 1, dog 1 -> cat FIRST. Tie at 1; cat first appears on L1 (anywhere in the log), dog on L2.
+                  (If the tie rule meant "first seen AS a follower of a", dog (L4) would come before cat (L9).
+                   This test is planted to show which reading the code follows: the order's literal words,
+                   "the word that appeared in the log FIRST".)
+P12 next "2"    : + 3, = 3 -> "+" first (both first appear on L6, "+" earlier in the line).
+P13 next "="    : 5 2, 4 1 -> "5" first although "4" appeared first: the count decides before appearance.
+P14 next "sat"  : empty list, exit 0. "sat" is seen but is always last in its sentence; L1's "sat" is NOT
+                  followed by L2's "the" (sentences do not run on).
+P15 next "zebra": empty list, exit 0 (never seen).
+P16 next "say"  : "hi" with quotes -> written value="&quot;hi&quot;", count 1.
+P17 next "&"    : <go> -> written value="&lt;go&gt;", count 1. The root's own value for "&" is written "&amp;".
+P18 next "the" run twice into two new files: cmp exit 0 (identical).
+P19 every output file is well-formed XML (xmllint --noout, eyes only): exit 0.
+
+ADDED BEFORE THEIR RUN (after P1-P19 ran and all matched):
+P20 next on a log holding a tab byte (a damaged copy, made by printf for the test) : exit 1, no output file.
+P21 next on a log whose last sentence has no ending byte 10                          : exit 1, no output file.
+P22 build B's program gives the same the.xml as build A's (cmp exit 0).

@@ -1,0 +1,79 @@
+REPORT.txt - brick 5, self-play math (handin/brick5_brick5/, kct_selfplay.c).
+Claude (builder window brick5, run by the Architect's thread), 2026-12-02.
+
+VERDICT: every prediction in PREDICT.txt met, P1-P13 (P13 added as ADDENDUM 1, written before its run). Nothing missed.
+
+WHAT IT DOES
+  kct_selfplay <beat> <count> <log> [plant]
+  Makes <count> math sentences from the heartbeat number <beat>, checks each one with brick 4's rule (embedded -
+  our programs cannot launch other programs), and APPENDS only the ones that pass to <log>, one per line.
+  Same beat + same count = the same sentences, every run, every bench. Nothing random.
+  THE FORMULA (also at the top of the source):
+    problem i, 0-1599: op = i/400 (+ - * / in that order), p = i%400, x = p/20+1, y = p%20+1;
+    + - * : a = x, b = y, answer computed;  / : a = x*y, b = y, answer x (so every division is exact).
+    the k-th problem of a run: i = (beat mod 1600 + 977*k) mod 1600. 977 is prime and shares no factor with 1600,
+    so a run of 1600 visits every problem exactly once.
+  THE SWITCH: "plant" as the 4th argument adds 1 to the answer of problem k = 0 - a test foe, so the check is seen
+    to catch a wrong sentence. A failed sentence is named on standard error and not appended.
+  THE LOG: read first with brick 3's own read_log/log_ok (the F-B3-1 rule): missing or empty -> go on; not whole
+    sentences of bytes 32-126 each ended by byte 10 -> refused, exit 1, nothing written; over 1,048,575 bytes ->
+    refused; log + new lines over 1,048,575 -> refused whole, nothing written. Opened for append (1089) only if at
+    least one sentence passed - a run where nothing passes never creates the file.
+  Standard output: made N / passed N / appended N. Exits: 0 done, 1 refused, 2 usage.
+  Beat: digits only, no leading zero, at most 18 digits. Count: 1-1600, no leading zero.
+
+PROGRAM
+  source kct_selfplay.c sha256 11d906c3f82e8d5bec47caa0bf4828e217b1905e2fe72f20bed6ec758d7a8d19
+  program sha256 9b210275c111bbf8b416b59319a47f349cd7003f707b3f8f75ec99c40fea4482
+  Two builds identical: YES (cmp exit 0, both sha256 the same). From the trunk root, branch
+  claude/shakti-loop-bricks commit 3173285, frozen chain only; lane, m0, hex2_gen2 each exit 0 in both builds;
+  the lane reports includes 2 (kct_argc.c, kct_arg.c), tree 0, pragmas 0.
+
+PROOFS (RUN_LOG.txt: 74 commands, 54 exit 0, 6 exit 1, 14 exit 2 - each where PREDICT.txt said)
+  P1  two builds, every stage 0, cmp 0. MET.
+  P2  beat 0, count 3, missing log -> 0; made 3 passed 3 appended 3; the log is exactly "1 + 1 = 2",
+      "9 * 18 = 162", "18 + 15 = 33" (36 bytes), as worked by hand. MET.
+  P3  beat 12345, count 1600, twice into fresh logs -> each 0, cmp 0; 1,600 lines, all different; first line
+      "18 * 6 = 108"; 400 each of + - * /; 190 answers below zero. MET.
+  P4  host eyes (awk, writes nothing that ships) recompute every line: p3a.log 1,600 lines, wrong 0, not of the form 0;
+      p2.log 0 and 0. CONTROL: on a bench fixture "2 + 2 = 5", "7 / 2 = 3" the same awk prints wrong 2. MET.
+  P5  planted, beat 0 count 3 -> 0; standard error names "1 + 1 = 3"; made 3 passed 2 appended 2; the log 26 bytes,
+      the planted line not in it (grep exit 1). MET.
+  P6  planted, full run -> made 1600 passed 1599 appended 1599; "18 * 6 = 109" named; the log cmp 0 with P3's log
+      minus its first line. MET.
+  P7  planted, count 1 -> made 1 passed 0 appended 0; the log file never created. MET.
+  P8  P2 run again on its own log -> 6 lines, 72 bytes, lines 4-6 == 1-3 (append, never overwrite). MET.
+  P9  copies of brick 3's damaged_end.log and damaged_tab.log -> each 1, refused with brick 3's words, cmp 0
+      unchanged; a log of brick 3's own good sentences -> 0, 3 lines appended. MET.
+  P10 a 1,048,576-byte log -> 1, "larger than 1,048,575 bytes", unchanged; a 1,048,572-byte log + 36 new bytes ->
+      1, "appending would make the log larger than 1,048,575 bytes", unchanged. MET.
+  P11 twelve bad command lines (no arguments, 2 arguments, beat 01 / a / -1 / 19 digits, count 0 / 1601 / 01 / x,
+      4th argument plnt, 5 arguments) -> each 2, no log made. Edge: beat 999999999999999999 count 1 -> 0,
+      the one line "400 / 20 = 20". MET.
+  P12 P2 and P3 again with build b -> cmp 0 with build a's logs. MET.
+  P13 A SECOND JUDGE, NOT MINE: the landed brick 4 program (kct/shakti/loop/brick4/kct_mathcheck.c, source
+      17c9342b..., built on the bench lane 0 m0 0 hex2 0, program 632029c1...) launched once per line of P3's log:
+      exit 0 for all 1,600 lines, nothing else. Control: "2 + 2 = 5" -> 1, "7 / 2 = 3" -> 2. MET.
+
+FIXTURES
+  None handed in. Bench-only test fixtures, made with printf / yes / head: P4's two-line control and P10's two big logs.
+  P9 used copies of brick 3's landed fixtures from the trunk. Every log under test was written by the program itself.
+  Host tools on the bench were eyes only: cmp, wc, od, sha256sum, sort, grep, awk, tail, head. The bench runners are
+  bash scripts that only launch programs and record exit codes; P13's loop launches brick 4 once per line.
+
+QUESTIONS (readings, the team decides)
+  QUESTION 1. The size cap refuses the WHOLE run when log + new lines would pass 1,048,575 bytes; it does not append
+    as many as fit. I chose all-or-nothing (no half run in the log). Say if the team wants "fill to the cap".
+  QUESTION 2. The problems are lesson 5's 1,600 only (operands 1-20, the four marks). Bigger numbers, or other
+    lessons, need the team's rule first - I did not invent one.
+  QUESTION 3. brick 4's rule is COPIED into kct_selfplay (our programs cannot launch another program). P13 shows the
+    two agree on 1,600 sentences, but two copies can drift. A shared kct_lib file both include would make it one
+    copy - a change to brick 4, so not done here.
+  QUESTION 4. As in brick 3: a missing log and an unreadable log look the same with only open/read/write/close; an
+    unreadable log is treated as missing and the append open then fails (refused, nothing written).
+
+WHAT I DID NOT CHECK
+  Two runs racing on one log at the same instant (read and append are two steps). An unreadable log (QUESTION 4).
+  Beats between 1 and 18 digits beyond those run (0, 12345, eighteen 9s). Every count between 4 and 1599.
+  Not invented, per the work order: the loop driver, the reflection writer, any value for capacity, impact or the
+  13 questions.

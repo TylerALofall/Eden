@@ -1,0 +1,52 @@
+PREDICT.txt - brick 3, second hand-in (handin/brick3_brick3_2/), kct_counts with finding F-B3-1 fixed.
+Written by Claude (builder window for this hand-in), 2026-12-02, BEFORE any build or run of this source.
+
+THE CHANGE (the only one): in do_add, after the sentence is checked and before the log is opened for append,
+add reads the log with the same read_log() and log_ok() that next uses:
+  - log missing (read_log -1)            -> go on; append makes the file, as before.
+  - log larger than 1,048,575 bytes (-2) -> refuse, exit 1, nothing written.
+  - log empty (0 bytes)                  -> go on.
+  - log not whole sentences              -> refuse, exit 1, nothing written.
+  - log whole sentences                  -> go on; append as before.
+Everything else in kct_counts.c is the landed brick 3 source, byte for byte.
+
+S = this hand-in folder. B = my bench (builds, logs, outputs; not handed in).
+BRICK3 = kct/shakti/loop/brick3 in the trunk (the landed brick: its expect/ files are the judges for P3).
+
+P1 BUILDS. From the trunk root, twice (a, b): lane 0, m0 0, hex2_gen2 0 each; cmp a b -> 0. Both sha256 the same.
+   The program's sha256 differs from the landed build 1c5215f0... (the source changed).
+
+P2 A MISSING LOG. add B/t/m.log "the cat sat" -> 0; m.log is 12 bytes, "the cat sat" + byte 10.
+
+P3 THE LANDED TESTS STILL HOLD. A fresh log made only by add, the same 10 sentences as the landed RUN_LOG:
+   the cat sat / the dog sat / the cat ran / a dog ran / the bird sang / 2 + 2 = 4 / 2 + 2 = 5 / 2 + 2 = 5 /
+   a cat / say "hi" & <go>  -> 10 x exit 0; the log is 112 bytes.
+   next the, a, 2, =, sat, zebra, say, & -> each exit 0; each output cmp 0 with BRICK3/expect/the.xml a.xml 2.xml
+   eq.xml sat.xml zebra.xml say.xml amp.xml.
+   A fresh log, add "x  y" -> 0; next x -> 0, cmp 0 with BRICK3/expect/x.xml.
+
+P4 AN EMPTY LOG (0 bytes, made with the shell as a TEST FIXTURE): add "a b" -> 0; the log is "a b" + byte 10 (4 bytes).
+
+P5 PLANTED FOE - THE GAP OF F-B3-1. A copy of S/fixtures/damaged_end.log ("the cat sat" 10 "the dog", no final 10,
+   19 bytes) + add "cat sat" -> exit 1; standard error "kct_counts: refused: the log is not whole sentences of bytes
+   32-126 each ended by byte 10"; the copy cmp 0 with the fixture (byte for byte unchanged, still 19 bytes).
+   CONTROL: the same command with the LANDED program (BRICK3's source, built on my bench) -> exit 0, the copy grows to
+   27 bytes and ends "the dogcat sat" 10 - the defect this hand-in closes.
+P6 PLANTED FOE. A copy of S/fixtures/damaged_tab.log (a tab byte inside) + add "cat sat" -> 1; copy unchanged (cmp 0).
+P7 PLANTED FOE. A copy of S/fixtures/empty_line.log ("a b" 10 10 "c d" 10, 9 bytes) + add "e f" -> 1; unchanged.
+P8 PLANTED FOE. A log "a" 200 "b" 10 (4 bytes, made on the bench only - it is not 7-bit, so it is not handed in)
+   + add "e f" -> 1; unchanged.
+P9 A LOG OF 1,048,576 BYTES (262,144 lines "a b", bench fixture) + add "c d" -> 1, standard error "kct_counts:
+   refused: the log is larger than 1,048,575 bytes"; unchanged.
+P10 A LOG OF 1,048,572 BYTES (262,143 lines "a b") + add "c d" -> 0; the log becomes 1,048,576 bytes.
+   Then next a on it -> 1 (too big). This is NOT fixed here - see QUESTION 1 in REPORT.txt.
+
+P11 SENTENCE REFUSALS UNCHANGED (on a whole-sentence log; log byte for byte unchanged each time): a tab -> 1;
+   the empty sentence -> 1; bytes 195 169 -> 1; 4,096 bytes -> 1. And 4,095 bytes -> 0.
+P12 USAGE UNCHANGED: no arguments -> 2; "add L" -> 2; "add L a b" -> 2; "bogus" -> 2.
+P13 BUILD b: the P3 sequence again with build b in a new folder -> the log cmp 0 with build a's, and next the -> cmp 0.
+P14 ORDER OF CHECKS: a damaged log + an EMPTY sentence -> 1 with "the sentence is empty" (the sentence is checked
+   first, as before; the log is read only for a good sentence). Log unchanged.
+
+Host tools on the bench are eyes only: cmp, wc, od, sha256sum. The bench fixtures (P4, P8, P9, P10) are made with
+printf / a shell loop as TEST FIXTURES ONLY; the logs under test in P2, P3, P10, P11, P13 are written by the program.

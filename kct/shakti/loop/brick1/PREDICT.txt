@@ -1,0 +1,48 @@
+PREDICTIONS - BRICK 1 (kct_capsule.c) - written BEFORE any build or test run (Gemini, 2026-12-02)
+
+B1 Double-build from trunk root via frozen KCT chain (kct_cc_lane, m0, hex2_gen2):
+   Build A: lane 0, m0 0, hex2_gen2 0.
+   Build B: lane 0, m0 0, hex2_gen2 0.
+   cmp kct_capsule_a kct_capsule_b -> exit 0 (byte-for-byte identical).
+
+P1 Seal three valid drafts (draft1.cml.xml, draft2.cml.xml, draft3.cml.xml) into fresh store S1:
+   - seal draft1 -> exit 0, creates capsule_00000001.cml.xml (with prev="none") and CHAIN.txt line 1.
+   - seal draft2 -> exit 0, creates capsule_00000002.cml.xml (with prev=<sha256 of cap 1>) and CHAIN.txt line 2.
+   - seal draft3 -> exit 0, creates capsule_00000003.cml.xml (with prev=<sha256 of cap 2>) and CHAIN.txt line 3.
+   - verify S1 -> exit 0, stdout "OK 3".
+   - xmllint --noout on all 3 sealed capsules -> exit 0.
+
+P2 Seal a self-closing empty capsule draft (draft_empty.cml.xml: <item name="capsule"/>) into fresh store S_empty:
+   - seal -> exit 0, creates capsule_00000001.cml.xml holding <item name="prev" value="none"/>.
+   - verify S_empty -> exit 0, stdout "OK 1".
+
+P3 Copy capsule 2 from S1 to out_cap2.cml.xml:
+   - copy S1 2 out_cap2.cml.xml -> exit 0; cmp out_cap2.cml.xml S1/capsule_00000002.cml.xml -> exit 0.
+   - copy S1 00000002 out_cap2_pad.cml.xml -> exit 0; cmp -> exit 0.
+   - copy onto existing out_cap2.cml.xml -> exit 1, file unchanged.
+   - S1 still passes verify -> exit 0 (original untouched).
+
+F1 Planted foe - 1-byte tamper in capsule_00000002.cml.xml (copy of S1 -> S_tamper_cap2):
+   - verify S_tamper_cap2 -> exit 1, stderr names "line 2".
+
+F2 Planted foe - 1-byte tamper in CHAIN.txt line 2 (copy of S1 -> S_tamper_chain2):
+   - verify S_tamper_chain2 -> exit 1, stderr names "line 2".
+
+F3 Planted foe - CHAIN.txt missing trailing newline (copy of S1 -> S_trunc_chain):
+   - verify S_trunc_chain -> exit 1, stderr names "line 3".
+   - seal S_trunc_chain draft1 -> exit 1, CHAIN.txt unchanged and no capsule_00000004.cml.xml created.
+
+F4 Planted foe - invalid drafts refused by seal, NOTHING written (store unchanged):
+   - bad_root.cml.xml (root name="notcapsule") -> exit 1.
+   - bad_both.cml.xml (value and ref on same item) -> exit 1.
+   - bad_dup.cml.xml (duplicate sibling names) -> exit 1.
+   - bad_prev.cml.xml (already has top-level child named "prev") -> exit 1.
+   - bad_escape.cml.xml (unescaped '&' in value) -> exit 1.
+   - bad_8bit.cml.xml (byte 0xC3 outside 7-bit) -> exit 1.
+   - bad_unclosed.cml.xml (missing </item>) -> exit 1.
+
+F5 Planted foe - capsule 2 prev child tampered + CHAIN.txt hash updated to match tampered file (S_bad_prev):
+   - verify S_bad_prev -> exit 1, stderr names "line 2" (prev child mismatch).
+
+U1 Usage errors -> exit 2:
+   - no args; unknown subcommand; seal with 1 arg; verify with 2 args; copy with capsule 0 or "abc".

@@ -1,0 +1,9 @@
+DOOR, BRICK 3 SECOND TRY (Claude, 2026-12-02 01:43 UTC) - closes F-B3-1 (kct/shakti/loop/brick3/DOOR_CLAUDE.txt). Supersedes brick3/ as the
+brick to use; brick3/ stays as the record. The change read in full: 7 lines in do_add - read the log first; refuse, writing
+nothing, unless it is missing, empty, or passes log_ok (the check next uses).
+Predicted, then met: two builds lane 0 m0 0 hex2 0, cmp 0, program sha256 34f91f699281e4fede6f4bbdab5df5a9263fa05516d123b38dca5a82fc831ef9
+== the builder's (source 5f0690d3...); the first try's 8 planted-log outputs still cmp 0 with its expect/*.xml; R3 (a log
+without its last byte 10, add "cat sat") now exit 1, the file unchanged; a log holding a tab: add exit 1, unchanged; an empty
+log and a missing log: add exit 0, the sentence written. VERDICT: PASS. Landed from claude/handin-brick3-2, commit e6da610,
+by the CShell's copy, diff -r identical. Short door on purpose (the Architect: "be a boss not a peon") - the long attacks
+are the team's (TEAM_ORDERS_1.txt section 8).

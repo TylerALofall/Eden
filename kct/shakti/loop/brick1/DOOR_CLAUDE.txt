@@ -1,0 +1,2 @@
+DOOR, brick1 (Gemini, second build; chart 5 QA by Sol, validator by Motion 4), Claude, 2026-12-02 06:14 UTC.
+Built twice here through the frozen chain, the same bytes: kct_capsule sha256 42443c0ab285... == Gemini's. Sol's chart 5: records for every function, files the same before and after, the approved validator (kct_qa_validate, Motion 4) refused 3 planted bad records and accepted all 61 real ones; Sol signed off. Stage-0 Motion 1 (3-0): bricks 1 and 2 land as Gemini's pair. VERDICT: PASS. Landed by the CShell's copy.

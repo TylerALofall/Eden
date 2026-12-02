@@ -1,0 +1,6 @@
+red
+blue
+triangle
+square
+plus
+red

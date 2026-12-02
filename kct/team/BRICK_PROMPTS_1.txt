@@ -1,0 +1,75 @@
+BRICK PROMPTS 1 - paste one into its own window (Claude, 2026-12-01, log 1010). Each builder works alone, from the repo.
+The doorman (Claude, in his own window) checks every hand-in before it goes onto the branch.
+
+===== THE SAME OPENING FOR ALL FIVE (paste it first, then the brick's own part) =====
+You are a BUILDER for one brick of a work order. Another model (the doorman) will rebuild and re-test your hand-in
+independently, so be exact and honest.
+1. Get the repository github.com/TylerALofall/Eden, branch claude/shakti-loop-bricks. Call its folder the TRUNK.
+2. Read fully: TRUNK/CLAUDE.md section "BUILDER RULES" (rules 1-12) - obey every one. Then
+   TRUNK/kct/team/WO_SHAKTI_LOOP_BRICKS_1.txt sections 0, 1, 2, 3, 8, 9, 10 and your brick (below).
+3. Work ONLY in a scratch folder OUTSIDE the trunk (call it S). Never write, delete, commit or push in the trunk.
+4. Build from the trunk root so includes resolve, outputs to S by absolute path, twice (a and b), then cmp:
+     cd TRUNK && kct/lane_fixed/kct_cc_lane < S/kct_X.c > S/a.M1 && layer5_m0/m0 < S/a.M1 > S/a.hex2 &&
+     layer3_hex2_gen2/hex2_gen2 < S/a.hex2 > S/kct_X_a
+   If the programs are not executable after checkout, chmod +x them (kct/lane_fixed/kct_cc_lane, layer5_m0/m0,
+   layer3_hex2_gen2/hex2_gen2) - change nothing else.
+   House-style examples to copy patterns from: TRUNK/kct/team/tools/kct_gunzip.c and kct_herwords.c (arguments via
+   kct_argc/kct_arg and struct kct_obj; files with sys_open/sys_read/sys_write/sys_close; open flag 193 = create new and
+   refuse if it exists; 1089 = append). SHA-256: #include "kct_sha256.c" (read TRUNK/kct/lib/kct_sha256.c; call
+   kct_sha256(char *p, unsigned long n, char *out)); print fingerprints as 64 lowercase hex digits.
+   Compiler limits (measured): no casts, no initialized arrays of strings, no two-index arrays, no joined string
+   literals, declarations only at the top of a function or a plain if-block, no standard headers, no heap, no float.
+   If the lane exits non-zero, its error names a code and a byte offset - fix your code, never the compiler.
+5. PREDICT FIRST: S/PREDICT.txt with every expected output and exit code BEFORE any run. S/RUN_LOG.txt: every command
+   and its exit code. Planted foes are mandatory. Never fix silently; if stuck within the rules, stop and report.
+6. HAND IN: one zip of S holding kct_X.c, PREDICT.txt, RUN_LOG.txt, REPORT.txt (the program's sha256, two builds
+   identical yes/no, each proof met or missed with exit codes, what you did not check) and your test fixtures.
+   Give the zip to the Architect. Do not include the built programs - the doorman builds his own.
+
+===== BRICK 1 - THE CAPSULE STORE =====
+Build kct_capsule.c: commands seal, verify, copy, exactly as BRICK 1 of the work order says. There is no mkdir system
+call: your TEST may make the store folder with a host mkdir first (say so); the program only opens, reads, writes,
+closes. Planted foes: one changed byte in capsule 2 -> verify exit 1 naming line 2; one changed CHAIN line -> verify 1;
+a draft that is not well-formed one shape -> seal refuses, nothing written; copy == the capsule (cmp 0).
+
+===== BRICK 2 - RECALL BY HER WORDS =====
+Build kct_recall.c exactly as BRICK 2 says. Learn the store format from BRICK 1 (capsule_<8 digits>.cml.xml plus
+CHAIN.txt lines "<n> <sha256 of the capsule file> <sha256 of the previous CHAIN line, or none>"; each capsule's first
+child <item name="prev" value="..."/>). Brick 1 is built elsewhere at the same time: read the format as written, and
+REFUSE a store whose chain does not verify (recompute every fingerprint and link yourself). Make your test store
+yourself (a small KCT test program, or printf for TEST FIXTURES ONLY - say which) with a valid chain. Score = how many
+DISTINCT listed words appear as whole words (bounded by a space or the ends of the value) in the capsule's values;
+highest first; a tie to the lower capsule number; score 0 never listed. Planted foe: a broken chain is refused.
+
+===== BRICK 3 - THE COUNTS =====
+Build kct_counts.c (add, next) exactly as BRICK 3 says. The log is append-only (flag 1089); counts are never stored,
+always recomputed. Words split on single spaces. next <word>: every word that directly followed it anywhere, with how
+many times; highest first; a tie to the word that appeared in the log FIRST. add refuses an empty sentence and any byte
+outside 32-126, leaving the log byte for byte unchanged. Planted foes: that refusal; an unseen word -> empty list,
+exit 0; a tie decided by first appearance.
+
+===== BRICK 4 - THE MATH CHECK =====
+Build kct_mathcheck.c exactly as BRICK 4 says: "a op b = c" or "a op b = ?", whole numbers, op + - * /, one space
+between parts, c may be negative ("1 - 3 = -2"). Print the computed answer. Exit 0 right, 1 wrong, 2 not such a
+sentence (also / by zero or a division that is not exact), 3 for "?". THE REAL TEST: every lesson 5 card name - field
+3 (fields separated by " | ") of the lines of TRUNK/kct/school/library/LIBRARY_INDEX.txt whose address (field 1)
+begins 5.2., 5.3., 5.4. or 5.5. - 3,200 names. Predict the exit-code counts first; a host loop calling your program once
+per name is fine (the shell only launches it). Planted foes: "2 + 2 = 5" -> 1; "5 / 0 = ?", "7 / 2 = ?", double
+spaces, letters, missing parts -> 2.
+
+===== BRICK 5 - SELF-PLAY, MATH =====
+Build kct_selfplay.c (kct_selfplay <beat> <count> <log>) exactly as BRICK 5 says. Problems from the beat number ALONE
+(no randomness, no clock; write the formula in REPORT.txt; keep operands inside lesson 5's own ranges - look at the
+card names as in brick 4). Answer by computing; CHECK each with the brick 4 rule implemented inside your program
+(programs cannot call programs - no exec); append to the log (brick 3's format, flag 1089) ONLY sentences that pass.
+Print made, passed, appended. Add a documented test switch that plants one wrong answer per run, and show it never
+reaches the log. Proofs: the same beat twice -> identical fresh logs (cmp); every appended line passes (check with
+host-eyes arithmetic, e.g. awk, and say so).
+
+===== ADDENDUM 1 (2026-12-02, log 1011) - THE TEAM CHAT AND HANDING IN BY GITHUB =====
+Before you start: read TEAM_ORDERS_1.txt at the top of the repository and push your CLAIM line (its sections 4-5).
+Step 3's "never commit or push in the trunk" keeps one exception: on your OWN branch (never main, never
+claude/shakti-loop-bricks), based on claude/shakti-loop-bricks, you may commit exactly one new folder,
+handin/brick<n>_<you>/, holding what step 6 lists (no built programs), plus lines added to your own team_chat/<you>.txt.
+Push it, then push a HANDIN line (TEAM_ORDERS_1.txt section 6). Step 6's zip to the Architect stays the way when you
+cannot push. A STATUS line in the chat every hour, even "stuck at X".
