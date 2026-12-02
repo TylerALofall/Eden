@@ -1,0 +1,165 @@
+=== phicheck.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=38fcd90d5511a8ea990fbd2161cfd6b1bb3628a0ba08fa58533b60ae40297fb6
+=== phicheck.c: run ===
+=== the WOMB, 2^8 x 3^3 x 5^2 x 7 x 19 ===
+
+    prime 2   exponent 8   Fibonacci? yes
+    prime 3   exponent 3   Fibonacci? yes
+    prime 5   exponent 2   Fibonacci? yes
+    prime 7   exponent 1   Fibonacci? yes
+    prime 19  exponent 1   Fibonacci? yes
+
+    every womb exponent is a Fibonacci number: YES
+    the exponents in order are  8 3 2 1 1
+    Fibonacci descending is     8 5 3 2 1 1
+    the only one skipped is 5 - and 5 appears as a BASE instead.
+
+=== the WHEEL, 2^4 x 3^3 x 5 x 7 ===
+
+    prime 2   exponent 4   Fibonacci? NO
+    prime 3   exponent 3   Fibonacci? yes
+    prime 5   exponent 1   Fibonacci? yes
+    prime 7   exponent 1   Fibonacci? yes
+
+    every wheel exponent is a Fibonacci number: no
+    exponent 4 is NOT Fibonacci. So the pattern holds for the
+    womb and BREAKS for the wheel. Reported, not smoothed over.
+
+=== Fibonacci ratios, for scale ===
+
+    ratio            x1000000 (whole numbers only)
+       1 / 1         1000000
+       2 / 1         2000000
+       3 / 2         1500000
+       5 / 3         1666666
+       8 / 5         1600000
+      13 / 8         1625000
+      21 / 13        1615384
+      34 / 21        1619047
+      55 / 34        1617647
+      89 / 55        1618181
+     144 / 89        1617977
+     233 / 144       1618055
+
+    phi x 1000000 is about 1618034. The ratios climb to it.
+EXIT: 0
+
+=== womb.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=2e69e80bd7045bb382735b1c9c2b7e12e56a7ce33748fe4fea8a01f788cfa9db
+=== womb.c: run ===
+=== 2^8 x 3^3 x 5^2 x 7 x 19 ===
+
+    = 22982400
+    TET_WOMB in the locked tet.h = 22982400
+    SAME NUMBER: YES
+
+=== where it comes from ===
+
+    seconds in a day        86400 = 2^7 x 3^3 x 5^2
+    gestation days            266 = 2 x 7 x 19
+    86400 x 266             = 22982400   = the womb
+    266 days as weeks         266 / 7 = 38 weeks exactly
+    so 19 enters through the gestation, not through the wheel.
+    the wheel's primes are 2 3 5 7. The womb adds ONE new prime: 19.
+
+=== how it tiles ===
+
+    womb / wheel        = 1520  remainder 0
+    slice grid / wheel  = 20  remainder 0
+    tet.h claims 1520 and 20. agree: YES
+
+=== how many cells does the womb lattice have ===
+
+    exponents        8   3   2   1   1
+    exponent+1       9 x 4 x 3 x 2 x 2 = 432
+    counted by division: 432 divisors
+    TET_PYTHAGOREAN in tet.h = 432
+    the womb has exactly as many divisors as the Pythagorean
+    half of the wheel is large: YES
+
+=== the mirror axis of the womb ===
+
+    innermost divisor pair: 4788 x 4800 = 22982400
+    they differ by 12
+    4800 = 2^6 x 3 x 5^2      4788 = 2^2 x 3^2 x 7 x 19
+    one side carries the day, the other carries the gestation.
+EXIT: 0
+
+=== pin_hunt.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=edbf1ffbee3d396c5246968c599760e01769d5b80a2543d5f120d88a3813883c
+=== pin_hunt.c: run ===
+bind frozen pin (from Kimi's own header comment): CD621D2B4B9E96CC
+
+  A  be4(MAX_BINDINGS), len 4   [the code as pasted]         4D22107F9DCB30CC  
+  B  be8(MAX_BINDINGS), len 8                                A8C492322817569C  
+  C  be8(MAX, HASH_BYTES, MOMENT_BYTES)                      4D25E8A2B1AF3304  
+  D  be4(MAX, HASH_BYTES, MOMENT_BYTES)                      A139B92A843BB094  
+  E  be8(MAX_BINDINGS, TET_CELLS)                            6F7AAEB5DDAEBA2C  
+  F  be8(MAX_BINDINGS, TET_CELLS, TET_WHEEL)                 A12AB2779CE6C45F  
+  G  fnv over the ASCII text "eden_bind"                     1167712E265A49D7  
+  H  fnv over the ASCII text "bind"                          DEC34C9BD0B6D2EE  
+
+If no line above matches, the frozen pin cannot be reproduced
+from the constants in the file, and one of the two is wrong.
+EXIT: 0
+
+=== crossed.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=a133df88c4c748ecf8ff14be920dd50122a4b7bb07f406293f2c7ad06b0fc1bb
+=== crossed.c: run ===
+=== the two roads ===
+
+    binary   : 1 2 4 8 16 32        ratio always 2/1
+    fibonacci: 1 2 3 5 8 13      ratio 2/1 3/2 5/3 8/5 ...
+
+=== where they agree, up to 16 ===
+
+    1  is on BOTH roads
+    2  is on BOTH roads
+    8  is on BOTH roads
+
+    rungs held in common: 1 2 8 
+    Tyler's line: "one and two and eight we agree"
+
+=== where they split ===
+
+    binary has    4        (between 2 and 8)
+    fibonacci has 3 and 5  (between 2 and 8)
+    "the middle where we split three and five against four"
+
+=== now read the two locked constants as ladders ===
+
+    WHEEL  15120 = 2^4 x 3^3 x 5^1 x 7^1
+      the exponent of 2 is 4  -> the BINARY rung. the machine road.
+    WOMB 22982400 = 2^8 x 3^3 x 5^2 x 7^1 x 19^1
+      the exponent of 2 is 8  -> a SHARED rung. both roads meet.
+      the other exponents 3 2 1 1 are all Fibonacci.
+
+    So 4 was never a break. It is the other road.
+
+=== 5040, the number at the top ===
+
+    7! = 5040           5040 is 7 factorial: YES
+    5040 = 2^4 x 3^2 x 5 x 7   -> it carries the binary rung 2^4
+    15120 / 5040   = 3   remainder 0
+    302400 / 5040  = 60   remainder 0
+    5040 has 60 divisors
+    the heart runs at 60 beats a minute.
+    "three hundred two thousand four hundred slices" = 302400
+    TET_SLICE_GRID in the locked tet.h              = 302400
+EXIT: 0
+
+=== pin_invert.c: double-build ===
+BUILD_A=0/0/0 BUILD_B=0/0/0 kct_same_g=0 sha256=f78f5951e2e2c99b94c4d54ea0109d874eddb09367f47528ef913f306485100c
+=== pin_invert.c: run ===
+PRIME * PRIME_INVERSE = 1   (must be 1)
+target = bind frozen pin CD621D2B4B9E96CC
+
+  searching EVERY 32-bit value, be4 framing:
+  searching EVERY 32-bit value, be8 framing:
+
+  values found: 0
+
+  PROVEN: no single value below 2^32 produces this pin at
+  either width. Not sampled - every value was covered.
+EXIT: 0
+

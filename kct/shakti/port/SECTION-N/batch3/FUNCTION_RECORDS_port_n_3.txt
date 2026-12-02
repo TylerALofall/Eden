@@ -1,0 +1,68 @@
+# section | file_name | function_name | function_order | function_type | function_input | function_return | function_description | function_complete
+section_n | orbits.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s for sys_write output. | yes
+section_n | orbits.c | out_s | 2 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1) via sys_write. | yes
+section_n | orbits.c | out_u | 3 | void | unsigned long v | void | Formats unsigned long v in decimal ASCII and prints to stdout. | yes
+section_n | orbits.c | out_u_r3 | 4 | void | unsigned long v | void | Prints unsigned long v right-aligned in 3 chars to stdout. | yes
+section_n | orbits.c | out_u_r7 | 5 | void | unsigned long v | void | Prints unsigned long v right-aligned in 7 chars to stdout. | yes
+section_n | orbits.c | out_u_l3 | 6 | void | unsigned long v | void | Prints unsigned long v left-aligned in 3 chars to stdout. | yes
+section_n | orbits.c | out_pad | 7 | void | char *s, long w | void | Prints string s left-aligned and space-padded to width w. | yes
+section_n | orbits.c | out_r7 | 8 | void | char *s | void | Prints string s right-aligned in 7 chars to stdout. | yes
+section_n | orbits.c | organ_name | 9 | char * | long idx | char * | Maps organ slot index 0..15 to its static name string. | yes
+section_n | orbits.c | init_periods | 10 | void | void | void | Populates global period[16] with the 15 organ periods and 0 silence. | yes
+section_n | orbits.c | gcd_ul | 11 | unsigned long | unsigned long a, unsigned long b | unsigned long | Computes greatest common divisor of a and b by Euclid algorithm. | yes
+section_n | orbits.c | lcm_ul | 12 | unsigned long | unsigned long a, unsigned long b | unsigned long | Computes least common multiple of a and b using gcd_ul. | yes
+section_n | orbits.c | main | 13 | int | void | int | Computes organ LCM=210, pairwise conjunctions, and 80-cell LCM=15120. | yes
+section_n | handoff.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s. | yes
+section_n | handoff.c | streq | 2 | long | char *a, char *b | long | Compares two NUL-terminated strings and returns 1 if equal else 0. | yes
+section_n | handoff.c | wall | 3 | void | long fd, char *p, long n | void | Loops sys_write on fd until n bytes of p are written. | yes
+section_n | handoff.c | out_s | 4 | void | char *s | void | Writes NUL-terminated string s to stdout (fd 1). | yes
+section_n | handoff.c | err_s | 5 | void | char *s | void | Writes NUL-terminated string s to stderr (fd 2). | yes
+section_n | handoff.c | fmt_u | 6 | void | long v, char *d | void | Formats nonnegative integer v as decimal ASCII into d. | yes
+section_n | handoff.c | out_u | 7 | void | long v | void | Prints nonnegative integer v to stdout. | yes
+section_n | handoff.c | out_pad_l | 8 | void | char *s, long w | void | Prints string s left-aligned to width w on stdout. | yes
+section_n | handoff.c | out_pad_r | 9 | void | char *s, long w | void | Prints string s right-aligned to width w on stdout. | yes
+section_n | handoff.c | bun_s | 10 | void | char *s | void | Writes string s to bundle fd bfd. | yes
+section_n | handoff.c | bun_u | 11 | void | long v | void | Formats and writes nonnegative integer v to bundle fd bfd. | yes
+section_n | handoff.c | measure | 12 | long | char *path, long *bytes, long *lines | long | Counts exact bytes and newline lines in path; returns 1 or 0. | yes
+section_n | handoff.c | copy_into | 13 | long | char *path | long | Streams file path into open bundle fd bfd; returns 1 or 0. | yes
+section_n | handoff.c | main | 14 | int | void | int | Reads list file, prints measured index, optionally writes bundle (193). | yes
+section_n | unjson.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s. | yes
+section_n | unjson.c | wall | 2 | void | long fd, char *p, long n | void | Loops sys_write on fd until n bytes of p are written. | yes
+section_n | unjson.c | err_s | 3 | void | char *s | void | Writes error string s to stderr (fd 2). | yes
+section_n | unjson.c | err_u | 4 | void | long v | void | Formats and writes nonnegative integer v to stderr. | yes
+section_n | unjson.c | flush_out | 5 | void | void | void | Flushes buffered output obuf[0..opos) to stdout. | yes
+section_n | unjson.c | put_b | 6 | void | long c | void | Appends one byte c to obuf, flushing when full. | yes
+section_n | unjson.c | next_b | 7 | long | void | long | Reads next byte from rbuf (or 1-byte pushback) or returns -1 at EOF. | yes
+section_n | unjson.c | hexval | 8 | long | long c | long | Converts ASCII hex char c to 0..15 or -1. | yes
+section_n | unjson.c | put_utf8 | 9 | long | unsigned long cp | long | Encodes Unicode scalar cp as UTF-8 bytes via put_b; returns 1 or 0. | yes
+section_n | unjson.c | read_u4 | 10 | long | void | long | Reads 4 hex digits via next_b and returns 16-bit value or -1. | yes
+section_n | unjson.c | parse_pos | 11 | long | char *s | long | Parses nonnegative decimal integer string s or returns -1. | yes
+section_n | unjson.c | main | 12 | int | void | int | Seeks to line N in jsonl file and decodes JSON escapes to stdout. | yes
+section_n | unpaste.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s. | yes
+section_n | unpaste.c | wall | 2 | void | long fd, char *p, long n | void | Loops sys_write on fd until n bytes of p are written. | yes
+section_n | unpaste.c | out_s | 3 | void | char *s | void | Writes string s to stdout. | yes
+section_n | unpaste.c | err_s | 4 | void | char *s | void | Writes error string s to stderr. | yes
+section_n | unpaste.c | out_u | 5 | void | long v | void | Formats and writes nonnegative integer v to stdout. | yes
+section_n | unpaste.c | put_c | 6 | void | long c | void | Writes one byte c to current output file f_fd. | yes
+section_n | unpaste.c | reset_flow | 7 | void | void | void | Resets brace depth, comment, string, and paren state for new file. | yes
+section_n | unpaste.c | emit_c | 8 | void | long c | void | Emits indentation at line head and writes byte c to f_fd. | yes
+section_n | unpaste.c | newline_c | 9 | void | void | void | Writes newline and increments f_breaks when not at line head. | yes
+section_n | unpaste.c | feed | 10 | void | long c, long nxt | void | Applies string/comment-aware C whitespace reflow to byte c. | yes
+section_n | unpaste.c | feed_guarded | 11 | void | long c, long nxt | void | Guards semicolons inside parentheses before calling feed. | yes
+section_n | unpaste.c | match_prefix | 12 | long | char *s, char *p | long | Returns 1 if string s begins with prefix p else 0. | yes
+section_n | unpaste.c | main | 13 | int | void | int | Reads paste into in_buf, splits on = FILE = markers, writes reflowed files (193). | yes
+section_n | wheelart.c | slen | 1 | long | char *s | long | Computes NUL-terminated string length of s. | yes
+section_n | wheelart.c | wall | 2 | void | long fd, char *p, long n | void | Loops sys_write on fd until n bytes of p are written. | yes
+section_n | wheelart.c | out_s | 3 | void | char *s | void | Writes string s to stdout. | yes
+section_n | wheelart.c | svg_s | 4 | void | char *s | void | Writes string s to open SVG fd sfd. | yes
+section_n | wheelart.c | fmt_l | 5 | void | long v, char *d | void | Formats signed integer v as decimal ASCII into d. | yes
+section_n | wheelart.c | out_u | 6 | void | unsigned long v | void | Prints unsigned long v to stdout. | yes
+section_n | wheelart.c | svg_l | 7 | void | long v | void | Formats and writes signed integer v to sfd. | yes
+section_n | wheelart.c | isin_10k | 8 | long | long deg100 | long | Whole-number Bhaskara sine scaled by 10000 for angle deg100 (deg*100). | yes
+section_n | wheelart.c | icos_10k | 9 | long | long deg100 | long | Whole-number cosine scaled by 10000 via isin_10k(deg100 + 9000). | yes
+section_n | wheelart.c | period_of | 10 | unsigned long | long a, long b, long c, long d | unsigned long | Computes 2^a * 3^b * 5^c * 7^d. | yes
+section_n | wheelart.c | index_of | 11 | long | long a, long b, long c, long d | long | Maps lattice coordinates (a,b,c,d) to cell index 0..79. | yes
+section_n | wheelart.c | init_organs | 12 | void | void | void | Populates global organ[15] with the 15 nonzero organ periods. | yes
+section_n | wheelart.c | panel_lbl | 13 | char * | long p | char * | Returns SVG caption string for panel 0..2. | yes
+section_n | wheelart.c | panel_col | 14 | char * | long p | char * | Returns SVG stroke color string for panel 0..2. | yes
+section_n | wheelart.c | main | 15 | int | void | int | Checks 80-cell mirror/doubling laws and writes wheel_cardioid.svg (193). | yes

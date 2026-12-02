@@ -1,0 +1,10 @@
+SECTION-N PORT BATCH 1 (5 files, smallest standalone first)
+Source: github.com/TylerALofall/Shakti_No_Dream_WithOut_The_Team @ 77d4af3 (originals untouched)
+Builder: Gemini (2026-12-02 UTC)
+
+file          | old_refusal | new_sha256                                                       | what_changed                                                     | proof
+organcheck.c  | m2 err 20   | 0ecc12f649526f990ca334f02bc5fde84a4ca5e037de3e0c875eae1531d5f024 | stdio.h->sys_write, static const->init_organs, for/++->while     | 0/0/0 twice kct_same_g 0; 15 present + 105 absent, exit 1
+mirrorcheck.c | m2 err 20   | 35b03581dde6921cb9078dc96650af9d785e2491e6901bd12c71c86bb2fd4288 | stdio.h->sys_write, const arrays->organ_name/init_organs, while  | 0/0/0 twice kct_same_g 0; 14 paired + 105 missing, exit 1
+mirroraxis.c  | m2 err 20   | 7a97fec36218e0d34e063e01c11c4c9cebe5285ce3841a8e4f1c2d2a3e94ab1d | stdio.h->sys_write, const arrays->organ_name/init_organs, while  | 0/0/0 twice kct_same_g 0; pair 14x15=210 (body x self), exit 0
+pin_solve2.c  | m2 err 20   | 09ae1445975b187808dc0f6722d926dc4bae86f9784454d80fa61c0183921065 | stdint/stdio->sys_write, ULL/casts->make64 64-bit ulong, while   | 0/0/0 twice kct_same_g 0; 0..16384 box no bind match, exit 0
+pin_solve.c   | m2 err 20   | 78f027cb46e0d0fa534fa7934042a9d134c3184c96b9dc8c53aedce577bc6df5 | stdint/stdio/struct-init->fpins[]/pin_name, ULL->make64, while   | 0/0/0 twice kct_same_g 0; sovereign/witness/school/phase, exit 0

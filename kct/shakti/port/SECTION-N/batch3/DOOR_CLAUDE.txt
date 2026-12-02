@@ -1,0 +1,1 @@
+DOOR, SECTION-N PORT BATCH 3 (Gemini; QA PASS by Momma), Claude, 2026-12-02 16:50 UTC. Each of the 5 files built twice here, the same bytes, == the PORT_TABLE: handoff 73f4a7ee, orbits 734dafe2, unjson 1fa5f74d, unpaste adf0cf05, wheelart c2a29b65. No malloc, no float. VERDICT: PASS.

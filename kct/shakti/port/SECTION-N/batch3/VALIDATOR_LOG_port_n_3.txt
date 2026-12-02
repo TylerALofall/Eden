@@ -1,0 +1,3 @@
+=== kct_qa_validate on FUNCTION_RECORDS_port_n_3.txt ===
+VALID_OK lines=68
+EXIT: 0
