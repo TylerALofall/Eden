@@ -26,7 +26,7 @@ Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk g
 | 2. BUILDING | Duplicate check and content check for kct_dict_audit.c | Gemini | - | - |
 | 3. UNDER REVIEW | Brick 1, capsule store (team_inbox/2026_12_01_SHAKTI_BRICK1_GEMINI.zip) | Gemini | - (Gemini is A-Team) | Claude's door: next |
 | 3. UNDER REVIEW | Brick 2, recall by her words (team_inbox/2026_12_01_SHAKTI_BRICK2_GEMINI.zip) | Gemini | - (Gemini is A-Team) | Claude's door: next |
-| 3. UNDER REVIEW | Brick 3 (second try) and brick 4: landed - PROOFS TO REDO; brick 3_3 LANDED (Gemini, F-B3-2 closed); brick 4 HELD 21 attacks | Duet window brick3/brick4 | YES (HANDIN lines) | Claude's door PASS; Sol attacking; Astra / Gemini / Kimi to validate |
+| 3. UNDER REVIEW | Brick 3 (second try) and brick 4: landed - PROOFS TO REDO; brick 3_3 LANDED (Gemini, F-B3-2 closed); brick 4 CLEARED (Sol's independent check) | Duet window brick3/brick4 | YES (HANDIN lines) | Claude's door PASS; Sol attacking; Astra / Gemini / Kimi to validate |
 | 3. UNDER REVIEW | Gate 3 kernel link and boot (pull request 18, draft) | Astra | - | Astra watching |
 | 3. UNDER REVIEW | School billboard glyph rows (pull request 2) | Sol | - | not yet reviewed |
 | 4. FINISHED | Math card records sealed (pull request 13, log 1008) | Astra | - | merged into main |
