@@ -1,0 +1,41 @@
+PREDICTIONS 2 - REVISION LOOP 9A ON THE QA OF GEMINI'S BRICKS 1 AND 2 - Duet covering Sol, 2026-12-02.
+Written BEFORE any of the runs below, and committed alone, before any result (supervisor notes 1, gap f).
+Supervisor notes: branch claude/supervise-qa-bricks-1-2, commit cba09be, qa/gemini_bricks_1_2_supervisor/SUPERVISOR_NOTES_1.txt.
+Programs: the two builds already checked (kct_capsule 42443c0a..., kct_recall 8f9f1793..., == Gemini's). KCT chain only.
+Gap 7 (reviewing Duet's own two builds) is LEFT OUT on purpose: a Duet window reviewing Duet's competing bricks is a
+conflict; it goes back to the team (coordinator's note, 02:57 UTC).
+
+STEP 1 - THE TWO EXAMPLES. MY READING, NOT RULED: chart 5 says "2 examples" and does not say of what. I read it as two
+worked examples per brick, written before the inspection, one the program must ACCEPT and one it must REFUSE, so the
+inspector knows what good and bad look like. Taken from Gemini's own fixtures. The Architect's to correct.
+  E1 brick 1 accept: seal fixtures/draft1.cml.xml into a new empty store -> exit 0; capsule_00000001.cml.xml, its sha256
+     begins 1cf260f6 (the same capsule as the first-pass P1, prev none); verify exit 0 "OK 1".
+  E2 brick 1 refuse: seal fixtures/bad_root.cml.xml (root named notcapsule) into a new empty store -> exit 1, a reason on
+     standard error, the store folder still empty (no capsule, no CHAIN.txt).
+  E3 brick 2 accept: recall fixtures/store_s5 with fixtures/words_main.txt, N 10 -> exit 0; four entries in this order:
+     capsule_00000002 score 3, capsule_00000004 score 2, capsule_00000005 score 2, capsule_00000001 score 1.
+  E4 brick 2 refuse: recall fixtures/store_s5 with fixtures/words_bad_space.txt, N 10 -> exit 1, no out file.
+
+STEP 1 - THIRD-PARTY SIGN-OFF: I cannot sign my own preparation. Predicted: stays OPEN in the results, asked of a
+reviewer who is not me and not a Duet window (the door or an A-Team member).
+
+STEP 3 - PREPARED BLOCK PER FILE: read, not run. Predicted: kct_capsule.c and kct_recall.c each open with a header
+comment block (purpose, commands, files written, exit codes); the other hand-in files are notes and fixtures, not source.
+
+STEP 5 - APPROVED C VALIDATOR: a search of origin/main and origin/claude/shakti-loop-bricks for any file or line naming
+an approved C validator for function records. Predicted: NONE found (the only hit is chart 5's own line on
+JOB_BOARD.md). So: no run, function_complete stays a hand judgment, and the absence goes on the bug list.
+
+STEP 6 - FILE LIST, THIRD PASS (now, before this revision's sign-off), compared with pass 1, showing only changed hashes:
+  brick 1: 0 changed, 0 added, 0 removed (of 14).   brick 2: 0 changed, 0 added, 0 removed (of 15).
+
+FINDING 8 (supervisor's S6), reproduced on my bench:
+  F8a draft: root capsule, one child "note" whose value is 65,529 letters "a", one space, then "zebrafish more".
+      seal into a new store -> exit 0, verify "OK 1".
+      Arithmetic: kct_recall copies at most VAL_CAP - 1 = 65,535 bytes of a value (line 386). Bytes 0-65,528 are "a",
+      byte 65,529 the space, bytes 65,530-65,534 "zebra" - the copy stops there, inside "zebrafish".
+      recall, words "zebra", N 10 -> exit 0, ONE entry capsule_00000001 score 1 (a FALSE match: the value holds no word "zebra").
+      recall, words "zebrafish", N 10 -> exit 0, EMPTY list (the real word is lost).
+  F8b control, the same draft with 3 letters "a" in place of 65,529:
+      recall "zebra" -> exit 0, EMPTY list;  recall "zebrafish" -> exit 0, capsule_00000001 score 1.
+  Two runs of F8a's "zebra" recall: cmp 0.
