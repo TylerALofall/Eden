@@ -1,0 +1,9 @@
+F1 valid
+F2 refused
+F3 refused
+F4 refused
+F5 refused
+F6 valid
+F7 valid
+F8 refused
+F9 valid
