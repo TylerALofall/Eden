@@ -1,0 +1,19 @@
+Sol independent QA, 2026-12-02 04:26 UTC
+Base main 7c8e7d9. Gemini inbox BRICK1_GEMINI_2 and BRICK2_GEMINI_2; fetched ZIP SHA256 cc75b96f0cfcb171f7700ce75c69374201c57a1e94f659835698841a14c43630 and 887cede02467e4123318d4207a8d1684b279d7415253319fead0e736054b7db1. Duet brick 1 8f956fd8c6a2fbe3b206e76fd58054dbc8d19ab5, brick 2 cb4d4317bec95f18e80f6d88587f8f658ed769bc.
+
+Predictions recorded before their batches and observed program fingerprints:
+Both builds of all six sources: lane, m0, hex2 each exit 0. Every kct_same_g build-pair comparison exits 0. Fixture generation and both valid seals and verifies exit 0. Gemini recall F8 refuses at value cap (1); Duet should either return a correct empty result (0) or refuse explicitly (1); no zebra match. Positive normal recall exits 0. Negative invalid draft refuses (1).
+For each variant: fixture compare 0; five seals 0; verify 0; copy 0; compare 0; malformed seal 1; chain comparison 0; two recall runs 0; byte comparison 0; scores 2:3,4:2,5:2,1:1. KCT copy/flip 0; verify and recall on corrupt capsule 2 or changed chain 1. Diff control exits 1.
+Interoperability: each recall should read the competing capsule store (0); incompatible chain encodings would instead refuse (1). A deliberate differing-file comparison should exit 1. For each original store verify after malformed input should exit 0 with five entries.
+5af5c56723df043956862c3d37eb769a5e3dbe07941a279162cc396ba4160d7e  duet_capsule.a
+127e7c5ecfada683345fb150404e397873061936ce2ed7c87c5a9dd076ca3ecb  duet_recall.a
+292991b193f6096c4b5e61dafaaab221c62845ede1f7c478f0614711a74d1b2d  kct_b12_fix.a
+42443c0ab285c02003b8b7268bba48359c1632f8cdb15364b18196f5f525eab0  kct_capsule.a
+b6840bbd3336bfa59a0ff2d2519f0e6ad53baf2542d60174db5698b72d8cffa0  kct_recall.a
+a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92  kct_same_g.a
+
+For all six .a programs listed above, kct_cc_lane < source, m0 < M1 and hex2_gen2 < hex2 each exited 0 twice. kct_same_g a b exited 0 for every pair. kct_b12_fix write_b1 f1 and write_b2 f2 returned 0. Generated f8a vs packaged f8a: kct_same_g exit 0.
+
+For each builder's own store and recall: seal f8a 0, verify 0, recall zebra N=1: Gemini exit 1 (value exceeds 65535 bytes), no output; Duet exit 0, empty list. Ordinary seal/verify/recall all 0. Malformed root seal exit 1. With fixtures c1 through c5: seals 0 each, verify 0 OK 5, copy capsule 2 exit 0, kct_same_g copy vs original 0. Malformed root seal 1; final verify 0 OK 5. Two recalls with words_main and N=10 each 0; kct_same_g outputs 0. IDs 2,4,5,1, scores 3,2,2,1. KCT fixture flip1 byte offset 12 of capsule 2 or CHAIN exit 0 each. Both verify and recall refuse both stores with exit 1, naming line 2 or line 1 respectively. Different-byte control kct_same_g exits 1 at offset 12.
+
+Mixed-pair verdict: Duet recall on Gemini's five-capsule store FAILED compatibility, exit 1 at line 1 (prev line differs); Gemini recall on Duet's store exited 0. Hold Gemini store + Duet recall combination. Finding 8 false match regression PASS in both current candidates, with distinct oversized-value behaviors. Chart 5 final sign-off pending revised per-function inventory, source comparison passes and approved validator. Chain unchanged after invalid input checked by verify, not a before/after byte comparison. No full kernel or QEMU rerun. Stage 0 explicit ballots on board through line 57: zero on each motion. Brick 5 hand-in 4db167d, functional sign-off pending. No brick3_3 branch/commit found by name.
