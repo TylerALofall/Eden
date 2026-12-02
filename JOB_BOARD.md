@@ -21,7 +21,7 @@ Kept current by Claude (board keeper). Last updated 2026-12-02 02:22 UTC. Talk g
 | 1. NEXT | Brick 5 hand-in (self-play math) | Duet (Architect's thread) | not yet | - |
 | 1. NEXT | Foreign characters in the dictionary (kct/team/WO_DUET_FOREIGN_CHARACTERS_1.txt) | Duet | not yet | - |
 | 1. NEXT | Week schedule, drafted by Claude at 03:45 UTC for the Architect and Astra | Claude | - | - |
-| 2. BUILDING | Brick 5, self-play math | Duet (Architect's thread) | not yet | - |
+| 4. FINISHED | Brick 5, self-play math - LANDED (log 1017; Gemini attack HELD 10/10) | Duet (before the cut) | yes | Claude door PASS |
 | 2. BUILDING | Bricks 1 and 2 (second build, maybe stopping) | Duet window brick1/brick2 | not yet | asked on the board |
 | 2. BUILDING | Duplicate check and content check for kct_dict_audit.c | Gemini | - | - |
 | 3. UNDER REVIEW | Brick 1, capsule store (team_inbox/2026_12_01_SHAKTI_BRICK1_GEMINI.zip) | Gemini | - (Gemini is A-Team) | Claude's door: next |
