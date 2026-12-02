@@ -55,3 +55,29 @@ OPEN - HIS TO RULE:
     approaches, how to assist better, tools desired, meta-tags - the other seven are not in the trunk.
  d. What counts as "used in a sentence" for her word counts once she is past the school words (log 1002: later).
  e. When self-play runs: only when idle, or on a share of her beats.
+
+ADDENDUM 1 (2026-12-02 21:10 UTC) - TWO OF THE THREE OPEN ITEMS ANSWERED; the Architect: "Those are all on the record".
+ a. THE CAPACITY (his words, chat, 2026-12-02): "there's overlapping layers of memory there everything overlaps for
+    convergence . The long term capsules are stored outside of that so she keeps lifetime memory... half of her ram is all
+    her training the rest is what's called plus in context ... so she's not limited by space but current thoughts keep what
+    she needs ... the senses are small because they are short lived then organized in the loop... like 64mb they only store
+    the current moment. Then goes to xml / cml loop where it's processed continuously to get lots of different "ideas" not
+    matching probability ... everything is solved like a Sodoku the holes known are rock solid then filled in like a multi way
+    puzzle this also means on things not sure the meaning it's reversed so she can see it used in context else where and
+    identify relationships in variables" (typos made plain where obvious; meaning unchanged).
+    READ AS: RAM = half her training + half what is called and in context; long-term capsules live OUTSIDE RAM (lifetime);
+    the senses hold only the current moment (about 64 MB); the XML/CML loop works continuously; answers are solved like
+    Sudoku - known cells are fixed, the holes filled from all the constraints at once, never by probability; an unsure
+    meaning is solved in reverse, by finding the word used in context elsewhere.
+ c. THE 13 SELF-REFLECTION QUESTIONS, word for word, from Shakti's own loop (toolbox SECTION-A/shakti_loop.c, 77d4af3):
+     1 Title the last 10 tool calls          2 Summary          3 Did I finish - if no, the reason
+     4 Was it successful                     5 If I was to redo it, what would I do different
+     6 Tools used                            7 What tools would have helped
+     8 What could Tyler have done different to help              9 What files did I save, and their paths
+    10 Memories recalled that helped, by the epoch of the first memory in the batch
+    11 Notes                                12 Meta tags for auto-search - shoot for 15
+    13 Cross reference - override all additional memory sets to link this to:
+    Rules there (SECTION-G/MCP/9-Self_Reflection/README.md): every 10 tool calls ask the 13; pending capsules are reviewed
+    every 20 heartbeat seconds; the heartbeat never stops for reflection; question 12's words pull whole containers into RAM;
+    question 13 links exact capsule ids; FIVE distinct completed reflections before a capsule enters long-term memory.
+ b. THE IMPACT SCALE: not found in the toolbox or the trunk - still open (levels, and what moves a thing up).
