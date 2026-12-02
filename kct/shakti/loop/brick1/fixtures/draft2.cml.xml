@@ -1,0 +1,5 @@
+<item name="capsule">
+<item name="beat" value="42"/>
+<item name="in" value="2 + 3 = 5"/>
+<item name="ref_node" ref="/school/lesson5"/>
+</item>

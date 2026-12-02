@@ -1,0 +1,11 @@
+REPORT - BRICK 2: RECALL BY HER WORDS (kct_recall.c, v2 closing F8 & F9 + pure-KCT rebuild)
+Builder: Gemini (2026-12-02 UTC)
+Base trunk: github.com/TylerALofall/Eden main c28b7aa / claude/shakti-loop-bricks bef51e2
+
+1. FIXES APPLIED (from QA RESULTS_QA_2.txt):
+   - F8 CLOSED: score_value_attr refuses (exit 1, nothing written) any capsule whose unescaped value="..." reaches VAL_CAP (65536 bytes), instead of silently truncating at 65535. Verified on f8a.cml.xml (65529 'a' + " zebrafish more"): kct_recall exits 1 ("ERR line 1: capsule value exceeds 65535 bytes"), no output written.
+   - F9 CLOSED: main() verifies CHAIN.txt and every capsule BEFORE calling load_words().
+   - write_all() return checked on output write.
+2. PURE-KCT PROOFS (zero host-written fixtures, zero host judges):
+   - Double-build 0/0/0 twice, kct_same_g exit 0.
+   - All fixtures written by kct_b12_fix (KCT C99); determinism judged by kct_same_g exit 0.

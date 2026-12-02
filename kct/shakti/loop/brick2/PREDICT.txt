@@ -1,0 +1,44 @@
+PREDICTIONS - BRICK 2 (kct_recall.c) - written BEFORE any build or test run (Gemini, 2026-12-02)
+
+B1 Double-build from trunk root via frozen KCT chain (kct_cc_lane, m0, hex2_gen2):
+   Build A: lane 0, m0 0, hex2_gen2 0.
+   Build B: lane 0, m0 0, hex2_gen2 0.
+   cmp kct_recall_a kct_recall_b -> exit 0 (byte-for-byte identical).
+
+STORE S5 (5 capsules sealed with Brick 1 kct_capsule; words file words_main.txt: red, blue, triangle, square, plus, red [duplicate]):
+   - capsule 1: values "red red red" -> distinct matches: {red} -> score 1 (duplicate word in capsule + duplicate in words file still counts once).
+   - capsule 2: values "blue square" + "triangle" -> distinct matches: {blue, square, triangle} -> score 3.
+   - capsule 3: values "green circle" + "reddish bluer" -> whole-word check: 0 matches ("reddish" != "red", "bluer" != "blue") -> score 0.
+   - capsule 4: values "plus &amp; red" -> unescaped "plus & red" -> distinct matches: {plus, red} -> score 2.
+   - capsule 5: values "blue triangle" -> distinct matches: {blue, triangle} -> score 2.
+
+P1 Recall N=10 (larger than store size 5) on S5 with words_main.txt -> exit 0:
+   Lists ONLY the 4 scoring capsules (capsule 3 with score 0 omitted), in exact order:
+   1. /store/capsule_00000002 (score 3)
+   2. /store/capsule_00000004 (score 2)  [tie with cap 5 -> lower capsule number 4 wins]
+   3. /store/capsule_00000005 (score 2)
+   4. /store/capsule_00000001 (score 1)
+
+P2 Determinism: second run into out_p1_b.xml -> exit 0; cmp out_p1_a.xml out_p1_b.xml -> exit 0.
+
+P3 Recall N=2 on S5 -> exit 0; lists only top 2:
+   1. /store/capsule_00000002 (score 3)
+   2. /store/capsule_00000004 (score 2)
+
+P4 Recall N=0 on S5 -> exit 0; empty recall list (<item name="recall">\n</item>\n).
+
+P5 Recall with empty words file (0 bytes) or unseen word ("zebra") -> exit 0; empty recall list.
+
+P6 Recall with XML-escaped word ("&") against capsule 4 ("plus &amp; red") -> exit 0; lists capsule 4 with score 1.
+
+F1 Planted foe - broken CHAIN (1-byte tamper in capsule_00000002.cml.xml of S5_broken_cap):
+   - kct_recall -> exit 1, stderr names "line 2", output file NOT created.
+
+F2 Planted foe - broken CHAIN (1-byte tamper in CHAIN.txt line 3 of S5_broken_chain):
+   - kct_recall -> exit 1, stderr names "line 3", output file NOT created.
+
+F3 Planted foe - output file already exists -> exit 1, existing file unchanged.
+
+F4 Planted foe - invalid words file (contains space in line "red blue", or 8-bit byte) -> exit 1, output file NOT created.
+
+U1 Usage errors -> exit 2: missing args, extra arg, negative/non-numeric N ("-1", "abc").
