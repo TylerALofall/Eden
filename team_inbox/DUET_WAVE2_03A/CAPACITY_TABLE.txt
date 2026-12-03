@@ -1,0 +1,30 @@
+CAPACITY TABLE - Wave 2 job 03A (step 5). Measured unless marked as a calculation.
+
+QUEUE (Q core, unchanged)
+ groups 4, lanes 3, slots 12; payload 1024 bytes a slot (g_part_payload 12288); staging g_payload 1024
+ source 64 bytes a slot, context 256 bytes a slot; frame_valid refuses g_bytes > 1024
+ lane 0 picture: bytes = w x h x channels(3 or 4) x sample_bytes(1); lane 1 at an even position, lane 2 at an odd one
+ lane 1-2 sound: bytes = (floor((p+1) x rate / 64) - floor(p x rate / 64)) x channels x sample_bytes (p = pos64 mod 64)
+
+GLUE (kct_w03a_join.c, fixed arrays)
+ picture file 65536, wave file 1048576, decoded 65536, planes 65536, rebuilt 65536 (ref_cap = bin_cap = reb_cap = 65536)
+ late log 16 rows (the count keeps going past 16); missing record 1 per group; consumer copy 3 x 1024 payload
+
+BOUNDARY RUNS
+ Sol's CAP replay (unchanged kct_sol_cap.c): 1024 bytes queued, 1025 refused, stored 1024 intact   == CAP.a.out
+ p48k: 48000 Hz mono PCM16, slice 0 = 750 frames = 1500 bytes; ears reader 1, queue refused (rejected 1)   == pred_p48k.txt
+ fixture 128 Hz mono PCM16: 2 frames = 4 bytes a slice; 2x1 P6: 6 bytes
+
+INVENTORY OF REAL MEDIA (kct/school/library on main 7de60b8, the real readers, outputs/run1/inventory.out)
+ .ppm 68 files: all decode, all 100 x 100 x 3 = 30000 bytes; 0 of 68 fit 1024
+ .wav 50 files: all read, all 16000 Hz mono PCM16; largest 1/64 s slice 500 bytes; 50 of 50 fit 1024
+ (the list of paths came from host find; the readers and counts are KCT)
+
+LIMITS BY CALCULATION (not run)
+ ears accepts rate <= 384000 and channels <= 8: worst slice 6000 frames x 8 x 2 = 96000 bytes
+ a 1024-byte slot holds at most 341 RGB pixels; one 100 x 100 school picture is 30000 bytes, about 30 slots
+ a mono PCM16 slice fits 1024 up to 32768 Hz (512 frames); 48000 Hz needs 1500
+
+NOT PROPOSED HERE
+ No pool or chunking is built or proposed in this job. The order asks for this inventory first; whole-frame
+ ownership and exact recovery must be proven before support is widened. That decision is the team's.

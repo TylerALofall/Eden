@@ -1,0 +1,20 @@
+SETUP pos=4 group=0 mask=3 submitted=2 rejected=0
+C5 beat=0 slot=5 pos=5 frame=none
+M pos=5 group=0 window=2 req=7 recv=3 missing=0 closed=0
+R pos=5 release=0 group=999 order=999 mask=999 pos64=999 released=0 refused=1
+C6 beat=0 slot=6 pos=6 frame=3
+M pos=6 group=0 window=2 req=7 recv=3 missing=4 closed=1
+R pos=6 release=0 group=999 order=999 mask=999 pos64=999 released=0 refused=2
+C7 beat=0 slot=7 pos=7 frame=none
+M pos=7 group=0 window=2 req=7 recv=3 missing=4 closed=1
+R pos=7 release=0 group=999 order=999 mask=999 pos64=999 released=0 refused=3
+C8 beat=0 slot=8 pos=8 frame=4
+M pos=8 group=0 window=2 req=7 recv=3 missing=4 closed=1
+R pos=8 release=0 group=999 order=999 mask=999 pos64=999 released=0 refused=4
+C9 beat=0 slot=9 pos=9 frame=none
+M pos=9 group=0 window=2 req=7 recv=3 missing=4 closed=1
+R pos=9 release=0 group=999 order=999 mask=999 pos64=999 released=0 refused=5
+MREC group=0 window=2 missing=4 at=6 count=1
+LATE lane=2 capture=5 arrival=9 capture_window=2 arrival_window=4 hash=71995c24e4260392 queued=0 late_count=1
+M pos=9 group=0 window=2 req=7 recv=3 missing=4 closed=1
+Q submitted=2 rejected=0

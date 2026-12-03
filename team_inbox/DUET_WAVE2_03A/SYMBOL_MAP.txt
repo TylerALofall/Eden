@@ -1,0 +1,49 @@
+SYMBOL MAP - Wave 2 job 03A. Every call on the integrated path, with the source it comes from.
+One program (kct_w03a_drive) holds one clock and one queue. Scratch copies live only in the
+scratch bench kct/lib; scratch_copies/SCRATCH_DIFFS.txt shows each difference from the original.
+
+ORIGINALS (sha256 of the file read; nothing in the trunk was edited)
+ CLOCK  team_inbox/CARBON_S2_ROUND1_R2/kct_shakti_clock.c        7e4a94c819fe0b5f790c902dfe76afdd75a0c670bd7ff07029c9b88b0553c010
+ EYES   kct/shakti/port/SECTION-E/eyes_pnm/kct_shakti_eyes.c     f6f21ab36996961b6eeaece88a7bd453d60d7fad01927198727da751986dd158
+ EARS   kct/shakti/port/SECTION-E/ears/kct_shakti_ears.c         1cd2c8bf901c2501203086abe9ff2e5adfc3976f434c01398b345e20b618765d
+ BINARY kct/shakti/port/SECTION-E/binary/kct_shakti_binary.c     8fa174204953af0debbeef7ac5de1398fd2e241ff3cdc5740404d5ca04daf381
+ Q      sync zip 04_s3_loading_zone/receipts/kct_shakti_queue_core.c  19fd89bd8242372392b86719f3338b10ed68a6996f14eb44e2ca3a556a5c57cb
+ C1     sync zip 03_wave1_neon_carbon/kct_shakti_converge.c      874cd38b56ffa36d6dbcab5ec675cfb2a92696eb0d985b194d3f848bfd70b44b
+ sync zip = team_inbox/2026_12_03_ASTRA_MASTER_SYNC_WAVE1_S3_S1_HARDEN.zip d0ab89f4...a2a (branch sol/wave1-review-wave2-orders 12844f4)
+
+SCRATCH COPIES (what changed)
+ kct_w03a_clock.c     CLOCK minus its sys_write prototype and everything from put_char on (proof printers, main)
+ kct_w03a_eyes.c      EYES minus sys_write prototype, the proof buffers g_rgb g_v1-g_v7, put_*, run_vec, main
+ kct_w03a_ears.c      EARS minus sys_write prototype, the proof buffers g_w1 g_w_mod g_pcm, put_*, copy_w1_to_mod, run_wave, run_slice, main
+ kct_w03a_binary.c    BINARY minus sys_write prototype, the proof buffers g_in_* g_bin_* g_out_*, shakti_binary_capacity
+                      (byte-identical body kept in Q; one definition in the program), put_*, put_hex64, run_case, main
+ kct_w03a_converge.c  C1 minus sys_write prototype, its own clock (shakti_clock_beat, shakti_clock_slot, shakti_clock_tick,
+                      shakti_clock_pos64), its own group arrays and g_grp_window, put_*, set_group, run_direct, run_next, main;
+                      ADDED s3_group_window; group_ready_at line "win = g_grp_window[grp];" -> "win = s3_group_window(grp);"
+ Q core               used unchanged (the same file as the 04 receipt)
+
+CALLS (caller in src/kct_w03a_join.c or src/kct_w03a_drive.c -> symbol -> origin)
+ j_now, print_clk, now_pos      -> shakti_clock_pos64                 CLOCK (checked accessor, box 999 on overflow)
+ print_clk                      -> shakti_clock_frame                 CLOCK
+ tick_to, case_*                -> shakti_clock_tick                  CLOCK
+ start, case_clock              -> shakti_clock_reset, shakti_clock_stamp   CLOCK
+ print_clk, j_consume           <- shakti_clock_beat, shakti_clock_slot, shakti_clock_epoch   CLOCK globals
+ shakti_converge_group/_next    -> shakti_clock_pos64                 CLOCK (C1's own copy removed: single clock)
+ j_load_picture                 -> shakti_eyes_pnm; reads shakti_eyes_width/height/bytes   EYES
+ j_load_wave                    -> shakti_ears_wave; reads g_wave_rate/channels/frames/bytes/pcm_at   EARS
+ j_slice, case_inventory        -> shakti_ears_slice                  EARS
+ j_planes                       -> shakti_binary_encode, shakti_binary_rebuild, shakti_media_hash   BINARY
+ j_planes                       -> shakti_binary_capacity             Q (same body as BINARY's)
+ j_consume                      -> shakti_media_hash                  BINARY
+ start                          -> init_state                         Q
+ j_stage                        -> clear_frame, copy_cstr; writes the Q staging globals   Q
+ j_feed_*, case_join            -> shakti_media_queue, frame_valid    Q
+ j_drain                        -> clear_one_group                    Q
+ j_group_status, j_consume      <- g_grp_*, g_part_*                  Q storage (the only queue)
+ print_release                  -> shakti_converge_group, shakti_converge_next   C1 (reading Q storage)
+ group_ready_at                 -> s3_group_window                    03A addition in the C1 copy
+ main                           -> kct_argc, kct_arg                  kct/lib (884b4888..., 6aeb7cb1...)
+
+NOT ON THE INTEGRATED PATH (kept as baselines and replayed unchanged, outputs/replay/)
+ N1 kct_s3_pipeline_test.c (local s2_clock_tick, s3_enqueue_owned, staged literals) - baseline only
+ C1's set_group (manually filled group array) - not linked

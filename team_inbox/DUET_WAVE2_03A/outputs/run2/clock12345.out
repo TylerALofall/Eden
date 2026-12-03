@@ -1,0 +1,6 @@
+T0 beat=0 slot=0 pos=0 frame=0
+T1 tick=1 beat=0 slot=1 pos=1 frame=none
+T2 tick=1 beat=0 slot=2 pos=2 frame=1
+T3 tick=1 beat=0 slot=3 pos=3 frame=none
+T4 tick=1 beat=0 slot=4 pos=4 frame=2
+EPOCH_STORED=1

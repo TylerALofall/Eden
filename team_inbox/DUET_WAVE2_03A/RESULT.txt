@@ -1,0 +1,88 @@
+RESULT - Wave 2 job 03A (clock, actual media, loading zone, convergence). For Sol.
+Builder: Duet (Claude). The order names Neon as owner; Tyler assigned 03A to Duet on 2026-12-03, and Neon
+had offered 03A to Duet in the text Tyler relayed. Hand-in branch claude/wave2-03a (never main, never merged).
+Base: Eden main 7de60b8b8a0eee36a102a45eed1790c739857b33 (main had not moved). Orders: sol/wave1-review-
+wave2-orders 12844f4e. Predictions: commit f9351a5, alone, pushed before any build or run.
+Dependencies used (sha256 in SYMBOL_MAP.txt): S2 R2 clock, SECTION-E eyes_pnm, ears, binary, Q core
+(04 receipts, unchanged), W1 C1 release logic (scratch copy, one line changed, one function added).
+
+WHAT WAS BUILT
+ src/kct_w03a_join.c   integration layer: readers -> bit planes -> rebuild check -> queue staging -> Q core;
+                       A7.2 late record and missing record; consumer copy with rehash; drain by clear_one_group
+ src/kct_w03a_drive.c  proof driver, one case per process
+ src/kct_w03a_gen.c    KCT fixture generator, create-new only
+ src/build.sh          launcher for the frozen chain (host sh, decides nothing)
+ scratch_copies/       the five scratch unit copies and SCRATCH_DIFFS.txt
+
+MEASURED (exits and comparisons in RUN_LOG.txt; raw stdout in outputs/)
+ Builds: every source twice, lane 0 m0 0 hex2 0, ELF a == b (kct_same_g 0). Planted unequal pair exit 1.
+ Step 1: tick 4 from beat 0 slot 0 -> pos 4, frame 2 by the checked accessors. Epoch 0 and 12345 give the
+   same bytes. Across the derived overflow the pos box keeps 999, the clock stays valid and ticks on, and a
+   feed with no position is refused before the queue (submitted 0, rejected 0).
+ Step 2: P6 2x1 (17 bytes) through shakti_eyes_pnm: w 2 h 1, 6 bytes 10..60; planes 0 21 38 45 54 56 0 0,
+   rebuilt SAME, hash 5d3b27f8448c286b. 128 Hz mono PCM16 WAV (76 bytes, 16 frames) through shakti_ears_wave
+   and shakti_ears_slice at 4: 4 bytes 69 100 101 110, 2 frames recorded, planes 5 8 15 8 0 14 15 0, SAME,
+   hash 64fc106c2ddc31ff. Source, context, lane, group, window, sizes and capacities on the J lines.
+ Step 3: PR25 and S3 predictions replayed exactly (unchanged sources). Integrated: caller storage, codec
+   buffers and flags overwritten; slots 0 and 1 read back intact before and after the duplicate; validate 1,
+   enqueue 0, counters 2/0 then 2/1; release refused at mask 3 of 7 with all three output boxes 999; tick
+   to 5; lane-2 slice 83 104 97 107 (predicted, hash 71995c24e4260392) queued; mask 7 released exactly
+   once (second call refused); consumer rechecked every stored byte and stamp (verified 3 of 3).
+ Step 4, each a separate process: wrong window -> separate group, group 0 records missing lane 4, no
+   release; mismatched source -> separate group, both record missing lanes, no release; held -> refused,
+   released once the flag clears; missing lane -> recorded once at pos 6 while ticks run to 9, every
+   release refused; late (captured 5, arrived 9) -> recorded LATE with its fingerprint, not queued;
+   bad rebuilt byte -> rebuilt DIFF at byte 0, has_reb 0, the Q core refuses, no release; already
+   consumed -> both release calls refused, a frame for the released window refused, consumer copy same;
+   full queue -> fifth source refused, drain in order 1..4, reuse of group 0 as order 5; second group
+   ready first -> camB (order 2) released before camA (order 1), camA released after its lane 2.
+ Step 5: Sol's CAP replayed exactly (1024 queued, 1025 refused, 1024 stored). 48 kHz mono PCM16 slice =
+   1500 bytes: the reader gives it, the queue refuses it (current refusal). Inventory and limits in
+   CAPACITY_TABLE.txt: 68 school pictures, each 30000 bytes, 0 fit; 50 voices, 16000 Hz mono, largest slice
+   500 bytes, all fit. No pool or chunking built.
+ Second run in a fresh folder with the b binaries: fixtures and all 13 case outputs and the inventory equal
+   to run 1. Chart 5: kct_qa_validate "VALID_OK lines=70" (1 header, 69 data rows), exit 0, both builds.
+ Prediction score: 13 of 14 case outputs equal their committed predictions; mismatch missed one line in my
+ prediction (group 1's status line at pos 5). The code was not changed to fit; see RUN_LOG step 5.
+
+THE MOMENT FOR 06C (outputs/run1/join.out, the MOMENT block)
+ beat 0, slot 5, window 2, group 0, order 1, required 7, received 7, source cam_mic, context desk,
+ missing 0, late 0, 3 lanes: lane 0 pos64 4, 6 bytes, 5d3b27f8448c286b; lane 1 pos64 4, 4 bytes,
+ 64fc106c2ddc31ff; lane 2 pos64 5, 4 bytes, 71995c24e4260392; each verified 1. After the producer drained
+ group 0 and reused slot 0 (pos64 6), the consumer's copy printed the same (REUSE_SAME=1).
+
+PROPOSED POLICY (fixture choices, the team's to rule)
+ window of a group = stored pos64/2 of its lowest queued lane (s3_group_window); missing recorded once the
+ clock window passes the group window; a capture from an earlier window is recorded late and not queued;
+ the consumer drains with clear_one_group; source cam_mic, context desk, retention 1; capacities reported
+ as the glue's fixed buffer sizes (65536).
+
+OPEN GAPS (not fixed here)
+ G1 The Q core stores the hash the caller hands it and never checks payload against it; the byte check is in
+    the glue (rebuild compare) and at consumption (rehash).
+ G2 No unit sets held; the held case writes the flag directly.
+ G3 Not run, read from the code: after a release and drain, a mask-1 source can queue and release a second
+    moment for the same window and source (pos 4, picture again). Nothing in the Q core remembers released
+    windows. Needs a ruling and a test.
+ G4 An incomplete group never leaves the queue: its missing lanes are recorded but it holds its group, so
+    repeated misses can fill all four groups. Expiry is a policy question (A7.2 says record, not wait).
+ G5 The late log keeps 16 rows (the count goes on). The retention field is stored but nothing reads it.
+ G6 Real school pictures (30000 bytes) and 48 kHz sound cannot ride the 1024-byte slot today.
+ G7 No committed prediction file for the R2 clock's own proof output was found; only its ELF hash was
+    compared (begins e500fca7, as Sol's line 129).
+ G8 Our shell has no build or unzip command; host steps are listed in HOST_STEPS.txt.
+
+CHANGED PATHS
+ Only new files under team_inbox/DUET_WAVE2_03A/. No existing file in the repository changed (before and
+ after fingerprints of every input in SYMBOL_MAP.txt and SHA256.txt).
+
+HANDOFF
+ job 03A, revision = the hand-in commit on claude/wave2-03a after f9351a5; prior dependencies S2 R2, SECTION-E
+ eyes/ears/binary, Q core (04), W1 C1; open checks G1-G8 and Sol's independent rerun; next ready job for
+ this input: 06C once 04B, 05B and 06B pass.
+
+FINGERPRINTS
+ SHA256.txt lists every file of this hand-in except itself (sha256sum as reporter). Our shell checked it in a
+ scratch copy of this folder: "OK: check SHA256.txt files 75 same 75 changed 0 added 0 missing 0 empty 0
+ text_no_final_newline 0", exit 0. Program fingerprints (binaries not shipped): drive d50dd3048107df84...,
+ gen 46922445d36c7584..., kct_same_g a6fe2473053a1038..., kct_qa_validate 900eba543466c8db...

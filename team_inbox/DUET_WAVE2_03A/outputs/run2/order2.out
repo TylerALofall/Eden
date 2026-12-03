@@ -1,0 +1,7 @@
+F lane=0 pos=4 window=2 src=camA queue=1 submitted=1 rejected=0 group=0 order=1 mask=1
+F lane=1 pos=4 window=2 src=camA queue=1 submitted=2 rejected=0 group=0 order=1 mask=3
+F lane=0 pos=4 window=2 src=camB queue=1 submitted=3 rejected=0 group=1 order=2 mask=1
+R pos=4 release=1 group=1 order=2 mask=1 pos64=4 released=1 refused=0
+C5 beat=0 slot=5 pos=5 frame=none
+F lane=2 pos=5 window=2 src=camA queue=1 submitted=4 rejected=0 group=0 order=1 mask=7
+R pos=5 release=1 group=0 order=1 mask=7 pos64=5 released=2 refused=0

@@ -1,0 +1,4 @@
+SETUP pos=4 group=0 mask=3 submitted=2 rejected=0
+C5 beat=0 slot=5 pos=5 frame=none
+BAD plane_byte=0 flip=1 rebuilt=DIFF first_diff=0 has_reb=0 queue=0 submitted=2 rejected=1 group=0 mask=3
+R pos=5 release=0 group=999 order=999 mask=999 pos64=999 released=0 refused=1

@@ -1,0 +1,10 @@
+STEP1 ok group=0 order=1 mask=1 submitted=1 rejected=0
+STEP2 ok group=0 order=1 mask=3 submitted=2 rejected=0
+AFTER_REUSE group=0 in_use=1 order=1 req_mask=7 retention=1 taken=0 held=0 queued_mask=3
+AFTER_REUSE slot=0 lane=0 src=cam_mic ctx=desk fmt=1 req_mask=7 retention=1 w=2 h=1 ch=3 sb=1 rate=0 pos64=4 bytes=6 input_present=1 reference_present=1 binary_present=1 rebuilt_present=1 ref_cap=6 bin_cap=8 reb_cap=10 hash=5d3b27f8448c286b payload=10 20 30 40 50 60
+AFTER_REUSE slot=1 lane=1 src=cam_mic ctx=desk fmt=3 req_mask=7 retention=1 w=0 h=0 ch=1 sb=2 rate=128 pos64=4 bytes=4 input_present=1 reference_present=1 binary_present=1 rebuilt_present=1 ref_cap=4 bin_cap=16 reb_cap=12 hash=64fc106c2ddc31ff payload=69 100 101 110
+STEP3_VALIDATE valid=1
+STEP3_ENQUEUE queue=0 submitted=2 rejected=1
+AFTER_INVALID_REPLACE group=0 in_use=1 order=1 req_mask=7 retention=1 taken=0 held=0 queued_mask=3
+AFTER_INVALID_REPLACE slot=0 lane=0 src=cam_mic ctx=desk fmt=1 req_mask=7 retention=1 w=2 h=1 ch=3 sb=1 rate=0 pos64=4 bytes=6 input_present=1 reference_present=1 binary_present=1 rebuilt_present=1 ref_cap=6 bin_cap=8 reb_cap=10 hash=5d3b27f8448c286b payload=10 20 30 40 50 60
+AFTER_INVALID_REPLACE slot=1 lane=1 src=cam_mic ctx=desk fmt=3 req_mask=7 retention=1 w=0 h=0 ch=1 sb=2 rate=128 pos64=4 bytes=4 input_present=1 reference_present=1 binary_present=1 rebuilt_present=1 ref_cap=4 bin_cap=16 reb_cap=12 hash=64fc106c2ddc31ff payload=69 100 101 110

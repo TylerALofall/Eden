@@ -1,0 +1,3 @@
+INV ppm files=68 decoded=68 refused=0 min_bytes=30000 max_bytes=30000 fit_1024=0 max_path=kct/school/library/sight/5.1.2.ppm
+INV wav files=50 read=50 refused=0 max_slice_bytes=500 fit_1024=50 max_path=kct/school/library/sound/0.1.25.wav
+INV wav_kind rate=16000 ch=1 files=50 max_slice_bytes=500

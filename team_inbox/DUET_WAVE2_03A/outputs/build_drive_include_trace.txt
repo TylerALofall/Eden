@@ -1,0 +1,10 @@
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_shakti_queue_core.c
+kct_cc: our atom kct/lib/kct_w03a_clock.c
+kct_cc: our atom kct/lib/kct_w03a_binary.c
+kct_cc: our atom kct/lib/kct_w03a_eyes.c
+kct_cc: our atom kct/lib/kct_w03a_ears.c
+kct_cc: our atom kct/lib/kct_w03a_converge.c
+kct_cc: our atom kct/lib/kct_w03a_join.c
+kct_cc: report includes 9 tree 0 pragmas 0

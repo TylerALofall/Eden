@@ -1,0 +1,8 @@
+SETUP pos=5 group=0 mask=7 submitted=3 rejected=0
+R pos=5 release=1 group=0 order=1 mask=7 pos64=5 released=1 refused=0
+CONSUMED group=0 lanes=3 verified=3
+R pos=5 release=0 group=0 order=999 mask=999 pos64=999 released=1 refused=1
+R pos=5 release=0 group=999 order=999 mask=999 pos64=999 released=1 refused=2
+F lane=2 pos=5 window=2 src=cam_mic queue=0 submitted=3 rejected=1
+G group=0 in_use=1 taken=1 order=1 mask=7
+CONSUMER_SAME=1

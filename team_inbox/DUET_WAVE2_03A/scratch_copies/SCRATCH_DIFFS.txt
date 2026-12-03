@@ -1,0 +1,1220 @@
+=== team_inbox/CARBON_S2_ROUND1_R2/kct_shakti_clock.c -> scratch kct/lib/kct_w03a_clock.c
+  6d5
+  < long sys_write(long fd, char *buf, long n);
+  121,377d119
+  < long put_char(long c)
+  < {
+  <     char buf[4];
+  <     buf[0] = c;
+  <     sys_write(1, buf, 1);
+  <     return 0;
+  < }
+  < 
+  < long put_str(char *s, long len)
+  < {
+  <     sys_write(1, s, len);
+  <     return 0;
+  < }
+  < 
+  < long put_ulong_dec(unsigned long v)
+  < {
+  <     char rev[24];
+  <     char out[24];
+  <     unsigned long zero;
+  <     unsigned long one;
+  <     unsigned long ten;
+  <     unsigned long n;
+  <     unsigned long i;
+  <     unsigned long rem;
+  < 
+  <     zero = 0;
+  <     one = 1;
+  <     ten = 10;
+  <     if (v == zero) {
+  <         put_char(48);
+  <         return 0;
+  <     }
+  <     n = 0;
+  <     while (v > zero) {
+  <         rem = v % ten;
+  <         rev[n] = 48 + rem;
+  <         v = v / ten;
+  <         n = n + 1;
+  <     }
+  <     i = 0;
+  <     while (i < n) {
+  <         out[i] = rev[(n - one) - i];
+  <         i = i + 1;
+  <     }
+  <     sys_write(1, out, n);
+  <     return 0;
+  < }
+  < 
+  < long put_status(int st)
+  < {
+  <     if (st == 0) {
+  <         put_str("OK", 2);
+  <     } else {
+  <         if (st == 1) {
+  <             put_str("NO_FRAME", 8);
+  <         } else {
+  <             put_str("OVERFLOW", 8);
+  <         }
+  <     }
+  <     return 0;
+  < }
+  < 
+  < long print_tick(unsigned long tnum)
+  < {
+  <     unsigned long p_box[4];
+  <     unsigned long f_box[4];
+  <     int p_st;
+  <     int f_st;
+  < 
+  <     p_box[0] = 999;
+  <     f_box[0] = 999;
+  <     p_st = shakti_clock_pos64(p_box);
+  <     f_st = shakti_clock_frame(f_box);
+  < 
+  <     put_char(84);
+  <     put_ulong_dec(tnum);
+  <     put_str(" beat=", 6);
+  <     put_ulong_dec(shakti_clock_beat);
+  <     put_str(" slot=", 6);
+  <     put_ulong_dec(shakti_clock_slot);
+  <     put_str(" position64=", 12);
+  <     if (p_st == 0) {
+  <         put_ulong_dec(p_box[0]);
+  <     } else {
+  <         put_str("overflow", 8);
+  <     }
+  <     put_str(" frame=", 7);
+  <     if (f_st == 0) {
+  <         put_ulong_dec(f_box[0]);
+  <     } else {
+  <         if (f_st == 1) {
+  <             put_str("none", 4);
+  <         } else {
+  <             put_str("overflow", 8);
+  <         }
+  <     }
+  <     put_char(10);
+  <     return 0;
+  < }
+  < 
+  < long run_case(unsigned long cid, long tick_mode)
+  < {
+  <     unsigned long p_box[4];
+  <     unsigned long f_box[4];
+  <     int p_st;
+  <     int f_st;
+  < 
+  <     p_box[0] = 999;
+  <     f_box[0] = 999;
+  < 
+  <     p_st = shakti_clock_pos64(p_box);
+  <     f_st = shakti_clock_frame(f_box);
+  < 
+  <     put_char(67);
+  <     put_ulong_dec(cid);
+  <     put_str(" tick=", 6);
+  <     if (tick_mode == 2) {
+  <         put_str("set", 3);
+  <     } else {
+  <         if (tick_mode == 1) {
+  <             put_char(49);
+  <         } else {
+  <             put_char(48);
+  <         }
+  <     }
+  <     put_str(" beat=", 6);
+  <     put_ulong_dec(shakti_clock_beat);
+  <     put_str(" slot=", 6);
+  <     put_ulong_dec(shakti_clock_slot);
+  <     put_str(" pos_st=", 8);
+  <     put_status(p_st);
+  <     put_str(" pos_val=", 9);
+  <     put_ulong_dec(p_box[0]);
+  <     put_str(" frm_st=", 8);
+  <     put_status(f_st);
+  <     put_str(" frm_val=", 9);
+  <     put_ulong_dec(f_box[0]);
+  <     put_char(10);
+  <     return 0;
+  < }
+  < 
+  < int main()
+  < {
+  <     unsigned long t;
+  <     unsigned long zero;
+  <     unsigned long one;
+  <     unsigned long c32;
+  <     unsigned long c62;
+  <     unsigned long c63;
+  <     unsigned long c64;
+  <     unsigned long c128;
+  <     unsigned long u64_max;
+  <     int ok;
+  < 
+  <     zero = 0;
+  <     one = 1;
+  <     c32 = 32;
+  <     c62 = 62;
+  <     c63 = 63;
+  <     c64 = 64;
+  <     c128 = 128;
+  <     u64_max = zero - one;
+  < 
+  <     /* Check 1: Original 7 S2 proof lines */
+  <     shakti_clock_reset();
+  <     t = 0;
+  < 
+  <     t = t + 1;
+  <     shakti_clock_tick();
+  <     print_tick(t);
+  < 
+  <     t = t + 1;
+  <     shakti_clock_tick();
+  <     print_tick(t);
+  < 
+  <     while (t < c63) {
+  <         t = t + 1;
+  <         shakti_clock_tick();
+  <     }
+  <     print_tick(t);
+  < 
+  <     t = t + 1;
+  <     shakti_clock_tick();
+  <     print_tick(t);
+  < 
+  <     t = t + 1;
+  <     shakti_clock_tick();
+  <     print_tick(t);
+  < 
+  <     shakti_clock_stamp(12345);
+  <     while (t < c128) {
+  <         t = t + 1;
+  <         shakti_clock_tick();
+  <     }
+  <     print_tick(t);
+  < 
+  <     shakti_clock_beat = u64_max;
+  <     shakti_clock_slot = c63;
+  <     ok = shakti_clock_tick();
+  <     if (ok == 0) {
+  <         put_str("TMAX refused beat=", 18);
+  <     } else {
+  <         put_str("TMAX ok beat=", 13);
+  <     }
+  <     put_ulong_dec(shakti_clock_beat);
+  <     put_str(" slot=", 6);
+  <     put_ulong_dec(shakti_clock_slot);
+  <     put_char(10);
+  < 
+  <     /* Check 2: 13 boundary cases (caller starts with 999 before every call) */
+  <     shakti_clock_reset();
+  <     run_case(1, 2);
+  < 
+  <     ok = shakti_clock_tick();
+  <     run_case(2, ok);
+  < 
+  <     ok = shakti_clock_tick();
+  <     run_case(3, ok);
+  < 
+  <     shakti_clock_beat = 0;
+  <     shakti_clock_slot = c63;
+  <     ok = shakti_clock_tick();
+  <     run_case(4, ok);
+  < 
+  <     shakti_clock_beat = u64_max / c64;
+  <     shakti_clock_slot = c62;
+  <     run_case(5, 2);
+  < 
+  <     ok = shakti_clock_tick();
+  <     run_case(6, ok);
+  < 
+  <     ok = shakti_clock_tick();
+  <     run_case(7, ok);
+  < 
+  <     shakti_clock_beat = u64_max / c32;
+  <     shakti_clock_slot = c62;
+  <     run_case(8, 2);
+  < 
+  <     ok = shakti_clock_tick();
+  <     run_case(9, ok);
+  < 
+  <     ok = shakti_clock_tick();
+  <     run_case(10, ok);
+  < 
+  <     shakti_clock_stamp(12345);
+  <     shakti_clock_beat = u64_max;
+  <     shakti_clock_slot = c62;
+  <     run_case(11, 2);
+  < 
+  <     ok = shakti_clock_tick();
+  <     run_case(12, ok);
+  < 
+  <     ok = shakti_clock_tick();
+  <     run_case(13, ok);
+  < 
+  <     return 0;
+  < }
+  \ No newline at end of file
+=== kct/shakti/port/SECTION-E/binary/kct_shakti_binary.c -> scratch kct/lib/kct_w03a_binary.c
+  4d3
+  < long sys_write(long fd, char *buf, long n);
+  6,16d4
+  < char g_in_a[8];
+  < char g_bin_a[8];
+  < char g_out_a[8];
+  < 
+  < char g_in_b[16];
+  < char g_bin_b[16];
+  < char g_out_b[16];
+  < 
+  < char g_in_c[8];
+  < char g_bin_c[8];
+  < char g_out_c[8];
+  58,75d45
+  < unsigned long shakti_binary_capacity(unsigned long bytes)
+  < {
+  <     unsigned long zero;
+  <     unsigned long seven;
+  <     unsigned long eight;
+  <     unsigned long limit;
+  < 
+  <     zero = 0;
+  <     seven = 7;
+  <     eight = 8;
+  <     limit = zero - eight;
+  < 
+  <     if (bytes > limit) {
+  <         return 0;
+  <     }
+  <     return ((bytes + seven) / eight) * eight;
+  < }
+  < 
+  232,422d201
+  < long put_char(long c)
+  < {
+  <     char buf[4];
+  <     buf[0] = c;
+  <     sys_write(1, buf, 1);
+  <     return 0;
+  < }
+  < 
+  < long put_str(char *s, long len)
+  < {
+  <     sys_write(1, s, len);
+  <     return 0;
+  < }
+  < 
+  < long put_ulong_dec(unsigned long v)
+  < {
+  <     char rev[24];
+  <     char out[24];
+  <     unsigned long ten;
+  <     unsigned long n;
+  <     unsigned long i;
+  <     unsigned long rem;
+  < 
+  <     ten = 10;
+  <     if (v == 0) {
+  <         put_char(48);
+  <         return 0;
+  <     }
+  <     n = 0;
+  <     while (v > 0) {
+  <         rem = v % ten;
+  <         rev[n] = 48 + rem;
+  <         v = v / ten;
+  <         n = n + 1;
+  <     }
+  <     i = 0;
+  <     while (i < n) {
+  <         out[i] = rev[(n - 1) - i];
+  <         i = i + 1;
+  <     }
+  <     sys_write(1, out, n);
+  <     return 0;
+  < }
+  < 
+  < long put_hex64(unsigned long v)
+  < {
+  <     char out[16];
+  <     unsigned long k;
+  <     unsigned long sixteen;
+  <     unsigned long fifteen;
+  <     unsigned long four;
+  <     unsigned long mask;
+  <     unsigned long ten;
+  <     unsigned long sh;
+  <     unsigned long nib;
+  < 
+  <     sixteen = 16;
+  <     fifteen = 15;
+  <     four = 4;
+  <     mask = 15;
+  <     ten = 10;
+  < 
+  <     k = 0;
+  <     while (k < sixteen) {
+  <         sh = (fifteen - k) * four;
+  <         nib = (v >> sh) & mask;
+  <         if (nib < ten) {
+  <             out[k] = 48 + nib;
+  <         } else {
+  <             out[k] = 87 + nib;
+  <         }
+  <         k = k + 1;
+  <     }
+  <     sys_write(1, out, 16);
+  <     return 0;
+  < }
+  < 
+  < int run_case(long letter, char *in_buf, unsigned long n, char *bin_buf, unsigned long bin_cap, char *out_buf, unsigned long out_cap)
+  < {
+  <     unsigned long i;
+  <     unsigned long req;
+  <     unsigned long h;
+  <     unsigned long b1;
+  <     unsigned long b2;
+  <     int ok_enc;
+  <     int ok_reb;
+  <     int same;
+  < 
+  <     i = 0;
+  <     while (i < bin_cap) {
+  <         bin_buf[i] = 0;
+  <         i = i + 1;
+  <     }
+  <     i = 0;
+  <     while (i < out_cap) {
+  <         out_buf[i] = 123;
+  <         i = i + 1;
+  <     }
+  < 
+  <     req = shakti_binary_capacity(n);
+  <     ok_enc = shakti_binary_encode(in_buf, n, bin_buf, bin_cap);
+  <     ok_reb = shakti_binary_rebuild(bin_buf, n, out_buf, out_cap);
+  < 
+  <     put_char(letter);
+  <     put_str(" planes:", 8);
+  <     i = 0;
+  <     while (i < req) {
+  <         put_char(32);
+  <         b1 = bin_buf[i];
+  <         put_ulong_dec(b1);
+  <         i = i + 1;
+  <     }
+  <     put_char(10);
+  < 
+  <     same = 1;
+  <     if (ok_enc == 0) {
+  <         same = 0;
+  <     }
+  <     if (ok_reb == 0) {
+  <         same = 0;
+  <     }
+  <     i = 0;
+  <     while (i < n) {
+  <         b1 = in_buf[i];
+  <         b2 = out_buf[i];
+  <         if (b1 != b2) {
+  <             same = 0;
+  <         }
+  <         i = i + 1;
+  <     }
+  < 
+  <     put_char(letter);
+  <     if (same == 1) {
+  <         put_str(" rebuilt: SAME", 14);
+  <     } else {
+  <         put_str(" rebuilt: DIFFERENT", 19);
+  <     }
+  <     put_char(10);
+  < 
+  <     h = shakti_media_hash(in_buf, n);
+  <     put_char(letter);
+  <     put_str(" hash: ", 7);
+  <     put_hex64(h);
+  <     put_char(10);
+  < 
+  <     return same;
+  < }
+  < 
+  < int main()
+  < {
+  <     int ok_a;
+  <     int ok_b;
+  <     int ok_c;
+  <     unsigned long k;
+  <     unsigned long nine;
+  <     unsigned long eight;
+  < 
+  <     nine = 9;
+  <     eight = 8;
+  < 
+  <     g_in_a[0] = 69;
+  <     g_in_a[1] = 100;
+  <     g_in_a[2] = 101;
+  <     g_in_a[3] = 110;
+  <     ok_a = run_case(65, g_in_a, 4, g_bin_a, 8, g_out_a, 8);
+  < 
+  <     k = 0;
+  <     while (k < nine) {
+  <         g_in_b[k] = k;
+  <         k = k + 1;
+  <     }
+  <     ok_b = run_case(66, g_in_b, 9, g_bin_b, 16, g_out_b, 16);
+  < 
+  <     k = 0;
+  <     while (k < eight) {
+  <         g_in_c[k] = 255;
+  <         k = k + 1;
+  <     }
+  <     ok_c = run_case(67, g_in_c, 8, g_bin_c, 8, g_out_c, 8);
+  < 
+  <     if (ok_a == 0) {
+  <         return 1;
+  <     }
+  <     if (ok_b == 0) {
+  <         return 1;
+  <     }
+  <     if (ok_c == 0) {
+  <         return 1;
+  <     }
+  <     return 0;
+  < }
+=== kct/shakti/port/SECTION-E/eyes_pnm/kct_shakti_eyes.c -> scratch kct/lib/kct_w03a_eyes.c
+  4d3
+  < long sys_write(long fd, char *buf, long n);
+  10,17d8
+  < char g_rgb[64];
+  < char g_v1[16];
+  < char g_v2[20];
+  < char g_v3[16];
+  < char g_v4[16];
+  < char g_v5[16];
+  < char g_v6[16];
+  < char g_v7[16];
+  297,498d287
+  < long put_char(long c)
+  < {
+  <     char buf[4];
+  <     buf[0] = c;
+  <     sys_write(1, buf, 1);
+  <     return 0;
+  < }
+  < 
+  < long put_str(char *s, long len)
+  < {
+  <     sys_write(1, s, len);
+  <     return 0;
+  < }
+  < 
+  < long put_ulong_dec(unsigned long v)
+  < {
+  <     char rev[24];
+  <     char out[24];
+  <     unsigned long ten;
+  <     unsigned long n;
+  <     unsigned long i;
+  <     unsigned long rem;
+  < 
+  <     ten = 10;
+  <     if (v == 0) {
+  <         put_char(48);
+  <         return 0;
+  <     }
+  <     n = 0;
+  <     while (v > 0) {
+  <         rem = v % ten;
+  <         rev[n] = 48 + rem;
+  <         v = v / ten;
+  <         n = n + 1;
+  <     }
+  <     i = 0;
+  <     while (i < n) {
+  <         out[i] = rev[(n - 1) - i];
+  <         i = i + 1;
+  <     }
+  <     sys_write(1, out, n);
+  <     return 0;
+  < }
+  < 
+  < long run_vec(unsigned long id, char *file, unsigned long len)
+  < {
+  <     unsigned long i;
+  <     unsigned long cap;
+  <     unsigned long bval;
+  <     int ok;
+  < 
+  <     cap = 64;
+  <     i = 0;
+  <     while (i < cap) {
+  <         g_rgb[i] = 0;
+  <         i = i + 1;
+  <     }
+  <     shakti_eyes_width = 0;
+  <     shakti_eyes_height = 0;
+  <     shakti_eyes_bytes = 0;
+  < 
+  <     ok = shakti_eyes_pnm(file, len, g_rgb, cap);
+  < 
+  <     put_char(86);
+  <     put_ulong_dec(id);
+  <     if (ok == 1) {
+  <         put_str(" ok ", 4);
+  <         put_ulong_dec(shakti_eyes_width);
+  <         put_char(32);
+  <         put_ulong_dec(shakti_eyes_height);
+  <         put_char(32);
+  <         put_ulong_dec(shakti_eyes_bytes);
+  <         put_char(58);
+  <         i = 0;
+  <         while (i < shakti_eyes_bytes) {
+  <             put_char(32);
+  <             bval = g_rgb[i];
+  <             put_ulong_dec(bval);
+  <             i = i + 1;
+  <         }
+  <     } else {
+  <         put_str(" refused", 8);
+  <     }
+  <     put_char(10);
+  <     return 0;
+  < }
+  < 
+  < int main()
+  < {
+  <     g_v1[0] = 80;
+  <     g_v1[1] = 54;
+  <     g_v1[2] = 10;
+  <     g_v1[3] = 49;
+  <     g_v1[4] = 32;
+  <     g_v1[5] = 49;
+  <     g_v1[6] = 10;
+  <     g_v1[7] = 50;
+  <     g_v1[8] = 53;
+  <     g_v1[9] = 53;
+  <     g_v1[10] = 10;
+  <     g_v1[11] = 10;
+  <     g_v1[12] = 20;
+  <     g_v1[13] = 30;
+  <     run_vec(1, g_v1, 14);
+  < 
+  <     g_v2[0] = 80;
+  <     g_v2[1] = 53;
+  <     g_v2[2] = 32;
+  <     g_v2[3] = 35;
+  <     g_v2[4] = 32;
+  <     g_v2[5] = 104;
+  <     g_v2[6] = 105;
+  <     g_v2[7] = 10;
+  <     g_v2[8] = 50;
+  <     g_v2[9] = 32;
+  <     g_v2[10] = 49;
+  <     g_v2[11] = 10;
+  <     g_v2[12] = 50;
+  <     g_v2[13] = 53;
+  <     g_v2[14] = 53;
+  <     g_v2[15] = 10;
+  <     g_v2[16] = 7;
+  <     g_v2[17] = 200;
+  <     run_vec(2, g_v2, 18);
+  < 
+  <     g_v3[0] = 80;
+  <     g_v3[1] = 53;
+  <     g_v3[2] = 10;
+  <     g_v3[3] = 49;
+  <     g_v3[4] = 32;
+  <     g_v3[5] = 49;
+  <     g_v3[6] = 10;
+  <     g_v3[7] = 49;
+  <     g_v3[8] = 48;
+  <     g_v3[9] = 48;
+  <     g_v3[10] = 10;
+  <     g_v3[11] = 9;
+  <     run_vec(3, g_v3, 12);
+  < 
+  <     g_v4[0] = 80;
+  <     g_v4[1] = 53;
+  <     g_v4[2] = 10;
+  <     g_v4[3] = 49;
+  <     g_v4[4] = 32;
+  <     g_v4[5] = 49;
+  <     g_v4[6] = 10;
+  <     g_v4[7] = 50;
+  <     g_v4[8] = 53;
+  <     g_v4[9] = 53;
+  <     g_v4[10] = 13;
+  <     g_v4[11] = 10;
+  <     g_v4[12] = 65;
+  <     run_vec(4, g_v4, 13);
+  < 
+  <     g_v5[0] = 80;
+  <     g_v5[1] = 53;
+  <     g_v5[2] = 10;
+  <     g_v5[3] = 49;
+  <     g_v5[4] = 32;
+  <     g_v5[5] = 49;
+  <     g_v5[6] = 10;
+  <     g_v5[7] = 50;
+  <     g_v5[8] = 53;
+  <     g_v5[9] = 53;
+  <     g_v5[10] = 13;
+  <     g_v5[11] = 10;
+  <     run_vec(5, g_v5, 12);
+  < 
+  <     g_v6[0] = 80;
+  <     g_v6[1] = 54;
+  <     g_v6[2] = 10;
+  <     g_v6[3] = 50;
+  <     g_v6[4] = 32;
+  <     g_v6[5] = 49;
+  <     g_v6[6] = 10;
+  <     g_v6[7] = 50;
+  <     g_v6[8] = 53;
+  <     g_v6[9] = 53;
+  <     g_v6[10] = 10;
+  <     g_v6[11] = 1;
+  <     g_v6[12] = 2;
+  <     g_v6[13] = 3;
+  <     g_v6[14] = 4;
+  <     g_v6[15] = 5;
+  <     run_vec(6, g_v6, 16);
+  < 
+  <     g_v7[0] = 80;
+  <     g_v7[1] = 52;
+  <     g_v7[2] = 10;
+  <     g_v7[3] = 49;
+  <     g_v7[4] = 32;
+  <     g_v7[5] = 49;
+  <     g_v7[6] = 10;
+  <     g_v7[7] = 50;
+  <     g_v7[8] = 53;
+  <     g_v7[9] = 53;
+  <     g_v7[10] = 10;
+  <     g_v7[11] = 0;
+  <     run_vec(7, g_v7, 12);
+  < 
+  <     return 0;
+  < }
+=== kct/shakti/port/SECTION-E/ears/kct_shakti_ears.c -> scratch kct/lib/kct_w03a_ears.c
+  4d3
+  < long sys_write(long fd, char *buf, long n);
+  13,15d11
+  < char g_w1[64];
+  < char g_w_mod[64];
+  < char g_pcm[32];
+  340,543d335
+  < long put_char(long c)
+  < {
+  <     char buf[4];
+  <     buf[0] = c;
+  <     sys_write(1, buf, 1);
+  <     return 0;
+  < }
+  < 
+  < long put_str(char *s, long len)
+  < {
+  <     sys_write(1, s, len);
+  <     return 0;
+  < }
+  < 
+  < long put_ulong_dec(unsigned long v)
+  < {
+  <     char rev[24];
+  <     char out[24];
+  <     unsigned long ten;
+  <     unsigned long n;
+  <     unsigned long i;
+  <     unsigned long rem;
+  < 
+  <     ten = 10;
+  <     if (v == 0) {
+  <         put_char(48);
+  <         return 0;
+  <     }
+  <     n = 0;
+  <     while (v > 0) {
+  <         rem = v % ten;
+  <         rev[n] = 48 + rem;
+  <         v = v / ten;
+  <         n = n + 1;
+  <     }
+  <     i = 0;
+  <     while (i < n) {
+  <         out[i] = rev[(n - 1) - i];
+  <         i = i + 1;
+  <     }
+  <     sys_write(1, out, n);
+  <     return 0;
+  < }
+  < 
+  < long copy_w1_to_mod()
+  < {
+  <     unsigned long i;
+  <     unsigned long n;
+  < 
+  <     n = 50;
+  <     i = 0;
+  <     while (i < n) {
+  <         g_w_mod[i] = g_w1[i];
+  <         i = i + 1;
+  <     }
+  <     return 0;
+  < }
+  < 
+  < long run_wave(unsigned long wid, char *file, unsigned long len)
+  < {
+  <     int ok;
+  < 
+  <     ok = shakti_ears_wave(file, len);
+  <     put_char(87);
+  <     put_ulong_dec(wid);
+  <     if (ok == 1) {
+  <         put_str(" ok rate=", 9);
+  <         put_ulong_dec(g_wave_rate);
+  <         put_str(" channels=", 10);
+  <         put_ulong_dec(g_wave_channels);
+  <         put_str(" frames=", 8);
+  <         put_ulong_dec(g_wave_frames);
+  <         put_str(" bytes=", 7);
+  <         put_ulong_dec(g_wave_bytes);
+  <         put_str(" pcm_at=", 8);
+  <         put_ulong_dec(g_wave_pcm_at);
+  <     } else {
+  <         put_str(" refused", 8);
+  <     }
+  <     put_char(10);
+  <     return 0;
+  < }
+  < 
+  < long run_slice(unsigned long sid, char *file, unsigned long pos, unsigned long cap)
+  < {
+  <     unsigned long b_box[4];
+  <     unsigned long r_box[4];
+  <     unsigned long i;
+  <     unsigned long n;
+  <     unsigned long bval;
+  <     int ok;
+  < 
+  <     i = 0;
+  <     n = 32;
+  <     while (i < n) {
+  <         g_pcm[i] = 99;
+  <         i = i + 1;
+  <     }
+  <     b_box[0] = 0;
+  <     r_box[0] = 0;
+  < 
+  <     ok = shakti_ears_slice(file, pos, g_pcm, cap, b_box, r_box);
+  <     put_char(83);
+  <     put_ulong_dec(sid);
+  <     if (ok == 1) {
+  <         n = b_box[0];
+  <         put_str(" ok bytes=", 10);
+  <         put_ulong_dec(n);
+  <         put_str(" recorded=", 10);
+  <         put_ulong_dec(r_box[0]);
+  <         put_char(58);
+  <         i = 0;
+  <         while (i < n) {
+  <             put_char(32);
+  <             bval = g_pcm[i];
+  <             put_ulong_dec(bval);
+  <             i = i + 1;
+  <         }
+  <     } else {
+  <         put_str(" refused", 8);
+  <     }
+  <     put_char(10);
+  <     return 0;
+  < }
+  < 
+  < int main()
+  < {
+  <     g_wave_valid = 0;
+  < 
+  <     g_w1[0] = 82;
+  <     g_w1[1] = 73;
+  <     g_w1[2] = 70;
+  <     g_w1[3] = 70;
+  <     g_w1[4] = 42;
+  <     g_w1[5] = 0;
+  <     g_w1[6] = 0;
+  <     g_w1[7] = 0;
+  <     g_w1[8] = 87;
+  <     g_w1[9] = 65;
+  <     g_w1[10] = 86;
+  <     g_w1[11] = 69;
+  < 
+  <     g_w1[12] = 102;
+  <     g_w1[13] = 109;
+  <     g_w1[14] = 116;
+  <     g_w1[15] = 32;
+  <     g_w1[16] = 16;
+  <     g_w1[17] = 0;
+  <     g_w1[18] = 0;
+  <     g_w1[19] = 0;
+  <     g_w1[20] = 1;
+  <     g_w1[21] = 0;
+  <     g_w1[22] = 1;
+  <     g_w1[23] = 0;
+  <     g_w1[24] = 128;
+  <     g_w1[25] = 0;
+  <     g_w1[26] = 0;
+  <     g_w1[27] = 0;
+  <     g_w1[28] = 0;
+  <     g_w1[29] = 1;
+  <     g_w1[30] = 0;
+  <     g_w1[31] = 0;
+  <     g_w1[32] = 2;
+  <     g_w1[33] = 0;
+  <     g_w1[34] = 16;
+  <     g_w1[35] = 0;
+  < 
+  <     g_w1[36] = 100;
+  <     g_w1[37] = 97;
+  <     g_w1[38] = 116;
+  <     g_w1[39] = 97;
+  <     g_w1[40] = 6;
+  <     g_w1[41] = 0;
+  <     g_w1[42] = 0;
+  <     g_w1[43] = 0;
+  <     g_w1[44] = 10;
+  <     g_w1[45] = 20;
+  <     g_w1[46] = 30;
+  <     g_w1[47] = 40;
+  <     g_w1[48] = 50;
+  <     g_w1[49] = 60;
+  < 
+  <     run_wave(1, g_w1, 50);
+  < 
+  <     copy_w1_to_mod();
+  <     g_w_mod[34] = 8;
+  <     run_wave(2, g_w_mod, 50);
+  < 
+  <     copy_w1_to_mod();
+  <     g_w_mod[4] = 43;
+  <     run_wave(3, g_w_mod, 50);
+  < 
+  <     copy_w1_to_mod();
+  <     g_w_mod[24] = 0;
+  <     run_wave(4, g_w_mod, 50);
+  < 
+  <     shakti_ears_wave(g_w1, 50);
+  <     run_slice(0, g_w1, 0, 16);
+  <     run_slice(1, g_w1, 1, 16);
+  <     run_slice(2, g_w1, 2, 16);
+  <     run_slice(3, g_w1, 0, 2);
+  < 
+  <     return 0;
+  < }
+=== sync zip 03_wave1_neon_carbon/kct_shakti_converge.c -> scratch kct/lib/kct_w03a_converge.c
+  8d7
+  < long sys_write(long fd, char *buf, long n);
+  10,11d8
+  < unsigned long shakti_clock_beat;
+  < unsigned long shakti_clock_slot;
+  13,19d9
+  < int g_grp_in_use[4];
+  < unsigned long g_grp_req_mask[4];
+  < unsigned long g_grp_q_mask[4];
+  < int g_grp_taken[4];
+  < int g_grp_held[4];
+  < unsigned long g_grp_order[4];
+  < unsigned long g_grp_window[4];
+  24,81d13
+  < int shakti_clock_tick()
+  < {
+  <     unsigned long zero;
+  <     unsigned long one;
+  <     unsigned long c63;
+  <     unsigned long u64_max;
+  < 
+  <     zero = 0;
+  <     one = 1;
+  <     c63 = 63;
+  <     u64_max = zero - one;
+  < 
+  <     if (shakti_clock_slot > c63) {
+  <         return 0;
+  <     }
+  <     if (shakti_clock_slot == c63) {
+  <         if (shakti_clock_beat == u64_max) {
+  <             return 0;
+  <         }
+  <         shakti_clock_slot = 0;
+  <         shakti_clock_beat = shakti_clock_beat + one;
+  <         return 1;
+  <     }
+  <     shakti_clock_slot = shakti_clock_slot + one;
+  <     return 1;
+  < }
+  < 
+  < int shakti_clock_pos64(unsigned long *out)
+  < {
+  <     unsigned long zero;
+  <     unsigned long one;
+  <     unsigned long c63;
+  <     unsigned long c64;
+  <     unsigned long u64_max;
+  <     unsigned long max_beat;
+  < 
+  <     if (out == 0) {
+  <         return 2;
+  <     }
+  < 
+  <     zero = 0;
+  <     one = 1;
+  <     c63 = 63;
+  <     c64 = 64;
+  <     u64_max = zero - one;
+  <     max_beat = u64_max / c64;
+  < 
+  <     if (shakti_clock_slot > c63) {
+  <         return 2;
+  <     }
+  <     if (shakti_clock_beat > max_beat) {
+  <         return 2;
+  <     }
+  < 
+  <     out[0] = (shakti_clock_beat * c64) + shakti_clock_slot;
+  <     return 0;
+  < }
+  < 
+  103a36,60
+  > /* 03A scratch addition: a group's window read from the Q core's own storage (stored pos64 / 2 of its lowest queued lane), in place of C1's manually filled g_grp_window */
+  > unsigned long s3_group_window(unsigned long grp)
+  > {
+  >     unsigned long lane;
+  >     unsigned long three;
+  >     unsigned long one;
+  >     unsigned long two;
+  >     unsigned long bit;
+  >     unsigned long slot;
+  > 
+  >     one = 1;
+  >     two = 2;
+  >     three = 3;
+  >     lane = 0;
+  >     while (lane < three) {
+  >         bit = one << lane;
+  >         if ((g_grp_q_mask[grp] & bit) != 0) {
+  >             slot = (grp * three) + lane;
+  >             return g_part_pos64[slot] / two;
+  >         }
+  >         lane = lane + 1;
+  >     }
+  >     return 0;
+  > }
+  > 
+  138c95
+  <     win = g_grp_window[grp];
+  ---
+  >     win = s3_group_window(grp);
+  261,461d217
+  < long put_char(long c)
+  < {
+  <     char buf[4];
+  <     buf[0] = c;
+  <     sys_write(1, buf, 1);
+  <     return 0;
+  < }
+  < 
+  < long put_str(char *s, long len)
+  < {
+  <     sys_write(1, s, len);
+  <     return 0;
+  < }
+  < 
+  < long put_ulong_dec(unsigned long v)
+  < {
+  <     char rev[24];
+  <     char out[24];
+  <     unsigned long zero;
+  <     unsigned long one;
+  <     unsigned long ten;
+  <     unsigned long n;
+  <     unsigned long i;
+  <     unsigned long rem;
+  < 
+  <     zero = 0;
+  <     one = 1;
+  <     ten = 10;
+  <     if (v == zero) {
+  <         put_char(48);
+  <         return 0;
+  <     }
+  <     n = 0;
+  <     while (v > zero) {
+  <         rem = v % ten;
+  <         rev[n] = 48 + rem;
+  <         v = v / ten;
+  <         n = n + 1;
+  <     }
+  <     i = 0;
+  <     while (i < n) {
+  <         out[i] = rev[(n - one) - i];
+  <         i = i + 1;
+  <     }
+  <     sys_write(1, out, n);
+  <     return 0;
+  < }
+  < 
+  < long set_group(unsigned long grp, int in_use, unsigned long order, unsigned long window,
+  <     unsigned long req_mask, unsigned long q_mask, int taken, int held)
+  < {
+  <     g_grp_in_use[grp] = in_use;
+  <     g_grp_order[grp] = order;
+  <     g_grp_window[grp] = window;
+  <     g_grp_req_mask[grp] = req_mask;
+  <     g_grp_q_mask[grp] = q_mask;
+  <     g_grp_taken[grp] = taken;
+  <     g_grp_held[grp] = held;
+  <     return 0;
+  < }
+  < 
+  < long run_direct(unsigned long step_id, unsigned long grp)
+  < {
+  <     unsigned long ord_box[4];
+  <     unsigned long msk_box[4];
+  <     unsigned long pos_box[4];
+  <     int ok;
+  < 
+  <     ord_box[0] = 999;
+  <     msk_box[0] = 999;
+  <     pos_box[0] = 999;
+  < 
+  <     ok = shakti_converge_group(grp, ord_box, msk_box, pos_box);
+  <     put_char(71);
+  <     put_ulong_dec(step_id);
+  <     if (ok == 1) {
+  <         put_str(" CONVERGENCE_NOW grp=", 21);
+  <         put_ulong_dec(grp);
+  <         put_str(" order=", 7);
+  <         put_ulong_dec(ord_box[0]);
+  <         put_str(" mask=", 6);
+  <         put_ulong_dec(msk_box[0]);
+  <         put_str(" beat=", 6);
+  <         put_ulong_dec(shakti_clock_beat);
+  <         put_str(" slot=", 6);
+  <         put_ulong_dec(shakti_clock_slot);
+  <         put_str(" pos64=", 7);
+  <         put_ulong_dec(pos_box[0]);
+  <         put_str(" taken=", 7);
+  <         put_ulong_dec(g_grp_taken[grp]);
+  <     } else {
+  <         put_str(" REFUSED grp=", 13);
+  <         put_ulong_dec(grp);
+  <         put_str(" q_mask=", 8);
+  <         put_ulong_dec(g_grp_q_mask[grp]);
+  <         put_str(" req_mask=", 10);
+  <         put_ulong_dec(g_grp_req_mask[grp]);
+  <         put_str(" taken=", 7);
+  <         put_ulong_dec(g_grp_taken[grp]);
+  <         put_str(" held=", 6);
+  <         put_ulong_dec(g_grp_held[grp]);
+  <         put_str(" out_ord=", 9);
+  <         put_ulong_dec(ord_box[0]);
+  <         put_str(" out_pos64=", 11);
+  <         put_ulong_dec(pos_box[0]);
+  <     }
+  <     put_char(10);
+  <     return 0;
+  < }
+  < 
+  < long run_next(unsigned long step_id)
+  < {
+  <     unsigned long grp_box[4];
+  <     unsigned long ord_box[4];
+  <     unsigned long msk_box[4];
+  <     unsigned long pos_box[4];
+  <     unsigned long grp;
+  <     int ok;
+  < 
+  <     grp_box[0] = 999;
+  <     ord_box[0] = 999;
+  <     msk_box[0] = 999;
+  <     pos_box[0] = 999;
+  < 
+  <     ok = shakti_converge_next(grp_box, ord_box, msk_box, pos_box);
+  <     put_char(71);
+  <     put_ulong_dec(step_id);
+  <     if (ok == 1) {
+  <         grp = grp_box[0];
+  <         put_str(" CONVERGENCE_NOW grp=", 21);
+  <         put_ulong_dec(grp);
+  <         put_str(" order=", 7);
+  <         put_ulong_dec(ord_box[0]);
+  <         put_str(" mask=", 6);
+  <         put_ulong_dec(msk_box[0]);
+  <         put_str(" beat=", 6);
+  <         put_ulong_dec(shakti_clock_beat);
+  <         put_str(" slot=", 6);
+  <         put_ulong_dec(shakti_clock_slot);
+  <         put_str(" pos64=", 7);
+  <         put_ulong_dec(pos_box[0]);
+  <         put_str(" taken=", 7);
+  <         put_ulong_dec(g_grp_taken[grp]);
+  <     } else {
+  <         put_str(" NEXT_NONE out_grp=", 19);
+  <         put_ulong_dec(grp_box[0]);
+  <         put_str(" out_ord=", 9);
+  <         put_ulong_dec(ord_box[0]);
+  <         put_str(" out_pos64=", 11);
+  <         put_ulong_dec(pos_box[0]);
+  <     }
+  <     put_char(10);
+  <     return 0;
+  < }
+  < 
+  < int main()
+  < {
+  <     shakti_clock_beat = 0;
+  <     shakti_clock_slot = 5;
+  <     g_released_count = 0;
+  <     g_refused_count = 0;
+  < 
+  <     set_group(0, 1, 1, 2, 7, 3, 0, 0);
+  <     set_group(1, 1, 3, 2, 1, 1, 0, 0);
+  <     set_group(2, 1, 2, 2, 6, 6, 0, 1);
+  <     set_group(3, 0, 0, 0, 0, 0, 0, 0);
+  < 
+  <     run_direct(1, 0);
+  <     run_direct(2, 2);
+  < 
+  <     g_grp_held[2] = 0;
+  <     run_next(3);
+  < 
+  <     run_direct(4, 2);
+  <     run_next(5);
+  < 
+  <     g_grp_q_mask[0] = 7;
+  <     shakti_clock_slot = 4;
+  <     run_direct(6, 0);
+  < 
+  <     shakti_clock_tick();
+  <     run_next(7);
+  < 
+  <     run_next(8);
+  < 
+  <     put_str("END released=", 13);
+  <     put_ulong_dec(g_released_count);
+  <     put_str(" refused=", 9);
+  <     put_ulong_dec(g_refused_count);
+  <     put_str(" g0_taken=", 10);
+  <     put_ulong_dec(g_grp_taken[0]);
+  <     put_str(" g1_taken=", 10);
+  <     put_ulong_dec(g_grp_taken[1]);
+  <     put_str(" g2_taken=", 10);
+  <     put_ulong_dec(g_grp_taken[2]);
+  <     put_str(" g3_taken=", 10);
+  <     put_ulong_dec(g_grp_taken[3]);
+  <     put_char(10);
+  < 
+  <     return 0;
+  < }

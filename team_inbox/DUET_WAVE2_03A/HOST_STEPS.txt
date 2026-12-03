@@ -1,0 +1,28 @@
+HOST STEPS - every place a host tool stood in, Wave 2 job 03A (Tyler's rule: our compiler and our shell)
+
+Our shell kct/team/tools/kct_cshell offers: help, zip, check, copy, rulings, passed, folders, ours, tally, turn,
+probes, coin, pack, gather, replay, replayed, find, codes, atoms, settle. It has no build, no unzip of a
+single archive to a folder, no diff and no find. Where it could do the step, it did:
+ - kct_cshell check SHA256.txt : the hand-in fingerprints checked by our shell (RUN_LOG step 12)
+
+Host tools used, by command, and why:
+ 1 git show <branch>:<path>       read the orders, the sync zip, Sol's CAP files from the branch (no checkout)
+ 2 sha256sum sync.zip             reported the input zip fingerprint; equal to Sol's receipt (report only)
+ 3 unzip -q sync.zip              unpacked the sync zip into scratch (CShell has no unpack-to-folder)
+ 4 ln -s, cp, mkdir               scratch bench: links to kct/lane_fixed, kct/menu, layer5_m0, layer3_hex2_gen2;
+                                  copies of kct_arg.c, kct_argc.c, KCT_HEADERS.txt and the Q core into scratch kct/lib
+ 5 sed (line deletes, one line    made the five scratch copies (proof mains and proof buffers removed, one line
+   replace, one file insert)      changed, one function added). Shown in scratch_copies/SCRATCH_DIFFS.txt.
+ 6 sh src/build.sh                launcher for the frozen chain: kct_cc_lane < x.c > a.M1; m0 < a.M1 > a.hex2;
+                                  hex2_gen2 < a.hex2 > a.elf; chmod 755 a.elf. It decides nothing.
+ 7 bc (fnv.bc)                    outside oracle for one prediction: FNV-1a 64 of 83 104 97 107. Proven first on
+                                  the two values the order states (5d3b27f8448c286b, 64fc106c2ddc31ff).
+ 8 find kct/school/library ...    the list of real .ppm and .wav paths for the inventory; KCT read and judged them
+ 9 diff                           scratch_copies/SCRATCH_DIFFS.txt (report only)
+10 sha256sum                      fingerprints in SHA256.txt and RESULT.txt, after KCT made every result
+11 awk, grep, wc, head, cat       looked at outputs and counted diff lines (eyes only)
+12 shell redirects                captured stdout and stderr of KCT programs to files
+13 git add/commit/push            the hand-in branch claude/wave2-03a only
+
+No Python, Node, Perl, gcc, cc, clang, make, as or ld. No host tool wrote a result or a prediction except
+step 7, the bc oracle, named above.

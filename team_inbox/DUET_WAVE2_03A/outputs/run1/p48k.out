@@ -1,0 +1,3 @@
+WAV read=1544 ears=1 rate=48000 ch=1 frames=750 bytes=1500 pcm_at=44
+S0 slice=1 bytes=1500 recorded=750
+F lane=1 pos=0 window=0 src=mic48 queue=0 submitted=0 rejected=1

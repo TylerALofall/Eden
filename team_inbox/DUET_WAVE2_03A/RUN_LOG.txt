@@ -1,0 +1,42 @@
+RUN LOG - Wave 2 job 03A, Duet, 2026-12-03 UTC. Every exit below was watched.
+S = the scratch folder, B = S/bench (frozen layout: kct/lane_fixed, kct/menu, layer5_m0, layer3_hex2_gen2
+linked from the trunk at main 7de60b8; kct/lib a real scratch folder). P = team_inbox/DUET_WAVE2_03A/predict.
+G = S/out/kct_same_g_a/a.elf (built from brick1 kct_same_g.c; == kct_same_g_b; ELF a6fe2473..., the
+same program hash Neon's 04A receipt names).
+
+ 1 sha256sum sync.zip -> d0ab89f4...a2a == Sol RESULT.txt line 4; unzip -q exit 0, 36 files
+ 2 commit f9351a5 "03A: predictions, written before any build or run" pushed before step 3
+ 3 builds, each twice (S/out/<x>_a and _b), all lane 0 m0 0 hex2 0; G a.elf b.elf exit 0 for each:
+     kct_w03a_drive d50dd304...  kct_w03a_gen 46922445...  kct_same_g a6fe2473...  kct_qa_validate 900eba54...
+ 4 S/run1: gen_a exit 0 (WROTE pic_2x1.ppm, wav128.wav, wav48k.wav); gen_a again exit 1
+   "REFUSED exists pic_2x1.ppm", nothing written (planted second run)
+   pic_2x1.ppm 2b416d65...  wav128.wav e66fa4a2...  wav48k.wav dc1b0a2f...
+ 5 S/run1, drive_a, one process per case, every exit 0; G out pred:
+     clock 0 -> pred_clock.txt 0     clock 12345 -> pred_clock.txt 0     clockovf 0   join 0
+     wrongwin 0   held 0   missing 0   badbyte 0   consumed 0   full 0   order2 0   p48k 0
+     mismatch 1 "DIFF at offset 231" - MY PREDICTION MISSED A LINE. print_groups prints every group in
+       use; at pos 5 group 1 (cam_two) is in use and the program printed
+       "M pos=5 group=1 window=2 req=7 recv=4 missing=0 closed=0", which pred_mismatch.txt lacks.
+       Every other line equal. Prediction kept as committed; the code was not changed.
+ 6 planted unequal pair: G pred_clock.txt pred_clockovf.txt exit 1 "DIFF at offset 0"
+ 7 replays, unchanged sources, built twice (lane 0 m0 0 hex2 0, ELF a == b by G), run exit 0, two runs equal:
+     pr25 eaad74d7... vs PR25_PREDICT.txt 0       s3 0c8db9d2... vs S3_PREDICT.txt 0
+     cap (Sol kct_sol_cap.c + Q core in scratch kct/lib) d4a7a460... vs SOL_WAVE1/CAP.a.out 0
+     n1 e1a102e9... vs PREDICT_N1_S3_PIPELINE.txt 0     c1 3d5e8b0a... vs PREDICT_C1_CONVERGE.txt 0
+     binary 8aeecbab... vs pred.txt 0   eyes 43751eff... vs pred.txt 0   ears df5446b5... vs pred.txt 0
+     clockr2 e500fca7ca15ff2327d590a74c4d925ac92ccddf0fb5741376861e520efcc895 (Sol's line 129 begins e500fca7)
+ 8 inventory: list = host find (118 paths: 68 .ppm, 50 .wav), run from the trunk folder: drive_a exit 0
+ 9 S/run2 (fresh folder): gen_b exit 0; three fixtures G == run1 0 0 0; drive_b on all 13 cases, every
+   exit 0, every output G == run1 0
+10 CORRECTED REFUSAL (mine): drive_b inventory first run from S/run2 - the list holds paths relative to
+   the trunk folder, so every file was unreadable (decoded 0, refused 68; read 0, refused 50); G vs run1
+   exit 1 "DIFF at offset 25". Kept as outputs/run2/inventory_wrong_cwd.out. Rerun from the trunk folder:
+   exit 0, G == run1 0. Program unchanged.
+11 Chart 5: kct_qa_validate_a FUNCTION_RECORDS_03A.txt -> "VALID_OK lines=70" exit 0 (1 header, 69 data
+   rows); kct_qa_validate_b the same, G 0. First pass found by my own read, not by the validator:
+   print_feed's function_type said int, the source says long; corrected before the logged run.
+12 SHA256.txt written by sha256sum, then checked by our shell: kct_cshell "check SHA256.txt" (result in RESULT.txt)
+
+Raw outputs: outputs/run1, outputs/run2, outputs/replay. Build stderr sizes: outputs/build_stderr_sizes.txt
+(compiler stderr holds only the include trace, e.g. outputs/build_drive_include_trace.txt; m0 and hex2 stderr empty).
+Binaries are not in the hand-in.

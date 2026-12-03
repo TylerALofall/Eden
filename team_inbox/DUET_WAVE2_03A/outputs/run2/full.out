@@ -1,0 +1,15 @@
+F lane=0 pos=4 window=2 src=cam0 queue=1 submitted=1 rejected=0 group=0 order=1 mask=1
+F lane=0 pos=4 window=2 src=cam1 queue=1 submitted=2 rejected=0 group=1 order=2 mask=1
+F lane=0 pos=4 window=2 src=cam2 queue=1 submitted=3 rejected=0 group=2 order=3 mask=1
+F lane=0 pos=4 window=2 src=cam3 queue=1 submitted=4 rejected=0 group=3 order=4 mask=1
+F lane=0 pos=4 window=2 src=cam4 queue=0 submitted=4 rejected=1
+R pos=4 release=1 group=0 order=1 mask=1 pos64=4 released=1 refused=0
+D group=0 in_use=0
+R pos=4 release=1 group=1 order=2 mask=1 pos64=4 released=2 refused=0
+D group=1 in_use=0
+R pos=4 release=1 group=2 order=3 mask=1 pos64=4 released=3 refused=0
+D group=2 in_use=0
+R pos=4 release=1 group=3 order=4 mask=1 pos64=4 released=4 refused=0
+D group=3 in_use=0
+R pos=4 release=0 group=999 order=999 mask=999 pos64=999 released=4 refused=1
+F lane=0 pos=4 window=2 src=cam4 queue=1 submitted=5 rejected=1 group=0 order=5 mask=1

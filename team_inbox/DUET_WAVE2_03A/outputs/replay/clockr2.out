@@ -1,0 +1,20 @@
+T1 beat=0 slot=1 position64=1 frame=none
+T2 beat=0 slot=2 position64=2 frame=1
+T63 beat=0 slot=63 position64=63 frame=none
+T64 beat=1 slot=0 position64=64 frame=32
+T65 beat=1 slot=1 position64=65 frame=none
+T128 beat=2 slot=0 position64=128 frame=64
+TMAX refused beat=18446744073709551615 slot=63
+C1 tick=set beat=0 slot=0 pos_st=OK pos_val=0 frm_st=OK frm_val=0
+C2 tick=1 beat=0 slot=1 pos_st=OK pos_val=1 frm_st=NO_FRAME frm_val=999
+C3 tick=1 beat=0 slot=2 pos_st=OK pos_val=2 frm_st=OK frm_val=1
+C4 tick=1 beat=1 slot=0 pos_st=OK pos_val=64 frm_st=OK frm_val=32
+C5 tick=set beat=288230376151711743 slot=62 pos_st=OK pos_val=18446744073709551614 frm_st=OK frm_val=9223372036854775807
+C6 tick=1 beat=288230376151711743 slot=63 pos_st=OK pos_val=18446744073709551615 frm_st=NO_FRAME frm_val=999
+C7 tick=1 beat=288230376151711744 slot=0 pos_st=OVERFLOW pos_val=999 frm_st=OK frm_val=9223372036854775808
+C8 tick=set beat=576460752303423487 slot=62 pos_st=OVERFLOW pos_val=999 frm_st=OK frm_val=18446744073709551615
+C9 tick=1 beat=576460752303423487 slot=63 pos_st=OVERFLOW pos_val=999 frm_st=NO_FRAME frm_val=999
+C10 tick=1 beat=576460752303423488 slot=0 pos_st=OVERFLOW pos_val=999 frm_st=OVERFLOW frm_val=999
+C11 tick=set beat=18446744073709551615 slot=62 pos_st=OVERFLOW pos_val=999 frm_st=OVERFLOW frm_val=999
+C12 tick=1 beat=18446744073709551615 slot=63 pos_st=OVERFLOW pos_val=999 frm_st=NO_FRAME frm_val=999
+C13 tick=0 beat=18446744073709551615 slot=63 pos_st=OVERFLOW pos_val=999 frm_st=NO_FRAME frm_val=999

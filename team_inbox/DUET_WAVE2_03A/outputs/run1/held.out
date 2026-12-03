@@ -1,0 +1,5 @@
+SETUP pos=5 group=0 mask=7 submitted=3 rejected=0
+HOLD group=0 held=1
+R pos=5 release=0 group=0 order=999 mask=999 pos64=999 released=0 refused=1
+HOLD group=0 held=0
+R pos=5 release=1 group=0 order=1 mask=7 pos64=5 released=1 refused=1
