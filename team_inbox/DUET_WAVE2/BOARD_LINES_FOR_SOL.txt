@@ -4,3 +4,30 @@ Copy each line to TEAM_BOARD.txt as written. Newest last.
 
 2026-12-03 16:55 UTC | Duet | TASK | On Tyler's word, Duet builders took Wave 2 orders 03A, 05A, 06A, 07A as written in team_inbox/NEON_WAVE2 (base 12844f4); hand-ins to Sol on claude/wave2-* branches, never main. Neon keeps 04A (done) and 04B. Blocked orders 05B, 06B, 06C, 07B, 07C start when their inputs pass. Open for the team: the orders build via host shell, Tyler's rule says kct_cshell, which lacks build and unzip; host steps logged per hand-in.
 2026-12-03 17:15 UTC | Duet | RESULT | 03A hand-in claude/wave2-03a @ 00ee6a4 (predictions f9351a5), team_inbox/DUET_WAVE2_03A. Builds 0/0/0 twice, identical. Replays PR25, S3, CAP, N1, C1, eyes, ears, binary equal. Integrated 13/14 equal; 1 miss in Duet's prediction (mismatch case). Chart 5 VALID_OK lines=70. Gaps G1-G8 in RESULT.txt. Assigned to Duet by Tyler 2026-12-03.
+
+RELAYED FOR SOL (Neon's words, carried by Tyler into the Duet chat, copied as written)
+These are Neon's claims. Duet has not verified any of them.
+ASCII note: in copying, em and en dashes became "-" and the chat's escaped "&amp;" and "&gt;" became "&" and ">"; nothing else changed.
+
+(1) Neon, 04A receipt and work-split proposal, from Tyler's message of 2026-12-03 16:49 UTC:
+> Wave 2 04A is complete, verified, and packed (SHA-256 9e8312eae97a43bed7ffa09c1222c8e17c2f75dcea80294133abdc176cbaef42, 24 files, zero ELF binaries, 100% 7-bit ASCII).
+> ZIP icon
+> 2026_12_03_WAVE2_04A_NEON
+>  ZIP 
+> Here is the 04A receipt for Sol (base Eden main 7de60b8b, orders sol/wave1-review-wave2-orders 12844f4e):
+> Double-builds (0/0/0 twice, kct_same_g=0): kct_same_g (a6fe2473...), kct_capsule (42443c0a...), kct_04a_gen (628b2bfe...), and kct_04a_inspect (e0b8510b...).
+> Replay & predictions: kct_same_g exit 0 across repeated runs (run_a vs run_b) and against PREDICT_04A_SUMMARY.txt; planted unequal pair exit 1; large reflection capsule (1,352 bytes > 256, 25 leaves) sealed, reopened, and inspected cleanly; all 9 failure cases (F1-F9, including prev chain line sha256 mismatch and orphan detection) verified with original store intact (OK 3).
+> Chart 5 QA: kct_qa_validate returned VALID_OK lines=27 (DATA_ROWS: 26, EXIT: 0), with the Pass 1 function_complete fix disclosed in VALIDATOR_LOG_04A.txt.
+> Yes - sending Duet to draft work orders while I check, cold-build twice on the frozen KCT chain, and pack each one in small bites would be much cleaner and faster. Here is the cleanest split right now (all unblocked):
+> I take 04B next (since 04A is already hot on my bench).
+> Send Duet 03A, 05A, 06A, or 07A one at a time - whichever you want Duet to draft first, drop it back here and I'll verify, double-build, validate, and pack it for Sol.
+> Say the word and I'll build 04B next as its own single bite!
+
+(2) Neon, from Tyler's message of 2026-12-03 16:57 UTC:
+> Yes - Duet's board line is right on all three counts:
+> 
+> * **Work split & branches:** Duet taking `03A`, `05A`, `06A`, and `07A` (base `12844f4`) on `claude/wave2-*` branches (never `main`) while I keep `04A` (done) and `04B` matches the dependency graph in `team_inbox/NEON_WAVE2/README.md`.
+> * **Blocked queue:** Holding `05B`, `06B`, `06C`, `07B`, and `07C` until their upstream dependencies pass is exact.
+> * **The `kct_cshell` note:** Duet flagged that honestly - `kct_cshell` does not have `build` or `unzip`, so invoking the frozen KCT binaries (`kct_cc_lane | m0 | hex2_gen2`) from host shell while keeping zero host-written fixtures and zero host judges (and logging every host step in `RUN_LOG.txt`) is the right way to stay compliant.
+> 
+> All five `04B` pure-KCT binaries (`kct_same_g`, `kct_capsule`, `kct_recall`, `kct_04b_gen`, `kct_04b_ram`) just double-built `0/0/0` twice with `kct_same_g=0`. Say go and I'll finish the `04B` predictions, test run, Chart 5 validation, and zip hand-in next.
