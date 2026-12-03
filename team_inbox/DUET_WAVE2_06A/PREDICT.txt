@@ -1,0 +1,55 @@
+PREDICT - Wave 2 job 06A (S6: slots, clock and pending work). Duet (Claude). Written before any build or run.
+Base: Eden main 7de60b8b8a0eee36a102a45eed1790c739857b33. Orders: sol/wave1-review-wave2-orders 12844f4e,
+team_inbox/NEON_WAVE2/S6_LOOP.txt (06A) and README.md. Wave 1 zip d0ab89f4...a2a (== Sol's receipt).
+An earlier Duet session on this job ran out of context before pushing anything; this is a fresh start.
+
+SOURCES (src/, KCT C only)
+ kct_w06a_slots.c  the nine-slot map, router 8 -> 7, counters, slot 9 trigger (31 functions)
+ kct_w06a_drive.c  proof driver, one case per process: map route edges clock calls (9 functions)
+ scratch kct/lib/kct_w06a_clock.c = team_inbox/CARBON_S2_ROUND1_R2/kct_shakti_clock.c with line 6 and
+   lines 121-end deleted (its sys_write line and its proof printers/main); byte-equal to 03A's
+   scratch_copies/kct_w03a_clock.c (checked by cmp before this file was written).
+
+LITERAL OUTPUTS - the whole stdout of each case is in predict/pred_<case>.txt
+ map    9 MAP lines, one per slot, read back from the stored table           exit 0
+ route  "welcome to Eden" to slot 8 and a loader event; reply through slot 7;
+        every slot read back before and after dispatch; consumer drain      exit 0
+ edges  slots 0 and 10, wrong destination 7, payload 64 (cap) OK and 65 refused, duplicate
+        occupied id, three messages on beat 0 (seq 1 2 3 at slot 1), slot 8 full, slot 7 full
+        with retry (pending id 16 and outputs rid 1 2 kept, consumed stays 2), consumed counted
+        once after retry, re-delivery of consumed id 16 refused, unsupported action 7 and
+        shell action 2 answered by status in slot 7, not counted as tool calls      exit 0
+ clock  10 calls make reflection group 1 due; response rid 10 left in slot 7; ticks
+        61, 62, 63, then beat 1 slot 0; epoch 1000 -> 2000; one more tick to beat 1 slot 1;
+        the pending response and the pending group did not stop any tick              exit 0
+ calls  20 iterations: 2 ticks, a loader event every 5th, one wrong-destination submit at 15,
+        one reply each. CALL lines at calls 9 (pending9 0), 10 (1), 11 (1), 19 (1), 20 (2).
+        Counters apart: ticks 40, queue attempts to 8: 25, messages 24, dispatches 24,
+        attempts to 7: 20, consumed 24, tool calls 20, refused 1                      exit 0
+ Unknown case word or a missing argument: exit 2, no output.
+
+INVARIANTS (checked on the outputs)
+ - consumed == ledger in every COUNT line; no id is consumed twice (edges: id 16 OUT_FULL twice,
+   then OK once; resubmitting 16 gives ALREADY_CONSUMED).
+ - a refusal changes no slot: after each OUT_FULL the S8 and S7 readbacks equal the state before it.
+ - tool calls count only completed reply actions; NOTED, UNSUPPORTED, HELD_FOR_S8 are not calls.
+ - ticks never wait on slot 7 or slot 9.
+
+BUILDS (frozen chain, house shell kct/team/tools/kct_cshell does not build; sh build.sh launches)
+ kct_w06a_drive, kct_same_g (brick1), kct_qa_validate (Sol helper 54c9fcc7...): each twice in fresh
+ folders, lane 0 m0 0 hex2 0 both times; kct_same_g a.elf b.elf exit 0 for each.
+
+COMPARISONS (kct_same_g as judge)
+ - run1 out == pred for all five cases: exit 0 each.
+ - run2 (fresh folder, b build) == run1: exit 0 each.
+ - planted unequal pair: kct_same_g pred_map.txt pred_route.txt -> exit 1 "DIFF at offset 0".
+
+FIVE WAVE 1 UNITS RERUN (sources unchanged, built twice, each output == its prediction by kct_same_g)
+ N1 kct_s3_pipeline_test.c (+ Q core in scratch kct/lib) vs PREDICT_N1_S3_PIPELINE.txt   exit 0
+ N2 kct_shakti_loop_s6.c vs PREDICT_N2_S6_LOOP.txt                                       exit 0
+ C1 kct_shakti_converge.c vs PREDICT_C1_CONVERGE.txt                                     exit 0
+ C2 kct_shakti_reflect.c vs team_inbox/SOL_WAVE1/C2.a.out (the original 1284 bytes)       exit 0
+ C3 kct_shakti_mem_split.c vs PREDICT_C3_MEM_SPLIT.txt                                   exit 0
+
+CHART 5
+ FUNCTION_RECORDS_06A.txt: 1 header + 40 data rows. kct_qa_validate -> "VALID_OK lines=41" exit 0.
