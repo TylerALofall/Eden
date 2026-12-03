@@ -1,0 +1,9 @@
+SETUP pos=4 group=0 mask=3 submitted=2 rejected=0
+C5 beat=0 slot=5 pos=5 frame=none
+F lane=2 pos=5 window=2 src=cam_two queue=1 submitted=3 rejected=0 group=1 order=2 mask=4
+M pos=5 group=0 window=2 req=7 recv=3 missing=0 closed=0
+R pos=5 release=0 group=999 order=999 mask=999 pos64=999 released=0 refused=1
+C6 beat=0 slot=6 pos=6 frame=3
+M pos=6 group=0 window=2 req=7 recv=3 missing=4 closed=1
+M pos=6 group=1 window=2 req=7 recv=4 missing=3 closed=1
+R pos=6 release=0 group=999 order=999 mask=999 pos64=999 released=0 refused=2

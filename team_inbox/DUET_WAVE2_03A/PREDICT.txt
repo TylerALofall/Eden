@@ -1,0 +1,75 @@
+PREDICT - Wave 2 job 03A (clock, actual media, loading zone, convergence)
+Builder: Duet (Claude). Assigned to Duet by Tyler on 2026-12-03; the order
+names Neon as owner, and Neon offered 03A to Duet in the text Tyler relayed.
+Written and committed alone, before any build or run of this job.
+Base: Eden main 7de60b8b8a0eee36a102a45eed1790c739857b33 (main had not moved
+at 2026-12-03 16:58 UTC). Orders: sol/wave1-review-wave2-orders 12844f4e.
+Input zip 2026_12_03_ASTRA_MASTER_SYNC_WAVE1_S3_S1_HARDEN.zip
+sha256 d0ab89f4f19133e1060b34750744d94f09d5201f24d15958fe4afef91ef31a2a
+(measured before unpacking; equal to Sol's RESULT.txt line 4).
+
+A. EVERY BUILD
+Every source below, built twice in fresh paths by kct_cc_lane, m0, hex2_gen2:
+0/0/0 both times, kct_same_g a.elf b.elf exit 0. One planted unequal pair
+(the two expected files pred_clock.txt and pred_clockovf.txt) exit 1.
+
+B. REPLAYS OF THE UNITS REUSED, UNCHANGED SOURCES
+B1 04 receipts/kct_shakti_queue_pr25.c stdout == PR25_PREDICT.txt, exit 0.
+B2 04 receipts/kct_shakti_queue_s3.c stdout == S3_PREDICT.txt, exit 0.
+B3 Sol's kct_sol_cap.c (with the Q core in scratch kct/lib) stdout ==
+   SOL_WAVE1/CAP.a.out (3 lines: 1024 queued, 1025 refused, stored 1024), exit 0.
+B4 N1 kct_s3_pipeline_test.c stdout == PREDICT_N1_S3_PIPELINE.txt (baseline,
+   preserved, not on the integrated path).
+B5 C1 kct_shakti_converge.c stdout == PREDICT_C1_CONVERGE.txt.
+B6 SECTION-E binary, eyes_pnm, ears: stdout == each pred.txt.
+B7 S2 R2 clock (team_inbox/CARBON_S2_ROUND1_R2/kct_shakti_clock.c): runs
+   exit 0; its ELF sha256 begins e500fca7 as in Sol's TEAM_BOARD line 129.
+
+C. THE INTEGRATED PATH (one program, one clock, one queue)
+Scratch copies with proof mains and proof-only buffers removed; diffs kept.
+Fixture generator kct_w03a_gen (KCT) writes, create-new only:
+  pic_2x1.ppm  17 bytes  "P6\n2 1\n255\n" + 10 20 30 40 50 60
+  wav128.wav   76 bytes  RIFF/WAVE PCM16 mono 128 Hz, 16 frames, data 32 bytes:
+               slices 0-3 = 1..16, slice 4 = 69 100 101 110,
+               slice 5 = 83 104 97 107 (the lane-2 slice, predicted here),
+               slices 6-7 = 17..24
+  wav48k.wav   1544 bytes PCM16 mono 48000 Hz, 750 frames, data 1500 bytes
+A second run of the generator into the same folder refuses (exit 1) and
+leaves the three files unchanged.
+Driver kct_w03a_drive <case>; each case a fresh process (clean fixture).
+Literal stdout predicted in predict/pred_<case>.txt, every case exit 0:
+  clock 0 and clock 12345 -> pred_clock.txt (the same bytes: epoch never
+      changes the schedule); clockovf -> pred_clockovf.txt
+  join -> pred_join.txt (steps 2 and 3, the real moment for 06C)
+  wrongwin mismatch held missing badbyte consumed full order2 -> pred_<case>.txt
+  p48k -> pred_p48k.txt (the 1500-byte slice refused by the queue today)
+Hand-computed: picture planes 0 21 38 45 54 56 0 0; lane-2 planes
+13 9 0 10 1 14 15 0 (plane p = bit p of byte i placed at bit i, as the
+binary pred A shows). Lane-2 hash 71995c24e4260392 is FNV-1a 64 of
+83 104 97 107 from bc as an outside oracle; the same bc lines first gave
+5d3b27f8448c286b and 64fc106c2ddc31ff, the two values the order states.
+
+D. PROPOSED POLICY (fixture choices, marked, for the team)
+- source cam_mic, context desk, retention 1, as in the S3 fixture.
+- A group's window = stored pos64 / 2 of its lowest queued lane (the Q
+  core's own grouping rule); C1's group_ready_at reads it from Q storage
+  instead of C1's manually filled g_grp_window.
+- Missing is recorded once the clock window is past the group window
+  (A7.2): missing = req & ~recv, first record kept with its position.
+- A frame whose capture window is before the clock window is recorded
+  LATE with its fingerprint and is not queued (A7.2).
+- The consumer copies the released moment out, rechecks every stored
+  byte against the stored hash and window, then drains the group with the
+  Q core's clear_one_group.
+- held has no setter in any unit; the held fixture writes the flag.
+
+E. STEP 5 INVENTORY (bulk invariants, not literal)
+kct_w03a_drive inventory <list>: the real readers on every .ppm under
+kct/school/library/sight and every .wav under kct/school/library/sound.
+Predict: every .ppm decodes to 100 x 100 x 3 = 30000 bytes; 0 of them fit
+the 1024-byte slot. Every .wav reads; if all are 16000 Hz mono PCM16 the
+largest 1/64 slice is 500 bytes and all fit; any other rate is reported as
+measured. Nothing is widened in this job.
+
+F. CHART 5
+kct_qa_validate on FUNCTION_RECORDS_03A.txt: VALID_OK, exit 0.

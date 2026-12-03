@@ -1,0 +1,36 @@
+C4 beat=0 slot=4 pos=4 frame=2
+PIC read=17 eyes=1 w=2 h=1 ch=3 bytes=6 rgb=10 20 30 40 50 60
+PIC planes=0 21 38 45 54 56 0 0 rebuilt=SAME hash=5d3b27f8448c286b
+J1 lane=0 pos=4 window=2 src=cam_mic ctx=desk w=2 h=1 ch=3 sb=1 rate=0 samples=2 bytes=6 ref_cap=65536 bin_cap=65536 reb_cap=65536 queue=1 submitted=1 rejected=0 group=0 order=1 mask=1
+WAV read=76 ears=1 rate=128 ch=1 frames=16 bytes=32 pcm_at=44
+S4 slice=1 bytes=4 recorded=2 pcm=69 100 101 110 planes=5 8 15 8 0 14 15 0 rebuilt=SAME hash=64fc106c2ddc31ff
+J2 lane=1 pos=4 window=2 src=cam_mic ctx=desk w=0 h=0 ch=1 sb=2 rate=128 samples=2 bytes=4 ref_cap=65536 bin_cap=65536 reb_cap=65536 queue=1 submitted=2 rejected=0 group=0 order=1 mask=3
+CLOBBER src=clobbered_src ctx=clobbered_ctx payload0=170 rgb0=170 planes0=170 reb0=170 input=0 ref=0 bin=0 reb=0 caps=0
+SNAP_REUSE group=0 in_use=1 order=1 req_mask=7 retention=1 taken=0 held=0 queued_mask=3
+SNAP_REUSE slot=0 lane=0 src=cam_mic ctx=desk fmt=1 pos64=4 bytes=6 w=2 h=1 ch=3 sb=1 rate=0 hash=5d3b27f8448c286b payload=10 20 30 40 50 60
+SNAP_REUSE slot=1 lane=1 src=cam_mic ctx=desk fmt=3 pos64=4 bytes=4 w=0 h=0 ch=1 sb=2 rate=128 hash=64fc106c2ddc31ff payload=69 100 101 110
+J3_VALIDATE valid=1
+J3_ENQUEUE queue=0 submitted=2 rejected=1
+SNAP_DUP group=0 in_use=1 order=1 req_mask=7 retention=1 taken=0 held=0 queued_mask=3
+SNAP_DUP slot=0 lane=0 src=cam_mic ctx=desk fmt=1 pos64=4 bytes=6 w=2 h=1 ch=3 sb=1 rate=0 hash=5d3b27f8448c286b payload=10 20 30 40 50 60
+SNAP_DUP slot=1 lane=1 src=cam_mic ctx=desk fmt=3 pos64=4 bytes=4 w=0 h=0 ch=1 sb=2 rate=128 hash=64fc106c2ddc31ff payload=69 100 101 110
+R1 pos=4 release=0 group=0 order=999 mask=999 pos64=999 released=0 refused=1
+M1 pos=4 group=0 window=2 req=7 recv=3 missing=0 closed=0
+C5 tick=1 beat=0 slot=5 pos=5 frame=none
+S5 slice=1 bytes=4 recorded=2 pcm=83 104 97 107 planes=13 9 0 10 1 14 15 0 rebuilt=SAME hash=71995c24e4260392
+J4 lane=2 pos=5 window=2 src=cam_mic ctx=desk w=0 h=0 ch=1 sb=2 rate=128 samples=2 bytes=4 ref_cap=65536 bin_cap=65536 reb_cap=65536 queue=1 submitted=3 rejected=1 group=0 order=1 mask=7
+R2 pos=5 release=1 group=0 order=1 mask=7 pos64=5 released=1 refused=1
+MOMENT beat=0 slot=5 window=2 group=0 order=1 req=7 recv=7 src=cam_mic ctx=desk missing=0 late=0 lanes=3
+ML lane=0 fmt=1 pos64=4 bytes=6 w=2 h=1 ch=3 sb=1 rate=0 hash=5d3b27f8448c286b verified=1 payload=10 20 30 40 50 60
+ML lane=1 fmt=3 pos64=4 bytes=4 w=0 h=0 ch=1 sb=2 rate=128 hash=64fc106c2ddc31ff verified=1 payload=69 100 101 110
+ML lane=2 fmt=3 pos64=5 bytes=4 w=0 h=0 ch=1 sb=2 rate=128 hash=71995c24e4260392 verified=1 payload=83 104 97 107
+R3 pos=5 release=0 group=0 order=999 mask=999 pos64=999 released=1 refused=2
+D1 group=0 in_use=0
+C6 tick=1 beat=0 slot=6 pos=6 frame=3
+J5 lane=0 pos=6 window=3 src=cam_mic ctx=desk w=2 h=1 ch=3 sb=1 rate=0 samples=2 bytes=6 ref_cap=65536 bin_cap=65536 reb_cap=65536 queue=1 submitted=4 rejected=1 group=0 order=2 mask=1
+CONSUMER_COPY_AFTER_REUSE
+MOMENT beat=0 slot=5 window=2 group=0 order=1 req=7 recv=7 src=cam_mic ctx=desk missing=0 late=0 lanes=3
+ML lane=0 fmt=1 pos64=4 bytes=6 w=2 h=1 ch=3 sb=1 rate=0 hash=5d3b27f8448c286b verified=1 payload=10 20 30 40 50 60
+ML lane=1 fmt=3 pos64=4 bytes=4 w=0 h=0 ch=1 sb=2 rate=128 hash=64fc106c2ddc31ff verified=1 payload=69 100 101 110
+ML lane=2 fmt=3 pos64=5 bytes=4 w=0 h=0 ch=1 sb=2 rate=128 hash=71995c24e4260392 verified=1 payload=83 104 97 107
+REUSE_SAME=1 stored_slot0_pos64=6
