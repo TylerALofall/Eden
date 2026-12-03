@@ -1,0 +1,42 @@
+HOST STEPS - every place a host tool stood in, Wave 2 job 07A (Tyler's rule: our compiler and our shell)
+
+Our shell kct/team/tools/kct_cshell has no build, no unpack-to-folder, no diff and no loop over a list.
+Where it could do the step, it did:
+ - kct_cshell check SHA256.txt : the hand-in fingerprints checked by our shell (CSHELL_LOG.txt)
+
+Host tools used, by command, and why:
+ 1 git show / ls-tree / ls-remote  read the orders and README on 12844f4 and the 03A/05A hand-ins; looked for any
+                                   earlier 07A branch (none)
+ 2 sed -n, head, tail, grep, wc,    read the inputs in small pieces; counted lines and sizes (eyes)
+   ls, du
+ 3 awk (predict_material/)         PREDICTION MATERIAL only, before any run: gen.awk wrote the EXPECTED REPORT block
+                                   of PREDICT.txt from the index, class list, missing list, vault index, item and
+                                   recipe files and the sense counts below; links.awk counted pointers per lesson
+ 4 zcat + awk, jq                  sense counts for the 34 words, prediction material only: WordNet <Sense> elements
+                                   per written form (zcat of the .gz), Wiktionary .senses lengths (jq)
+ 5 sha256sum                       input, ELF, media (prediction material) and hand-in fingerprints (report only)
+ 6 unzip -q                        took kct_qa_validate.c out of Sol's QA helper zip
+ 7 ln -s, cp, cp -r, mkdir, mv,    scratch bench and copies: links to the frozen chain; copies of the library (lib_p
+   rm                              and, inside cases.sh, lib_r2 and lib_r3, removed after each run), the class list,
+                                   her words and vault index; rm of lib_r2's items/0.1.1.xml before kct_inv_fixture
+                                   wrote its flipped copy; mv of failed build folders to out_try1, out_try2; copying
+                                   outputs into this hand-in
+ 8 the trunk's kct_gunzip and      remade the dictionary render 2 in scratch (KCT-built programs, fingerprints in
+   kct_dictcml, launched by sh     INPUTS_SHA256.txt)
+ 9 sh src/build.sh                 launcher for the frozen chain: kct_cc_lane < x.c > a.M1; m0 < a.M1 > a.hex2;
+                                   hex2_gen2 < a.hex2 > a.elf; chmod 755 a.elf. It decides nothing.
+10 sh src/cases.sh                 launches the KCT programs case by case, records each command and exit in log.txt,
+                                   captures stdout and stderr with redirects. Judges nothing: every comparison is
+                                   kct_same_g; every planted fixture is written by kct_inv_fixture.
+11 sed and printf (in cases.sh)    copied the EXPECTED REPORT block out of the committed PREDICT.txt into exp/report;
+                                   made exp/r2 and exp/r3 by the line changes PREDICT 4 names; wrote the predicted
+                                   stdout and stderr lines word for word from PREDICT.txt; kct_same_g compared
+12 kct_cc_lane on truncated copies corrected/try1: found which lines the compiler refused (copies in scratch only)
+13 diff                            corrected/try2/report_vs_predicted.diff, eyes on the failed try only
+14 find, sed                       listed run 1's files to compare each with run 2 by kct_same_g; changed _b and run2
+                                   in run 2's log so the two logs could be compared
+15 sed (chart5/)                   made the two planted bad record files from FUNCTION_RECORDS_07A.txt
+16 git add/commit/push             branch claude/project-thread-40a49q and claude/wave2-duet only
+
+No Python, Node, Perl, gcc, cc, clang, make, as or ld. Steps 3, 4 and 11 are host tools writing expected bytes
+from the inputs or from the committed predictions; the decision in each is kct_same_g's.
