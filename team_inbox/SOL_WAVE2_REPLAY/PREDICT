@@ -1,0 +1,11 @@
+Predict every listed unit builds twice 0/0/0, ELF comparator 0. Validators 27/27/11/11 exit 0. Planted unequal 1.
+R1 expect original accepts all, repair valid only, 11 refusals retain bytes; compare valid with absent actual target but supplied list: expect accepted as list only. 04A and B generators 0. Both benches.
+04A expect seal 1-4, verify 3 and 4, copy2 and all sample comparisons 0, bad drafts and existing copy 1. 04B three queries, tie, 65535 and RAM exact 0; 65536 refusal 1. Original bytes identical after each RAM run, restarted recall 0.
+M2 F1/F2/F3/F8/F9 as Neon FAILURE_TABLE all faults exit 1, retry blocked and original intact. Restored 2/4 inspection bytes equal. Tests on both benches.
+Pinned main collector replaces older scratch copy for tests. Expect 0/0/0 x2 identical. 07B expect six round trips and chain compare 0. Clean manifest accepted despite byte-identical files, ten negatives exit 1.
+Scratch 283-byte zip stub gave 0/0/7. Pinned full zip expected collector 0/0/0 twice, equal. Continue original 07B predictions.
+Missing header exit 64. Complete pinned pair should build twice 0/0/0 and compare 0.
+Predict T1, T2 each order, T3 exit 0; 12 files equal after each full baseline; T4a-g exit 1, exact refusal, prior 12 equal. T3 retains item.
+T1 comparator exit 1 at byte zero on downloaded 174-byte image. Use Kimi original matching manifest. Predict 12/12 same, T4 refusals 1 and T3 0.
+Predict T1, T2 each order, T3 exit 0; 12 files equal after each full baseline; T4a-g exit 1, exact refusal, prior 12 equal. T3 retains item.
+Rerun walker on exact 1cc9c595 image. Predict clean admits two identical XML files under separate IDs, negatives exit 1, baseline equal.

@@ -1,0 +1,967 @@
+a/kct_04a_gen gen a/fa exit=0 expected=0
+a/kct_04b_gen gen a/fb exit=0 expected=0
+a/kct_06b_r1_probes gen a/r exit=0 expected=0
+a/kct_06b_r1 draft a/r/valid 1001 10 9 slot9_r1 exit=0 expected=0
+a/kct_same_g a/r/valid R1/SAMPLE_VALID_DRAFT.cml.xml exit=0 expected=0
+a/kct_06b_r1 q13 a/r/q13 exit=0 expected=0
+a/kct_same_g a/r/q13 R1/Q13_LITERAL.txt exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/valid a/r/refs.txt a/r/state exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/q13 exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/q13.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/q13 a/r/refs.txt a/r/q13.state exit=1 expected=1
+a/kct_same_g a/r/q13.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_altered.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_altered.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_altered.xml a/r/refs.txt a/r/neg_altered.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_altered.xml.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_dup.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_dup.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_dup.xml a/r/refs.txt a/r/neg_dup.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_dup.xml.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_empty_ans.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_empty_ans.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_empty_ans.xml a/r/refs.txt a/r/neg_empty_ans.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_empty_ans.xml.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_empty_q12.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_empty_q12.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_empty_q12.xml a/r/refs.txt a/r/neg_empty_q12.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_empty_q12.xml.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_missing.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_missing.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_missing.xml a/r/refs.txt a/r/neg_missing.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_missing.xml.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_swapped.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_swapped.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_swapped.xml a/r/refs.txt a/r/neg_swapped.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_swapped.xml.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_trailing.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_trailing.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_trailing.xml a/r/refs.txt a/r/neg_trailing.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_trailing.xml.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_truncated.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_truncated.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_truncated.xml a/r/refs.txt a/r/neg_truncated.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_truncated.xml.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_unrelated.txt exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_unrelated.txt.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_unrelated.txt a/r/refs.txt a/r/neg_unrelated.txt.state exit=1 expected=1
+a/kct_same_g a/r/neg_unrelated.txt.state a/r/init_state.txt exit=0 expected=0
+a/kct_06b_slot9 verify_draft a/r/neg_unresolved_ref.xml exit=0 expected=0
+a/kct_04a_gen cp a/r/init_state.txt a/r/neg_unresolved_ref.xml.state exit=0 expected=0
+a/kct_06b_r1 verify_draft a/r/neg_unresolved_ref.xml a/r/refs.txt a/r/neg_unresolved_ref.xml.state exit=1 expected=1
+a/kct_same_g a/r/neg_unresolved_ref.xml.state a/r/init_state.txt exit=0 expected=0
+b/kct_04a_gen gen b/fa exit=0 expected=0
+b/kct_04b_gen gen b/fb exit=0 expected=0
+b/kct_06b_r1_probes gen b/r exit=0 expected=0
+b/kct_06b_r1 draft b/r/valid 1001 10 9 slot9_r1 exit=0 expected=0
+b/kct_same_g b/r/valid R1/SAMPLE_VALID_DRAFT.cml.xml exit=0 expected=0
+b/kct_06b_r1 q13 b/r/q13 exit=0 expected=0
+b/kct_same_g b/r/q13 R1/Q13_LITERAL.txt exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/valid b/r/refs.txt b/r/state exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/q13 exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/q13.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/q13 b/r/refs.txt b/r/q13.state exit=1 expected=1
+b/kct_same_g b/r/q13.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_altered.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_altered.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_altered.xml b/r/refs.txt b/r/neg_altered.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_altered.xml.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_dup.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_dup.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_dup.xml b/r/refs.txt b/r/neg_dup.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_dup.xml.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_empty_ans.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_empty_ans.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_empty_ans.xml b/r/refs.txt b/r/neg_empty_ans.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_empty_ans.xml.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_empty_q12.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_empty_q12.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_empty_q12.xml b/r/refs.txt b/r/neg_empty_q12.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_empty_q12.xml.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_missing.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_missing.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_missing.xml b/r/refs.txt b/r/neg_missing.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_missing.xml.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_swapped.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_swapped.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_swapped.xml b/r/refs.txt b/r/neg_swapped.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_swapped.xml.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_trailing.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_trailing.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_trailing.xml b/r/refs.txt b/r/neg_trailing.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_trailing.xml.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_truncated.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_truncated.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_truncated.xml b/r/refs.txt b/r/neg_truncated.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_truncated.xml.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_unrelated.txt exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_unrelated.txt.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_unrelated.txt b/r/refs.txt b/r/neg_unrelated.txt.state exit=1 expected=1
+b/kct_same_g b/r/neg_unrelated.txt.state b/r/init_state.txt exit=0 expected=0
+b/kct_06b_slot9 verify_draft b/r/neg_unresolved_ref.xml exit=0 expected=0
+b/kct_04a_gen cp b/r/init_state.txt b/r/neg_unresolved_ref.xml.state exit=0 expected=0
+b/kct_06b_r1 verify_draft b/r/neg_unresolved_ref.xml b/r/refs.txt b/r/neg_unresolved_ref.xml.state exit=1 expected=1
+b/kct_same_g b/r/neg_unresolved_ref.xml.state b/r/init_state.txt exit=0 expected=0
+a/kct_capsule seal a/s a/fa/draft1.cml.xml exit=0 expected=0
+a/kct_capsule seal a/s a/fa/draft2.cml.xml exit=0 expected=0
+a/kct_capsule seal a/s a/fa/draft3.cml.xml exit=0 expected=0
+a/kct_capsule verify a/s exit=0 expected=0
+a/kct_capsule copy a/s 2 a/copy exit=0 expected=0
+a/kct_capsule copy a/s 3 a/copy exit=1 expected=1
+a/kct_same_g a/copy 04A/sample_store/capsule_00000002.cml.xml exit=0 expected=0
+a/kct_capsule seal a/s a/fa/bad_dup.cml.xml exit=1 expected=1
+a/kct_capsule verify a/s exit=0 expected=0
+a/kct_capsule seal a/s a/fa/bad_oversize.cml.xml exit=1 expected=1
+a/kct_capsule verify a/s exit=0 expected=0
+a/kct_capsule seal a/s a/fa/bad_ref.cml.xml exit=1 expected=1
+a/kct_capsule verify a/s exit=0 expected=0
+a/kct_capsule seal a/s a/fa/draft4_reflect.cml.xml exit=0 expected=0
+a/kct_capsule verify a/s exit=0 expected=0
+a/kct_same_g a/s/CHAIN.txt 04A/sample_store/CHAIN.txt exit=0 expected=0
+a/kct_same_g a/s/capsule_00000001.cml.xml 04A/sample_store/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_same_g a/s/capsule_00000002.cml.xml 04A/sample_store/capsule_00000002.cml.xml exit=0 expected=0
+a/kct_same_g a/s/capsule_00000003.cml.xml 04A/sample_store/capsule_00000003.cml.xml exit=0 expected=0
+a/kct_same_g a/s/capsule_00000004.cml.xml 04A/sample_store/capsule_00000004.cml.xml exit=0 expected=0
+a/kct_capsule seal a/t a/fb/c1_red_blue.cml.xml exit=0 expected=0
+a/kct_capsule seal a/t a/fb/c2_red.cml.xml exit=0 expected=0
+a/kct_capsule seal a/t a/fb/c3_redwood.cml.xml exit=0 expected=0
+a/kct_capsule verify a/t exit=0 expected=0
+a/kct_04a_gen cp a/t/CHAIN.txt a/pre/CHAIN.txt exit=0 expected=0
+a/kct_04a_gen cp a/t/capsule_00000001.cml.xml a/pre/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/t/capsule_00000002.cml.xml a/pre/capsule_00000002.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/t/capsule_00000003.cml.xml a/pre/capsule_00000003.cml.xml exit=0 expected=0
+a/kct_recall a/t a/fb/q_main.txt 5 a/n5 exit=0 expected=0
+a/kct_same_g a/n5 04B/expect/EXPECT_Q_MAIN_N5.xml exit=0 expected=0
+a/kct_recall a/t a/fb/q_main.txt 1 a/n1 exit=0 expected=0
+a/kct_same_g a/n1 04B/expect/EXPECT_Q_MAIN_N1.xml exit=0 expected=0
+a/kct_recall a/t a/fb/q_absent.txt 5 a/abs exit=0 expected=0
+a/kct_same_g a/abs 04B/expect/EXPECT_Q_ABSENT.xml exit=0 expected=0
+a/kct_04b_ram run a/t 2 3 4 exit=0 expected=0
+a/kct_same_g a/ram 04B/raw_outputs/ram.out exit=0 expected=0
+a/kct_same_g a/t/CHAIN.txt a/pre/CHAIN.txt exit=0 expected=0
+a/kct_same_g a/t/capsule_00000001.cml.xml a/pre/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_same_g a/t/capsule_00000002.cml.xml a/pre/capsule_00000002.cml.xml exit=0 expected=0
+a/kct_same_g a/t/capsule_00000003.cml.xml a/pre/capsule_00000003.cml.xml exit=0 expected=0
+a/kct_recall a/t a/fb/q_main.txt 5 a/reopened exit=0 expected=0
+a/kct_same_g a/reopened a/n5 exit=0 expected=0
+a/kct_capsule seal a/t a/fb/c4_red_tie.cml.xml exit=0 expected=0
+a/kct_recall a/t a/fb/q_red.txt 5 a/tie exit=0 expected=0
+a/kct_same_g a/tie 04B/expect/EXPECT_Q_TIE.xml exit=0 expected=0
+a/kct_capsule seal a/u a/fb/c5_65535.cml.xml exit=0 expected=0
+a/kct_capsule seal a/v a/fb/c6_65536.cml.xml exit=0 expected=0
+a/kct_recall a/u a/fb/q_red.txt 5 a/cut exit=0 expected=0
+a/kct_same_g a/cut 04B/expect/EXPECT_65535.xml exit=0 expected=0
+a/kct_recall a/v a/fb/q_red.txt 5 a/over exit=1 expected=1
+b/kct_capsule seal b/s b/fa/draft1.cml.xml exit=0 expected=0
+b/kct_capsule seal b/s b/fa/draft2.cml.xml exit=0 expected=0
+b/kct_capsule seal b/s b/fa/draft3.cml.xml exit=0 expected=0
+b/kct_capsule verify b/s exit=0 expected=0
+b/kct_capsule copy b/s 2 b/copy exit=0 expected=0
+b/kct_capsule copy b/s 3 b/copy exit=1 expected=1
+b/kct_same_g b/copy 04A/sample_store/capsule_00000002.cml.xml exit=0 expected=0
+b/kct_capsule seal b/s b/fa/bad_dup.cml.xml exit=1 expected=1
+b/kct_capsule verify b/s exit=0 expected=0
+b/kct_capsule seal b/s b/fa/bad_oversize.cml.xml exit=1 expected=1
+b/kct_capsule verify b/s exit=0 expected=0
+b/kct_capsule seal b/s b/fa/bad_ref.cml.xml exit=1 expected=1
+b/kct_capsule verify b/s exit=0 expected=0
+b/kct_capsule seal b/s b/fa/draft4_reflect.cml.xml exit=0 expected=0
+b/kct_capsule verify b/s exit=0 expected=0
+b/kct_same_g b/s/CHAIN.txt 04A/sample_store/CHAIN.txt exit=0 expected=0
+b/kct_same_g b/s/capsule_00000001.cml.xml 04A/sample_store/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_same_g b/s/capsule_00000002.cml.xml 04A/sample_store/capsule_00000002.cml.xml exit=0 expected=0
+b/kct_same_g b/s/capsule_00000003.cml.xml 04A/sample_store/capsule_00000003.cml.xml exit=0 expected=0
+b/kct_same_g b/s/capsule_00000004.cml.xml 04A/sample_store/capsule_00000004.cml.xml exit=0 expected=0
+b/kct_capsule seal b/t b/fb/c1_red_blue.cml.xml exit=0 expected=0
+b/kct_capsule seal b/t b/fb/c2_red.cml.xml exit=0 expected=0
+b/kct_capsule seal b/t b/fb/c3_redwood.cml.xml exit=0 expected=0
+b/kct_capsule verify b/t exit=0 expected=0
+b/kct_04a_gen cp b/t/CHAIN.txt b/pre/CHAIN.txt exit=0 expected=0
+b/kct_04a_gen cp b/t/capsule_00000001.cml.xml b/pre/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/t/capsule_00000002.cml.xml b/pre/capsule_00000002.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/t/capsule_00000003.cml.xml b/pre/capsule_00000003.cml.xml exit=0 expected=0
+b/kct_recall b/t b/fb/q_main.txt 5 b/n5 exit=0 expected=0
+b/kct_same_g b/n5 04B/expect/EXPECT_Q_MAIN_N5.xml exit=0 expected=0
+b/kct_recall b/t b/fb/q_main.txt 1 b/n1 exit=0 expected=0
+b/kct_same_g b/n1 04B/expect/EXPECT_Q_MAIN_N1.xml exit=0 expected=0
+b/kct_recall b/t b/fb/q_absent.txt 5 b/abs exit=0 expected=0
+b/kct_same_g b/abs 04B/expect/EXPECT_Q_ABSENT.xml exit=0 expected=0
+b/kct_04b_ram run b/t 2 3 4 exit=0 expected=0
+b/kct_same_g b/ram 04B/raw_outputs/ram.out exit=0 expected=0
+b/kct_same_g b/t/CHAIN.txt b/pre/CHAIN.txt exit=0 expected=0
+b/kct_same_g b/t/capsule_00000001.cml.xml b/pre/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_same_g b/t/capsule_00000002.cml.xml b/pre/capsule_00000002.cml.xml exit=0 expected=0
+b/kct_same_g b/t/capsule_00000003.cml.xml b/pre/capsule_00000003.cml.xml exit=0 expected=0
+b/kct_recall b/t b/fb/q_main.txt 5 b/reopened exit=0 expected=0
+b/kct_same_g b/reopened b/n5 exit=0 expected=0
+b/kct_capsule seal b/t b/fb/c4_red_tie.cml.xml exit=0 expected=0
+b/kct_recall b/t b/fb/q_red.txt 5 b/tie exit=0 expected=0
+b/kct_same_g b/tie 04B/expect/EXPECT_Q_TIE.xml exit=0 expected=0
+b/kct_capsule seal b/u b/fb/c5_65535.cml.xml exit=0 expected=0
+b/kct_capsule seal b/v b/fb/c6_65536.cml.xml exit=0 expected=0
+b/kct_recall b/u b/fb/q_red.txt 5 b/cut exit=0 expected=0
+b/kct_same_g b/cut 04B/expect/EXPECT_65535.xml exit=0 expected=0
+b/kct_recall b/v b/fb/q_red.txt 5 b/over exit=1 expected=1
+a/kct_04a_inspect inspect a/s/capsule_00000002.cml.xml exit=0 expected=0
+a/kct_same_g a/insp2 04A/raw_outputs/insp2.out exit=0 expected=0
+a/kct_04a_inspect inspect a/s/capsule_00000004.cml.xml exit=0 expected=0
+a/kct_same_g a/insp4 04A/raw_outputs/insp4.out exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000001.cml.xml a/fail1/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000003.cml.xml a/fail1/capsule_00000003.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail1/base a/fa/draft1.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail1/base a/fa/draft2.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail1/base a/fa/draft3.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/fail1/base/CHAIN.txt a/fail1/CHAIN.txt exit=0 expected=0
+a/kct_capsule verify a/fail1 exit=1 expected=1
+a/kct_capsule verify a/fail1/base exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000001.cml.xml a/fail2/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_04a_gen flip a/s/capsule_00000002.cml.xml a/fail2/capsule_00000002.cml.xml 120 exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000003.cml.xml a/fail2/capsule_00000003.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail2/base a/fa/draft1.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail2/base a/fa/draft2.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail2/base a/fa/draft3.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/fail2/base/CHAIN.txt a/fail2/CHAIN.txt exit=0 expected=0
+a/kct_capsule verify a/fail2 exit=1 expected=1
+a/kct_capsule verify a/fail2/base exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000001.cml.xml a/fail3/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000002.cml.xml a/fail3/capsule_00000002.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000003.cml.xml a/fail3/capsule_00000003.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail3/base a/fa/draft1.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail3/base a/fa/draft2.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail3/base a/fa/draft3.cml.xml exit=0 expected=0
+a/kct_04a_gen flip a/fail3/base/CHAIN.txt a/fail3/CHAIN.txt 185 exit=0 expected=0
+a/kct_capsule verify a/fail3 exit=1 expected=1
+a/kct_capsule verify a/fail3/base exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000001.cml.xml a/fail8/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000002.cml.xml a/fail8/capsule_00000002.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000003.cml.xml a/fail8/capsule_00000003.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail8/base a/fa/draft1.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail8/base a/fa/draft2.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail8/base a/fa/draft3.cml.xml exit=0 expected=0
+a/kct_04a_gen trunc a/fail8/base/CHAIN.txt a/fail8/CHAIN.txt 1 exit=0 expected=0
+a/kct_capsule verify a/fail8 exit=1 expected=1
+a/kct_capsule seal a/fail8 a/fa/draft4_reflect.cml.xml exit=1 expected=1
+a/kct_capsule verify a/fail8/base exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000001.cml.xml a/fail9/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000002.cml.xml a/fail9/capsule_00000002.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000003.cml.xml a/fail9/capsule_00000003.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail9/base a/fa/draft1.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail9/base a/fa/draft2.cml.xml exit=0 expected=0
+a/kct_capsule seal a/fail9/base a/fa/draft3.cml.xml exit=0 expected=0
+a/kct_04a_gen cp a/fail9/base/CHAIN.txt a/fail9/CHAIN.txt exit=0 expected=0
+a/kct_04a_gen cp a/s/capsule_00000004.cml.xml a/fail9/capsule_00000004.cml.xml exit=0 expected=0
+a/kct_04a_inspect orphan a/fail9 exit=1 expected=1
+a/kct_capsule seal a/fail9 a/fa/draft4_reflect.cml.xml exit=1 expected=1
+a/kct_capsule verify a/fail9 exit=0 expected=0
+a/kct_capsule verify a/fail9/base exit=0 expected=0
+b/kct_04a_inspect inspect b/s/capsule_00000002.cml.xml exit=0 expected=0
+b/kct_same_g b/insp2 04A/raw_outputs/insp2.out exit=0 expected=0
+b/kct_04a_inspect inspect b/s/capsule_00000004.cml.xml exit=0 expected=0
+b/kct_same_g b/insp4 04A/raw_outputs/insp4.out exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000001.cml.xml b/fail1/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000003.cml.xml b/fail1/capsule_00000003.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail1/base b/fa/draft1.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail1/base b/fa/draft2.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail1/base b/fa/draft3.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/fail1/base/CHAIN.txt b/fail1/CHAIN.txt exit=0 expected=0
+b/kct_capsule verify b/fail1 exit=1 expected=1
+b/kct_capsule verify b/fail1/base exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000001.cml.xml b/fail2/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_04a_gen flip b/s/capsule_00000002.cml.xml b/fail2/capsule_00000002.cml.xml 120 exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000003.cml.xml b/fail2/capsule_00000003.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail2/base b/fa/draft1.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail2/base b/fa/draft2.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail2/base b/fa/draft3.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/fail2/base/CHAIN.txt b/fail2/CHAIN.txt exit=0 expected=0
+b/kct_capsule verify b/fail2 exit=1 expected=1
+b/kct_capsule verify b/fail2/base exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000001.cml.xml b/fail3/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000002.cml.xml b/fail3/capsule_00000002.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000003.cml.xml b/fail3/capsule_00000003.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail3/base b/fa/draft1.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail3/base b/fa/draft2.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail3/base b/fa/draft3.cml.xml exit=0 expected=0
+b/kct_04a_gen flip b/fail3/base/CHAIN.txt b/fail3/CHAIN.txt 185 exit=0 expected=0
+b/kct_capsule verify b/fail3 exit=1 expected=1
+b/kct_capsule verify b/fail3/base exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000001.cml.xml b/fail8/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000002.cml.xml b/fail8/capsule_00000002.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000003.cml.xml b/fail8/capsule_00000003.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail8/base b/fa/draft1.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail8/base b/fa/draft2.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail8/base b/fa/draft3.cml.xml exit=0 expected=0
+b/kct_04a_gen trunc b/fail8/base/CHAIN.txt b/fail8/CHAIN.txt 1 exit=0 expected=0
+b/kct_capsule verify b/fail8 exit=1 expected=1
+b/kct_capsule seal b/fail8 b/fa/draft4_reflect.cml.xml exit=1 expected=1
+b/kct_capsule verify b/fail8/base exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000001.cml.xml b/fail9/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000002.cml.xml b/fail9/capsule_00000002.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000003.cml.xml b/fail9/capsule_00000003.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail9/base b/fa/draft1.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail9/base b/fa/draft2.cml.xml exit=0 expected=0
+b/kct_capsule seal b/fail9/base b/fa/draft3.cml.xml exit=0 expected=0
+b/kct_04a_gen cp b/fail9/base/CHAIN.txt b/fail9/CHAIN.txt exit=0 expected=0
+b/kct_04a_gen cp b/s/capsule_00000004.cml.xml b/fail9/capsule_00000004.cml.xml exit=0 expected=0
+b/kct_04a_inspect orphan b/fail9 exit=1 expected=1
+b/kct_capsule seal b/fail9 b/fa/draft4_reflect.cml.xml exit=1 expected=1
+b/kct_capsule verify b/fail9 exit=0 expected=0
+b/kct_capsule verify b/fail9/base exit=0 expected=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0 expected=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=7 expected=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=64 expected=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0 expected=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0 expected=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+a/kct_same_g a/pin b/pin exit=0 expected=0
+a/kct_07b_roundtrip to_item 0.1.38 inputs/kct/school/library/items/0.1.38.xml a/d1 exit=0 expected=0
+a/kct_capsule seal a/red a/d1 exit=0 expected=0
+a/kct_capsule copy a/red 1 a/sealed1 exit=0 expected=0
+a/kct_07b_roundtrip from_item a/sealed1 a/o1 exit=0 expected=0
+a/kct_same_g inputs/kct/school/library/items/0.1.38.xml a/o1 exit=0 expected=0
+a/kct_07b_roundtrip to_item 0.2.1 inputs/kct/school/library/items/0.2.1.xml a/d2 exit=0 expected=0
+a/kct_capsule seal a/red a/d2 exit=0 expected=0
+a/kct_capsule copy a/red 2 a/sealed2 exit=0 expected=0
+a/kct_07b_roundtrip from_item a/sealed2 a/o2 exit=0 expected=0
+a/kct_same_g inputs/kct/school/library/items/0.2.1.xml a/o2 exit=0 expected=0
+a/kct_07b_roundtrip to_item 0.3.1 inputs/kct/school/library/items/0.3.1.xml a/d3 exit=0 expected=0
+a/kct_capsule seal a/red a/d3 exit=0 expected=0
+a/kct_capsule copy a/red 3 a/sealed3 exit=0 expected=0
+a/kct_07b_roundtrip from_item a/sealed3 a/o3 exit=0 expected=0
+a/kct_same_g inputs/kct/school/library/items/0.3.1.xml a/o3 exit=0 expected=0
+a/kct_07b_roundtrip to_item 3.1.1 inputs/kct/school/library/items/3.1.1.xml a/d4 exit=0 expected=0
+a/kct_capsule seal a/red a/d4 exit=0 expected=0
+a/kct_capsule copy a/red 4 a/sealed4 exit=0 expected=0
+a/kct_07b_roundtrip from_item a/sealed4 a/o4 exit=0 expected=0
+a/kct_same_g inputs/kct/school/library/items/3.1.1.xml a/o4 exit=0 expected=0
+a/kct_07b_roundtrip to_color 0.2.1 inputs/kct/school/library/sight/0.2.1.color a/d5 exit=0 expected=0
+a/kct_capsule seal a/red a/d5 exit=0 expected=0
+a/kct_capsule copy a/red 5 a/sealed5 exit=0 expected=0
+a/kct_07b_roundtrip from_color a/sealed5 a/o5 exit=0 expected=0
+a/kct_same_g inputs/kct/school/library/sight/0.2.1.color a/o5 exit=0 expected=0
+a/kct_07b_roundtrip to_color 3.1.1 inputs/kct/school/library/sight/3.1.1.color a/d6 exit=0 expected=0
+a/kct_capsule seal a/red a/d6 exit=0 expected=0
+a/kct_capsule copy a/red 6 a/sealed6 exit=0 expected=0
+a/kct_07b_roundtrip from_color a/sealed6 a/o6 exit=0 expected=0
+a/kct_same_g inputs/kct/school/library/sight/3.1.1.color a/o6 exit=0 expected=0
+a/kct_capsule verify a/red exit=0 expected=0
+a/kct_same_g a/red/CHAIN.txt 07B/CAPSULE_CHAIN_07B.txt exit=0 expected=0
+a/kct_07b_roundtrip from_item a/fa/unequal_a.txt a/nonsense exit=1 expected=1
+a/kct_07b_probes gen a/walk inputs/kct/school/library/items/0.1.38.xml inputs/kct/school/collector_tests/expected/T1_library/sound/1.1.4.wav inputs/kct/school/collector_tests/expected/T1_library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g item_ok.xml item_ok2.xml exit=0 expected=0
+../kct_07b_walk walk clean_opt_missing.m exit=0 expected=0
+../kct_07b_walk walk neg_corrupt_byte.m exit=1 expected=1
+../kct_07b_walk walk neg_damaged_asset.m exit=1 expected=1
+../kct_07b_walk walk neg_dup_sibling.m exit=1 expected=1
+../kct_07b_walk walk neg_forward.m exit=1 expected=1
+../kct_07b_walk walk neg_missing_prior.m exit=1 expected=1
+../kct_07b_walk walk neg_repeat_id.m exit=1 expected=1
+../kct_07b_walk walk neg_self.m exit=1 expected=1
+../kct_07b_walk walk neg_swapped_audio.m exit=1 expected=1
+../kct_07b_walk walk neg_swapped_pixels.m exit=1 expected=1
+../kct_07b_walk walk neg_unresolved_dict.m exit=1 expected=1
+b/kct_07b_roundtrip to_item 0.1.38 inputs/kct/school/library/items/0.1.38.xml b/d1 exit=0 expected=0
+b/kct_capsule seal b/red b/d1 exit=0 expected=0
+b/kct_capsule copy b/red 1 b/sealed1 exit=0 expected=0
+b/kct_07b_roundtrip from_item b/sealed1 b/o1 exit=0 expected=0
+b/kct_same_g inputs/kct/school/library/items/0.1.38.xml b/o1 exit=0 expected=0
+b/kct_07b_roundtrip to_item 0.2.1 inputs/kct/school/library/items/0.2.1.xml b/d2 exit=0 expected=0
+b/kct_capsule seal b/red b/d2 exit=0 expected=0
+b/kct_capsule copy b/red 2 b/sealed2 exit=0 expected=0
+b/kct_07b_roundtrip from_item b/sealed2 b/o2 exit=0 expected=0
+b/kct_same_g inputs/kct/school/library/items/0.2.1.xml b/o2 exit=0 expected=0
+b/kct_07b_roundtrip to_item 0.3.1 inputs/kct/school/library/items/0.3.1.xml b/d3 exit=0 expected=0
+b/kct_capsule seal b/red b/d3 exit=0 expected=0
+b/kct_capsule copy b/red 3 b/sealed3 exit=0 expected=0
+b/kct_07b_roundtrip from_item b/sealed3 b/o3 exit=0 expected=0
+b/kct_same_g inputs/kct/school/library/items/0.3.1.xml b/o3 exit=0 expected=0
+b/kct_07b_roundtrip to_item 3.1.1 inputs/kct/school/library/items/3.1.1.xml b/d4 exit=0 expected=0
+b/kct_capsule seal b/red b/d4 exit=0 expected=0
+b/kct_capsule copy b/red 4 b/sealed4 exit=0 expected=0
+b/kct_07b_roundtrip from_item b/sealed4 b/o4 exit=0 expected=0
+b/kct_same_g inputs/kct/school/library/items/3.1.1.xml b/o4 exit=0 expected=0
+b/kct_07b_roundtrip to_color 0.2.1 inputs/kct/school/library/sight/0.2.1.color b/d5 exit=0 expected=0
+b/kct_capsule seal b/red b/d5 exit=0 expected=0
+b/kct_capsule copy b/red 5 b/sealed5 exit=0 expected=0
+b/kct_07b_roundtrip from_color b/sealed5 b/o5 exit=0 expected=0
+b/kct_same_g inputs/kct/school/library/sight/0.2.1.color b/o5 exit=0 expected=0
+b/kct_07b_roundtrip to_color 3.1.1 inputs/kct/school/library/sight/3.1.1.color b/d6 exit=0 expected=0
+b/kct_capsule seal b/red b/d6 exit=0 expected=0
+b/kct_capsule copy b/red 6 b/sealed6 exit=0 expected=0
+b/kct_07b_roundtrip from_color b/sealed6 b/o6 exit=0 expected=0
+b/kct_same_g inputs/kct/school/library/sight/3.1.1.color b/o6 exit=0 expected=0
+b/kct_capsule verify b/red exit=0 expected=0
+b/kct_same_g b/red/CHAIN.txt 07B/CAPSULE_CHAIN_07B.txt exit=0 expected=0
+b/kct_07b_roundtrip from_item b/fa/unequal_a.txt b/nonsense exit=1 expected=1
+b/kct_07b_probes gen b/walk inputs/kct/school/library/items/0.1.38.xml inputs/kct/school/collector_tests/expected/T1_library/sound/1.1.4.wav inputs/kct/school/collector_tests/expected/T1_library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g item_ok.xml item_ok2.xml exit=0 expected=0
+../kct_07b_walk walk clean_opt_missing.m exit=0 expected=0
+../kct_07b_walk walk neg_corrupt_byte.m exit=1 expected=1
+../kct_07b_walk walk neg_damaged_asset.m exit=1 expected=1
+../kct_07b_walk walk neg_dup_sibling.m exit=1 expected=1
+../kct_07b_walk walk neg_forward.m exit=1 expected=1
+../kct_07b_walk walk neg_missing_prior.m exit=1 expected=1
+../kct_07b_walk walk neg_repeat_id.m exit=1 expected=1
+../kct_07b_walk walk neg_self.m exit=1 expected=1
+../kct_07b_walk walk neg_swapped_audio.m exit=1 expected=1
+../kct_07b_walk walk neg_swapped_pixels.m exit=1 expected=1
+../kct_07b_walk walk neg_unresolved_dict.m exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T1.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T1_library/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T1_library/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T1_library/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T1_library/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T1_library/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T1_library/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T1_library/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=1 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T1.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4a.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4a_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4b.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4b_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4c.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4c_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4d.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4d_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4e.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4e_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4f.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4f_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4g.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4g_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T3.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g kct/school/library/items/1.1.4.xml /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T2a.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T2b.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T2b.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T2a.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/a/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T1.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4a.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4a_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4b.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4b_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4c.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4c_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4d.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4d_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4e.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4e_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4f.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4f_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T4g.zip exit=1 expected=1
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g kct/school/library/REFUSED.txt /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/expected/T4g_REFUSED.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T3.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g kct/school/library/items/1.1.4.xml /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T2a.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T2b.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T2b.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/pin /workspace/scratch/2a06d5a3977f/review2/inputs/kct/school/collector_tests/T2a.zip exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt kct/school/library/MISSING.txt exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml kct/school/library/items/1.1.4.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml kct/school/library/items/2.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml kct/school/library/items/3.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml kct/school/library/items/4.1.1.xml exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav kct/school/library/sound/1.1.4.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav kct/school/library/sound/2.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav kct/school/library/sound/3.1.1.wav exit=0 expected=0
+/workspace/scratch/2a06d5a3977f/review2/b/kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav kct/school/library/sound/4.1.1.wav exit=0 expected=0
+a/kct_07b_probes gen a/walkpin inputs/kct/school/library/items/0.1.38.xml gold/sound/1.1.4.wav gold/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g item_ok.xml item_ok2.xml exit=0 expected=0
+../kct_07b_walk walk clean_opt_missing.m exit=0 expected=0
+../kct_07b_walk walk neg_corrupt_byte.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_damaged_asset.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_dup_sibling.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_forward.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_missing_prior.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_repeat_id.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_self.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_swapped_audio.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_swapped_pixels.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_unresolved_dict.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+b/kct_07b_probes gen b/walkpin inputs/kct/school/library/items/0.1.38.xml gold/sound/1.1.4.wav gold/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g item_ok.xml item_ok2.xml exit=0 expected=0
+../kct_07b_walk walk clean_opt_missing.m exit=0 expected=0
+../kct_07b_walk walk neg_corrupt_byte.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_damaged_asset.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_dup_sibling.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_forward.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_missing_prior.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_repeat_id.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_self.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_swapped_audio.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_swapped_pixels.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0
+../kct_07b_walk walk neg_unresolved_dict.m exit=1 expected=1
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/LIBRARY_INDEX.txt ../retry_ab/kct/school/library/LIBRARY_INDEX.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/MISSING.txt ../retry_ab/kct/school/library/MISSING.txt exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/1.1.4.xml ../retry_ab/kct/school/library/items/1.1.4.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/2.1.1.xml ../retry_ab/kct/school/library/items/2.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/3.1.1.xml ../retry_ab/kct/school/library/items/3.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/items/4.1.1.xml ../retry_ab/kct/school/library/items/4.1.1.xml exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/2.1.1.ppm ../retry_ab/kct/school/library/sight/2.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sight/3.1.1.ppm ../retry_ab/kct/school/library/sight/3.1.1.ppm exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/1.1.4.wav ../retry_ab/kct/school/library/sound/1.1.4.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/2.1.1.wav ../retry_ab/kct/school/library/sound/2.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/3.1.1.wav ../retry_ab/kct/school/library/sound/3.1.1.wav exit=0 expected=0
+../kct_same_g /workspace/scratch/2a06d5a3977f/review2/gold/sound/4.1.1.wav ../retry_ab/kct/school/library/sound/4.1.1.wav exit=0 expected=0

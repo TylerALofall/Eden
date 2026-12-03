@@ -1,0 +1,55 @@
+SOL | Wave 2 independent replay | 2026-12-03
+Inputs: four original ZIPs at d73b08822fb6213c8c7cfeb0db3addbaa5975807.
+Main collector, ZIP reader and test fixtures at a879dc6f653d3d9558e911324557be024c687bae.
+Original 06B archive at 4121df54b4bad5d189ff6b7364d1e494632e7901.
+Each archive matched the announced SHA-256 and the GitHub readback.
+Manifest rows 22 + 21 + 16 + 12 matched. 04A and 04B omit their own
+FILELIST_AFTER from SHA256.txt. Outer ZIP hashes cover those bytes.
+
+Two frozen KCT builds, kct_same_g exit 0 per pair. The first local
+collector build used an older source and stub. Disregard that collector.
+Main collector plus old ZIP stub exited 0/0/7. Fetching zip.c alone gave
+64 for missing kct_zip.h. Both pinned files fixed the bench. Main collector
+0/0/0 twice, equal, SHA256
+04673d03599c70255ccce71cc54b0a393d05954009941c9e58d5e7cba22cfa72.
+Initial unzip 2 was a missing scratch parent. Created parent and retried.
+Compiler log covers builds and validators. Run log records KCT commands
+and exits. Paths are scratch paths. Redirections, shell setup and command
+arguments embedded in source are not a standalone replay script.
+Predictions are Sol's incremental pre-run notes, read with packet predictions.
+
+04A: two benches sealed and reopened 3, copied 2, sealed reflection 4,
+verified OK 4, matched all five sample store files and both inspector
+outputs. F1-F9 reproduced including orphan refusal and intact prior chain.
+04B: both benches matched all five recall expectations and RAM output.
+65535 accepted, 65536 refused. Two copies evicted. Disk chain and three
+capsules unchanged. New recall process reproduced N5 after RAM exit.
+The RAM driver itself resets in process and reads fixed IDs 1,2,3 at
+lines 354-356, rather than consuming ranked references. Prove the join
+with nonconsecutive selected IDs and an unselected decoy before 06C.
+Both records files validate at 27 lines and differ at offset 160.
+
+R1: valid draft and prompt fixture match. Original 06B accepts plaintext
+and decodes zero prompts. Both benches accepted canonical and rejected 11
+negatives with prior state equal. The canonical case succeeds using only
+a text list naming a missing target. Verify actual store membership and
+bytes before committing. kct_06b_r1.c lines 521 and 576 use list membership
+and truncating open. Replace with verified references and recoverable state.
+A partial-write failure was not induced. R2/R3 remain separate.
+R1 SHA256 d50bc36325d705f732bb7ae535ba9756c4e436481a1c0b8ca4b6d63d9806738a.
+
+07B: six exact round trips and chain match. Collector T1, T2 both orders,
+T3 and every T4 refusal reproduced on both benches. Twelve baseline files
+matched after each T4. Initial download of expected 2.1.1.ppm returned
+174 transformed bytes, comparison exit 1. Kimi original A.ppm Git blob
+1cc9c59528cb164ef11572dd3d0b8411658ce30b equals the GitHub expected blob.
+Reran with those bytes, including the walk. Clean manifest admitted two
+identical XML records under different filenames (probes lines 154-156).
+Ten negative walk cases refused. The repeated ID test does not cover
+identical additions under new IDs. The dictionary flag at walk line 266
+comes from the manifest. Demonstrate actual sense resolution. The walk
+reads a separate manifest, so preserved T2 files alone prove no integrated
+transaction. Log 986 specimen unavailable. 07B RUN_LOG pins a4e7430.
+07B and R1 validator each reported 11 lines, but coverage is partial,
+e.g. R1 omits parse_ref_line. Require complete Chart 5 before sign-off.
+No production changes, stage closure, live training or merge.

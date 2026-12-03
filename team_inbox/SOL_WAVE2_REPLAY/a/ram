@@ -1,0 +1,6 @@
+RAM_SPLIT total=4096 train=2048 context=512 called_budget=1251
+PREFLIGHT r1=1 r2=1 over1=0 exact=1 full=0 repeat=2 used=1251 count=3
+CLOBBER_SURVIVED=1 wt_before=7:4:4
+DECAY ev1=0 ev2=2 wt_after=3:0:0 used=381 count=1
+RESTART_RELOAD r=1 bytes=434 intact=1
+C3_FIXTURE ok=1/0/1 slots=106:4 104:4 103:6

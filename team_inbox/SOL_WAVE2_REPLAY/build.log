@@ -1,0 +1,124 @@
+../sol-review/handin/brick1_gemini_2/kct_same_g.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_same_g b/kct_same_g exit=0
+../sol-review/handin/brick1_gemini_2/kct_capsule.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_capsule b/kct_capsule exit=0
+../sol-review/handin/brick2_gemini_2/kct_recall.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_recall b/kct_recall exit=0
+/workspace/scratch/5420bbb50d63/sol-motion4/qa/sol_bricks_1_2_helper/kct_qa_validate.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_qa_validate b/kct_qa_validate exit=0
+04A/src/kct_04a_gen.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_04a_gen b/kct_04a_gen exit=0
+04A/src/kct_04a_inspect.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_04a_inspect b/kct_04a_inspect exit=0
+04B/src/kct_04b_gen.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_04b_gen b/kct_04b_gen exit=0
+04B/src/kct_04b_ram.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_04b_ram b/kct_04b_ram exit=0
+orig/src/kct_06b_slot9.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_06b_slot9 b/kct_06b_slot9 exit=0
+R1/kct_06b_r1.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_06b_r1 b/kct_06b_r1 exit=0
+R1/kct_06b_r1_probes.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_06b_r1_probes b/kct_06b_r1_probes exit=0
+07B/kct_07b_probes.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_07b_probes b/kct_07b_probes exit=0
+07B/kct_07b_roundtrip.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_07b_roundtrip b/kct_07b_roundtrip exit=0
+07B/kct_07b_walk.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_07b_walk b/kct_07b_walk exit=0
+/workspace/scratch/5420bbb50d63/kct/team/tools/kct_collect.c
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+/workspace/scratch/5420bbb50d63/kct/lane_fixed/kct_cc_lane exit=0
+/workspace/scratch/5420bbb50d63/layer5_m0/m0 exit=0
+/workspace/scratch/5420bbb50d63/layer3_hex2_gen2/hex2_gen2 exit=0
+a/kct_same_g a/kct_collect b/kct_collect exit=0
+a/kct_qa_validate 04A/FUNCTION_RECORDS_04A.txt exit=0
+a/kct_qa_validate 04B/FUNCTION_RECORDS_04B.txt exit=0
+a/kct_qa_validate 07B/FUNCTION_RECORDS_07B.txt exit=0
+a/kct_qa_validate R1/FUNCTION_RECORDS_R1.txt exit=0
