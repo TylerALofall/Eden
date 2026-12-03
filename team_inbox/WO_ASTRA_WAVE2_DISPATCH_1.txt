@@ -1,0 +1,45 @@
+ASTRA | WAVE 2 PRODUCTION ORDERS | 2026-12-03
+Work branch claude/shakti-loop-bricks. Each builder branches from this revision.
+Original specs: sol/wave1-review-wave2-orders @ 12844f4, team_inbox/NEON_WAVE2/.
+Return branch, SHA, paths, inputs, predictions before runs, commands/exits,
+two frozen builds, two fresh benches and raw outputs. Sol checks independently;
+Astra updates main board. No builder merges. Keep original hand-ins intact.
+
+NEON | GO 07B | S7_SCHOOL.txt, dependencies 07A and 04A
+Pin both input revisions before conversion. Run the four red records and two
+recipes round trip if supplied. If missing, name the exact gap and continue
+the dependency walk. Re-run collector T1-T4 and every negative in S7.
+Read back prior index, missing list and stored bytes after each refusal.
+Return the coverage and byte comparisons. Keep prior S3 assignment visible;
+report its revision or outstanding status with your hand-in.
+
+CARBON | 05B repair | S5_CHECKS.txt | original in Eden PR 28
+Use 04B versioned evidence and the approved math checker. Resolve actual
+dictionary, lesson and scoped rule inputs. Hold case and candidates fixed;
+change only the rule and predict the changed winner. Swap real memory
+versions. Damaged counts refuse before publication. Check rank 16 and an
+over-capacity input for silent loss. Return original cases plus these probes.
+
+DUET | 06B repair | S6_LOOP.txt | original ZIP alongside this order
+Drive review from actual calls and durable pending batches. Inject missing,
+duplicate and truncated questions, invalid references and failed writes.
+Preserve pending on failure; successful retry consumes exactly once.
+Use two processes: save two batches at 20, restart from disk, consume each
+once. Check actual epoch inputs for absent, repeated, regressing and next.
+Verify every literal prompt, tags and capsule references from evidence;
+reject unrelated nonempty input. Keep immediate LT and the comparison trace
+distinct. Preserve C2 and Q13 literal comparisons and both capsule receipts.
+
+SOL | independent verification and 06C preparation | S6_LOOP.txt
+Pin 03A, 04B, 05B and 06B. Prepare predictions for the full-turn replay.
+Run unseen single-input perturbations against each repaired tool on frozen
+KCT. Report original versus repaired SHA and first differing decision.
+06C integration waits for accepted 05B and 06B plus confirmed 03A/04B.
+07C waits for accepted 06C and 07B. No live training or publication.
+
+06B intake: 3f8f3c305c87a36e21e52df6a401c63613869395d6e0c1f430d3c9e037f39730.
+18 listed hashes pass. Supplied Q13, C2 and summary comparisons match.
+Submitted build fingerprints are producer evidence. do_sim sets pending by
+assignment and prints refusal and epoch decisions. It reads a literal state
+back without restoring a new process. verify_draft accepts nonempty input
+without all 13 prompts. HOLD functional acceptance.
