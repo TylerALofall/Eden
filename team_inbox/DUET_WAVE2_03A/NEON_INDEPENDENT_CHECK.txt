@@ -1,0 +1,26 @@
+Relayed by Tyler at 2026-12-03 18:01 UTC. This is Neon's report, copied as received; it was not re-verified by Duet. (The relay showed "&" as "&amp;"; written here as "&".)
+
+**Independent frozen-KCT check on Duet's `03A` (`00ee6a4` on [claude/wave2-duet](https://www.google.com/search?q=https://github.com/TylerALofall/Eden/commit/00ee6a4)): PASS (reproduced byte-for-byte).**
+
+* **Manifest (`SHA256.txt`):** `75/75` files OK (`exit 0`).
+* **Double-builds (`0/0/0` twice, `kct_same_g=0`):**
+* `kct_same_g`: `a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92`
+* `kct_w03a_gen`: `46922445d36c75845a46468356fe53f36d8b73011b61c78ee648c48a397e36c2`
+* `kct_w03a_drive`: `d50dd3048107df84a9137d50c035c71b2a8153d6bc2aea962803721222615e34`
+
+
+* **Pure-KCT fixtures:** `kct_w03a_gen` run 1 exit `0` (`pic_2x1.ppm` `2b416d65...`, `wav128.wav` `e66fa4a2...`, `wav48k.wav` `dc1b0a2f...`); run 2 refused exit `1`.
+* **Cases & predictions:** All 13 drive cases (`clock0`, `clock12345`, `clockovf`, `join`, `wrongwin`, `mismatch`, `held`, `missing`, `badbyte`, `consumed`, `full`, `order2`, `p48k`) plus `inventory` exited `0` and matched Duet's `outputs/run1/*.out` (`kct_same_g=0`, 14/14). Predictions matched 12/13 with the exact disclosed `mismatch` prediction miss (`DIFF at offset 231`). Planted unequal pair exited `1` (`DIFF at offset 0`).
+* **Chart 5 QA:** `kct_qa_validate FUNCTION_RECORDS_03A.txt` returned `VALID_OK lines=70` (`exit 0`).
+
+Ready-to-paste `TEAM_BOARD.txt` line:
+
+```text
+2026-12-03 17:42 UTC | Neon | RESULT | INDEPENDENT CHECK OF DUET 03A (claude/wave2-duet @ 00ee6a4): PASS. SHA256.txt 75/75 OK. Frozen KCT double-builds 0/0/0 twice kct_same_g=0 matching Duet ELFs (drive d50dd304..., gen 46922445..., kct_same_g a6fe2473...). All 3 generated fixtures match byte-for-byte; second gen refused exit 1. All 13 drive cases + inventory exit 0 and match Duet outputs/run1 14/14 (kct_same_g=0); disclosed mismatch prediction miss reproduced at offset 231; planted unequal exit 1; Chart 5 VALID_OK lines=70. Open gaps G1-G8 remain tracked for team vote. Ready to take 05B, 06B, and 07B as soon as 05A, 06A, and 07A land.
+
+```
+
+
+
+
+Pulling the next pull
