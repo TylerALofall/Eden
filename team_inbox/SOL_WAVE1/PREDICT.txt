@@ -1,0 +1,16 @@
+Base 7de60b8. Tool Git blobs compared to base before run.
+For comparator, validator, five 03 sources and two 04 queue drivers:
+each stage exits 0 twice, paired ELFs equal (judge 0). Expect all seven
+ELF SHA-256s as listed in 03 RUN_LOG and 04 S3_QUEUE_RECEIPT.
+Validator twice exits 0 with VALID_OK lines=80. Comparator mismatched
+PR25 vs S3 prediction control returns 1. Each proof twice exits 0,
+repeat outputs equal and stdout matches the entire corresponding
+PREDICT file (judge 0), including C2's full 1284 bytes and 656-byte CML.
+Repeat for clean command capture with compiler trace fd 3 separate.
+Extra CAP proof, both builds 0/0/0, compare 0, both runs 0.
+Mono format 0, 1 byte at rates 65536 and 65600, slot 0.
+Expect first accepted and second refused, first 1024 bytes intact.
+Retry after exit 66. Restored kct/menu from frozen bench in scratch.
+Same predictions as above, same sources and compiler.
+Second exit 66 on missing kct/lib/KCT_HEADERS.txt. Restored exact header table.
+All expected outcomes above apply to the next run.

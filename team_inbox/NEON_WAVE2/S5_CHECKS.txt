@@ -1,0 +1,51 @@
+05A and 05B | Counts propose an answer and checks decide eligibility
+Owner Neon. Read README.md. Drawing 3 and response steps 4 through 8.
+Use brick3_3/kct_counts.c, brick4/kct_mathcheck.c and brick5/kct_selfplay.c
+under kct/shakti/loop. Preserve their command interfaces.
+
+05A | Reproduce the real inputs
+
+Create an empty scratch sentence log. Use add for 'the cat sat', 'the dog
+sat', 'the cat ran' and 'cat the' as four separate sentences. Predict next
+the -> cat 2 then dog 1. For next cat the three counts are one. Verify
+first appearance anywhere in the log orders the, sat, ran. An unseen
+word yields an empty list. Repeat after reopening. Check final LF, invalid
+tab, an existing output, exact log capacity including LF and one byte over.
+Prove refused appends leave all bytes intact. Use the corrected brick3_3.
+
+Run the actual math checker against lesson 5 layers 2-5. Baseline is
+1600 answered cases with exit 0 and 1600 questions with exit 3. Confirm
+actual inventory before predicting. Exercise 17 + 18 = 34 -> 35 exit 1,
+17 + 18 = ? -> 35 exit 3, 1 - 3 = -2 -> -2 exit 0, and 7 / 2 = ?
+and 5 / 0 = ? -> exit 2. Prove the largest supported operands and one
+over. Run self-play at beat 42 twice from equal empty logs. Compare files,
+recheck appended lines, run the existing plant mode and prove the wrong
+line stays absent. Replay the whole-append cap refusal with previous bytes.
+Keep practice confined to scratch.
+
+05B | Select a supported answer
+
+Read the 04B references and their complete evidence. Build a scratch log
+with 99 occurrences of '17 + 18 = 34' and two of '17 + 18 = 35' using
+a KCT fixture writer. Read next '=' through the counts interface. Preserve
+context by using a single prompt in this fixture. In mixed logs prove that
+a following word from another equation cannot supply evidence for this one.
+Obtain the result through the math function. Reject 34 and select 35.
+Change operands and reverse frequencies to expose baked-in answers.
+
+For each candidate print origin, count, first-seen position, applicable
+calculation, dictionary lookup, lesson reference and applicable rule IDs.
+Use checked dictionary and lesson records. Require the matching meaning
+where known. Keep unresolved meanings explicit. Apply a scoped SHALL NOT
+as an absolute veto. Prove a matching veto wins at the largest test count,
+an unrelated rule leaves the candidate eligible, and a quoted word inside
+ordinary content cannot create a governing rule. Use an explicit scratch
+rule with declared subject and action. Preserve the governing source.
+
+Choose the highest eligible count with first-learned tie break. Run equal
+counts, no candidates, all vetoed, unknown meaning and damaged evidence.
+Use the recorded "I don't know" response for insufficient evidence. A
+corrupt input yields a diagnostic and no publication. Keep the difference
+visible. Supply two unrelated prompts and a swapped memory version.
+Return the winning reference, rejected reasons and complete decision
+record to 06C. Counts come from the log on every fresh start.

@@ -1,0 +1,58 @@
+04A and 04B | Memory outside the loop and copies inside it
+Owner Neon. Read README.md. Drawing 3, Chart 6, response addenda 1 and 2,
+storage amendments 4 and 7.1 and the two landed memory bricks govern.
+
+04A | One durable capsule
+
+Trace W1 N2 lt_seal_cml, C2 reflection and C3 shakti_lt_seal side by side.
+List each field, source, width, escape rule and destination. Record conflicts.
+N2 uses a previous ID, C2 uses FNV, C3 stores summaries. Use the landed
+brick1 kct_capsule seal/verify/copy SHA-256 contract for durable storage.
+Keep FNV for the existing checks that consume it. Use one-shape CML with
+an item named capsule at root. Brick 1 supplies prev. Keep the supplied
+epoch, beat and slot distinct. Preserve identity, exact version, provenance,
+input, recalled references, checks, response and reflection state where
+applicable. One value or one root-relative reference per leaf. Escape once.
+Use stable field order, unique sibling names and LF. Document how each
+existing input maps to that record. Quarantine ambiguous inputs.
+
+Use the real file entry points. Seal three different small capsules into an
+empty scratch store. Verify once, terminate, then reopen with only CHAIN.txt
+and its referenced files. Copy number 2 into a fresh destination. Compare
+all bytes including prev and escaped punctuation. Repeat with a reflection
+larger than W1 N2's 256-byte slot. Print stored lengths and actual fields.
+The chain lists fingerprints. Its referenced bytes are required for restore.
+
+Predict first failure for a missing second file, a changed payload byte,
+a changed previous line hash, a duplicate sibling, an invalid reference,
+a pre-existing output, an oversized draft and an interrupted final append.
+Test these independently. Preserve the original store and report exactly
+what the landed tool detects. Block consumers on incomplete verification.
+Document restart after a capsule write succeeds and chain append fails.
+A retry must preserve the one complete event and expose any orphan for review.
+Return a clean store recipe, schema example, actual replay and failure table.
+
+04B | Recall and working memory
+
+Use brick2 kct_recall on the verified store. Build three capsules whose
+searchable values contain respectively 'red blue', 'red' and 'redwood'.
+Keep other fields free of those whole words. For the query lines red,
+blue, red expect 1 at score 2 and 2 at score 1. Number 3 contributes zero.
+Test N=1, N above supply, absent term, ties by lower capsule number, and
+the former 65535-byte cutoff with an extra trailing letter. Show distinct
+whole-word matches from decoded values and the exact chosen version.
+
+Load complete selected objects with their reflections into bounded working
+storage. Account for the training half separately from context and called
+copies. Use small stated byte budgets for the proof. Preflight both count
+and bytes. Prove exact fit, one byte over, repeated recall, mixed sizes and
+a full arena. Preserve a complete prior set on a refused replacement.
+Change caller bytes, decay a working copy to eviction, restart and recall
+from disk again. Compare original bytes and chain before and after.
+Replay W1 C3's three-slot example separately. Its weights and newer-epoch
+tie break belong to that fixture. Keep brick2 ranking distinct from RAM
+replacement. Supply decay parameters as test inputs. The withdrawn impact
+scale supplies no production rule.
+
+Return the ordered recall list, restored bytes, measured RAM accounting and
+actual before/after weights. 05B and 06C consume the verified references.

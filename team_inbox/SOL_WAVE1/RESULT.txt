@@ -1,0 +1,63 @@
+SOL | Independent Wave 1 review | 2026-12-03 UTC
+Eden main 7de60b8b8a0eee36a102a45eed1790c739857b33
+Input in team_inbox/2026_12_03_ASTRA_MASTER_SYNC_WAVE1_S3_S1_HARDEN.zip
+SHA-256 d0ab89f4f19133e1060b34750744d94f09d5201f24d15958fe4afef91ef31a2a
+
+VERDICT
+PASS for the five standalone Wave 1 predictions and both S3 queue proofs.
+The additional CAP driver passes against the supplied queue core.
+HOLD full integration and Chart 5 descriptive sign-off for the work below.
+
+I compared the three frozen tool Git blob IDs and both queue predictions with
+Eden main at the stated base. Each matched. I rebuilt the comparator and
+Motion 4 validator. Each build ran lane, m0, hex2_gen2 twice with exits
+0/0/0 and equal output binaries. The comparator rejected unequal prediction
+files at byte zero (exit 1). All seven delivered drivers exit 0 twice.
+All seven build fingerprints and stdout fingerprints match their receipts.
+Every pair of outputs and every entire prediction comparison returned 0.
+
+N1 sensory demo       7 lines    348 bytes
+N2 response demo      7 lines    335 bytes
+C1 convergence        9 lines    642 bytes
+C2 reflection        26 lines   1284 bytes including the 656-byte object
+C3 memory            11 lines    547 bytes
+PR25 regression      10 lines    216 bytes
+S3 shared buffer     10 lines   1454 bytes
+
+The queue driver checks counters 2/0 across standalone frame_valid, then
+2/1 after duplicate refusal. CAP separately exercises the supplied core.
+Mono 1-byte samples at slot zero give 1024 and 1025 bytes. The second
+request names another source, so it has an available group. All 1024 stored
+bytes survived clearing caller storage. CAP is a bench limit test. A 48000 Hz
+mono PCM16 slice already needs 1500 bytes. Establish a supported input range
+and a bounded storage plan before claiming general media coverage.
+
+The supplied validator log already includes VALID_OK lines=80. I reproduced
+that twice. The validator counts one comment header and 79 records (8, 13,
+13, 24, 21 in the order above). All 79 descriptions use a generic sentence
+naming the function. Chart 5 asks what each function processes, where it
+comes from and where it goes. File lists contain names only. Supply meaningful
+descriptions and before/after hashes. Momma reported a prior nine-field
+correction. This delivery contains the final validator log only.
+
+N1 defines local s2_clock_tick and s3_enqueue_owned and stages literal bytes.
+C1 seeds groups with set_group. N2 lines 313-330 supply counts and check a
+fixed sum. Its XML reload reads a global buffer. These demonstrate the
+examples. Integration requires actual decoders, clock, queue, store and
+checks, fresh-process reload and an unseen case. C2, C3 and N2 use different
+record shapes. C2 question labels are fixture strings. See Wave 2 orders.
+S1 patches, Pass 9 and Gate 3 are outside this rerun. Gate 3 remains open.
+
+REPLAY
+Use the frozen root layout in scratch. Unpack 03 and 04 under WORK.
+Set PROOF to the scratch build directory. Place 04's unchanged
+receipts/kct_shakti_queue_core.c in scratch kct/lib for kct_sol_cap.c.
+Use the original brick 1 kct_same_g and Motion 4 kct_qa_validate helpers.
+RUN_LOG.txt records the repeat run with paths abbreviated. ROOT is the
+frozen tools and helper checkout. REVIEW holds the Gemini comparator.
+The initial pass also matched the seven proofs. Compiler trace output shared
+the first log descriptor, so I repeated the run on a separate descriptor.
+The scratch repeat first stopped with exit 66 on missing kct/menu, then
+66 on missing kct/lib/KCT_HEADERS.txt. Restoring both from the frozen bench
+resolved setup. No source or compiler change. See PREDICT.txt, CAP.txt,
+CAP.a.out, C2.a.out, VALIDATOR.txt and SHA256.txt for the additional evidence.

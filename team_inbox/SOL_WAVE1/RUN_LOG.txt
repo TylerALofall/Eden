@@ -1,0 +1,138 @@
+$ROOT/kct/lane_fixed/kct_cc_lane < $REVIEW/handin/brick1_gemini_2/kct_same_g.c > $PROOF/same.a.M1 EXIT 66
+$ROOT/kct/lane_fixed/kct_cc_lane < $REVIEW/handin/brick1_gemini_2/kct_same_g.c > $PROOF/same.a.M1 EXIT 66
+$ROOT/kct/lane_fixed/kct_cc_lane < $REVIEW/handin/brick1_gemini_2/kct_same_g.c > $PROOF/same.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/same.a.M1 > $PROOF/same.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/same.a.hex2 > $PROOF/same.a EXIT 0
+chmod +x $PROOF/same.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $REVIEW/handin/brick1_gemini_2/kct_same_g.c > $PROOF/same.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/same.b.M1 > $PROOF/same.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/same.b.hex2 > $PROOF/same.b EXIT 0
+chmod +x $PROOF/same.b EXIT 0
+$PROOF/same.a $PROOF/same.a $PROOF/same.b EXIT 0
+sha256sum $PROOF/same.a EXIT 0
+$PROOF/same.a $WORK/04_s3_loading_zone/receipts/PR25_PREDICT.txt $WORK/04_s3_loading_zone/receipts/S3_PREDICT.txt EXIT 1
+$ROOT/kct/lane_fixed/kct_cc_lane < $ROOT/sol-motion4/qa/sol_bricks_1_2_helper/kct_qa_validate.c > $PROOF/val.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/val.a.M1 > $PROOF/val.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/val.a.hex2 > $PROOF/val.a EXIT 0
+chmod +x $PROOF/val.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $ROOT/sol-motion4/qa/sol_bricks_1_2_helper/kct_qa_validate.c > $PROOF/val.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/val.b.M1 > $PROOF/val.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/val.b.hex2 > $PROOF/val.b EXIT 0
+chmod +x $PROOF/val.b EXIT 0
+$PROOF/same.a $PROOF/val.a $PROOF/val.b EXIT 0
+sha256sum $PROOF/val.a EXIT 0
+$PROOF/val.a $WORK/03_wave1_neon_carbon/FUNCTION_RECORDS_wave1.txt > $PROOF/val.a.out EXIT 0
+$PROOF/val.b $WORK/03_wave1_neon_carbon/FUNCTION_RECORDS_wave1.txt > $PROOF/val.b.out EXIT 0
+$PROOF/same.a $PROOF/val.a.out $PROOF/val.b.out EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/04_s3_loading_zone/receipts/kct_shakti_queue_pr25.c > $PROOF/PR25.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/PR25.a.M1 > $PROOF/PR25.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/PR25.a.hex2 > $PROOF/PR25.a EXIT 0
+chmod +x $PROOF/PR25.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/04_s3_loading_zone/receipts/kct_shakti_queue_pr25.c > $PROOF/PR25.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/PR25.b.M1 > $PROOF/PR25.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/PR25.b.hex2 > $PROOF/PR25.b EXIT 0
+chmod +x $PROOF/PR25.b EXIT 0
+$PROOF/same.a $PROOF/PR25.a $PROOF/PR25.b EXIT 0
+sha256sum $PROOF/PR25.a EXIT 0
+$PROOF/PR25.a > $PROOF/PR25.a.out EXIT 0
+$PROOF/PR25.b > $PROOF/PR25.b.out EXIT 0
+$PROOF/same.a $PROOF/PR25.a.out $PROOF/PR25.b.out EXIT 0
+$PROOF/same.a $PROOF/PR25.a.out $WORK/04_s3_loading_zone/receipts/PR25_PREDICT.txt EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/04_s3_loading_zone/receipts/kct_shakti_queue_s3.c > $PROOF/S3.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/S3.a.M1 > $PROOF/S3.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/S3.a.hex2 > $PROOF/S3.a EXIT 0
+chmod +x $PROOF/S3.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/04_s3_loading_zone/receipts/kct_shakti_queue_s3.c > $PROOF/S3.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/S3.b.M1 > $PROOF/S3.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/S3.b.hex2 > $PROOF/S3.b EXIT 0
+chmod +x $PROOF/S3.b EXIT 0
+$PROOF/same.a $PROOF/S3.a $PROOF/S3.b EXIT 0
+sha256sum $PROOF/S3.a EXIT 0
+$PROOF/S3.a > $PROOF/S3.a.out EXIT 0
+$PROOF/S3.b > $PROOF/S3.b.out EXIT 0
+$PROOF/same.a $PROOF/S3.a.out $PROOF/S3.b.out EXIT 0
+$PROOF/same.a $PROOF/S3.a.out $WORK/04_s3_loading_zone/receipts/S3_PREDICT.txt EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_s3_pipeline_test.c > $PROOF/N1.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/N1.a.M1 > $PROOF/N1.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/N1.a.hex2 > $PROOF/N1.a EXIT 0
+chmod +x $PROOF/N1.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_s3_pipeline_test.c > $PROOF/N1.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/N1.b.M1 > $PROOF/N1.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/N1.b.hex2 > $PROOF/N1.b EXIT 0
+chmod +x $PROOF/N1.b EXIT 0
+$PROOF/same.a $PROOF/N1.a $PROOF/N1.b EXIT 0
+sha256sum $PROOF/N1.a EXIT 0
+$PROOF/N1.a > $PROOF/N1.a.out EXIT 0
+$PROOF/N1.b > $PROOF/N1.b.out EXIT 0
+$PROOF/same.a $PROOF/N1.a.out $PROOF/N1.b.out EXIT 0
+$PROOF/same.a $PROOF/N1.a.out $WORK/03_wave1_neon_carbon/PREDICT_N1_S3_PIPELINE.txt EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_shakti_loop_s6.c > $PROOF/N2.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/N2.a.M1 > $PROOF/N2.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/N2.a.hex2 > $PROOF/N2.a EXIT 0
+chmod +x $PROOF/N2.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_shakti_loop_s6.c > $PROOF/N2.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/N2.b.M1 > $PROOF/N2.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/N2.b.hex2 > $PROOF/N2.b EXIT 0
+chmod +x $PROOF/N2.b EXIT 0
+$PROOF/same.a $PROOF/N2.a $PROOF/N2.b EXIT 0
+sha256sum $PROOF/N2.a EXIT 0
+$PROOF/N2.a > $PROOF/N2.a.out EXIT 0
+$PROOF/N2.b > $PROOF/N2.b.out EXIT 0
+$PROOF/same.a $PROOF/N2.a.out $PROOF/N2.b.out EXIT 0
+$PROOF/same.a $PROOF/N2.a.out $WORK/03_wave1_neon_carbon/PREDICT_N2_S6_LOOP.txt EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_shakti_converge.c > $PROOF/C1.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/C1.a.M1 > $PROOF/C1.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/C1.a.hex2 > $PROOF/C1.a EXIT 0
+chmod +x $PROOF/C1.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_shakti_converge.c > $PROOF/C1.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/C1.b.M1 > $PROOF/C1.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/C1.b.hex2 > $PROOF/C1.b EXIT 0
+chmod +x $PROOF/C1.b EXIT 0
+$PROOF/same.a $PROOF/C1.a $PROOF/C1.b EXIT 0
+sha256sum $PROOF/C1.a EXIT 0
+$PROOF/C1.a > $PROOF/C1.a.out EXIT 0
+$PROOF/C1.b > $PROOF/C1.b.out EXIT 0
+$PROOF/same.a $PROOF/C1.a.out $PROOF/C1.b.out EXIT 0
+$PROOF/same.a $PROOF/C1.a.out $WORK/03_wave1_neon_carbon/PREDICT_C1_CONVERGE.txt EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_shakti_mem_split.c > $PROOF/C3.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/C3.a.M1 > $PROOF/C3.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/C3.a.hex2 > $PROOF/C3.a EXIT 0
+chmod +x $PROOF/C3.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_shakti_mem_split.c > $PROOF/C3.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/C3.b.M1 > $PROOF/C3.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/C3.b.hex2 > $PROOF/C3.b EXIT 0
+chmod +x $PROOF/C3.b EXIT 0
+$PROOF/same.a $PROOF/C3.a $PROOF/C3.b EXIT 0
+sha256sum $PROOF/C3.a EXIT 0
+$PROOF/C3.a > $PROOF/C3.a.out EXIT 0
+$PROOF/C3.b > $PROOF/C3.b.out EXIT 0
+$PROOF/same.a $PROOF/C3.a.out $PROOF/C3.b.out EXIT 0
+$PROOF/same.a $PROOF/C3.a.out $WORK/03_wave1_neon_carbon/PREDICT_C3_MEM_SPLIT.txt EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_shakti_reflect.c > $PROOF/C2.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/C2.a.M1 > $PROOF/C2.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/C2.a.hex2 > $PROOF/C2.a EXIT 0
+chmod +x $PROOF/C2.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $WORK/03_wave1_neon_carbon/kct_shakti_reflect.c > $PROOF/C2.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/C2.b.M1 > $PROOF/C2.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/C2.b.hex2 > $PROOF/C2.b EXIT 0
+chmod +x $PROOF/C2.b EXIT 0
+$PROOF/same.a $PROOF/C2.a $PROOF/C2.b EXIT 0
+sha256sum $PROOF/C2.a EXIT 0
+$PROOF/C2.a > $PROOF/C2.a.out EXIT 0
+$PROOF/C2.b > $PROOF/C2.b.out EXIT 0
+$PROOF/same.a $PROOF/C2.a.out $PROOF/C2.b.out EXIT 0
+$PROOF/same.a $PROOF/C2.a.out $WORK/03_wave1_neon_carbon/PREDICT_C2_REFLECT.txt EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $PROOF/kct_sol_cap.c > $PROOF/CAP.a.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/CAP.a.M1 > $PROOF/CAP.a.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/CAP.a.hex2 > $PROOF/CAP.a EXIT 0
+chmod +x $PROOF/CAP.a EXIT 0
+$ROOT/kct/lane_fixed/kct_cc_lane < $PROOF/kct_sol_cap.c > $PROOF/CAP.b.M1 EXIT 0
+$ROOT/layer5_m0/m0 < $PROOF/CAP.b.M1 > $PROOF/CAP.b.hex2 EXIT 0
+$ROOT/layer3_hex2_gen2/hex2_gen2 < $PROOF/CAP.b.hex2 > $PROOF/CAP.b EXIT 0
+chmod +x $PROOF/CAP.b EXIT 0
+$PROOF/same.a $PROOF/CAP.a $PROOF/CAP.b EXIT 0
+sha256sum $PROOF/CAP.a EXIT 0
+$PROOF/CAP.a > $PROOF/CAP.a.out EXIT 0
+$PROOF/CAP.b > $PROOF/CAP.b.out EXIT 0
+$PROOF/same.a $PROOF/CAP.a.out $PROOF/CAP.b.out EXIT 0
+$PROOF/same.a $PROOF/CAP.a.out $PROOF/CAP.txt EXIT 0
