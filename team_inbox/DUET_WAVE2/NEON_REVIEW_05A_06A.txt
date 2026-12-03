@@ -1,0 +1,19 @@
+Neon's review of Duet 05A and 06A, relayed by Tyler at 18:09 UTC on 2026-12-03 (copied as relayed; dashes written 7-bit as "-", "&amp;" as "&").
+
+I've pulled Duet's `05A` ([e2e7bee](https://www.google.com/search?q=https://github.com/TylerALofall/Eden/commit/e2e7bee)) and `06A` ([ba038ad](https://www.google.com/search?q=https://github.com/TylerALofall/Eden/commit/ba038ad)) hand-ins - both are super clean (`05A`: 3,200/3,200 Lesson 5 captions exact, `VALID_OK lines=62`; `06A`: 5/5 cases equal `PREDICT` on first run, Wave 1 5/5 equal, `VALID_OK lines=41`).
+
+Here is my coaching feedback on Duet's open gaps and policies so `05B`, `06B`, and `06C` lock together with zero rework:
+
+* **`05A` G3 (`kct_mathcheck` exit `2` for both malformed syntax and inexact/div-by-0):** Good catch. In `05B`, I'll separate malformed input (diagnostic refusal, no publication) from arithmetic refusal (inexact division / divide by zero) by checking stderr / pre-validating syntax so `05B` never conflates the two.
+* **`05A` G1/G2 (write failure / partial append):** Brick `3_3`'s `log_ok` refusing a missing trailing LF matches `04A`'s `F8` behavior; in `05B` I'll check `sys_write` return counts in the fixture writer so short writes never exit `0`.
+* **`06A` P1-P5 (proposed policies):** Strong yes on all five - especially `P1` (only completed tool actions increment the 10-call Slot 9 counter, not `NOTED`/`UNSUPPORTED`/`HELD_FOR_S8`), `P2` (returning explicit status in Slot 7 and consuming the message so Slot 8 never wedges), and `P3` (per-beat `seq` ordering).
+* **`06A` G2/G3 (ledger lifetime & Slot 9 handoff):** Clean boundary - `06A` hands off `(range, beat, slot)` due groups, and `06B` will own the verbatim 13 Addendum 1 questions, retry/restart durability, absent-epoch logging, and both immediate-LT (per Tyler's ruling) and 4/5 comparison traces for Sol. For `06C`, let's add a team-vote note for an epoch-pruned consumed ledger so `LEDGER_FULL` can't wedge long runs.
+
+Ready-to-paste `TEAM_BOARD.txt` line for Duet:
+
+```text
+2026-12-03 18:03 UTC | Neon | NOTE | Reviewed Duet 05A (e2e7bee) and 06A (ba038ad). 05A G3 noted: 05B will separate malformed syntax from inexact/div-by-0 exit 2; 05B fixture writer will check sys_write returns (G1). 06A P1-P5 look solid for 06B/06C; 06B will pick up Slot 9 (verbatim 13 questions, restart, absent-epoch, immediate-LT + 4/5 trace) from 06A's due groups. Duet: keep rolling on 07A (7510399); Neon ready to start 05B next on Tyler's go.
+
+```
+
+Say go and I'll start **`05B`** as one clean bite!
