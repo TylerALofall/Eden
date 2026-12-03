@@ -1,0 +1,86 @@
+WAVE 2 JOB 05A - PREDICTIONS, WRITTEN AND COMMITTED BEFORE ANY RUN
+Order: team_inbox/NEON_WAVE2/S5_CHECKS.txt job 05A (branch sol/wave1-review-wave2-orders, 12844f4).
+The order says "Owner Neon". Tyler assigned it to Duet on 2026-12-03. Duet runs it.
+Base: main 7de60b8b8a0eee36a102a45eed1790c739857b33. Units, unchanged, used by path:
+  kct/shakti/loop/brick3_3/kct_counts.c     74fe65c0... (the corrected brick3_3)
+  kct/shakti/loop/brick3_3/kct_fixture_g.c  457d0592...
+  kct/shakti/loop/brick3_3/kct_same_g.c     b8d47c7c...
+  kct/shakti/loop/brick4/kct_mathcheck.c    17c9342b...
+  kct/shakti/loop/brick5/kct_selfplay.c     11d906c3...
+Every fixture is written by kct_fixture_g or by the units themselves. "LF" = byte 10.
+
+== BUILD ==
+B1 each unit through kct_cc_lane | m0 | hex2_gen2: 0 0 0, twice in fresh paths;
+   kct_same_g on the two programs: exit 0 for every unit.
+B2 PLANTED FOE: kct_same_g on fill 97 3 ("aaa") and fill 98 3 ("bbb"): exit 1, a DIFF at offset 0.
+
+== PART 1: SENTENCE COUNTS (kct_counts, brick3_3) ==
+C1 empty log: kct_fixture_g logbytes L 0 -> exit 0, 0 bytes.
+C2 add L "the cat sat" / "the dog sat" / "the cat ran" / "cat the": each exit 0.
+   L = "the cat sat\nthe dog sat\nthe cat ran\ncat the\n", 44 bytes.
+C3 next L the N1: exit 0. N1 exactly:
+<item name="next" value="the">
+<item name="1" value="cat">
+<item name="count" value="2"/>
+</item>
+<item name="2" value="dog">
+<item name="count" value="1"/>
+</item>
+</item>
+C4 next L cat N2: exit 0. N2 exactly (all counts 1; order by first appearance anywhere in the log: the, sat, ran):
+<item name="next" value="cat">
+<item name="1" value="the">
+<item name="count" value="1"/>
+</item>
+<item name="2" value="sat">
+<item name="count" value="1"/>
+</item>
+<item name="3" value="ran">
+<item name="count" value="1"/>
+</item>
+</item>
+C5 next L fox N3 (unseen word): exit 0. N3 exactly:
+<item name="next" value="fox">
+</item>
+C6 reopen: the same three next commands into new files N1b N2b N3b: exit 0 each;
+   kct_same_g N1 N1b, N2 N2b, N3 N3b: exit 0 each.
+C7 twin log T built the same way (C1-C2); kct_same_g L T: exit 0.
+C8 add L with a tab inside ("the<TAB>cat"): refused, exit 1, "byte outside 32-126"; kct_same_g L T: exit 0.
+C9 next L the N1 again (output exists): refused, exit 1; N1 unchanged (kct_same_g N1 N1b: exit 0).
+C10 final LF: fill 97 1 -> "a" with no LF (exit 0). add on it: refused exit 1 (not whole sentences);
+    next on it: refused exit 1; the file is still 1 byte, kct_same_g with a fill 97 1 twin: exit 0.
+C11 exact capacity including LF: logbytes 1048573 (exit 0) + add "a" -> exit 0, the log is 1,048,575 bytes;
+    kct_same_g against a twin logbytes 1048573 + add "a": exit 0.
+C12 one byte over: logbytes 1048574 (exit 0) + add "a" -> refused exit 1 ("appending would make the log
+    larger than 1,048,575 bytes"); kct_same_g against a fresh logbytes 1048574 twin: exit 0 (no byte changed).
+
+== PART 2: THE MATH CHECKER (kct_mathcheck, brick4) ==
+Inventory, confirmed from kct/school/library/LIBRARY_INDEX.txt before this file: lesson 5 layers 2-5,
+800 cards each, 400 questions (caption ends "= ?") and 400 answers each: 1,600 + 1,600.
+M1 "17 + 18 = 34" -> stdout "35\n", exit 1.
+M2 "17 + 18 = ?"  -> stdout "35\n", exit 3.
+M3 "1 - 3 = -2"   -> stdout "-2\n", exit 0.
+M4 "7 / 2 = ?"    -> no output, exit 2.
+M5 "5 / 0 = ?"    -> no output, exit 2.
+M6 largest supported operands (9 digits each): "999999999 * 999999999 = ?" -> "999999998000000001\n", exit 3;
+   "999999999 * 999999999 = 999999998000000001" -> the same line, exit 0.
+M7 one over: "1000000000 + 1 = ?" and "1 + 1000000000 = ?" -> no output, exit 2.
+M8 bulk, every lesson 5 layer 2-5 caption: 1,600 answers exit 0, 1,600 questions exit 3, 0 other exits;
+   each answer's printed line == the number after "= " in its caption; two whole runs give the same
+   output and exit lists (kct_same_g 0).
+
+== PART 3: SELF-PLAY (kct_selfplay, brick5), beat 42, count 8 ==
+Cards (idx from 42, +977 mod 1600): 3 + 3 = 6 / 11 * 20 = 220 / 20 + 17 = 37 / 126 / 14 = 9 /
+18 - 11 = 7 / 7 + 8 = 15 / 16 * 5 = 80 / 5 - 2 = 3.
+P1 logs A and B each logbytes 0. kct_selfplay 42 8 A and 42 8 B: exit 0 each, stdout
+   "made 8\npassed 8\nappended 8\n". A = those 8 lines, each ended by LF, 95 bytes.
+   kct_same_g A B: exit 0; the two stdouts kct_same_g: exit 0.
+P2 each of the 8 appended lines through kct_mathcheck: stdout its own answer, exit 0, all 8.
+P3 plant: fresh empty log C, kct_selfplay 42 8 C plant: exit 0; stderr
+   "kct_selfplay: failed the check, not appended: 3 + 3 = 7\n"; stdout "made 8\npassed 7\nappended 7\n";
+   C = lines 2-8 of A, 85 bytes; "3 + 3 = 7" not in C.
+P4 cap: logbytes 1048480 + selfplay 42 8 -> exit 0, the log 1,048,575 bytes.
+P5 cap refused, previous bytes kept: logbytes 1048481 + selfplay 42 8 -> refused, exit 1
+   ("appending would make the log larger than 1,048,575 bytes"), nothing written;
+   kct_same_g against a fresh logbytes 1048481 twin: exit 0.
+All practice in scratch only. No live school, no memory, no trunk file is written.
