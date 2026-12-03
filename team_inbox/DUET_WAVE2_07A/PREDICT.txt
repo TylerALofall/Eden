@@ -1,0 +1,286 @@
+PREDICT - Wave 2 job 07A (school inventory before conversion, lessons 0-10). Duet (Claude), 2026-12-03 UTC.
+Written and committed ALONE before any build or run of the 07A programs. Orders: sol/wave1-review-wave2-orders
+12844f4 team_inbox/NEON_WAVE2/S7_SCHOOL.txt (07A) and README.md (common contract). Base: Eden main
+7de60b8b8a0eee36a102a45eed1790c739857b33. Branch: claude/project-thread-40a49q (this Duet thread's branch).
+An earlier session on this job ran out of context before committing anything (no branch claude/wave2-07a* exists
+on the remote, no local work); everything here is new.
+
+PREDICTION MATERIAL: host eyes only (awk, sha256sum, jq, zcat over the inputs; 05A did the same with awk over the
+index). The KCT program decides; kct_same_g compares its bytes with the bytes below.
+
+1 INPUTS (exact paths at 7de60b8, sha256 first 16; full list goes to SHA256.txt after the run)
+  kct/school/library/LIBRARY_INDEX.txt 9904640be3cb32b1 (3,364 lines)   kct/school/library/MISSING.txt ba5ee40861c12df0
+  kct/school/CLASS_LIST_1.txt d6508200319f2649   kct/school/HER_WORDS_1.cml.xml d424705e81d6f546 (the 34-word baseline)
+  kct/school/KEY_TREE_3.cml.xml 5ef8ac098322a6e3 (read for paths; HER_WORDS_1 points at it, not re-checked here)
+  kct/school/vault/VAULT_INDEX.txt 3cd996f55c8938f6   kct/school/RECORDING_LIST_1.txt 00c1d7cfd46a523a
+  kct/team/tools/kct_collect.c 198315c37fb67af8, kct/team/WO_SCHOOL_COLLECTOR_1.txt babedb749a951dcc,
+  kct/school/collector_tests/ (T1-T4g): read as the format source; not run in 07A (07B reruns T1-T4)
+  dictionary render 2: NOT IN THE TRUNK (146 MB, log 995). Remade in scratch with the trunk's own programs
+    kct/team/tools/kct_gunzip 0864e45092c52f5b and kct_dictcml ce55f3c0defbbb1b from
+    kct/branch_utf8/dictionary/english-wordnet-2025.xml.gz 9ca6d1dcb75f822f, rfc2119.txt and wiktionary/ in the
+    order of kct/team/WO_TEAM_STRESS_DICTIONARY_1.txt section 3c. PREDICTED render sha256
+    c7789be1902ea34274b52b5ac1373256c05f74ba005f728a153200cbea1b6c48, 146,397,009 bytes.
+  MISSING SOURCE: the reviewed one-shape specimen for lesson 0 and red (EDEN_ONE_SHAPE_REVIEW.cml.xml, log 986,
+    "Not in the trunk") is absent at 7de60b8, on claude/wave2-duet 461ec87 and on 12844f4 (no path holds
+    "one_shape"). Recorded as missing; 07A does not need it (07B does).
+  Units reused: kct/shakti/loop/brick3_3/kct_same_g.c b8d47c7cb1ff385b (the judge), kct_qa_validate.c from
+    team_inbox/2026_12_02_SOL_QA_HELPER_BRICKS_1_2.zip 54c9fcc7a091d330 (Chart 5), kct/lib/kct_sha256.c
+    82726b008d1b2539, kct_arg.c, kct_argc.c; the render line reader of kct/team/tools/kct_herwords.c.
+
+2 NEW SOURCES (team_inbox/DUET_WAVE2_07A/src/)
+  kct_school_inventory.c  reads the index and only the files it names; writes one report; exit 0 / 1 fault / 2 refused
+  kct_inv_fixture.c       writes the planted fixtures (text, add, flip); no host tool writes a fixture
+  build.sh, cases.sh      host sh launchers, decide nothing (logged in HOST_STEPS.txt)
+
+3 BUILDS: kct_school_inventory, kct_inv_fixture, kct_same_g, kct_qa_validate, each twice in fresh paths
+  (out/<x>_a, out/<x>_b): lane 0 m0 0 hex2 0 every time; kct_same_g <x>_a <x>_b exit 0 for all four.
+  B2 planted unequal pair: kct_inv_fixture text pa "aaa" exit 0, text pb "bbb" exit 0; kct_same_g pa pb exit 1.
+
+4 CASES (S = scratch; every input a scratch copy: lib_p = copy of kct/school/library, plus class list, her
+  words, vault index; R = the render). Command: kct_school_inventory <lib> <cls> <hw> <vault> <R> <out>.
+ P1 positive, build a: exit 0. stdout exactly one line:
+    records 3364 | lessons defined 6 | links_ok 231795 | links_bad 0 | faults 0
+    The report = the EXPECTED REPORT block below (203 lines), byte for byte (kct_same_g exit 0).
+    CONFIDENCE: every line except the 34 WORD lines' "senses" numbers is computed straight from the files. The
+    senses are predicted as (WordNet <Sense> count for that written form) + (Wiktionary senses in the ten
+    kind-of-word files) - MODERATE confidence: I have not read how kct_dictcml_2 keeps every Wiktionary sense.
+    If only senses differ, the miss is reported number by number; the "ambiguous" counts follow them.
+ P2 build b, fresh folder: exit 0, the same stdout; report b == report a (kct_same_g exit 0).
+ R1 refusal, out exists: the P1 command again with the same out: exit 2, nothing on stdout, stderr exactly
+    kct_school_inventory: refused: the out report exists; nothing is written over
+    Stored state: report a still == report b afterwards (kct_same_g exit 0).
+ R2 planted foe, one corrupted byte: lib_r2 = copy of library; its items/0.1.1.xml replaced by
+    kct_inv_fixture flip <original> <lib_r2>/items/0.1.1.xml 1 (byte 1 'c' -> 'b'). Exit 1. stdout:
+    records 3364 | lessons defined 6 | links_ok 231795 | links_bad 0 | faults 1
+    Report = EXPECTED REPORT with two lines changed: LESSON 0's "first_fail none" becomes
+    "first_fail items/0.1.1.xml (fingerprint differs from the index)", and "FAULTS 0" becomes "FAULTS 1".
+ R3 planted foe, forward pointer: lib_r3 = copy of library; kct_inv_fixture add <lib_r3>/sight/2.3.2.word
+    "char @2.3.5". Exit 1. stdout:
+    records 3364 | lessons defined 6 | links_ok 231795 | links_bad 1 | faults 1
+    Report = EXPECTED REPORT with: LESSON 2 "links_bad 0" -> "links_bad 1" and "first_fail none" ->
+    "first_fail sight/2.3.2.word (forward pointer)"; MEDIA "recipe_links 231697" -> "recipe_links 231698";
+    "FAULTS 0" -> "FAULTS 1".
+ R4 refusal, missing input: the render path names no file: exit 2, stderr exactly
+    kct_school_inventory: refused: cannot open the dictionary render
+    and the out report is not made: kct_inv_fixture add <out> "x" exit 1 ("the file to add to is missing").
+ F1 fixture maker refuses to overwrite: kct_inv_fixture text pa "zzz" exit 1; pa still == its first bytes.
+ Run 2: every case above with the b builds in a fresh run folder; every report and stdout equal to run 1.
+
+5 CHART 5: FUNCTION_RECORDS_07A.txt, nine fields, every function of the two new sources;
+  kct_qa_validate_a and _b: "VALID_OK lines=N" exit 0 (N = 1 header + data rows, counted after writing);
+  a planted record with 8 fields refused exit 1.
+6 SHA256.txt checked by kct_cshell check: every line the same, exit 0.
+
+7 INVARIANTS the report must show (from the material, independent of the senses):
+  lessons 0-5 DEFINED with 61 / 22 / 63 / 8 / 4 / 3,206 records (3,364); lessons 6-10 ABSENT (no LESSON line in the
+  class list, no index lines); lesson 4 is DEFINED with an EMPTY layer 4.2 (TO FILL); 34 words, the same order
+  as HER_WORDS_1; 50 voices, 68 pictures, 140 bindings, 45 shared voices, 36 shared voices with different
+  spellings (zero..nine with 0..9, A..Z with a..z); 3,243 recipes; 0 bad links; 15 missing voices (1.4.1-1.4.10,
+  4.1.1-4.1.4, 5.1.6), 0 missing pictures; every item file equals its index fingerprint; RANGE 0-10 NOT CLAIMED.
+
+EXPECTED REPORT (from the line after "BEGIN" to the line before "END")
+BEGIN
+SCHOOL INVENTORY 07A | kct_school_inventory | lessons 0-10
+LESSON 0 | DEFINED | layers 3 | empty_layers 0 | records 61 | first 0.1.1 | last 0.3.8 | words 19 | new_words 19 | links_ok 25 | links_bad 0 | voices_missing 0 | sound_none 8 | pictures_missing 0 | sight_none 45 | ambiguous 19 | first_fail none
+LAYER 0.1 | hearing | records 45
+LAYER 0.2 | colors | records 8
+LAYER 0.3 | mix | records 8
+LESSON 1 | DEFINED | layers 4 | empty_layers 0 | records 22 | first 1.1.1 | last 1.4.10 | words 12 | new_words 11 | links_ok 22 | links_bad 0 | voices_missing 10 | sound_none 1 | pictures_missing 0 | sight_none 0 | ambiguous 10 | first_fail sound/1.4.1.wav (declared missing voice)
+LAYER 1.1 | dots | records 1
+LAYER 1.2 | digits | records 10
+LAYER 1.3 | ten | records 1
+LAYER 1.4 | levels | records 10
+LESSON 2 | DEFINED | layers 3 | empty_layers 0 | records 63 | first 2.1.1 | last 2.3.11 | words 11 | new_words 0 | links_ok 106 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 11 | first_fail none
+LAYER 2.1 | capitals | records 26
+LAYER 2.2 | small | records 26
+LAYER 2.3 | number words | records 11
+LESSON 3 | DEFINED | layers 2 | empty_layers 0 | records 8 | first 3.1.1 | last 3.2.5 | words 8 | new_words 0 | links_ok 16 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 8 | first_fail none
+LAYER 3.1 | base | records 3
+LAYER 3.2 | mixed | records 5
+LESSON 4 | DEFINED | layers 2 | empty_layers 1 | records 4 | first 4.1.1 | last 4.1.4 | words 4 | new_words 4 | links_ok 0 | links_bad 0 | voices_missing 4 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 2 | first_fail sound/4.1.1.wav (declared missing voice)
+LAYER 4.1 | flat | records 4
+LAYER 4.2 | more | records 0 | empty (TO FILL)
+LESSON 5 | DEFINED | layers 5 | empty_layers 0 | records 3206 | first 5.1.1 | last 5.5.800 | words 0 | new_words 0 | links_ok 231626 | links_bad 0 | voices_missing 1 | sound_none 3200 | pictures_missing 0 | sight_none 0 | ambiguous 0 | first_fail sound/5.1.6.wav (declared missing voice)
+LAYER 5.1 | marks | records 6
+LAYER 5.2 | add | records 800
+LAYER 5.3 | subtract | records 800
+LAYER 5.4 | multiply | records 800
+LAYER 5.5 | divide | records 800
+LESSON 6 | ABSENT | layers 0 | empty_layers 0 | records 0 | first none | last none | words 0 | new_words 0 | links_ok 0 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 0 | first_fail class list (no LESSON 6)
+LESSON 7 | ABSENT | layers 0 | empty_layers 0 | records 0 | first none | last none | words 0 | new_words 0 | links_ok 0 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 0 | first_fail class list (no LESSON 7)
+LESSON 8 | ABSENT | layers 0 | empty_layers 0 | records 0 | first none | last none | words 0 | new_words 0 | links_ok 0 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 0 | first_fail class list (no LESSON 8)
+LESSON 9 | ABSENT | layers 0 | empty_layers 0 | records 0 | first none | last none | words 0 | new_words 0 | links_ok 0 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 0 | first_fail class list (no LESSON 9)
+LESSON 10 | ABSENT | layers 0 | empty_layers 0 | records 0 | first none | last none | words 0 | new_words 0 | links_ok 0 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 0 | first_fail class list (no LESSON 10)
+WORDS 34 | baseline HER_WORDS_1 34 | same_order yes
+WORD 1 | zero | senses 12 | taught 0.1.1 2.3.1
+WORD 2 | one | senses 25 | taught 0.1.2 2.3.2
+WORD 3 | two | senses 5 | taught 0.1.3 2.3.3
+WORD 4 | three | senses 5 | taught 0.1.4 2.3.4
+WORD 5 | four | senses 5 | taught 0.1.5 2.3.5
+WORD 6 | five | senses 6 | taught 0.1.6 2.3.6
+WORD 7 | six | senses 4 | taught 0.1.7 2.3.7
+WORD 8 | seven | senses 5 | taught 0.1.8 2.3.8
+WORD 9 | eight | senses 5 | taught 0.1.9 2.3.9
+WORD 10 | nine | senses 6 | taught 0.1.10 2.3.10
+WORD 11 | ten | senses 4 | taught 0.1.11 1.3.1 2.3.11
+WORD 12 | red | senses 7 | taught 0.1.38 0.2.1 0.3.1 3.1.1
+WORD 13 | green | senses 14 | taught 0.1.39 0.2.2 0.3.2 3.1.2
+WORD 14 | blue | senses 16 | taught 0.1.40 0.2.3 0.3.3 3.1.3
+WORD 15 | yellow | senses 9 | taught 0.1.41 0.2.4 0.3.4 3.2.1
+WORD 16 | cyan | senses 2 | taught 0.1.42 0.2.5 0.3.5 3.2.2
+WORD 17 | magenta | senses 2 | taught 0.1.43 0.2.6 0.3.6 3.2.3
+WORD 18 | white | senses 17 | taught 0.1.44 0.2.7 0.3.7 3.2.4
+WORD 19 | black | senses 19 | taught 0.1.45 0.2.8 0.3.8 3.2.5
+WORD 20 | dot | senses 7 | taught 1.1.1
+WORD 21 | unit | senses 6 | taught 1.4.1
+WORD 22 | rod | senses 6 | taught 1.4.2
+WORD 23 | flat | senses 24 | taught 1.4.3
+WORD 24 | cube | senses 7 | taught 1.4.4
+WORD 25 | ten thousand | senses 3 | taught 1.4.5
+WORD 26 | hundred thousand | senses 3 | taught 1.4.6
+WORD 27 | million | senses 5 | taught 1.4.7
+WORD 28 | ten million | senses 1 | taught 1.4.8
+WORD 29 | hundred million | senses 1 | taught 1.4.9
+WORD 30 | billion | senses 8 | taught 1.4.10
+WORD 31 | triangle | senses 4 | taught 4.1.1
+WORD 32 | square | senses 25 | taught 4.1.2
+WORD 33 | pentagon | senses 1 | taught 4.1.3
+WORD 34 | hexagon | senses 1 | taught 4.1.4
+MEDIA | sound 50 | pictures 68 | bindings 208 | shared_sound 45 | shared_sound_different_spelling 36 | recipes 3243 | recipe_links 231697
+SOUND a1c7659f9b81c3176d7c811ef5057531cc1b104a8cb6d5fad085086ffaa0b812 | sound/0.1.1.wav | bindings 3 | 0.1.1=zero, 1.2.1=0, 2.3.1=zero | different spelling
+SOUND 996e95e93ecc2de529a2760edd1ab6fb9b3694ecbbb5dc44f7c23c55877793c4 | sound/0.1.2.wav | bindings 3 | 0.1.2=one, 1.2.2=1, 2.3.2=one | different spelling
+SOUND 6e8cf5a2c1a59b9ffb9d9dc6a8f6f8ebfffad5804373d40b466b4955bc26ab2d | sound/0.1.3.wav | bindings 3 | 0.1.3=two, 1.2.3=2, 2.3.3=two | different spelling
+SOUND 6867df8ece86568f8a7da97adcc5558cb274eae02257e0ca99fa18dc74b8335a | sound/0.1.4.wav | bindings 3 | 0.1.4=three, 1.2.4=3, 2.3.4=three | different spelling
+SOUND 05e3db5438433c1fdbc01631fe151c8698b1b031f38c49a62e177269bf53311f | sound/0.1.5.wav | bindings 3 | 0.1.5=four, 1.2.5=4, 2.3.5=four | different spelling
+SOUND 26aec4036b7f9e8376ee716ac0457be12b11873fddbb4c2178a184ae78b30b70 | sound/0.1.6.wav | bindings 3 | 0.1.6=five, 1.2.6=5, 2.3.6=five | different spelling
+SOUND b30a2153da031a98c46999f045d9026aebd64dae7a438a441d4e6a85db7eeb54 | sound/0.1.7.wav | bindings 3 | 0.1.7=six, 1.2.7=6, 2.3.7=six | different spelling
+SOUND 78a34f5a129b41e865ff77af0417bf343d813a84381c58586cc064e80e444ea7 | sound/0.1.8.wav | bindings 3 | 0.1.8=seven, 1.2.8=7, 2.3.8=seven | different spelling
+SOUND 6ff2fed87deea6ba0fa7fdf83db798835ff4afdd6736c5ff9b1c68ab3def767c | sound/0.1.9.wav | bindings 3 | 0.1.9=eight, 1.2.9=8, 2.3.9=eight | different spelling
+SOUND e081debe80199bc541180f151429e939a46c7bfa238f93059edcaa8a36250ee8 | sound/0.1.10.wav | bindings 3 | 0.1.10=nine, 1.2.10=9, 2.3.10=nine | different spelling
+SOUND b53bc9084833f8874001d88b70c2bc2acee254eec6cfc4e538f7e2e5d2d3ac6f | sound/0.1.11.wav | bindings 3 | 0.1.11=ten, 1.3.1=ten, 2.3.11=ten
+SOUND e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd | sound/0.1.12.wav | bindings 3 | 0.1.12=A, 2.1.1=A, 2.2.1=a | different spelling
+SOUND f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53 | sound/0.1.13.wav | bindings 3 | 0.1.13=B, 2.1.2=B, 2.2.2=b | different spelling
+SOUND 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f | sound/0.1.14.wav | bindings 3 | 0.1.14=C, 2.1.3=C, 2.2.3=c | different spelling
+SOUND dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586 | sound/0.1.15.wav | bindings 3 | 0.1.15=D, 2.1.4=D, 2.2.4=d | different spelling
+SOUND 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e | sound/0.1.16.wav | bindings 3 | 0.1.16=E, 2.1.5=E, 2.2.5=e | different spelling
+SOUND ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1 | sound/0.1.17.wav | bindings 3 | 0.1.17=F, 2.1.6=F, 2.2.6=f | different spelling
+SOUND 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9 | sound/0.1.18.wav | bindings 3 | 0.1.18=G, 2.1.7=G, 2.2.7=g | different spelling
+SOUND 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144 | sound/0.1.19.wav | bindings 3 | 0.1.19=H, 2.1.8=H, 2.2.8=h | different spelling
+SOUND 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30 | sound/0.1.20.wav | bindings 3 | 0.1.20=I, 2.1.9=I, 2.2.9=i | different spelling
+SOUND 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e | sound/0.1.21.wav | bindings 3 | 0.1.21=J, 2.1.10=J, 2.2.10=j | different spelling
+SOUND d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae | sound/0.1.22.wav | bindings 3 | 0.1.22=K, 2.1.11=K, 2.2.11=k | different spelling
+SOUND 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a | sound/0.1.23.wav | bindings 3 | 0.1.23=L, 2.1.12=L, 2.2.12=l | different spelling
+SOUND 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b | sound/0.1.24.wav | bindings 3 | 0.1.24=M, 2.1.13=M, 2.2.13=m | different spelling
+SOUND 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326 | sound/0.1.25.wav | bindings 3 | 0.1.25=N, 2.1.14=N, 2.2.14=n | different spelling
+SOUND 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222 | sound/0.1.26.wav | bindings 3 | 0.1.26=O, 2.1.15=O, 2.2.15=o | different spelling
+SOUND 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e | sound/0.1.27.wav | bindings 3 | 0.1.27=P, 2.1.16=P, 2.2.16=p | different spelling
+SOUND 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22 | sound/0.1.28.wav | bindings 3 | 0.1.28=Q, 2.1.17=Q, 2.2.17=q | different spelling
+SOUND 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7 | sound/0.1.29.wav | bindings 3 | 0.1.29=R, 2.1.18=R, 2.2.18=r | different spelling
+SOUND c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d | sound/0.1.30.wav | bindings 3 | 0.1.30=S, 2.1.19=S, 2.2.19=s | different spelling
+SOUND e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb | sound/0.1.31.wav | bindings 3 | 0.1.31=T, 2.1.20=T, 2.2.20=t | different spelling
+SOUND cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c | sound/0.1.32.wav | bindings 3 | 0.1.32=U, 2.1.21=U, 2.2.21=u | different spelling
+SOUND 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54 | sound/0.1.33.wav | bindings 3 | 0.1.33=V, 2.1.22=V, 2.2.22=v | different spelling
+SOUND 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0 | sound/0.1.34.wav | bindings 3 | 0.1.34=W, 2.1.23=W, 2.2.23=w | different spelling
+SOUND bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4 | sound/0.1.35.wav | bindings 3 | 0.1.35=X, 2.1.24=X, 2.2.24=x | different spelling
+SOUND 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861 | sound/0.1.36.wav | bindings 3 | 0.1.36=Y, 2.1.25=Y, 2.2.25=y | different spelling
+SOUND 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926 | sound/0.1.37.wav | bindings 3 | 0.1.37=Z, 2.1.26=Z, 2.2.26=z | different spelling
+SOUND 0e08c0d5c038921f0d930652aee951016305be2abe739143bfa3c98c57f90aae | sound/0.1.38.wav | bindings 3 | 0.1.38=red, 0.3.1=red, 3.1.1=red
+SOUND c23995bd33e296498100c1a02114ea5b81e220f24bd41bd6f354b73e88c8afc8 | sound/0.1.39.wav | bindings 3 | 0.1.39=green, 0.3.2=green, 3.1.2=green
+SOUND c49d49982dcafa88ec1bffdd87b6a91a0d940b3266084b996126d0c026b95872 | sound/0.1.40.wav | bindings 3 | 0.1.40=blue, 0.3.3=blue, 3.1.3=blue
+SOUND bc04437c3a58291045ccddc4248ffbc5ddd77297ee4e5d8f34d499b3703e158f | sound/0.1.41.wav | bindings 3 | 0.1.41=yellow, 0.3.4=yellow, 3.2.1=yellow
+SOUND 7cf7f86829fe96b62f709b14e3f528c08341ced12ac0810d01d82ec703885a38 | sound/0.1.42.wav | bindings 3 | 0.1.42=cyan, 0.3.5=cyan, 3.2.2=cyan
+SOUND 28acb2bc60b4b85a4936837770c6dbe4ae3ebee2b4c6399ce4af96ee4dfb8538 | sound/0.1.43.wav | bindings 3 | 0.1.43=magenta, 0.3.6=magenta, 3.2.3=magenta
+SOUND 73c6d5c769f785c96e94dbd97662ab0e509b8eadedca3a5b893ba4a2d797815e | sound/0.1.44.wav | bindings 3 | 0.1.44=white, 0.3.7=white, 3.2.4=white
+SOUND 74b3263c961c5b370f26ffe71615db9d969483c398e97f1599573f6344133ed1 | sound/0.1.45.wav | bindings 3 | 0.1.45=black, 0.3.8=black, 3.2.5=black
+PICTURE 5211adbf867a829d23a4674f908e15e7d5a2ba152e7b7865e682889fc13af431 | sight/1.2.1.ppm | bindings 1 | 1.2.1=0
+PICTURE 0bde92f9632694006d5eae6873eb09db4c82eb240450840d951839464278ec79 | sight/1.2.2.ppm | bindings 1 | 1.2.2=1
+PICTURE 1b4737ac2a92ba5c4d6949fd8195c4898d1866c857e1e75de9c0d54c5b45e208 | sight/1.2.3.ppm | bindings 1 | 1.2.3=2
+PICTURE 78faefb065040bad783a7d6024d15446276811f490378973dd2117d980ba76ca | sight/1.2.4.ppm | bindings 1 | 1.2.4=3
+PICTURE 7ac6cae5c33bd34bf27470440129b7c2e3dc47b0ad2e7e89a9c3be2b04fb60ec | sight/1.2.5.ppm | bindings 1 | 1.2.5=4
+PICTURE 93296990794d29a5ef7ac9c35c85c14887972bd233cbefb5b7bdcef0e1f3cd39 | sight/1.2.6.ppm | bindings 1 | 1.2.6=5
+PICTURE 84794f75015e4361ed7c981553ca1399df62eb9f68ff77e22e9972f44bafb919 | sight/1.2.7.ppm | bindings 1 | 1.2.7=6
+PICTURE 4855735a509e6c5f1d29bf82c117117d7d56913fe5a1421101e7356a52c80f7f | sight/1.2.8.ppm | bindings 1 | 1.2.8=7
+PICTURE abb6ae9015d5e4a1fe9235d70e7fcd0e1cfa01c2ff63bf1957a0721cf856af2a | sight/1.2.9.ppm | bindings 1 | 1.2.9=8
+PICTURE 6aa07e1996e0c86f4c6519a33dc408e179cff888a9766aa4ef5134a212845dc0 | sight/1.2.10.ppm | bindings 1 | 1.2.10=9
+PICTURE 6eabdc13f7615c24782d0898ca6fd1764756008644120ff227a00e40a087fd0f | sight/2.1.1.ppm | bindings 1 | 2.1.1=A
+PICTURE 01eccdd0741f166c1d427618a44a3396daa1c237959942782129ad64bccc4faf | sight/2.1.2.ppm | bindings 1 | 2.1.2=B
+PICTURE cd491d6a8cb75e4088012d7ba02ade108de2b13913c50f954e5c647557541763 | sight/2.1.3.ppm | bindings 1 | 2.1.3=C
+PICTURE 248c1706d15913593af5bb03e935430e06bc19ff34b9ead0d92623637588e80d | sight/2.1.4.ppm | bindings 1 | 2.1.4=D
+PICTURE 91473fb9e4be7680e2f12064a6fba1b2f0429c74826c4b34464ccc9f8003f81b | sight/2.1.5.ppm | bindings 1 | 2.1.5=E
+PICTURE 16f69d45042a6e225eab7fdee77ee2c5869ee7f6a39ea3042e2a2c3a4c0f9267 | sight/2.1.6.ppm | bindings 1 | 2.1.6=F
+PICTURE c98d888ee514dd8cd4a86d7ccc1f97ef2a2416584de022eb4fbb3871e57ccf5d | sight/2.1.7.ppm | bindings 1 | 2.1.7=G
+PICTURE 9a11ed709b5629852f7e4a495e88eb78bd95b64b631ff5023d1ff44684e39e53 | sight/2.1.8.ppm | bindings 1 | 2.1.8=H
+PICTURE 0c5d345bdd372d3150435be469fb4be558fb876b5e79e8ef6b3519e565d1b4af | sight/2.1.9.ppm | bindings 1 | 2.1.9=I
+PICTURE 13bba9a8cad4ba6355dea4b845fd12743f758d7f60b10cc6c193ae1219237332 | sight/2.1.10.ppm | bindings 1 | 2.1.10=J
+PICTURE 68cc9fcbb932301a0279f3bb3d4f386a7f18db8af967dbe8f5043fa002fd61e7 | sight/2.1.11.ppm | bindings 1 | 2.1.11=K
+PICTURE e4ca5dd39fa7ec6a704a31594fb336ff1a41ba13fdeacba2565d5eac186704cc | sight/2.1.12.ppm | bindings 1 | 2.1.12=L
+PICTURE 4d00a45908a6dbdacc9a6571f428ca22709151ff3ad61d5b37e365e5adc04317 | sight/2.1.13.ppm | bindings 1 | 2.1.13=M
+PICTURE 3da703352d9495ac1b6bfd52b119ca951a557f8e7463afa8b74d30d168b92242 | sight/2.1.14.ppm | bindings 1 | 2.1.14=N
+PICTURE ff4070b735aca1b6df0f40830908061434c9b75e024214431a3bc1737d8c3ecd | sight/2.1.15.ppm | bindings 1 | 2.1.15=O
+PICTURE cbfaa719c484c45b5ad248c60d5645023b397e8a08675c20173e6a202c266613 | sight/2.1.16.ppm | bindings 1 | 2.1.16=P
+PICTURE a32d620456b3adcbb998ba5448623cd5421b5d0f5714fc3a245f40ff44f10882 | sight/2.1.17.ppm | bindings 1 | 2.1.17=Q
+PICTURE 88d11a7d87163b8691fc09ba6656ff905d7f871701d63039034b89fc743a3fc0 | sight/2.1.18.ppm | bindings 1 | 2.1.18=R
+PICTURE 5b15e61741699e8ba5b508a38e8605f66841dc6beaa6bec9595fd1f3ff4e7e49 | sight/2.1.19.ppm | bindings 1 | 2.1.19=S
+PICTURE 25b3bdd34014459a78f90cbf32f4cfa41f795c380a2356abbac2bd57f078bb62 | sight/2.1.20.ppm | bindings 1 | 2.1.20=T
+PICTURE 85c2af0960ba1bdc4cad9f65273068ae74ab69f936371338899a4e9693ac078d | sight/2.1.21.ppm | bindings 1 | 2.1.21=U
+PICTURE acc14435b28cb114f947c498cac1eb333aa7ae29eb30d6e92b09dad64c0ec40f | sight/2.1.22.ppm | bindings 1 | 2.1.22=V
+PICTURE 0d455075d8e1870df17b7227d98568c2218c6c429f184cab9399159c9ab2162f | sight/2.1.23.ppm | bindings 1 | 2.1.23=W
+PICTURE 04ec1965c0be416e33e6df3907ac341c355c8432c843dd24b43e23ee83b57fb4 | sight/2.1.24.ppm | bindings 1 | 2.1.24=X
+PICTURE 0ad37a0eb5a345b733744a34f87caff7e949517479fdc6d5b96e5d7d13a057cb | sight/2.1.25.ppm | bindings 1 | 2.1.25=Y
+PICTURE 59d3fc973dfdb79a23e77744704614b60302d96a251a4c95fc39221281d4d8a5 | sight/2.1.26.ppm | bindings 1 | 2.1.26=Z
+PICTURE 6df77dc0032065182c95356560249d85f184aa9cea2625058d52d2755b34e022 | sight/2.2.1.ppm | bindings 1 | 2.2.1=a
+PICTURE 21624ce6448e1dcbac8e8151f562d97aac2dbd40e0b7ed2aa614be3b1ed3393c | sight/2.2.2.ppm | bindings 1 | 2.2.2=b
+PICTURE aa3c7e72daa24c4c8ea8cb433ddbadc731d1863a3241ba113aae9f1e5c2c7a69 | sight/2.2.3.ppm | bindings 1 | 2.2.3=c
+PICTURE 9838a37b161e7050a961be882518e4a3a97543f1e2c4ce2ae2a4bd8ba8882082 | sight/2.2.4.ppm | bindings 1 | 2.2.4=d
+PICTURE 80c39c42de4203ea7f5dae1c34983ced09df1c165bad6b590afeeaf19bda4261 | sight/2.2.5.ppm | bindings 1 | 2.2.5=e
+PICTURE 87eef4ddda3f140db805f0552cd0dfa60afe94235d3380975bd29e11532b580e | sight/2.2.6.ppm | bindings 1 | 2.2.6=f
+PICTURE 914c5d136ee487f369e2596c8b6b9fde65ee3ec5af292e3658d60359973bc1cc | sight/2.2.7.ppm | bindings 1 | 2.2.7=g
+PICTURE 7f620813e19fee40a6d58c7b99a5427f79b127d5803eefd52c30c66e8fa51f51 | sight/2.2.8.ppm | bindings 1 | 2.2.8=h
+PICTURE 72f3a221c7c649e42f8f3eca456e86e5ba73f4e3a2ec79ca6d931739e2bf05bb | sight/2.2.9.ppm | bindings 1 | 2.2.9=i
+PICTURE 30a90296e3e16a7dc00ac2a50f3831be80e69b603476597cddd189f9a88c319c | sight/2.2.10.ppm | bindings 1 | 2.2.10=j
+PICTURE 9f443064ac96308046c946f46c5e24aef2b909d74bd58c49b11a964bda1f9c80 | sight/2.2.11.ppm | bindings 1 | 2.2.11=k
+PICTURE 19c85a60475fb0acd86b0742ea15dcc02ea2844fc6216723a829bfcf914de831 | sight/2.2.12.ppm | bindings 1 | 2.2.12=l
+PICTURE 1656aeb52c3d1769e67ef0f1c5d3198b94de305342c47b24a68f699495459f04 | sight/2.2.13.ppm | bindings 1 | 2.2.13=m
+PICTURE fc11fa4938edfd3a2b3057a6bdd581e40960e59a510e2258185fe9b3f3cae5f9 | sight/2.2.14.ppm | bindings 1 | 2.2.14=n
+PICTURE a7fe14dbad7a41676b5a474623975eb75c53dd198bb593a6d96c60d49d957aa1 | sight/2.2.15.ppm | bindings 1 | 2.2.15=o
+PICTURE 6a8b52b88039f931eb3785b56bc9b0e80ab4123c571e41c68d2bad83f1197a88 | sight/2.2.16.ppm | bindings 1 | 2.2.16=p
+PICTURE d27ad95b40bdebbf1731009e6d2004b180d4a744f12f28c8e14442e67a2557dc | sight/2.2.17.ppm | bindings 1 | 2.2.17=q
+PICTURE 5520f6bb7321749d3c389458cddf74c4e65a4dc3f1f4dd86628fbd960749e145 | sight/2.2.18.ppm | bindings 1 | 2.2.18=r
+PICTURE 4a67de2631c37a9f8c30a42f6a41590f40045309bff2e2ebffc462f475e35e88 | sight/2.2.19.ppm | bindings 1 | 2.2.19=s
+PICTURE b13ede3ac3b1a2982035e5d16a4d59528b61204ae8fc1ce0c681a68d140e82bf | sight/2.2.20.ppm | bindings 1 | 2.2.20=t
+PICTURE 6308f1cb1d1b663d1c745a4db57fc009024db331f4dc9962aa3d5d8aa2370dd3 | sight/2.2.21.ppm | bindings 1 | 2.2.21=u
+PICTURE 0ba22edd0480eb1509c9f00526875ed3d0b45d7b546d2ce3b83d05ba4b582bd9 | sight/2.2.22.ppm | bindings 1 | 2.2.22=v
+PICTURE 5cf18a62fcb8ce17ddcfcc8635ac0e7653e7de6a355ca4eea85e3e86e96146db | sight/2.2.23.ppm | bindings 1 | 2.2.23=w
+PICTURE 38328dd4de77d165c8f5c50a70540264188ea30468e29b337c6b018b0a89d3e1 | sight/2.2.24.ppm | bindings 1 | 2.2.24=x
+PICTURE a417e7b70dd926b49e5dbdbb9fb9851277264d5e9c56b77396541c7e2cdcde2d | sight/2.2.25.ppm | bindings 1 | 2.2.25=y
+PICTURE 98742f2e533dd7cd117f2023cfab7c73b516197b98a12cf17cf0cecdeda1cc57 | sight/2.2.26.ppm | bindings 1 | 2.2.26=z
+PICTURE fd824b45b3db23a3f47026f6b37a0e0804886f122d3c4378958dddb65cd7f0a1 | sight/5.1.1.ppm | bindings 1 | 5.1.1==
+SOUND a1c5473e8e273bf3306583f9d1a9cdc289f7b5a32e650dfbbcaa3dcc22bd6993 | sound/5.1.1.wav | bindings 1 | 5.1.1==
+PICTURE a6ed38b69900018cb64aedcc448ec578e14104906e2bede506f22506f5837647 | sight/5.1.2.ppm | bindings 1 | 5.1.2=+
+SOUND 54473b65682b3b6bd5ac2210e6b21055734fda6600acb29ceae3d63e67438a4b | sound/5.1.2.wav | bindings 1 | 5.1.2=+
+PICTURE caa6ffbe6e826f457f27ec04c6fb82802fdecd539bdc467ad6ace30a2489bd8d | sight/5.1.3.ppm | bindings 1 | 5.1.3=-
+SOUND 013431fcd278b53062902679e5dc4f733e26121b54e78070783e25d75718e37a | sound/5.1.3.wav | bindings 1 | 5.1.3=-
+PICTURE 27063538cc06dd2d6b81585d832d9eeff31eb33e5889cbf17c3c336b2efdac6a | sight/5.1.4.ppm | bindings 1 | 5.1.4=*
+SOUND dc67162c558496a60ac93ba80c558612e6c03822bdc35b243500f1e213628efb | sound/5.1.4.wav | bindings 1 | 5.1.4=*
+PICTURE 6b5a4c8e07f1140db376138e845a058e81e97c1089470ff51051939291a7a14e | sight/5.1.5.ppm | bindings 1 | 5.1.5=/
+SOUND 6aa9cb93c65f4933ff074e720dc9c5ca37a4b922c44f5557785cddda755bab81 | sound/5.1.5.wav | bindings 1 | 5.1.5=/
+PICTURE 676353ee40fd2a740c9edefab420becbfa9a7eaeac9385106e10d215c8f82e7d | sight/5.1.6.ppm | bindings 1 | 5.1.6=?
+RECORDING LIST 15 | from MISSING.txt, one line per spoken title, learning order
+RECORD 1 | "unit" | file unit.wav | needed by 1.4.1 | vault none | title sure
+RECORD 2 | "rod" | file rod.wav | needed by 1.4.2 | vault none | title sure
+RECORD 3 | "flat" | file flat.wav | needed by 1.4.3 | vault none | title sure
+RECORD 4 | "cube" | file cube.wav | needed by 1.4.4 | vault none | title sure
+RECORD 5 | "ten thousand" | file ten_thousand.wav | needed by 1.4.5 | vault none | title sure
+RECORD 6 | "hundred thousand" | file hundred_thousand.wav | needed by 1.4.6 | vault none | title sure
+RECORD 7 | "million" | file million.wav | needed by 1.4.7 | vault none | title sure
+RECORD 8 | "ten million" | file ten_million.wav | needed by 1.4.8 | vault none | title sure
+RECORD 9 | "hundred million" | file hundred_million.wav | needed by 1.4.9 | vault none | title sure
+RECORD 10 | "billion" | file billion.wav | needed by 1.4.10 | vault none | title sure
+RECORD 11 | "triangle" | file triangle.wav | needed by 4.1.1 | vault none | title sure
+RECORD 12 | "square" | file square.wav | needed by 4.1.2 | vault none | title sure
+RECORD 13 | "pentagon" | file pentagon.wav | needed by 4.1.3 | vault none | title sure
+RECORD 14 | "hexagon" | file hexagon.wav | needed by 4.1.4 | vault none | title sure
+RECORD 15 | "?" | file 5.1.6.wav | needed by 5.1.6 | vault none | title UNCERTAIN (the item name is not a word)
+FAULTS 0
+RANGE 0-10 NOT CLAIMED | lessons without records 6 7 8 9 10 | empty layers 4.2 | voices missing 15
+END
