@@ -1,0 +1,12 @@
+HOST STEPS FOR DUET_CHECK_04B (host tools as eyes only; nothing built, nothing run)
+1. git fetch --all on tyleralofall/eden; git ls-remote origin | wc -l -> 74 refs.
+2. For every remote branch: git ls-tree -r --name-only <branch> | grep -iE '04b|04_b|wave2_04' -> no match.
+3. git fetch origin 'refs/pull/*/head'; for PR 18-27: git log -1 and ls-tree | grep -iE '04b|04_b|wave2_04' -> no match
+   (PR 21-26: Log 1024-1030 ports; PR 27: Sol's orders 12844f4).
+4. git log --all --oneline | grep -iE '04B|04A' -> board-line commits deb3474 and 70c2f6a only.
+5. find /mnt/project-files -type f -name '*.zip' -o -name '*.tar*' + sha256sum -> 4 brick zips, none bb2d6ee7.
+6. ls team_inbox/ on origin/claude/wave2-duet (44c3708) -> no 2026_12_03_WAVE2_04B_NEON.zip.
+7. git show origin/sol/wave1-review-wave2-orders:team_inbox/NEON_WAVE2/README.md -> hand-in rule, item 5:
+   "Use an authorized hand-in branch or return a source archive to Sol with its full SHA-256."
+8. grep -n on BOARD_LINES_FOR_SOL.txt for bb2d6ee7 (line 37) and a6fe2473 (lines 18, 44, 58).
+9. Files of this folder written with a shell heredoc; SHA256.txt by sha256sum (fingerprints only).

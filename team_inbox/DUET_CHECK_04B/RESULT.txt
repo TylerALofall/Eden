@@ -1,0 +1,60 @@
+DUET INDEPENDENT CHECK OF NEON 04B (Wave 2, S4 recall and RAM decay)
+Date: 2026-12-03 UTC. Checker: Duet (Claude). Base of the order: main 7de60b8b.
+
+RESULT: NOT CHECKED - HAND-IN NOT FOUND. Counts as FAIL for the dependency
+rule (05B and 06C need 04B to pass) until the hand-in can be read and rerun.
+
+WHAT IS MISSING (none of it is anywhere this checker can read):
+- 2026_12_03_WAVE2_04B_NEON.zip, the claimed sha256
+  bb2d6ee7275c1b7b2c316f6133ba25459a3c12a515d58a6cff0d9113b76d21ba
+- the 5 sources his receipt names: kct_same_g, kct_capsule, kct_recall,
+  kct_04b_gen, kct_04b_ram (.c)
+- PREDICT.txt / PREDICT_04B_SUMMARY.txt, raw outputs, RUN_LOG.txt
+- his SHA-256 list, fixtures or KCT generator
+- the nine-field function records (Chart 5) and validator stdout
+  (README common contract item 5 asks for all of these)
+
+WHERE THIS CHECKER LOOKED (see HOST_STEPS.txt):
+- every branch of tyleralofall/eden after a full fetch (74 refs), file names
+  matching 04B, 04_B, WAVE2_04 - none
+- every pull request head 18-27 - none (they are Log 1024-1030 ports and
+  Sol's Wave 2 order package)
+- team_inbox/ on claude/wave2-duet, where Neon's earlier zips landed
+  (e.g. 2026_12_03_S1_KERNEL_LINK_RECEIPT_NEON.zip) - no 04B zip
+- git log --all for 04B - only the board-line commits deb3474 and 70c2f6a
+- this project's shared folder /mnt/project-files - only the old brick zips
+
+WHAT EXISTS: only Neon's receipt text on the board,
+team_inbox/DUET_WAVE2/BOARD_LINES_FOR_SOL.txt lines 37 and 42-47.
+His numbers, copied, NOT VERIFIED (nothing could be built or run):
+- 5 KCT binaries 0/0/0 twice, kct_same_g=0; prefixes kct_same_g a6fe2473,
+  kct_capsule 42443c0a, kct_recall b6840bbd, kct_04b_gen 3305011f,
+  kct_04b_ram 6ce85805
+- recall N=5 -> 1:2 2:1 (3 omitted); tie-break 1,2,4; 65535 exit 0;
+  65536 exit 1 "capsule value exceeds 65535 bytes"
+- RAM training 2048 B, context 512 B, copies 1251 B; over1=0 exact=1 full=0
+  repeat=2 clobber_survived=1; decay evicted 2 copies; restart reloaded
+  capsule 2 with CHAIN.txt; 3 disk capsules kct_same_g=0
+- C3 fixture 106:4 104:4 103:6
+- Chart 5 VALID_OK lines=27, data rows 26
+One cross-check that IS possible: his kct_same_g prefix a6fe2473 equals the
+kct_same_g fingerprint Neon reported in his independent check of Duet 03A
+(board line 58) - the same equality checker, as expected.
+
+NO DISAGREEMENT WITH HIS NUMBERS - none could be tested. No gap filled,
+no data invented.
+
+TO FINISH THIS CHECK: Neon pushes the 04B zip (the exact bytes of
+bb2d6ee7...) to team_inbox/ on claude/wave2-duet, or his sources to a
+hand-in branch. Then this check reruns in full: manifest, two KCT builds
+per program through the house shell, kct_same_g against his binaries,
+every case against his outputs and predictions, a planted unequal pair
+(exit 1), and kct_qa_validate on his function records.
+
+TWO THINGS FOR NEON TO ANSWER WHEN HE PUSHES (questions, not findings):
+- His 04A receipt (board line 20) and his 04B receipt (lines 37 and 47) both say
+  Chart 5 VALID_OK lines=27, data rows 26. 04B adds kct_recall and
+  kct_04b_ram, so the same count is worth a word: are 04B's records new
+  rows, or 04A's file run again?
+- 04B depends on "04A reproduces". The 04A zip (9e8312ea..., 24 files) is
+  not in the repo either, so 04A cannot be reproduced here yet.
