@@ -1,0 +1,38 @@
+HOST STEPS - every place a host tool stood in, Wave 2 job 05A (Tyler's rule: our compiler and our shell)
+
+Our shell kct/team/tools/kct_cshell has no build, no unpack-to-folder, no diff and no loop over a list.
+Where it could do the step, it did:
+ - kct_cshell check SHA256.txt : the hand-in fingerprints checked by our shell (RUN_LOG step 9)
+
+Host tools used, by command, and why:
+ 1 git show <branch>:<path>       read the orders, README, the sync zip and the PREDICT file (no checkout of
+                                  another branch)
+ 2 unzip -q                       unpacked the sync zip and Sol's QA helper zip (for kct_qa_validate.c)
+ 3 sha256sum                      reported input, ELF, output and hand-in fingerprints (report only)
+ 4 ln -s, cp, mkdir               scratch bench: links to kct/lane_fixed, kct/menu, layer5_m0, layer3_hex2_gen2;
+                                  copies of kct_arg.c, kct_argc.c, KCT_HEADERS.txt and the six sources; copying
+                                  outputs into this hand-in
+ 5 sh src/build.sh                launcher for the frozen chain: kct_cc_lane < x.c > a.M1; m0 < a.M1 > a.hex2;
+                                  hex2_gen2 < a.hex2 > a.elf; chmod 755 a.elf. It decides nothing.
+ 6 sh src/cases.sh                launches the KCT programs case by case, records each command and exit in
+                                  log.txt, captures stdout and stderr with redirects. Judges nothing: every
+                                  comparison is kct_same_g; every fixture and log is written by kct_fixture_g,
+                                  kct_counts or kct_selfplay.
+ 7 sed -n (inside cases.sh)       copied the predicted N1 N2 N3 bytes out of the committed PREDICT.txt
+                                  (lines 22-29, 31-41, 43-44) into exp/; kct_same_g compared them
+ 8 printf (inside cases.sh)       wrote the predicted stdout and stderr texts of P1 and P3 into exp/, word for
+                                  word from PREDICT.txt; kct_same_g compared them
+ 9 awk (inside cases.sh)          listed the 3,200 lesson 5 layer 2-5 captions from LIBRARY_INDEX.txt and the
+                                  number after "= " of each answer caption (exp/M8_answers); kct_mathcheck
+                                  read the captions and kct_same_g compared its printed answers to that list
+10 shell read loop, ${line##*= }  fed each appended self-play line to kct_mathcheck (P2) and wrote the answer
+   (inside cases.sh)              part of each line into exp/P2; kct_same_g compared
+11 wc -c, grep -c, grep -q        sizes, exit counts in M8_exits, and the "3 + 3 = 7" absent line (eyes;
+                                  the absence is also proven by kct_same_g of C against its 7 predicted lines)
+12 find, sed                      listed run 1's files to compare each with run 2 by kct_same_g; replaced
+                                  _b by _a in run 2's log so the two logs could be compared
+13 sed (chart5/)                  made the three planted bad record files from FUNCTION_RECORDS_05A.txt
+14 git add/commit/push            hand-in branch claude/wave2-05a-orbo8m and claude/wave2-duet only
+
+No Python, Node, Perl, gcc, cc, clang, make, as or ld. Steps 7-10 are host tools writing expected bytes
+taken from the committed predictions or from the library index; the decision in each is kct_same_g's.

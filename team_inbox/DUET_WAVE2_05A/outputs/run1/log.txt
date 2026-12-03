@@ -1,0 +1,107 @@
+C1 EXIT 0 | kct_fixture_g_a/a.elf logbytes L 0
+C1 SIZE 0 L
+C2 EXIT 0 | kct_counts_a/a.elf add L the cat sat
+C2 EXIT 0 | kct_counts_a/a.elf add L the dog sat
+C2 EXIT 0 | kct_counts_a/a.elf add L the cat ran
+C2 EXIT 0 | kct_counts_a/a.elf add L cat the
+C2 SIZE 44 L
+C3 EXIT 0 | kct_counts_a/a.elf next L the N1
+C3cmp EXIT 0 | kct_same_g_a/a.elf N1 exp/N1
+C4 EXIT 0 | kct_counts_a/a.elf next L cat N2
+C4cmp EXIT 0 | kct_same_g_a/a.elf N2 exp/N2
+C5 EXIT 0 | kct_counts_a/a.elf next L fox N3
+C5cmp EXIT 0 | kct_same_g_a/a.elf N3 exp/N3
+C6 EXIT 0 | kct_counts_a/a.elf next L the N1b
+C6 EXIT 0 | kct_counts_a/a.elf next L cat N2b
+C6 EXIT 0 | kct_counts_a/a.elf next L fox N3b
+C6cmp EXIT 0 | kct_same_g_a/a.elf N1 N1b
+C6cmp EXIT 0 | kct_same_g_a/a.elf N2 N2b
+C6cmp EXIT 0 | kct_same_g_a/a.elf N3 N3b
+C7 EXIT 0 | kct_fixture_g_a/a.elf logbytes T 0
+C7 EXIT 0 | kct_counts_a/a.elf add T the cat sat
+C7 EXIT 0 | kct_counts_a/a.elf add T the dog sat
+C7 EXIT 0 | kct_counts_a/a.elf add T the cat ran
+C7 EXIT 0 | kct_counts_a/a.elf add T cat the
+C7cmp EXIT 0 | kct_same_g_a/a.elf L T
+C8 EXIT 1 | kct_counts_a/a.elf add L the	cat
+C8cmp EXIT 0 | kct_same_g_a/a.elf L T
+C9 EXIT 1 | kct_counts_a/a.elf next L the N1
+C9cmp EXIT 0 | kct_same_g_a/a.elf N1 N1b
+C10 EXIT 0 | kct_fixture_g_a/a.elf fill F1 97 1
+C10t EXIT 0 | kct_fixture_g_a/a.elf fill F1t 97 1
+C10add EXIT 1 | kct_counts_a/a.elf add F1 a
+C10next EXIT 1 | kct_counts_a/a.elf next F1 a O10
+C10 O10 absent
+C10 SIZE 1 F1
+C10cmp EXIT 0 | kct_same_g_a/a.elf F1 F1t
+C11 EXIT 0 | kct_fixture_g_a/a.elf logbytes L11 1048573
+C11 EXIT 0 | kct_counts_a/a.elf add L11 a
+C11 SIZE 1048575 L11
+C11t EXIT 0 | kct_fixture_g_a/a.elf logbytes L11t 1048573
+C11t EXIT 0 | kct_counts_a/a.elf add L11t a
+C11cmp EXIT 0 | kct_same_g_a/a.elf L11 L11t
+C12 EXIT 0 | kct_fixture_g_a/a.elf logbytes L12 1048574
+C12add EXIT 1 | kct_counts_a/a.elf add L12 a
+C12 SIZE 1048574 L12
+C12t EXIT 0 | kct_fixture_g_a/a.elf logbytes L12t 1048574
+C12cmp EXIT 0 | kct_same_g_a/a.elf L12 L12t
+M1 EXIT 1 | kct_mathcheck_a/a.elf 17 + 18 = 34
+M2 EXIT 3 | kct_mathcheck_a/a.elf 17 + 18 = ?
+M3 EXIT 0 | kct_mathcheck_a/a.elf 1 - 3 = -2
+M4 EXIT 2 | kct_mathcheck_a/a.elf 7 / 2 = ?
+M5 EXIT 2 | kct_mathcheck_a/a.elf 5 / 0 = ?
+M6q EXIT 3 | kct_mathcheck_a/a.elf 999999999 * 999999999 = ?
+M6a EXIT 0 | kct_mathcheck_a/a.elf 999999999 * 999999999 = 999999998000000001
+M7a EXIT 2 | kct_mathcheck_a/a.elf 1000000000 + 1 = ?
+M7b EXIT 2 | kct_mathcheck_a/a.elf 1 + 1000000000 = ?
+M8 captions 3200 exit0 1600 exit3 1600 other 0 errbytes 0
+M8cmp EXIT 0 | kct_same_g_a/a.elf M8_stdout_answers exp/M8_answers
+P1 EXIT 0 | kct_fixture_g_a/a.elf logbytes A 0
+P1 EXIT 0 | kct_fixture_g_a/a.elf logbytes B 0
+P1A EXIT 0 | kct_selfplay_a/a.elf 42 8 A
+P1B EXIT 0 | kct_selfplay_a/a.elf 42 8 B
+P1 SIZE 95 A
+P1e EXIT 0 | kct_counts_a/a.elf add exp/A 3 + 3 = 6
+P1e EXIT 0 | kct_counts_a/a.elf add exp/A 11 * 20 = 220
+P1e EXIT 0 | kct_counts_a/a.elf add exp/A 20 + 17 = 37
+P1e EXIT 0 | kct_counts_a/a.elf add exp/A 126 / 14 = 9
+P1e EXIT 0 | kct_counts_a/a.elf add exp/A 18 - 11 = 7
+P1e EXIT 0 | kct_counts_a/a.elf add exp/A 7 + 8 = 15
+P1e EXIT 0 | kct_counts_a/a.elf add exp/A 16 * 5 = 80
+P1e EXIT 0 | kct_counts_a/a.elf add exp/A 5 - 2 = 3
+P1cmp EXIT 0 | kct_same_g_a/a.elf A B
+P1cmp EXIT 0 | kct_same_g_a/a.elf A exp/A
+P1cmp EXIT 0 | kct_same_g_a/a.elf P1A.out P1B.out
+P1cmp EXIT 0 | kct_same_g_a/a.elf P1A.out exp/P1_stdout
+P2 EXIT 0 | 3 + 3 = 6
+P2 EXIT 0 | 11 * 20 = 220
+P2 EXIT 0 | 20 + 17 = 37
+P2 EXIT 0 | 126 / 14 = 9
+P2 EXIT 0 | 18 - 11 = 7
+P2 EXIT 0 | 7 + 8 = 15
+P2 EXIT 0 | 16 * 5 = 80
+P2 EXIT 0 | 5 - 2 = 3
+P2cmp EXIT 0 | kct_same_g_a/a.elf P2_stdout exp/P2
+P3 EXIT 0 | kct_fixture_g_a/a.elf logbytes Cl 0
+P3 EXIT 0 | kct_selfplay_a/a.elf 42 8 Cl plant
+P3e EXIT 0 | kct_counts_a/a.elf add exp/C 11 * 20 = 220
+P3e EXIT 0 | kct_counts_a/a.elf add exp/C 20 + 17 = 37
+P3e EXIT 0 | kct_counts_a/a.elf add exp/C 126 / 14 = 9
+P3e EXIT 0 | kct_counts_a/a.elf add exp/C 18 - 11 = 7
+P3e EXIT 0 | kct_counts_a/a.elf add exp/C 7 + 8 = 15
+P3e EXIT 0 | kct_counts_a/a.elf add exp/C 16 * 5 = 80
+P3e EXIT 0 | kct_counts_a/a.elf add exp/C 5 - 2 = 3
+P3 SIZE 85 Cl
+P3cmp EXIT 0 | kct_same_g_a/a.elf Cl exp/C
+P3cmp EXIT 0 | kct_same_g_a/a.elf P3.out exp/P3_stdout
+P3cmp EXIT 0 | kct_same_g_a/a.elf P3.err exp/P3_stderr
+P3 wrong line absent
+P4 EXIT 0 | kct_fixture_g_a/a.elf logbytes L4 1048480
+P4 EXIT 0 | kct_selfplay_a/a.elf 42 8 L4
+P4 SIZE 1048575 L4
+P5 EXIT 0 | kct_fixture_g_a/a.elf logbytes L5 1048481
+P5 EXIT 1 | kct_selfplay_a/a.elf 42 8 L5
+P5 SIZE 1048481 L5
+P5t EXIT 0 | kct_fixture_g_a/a.elf logbytes L5t 1048481
+P5cmp EXIT 0 | kct_same_g_a/a.elf L5 L5t
+DONE
