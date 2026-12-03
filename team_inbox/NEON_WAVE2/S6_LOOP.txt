@@ -1,0 +1,74 @@
+06A through 06C | One replayable turn and the reflection record
+Owner Neon. Read README.md. Use Drawing 3, Chart 6, and both addenda to
+kct/team/SHAKTI_RESPONSE_DESIGN_1.txt. Preserve the five Wave 1 examples.
+
+06A | Slots, clock and pending work
+
+Map the nine slots in order. 1 supplies an epoch stamp, 2 owns the heartbeat,
+3 supplies goals, 4 holds notebook context, 5 supplies menu entries, 6 is
+the shell boundary, 7 holds outgoing responses, 8 accepts messages and
+loader events, 9 handles reflection. Record the owner, accepted input,
+created output, capacity and refusal for each. Route a real inbound message
+to 8 and return a response through 7. Keep shell and actuator work for S8.
+An unsupported action returns an explicit status. A route test alone covers
+dispatch only. Print the state read back from each occupied slot.
+
+Exercise slots 0 and 10, a duplicate occupied message, payload at cap and
+one over, wrong destination, two messages on the same beat and a full
+output queue. Refusals preserve the pending request and prior output.
+Tick through 63 to 0, change the epoch and tick again. A pending response
+or reflection cannot stall the clock. Prove each consumed input is counted
+once, including after a retry. Count actual tool calls separately from
+ticks, queue attempts and messages. Exercise calls 9, 10, 11, 19 and 20.
+
+06B | Slot 9
+
+Use the 13 question strings verbatim from Addendum 1 in order. Compare
+all 13 decoded strings against a separate literal fixture. Preserve the
+punctuation on question 13. Use distinct test answers. Keep question 12
+tags and question 13 exact capsule references accessible after reload.
+Retain W1 C2 as the original 1284-byte regression. Predict a new full
+serialization for the canonical questions. Measure and compare every byte.
+
+At call 9 expect no package. At 10 make one pending group. A missing field,
+duplicate question, truncation, invalid reference or failed write preserves
+the due group. A successful retry consumes it once. If still pending at
+20 preserve both batches distinctly. Exercise pending review after 20
+heartbeat seconds and a restart. Prove logging continues during an absent
+epoch, including the clock's progress. Exercise repeated and regressing
+epoch values without overwriting an existing object.
+
+Policy boundary. The supplied Wave 1 notes describe immediate long-term
+storage. Addendum 1 records five distinct completed reflections before
+long-term admission. Preserve an immediate immutable event record in a
+scratch pending store. Demonstrate admission separately at counts 4 and 5,
+with a duplicate counting once. Also demonstrate the immediate variant
+in an isolated fixture. Report the two traces to Sol. Hold production
+promotion policy for the Architect's ruling. Both paths must retain the
+same original event, including its beat and slot, through a restart.
+
+06C | Full turn
+
+Use the real outputs of 03A, 04B, 05B and 06B. Log the upstream revisions.
+Run one clean process per replay with the same starting files and clock.
+1. Release the verified moment through slot 8 at its heartbeat boundary.
+2. Record current goal and available context. Respect byte budgets.
+3. Recall whole matching capsules including their prior reflections.
+4. Derive candidates from the actual log and recalled evidence. In one
+   example a previous correction contributes a candidate with a source ID.
+5. Apply the 05B checks. Print rejected reasons and evidence references.
+6. Choose with the recorded tie rule or produce the unknown outcome.
+7. Assemble slot 7 from that decision. Read back exactly what was queued.
+8. For an unresolved fixture, consult the local dictionary or controlled
+   self-play once if explicitly requested. Bound the work. Only checked
+   results may reach the scratch log. Record the unknown if still open.
+9. Write the event and due reflection references through 04A and 06B.
+   Restart, verify and retrieve the exact version by its remembered words.
+
+Exercise two fresh equal runs and compare answer, check trace, capsule and
+chain bytes. Then vary one fact, supply a late frame, veto the winner,
+change one letter of a recalled word, and fill slot 7 before retry. Show
+different outcomes only where the changed input matters. A restart between
+storing and releasing must make duplicate delivery detectable. Print the
+last complete event and next pending ID. No external messages or training.
+Return all inputs needed for Sol to replay both the success and refusal.

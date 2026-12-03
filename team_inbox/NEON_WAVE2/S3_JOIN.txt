@@ -1,0 +1,40 @@
+03A | Clock, actual media, loading zone and convergence
+Owner Neon. Read README.md for the common bench and delivery rules.
+Authority: Drawing 1, Chart 6 slots 1, 2 and 8, EDEN_STORAGE_PROPOSAL_1
+amendment 7.2. This job supplies the input for 06C.
+
+Use S2 R2, the landed SECTION-E binary, eyes and ears functions, the Q core
+and W1 C1 release logic. Map each call to a source path and symbol. Use a
+single clock and a single queue. Remove proof mains only in scratch copies.
+Show the differences. Preserve N1 as a baseline. Avoid its local substitutes
+and C1's manually filled group array on the integrated path.
+
+1. Start at beat 0 slot 0. Tick the real clock four times. Read position 4
+   and frame 2 via checked accessors. Vary epoch and reproduce the same
+   schedule. On derived overflow retain sentinel 999 and the valid clock.
+2. Feed a valid P6 2x1 picture and PCM16 mono 128 Hz WAV through actual
+   readers. Place 10 20 30 40 50 60 in the picture and 69 100 101 110 in
+   sound slice 4. Supply the other slices needed by the reader. Rebuild
+   from bit planes and compare bytes. Hash the rebuilt payloads. Expect
+   5d3b27f8448c286b and 64fc106c2ddc31ff. Print the actual dimensions,
+   sample count, source, context, lane, group, window and capacities.
+3. Replay both Q predictions exactly. Overwrite caller storage and flags.
+   Inspect both slots before and after duplicate refusal. Validate 1,
+   enqueue 0, counters 2/0 then 2/1. With mask 3 of required 7, refuse
+   release and preserve output sentinels. Tick to 5. Supply an independently
+   predicted second audio slice on lane 2, same window and source. Release
+   mask 7 exactly once. Check actual stored bytes and stamps at consumption.
+4. Try a wrong window, mismatched source, held group, missing lane, a bad
+   rebuilt byte and an already consumed group in separate clean fixtures.
+   A bad group cannot publish. A missing event records the missing slot
+   while ticks advance. A late arrival cannot revise a past release. Check
+   full queue, drain, reuse, and a second group ready before the first.
+5. Repeat Sol's 1024/1025 boundary. A 48000 Hz mono PCM16 slice is 1500
+   bytes. Report the current refusal. Inventory real maximum slice and
+   image lengths before proposing a bounded pool or chunking. Preserve
+   whole-frame ownership and prove exact recovery before widening support.
+
+Return a real moment to 06C with beat, slot, window, order, required and
+received masks, source, context, payload lengths, verified references and
+missing/late status. Show the consuming reader gets the same values after
+producer reuse. Deliver raw receipts, capacity table and the symbol map.
