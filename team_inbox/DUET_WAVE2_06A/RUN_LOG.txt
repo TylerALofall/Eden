@@ -1,0 +1,36 @@
+RUN LOG - Wave 2 job 06A, Duet, 2026-12-03 UTC. Every exit below was watched.
+S = the scratch folder, B = S/bench (frozen layout: kct/lane_fixed, kct/menu, layer5_m0, layer3_hex2_gen2
+linked from the trunk at main 7de60b8; kct/lib a real scratch folder holding kct_arg.c, kct_argc.c,
+KCT_HEADERS.txt, kct_w06a_clock.c and kct_w06a_slots.c). P = team_inbox/DUET_WAVE2_06A/predict.
+G = S/out/kct_same_g_a/a.elf (brick1 kct_same_g.c, built here; ELF a6fe2473..., the same as 03A's and Neon's).
+
+ 1 sha256sum sync.zip -> d0ab89f4...a2a == Sol RESULT.txt line 4; unzip -q exit 0.
+   Sol QA helper zip 54c9fcc7...2b77 == the hash in Sol's Motion 4 vote; unzip -q exit 0.
+ 2 scratch clock: sed '6d;121,$d' of the S2 R2 clock -> kct_w06a_clock.c; cmp with 03A's
+   kct_w03a_clock.c exit 0 (byte-equal).
+ 3 commit 71ce29c "06A: predictions, written before any build or run", pushed to
+   claude/wave2-06a-62drji before step 4. Before that commit the editor had dropped the trailing space
+   of the two predicted id=13 payload lines (64 bytes end in a space); one sed restored it (HOST_STEPS 5).
+ 4 builds, each twice (S/out/<x>_a and _b), all lane 0 m0 0 hex2 0; G a.elf b.elf exit 0 for each:
+     kct_w06a_drive c9f4f4ce...  kct_same_g a6fe2473...  kct_qa_validate 900eba54...
+   kct_cc for the driver reported 4 includes, all our atoms (argc, arg, clock copy, slots), tree 0.
+ 5 S/run1, drive_a, one process per case, every exit 0, stderr 0 bytes; G out pred:
+     map 0   route 0   edges 0   clock 0   calls 0      (all five predictions met on the first run)
+   drive_a nosuch -> exit 2, 0 bytes; drive_a with no argument -> exit 2, 0 bytes.
+ 6 planted unequal pair: G pred_map.txt pred_route.txt -> exit 1 "DIFF at offset 0".
+ 7 S/run2 (fresh folder): drive_b on all five cases, every exit 0; G run2 == run1: 0 0 0 0 0.
+ 8 the five Wave 1 units, sources unchanged from the sync zip, copied into B as w1_<name>.c, built twice
+   (a, b), G a.elf b.elf 0 each; run a and b, G a.out b.out 0 each; G a.out vs its prediction:
+     N1 kct_s3_pipeline_test.c vs PREDICT_N1_S3_PIPELINE.txt  0  (348 bytes)  ELF e1a102e9...
+     N2 kct_shakti_loop_s6.c   vs PREDICT_N2_S6_LOOP.txt      0  (335 bytes)  ELF 2b9f2974...
+     C1 kct_shakti_converge.c  vs PREDICT_C1_CONVERGE.txt     0  (642 bytes)  ELF 3d5e8b0a...
+     C2 kct_shakti_reflect.c   vs SOL_WAVE1/C2.a.out          0  (1284 bytes) ELF 9896e848...
+     C3 kct_shakti_mem_split.c vs PREDICT_C3_MEM_SPLIT.txt    0  (547 bytes)  ELF c43c4b20...
+   CORRECTED (mine): the a and b build lines of step 8 went to /dev/null, so their exits were not seen.
+   Rebuilt each unit twice more (c, d) with the lines kept: 10 of 10 lane 0 m0 0 hex2 0, and every c and
+   d ELF == the a ELF by G (exit 0). Kept as outputs/wave1_rerun/build_log_c_d.txt.
+ 9 Chart 5: kct_qa_validate_a FUNCTION_RECORDS_06A.txt -> "VALID_OK lines=41" exit 0 (1 header, 40 data
+   rows: 31 in kct_w06a_slots.c, 9 in kct_w06a_drive.c); kct_qa_validate_b the same, G 0.
+10 SHA256.txt written by sha256sum, then checked by our shell (result in RESULT.txt).
+
+Raw outputs: outputs/run1, outputs/run2, outputs/wave1_rerun. Build stderr sizes: outputs/build_stderr_sizes.txt.

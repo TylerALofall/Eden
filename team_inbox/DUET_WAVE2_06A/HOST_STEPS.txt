@@ -1,0 +1,29 @@
+HOST STEPS - every place a host tool stood in, Wave 2 job 06A (Tyler's rule: our compiler and our shell)
+
+Our shell kct/team/tools/kct_cshell offers: help, zip, check, copy, rulings, passed, folders, ours, tally, turn,
+probes, coin, pack, gather, replay, replayed, find, codes, atoms, settle. It has no build, no unzip of an
+archive to a folder, no diff and no find. Where it could do the step, it did:
+ - kct_cshell check SHA256.txt : the hand-in fingerprints checked by our shell (RESULT.txt)
+
+Host tools used, by command, and why:
+ 1 git show <branch>:<path>       read the orders, the sync zip, Sol's C2.a.out, 03A's build.sh and clock copy
+ 2 sha256sum (zips)               reported the sync zip and QA helper zip fingerprints (report only)
+ 3 unzip -q                       unpacked the sync zip and Sol's QA helper zip into scratch
+ 4 ln -s, cp, mkdir               scratch bench: links to kct/lane_fixed, kct/menu, layer5_m0, layer3_hex2_gen2;
+                                  copies of kct_arg.c, kct_argc.c, KCT_HEADERS.txt, brick1 kct_same_g.c, Sol's
+                                  kct_qa_validate.c, the five Wave 1 sources and my two sources into scratch
+ 5 sed                            (a) '6d;121,$d' made the scratch clock copy (cmp == 03A's copy);
+                                  (b) put back the trailing space of the two predicted id=13 payload lines in
+                                  predict/pred_edges.txt, which the editor had dropped; done before commit
+                                  71ce29c, the predicted bytes are mine; (c) shortened scratch paths in a log
+ 6 sh src/build.sh                launcher for the frozen chain (03A's, unchanged): kct_cc_lane < x.c > a.M1;
+                                  m0 < a.M1 > a.hex2; hex2_gen2 < a.hex2 > a.elf; chmod 755. It decides nothing.
+ 7 cmp                            once: the scratch clock copy against 03A's copy (eyes only)
+ 8 diff                           scratch_copies/SCRATCH_DIFFS.txt (report only)
+ 9 sha256sum                      fingerprints in SHA256.txt, RESULT.txt and RUN_LOG.txt, after KCT made every result
+10 awk, grep, wc, head, cat       looked at outputs, counted record rows and description lengths (eyes only)
+11 shell redirects                captured stdout and stderr of KCT programs to files
+12 git worktree/add/commit/push   the hand-in branch claude/wave2-06a-62drji and claude/wave2-duet only
+
+No Python, Node, Perl, gcc, cc, clang, make, as or ld. No host tool decided a result. Every prediction was
+written by hand before any build; every output was written by a KCT program.

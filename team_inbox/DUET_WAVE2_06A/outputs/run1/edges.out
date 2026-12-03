@@ -1,0 +1,46 @@
+SUBMIT dest=0 id=10 len=15 -> BAD_SLOT
+SUBMIT dest=10 id=11 len=15 -> BAD_SLOT
+SUBMIT dest=7 id=12 len=15 -> WRONG_DEST
+SUBMIT dest=8 id=13 len=64 -> OK
+SUBMIT dest=8 id=14 len=65 -> TOO_BIG
+SUBMIT dest=8 id=13 len=15 -> DUPLICATE
+S8 used=1
+S8 pos=0 id=13 kind=msg act=1 len=64 beat=0 slot=0 seq=0 arr=1 pay=welcome to Eden welcome to Eden welcome to Eden welcome to Eden 
+SUBMIT dest=8 id=15 len=15 -> OK
+SUBMIT dest=8 id=16 len=15 -> OK
+SUBMIT dest=8 id=17 len=15 -> OK
+SUBMIT dest=8 id=18 len=15 -> IN_FULL
+S8 used=4
+S8 pos=0 id=13 kind=msg act=1 len=64 beat=0 slot=0 seq=0 arr=1 pay=welcome to Eden welcome to Eden welcome to Eden welcome to Eden 
+S8 pos=1 id=15 kind=msg act=1 len=15 beat=0 slot=1 seq=1 arr=2 pay=welcome to Eden
+S8 pos=2 id=16 kind=msg act=1 len=15 beat=0 slot=1 seq=2 arr=3 pay=welcome to Eden
+S8 pos=3 id=17 kind=msg act=1 len=15 beat=0 slot=1 seq=3 arr=4 pay=welcome to Eden
+DISPATCH id=13 -> OK rid=1
+DISPATCH id=15 -> OK rid=2
+DISPATCH id=16 -> OUT_FULL
+S7 used=2
+S7 pos=0 rid=1 for=13 status=OK len=28 text=heard 64 bytes beat 0 slot 0
+S7 pos=1 rid=2 for=15 status=OK len=28 text=heard 15 bytes beat 0 slot 1
+S8 used=2
+S8 pos=2 id=16 kind=msg act=1 len=15 beat=0 slot=1 seq=2 arr=3 pay=welcome to Eden
+S8 pos=3 id=17 kind=msg act=1 len=15 beat=0 slot=1 seq=3 arr=4 pay=welcome to Eden
+COUNT ticks=1 att8=10 msgs=4 disp=3 att7=3 consumed=2 calls=2 refused=7 ledger=2
+DISPATCH id=16 -> OUT_FULL
+COUNT ticks=1 att8=10 msgs=4 disp=4 att7=4 consumed=2 calls=2 refused=8 ledger=2
+DRAIN rid=1 for=13 status=OK text=heard 64 bytes beat 0 slot 0
+DISPATCH id=16 -> OK rid=3
+DRAIN rid=2 for=15 status=OK text=heard 15 bytes beat 0 slot 1
+DRAIN rid=3 for=16 status=OK text=heard 15 bytes beat 0 slot 1
+DISPATCH id=17 -> OK rid=4
+DISPATCH id=0 -> EMPTY
+SUBMIT dest=8 id=16 len=15 -> ALREADY_CONSUMED
+SUBMIT dest=8 id=19 len=15 -> OK
+SUBMIT dest=8 id=20 len=15 -> OK
+DISPATCH id=19 -> UNSUPPORTED rid=5
+DRAIN rid=4 for=17 status=OK text=heard 15 bytes beat 0 slot 1
+DISPATCH id=20 -> HELD_FOR_S8 rid=6
+S7 used=2
+S7 pos=0 rid=6 for=20 status=HELD_FOR_S8 len=18 text=status HELD_FOR_S8
+S7 pos=1 rid=5 for=19 status=UNSUPPORTED len=18 text=status UNSUPPORTED
+S8 used=0
+COUNT ticks=1 att8=13 msgs=6 disp=9 att7=8 consumed=6 calls=4 refused=9 ledger=6

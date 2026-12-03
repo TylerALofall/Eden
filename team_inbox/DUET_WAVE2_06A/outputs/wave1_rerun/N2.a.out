@@ -1,0 +1,7 @@
+LT_SEAL epoch=1001 id=1 prev=0000000000000000 xml_ok=1
+LT_SEAL epoch=1002 id=2 prev=0000000000000001 xml_ok=1
+ST_RECALL count=2 top_epoch=1002 top_weight=10
+ST_DECAY_EVICT st_count=1 lt_count=2 lt_intact=1
+S6_CHECK_OVERRULE high_count_ans=34 check_ok=0 chosen_ans=35
+LT_SEAL_NEW epoch=1003 id=3 lt_count=3 xml_reload_ok=1
+S6_LOOP_PASS

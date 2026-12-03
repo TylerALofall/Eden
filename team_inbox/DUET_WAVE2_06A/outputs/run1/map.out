@@ -1,0 +1,9 @@
+MAP slot=1 name=epoch | owner=S2 clock | in=wall epoch second, a passive stamp | out=the stamp printed on records | cap=1 number, any value | refuse=never refuses; tick never reads it
+MAP slot=2 name=heartbeat | owner=S2 clock | in=one tick | out=beat and slot 0-63 | cap=slot 0-63, beat to 2^64-1 | refuse=tick returns 0 at the last beat
+MAP slot=3 name=goals | owner=S6 turn (06C) | in=current goal text | out=the goal for the turn | cap=not built in 06A | refuse=not built in 06A
+MAP slot=4 name=notebook | owner=S6 turn (06C) | in=context text | out=context for the turn | cap=not built in 06A | refuse=not built in 06A
+MAP slot=5 name=menu | owner=S6 router | in=an action number | out=the slot that does it | cap=2 entries: 1 reply->7, 2 shell->6 | refuse=other actions: UNSUPPORTED status in 7
+MAP slot=6 name=shell | owner=S8 (not here) | in=shell or actuator action | out=nothing in 06A | cap=0 | refuse=HELD_FOR_S8 status in 7
+MAP slot=7 name=out | owner=S6 router | in=a response or status | out=text read by the consumer | cap=2 entries x 64 bytes | refuse=OUT_FULL; request stays in 8, outputs kept
+MAP slot=8 name=in | owner=S6 router | in=message or loader event | out=the head entry to dispatch | cap=4 entries x 64 bytes | refuse=BAD_SLOT WRONG_DEST TOO_BIG ALREADY_CONSUMED DUPLICATE IN_FULL
+MAP slot=9 name=reflection | owner=S6 reflection | in=the tool-call count | out=a due group every 10 calls | cap=8 groups | refuse=full: counted in ref9, clock never stops

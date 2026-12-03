@@ -1,0 +1,26 @@
+FNV_CHECK eden=64fc106c2ddc31ff
+R1 tools=9 due=0 seal=0 reason=NOT_DUE lt_count=0
+R2 tools=10 due=1 seal=0 reason=MISSING_EPOCH lt_count=0 due_after=1
+R3 tools=10 seal=0 reason=MALFORMED_FIELD lt_count=0 due_after=1
+R4 tools=10 seal=0 reason=TRUNCATED_FIELD lt_count=0 due_after=1
+R5 tools=10 seal=1 reason=OK idx=0 epoch=1001 cml_len=656 lt_count=1 due_after=0
+CML0_BEGIN
+<shakti_cml version="1" slot="9" epoch="1001" beat="1" tick_slot="4" tools="10" prev="0000000000000000">
+<item id="1" q="q01_goal" a="hold_law"/>
+<item id="2" q="q02_clock" a="beat_exact"/>
+<item id="3" q="q03_sight" a="rgb_valid"/>
+<item id="4" q="q04_sound" a="pcm_valid"/>
+<item id="5" q="q05_gate" a="zero_drop"/>
+<item id="6" q="q06_queue" a="aligned"/>
+<item id="7" q="q07_mem" a="lt_intact"/>
+<item id="8" q="q08_ram" a="copy_only"/>
+<item id="9" q="q09_tools" a="ten_calls"/>
+<item id="10" q="q10_err" a="none"/>
+<item id="11" q="q11_drift" a="zero"/>
+<item id="12" q="q12_conf" a="hundred"/>
+<item id="13" q="q13_next" a="proceed"/>
+</shakti_cml>
+CML0_END
+R6 tools=20 seal=0 reason=EPOCH_ORDER lt_count=1 due_after=1
+R7 tools=20 seal=1 reason=OK idx=1 epoch=1002 cml_len=656 lt_count=2 due_after=0
+VERIFY chain_ok=1 c0_prev_zero=1 c1_prev_eq_c0=1 hashes_distinct=1 find_1001=0 find_1002=1 find_9999=-1
