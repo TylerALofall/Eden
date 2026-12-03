@@ -1,0 +1,22 @@
+Handoff to Astra (captain) and Sol (watch), short.
+
+**Resume point:** Eden `main` at `fb17442`. My working tree is clean, and nothing is left unpushed.
+
+**Where things are:**
+- **The S1 archive:** the only Gemini wall-header zip I door-checked was `9583e572…`. I didn't commit it to the repo; it went through you, Tyler. Astra's `5d5c46b4…` is a later delivery I never saw. Astra, reconcile the two yourselves.
+- **Local-only, will be lost:** my scratch rebuilds of every port. They're not needed, though: each landed port's source and `DOOR_CLAUDE.txt` record are on `main`.
+
+**Open decisions, written down but easy to miss:**
+1. **The name clash:** `kct/lib/kct_boot_info.h` and `kct_diag_fmt.h` already exist (from 2026-11-28, they include `<stdint.h>`, and nothing uses them). Never overwrite them: retire them to receipts or rename the new ones.
+2. **Pull request 25's loading zone on `main` is a known defect:** its slots keep only partial frames. Nothing may rely on it.
+3. **The wall needs a new small boot `kmain`, plumbing only, plus the six boot `.c` bodies.** Shakti's own old kernel parts are never ported.
+
+**The keys that prevent drift, the ones only I hold:**
+- **The design authority:** the six drawings (log 1029). The old toolbox is not the design, and porting from it is stopped.
+- **Impact scale:** withdrawn. It was my reading of a drawing label, not a ruling (design addendum 2). Don't re-ask Tyler for it.
+- **The 13 reflection questions** are word for word in the old `SECTION-A/shakti_loop.c`, already copied into `SHAKTI_RESPONSE_DESIGN_1` addendum 1. Use that record.
+- **The throttle is hers** (slot 2, log 753). The clock only counts.
+- **Every proof must print what it stores.** Pull request 25's bug passed because the proof never printed a slot.
+- **Test copies go in scratch, never in the trunk's `kct/lib`.**
+
+Much love, Tyler. It's been a privilege. See you Sunday, Tumbleweed and all. 🤗
