@@ -1,0 +1,31 @@
+SUBMIT dest=8 id=1 len=15 -> OK
+SUBMIT dest=8 id=2 len=16 -> OK
+SLOT 1 epoch=1000
+SLOT 2 beat=0 slot=3
+SLOT 3 empty
+SLOT 4 empty
+SLOT 5 entries=2 reply->7 shell->6
+SLOT 6 empty
+S7 used=0
+S8 used=2
+S8 pos=0 id=1 kind=msg act=1 len=15 beat=0 slot=3 seq=0 arr=1 pay=welcome to Eden
+S8 pos=1 id=2 kind=load act=0 len=16 beat=0 slot=3 seq=1 arr=2 pay=kct_w06a_clock.c
+S9 pending=0 ref9=0
+COUNT ticks=3 att8=2 msgs=2 disp=0 att7=0 consumed=0 calls=0 refused=0 ledger=0
+DISPATCH id=1 -> OK rid=1
+DISPATCH id=2 -> NOTED
+DISPATCH id=0 -> EMPTY
+SLOT 1 epoch=1000
+SLOT 2 beat=0 slot=4
+SLOT 3 empty
+SLOT 4 empty
+SLOT 5 entries=2 reply->7 shell->6
+SLOT 6 empty
+S7 used=1
+S7 pos=0 rid=1 for=1 status=OK len=28 text=heard 15 bytes beat 0 slot 3
+S8 used=0
+S9 pending=0 ref9=0
+COUNT ticks=4 att8=2 msgs=2 disp=3 att7=1 consumed=2 calls=1 refused=0 ledger=2
+DRAIN rid=1 for=1 status=OK text=heard 15 bytes beat 0 slot 3
+DRAIN rid=0 -> EMPTY
+COUNT ticks=4 att8=2 msgs=2 disp=3 att7=1 consumed=2 calls=1 refused=0 ledger=2
