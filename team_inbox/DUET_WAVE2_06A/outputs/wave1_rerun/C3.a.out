@@ -1,0 +1,11 @@
+M1 LT_SEAL lt_count=5 c0_len=64 seal_zero=0
+LT0_BEGIN
+<shakti_cml version="1" epoch="101" score="2" summary="cap_a"/>
+LT0_END
+M2 ST_FILL ok_101=1 ok_102=1 ok_103=1 ok_999=0 s0=101:4 s1=102:2 s2=103:6
+M3 ST_SCORE_WIN ok_104=1 s0=101:4 s1=104:4 s2=103:6
+M4 ST_TIEBREAK ok_105=0 ok_106=1 s0=106:4 s1=104:4 s2=103:6
+M5 ST_RECALL ok=1 s0=106:4 s1=104:7 s2=103:6
+M6 ST_DECAY4 s0=0:0 s1=104:3 s2=103:2 decay_evicts=1
+M7 ST_DECAY6 s0=0:0 s1=104:1 s2=0:0 decay_evicts=2
+M8 VERIFY lt_count=6 lt_bytes_untouched=1 lt_hashes_untouched=1 reload_103=1 s0=103:6

@@ -1,0 +1,39 @@
+SUBMIT dest=8 id=31 len=15 -> OK
+DISPATCH id=31 -> OK rid=1
+DRAIN rid=1 for=31 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=32 len=15 -> OK
+DISPATCH id=32 -> OK rid=2
+DRAIN rid=2 for=32 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=33 len=15 -> OK
+DISPATCH id=33 -> OK rid=3
+DRAIN rid=3 for=33 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=34 len=15 -> OK
+DISPATCH id=34 -> OK rid=4
+DRAIN rid=4 for=34 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=35 len=15 -> OK
+DISPATCH id=35 -> OK rid=5
+DRAIN rid=5 for=35 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=36 len=15 -> OK
+DISPATCH id=36 -> OK rid=6
+DRAIN rid=6 for=36 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=37 len=15 -> OK
+DISPATCH id=37 -> OK rid=7
+DRAIN rid=7 for=37 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=38 len=15 -> OK
+DISPATCH id=38 -> OK rid=8
+DRAIN rid=8 for=38 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=39 len=15 -> OK
+DISPATCH id=39 -> OK rid=9
+DRAIN rid=9 for=39 status=OK text=heard 15 bytes beat 0 slot 0
+SUBMIT dest=8 id=40 len=15 -> OK
+DISPATCH id=40 -> OK rid=10
+CLOCK beat=0 slot=61 epoch=1000 ticks=61
+CLOCK beat=0 slot=62 epoch=1000 ticks=62
+CLOCK beat=0 slot=63 epoch=1000 ticks=63
+CLOCK beat=1 slot=0 epoch=1000 ticks=64
+CLOCK beat=1 slot=1 epoch=2000 ticks=65
+S7 used=1
+S7 pos=0 rid=10 for=40 status=OK len=28 text=heard 15 bytes beat 0 slot 0
+S9 pending=1 ref9=0
+S9 group=1 calls=1-10 beat=0 slot=0
+COUNT ticks=65 att8=10 msgs=10 disp=10 att7=10 consumed=10 calls=10 refused=0 ledger=10

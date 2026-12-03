@@ -1,0 +1,9 @@
+G1 REFUSED grp=0 q_mask=3 req_mask=7 taken=0 held=0 out_ord=999 out_pos64=999
+G2 REFUSED grp=2 q_mask=6 req_mask=6 taken=0 held=1 out_ord=999 out_pos64=999
+G3 CONVERGENCE_NOW grp=2 order=2 mask=6 beat=0 slot=5 pos64=5 taken=1
+G4 REFUSED grp=2 q_mask=6 req_mask=6 taken=1 held=0 out_ord=999 out_pos64=999
+G5 CONVERGENCE_NOW grp=1 order=3 mask=1 beat=0 slot=5 pos64=5 taken=1
+G6 REFUSED grp=0 q_mask=7 req_mask=7 taken=0 held=0 out_ord=999 out_pos64=999
+G7 CONVERGENCE_NOW grp=0 order=1 mask=7 beat=0 slot=5 pos64=5 taken=1
+G8 NEXT_NONE out_grp=999 out_ord=999 out_pos64=999
+END released=3 refused=5 g0_taken=1 g1_taken=1 g2_taken=1 g3_taken=0

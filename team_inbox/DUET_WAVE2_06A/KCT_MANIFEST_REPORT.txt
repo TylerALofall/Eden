@@ -1,0 +1,15 @@
+EMPTY 0 outputs/run1/bad.out
+EMPTY 0 outputs/run1/calls.err
+EMPTY 0 outputs/run1/clock.err
+EMPTY 0 outputs/run1/edges.err
+EMPTY 0 outputs/run1/map.err
+EMPTY 0 outputs/run1/none.out
+EMPTY 0 outputs/run1/route.err
+EMPTY 0 outputs/run1/validator.err
+EMPTY 0 outputs/run2/calls.err
+EMPTY 0 outputs/run2/clock.err
+EMPTY 0 outputs/run2/edges.err
+EMPTY 0 outputs/run2/map.err
+EMPTY 0 outputs/run2/route.err
+EMPTY 0 outputs/run2/validator.err
+TOTALS files 53 same 53 changed 0 added 0 missing 0 empty 14 text_no_final_newline 0

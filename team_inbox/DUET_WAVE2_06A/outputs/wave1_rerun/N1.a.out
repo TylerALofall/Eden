@@ -1,0 +1,7 @@
+S2_CLOCK beat=0 slot=4 pos64=4 frame_due=1 frame_idx=2
+S3_EYES_OK w=2 h=1 bytes=6 hash=5d3b27f8448c286b
+S3_EARS_OK ch=1 sb=2 rate=128 bytes=4 hash=64fc106c2ddc31ff
+S3_QUEUE_ENQ group=0 mask=3 submitted=2 rejected=0
+S3_AFTER_CLOBBER slot0_hash=5d3b27f8448c286b slot1_hash=64fc106c2ddc31ff
+S3_DUP_REFUSED ok=0 submitted=2 rejected=1
+S3_PIPELINE_PASS

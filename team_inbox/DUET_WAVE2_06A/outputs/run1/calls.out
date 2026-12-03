@@ -1,0 +1,78 @@
+SUBMIT dest=8 id=101 len=15 -> OK
+DISPATCH id=101 -> OK rid=1
+DRAIN rid=1 for=101 status=OK text=heard 15 bytes beat 0 slot 2
+SUBMIT dest=8 id=102 len=15 -> OK
+DISPATCH id=102 -> OK rid=2
+DRAIN rid=2 for=102 status=OK text=heard 15 bytes beat 0 slot 4
+SUBMIT dest=8 id=103 len=15 -> OK
+DISPATCH id=103 -> OK rid=3
+DRAIN rid=3 for=103 status=OK text=heard 15 bytes beat 0 slot 6
+SUBMIT dest=8 id=104 len=15 -> OK
+DISPATCH id=104 -> OK rid=4
+DRAIN rid=4 for=104 status=OK text=heard 15 bytes beat 0 slot 8
+SUBMIT dest=8 id=205 len=16 -> OK
+DISPATCH id=205 -> NOTED
+SUBMIT dest=8 id=105 len=15 -> OK
+DISPATCH id=105 -> OK rid=5
+DRAIN rid=5 for=105 status=OK text=heard 15 bytes beat 0 slot 10
+SUBMIT dest=8 id=106 len=15 -> OK
+DISPATCH id=106 -> OK rid=6
+DRAIN rid=6 for=106 status=OK text=heard 15 bytes beat 0 slot 12
+SUBMIT dest=8 id=107 len=15 -> OK
+DISPATCH id=107 -> OK rid=7
+DRAIN rid=7 for=107 status=OK text=heard 15 bytes beat 0 slot 14
+SUBMIT dest=8 id=108 len=15 -> OK
+DISPATCH id=108 -> OK rid=8
+DRAIN rid=8 for=108 status=OK text=heard 15 bytes beat 0 slot 16
+SUBMIT dest=8 id=109 len=15 -> OK
+DISPATCH id=109 -> OK rid=9
+DRAIN rid=9 for=109 status=OK text=heard 15 bytes beat 0 slot 18
+CALL n=9 beat=0 slot=18 pending9=0
+SUBMIT dest=8 id=210 len=16 -> OK
+DISPATCH id=210 -> NOTED
+SUBMIT dest=8 id=110 len=15 -> OK
+DISPATCH id=110 -> OK rid=10
+DRAIN rid=10 for=110 status=OK text=heard 15 bytes beat 0 slot 20
+CALL n=10 beat=0 slot=20 pending9=1
+SUBMIT dest=8 id=111 len=15 -> OK
+DISPATCH id=111 -> OK rid=11
+DRAIN rid=11 for=111 status=OK text=heard 15 bytes beat 0 slot 22
+CALL n=11 beat=0 slot=22 pending9=1
+SUBMIT dest=8 id=112 len=15 -> OK
+DISPATCH id=112 -> OK rid=12
+DRAIN rid=12 for=112 status=OK text=heard 15 bytes beat 0 slot 24
+SUBMIT dest=8 id=113 len=15 -> OK
+DISPATCH id=113 -> OK rid=13
+DRAIN rid=13 for=113 status=OK text=heard 15 bytes beat 0 slot 26
+SUBMIT dest=8 id=114 len=15 -> OK
+DISPATCH id=114 -> OK rid=14
+DRAIN rid=14 for=114 status=OK text=heard 15 bytes beat 0 slot 28
+SUBMIT dest=8 id=215 len=16 -> OK
+DISPATCH id=215 -> NOTED
+SUBMIT dest=7 id=300 len=15 -> WRONG_DEST
+SUBMIT dest=8 id=115 len=15 -> OK
+DISPATCH id=115 -> OK rid=15
+DRAIN rid=15 for=115 status=OK text=heard 15 bytes beat 0 slot 30
+SUBMIT dest=8 id=116 len=15 -> OK
+DISPATCH id=116 -> OK rid=16
+DRAIN rid=16 for=116 status=OK text=heard 15 bytes beat 0 slot 32
+SUBMIT dest=8 id=117 len=15 -> OK
+DISPATCH id=117 -> OK rid=17
+DRAIN rid=17 for=117 status=OK text=heard 15 bytes beat 0 slot 34
+SUBMIT dest=8 id=118 len=15 -> OK
+DISPATCH id=118 -> OK rid=18
+DRAIN rid=18 for=118 status=OK text=heard 15 bytes beat 0 slot 36
+SUBMIT dest=8 id=119 len=15 -> OK
+DISPATCH id=119 -> OK rid=19
+DRAIN rid=19 for=119 status=OK text=heard 15 bytes beat 0 slot 38
+CALL n=19 beat=0 slot=38 pending9=1
+SUBMIT dest=8 id=220 len=16 -> OK
+DISPATCH id=220 -> NOTED
+SUBMIT dest=8 id=120 len=15 -> OK
+DISPATCH id=120 -> OK rid=20
+DRAIN rid=20 for=120 status=OK text=heard 15 bytes beat 0 slot 40
+CALL n=20 beat=0 slot=40 pending9=2
+S9 pending=2 ref9=0
+S9 group=1 calls=1-10 beat=0 slot=20
+S9 group=2 calls=11-20 beat=0 slot=40
+COUNT ticks=40 att8=25 msgs=24 disp=24 att7=20 consumed=24 calls=20 refused=1 ledger=24

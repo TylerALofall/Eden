@@ -1,0 +1,20 @@
+BUILD w1_kct_s3_pipeline_test.c -> out/w1_N1_c lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_s3_pipeline_test.c -> out/w1_N1_d lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_shakti_loop_s6.c -> out/w1_N2_c lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_shakti_loop_s6.c -> out/w1_N2_d lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_shakti_converge.c -> out/w1_C1_c lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_shakti_converge.c -> out/w1_C1_d lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_shakti_reflect.c -> out/w1_C2_c lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_shakti_reflect.c -> out/w1_C2_d lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_shakti_mem_split.c -> out/w1_C3_c lane=0 m0=0 hex2=0
+  G vs a exit 0
+BUILD w1_kct_shakti_mem_split.c -> out/w1_C3_d lane=0 m0=0 hex2=0
+  G vs a exit 0
