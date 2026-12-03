@@ -1,4 +1,4 @@
 kct_cshell (kct/team/tools/kct_cshell, trunk 7de60b8), run in this folder: printf 'check SHA256.txt\n' | kct_cshell -> exit 0
 OK: check SHA256.txt files 53 same 53 changed 0 added 0 missing 0 empty 14 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
-empty 14 = the 14 zero-byte stderr captures in outputs/run1 and outputs/run2 (every case and the validator wrote nothing to stderr).
+empty 14 = 12 zero-byte stderr captures (outputs/run1 and outputs/run2: five cases and the validator, each run) plus outputs/run1/bad.out and none.out (the unknown-case and no-argument runs, exit 2, no output by design).
 The shell itself wrote KCT_MANIFEST_REPORT.txt and CSHELL_LOG.txt here; both kept as it wrote them.
