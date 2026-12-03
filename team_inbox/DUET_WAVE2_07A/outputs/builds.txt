@@ -1,0 +1,12 @@
+BUILD kct_school_inventory.c -> out/kct_school_inventory_a lane=0 m0=0 hex2=0
+BUILD kct_school_inventory.c -> out/kct_school_inventory_b lane=0 m0=0 hex2=0
+BUILD kct_inv_fixture.c -> out/kct_inv_fixture_a lane=0 m0=0 hex2=0
+BUILD kct_inv_fixture.c -> out/kct_inv_fixture_b lane=0 m0=0 hex2=0
+BUILD kct_same_g.c -> out/kct_same_g_a lane=0 m0=0 hex2=0
+BUILD kct_same_g.c -> out/kct_same_g_b lane=0 m0=0 hex2=0
+BUILD kct_qa_validate.c -> out/kct_qa_validate_a lane=0 m0=0 hex2=0
+BUILD kct_qa_validate.c -> out/kct_qa_validate_b lane=0 m0=0 hex2=0
+SAME kct_school_inventory exit 0
+SAME kct_inv_fixture exit 0
+SAME kct_same_g exit 0
+SAME kct_qa_validate exit 0

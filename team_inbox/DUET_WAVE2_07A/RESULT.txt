@@ -1,0 +1,77 @@
+RESULT - Wave 2 job 07A (school inventory before conversion, lessons 0-10). For Sol.
+Builder: Duet (Claude). The order names Neon as owner; Tyler assigned the Wave 2 jobs to Duet builders on 2026-12-03.
+Hand-in branch claude/project-thread-40a49q (this Duet thread's branch; never main, never merged), then added on top
+of claude/wave2-duet. Base: Eden main 7de60b8b8a0eee36a102a45eed1790c739857b33. Orders: sol/wave1-review-wave2-orders
+12844f4 (team_inbox/NEON_WAVE2/S7_SCHOOL.txt 07A and README.md). Predictions: PREDICT.txt, commit 7510399, pushed alone
+before any build or run. Prior dependency IDs: none (07A is "now for read-only inventory"). Read only: nothing in the
+trunk's kct/school was written.
+
+WHAT WAS ADDED
+ src/kct_school_inventory.c  KCT C: reads LIBRARY_INDEX.txt and only the files it names (no directory listing), the
+                             class list, MISSING.txt, HER_WORDS_1, the vault index and the dictionary render 2; writes
+                             one report (create-new). Exit 0 / 1 integrity fault / 2 refused, nothing written.
+ src/kct_inv_fixture.c       KCT C: writes the planted fixtures (text, add, flip)
+ src/build.sh, src/cases.sh  host sh launchers; decide nothing
+ INVENTORY_REPORT_07A.txt    the report on the real library (203 lines) = outputs/run1/report
+ predict_material/           the host awk that wrote the predicted report (eyes, before any run)
+ outputs/, chart5/, corrected/ (the two failed tries and what fixed them), FUNCTION_RECORDS_07A.txt
+
+THE LEDGER, LESSON BY LESSON (from INVENTORY_REPORT_07A.txt; learning order = the index's order, checked ascending)
+ L0 prenatal  DEFINED, 3 layers, 61 records 0.1.1-0.3.8, 19 words (19 new), 25 earlier links resolved, 0 bad,
+              0 voices missing, 8 silent by design, 45 with no picture by design, 19 ambiguous, first fail none
+ L1 counting  DEFINED, 4 layers, 22 records 1.1.1-1.4.10, 12 words (11 new), 22 links, 0 bad, 10 voices missing,
+              10 ambiguous, first fail sound/1.4.1.wav (declared missing voice)
+ L2 abc       DEFINED, 3 layers, 63 records 2.1.1-2.3.11, 11 words (0 new), 106 links, 0 bad, 11 ambiguous, none
+ L3 colors    DEFINED, 2 layers, 8 records 3.1.1-3.2.5, 8 words (0 new), 16 links, 0 bad, 8 ambiguous, none
+ L4 shapes    DEFINED, 2 layers, ONE EMPTY (4.2 "more", TO FILL), 4 records 4.1.1-4.1.4, 4 words (4 new), 0 links,
+              4 voices missing, 2 ambiguous, first fail sound/4.1.1.wav (declared missing voice)
+ L5 math      DEFINED, 5 layers, 3,206 records 5.1.1-5.5.800, 0 words, 231,626 links, 0 bad, 1 voice missing
+              (5.1.6 "?"), 3,200 cards silent by design, first fail sound/5.1.6.wav (declared missing voice)
+ L6-L10       ABSENT: no LESSON line in the class list and no index line (an absent lesson, not an empty one);
+              first fail "class list (no LESSON n)"
+ Every one of the 3,364 item files equals its index fingerprint; every one of the 231,795 pointers points earlier in
+ learning order at a record that exists; 0 pictures missing; MISSING.txt agrees with the index both ways. FAULTS 0.
+ RANGE 0-10 NOT CLAIMED: lessons 6-10 have no records, layer 4.2 is empty, 15 voices are missing.
+ Planted foes caught: one changed byte in items/0.1.1.xml -> exit 1, lesson 0 first fail "items/0.1.1.xml
+ (fingerprint differs from the index)"; a forward pointer "char @2.3.5" added to sight/2.3.2.word -> exit 1,
+ lesson 2 links_bad 1, first fail "sight/2.3.2.word (forward pointer)". Existing out file and a missing render:
+ refused exit 2, nothing written.
+
+WORDS: 34 taught words, the same 34 in the same order as HER_WORDS_1's baseline (zero..ten, the 8 colors, dot,
+ unit rod flat cube, ten thousand .. billion, triangle square pentagon hexagon). Senses in the render (WordNet +
+ Wiktionary): 30 words have more than one; one sense only: ten million, hundred million, pentagon, hexagon.
+ Each WORD line lists every address that teaches the word (its context references).
+MEDIA by fingerprint: 50 voices and 68 pictures, each genuine file once (no two the same bytes); 208 bindings
+ (140 voice: 50 own + 90 pointers; 68 picture). 45 voices are shared (every lesson 0 voice); 36 of them are shared by
+ different spellings: zero..nine with 0..9 and A..Z with a..z. Same sound, same spelling (ten, the colors) is
+ shown apart from different spelling (marked "different spelling" on its SOUND line). 3,243 recipes, 231,697 recipe
+ pointers. Prenatal media are listed by fingerprint and the names the items themselves carry; nothing is inferred.
+
+RECORDING LIST FOR TYLER (one per spoken title, learning order; WAV 16,000 Hz mono 16-bit as RECORDING_LIST_1)
+  1 "unit" unit.wav (1.4.1)        2 "rod" rod.wav (1.4.2)          3 "flat" flat.wav (1.4.3)
+  4 "cube" cube.wav (1.4.4)        5 "ten thousand" ten_thousand.wav (1.4.5)
+  6 "hundred thousand" hundred_thousand.wav (1.4.6)                 7 "million" million.wav (1.4.7)
+  8 "ten million" ten_million.wav (1.4.8)                           9 "hundred million" hundred_million.wav (1.4.9)
+ 10 "billion" billion.wav (1.4.10) 11 "triangle" triangle.wav (4.1.1) 12 "square" square.wav (4.1.2)
+ 13 "pentagon" pentagon.wav (4.1.3) 14 "hexagon" hexagon.wav (4.1.4)
+ 15 "?" (5.1.6) - TITLE UNCERTAIN: the item name is the mark "?"; MISSING.txt names the file 5.1.6.wav;
+    RECORDING_LIST_1.txt calls it question.wav "question". The vault holds none of the 15 (it has "hundred" alone).
+
+GAPS AND DISAGREEMENTS FOR THE TEAM (not decided here)
+ G1 The reviewed one-shape specimen for lesson 0 and red (EDEN_ONE_SHAPE_REVIEW.cml.xml, log 986) is not in the
+    trunk, claude/wave2-duet or 12844f4. 07B needs it.
+ G2 The dictionary render 2 is not in the trunk; remade here in scratch, sha256 c7789be1...c6c48 == log 995.
+ G3 Lessons 6-10 do not exist in the class list; 4.2 is TO FILL. Only Tyler adds lessons (S7 order).
+ G4 Items 0.1.38-0.1.45 (the 8 color words) still describe themselves "color word voice key awaiting recording",
+    but their voices are filed (log 977) and pass. A sealed record that no longer matches; the item text is not
+    edited here.
+ G5 Every word points at the whole dictionary entry (/forms/.../end), not at a sense; 30 of 34 have several senses.
+    Which sense a lesson teaches is not recorded anywhere; the context references are the teaching addresses only.
+ G6 Not checked by 07A: the class list's member names against the records of each layer (only lesson and layer
+    numbers are checked); the item file's own sight and sound fields against the index (only its fingerprint);
+    the key tree refs inside HER_WORDS_1; kct/school/voice/S101-S137 (the step 004 chain).
+ G7 The order's owner is Neon; done by Duet on Tyler's word. 07A's README "Use indexed paths" holds: no listing used.
+
+HANDOFF: job 07A | revision: this branch over 7de60b8 | prior dependency IDs: none | measured: above, RUN_LOG.txt |
+ open checks: Sol's independent check; G1-G6 | next ready job: 07B (needs 07A and 04A; Neon's 04A receipt is his claim,
+ not yet verified by Sol) - its specimen G1 is missing, so 07B starts with the independent order checks.

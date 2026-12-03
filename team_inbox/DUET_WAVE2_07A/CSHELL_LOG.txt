@@ -1,0 +1,1 @@
+OK: check SHA256.txt files 163 same 163 changed 0 added 0 missing 0 empty 86 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt

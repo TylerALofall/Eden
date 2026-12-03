@@ -1,0 +1,25 @@
+B2 EXIT 0 | out/kct_inv_fixture_b/a.elf text run2/pa aaa
+B2 EXIT 0 | out/kct_inv_fixture_b/a.elf text run2/pb bbb
+B2cmp EXIT 1 | out/kct_same_g_b/a.elf pa pb
+F1 EXIT 1 | out/kct_inv_fixture_b/a.elf text run2/pa zzz
+F1cmp EXIT 0 | out/kct_same_g_b/a.elf pa exp/pa
+P1 EXIT 0 | out/kct_school_inventory_b/a.elf in/lib_p in/CLASS_LIST_1.txt in/HER_WORDS_1.cml.xml in/VAULT_INDEX.txt ../dict/DICTIONARY_2.cml.xml run2/report
+P1cmp EXIT 0 | out/kct_same_g_b/a.elf report exp/report
+P1out EXIT 0 | out/kct_same_g_b/a.elf P1.out exp/p1.out
+P1err EXIT 0 | out/kct_same_g_b/a.elf P1.err exp/empty
+R1 EXIT 2 | out/kct_school_inventory_b/a.elf in/lib_p in/CLASS_LIST_1.txt in/HER_WORDS_1.cml.xml in/VAULT_INDEX.txt ../dict/DICTIONARY_2.cml.xml run2/report
+R1err EXIT 0 | out/kct_same_g_b/a.elf R1.err exp/r1.err
+R1out EXIT 0 | out/kct_same_g_b/a.elf R1.out exp/empty
+R1keep EXIT 0 | out/kct_same_g_b/a.elf report exp/report
+R2fix EXIT 0 | out/kct_inv_fixture_b/a.elf flip in/lib_p/items/0.1.1.xml run2/lib_r2/items/0.1.1.xml 1
+R2fixcmp EXIT 1 | out/kct_same_g_b/a.elf run2/lib_r2/items/0.1.1.xml in/lib_p/items/0.1.1.xml
+R2 EXIT 1 | out/kct_school_inventory_b/a.elf run2/lib_r2 in/CLASS_LIST_1.txt in/HER_WORDS_1.cml.xml in/VAULT_INDEX.txt ../dict/DICTIONARY_2.cml.xml run2/report_r2
+R2cmp EXIT 0 | out/kct_same_g_b/a.elf report_r2 exp/r2
+R2out EXIT 0 | out/kct_same_g_b/a.elf R2.out exp/r2.out
+R3fix EXIT 0 | out/kct_inv_fixture_b/a.elf add run2/lib_r3/sight/2.3.2.word char @2.3.5
+R3 EXIT 1 | out/kct_school_inventory_b/a.elf run2/lib_r3 in/CLASS_LIST_1.txt in/HER_WORDS_1.cml.xml in/VAULT_INDEX.txt ../dict/DICTIONARY_2.cml.xml run2/report_r3
+R3cmp EXIT 0 | out/kct_same_g_b/a.elf report_r3 exp/r3
+R3out EXIT 0 | out/kct_same_g_b/a.elf R3.out exp/r3.out
+R4 EXIT 2 | out/kct_school_inventory_b/a.elf in/lib_p in/CLASS_LIST_1.txt in/HER_WORDS_1.cml.xml in/VAULT_INDEX.txt run2/no_such_render run2/report_r4
+R4err EXIT 0 | out/kct_same_g_b/a.elf R4.err exp/r4.err
+R4none EXIT 1 | out/kct_inv_fixture_b/a.elf add run2/report_r4 x

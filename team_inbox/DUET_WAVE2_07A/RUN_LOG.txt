@@ -1,0 +1,55 @@
+RUN LOG - Wave 2 job 07A, Duet, 2026-12-03 UTC. Every exit below was watched.
+S = the scratch folder of this session; B = S/w/bench (frozen layout: kct/lane_fixed, kct/menu, layer5_m0,
+layer3_hex2_gen2 linked from the trunk at main 7de60b8; kct/lib a real scratch folder holding copies of kct_arg.c,
+kct_argc.c, kct_sha256.c and KCT_HEADERS.txt). G = kct_same_g (built here from brick3_3). Predictions:
+PREDICT.txt, commit 7510399 on claude/project-thread-40a49q, committed and pushed ALONE before any build or run.
+
+RESUMED IN A FRESH SESSION. The first session on this job ran out of context before committing anything; no branch
+claude/wave2-07a* and no local work survived. Everything below was done in this session.
+
+ 1 inputs (INPUTS_SHA256.txt; read in place at 7de60b8 or as scratch copies, never written): the library, the
+   class list, HER_WORDS_1, the vault index, MISSING.txt. The trunk's kct/school was not changed (git status clean).
+   Missing source: the one-shape specimen for lesson 0 and red is not in the trunk, claude/wave2-duet or 12844f4.
+ 2 the dictionary render 2 (not in the trunk) remade in S/dict with the trunk's kct_gunzip (exit 0) and
+   kct_dictcml (exit 0) as in WO_TEAM_STRESS_DICTIONARY_1 section 3c: 146,397,009 bytes, sha256 c7789be1...c6c48
+   == PREDICT 1 and the stress order's render. Its printed counts are outputs/dictcml.out.
+ 3 BUILD TRY 1 (corrected/try1/builds.txt): kct_inv_fixture, kct_same_g, kct_qa_validate 0/0/0 twice;
+   kct_school_inventory REFUSED lane 20 ("m2: error 20 at byte 6596"), m0 0, hex2 0, both builds. Cause, found by
+   compiling truncated copies (function boundaries) and small probes: (a) an array size written as an expression
+   (char s_fail[16 * 160], m_sha[NM * 32], w_les[NW * 16]) -> error 20; (b) identifiers with a capital letter
+   (L, curL; A-27: identifiers lowercase) -> error 5 once (a) was fixed. Fixed in the source: literal sizes
+   2560, 16384, 4096; L -> le, curL -> curle. No compiler or tool was changed.
+ 4 BUILD TRY 2: all four 0/0/0 twice. RUN TRY 2 (corrected/try2/): P1 exit 1, stdout "... faults 90", the report
+   differed from the prediction in 17 lines. Two defects of mine, both in kct_school_inventory.c:
+   (a) a voice pointer's target was looked up with akey(..., &n, &n, &n) - one variable for lesson, layer and
+       member, so the key was wrong and every one of the 90 voice pointers read as "voice pointer to an item with no
+       voice of its own" (the first_fail of lessons 0, 1, 2, 3). Fixed with three variables ta, tb, tc.
+   (b) senses: the program counted only WordNet senses (end/<pos>/<k>/<j>); the render keeps a Wiktionary entry as
+       end/<kind>/<k>/senses/<j>, which PREDICT's definition (WordNet + Wiktionary) includes. Fixed: a digit item
+       four levels under end inside an item named senses also counts. corrected/try2/report_vs_predicted.diff
+       (host diff, eyes) shows both: zero 10 vs 12, one 9 vs 25, ..., ten million 0 vs 1, hundred million 0 vs 1.
+   The prediction was not changed. The fixed source is src/kct_school_inventory.c (sha256 cdf9308e...).
+ 5 BUILDS (outputs/builds.txt): four sources twice each in fresh paths, all lane 0 m0 0 hex2 0; G a b exit 0 for all
+   four. ELF sha256 (first 16): kct_school_inventory f5c4f4e466f0045e, kct_inv_fixture 2932433334ddedc9,
+   kct_same_g a6fe2473053a1038, kct_qa_validate 900eba543466c8db (the last two equal 03A's and 05A's receipts).
+   Standard error of the chain: only kct_cc's include report lines.
+ 6 run 1: sh src/cases.sh S/w a S/w/run1 (outputs/run1/log.txt, 25 EXIT lines). Every exit equals PREDICT.txt:
+   B2 text 0, text 0, G pa pb 1 (planted unequal pair). F1 text over pa 1, G pa "aaa" 0 (no overwrite).
+   P1 exit 0; G report vs the EXPECTED REPORT block (203 lines, including all 34 senses) 0; stdout 0; stderr empty 0.
+   R1 exit 2; stderr == predicted 0; stdout empty 0; G report still == expected 0.
+   R2 flip 0; G flipped vs original 1 (the foe is real); R2 exit 1; G report_r2 vs predicted 0; stdout 0.
+   R3 add 0; R3 exit 1; G report_r3 vs predicted 0; stdout 0.
+   R4 exit 2; stderr == predicted 0; kct_inv_fixture add <report_r4> exit 1 (the report was not made).
+ 7 run 2: sh src/cases.sh S/w b S/w/run2 (the b binaries, a fresh folder): the same 25 exits. Every one of the 64
+   files of run 1 compared with run 2 by G: 64 exit 0 (outputs/run_compare.txt; run 2's log compared after host sed
+   changed _b to _a and run2 to run1, outputs/run2_log_as_a.txt).
+ 8 Chart 5 (chart5/): kct_qa_validate_a FUNCTION_RECORDS_07A.txt -> "VALID_OK lines=48" exit 0 (1 header, 47 data
+   rows: 40 functions of kct_school_inventory.c, 7 of kct_inv_fixture.c); _b the same. Planted bad records, each
+   refused exit 1: foe_8fields ("ERR line 2: expected 9 fields"), foe_order ("ERR line 3: function_order out of
+   sequence").
+ 9 SHA256.txt checked by our shell kct_cshell (CSHELL_LOG.txt, KCT_MANIFEST_REPORT.txt written by it).
+
+PREDICTION SCORE: after the two corrected defects of step 4, every predicted exit, byte and comparison was met,
+including the 34 sense counts that PREDICT marked moderate confidence. One wording slip in PREDICT section 7 (the
+invariants): it says "140 bindings"; that is the voice bindings (50 own + 90 pointers). The report's MEDIA line counts
+voice and picture bindings together, 208 (140 + 68), and that line was predicted byte for byte in the EXPECTED REPORT.

@@ -1,0 +1,160 @@
+2c2
+< LESSON 0 | DEFINED | layers 3 | empty_layers 0 | records 61 | first 0.1.1 | last 0.3.8 | words 19 | new_words 19 | links_ok 25 | links_bad 0 | voices_missing 0 | sound_none 8 | pictures_missing 0 | sight_none 45 | ambiguous 19 | first_fail items/0.3.1.xml (voice pointer to an item with no voice of its own)
+---
+> LESSON 0 | DEFINED | layers 3 | empty_layers 0 | records 61 | first 0.1.1 | last 0.3.8 | words 19 | new_words 19 | links_ok 25 | links_bad 0 | voices_missing 0 | sound_none 8 | pictures_missing 0 | sight_none 45 | ambiguous 19 | first_fail none
+6c6
+< LESSON 1 | DEFINED | layers 4 | empty_layers 0 | records 22 | first 1.1.1 | last 1.4.10 | words 12 | new_words 11 | links_ok 22 | links_bad 0 | voices_missing 10 | sound_none 1 | pictures_missing 0 | sight_none 0 | ambiguous 10 | first_fail items/1.2.1.xml (voice pointer to an item with no voice of its own)
+---
+> LESSON 1 | DEFINED | layers 4 | empty_layers 0 | records 22 | first 1.1.1 | last 1.4.10 | words 12 | new_words 11 | links_ok 22 | links_bad 0 | voices_missing 10 | sound_none 1 | pictures_missing 0 | sight_none 0 | ambiguous 10 | first_fail sound/1.4.1.wav (declared missing voice)
+11c11
+< LESSON 2 | DEFINED | layers 3 | empty_layers 0 | records 63 | first 2.1.1 | last 2.3.11 | words 11 | new_words 0 | links_ok 106 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 11 | first_fail items/2.1.1.xml (voice pointer to an item with no voice of its own)
+---
+> LESSON 2 | DEFINED | layers 3 | empty_layers 0 | records 63 | first 2.1.1 | last 2.3.11 | words 11 | new_words 0 | links_ok 106 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 11 | first_fail none
+15c15
+< LESSON 3 | DEFINED | layers 2 | empty_layers 0 | records 8 | first 3.1.1 | last 3.2.5 | words 8 | new_words 0 | links_ok 16 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 8 | first_fail items/3.1.1.xml (voice pointer to an item with no voice of its own)
+---
+> LESSON 3 | DEFINED | layers 2 | empty_layers 0 | records 8 | first 3.1.1 | last 3.2.5 | words 8 | new_words 0 | links_ok 16 | links_bad 0 | voices_missing 0 | sound_none 0 | pictures_missing 0 | sight_none 0 | ambiguous 8 | first_fail none
+33,45c33,45
+< WORD 1 | zero | senses 10 | taught 0.1.1 2.3.1
+< WORD 2 | one | senses 9 | taught 0.1.2 2.3.2
+< WORD 3 | two | senses 3 | taught 0.1.3 2.3.3
+< WORD 4 | three | senses 3 | taught 0.1.4 2.3.4
+< WORD 5 | four | senses 3 | taught 0.1.5 2.3.5
+< WORD 6 | five | senses 4 | taught 0.1.6 2.3.6
+< WORD 7 | six | senses 3 | taught 0.1.7 2.3.7
+< WORD 8 | seven | senses 3 | taught 0.1.8 2.3.8
+< WORD 9 | eight | senses 3 | taught 0.1.9 2.3.9
+< WORD 10 | nine | senses 4 | taught 0.1.10 2.3.10
+< WORD 11 | ten | senses 3 | taught 0.1.11 1.3.1 2.3.11
+< WORD 12 | red | senses 6 | taught 0.1.38 0.2.1 0.3.1 3.1.1
+< WORD 13 | green | senses 13 | taught 0.1.39 0.2.2 0.3.2 3.1.2
+---
+> WORD 1 | zero | senses 12 | taught 0.1.1 2.3.1
+> WORD 2 | one | senses 25 | taught 0.1.2 2.3.2
+> WORD 3 | two | senses 5 | taught 0.1.3 2.3.3
+> WORD 4 | three | senses 5 | taught 0.1.4 2.3.4
+> WORD 5 | four | senses 5 | taught 0.1.5 2.3.5
+> WORD 6 | five | senses 6 | taught 0.1.6 2.3.6
+> WORD 7 | six | senses 4 | taught 0.1.7 2.3.7
+> WORD 8 | seven | senses 5 | taught 0.1.8 2.3.8
+> WORD 9 | eight | senses 5 | taught 0.1.9 2.3.9
+> WORD 10 | nine | senses 6 | taught 0.1.10 2.3.10
+> WORD 11 | ten | senses 4 | taught 0.1.11 1.3.1 2.3.11
+> WORD 12 | red | senses 7 | taught 0.1.38 0.2.1 0.3.1 3.1.1
+> WORD 13 | green | senses 14 | taught 0.1.39 0.2.2 0.3.2 3.1.2
+47c47
+< WORD 15 | yellow | senses 8 | taught 0.1.41 0.2.4 0.3.4 3.2.1
+---
+> WORD 15 | yellow | senses 9 | taught 0.1.41 0.2.4 0.3.4 3.2.1
+57,62c57,62
+< WORD 25 | ten thousand | senses 2 | taught 1.4.5
+< WORD 26 | hundred thousand | senses 2 | taught 1.4.6
+< WORD 27 | million | senses 3 | taught 1.4.7
+< WORD 28 | ten million | senses 0 | taught 1.4.8
+< WORD 29 | hundred million | senses 0 | taught 1.4.9
+< WORD 30 | billion | senses 5 | taught 1.4.10
+---
+> WORD 25 | ten thousand | senses 3 | taught 1.4.5
+> WORD 26 | hundred thousand | senses 3 | taught 1.4.6
+> WORD 27 | million | senses 5 | taught 1.4.7
+> WORD 28 | ten million | senses 1 | taught 1.4.8
+> WORD 29 | hundred million | senses 1 | taught 1.4.9
+> WORD 30 | billion | senses 8 | taught 1.4.10
+67,112c67,112
+< MEDIA | sound 50 | pictures 68 | bindings 118 | shared_sound 0 | shared_sound_different_spelling 0 | recipes 3243 | recipe_links 231697
+< SOUND a1c7659f9b81c3176d7c811ef5057531cc1b104a8cb6d5fad085086ffaa0b812 | sound/0.1.1.wav | bindings 1 | 0.1.1=zero
+< SOUND 996e95e93ecc2de529a2760edd1ab6fb9b3694ecbbb5dc44f7c23c55877793c4 | sound/0.1.2.wav | bindings 1 | 0.1.2=one
+< SOUND 6e8cf5a2c1a59b9ffb9d9dc6a8f6f8ebfffad5804373d40b466b4955bc26ab2d | sound/0.1.3.wav | bindings 1 | 0.1.3=two
+< SOUND 6867df8ece86568f8a7da97adcc5558cb274eae02257e0ca99fa18dc74b8335a | sound/0.1.4.wav | bindings 1 | 0.1.4=three
+< SOUND 05e3db5438433c1fdbc01631fe151c8698b1b031f38c49a62e177269bf53311f | sound/0.1.5.wav | bindings 1 | 0.1.5=four
+< SOUND 26aec4036b7f9e8376ee716ac0457be12b11873fddbb4c2178a184ae78b30b70 | sound/0.1.6.wav | bindings 1 | 0.1.6=five
+< SOUND b30a2153da031a98c46999f045d9026aebd64dae7a438a441d4e6a85db7eeb54 | sound/0.1.7.wav | bindings 1 | 0.1.7=six
+< SOUND 78a34f5a129b41e865ff77af0417bf343d813a84381c58586cc064e80e444ea7 | sound/0.1.8.wav | bindings 1 | 0.1.8=seven
+< SOUND 6ff2fed87deea6ba0fa7fdf83db798835ff4afdd6736c5ff9b1c68ab3def767c | sound/0.1.9.wav | bindings 1 | 0.1.9=eight
+< SOUND e081debe80199bc541180f151429e939a46c7bfa238f93059edcaa8a36250ee8 | sound/0.1.10.wav | bindings 1 | 0.1.10=nine
+< SOUND b53bc9084833f8874001d88b70c2bc2acee254eec6cfc4e538f7e2e5d2d3ac6f | sound/0.1.11.wav | bindings 1 | 0.1.11=ten
+< SOUND e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd | sound/0.1.12.wav | bindings 1 | 0.1.12=A
+< SOUND f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53 | sound/0.1.13.wav | bindings 1 | 0.1.13=B
+< SOUND 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f | sound/0.1.14.wav | bindings 1 | 0.1.14=C
+< SOUND dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586 | sound/0.1.15.wav | bindings 1 | 0.1.15=D
+< SOUND 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e | sound/0.1.16.wav | bindings 1 | 0.1.16=E
+< SOUND ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1 | sound/0.1.17.wav | bindings 1 | 0.1.17=F
+< SOUND 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9 | sound/0.1.18.wav | bindings 1 | 0.1.18=G
+< SOUND 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144 | sound/0.1.19.wav | bindings 1 | 0.1.19=H
+< SOUND 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30 | sound/0.1.20.wav | bindings 1 | 0.1.20=I
+< SOUND 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e | sound/0.1.21.wav | bindings 1 | 0.1.21=J
+< SOUND d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae | sound/0.1.22.wav | bindings 1 | 0.1.22=K
+< SOUND 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a | sound/0.1.23.wav | bindings 1 | 0.1.23=L
+< SOUND 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b | sound/0.1.24.wav | bindings 1 | 0.1.24=M
+< SOUND 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326 | sound/0.1.25.wav | bindings 1 | 0.1.25=N
+< SOUND 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222 | sound/0.1.26.wav | bindings 1 | 0.1.26=O
+< SOUND 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e | sound/0.1.27.wav | bindings 1 | 0.1.27=P
+< SOUND 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22 | sound/0.1.28.wav | bindings 1 | 0.1.28=Q
+< SOUND 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7 | sound/0.1.29.wav | bindings 1 | 0.1.29=R
+< SOUND c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d | sound/0.1.30.wav | bindings 1 | 0.1.30=S
+< SOUND e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb | sound/0.1.31.wav | bindings 1 | 0.1.31=T
+< SOUND cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c | sound/0.1.32.wav | bindings 1 | 0.1.32=U
+< SOUND 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54 | sound/0.1.33.wav | bindings 1 | 0.1.33=V
+< SOUND 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0 | sound/0.1.34.wav | bindings 1 | 0.1.34=W
+< SOUND bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4 | sound/0.1.35.wav | bindings 1 | 0.1.35=X
+< SOUND 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861 | sound/0.1.36.wav | bindings 1 | 0.1.36=Y
+< SOUND 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926 | sound/0.1.37.wav | bindings 1 | 0.1.37=Z
+< SOUND 0e08c0d5c038921f0d930652aee951016305be2abe739143bfa3c98c57f90aae | sound/0.1.38.wav | bindings 1 | 0.1.38=red
+< SOUND c23995bd33e296498100c1a02114ea5b81e220f24bd41bd6f354b73e88c8afc8 | sound/0.1.39.wav | bindings 1 | 0.1.39=green
+< SOUND c49d49982dcafa88ec1bffdd87b6a91a0d940b3266084b996126d0c026b95872 | sound/0.1.40.wav | bindings 1 | 0.1.40=blue
+< SOUND bc04437c3a58291045ccddc4248ffbc5ddd77297ee4e5d8f34d499b3703e158f | sound/0.1.41.wav | bindings 1 | 0.1.41=yellow
+< SOUND 7cf7f86829fe96b62f709b14e3f528c08341ced12ac0810d01d82ec703885a38 | sound/0.1.42.wav | bindings 1 | 0.1.42=cyan
+< SOUND 28acb2bc60b4b85a4936837770c6dbe4ae3ebee2b4c6399ce4af96ee4dfb8538 | sound/0.1.43.wav | bindings 1 | 0.1.43=magenta
+< SOUND 73c6d5c769f785c96e94dbd97662ab0e509b8eadedca3a5b893ba4a2d797815e | sound/0.1.44.wav | bindings 1 | 0.1.44=white
+< SOUND 74b3263c961c5b370f26ffe71615db9d969483c398e97f1599573f6344133ed1 | sound/0.1.45.wav | bindings 1 | 0.1.45=black
+---
+> MEDIA | sound 50 | pictures 68 | bindings 208 | shared_sound 45 | shared_sound_different_spelling 36 | recipes 3243 | recipe_links 231697
+> SOUND a1c7659f9b81c3176d7c811ef5057531cc1b104a8cb6d5fad085086ffaa0b812 | sound/0.1.1.wav | bindings 3 | 0.1.1=zero, 1.2.1=0, 2.3.1=zero | different spelling
+> SOUND 996e95e93ecc2de529a2760edd1ab6fb9b3694ecbbb5dc44f7c23c55877793c4 | sound/0.1.2.wav | bindings 3 | 0.1.2=one, 1.2.2=1, 2.3.2=one | different spelling
+> SOUND 6e8cf5a2c1a59b9ffb9d9dc6a8f6f8ebfffad5804373d40b466b4955bc26ab2d | sound/0.1.3.wav | bindings 3 | 0.1.3=two, 1.2.3=2, 2.3.3=two | different spelling
+> SOUND 6867df8ece86568f8a7da97adcc5558cb274eae02257e0ca99fa18dc74b8335a | sound/0.1.4.wav | bindings 3 | 0.1.4=three, 1.2.4=3, 2.3.4=three | different spelling
+> SOUND 05e3db5438433c1fdbc01631fe151c8698b1b031f38c49a62e177269bf53311f | sound/0.1.5.wav | bindings 3 | 0.1.5=four, 1.2.5=4, 2.3.5=four | different spelling
+> SOUND 26aec4036b7f9e8376ee716ac0457be12b11873fddbb4c2178a184ae78b30b70 | sound/0.1.6.wav | bindings 3 | 0.1.6=five, 1.2.6=5, 2.3.6=five | different spelling
+> SOUND b30a2153da031a98c46999f045d9026aebd64dae7a438a441d4e6a85db7eeb54 | sound/0.1.7.wav | bindings 3 | 0.1.7=six, 1.2.7=6, 2.3.7=six | different spelling
+> SOUND 78a34f5a129b41e865ff77af0417bf343d813a84381c58586cc064e80e444ea7 | sound/0.1.8.wav | bindings 3 | 0.1.8=seven, 1.2.8=7, 2.3.8=seven | different spelling
+> SOUND 6ff2fed87deea6ba0fa7fdf83db798835ff4afdd6736c5ff9b1c68ab3def767c | sound/0.1.9.wav | bindings 3 | 0.1.9=eight, 1.2.9=8, 2.3.9=eight | different spelling
+> SOUND e081debe80199bc541180f151429e939a46c7bfa238f93059edcaa8a36250ee8 | sound/0.1.10.wav | bindings 3 | 0.1.10=nine, 1.2.10=9, 2.3.10=nine | different spelling
+> SOUND b53bc9084833f8874001d88b70c2bc2acee254eec6cfc4e538f7e2e5d2d3ac6f | sound/0.1.11.wav | bindings 3 | 0.1.11=ten, 1.3.1=ten, 2.3.11=ten
+> SOUND e559412ba54ea3a6f1333e4e55e1009485b49a9b87a9fd6f3763a4a2056f32fd | sound/0.1.12.wav | bindings 3 | 0.1.12=A, 2.1.1=A, 2.2.1=a | different spelling
+> SOUND f54d255325d72677bc524ee22c63f9023b3b8bf53cc740458261ee5fc64c0d53 | sound/0.1.13.wav | bindings 3 | 0.1.13=B, 2.1.2=B, 2.2.2=b | different spelling
+> SOUND 269a1c42411d567754efb4d12aa6b7fbbf6eebcfa8817847d83fec503150572f | sound/0.1.14.wav | bindings 3 | 0.1.14=C, 2.1.3=C, 2.2.3=c | different spelling
+> SOUND dd2ad0faff9bbfb923416f42ff40c7109b089e6ce9b15c1adf36bf64d26e7586 | sound/0.1.15.wav | bindings 3 | 0.1.15=D, 2.1.4=D, 2.2.4=d | different spelling
+> SOUND 6cdf11fa7e408dc5f8b964db021c8cb9a60088adc7bc9df92db949de624e0d0e | sound/0.1.16.wav | bindings 3 | 0.1.16=E, 2.1.5=E, 2.2.5=e | different spelling
+> SOUND ab7b6e4e86c75e6307d95b017732b65f0086afda30becaf05aa3b82c1009bda1 | sound/0.1.17.wav | bindings 3 | 0.1.17=F, 2.1.6=F, 2.2.6=f | different spelling
+> SOUND 7a298c5240cfb53059717ec9c1631e900e518db62a11bf3d927da1c3b52f8af9 | sound/0.1.18.wav | bindings 3 | 0.1.18=G, 2.1.7=G, 2.2.7=g | different spelling
+> SOUND 27e02816963e6d2f115c6780ce8be828d155ffb6cf3395fd3daa36e870584144 | sound/0.1.19.wav | bindings 3 | 0.1.19=H, 2.1.8=H, 2.2.8=h | different spelling
+> SOUND 38d5a0a274cec3214f7397f5ca87b38254a0c2545f2af1dd2a40228ca02c7b30 | sound/0.1.20.wav | bindings 3 | 0.1.20=I, 2.1.9=I, 2.2.9=i | different spelling
+> SOUND 77a68100c5f36f6a4b22982a82686b1dde38d03a20c45865b342409b0c06b02e | sound/0.1.21.wav | bindings 3 | 0.1.21=J, 2.1.10=J, 2.2.10=j | different spelling
+> SOUND d3e048396e91f303c6b2384b4d7512f85a25db8e17fa1f7be0c9ca7a303503ae | sound/0.1.22.wav | bindings 3 | 0.1.22=K, 2.1.11=K, 2.2.11=k | different spelling
+> SOUND 0736f3e305b1aa4248bea79ab73dea36b4631eeb0f2fba93bd6a8c3fbc0c9b3a | sound/0.1.23.wav | bindings 3 | 0.1.23=L, 2.1.12=L, 2.2.12=l | different spelling
+> SOUND 2cd7124515c8e0867f40fd835e328e9760d7f0be28710beb2e20e9bfc03d083b | sound/0.1.24.wav | bindings 3 | 0.1.24=M, 2.1.13=M, 2.2.13=m | different spelling
+> SOUND 0096ef7ebc869c909ad6f83ec89cbd1a6d32100629547ec47af95c8df8bae326 | sound/0.1.25.wav | bindings 3 | 0.1.25=N, 2.1.14=N, 2.2.14=n | different spelling
+> SOUND 077fc112b3ff0563177798fd57cebe8c0d56ee39d0b1c3f0e9d222da91d1a222 | sound/0.1.26.wav | bindings 3 | 0.1.26=O, 2.1.15=O, 2.2.15=o | different spelling
+> SOUND 9e3376701a16d078b91aa1a35ff7ea41ac8aeba19049c69a2e250c9bdfa2522e | sound/0.1.27.wav | bindings 3 | 0.1.27=P, 2.1.16=P, 2.2.16=p | different spelling
+> SOUND 827d1e3240d18fbedf32ddb5b3c0ea2fd5a8ab18f39a76d05891f6d23fb1eb22 | sound/0.1.28.wav | bindings 3 | 0.1.28=Q, 2.1.17=Q, 2.2.17=q | different spelling
+> SOUND 65b5593abd1f9d20ec4d5f88d353f1bcd1ef95d4b5cba77a27e559388cc9acb7 | sound/0.1.29.wav | bindings 3 | 0.1.29=R, 2.1.18=R, 2.2.18=r | different spelling
+> SOUND c7bd472645ed77aef13acafa3d90e313d728b5d1f9f611e4956eff03d55bff6d | sound/0.1.30.wav | bindings 3 | 0.1.30=S, 2.1.19=S, 2.2.19=s | different spelling
+> SOUND e6e7a74cc739b56848f5f9471ff4f4a6891733d6300ba012900d01ac80343cfb | sound/0.1.31.wav | bindings 3 | 0.1.31=T, 2.1.20=T, 2.2.20=t | different spelling
+> SOUND cc05ce926b70606123204756f0d4fbda60af31a0f571145ee6a9194476ffde7c | sound/0.1.32.wav | bindings 3 | 0.1.32=U, 2.1.21=U, 2.2.21=u | different spelling
+> SOUND 184c2562731ae51cdaa4887377b48211222940e7dc05de47a20a43a7ae8b2e54 | sound/0.1.33.wav | bindings 3 | 0.1.33=V, 2.1.22=V, 2.2.22=v | different spelling
+> SOUND 75e397e72b7c43c32e251cf941665598f1d22e2ce24417548f3681ed48cb46a0 | sound/0.1.34.wav | bindings 3 | 0.1.34=W, 2.1.23=W, 2.2.23=w | different spelling
+> SOUND bd8939926a866daee1dbb3b126c07a867ea3e29038089c2487e9b1618e865ee4 | sound/0.1.35.wav | bindings 3 | 0.1.35=X, 2.1.24=X, 2.2.24=x | different spelling
+> SOUND 2010001a31a60e393ea6e6a317e8a5a03c55e596f661af3741f7c57ba696f861 | sound/0.1.36.wav | bindings 3 | 0.1.36=Y, 2.1.25=Y, 2.2.25=y | different spelling
+> SOUND 0dde7cfd4e67004be7118527905207846cf25286301c945ff99f3aad1f6cb926 | sound/0.1.37.wav | bindings 3 | 0.1.37=Z, 2.1.26=Z, 2.2.26=z | different spelling
+> SOUND 0e08c0d5c038921f0d930652aee951016305be2abe739143bfa3c98c57f90aae | sound/0.1.38.wav | bindings 3 | 0.1.38=red, 0.3.1=red, 3.1.1=red
+> SOUND c23995bd33e296498100c1a02114ea5b81e220f24bd41bd6f354b73e88c8afc8 | sound/0.1.39.wav | bindings 3 | 0.1.39=green, 0.3.2=green, 3.1.2=green
+> SOUND c49d49982dcafa88ec1bffdd87b6a91a0d940b3266084b996126d0c026b95872 | sound/0.1.40.wav | bindings 3 | 0.1.40=blue, 0.3.3=blue, 3.1.3=blue
+> SOUND bc04437c3a58291045ccddc4248ffbc5ddd77297ee4e5d8f34d499b3703e158f | sound/0.1.41.wav | bindings 3 | 0.1.41=yellow, 0.3.4=yellow, 3.2.1=yellow
+> SOUND 7cf7f86829fe96b62f709b14e3f528c08341ced12ac0810d01d82ec703885a38 | sound/0.1.42.wav | bindings 3 | 0.1.42=cyan, 0.3.5=cyan, 3.2.2=cyan
+> SOUND 28acb2bc60b4b85a4936837770c6dbe4ae3ebee2b4c6399ce4af96ee4dfb8538 | sound/0.1.43.wav | bindings 3 | 0.1.43=magenta, 0.3.6=magenta, 3.2.3=magenta
+> SOUND 73c6d5c769f785c96e94dbd97662ab0e509b8eadedca3a5b893ba4a2d797815e | sound/0.1.44.wav | bindings 3 | 0.1.44=white, 0.3.7=white, 3.2.4=white
+> SOUND 74b3263c961c5b370f26ffe71615db9d969483c398e97f1599573f6344133ed1 | sound/0.1.45.wav | bindings 3 | 0.1.45=black, 0.3.8=black, 3.2.5=black
+202c202
+< FAULTS 90
+---
+> FAULTS 0
