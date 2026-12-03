@@ -1,0 +1,57 @@
+RUN LOG - Wave 2 job 05A, Duet, 2026-12-03 UTC. Every exit below was watched.
+S = the scratch folder; B = S/bench (frozen layout: kct/lane_fixed, kct/menu, layer5_m0, layer3_hex2_gen2
+linked from the trunk at main 7de60b8; kct/lib a real scratch folder holding copies of kct_arg.c,
+kct_argc.c and KCT_HEADERS.txt). G = S/out/kct_same_g_a/a.elf (built from brick3_3 kct_same_g.c).
+Predictions: kct/shakti/loop/wave2_05a/PREDICT.txt, commit a3bb2f7, pushed alone before any build or run.
+
+RESUMED IN A FRESH SESSION. The first session on this job ran out of context after pushing a3bb2f7; its
+scratch folder, builds and run outputs were lost with it (only a3bb2f7 was on the branch). EVERY STEP
+BELOW WAS RERUN in the new session; nothing here is carried from the first session's checklist.
+
+ 1 inputs, unchanged, used by path (sha256 before = after, see SHA256.txt):
+     brick3_3/kct_counts.c 74fe65c0  brick3_3/kct_fixture_g.c 457d0592  brick3_3/kct_same_g.c b8d47c7c
+     brick4/kct_mathcheck.c 17c9342b  brick5/kct_selfplay.c 11d906c3
+   Chart 5 validator: kct_qa_validate.c 9dd88679 from team_inbox/2026_12_02_SOL_QA_HELPER_BRICKS_1_2.zip
+   (zip sha256 54c9fcc7a091d330...). Sync zip read for the orders' context: sha256 d0ab89f4...a2a ==
+   Sol's RESULT.txt line 4.
+ 2 builds (outputs/builds.txt): six sources, each twice in fresh paths S/out/<x>_a and _b, all
+   lane 0 m0 0 hex2 0. G <x>_a <x>_b exit 0 for every unit. ELF sha256 (first 16):
+     kct_counts f103a31438d954b4  kct_fixture_g 7e30e9a34570dd70  kct_same_g a6fe2473053a1038
+     kct_mathcheck 632029c1eea232d3  kct_selfplay 9b210275c111bbf8  kct_qa_validate 900eba543466c8db
+   (kct_same_g and kct_qa_validate equal the hashes 03A's receipt names.) Standard error of the chain:
+   only kct_cc's include report lines ("our atom kct/lib/kct_argc.c", "kct/lib/kct_arg.c").
+ 3 planted unequal pair (B2): kct_fixture_g fill aaa 97 3 exit 0, fill bbb 98 3 exit 0;
+   G aaa bbb -> "DIFF at offset 0", exit 1.
+ 4 run 1: sh src/cases.sh S a S/run1 (the a binaries). 94 EXIT lines in outputs/run1/log.txt, plus
+   SIZE lines (wc -c, eyes) and three presence lines. Every exit equals PREDICT.txt:
+   C1 0 (0 bytes); C2 0 x4 (44 bytes); C3 0, G N1 vs PREDICT lines 22-29 exit 0; C4 0, G N2 vs lines
+   31-41 exit 0; C5 0, G N3 vs lines 43-44 exit 0; C6 0 x3, G N1 N1b / N2 N2b / N3 N3b exit 0;
+   C7 0 x5, G L T exit 0; C8 1 "kct_counts: refused: the sentence has a byte outside 32-126", G L T 0;
+   C9 1 "the output file exists or cannot be made", G N1 N1b 0; C10 fill 0, add 1 and next 1
+   ("the log is not whole sentences of bytes 32-126 each ended by byte 10"), O10 not created, F1 1 byte,
+   G F1 F1t 0; C11 0 0, 1,048,575 bytes, G L11 L11t 0; C12 add 1 ("appending would make the log larger
+   than 1,048,575 bytes"), 1,048,574 bytes, G L12 L12t 0.
+   M1 1 "35"; M2 3 "35"; M3 0 "-2"; M4 2 and M5 2, nothing on standard output (standard error names
+   "division is only for exact answers" and "division by 0"); M6 3 and 0, "999999998000000001";
+   M7 2 and 2, nothing on standard output ("a must be ... at most 9", "b must be ... at most 9").
+   M8: 3,200 captions (lesson 5 layers 2-5 from LIBRARY_INDEX.txt): exit 0 1,600, exit 3 1,600, other 0,
+   0 bytes on standard error; G (the answers' printed lines in caption order) vs (the number after "= "
+   of each answer caption) exit 0.
+   P1 0 0, stdout "made 8|passed 8|appended 8" (G vs expected exit 0), A 95 bytes, G A B 0, G A
+   vs the 8 predicted lines (appended by kct_counts add) 0, G stdout A vs B 0; P2 8 of 8 exit 0, G
+   printed answers vs the 8 answers 0; P3 0, stderr exactly "kct_selfplay: failed the check, not appended:
+   3 + 3 = 7" (G 0), stdout "made 8|passed 7|appended 7" (G 0), C 85 bytes == predicted lines 2-8 (G 0),
+   "3 + 3 = 7" absent; P4 0, 1,048,575 bytes; P5 1 "kct_selfplay: refused: appending would make the log
+   larger than 1,048,575 bytes", 1,048,481 bytes, G L5 L5t 0.
+ 5 run 2: sh src/cases.sh S b S/run2 (the b binaries, a fresh folder). Its log with _b replaced by _a
+   (outputs/run2_log_as_a.txt): G vs run 1's log exit 0. All 141 other files of run 2 vs run 1: 0 differ.
+ 6 the 1 MiB fixtures are not in outputs/ (7 files, about 7 MB, in each run); the KCT fixture writer remakes
+   them; their sha256 is in SHA256.txt (L11 = L11t, L12 = L12t, L5 = L5t; run 2 the same).
+ 7 Chart 5 (chart5/): kct_qa_validate_a FUNCTION_RECORDS_05A.txt -> "VALID_OK lines=62" exit 0
+   (1 header, 61 data rows: kct_counts 25, kct_fixture_g 4, kct_same_g 4, kct_mathcheck 10,
+   kct_selfplay 18); kct_qa_validate_b the same, G 0. Planted bad records, each refused, exit 1:
+   foe_no "ERR line 5: function_complete must be yes", foe_8fields "ERR line 9: expected 9 fields",
+   foe_order "ERR line 30: function_order out of sequence".
+ 8 a first cases.sh had four "add Lexp" lines that built a log no step compared; removed before the runs
+   kept here, both runs redone. No result changed; noted so nothing is hidden.
+ 9 kct_cshell check SHA256.txt: the hand-in fingerprints checked by our shell; its answer in CSHELL_LOG.txt.

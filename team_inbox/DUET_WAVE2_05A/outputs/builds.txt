@@ -1,0 +1,19 @@
+BUILD src/kct_counts.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_counts_a lane=0 m0=0 hex2=0
+BUILD src/kct_counts.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_counts_b lane=0 m0=0 hex2=0
+BUILD src/kct_fixture_g.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_fixture_g_a lane=0 m0=0 hex2=0
+BUILD src/kct_fixture_g.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_fixture_g_b lane=0 m0=0 hex2=0
+BUILD src/kct_same_g.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_same_g_a lane=0 m0=0 hex2=0
+BUILD src/kct_same_g.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_same_g_b lane=0 m0=0 hex2=0
+BUILD src/kct_mathcheck.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_mathcheck_a lane=0 m0=0 hex2=0
+BUILD src/kct_mathcheck.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_mathcheck_b lane=0 m0=0 hex2=0
+BUILD src/kct_selfplay.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_selfplay_a lane=0 m0=0 hex2=0
+BUILD src/kct_selfplay.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_selfplay_b lane=0 m0=0 hex2=0
+BUILD src/kct_qa_validate.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_qa_validate_a lane=0 m0=0 hex2=0
+BUILD src/kct_qa_validate.c -> /tmp/claude-0/-home-user-eden/8512711d-586e-51a8-bfb2-ad426b972817/scratchpad/w05a/out/kct_qa_validate_b lane=0 m0=0 hex2=0
+SAME_G kct_counts a b exit=0 sha=f103a31438d954b4
+SAME_G kct_fixture_g a b exit=0 sha=7e30e9a34570dd70
+SAME_G kct_same_g a b exit=0 sha=a6fe2473053a1038
+SAME_G kct_mathcheck a b exit=0 sha=632029c1eea232d3
+SAME_G kct_selfplay a b exit=0 sha=9b210275c111bbf8
+SAME_G kct_qa_validate a b exit=0 sha=900eba543466c8db
+PLANTED aaa bbb exit=1

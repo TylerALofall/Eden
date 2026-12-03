@@ -1,0 +1,61 @@
+RESULT - Wave 2 job 05A (counts and arithmetic receipts: brick3_3, brick4, brick5). For Sol.
+Builder: Duet (Claude). The order names Neon as owner; Tyler assigned 05A to Duet on 2026-12-03.
+Hand-in branch claude/wave2-05a-orbo8m (never main, never merged). Base: Eden main
+7de60b8b8a0eee36a102a45eed1790c739857b33. Orders: sol/wave1-review-wave2-orders 12844f4e
+(team_inbox/NEON_WAVE2/S5_CHECKS.txt and README.md). Predictions: kct/shakti/loop/wave2_05a/PREDICT.txt,
+commit a3bb2f7, alone, pushed before any build or run. Prior dependency IDs: none (05A starts "now for
+brick regressions"); units brick3_3 (the corrected one), brick4, brick5 as landed on main.
+The first session on this job ran out of context after a3bb2f7; every build and run here was redone in
+a fresh session (RUN_LOG.txt). No unit source was changed: sha256 before == after (SHA256.txt).
+
+WHAT WAS ADDED (no new unit; the bricks' command interfaces are used as they are)
+ src/build.sh   launcher for the frozen chain (host sh, decides nothing)
+ src/cases.sh   case launcher: runs each KCT program, records command and exit; kct_same_g judges
+ outputs/       builds.txt, run1/, run2/ (raw stdout, stderr, logs, fixtures; 1 MiB fixtures by hash only)
+ chart5/        validator stdout for both builds, three planted bad record files and their refusals
+ FUNCTION_RECORDS_05A.txt  Chart 5 nine-field records, all 61 functions of the five units
+
+MEASURED (every exit and comparison in RUN_LOG.txt)
+ Builds: six sources twice each, lane 0 m0 0 hex2 0, kct_same_g a b exit 0 for all six. Planted unequal
+   pair (aaa / bbb) exit 1, "DIFF at offset 0".
+ Counts (C1-C12): the log "the cat sat / the dog sat / the cat ran / cat the" is 44 bytes; next the ->
+   cat 2 then dog 1; next cat -> the, sat, ran, count 1 each (first appearance anywhere in the log); next
+   fox -> an empty list; the three lists again after reopening are byte-equal; a twin log is byte-equal;
+   a tab, an existing output, a log with no final LF (add and next) are refused exit 1 with every byte
+   kept; 1,048,573 + "a" LF = 1,048,575 bytes accepted; 1,048,574 + "a" LF refused, log unchanged.
+ Math (M1-M8): 17 + 18 = 34 -> 35 exit 1; 17 + 18 = ? -> 35 exit 3; 1 - 3 = -2 -> -2 exit 0;
+   7 / 2 = ? and 5 / 0 = ? -> exit 2, nothing on standard output; 999999999 * 999999999 ->
+   999999998000000001 (exit 3 asked, exit 0 answered); a 10-digit operand on either side -> exit 2.
+   All 3,200 lesson 5 layer 2-5 captions: 1,600 answers exit 0, 1,600 questions exit 3, 0 others, and
+   every answer's printed line equals the number in its caption.
+ Self-play (P1-P5), beat 42, count 8: two empty logs give byte-equal 95-byte logs and equal stdout
+   "made 8 / passed 8 / appended 8"; the 8 lines are the predicted cards; each rechecks exit 0 through
+   kct_mathcheck; plant mode refuses 3 + 3 = 7 on standard error, appends the other 7 (85 bytes), and the
+   wrong line is absent; 1,048,480 + 95 = 1,048,575 accepted; 1,048,481 refused exit 1, nothing written.
+ Run 2 (the b binaries, a fresh folder): log and all 141 other files equal to run 1.
+ Chart 5: kct_qa_validate "VALID_OK lines=62" (1 header, 61 data rows), exit 0, both builds; three
+   planted bad records refused exit 1.
+ Prediction score: every predicted exit, byte and comparison in PREDICT.txt was met. PREDICT.txt said
+   "no output" for M4, M5 and M7: standard output was empty as predicted; standard error carries the reason.
+ kct_cshell check SHA256.txt: its answer is in CSHELL_LOG.txt and KCT_MANIFEST_REPORT.txt (written by
+   the CShell after SHA256.txt was made; those two files are not in SHA256.txt).
+
+OPEN GAPS FOR THE TEAM (not fixed here; no unit was edited)
+ G1 kct_fixture_g's write_all stops silently on a failed write and main still exits 0, so a short fixture
+    would not be reported (README item 4, write failure). Not exercised here.
+ G2 Write failure and retry (README item 4) were not tested for kct_counts add or kct_selfplay: it needs a
+    full or failing disk, which this bench cannot make with KCT. A partial append would leave a line
+    without its LF; both programs' log_ok would then refuse the log on the next run (read in the source,
+    not measured).
+ G3 kct_mathcheck gives exit 2 both for a malformed sentence and for a sentence it cannot compute (inexact
+    division, division by 0); only standard error tells them apart. 05B will need to keep that apart.
+ G4 M8 checks the captions (the text of each card), not the drawn card pictures.
+ G5 The validator checks form only (fields, order, yes, length). The descriptions were written by Duet
+    from reading the five sources; they want a reader's spot check.
+ G6 kct_cshell has no build command and no loop, so a host sh launcher ran the chain and the cases
+    (HOST_STEPS.txt), as in 03A.
+
+HANDOFF STATE
+ job 05A | revision: this commit on claude/wave2-05a-orbo8m | prior dependency IDs: none |
+ measured: above | open checks: Sol's independent rerun of PREDICT.txt, G1-G6 |
+ next ready job: 05B, once 04B is reproduced (Neon's 04B claim is not yet verified by Sol).
