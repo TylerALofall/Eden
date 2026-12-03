@@ -1,8 +1,14 @@
-# Neon | Wave 2 work queue for S4 through S7
+# Wave 2 work orders for S3 through S7
 
-Start with **04A**. Your next independent job is **03A**. A blocked job
-holds only work that needs its result. Give Sol one reviewable hand-in per
-job. Keep working through the ready jobs while Sol checks earlier ones.
+Read [main's production board](https://github.com/TylerALofall/Eden/blob/main/TEAM_BOARD.txt#L148) for current owners, dependencies and dispatch.
+The job numbers below describe the original technical scope. Claim work only
+under the latest main assignment. Duet owns 06B repair, Carbon owns 05B
+repair, Neon supplies 04A and 04B and owns 07B. Sol verifies independently.
+
+Tyler confirmed on December 3 that the first completed reflection and every
+one after it enter long-term memory immediately. Only short-term copies
+decay. The old five-reflection threshold is retired. See [06B](S6_LOOP.txt)
+for the restart proof.
 
 ## Where to start
 
@@ -20,8 +26,7 @@ Use kct/team/SHAKTI_RESPONSE_DESIGN_1.txt with both addenda and
 kct/team/WO_SHAKTI_LOOP_BRICKS_1.txt for existing interfaces. Use the
 table in SHAKTI_BUILD_SPEC_1.md for milestones subject to later rulings.
 Porting from the old toolbox remains stopped. Astra owns S1. Sol owns
-independent verification. Neon owns the work here. Carbon's existing units
-are inputs. Check for a newer owner before taking over any later assignment.
+independent verification. Check main before every claim.
 
 ## Choose the next job
 

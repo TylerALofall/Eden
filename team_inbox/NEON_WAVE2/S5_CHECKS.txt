@@ -1,5 +1,5 @@
 05A and 05B | Counts propose an answer and checks decide eligibility
-Owner Neon. Read README.md. Drawing 3 and response steps 4 through 8.
+See the main production board for owners. Read README.md. Drawing 3 and response steps 4 through 8.
 Use brick3_3/kct_counts.c, brick4/kct_mathcheck.c and brick5/kct_selfplay.c
 under kct/shakti/loop. Preserve their command interfaces.
 

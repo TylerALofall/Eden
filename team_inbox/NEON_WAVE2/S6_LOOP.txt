@@ -1,5 +1,5 @@
 06A through 06C | One replayable turn and the reflection record
-Owner Neon. Read README.md. Use Drawing 3, Chart 6, and both addenda to
+See the main production board for owners. Read README.md. Use Drawing 3, Chart 6, and both addenda to
 kct/team/SHAKTI_RESPONSE_DESIGN_1.txt. Preserve the five Wave 1 examples.
 
 06A | Slots, clock and pending work
@@ -38,14 +38,20 @@ heartbeat seconds and a restart. Prove logging continues during an absent
 epoch, including the clock's progress. Exercise repeated and regressing
 epoch values without overwriting an existing object.
 
-Policy boundary. The supplied Wave 1 notes describe immediate long-term
-storage. Addendum 1 records five distinct completed reflections before
-long-term admission. Preserve an immediate immutable event record in a
-scratch pending store. Demonstrate admission separately at counts 4 and 5,
-with a duplicate counting once. Also demonstrate the immediate variant
-in an isolated fixture. Report the two traces to Sol. Hold production
-promotion policy for the Architect's ruling. Both paths must retain the
-same original event, including its beat and slot, through a restart.
+Tyler's December 3 ruling replaces the admission rule in Addendum 1.
+Store each completed reflection package in long-term memory immediately.
+The first completed reflection is available for recall before a second
+reflection exists. Only short-term copies decay. Keep a failed or incomplete
+batch pending. Acknowledge completion only after the durable write verifies.
+
+Prove this through the real 04A and 04B interfaces. Seal one reflection,
+exit and reopen with the chain and its referenced files alone. Recall the
+first package by its own words. Compare every byte, beat, slot and reference.
+Evict all working copies, restart and recall it again. The package and
+chain must remain byte-identical during eviction and reload. Replay a retry
+and show one committed package. For five distinct completions predict
+durable counts 1, 2, 3, 4, 5 in an initially empty reflection store. Compare
+each earlier package with its original after every append.
 
 06C | Full turn
 

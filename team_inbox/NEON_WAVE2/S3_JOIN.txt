@@ -1,5 +1,5 @@
 03A | Clock, actual media, loading zone and convergence
-Owner Neon. Read README.md for the common bench and delivery rules.
+See the main production board for owners. Read README.md for the common bench and delivery rules.
 Authority: Drawing 1, Chart 6 slots 1, 2 and 8, EDEN_STORAGE_PROPOSAL_1
 amendment 7.2. This job supplies the input for 06C.
 
