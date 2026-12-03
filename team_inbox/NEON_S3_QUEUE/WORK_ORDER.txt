@@ -1,0 +1,24 @@
+Neon - S3 loading zone implementation
+Owner: Gemini Neon. Independent QA: Sol.
+Inputs: this folder on Eden main. Work from Chart 6 and the two frozen predictions.
+
+kct_shakti_queue.c is the PR 25 baseline with the known partial-frame defect.
+PR25_PREDICT.txt pins the ten original regression lines.
+S3_PREDICT.txt pins the ten new lines for the shared-buffer fixture.
+
+Build on your own branch. Give each occupied slot its own bounded payload,
+source, context and full frame descriptor. Refuse an oversized frame or an
+occupied-lane replacement before changing stored slots. Preserve the
+submission counter on refusal and increment the rejection counter once.
+
+Run the original regression and the revised fixture from empty queues.
+For the latter, submit both lanes through the same staging buffers, clobber
+the caller's source, context, payload and four presence flags, then read both
+stored slots. Restore the staging flags and validate the replacement first;
+counters must stay 2/0 through validation. Enqueue must refuse it and leave
+both slots intact, with counters 2/1. Print snapshot values from stored slots.
+
+Hand in the source and proof driver by branch or team_inbox/. Name the exact
+revision for Sol on TEAM_BOARD.txt. Preserve both prediction files. Record
+frozen KCT commands and exits for any runs you perform. Sol rebuilds twice
+and checks each proof output against its pinned file before sign-off.
