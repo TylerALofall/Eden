@@ -1,0 +1,524 @@
+ln -s ../review2/inputs/kct kct exit=0 expected=0
+mkdir -p a b exit=0 expected=0
+04B/src/kct_04b_join.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_04b_join exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_04b_join exit=0 expected=0
+../review2/a/kct_same_g a/kct_04b_join b/kct_04b_join exit=0 expected=0
+c2f32f27f97fc3bb4edfe6a1f2d8a2345035e2ac3128c323779631e797692234  a/kct_04b_join
+05B/src/kct_05b_gen.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_05b_gen exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_05b_gen exit=0 expected=0
+../review2/a/kct_same_g a/kct_05b_gen b/kct_05b_gen exit=0 expected=0
+05c9e167eb1664f7c4fc823c2b4abbe2105080023290f860659ae129533ac6e8  a/kct_05b_gen
+05B/src/kct_05b_select.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_05b_select exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_05b_select exit=0 expected=0
+../review2/a/kct_same_g a/kct_05b_select b/kct_05b_select exit=0 expected=0
+977adf1f9e01292fdcca553c5a5ba23ff0b54df44e1c00601fa0bd3955ae5c38  a/kct_05b_select
+07B/src/kct_07b_walk_v2.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_07b_walk_v2 exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_07b_walk_v2 exit=0 expected=0
+../review2/a/kct_same_g a/kct_07b_walk_v2 b/kct_07b_walk_v2 exit=0 expected=0
+9b40e64b5c05e43e5b031559c26dd5bda154fee7a4da5a4eef48ba1e0f5fcd14  a/kct_07b_walk_v2
+R1/src/kct_06b_r1.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_06b_r1 exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_06b_r1 exit=0 expected=0
+../review2/a/kct_same_g a/kct_06b_r1 b/kct_06b_r1 exit=0 expected=0
+7e14a998b29a092891bed0ef5cf3e89c2510dc13dace8879d4cd0f054ec1fc20  a/kct_06b_r1
+R1/src/kct_06b_r1_probes.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_06b_r1_probes exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_06b_r1_probes exit=0 expected=0
+../review2/a/kct_same_g a/kct_06b_r1_probes b/kct_06b_r1_probes exit=0 expected=0
+8ff0df6f8b48b47e2811ebc00c6726c636706ff95ac36e15d4b2b3ddf6e0673c  a/kct_06b_r1_probes
+R2/src/kct_06b_r2.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_06b_r2 exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_06b_r2 exit=0 expected=0
+../review2/a/kct_same_g a/kct_06b_r2 b/kct_06b_r2 exit=0 expected=0
+9abbe045460157216f56018450c5a6d6a1a8a8c48fe9b9aabfdf05655b94ff57  a/kct_06b_r2
+R2/src/kct_06b_r2_gen.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_06b_r2_gen exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_06b_r2_gen exit=0 expected=0
+../review2/a/kct_same_g a/kct_06b_r2_gen b/kct_06b_r2_gen exit=0 expected=0
+7e2cfadc1dec21b4480e6d4c145d13c7a95d167e15fb71e93f08b2c04ccdc02b  a/kct_06b_r2_gen
+R3/src/kct_06b_r3.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_06b_r3 exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_06b_r3 exit=0 expected=0
+../review2/a/kct_same_g a/kct_06b_r3 b/kct_06b_r3 exit=0 expected=0
+fecfbde11e8598ec761fa5b778de8ab5c0533cf7e9e4a207a1967d35a0a161a8  a/kct_06b_r3
+R4/src/kct_06b_r4.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_06b_r4 exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_06b_r4 exit=0 expected=0
+../review2/a/kct_same_g a/kct_06b_r4 b/kct_06b_r4 exit=0 expected=0
+569c8aab78e5786996a140126ec76433c7dfc514d8df75a362f349a1dd342181  a/kct_06b_r4
+kct_counts.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_counts exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_counts exit=0 expected=0
+../review2/a/kct_same_g a/kct_counts b/kct_counts exit=0 expected=0
+f103a31438d954b463b57cc83f82090f58ee4a99f6c16245befa961ea34684ba  a/kct_counts
+kct_mathcheck.c
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x a/kct_mathcheck exit=0 expected=0
+$KCT/kct/lane_fixed/kct_cc_lane exit=0 expected=0
+$KCT/layer5_m0/m0 exit=0 expected=0
+$KCT/layer3_hex2_gen2/hex2_gen2 exit=0 expected=0
+chmod +x b/kct_mathcheck exit=0 expected=0
+../review2/a/kct_same_g a/kct_mathcheck b/kct_mathcheck exit=0 expected=0
+632029c1eea232d390bf2d0d850ab1a491314bba4f3d4978f3619d3cb2c5f9a0  a/kct_mathcheck
+../review2/a/kct_qa_validate 04B/FUNCTION_RECORDS_04B_FOLLOWUP.txt exit=0 expected=0
+../review2/a/kct_qa_validate 05B/FUNCTION_RECORDS_05B.txt exit=0 expected=0
+../review2/a/kct_qa_validate 07B/FUNCTION_RECORDS_07B_FOLLOWUP.txt exit=0 expected=0
+../review2/a/kct_qa_validate R1/FUNCTION_RECORDS_R1_FOLLOWUP.txt exit=0 expected=0
+../review2/a/kct_qa_validate R2/FUNCTION_RECORDS_R2.txt exit=0 expected=0
+../review2/a/kct_qa_validate R3/FUNCTION_RECORDS_R3.txt exit=0 expected=0
+../review2/a/kct_qa_validate R4/FUNCTION_RECORDS_R4.txt exit=0 expected=0
+mkdir -p a/f a/state a/store a/bad a/join a/rank a/walk a/admit a/slot a/r1 a/ref a/s9 a/d3 exit=0 expected=0
+a/kct_05b_gen gen a/f exit=0 expected=0
+a/kct_04b_join seed a/join exit=0 expected=0
+a/kct_06b_r1_probes gen a/r1 exit=0 expected=0
+a/kct_06b_r2_gen gen a/events exit=0 expected=0
+a/kct_06b_r3 seed a/s9 a/d3 exit=0 expected=0
+a/kct_06b_r4 prepare 1 a/bad a/missing/draft a/q exit=1 expected=1
+a/kct_06b_r4 prepare 1 a/bad a/retry a/q exit=1 expected=1
+mkdir -p b/f b/state b/store b/bad b/join b/rank b/walk b/admit b/slot b/r1 b/ref b/s9 b/d3 exit=0 expected=0
+b/kct_05b_gen gen b/f exit=0 expected=0
+b/kct_04b_join seed b/join exit=0 expected=0
+b/kct_06b_r1_probes gen b/r1 exit=0 expected=0
+b/kct_06b_r2_gen gen b/events exit=0 expected=0
+b/kct_06b_r3 seed b/s9 b/d3 exit=0 expected=0
+b/kct_06b_r4 prepare 1 b/bad b/missing/draft b/q exit=1 expected=1
+b/kct_06b_r4 prepare 1 b/bad b/retry b/q exit=1 expected=1
+../review2/a/kct_same_g a/f/unequal_a.txt a/f/unequal_b.txt exit=1 expected=1
+a/kct_06b_r4 prepare 1 a/state a/d1 a/q1 exit=0 expected=0
+../review2/a/kct_capsule seal a/store a/d1 exit=0 expected=0
+../review2/a/kct_capsule verify a/store exit=0 expected=0
+../review2/a/kct_capsule copy a/store 1 a/c1 exit=0 expected=0
+../review2/a/kct_04a_gen cp a/store/CHAIN.txt a/chain1 exit=0 expected=0
+../review2/a/kct_recall a/store a/q1 1 a/l1 exit=0 expected=0
+a/kct_06b_r4 evict_check a/store a/l1 exit=0 expected=0
+../review2/a/kct_recall a/store a/q1 1 a/ll1 exit=0 expected=0
+../review2/a/kct_same_g a/l1 a/ll1 exit=0 expected=0
+a/kct_06b_r4 prepare 1 a/state a/dd1 a/qq1 exit=1 expected=1
+../review2/a/kct_capsule copy a/store 1 a/cc1 exit=0 expected=0
+../review2/a/kct_same_g a/c1 a/cc1 exit=0 expected=0
+../review2/a/kct_same_g a/store/CHAIN.txt a/chain1 exit=0 expected=0
+a/kct_06b_r4 prepare 2 a/state a/d2 a/q2 exit=0 expected=0
+../review2/a/kct_capsule seal a/store a/d2 exit=0 expected=0
+../review2/a/kct_capsule verify a/store exit=0 expected=0
+../review2/a/kct_capsule copy a/store 2 a/c2 exit=0 expected=0
+../review2/a/kct_04a_gen cp a/store/CHAIN.txt a/chain2 exit=0 expected=0
+../review2/a/kct_recall a/store a/q2 1 a/l2 exit=0 expected=0
+a/kct_06b_r4 evict_check a/store a/l2 exit=0 expected=0
+../review2/a/kct_recall a/store a/q2 1 a/ll2 exit=0 expected=0
+../review2/a/kct_same_g a/l2 a/ll2 exit=0 expected=0
+a/kct_06b_r4 prepare 2 a/state a/dd2 a/qq2 exit=1 expected=1
+../review2/a/kct_capsule copy a/store 2 a/cc2 exit=0 expected=0
+../review2/a/kct_same_g a/c2 a/cc2 exit=0 expected=0
+../review2/a/kct_same_g a/store/CHAIN.txt a/chain2 exit=0 expected=0
+a/kct_06b_r4 prepare 3 a/state a/d3 a/q3 exit=1 expected=0
+a/kct_06b_r4 prepare 3 a/state a/corrected3 a/q3 exit=1 expected=1
+../review2/a/kct_capsule verify a/store exit=0 expected=0
+mkdir -p a/new/state a/new/store exit=0 expected=0
+../review2/a/kct_same_g a/f/unequal_a.txt a/f/unequal_b.txt exit=1 expected=1
+a/kct_06b_r4 prepare 1 a/new/state a/new/d1 a/new/q1 exit=0 expected=0
+../review2/a/kct_capsule seal a/new/store a/new/d1 exit=0 expected=0
+../review2/a/kct_capsule verify a/new/store exit=0 expected=0
+../review2/a/kct_capsule copy a/new/store 1 a/new/c1 exit=0 expected=0
+../review2/a/kct_04a_gen cp a/new/store/CHAIN.txt a/new/chain1 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q1 1 a/new/l1 exit=0 expected=0
+a/kct_06b_r4 evict_check a/new/store a/new/l1 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q1 1 a/new/ll1 exit=0 expected=0
+../review2/a/kct_same_g a/new/l1 a/new/ll1 exit=0 expected=0
+a/kct_06b_r4 prepare 1 a/new/state a/new/dd1 a/new/qq1 exit=1 expected=1
+../review2/a/kct_capsule copy a/new/store 1 a/new/cc1 exit=0 expected=0
+../review2/a/kct_same_g a/new/c1 a/new/cc1 exit=0 expected=0
+../review2/a/kct_same_g a/new/store/CHAIN.txt a/new/chain1 exit=0 expected=0
+a/kct_06b_r4 prepare 2 a/new/state a/new/d2 a/new/q2 exit=0 expected=0
+../review2/a/kct_capsule seal a/new/store a/new/d2 exit=0 expected=0
+../review2/a/kct_capsule verify a/new/store exit=0 expected=0
+../review2/a/kct_capsule copy a/new/store 2 a/new/c2 exit=0 expected=0
+../review2/a/kct_04a_gen cp a/new/store/CHAIN.txt a/new/chain2 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q2 1 a/new/l2 exit=0 expected=0
+a/kct_06b_r4 evict_check a/new/store a/new/l2 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q2 1 a/new/ll2 exit=0 expected=0
+../review2/a/kct_same_g a/new/l2 a/new/ll2 exit=0 expected=0
+a/kct_06b_r4 prepare 2 a/new/state a/new/dd2 a/new/qq2 exit=1 expected=1
+../review2/a/kct_capsule copy a/new/store 2 a/new/cc2 exit=0 expected=0
+../review2/a/kct_same_g a/new/c2 a/new/cc2 exit=0 expected=0
+../review2/a/kct_same_g a/new/store/CHAIN.txt a/new/chain2 exit=0 expected=0
+a/kct_06b_r4 prepare 3 a/new/state a/new/d3 a/new/q3 exit=0 expected=0
+../review2/a/kct_capsule seal a/new/store a/new/d3 exit=0 expected=0
+../review2/a/kct_capsule verify a/new/store exit=0 expected=0
+../review2/a/kct_capsule copy a/new/store 3 a/new/c3 exit=0 expected=0
+../review2/a/kct_04a_gen cp a/new/store/CHAIN.txt a/new/chain3 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q3 1 a/new/l3 exit=0 expected=0
+a/kct_06b_r4 evict_check a/new/store a/new/l3 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q3 1 a/new/ll3 exit=0 expected=0
+../review2/a/kct_same_g a/new/l3 a/new/ll3 exit=0 expected=0
+a/kct_06b_r4 prepare 3 a/new/state a/new/dd3 a/new/qq3 exit=1 expected=1
+../review2/a/kct_capsule copy a/new/store 3 a/new/cc3 exit=0 expected=0
+../review2/a/kct_same_g a/new/c3 a/new/cc3 exit=0 expected=0
+../review2/a/kct_same_g a/new/store/CHAIN.txt a/new/chain3 exit=0 expected=0
+a/kct_06b_r4 prepare 4 a/new/state a/new/d4 a/new/q4 exit=0 expected=0
+../review2/a/kct_capsule seal a/new/store a/new/d4 exit=0 expected=0
+../review2/a/kct_capsule verify a/new/store exit=0 expected=0
+../review2/a/kct_capsule copy a/new/store 4 a/new/c4 exit=0 expected=0
+../review2/a/kct_04a_gen cp a/new/store/CHAIN.txt a/new/chain4 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q4 1 a/new/l4 exit=0 expected=0
+a/kct_06b_r4 evict_check a/new/store a/new/l4 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q4 1 a/new/ll4 exit=0 expected=0
+../review2/a/kct_same_g a/new/l4 a/new/ll4 exit=0 expected=0
+a/kct_06b_r4 prepare 4 a/new/state a/new/dd4 a/new/qq4 exit=1 expected=1
+../review2/a/kct_capsule copy a/new/store 4 a/new/cc4 exit=0 expected=0
+../review2/a/kct_same_g a/new/c4 a/new/cc4 exit=0 expected=0
+../review2/a/kct_same_g a/new/store/CHAIN.txt a/new/chain4 exit=0 expected=0
+a/kct_06b_r4 prepare 5 a/new/state a/new/d5 a/new/q5 exit=0 expected=0
+../review2/a/kct_capsule seal a/new/store a/new/d5 exit=0 expected=0
+../review2/a/kct_capsule verify a/new/store exit=0 expected=0
+../review2/a/kct_capsule copy a/new/store 5 a/new/c5 exit=0 expected=0
+../review2/a/kct_04a_gen cp a/new/store/CHAIN.txt a/new/chain5 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q5 1 a/new/l5 exit=0 expected=0
+a/kct_06b_r4 evict_check a/new/store a/new/l5 exit=0 expected=0
+../review2/a/kct_recall a/new/store a/new/q5 1 a/new/ll5 exit=0 expected=0
+../review2/a/kct_same_g a/new/l5 a/new/ll5 exit=0 expected=0
+a/kct_06b_r4 prepare 5 a/new/state a/new/dd5 a/new/qq5 exit=1 expected=1
+../review2/a/kct_capsule copy a/new/store 5 a/new/cc5 exit=0 expected=0
+../review2/a/kct_same_g a/new/c5 a/new/cc5 exit=0 expected=0
+../review2/a/kct_same_g a/new/store/CHAIN.txt a/new/chain5 exit=0 expected=0
+../review2/a/kct_same_g a/new/store/CHAIN.txt R4/STORE_CHAIN_R4.txt exit=0 expected=0
+mkdir a/empty a/s3 exit=0 expected=0
+a/kct_06b_r3 status a/empty exit=0 expected=0
+../review2/a/kct_capsule seal a/s3 a/d3/seed_0.cml.xml exit=0 expected=0
+a/kct_06b_r3 consume a/s9 a/s3 P1 00000001 1001 a/out3 exit=0 expected=0
+a/kct_06b_r3 status a/s9 exit=0 expected=0
+../review2/a/kct_capsule verify a/s3 exit=0 expected=0
+a/kct_06b_r3 consume a/s9 a/s3 P1 00000001 1001 a/retry3 exit=1 expected=1
+mkdir -p b/new/state b/new/store exit=0 expected=0
+../review2/b/kct_same_g b/f/unequal_a.txt b/f/unequal_b.txt exit=1 expected=1
+b/kct_06b_r4 prepare 1 b/new/state b/new/d1 b/new/q1 exit=0 expected=0
+../review2/b/kct_capsule seal b/new/store b/new/d1 exit=0 expected=0
+../review2/b/kct_capsule verify b/new/store exit=0 expected=0
+../review2/b/kct_capsule copy b/new/store 1 b/new/c1 exit=0 expected=0
+../review2/b/kct_04a_gen cp b/new/store/CHAIN.txt b/new/chain1 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q1 1 b/new/l1 exit=0 expected=0
+b/kct_06b_r4 evict_check b/new/store b/new/l1 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q1 1 b/new/ll1 exit=0 expected=0
+../review2/b/kct_same_g b/new/l1 b/new/ll1 exit=0 expected=0
+b/kct_06b_r4 prepare 1 b/new/state b/new/dd1 b/new/qq1 exit=1 expected=1
+../review2/b/kct_capsule copy b/new/store 1 b/new/cc1 exit=0 expected=0
+../review2/b/kct_same_g b/new/c1 b/new/cc1 exit=0 expected=0
+../review2/b/kct_same_g b/new/store/CHAIN.txt b/new/chain1 exit=0 expected=0
+b/kct_06b_r4 prepare 2 b/new/state b/new/d2 b/new/q2 exit=0 expected=0
+../review2/b/kct_capsule seal b/new/store b/new/d2 exit=0 expected=0
+../review2/b/kct_capsule verify b/new/store exit=0 expected=0
+../review2/b/kct_capsule copy b/new/store 2 b/new/c2 exit=0 expected=0
+../review2/b/kct_04a_gen cp b/new/store/CHAIN.txt b/new/chain2 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q2 1 b/new/l2 exit=0 expected=0
+b/kct_06b_r4 evict_check b/new/store b/new/l2 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q2 1 b/new/ll2 exit=0 expected=0
+../review2/b/kct_same_g b/new/l2 b/new/ll2 exit=0 expected=0
+b/kct_06b_r4 prepare 2 b/new/state b/new/dd2 b/new/qq2 exit=1 expected=1
+../review2/b/kct_capsule copy b/new/store 2 b/new/cc2 exit=0 expected=0
+../review2/b/kct_same_g b/new/c2 b/new/cc2 exit=0 expected=0
+../review2/b/kct_same_g b/new/store/CHAIN.txt b/new/chain2 exit=0 expected=0
+b/kct_06b_r4 prepare 3 b/new/state b/new/d3 b/new/q3 exit=0 expected=0
+../review2/b/kct_capsule seal b/new/store b/new/d3 exit=0 expected=0
+../review2/b/kct_capsule verify b/new/store exit=0 expected=0
+../review2/b/kct_capsule copy b/new/store 3 b/new/c3 exit=0 expected=0
+../review2/b/kct_04a_gen cp b/new/store/CHAIN.txt b/new/chain3 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q3 1 b/new/l3 exit=0 expected=0
+b/kct_06b_r4 evict_check b/new/store b/new/l3 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q3 1 b/new/ll3 exit=0 expected=0
+../review2/b/kct_same_g b/new/l3 b/new/ll3 exit=0 expected=0
+b/kct_06b_r4 prepare 3 b/new/state b/new/dd3 b/new/qq3 exit=1 expected=1
+../review2/b/kct_capsule copy b/new/store 3 b/new/cc3 exit=0 expected=0
+../review2/b/kct_same_g b/new/c3 b/new/cc3 exit=0 expected=0
+../review2/b/kct_same_g b/new/store/CHAIN.txt b/new/chain3 exit=0 expected=0
+b/kct_06b_r4 prepare 4 b/new/state b/new/d4 b/new/q4 exit=0 expected=0
+../review2/b/kct_capsule seal b/new/store b/new/d4 exit=0 expected=0
+../review2/b/kct_capsule verify b/new/store exit=0 expected=0
+../review2/b/kct_capsule copy b/new/store 4 b/new/c4 exit=0 expected=0
+../review2/b/kct_04a_gen cp b/new/store/CHAIN.txt b/new/chain4 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q4 1 b/new/l4 exit=0 expected=0
+b/kct_06b_r4 evict_check b/new/store b/new/l4 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q4 1 b/new/ll4 exit=0 expected=0
+../review2/b/kct_same_g b/new/l4 b/new/ll4 exit=0 expected=0
+b/kct_06b_r4 prepare 4 b/new/state b/new/dd4 b/new/qq4 exit=1 expected=1
+../review2/b/kct_capsule copy b/new/store 4 b/new/cc4 exit=0 expected=0
+../review2/b/kct_same_g b/new/c4 b/new/cc4 exit=0 expected=0
+../review2/b/kct_same_g b/new/store/CHAIN.txt b/new/chain4 exit=0 expected=0
+b/kct_06b_r4 prepare 5 b/new/state b/new/d5 b/new/q5 exit=0 expected=0
+../review2/b/kct_capsule seal b/new/store b/new/d5 exit=0 expected=0
+../review2/b/kct_capsule verify b/new/store exit=0 expected=0
+../review2/b/kct_capsule copy b/new/store 5 b/new/c5 exit=0 expected=0
+../review2/b/kct_04a_gen cp b/new/store/CHAIN.txt b/new/chain5 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q5 1 b/new/l5 exit=0 expected=0
+b/kct_06b_r4 evict_check b/new/store b/new/l5 exit=0 expected=0
+../review2/b/kct_recall b/new/store b/new/q5 1 b/new/ll5 exit=0 expected=0
+../review2/b/kct_same_g b/new/l5 b/new/ll5 exit=0 expected=0
+b/kct_06b_r4 prepare 5 b/new/state b/new/dd5 b/new/qq5 exit=1 expected=1
+../review2/b/kct_capsule copy b/new/store 5 b/new/cc5 exit=0 expected=0
+../review2/b/kct_same_g b/new/c5 b/new/cc5 exit=0 expected=0
+../review2/b/kct_same_g b/new/store/CHAIN.txt b/new/chain5 exit=0 expected=0
+../review2/b/kct_same_g b/new/store/CHAIN.txt R4/STORE_CHAIN_R4.txt exit=0 expected=0
+mkdir b/empty b/s3 exit=0 expected=0
+b/kct_06b_r3 status b/empty exit=0 expected=0
+../review2/b/kct_capsule seal b/s3 b/d3/seed_0.cml.xml exit=0 expected=0
+b/kct_06b_r3 consume b/s9 b/s3 P1 00000001 1001 b/out3 exit=0 expected=0
+b/kct_06b_r3 status b/s9 exit=0 expected=0
+../review2/b/kct_capsule verify b/s3 exit=0 expected=0
+b/kct_06b_r3 consume b/s9 b/s3 P1 00000001 1001 b/retry3 exit=1 expected=1
+mkdir a/m exit=0 expected=0
+../review2/a/kct_capsule seal a/m a/f/v1_c1.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/m a/f/v1_c2.cml.xml exit=0 expected=0
+../review2/a/kct_capsule verify a/m exit=0 expected=0
+../review2/a/kct_recall a/m a/f/q_mem.txt 5 a/m/recall.xml exit=0 expected=0
+a/kct_counts next a/f/log_act.log do a/counts exit=0 expected=0
+a/kct_05b_select select decisive_gate a/f/pr_act.xml a/f/log_act.log a/counts a/m a/f/dict.xml a/f/lessons.xml a/f/rule_veto_jump.xml NONE exit=0 expected=0
+../review2/a/kct_same_g a/jump 05B/raw_run_a/DECISIVE_VETO_JUMP.out exit=0 expected=0
+../review2/a/kct_same_g a/walk 05B/raw_run_a/DECISIVE_VETO_WALK.out exit=1 expected=0
+mkdir a/m2 exit=0 expected=0
+../review2/a/kct_capsule seal a/m2 a/f/v1_c1.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/m2 a/f/v1_c2.cml.xml exit=0 expected=0
+../review2/a/kct_capsule verify a/m2 exit=0 expected=0
+../review2/a/kct_recall a/m2 a/f/q_mem.txt 5 a/m2/recall.xml exit=0 expected=0
+a/kct_counts next a/f/log_act.log do a/counts2 exit=0 expected=0
+a/kct_05b_select select decisive_gate a/f/pr_act.xml a/f/log_act.log a/counts2 a/m2 a/f/dict.xml a/f/lessons.xml a/f/rule_veto_jump.xml NONE exit=0 expected=0
+../review2/a/kct_same_g a/jump.out 05B/raw_run_a/DECISIVE_VETO_JUMP.out exit=0 expected=0
+a/kct_05b_select select decisive_gate a/f/pr_act.xml a/f/log_act.log a/counts2 a/m2 a/f/dict.xml a/f/lessons.xml a/f/rule_veto_walk.xml NONE exit=0 expected=0
+../review2/a/kct_same_g a/walk.out 05B/raw_run_a/DECISIVE_VETO_WALK.out exit=0 expected=0
+../review2/a/kct_04a_gen cp a/new/l1 a/new/store/recall.xml exit=0 expected=0
+a/kct_05b_select select decisive_gate a/f/pr_act.xml a/f/log_act.log a/counts2 a/new/store a/f/dict.xml a/f/lessons.xml a/f/rule_veto_walk.xml NONE exit=0 expected=0
+a/kct_mathcheck 17 + 18 = ? exit=3 expected=3
+a/kct_counts next a/f/log_rank16.log = a/count16 exit=0 expected=0
+a/kct_05b_select select rank16 a/f/pr_17_18.xml a/f/log_rank16.log a/count16 a/m2 a/f/dict.xml a/f/lessons.xml NONE a/ans exit=0 expected=0
+a/kct_counts next a/f/log_rank17.log = a/count17 exit=0 expected=0
+a/kct_05b_select select rank17 a/f/pr_17_18.xml a/f/log_rank17.log a/count17 a/m2 a/f/dict.xml a/f/lessons.xml NONE a/ans exit=1 expected=1
+mkdir b/m2 exit=0 expected=0
+../review2/b/kct_capsule seal b/m2 b/f/v1_c1.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/m2 b/f/v1_c2.cml.xml exit=0 expected=0
+../review2/b/kct_capsule verify b/m2 exit=0 expected=0
+../review2/b/kct_recall b/m2 b/f/q_mem.txt 5 b/m2/recall.xml exit=0 expected=0
+b/kct_counts next b/f/log_act.log do b/counts2 exit=0 expected=0
+b/kct_05b_select select decisive_gate b/f/pr_act.xml b/f/log_act.log b/counts2 b/m2 b/f/dict.xml b/f/lessons.xml b/f/rule_veto_jump.xml NONE exit=0 expected=0
+../review2/b/kct_same_g b/jump.out 05B/raw_run_a/DECISIVE_VETO_JUMP.out exit=0 expected=0
+b/kct_05b_select select decisive_gate b/f/pr_act.xml b/f/log_act.log b/counts2 b/m2 b/f/dict.xml b/f/lessons.xml b/f/rule_veto_walk.xml NONE exit=0 expected=0
+../review2/b/kct_same_g b/walk.out 05B/raw_run_a/DECISIVE_VETO_WALK.out exit=0 expected=0
+../review2/b/kct_04a_gen cp b/new/l1 b/new/store/recall.xml exit=0 expected=0
+b/kct_05b_select select decisive_gate b/f/pr_act.xml b/f/log_act.log b/counts2 b/new/store b/f/dict.xml b/f/lessons.xml b/f/rule_veto_walk.xml NONE exit=0 expected=0
+b/kct_mathcheck 17 + 18 = ? exit=3 expected=3
+b/kct_counts next b/f/log_rank16.log = b/count16 exit=0 expected=0
+b/kct_05b_select select rank16 b/f/pr_17_18.xml b/f/log_rank16.log b/count16 b/m2 b/f/dict.xml b/f/lessons.xml NONE b/ans exit=0 expected=0
+b/kct_counts next b/f/log_rank17.log = b/count17 exit=0 expected=0
+b/kct_05b_select select rank17 b/f/pr_17_18.xml b/f/log_rank17.log b/count17 b/m2 b/f/dict.xml b/f/lessons.xml NONE b/ans exit=1 expected=1
+../review2/a/kct_capsule seal a/rank a/join/c1.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/rank a/join/c2_decoy.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/rank a/join/c3.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/rank a/join/c4_decoy.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/rank a/join/c5.cml.xml exit=0 expected=0
+../review2/a/kct_capsule verify a/rank exit=0 expected=0
+../review2/a/kct_recall a/rank a/join/query.txt 5 a/rec exit=0 expected=0
+../review2/a/kct_same_g a/rec 04B/RECALL_OUT.xml exit=0 expected=0
+a/kct_04b_join load a/rank a/rec exit=0 expected=0
+a/kct_04b_join load a/rank a/rec exit=0 expected=0
+../review2/a/kct_same_g a/load1 a/load2 exit=0 expected=0
+../review2/a/kct_same_g a/rank/CHAIN.txt 04B/STORE_CHAIN_04B_FOLLOWUP.txt exit=0 expected=0
+../review2/a/kct_capsule verify a/rank exit=0 expected=0
+a/kct_07b_walk_v2 seed a/walk kct/school/library/items/0.1.38.xml kct/school/library/items/0.2.1.xml exit=0 expected=0
+../kct_07b_walk_v2 admit clean_distinct.m dict.xml ../admit 1 exit=0 expected=0
+../kct_07b_walk_v2 admit neg_renamed_dup.m dict.xml ../admit 2 exit=1 expected=1
+../kct_07b_walk_v2 admit neg_dict_miss.m dict.xml ../admit 3 exit=1 expected=1
+a/kct_06b_r2 ingest a/events a/slot exit=0 expected=0
+a/kct_06b_r2 inspect a/slot exit=0 expected=0
+../review2/a/kct_same_g a/slot/CLOCK_STATE.txt R2/CLOCK_STATE.txt exit=0 expected=0
+../review2/a/kct_same_g a/slot/PENDING_INDEX.txt R2/PENDING_INDEX.txt exit=0 expected=0
+../review2/a/kct_same_g a/slot/pending_1.txt R2/pending_1.txt exit=0 expected=0
+../review2/a/kct_same_g a/slot/pending_2.txt R2/pending_2.txt exit=0 expected=0
+mkdir a/commits a/listed exit=0 expected=0
+../review2/a/kct_capsule seal a/ref a/r1/seed_c1_v1.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/ref a/r1/seed_c2_v2.cml.xml exit=0 expected=0
+../review2/a/kct_capsule verify a/ref exit=0 expected=0
+a/kct_06b_r1 draft a/valid 1001 10 9 slot9_r1 exit=0 expected=0
+a/kct_06b_r1 verify_draft a/valid a/ref 1 a/commits 00000001 exit=0 expected=0
+../review2/a/kct_04a_gen cp a/commits/STATE_LOG.txt a/saved exit=0 expected=0
+a/kct_06b_r1 verify_draft a/valid a/ref 1 a/commits 00000001 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/valid a/ref 2 a/commits 00000002 exit=1 expected=1
+../review2/a/kct_04a_gen cp a/ref/CHAIN.txt a/listed/CHAIN.txt exit=0 expected=0
+a/kct_06b_r1 verify_draft a/valid a/listed 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1_probes tamper a/ref/capsule_00000001.cml.xml exit=0 expected=0
+a/kct_06b_r1 verify_draft a/valid a/ref 1 a/commits 00000002 exit=1 expected=1
+../review2/a/kct_same_g a/saved a/commits/STATE_LOG.txt exit=0 expected=0
+../review2/b/kct_capsule seal b/rank b/join/c1.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/rank b/join/c2_decoy.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/rank b/join/c3.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/rank b/join/c4_decoy.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/rank b/join/c5.cml.xml exit=0 expected=0
+../review2/b/kct_capsule verify b/rank exit=0 expected=0
+../review2/b/kct_recall b/rank b/join/query.txt 5 b/rec exit=0 expected=0
+../review2/b/kct_same_g b/rec 04B/RECALL_OUT.xml exit=0 expected=0
+b/kct_04b_join load b/rank b/rec exit=0 expected=0
+b/kct_04b_join load b/rank b/rec exit=0 expected=0
+../review2/b/kct_same_g b/load1 b/load2 exit=0 expected=0
+../review2/b/kct_same_g b/rank/CHAIN.txt 04B/STORE_CHAIN_04B_FOLLOWUP.txt exit=0 expected=0
+../review2/b/kct_capsule verify b/rank exit=0 expected=0
+b/kct_07b_walk_v2 seed b/walk kct/school/library/items/0.1.38.xml kct/school/library/items/0.2.1.xml exit=0 expected=0
+../kct_07b_walk_v2 admit clean_distinct.m dict.xml ../admit 1 exit=0 expected=0
+../kct_07b_walk_v2 admit neg_renamed_dup.m dict.xml ../admit 2 exit=1 expected=1
+../kct_07b_walk_v2 admit neg_dict_miss.m dict.xml ../admit 3 exit=1 expected=1
+b/kct_06b_r2 ingest b/events b/slot exit=0 expected=0
+b/kct_06b_r2 inspect b/slot exit=0 expected=0
+../review2/b/kct_same_g b/slot/CLOCK_STATE.txt R2/CLOCK_STATE.txt exit=0 expected=0
+../review2/b/kct_same_g b/slot/PENDING_INDEX.txt R2/PENDING_INDEX.txt exit=0 expected=0
+../review2/b/kct_same_g b/slot/pending_1.txt R2/pending_1.txt exit=0 expected=0
+../review2/b/kct_same_g b/slot/pending_2.txt R2/pending_2.txt exit=0 expected=0
+mkdir b/commits b/listed exit=0 expected=0
+../review2/b/kct_capsule seal b/ref b/r1/seed_c1_v1.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/ref b/r1/seed_c2_v2.cml.xml exit=0 expected=0
+../review2/b/kct_capsule verify b/ref exit=0 expected=0
+b/kct_06b_r1 draft b/valid 1001 10 9 slot9_r1 exit=0 expected=0
+b/kct_06b_r1 verify_draft b/valid b/ref 1 b/commits 00000001 exit=0 expected=0
+../review2/b/kct_04a_gen cp b/commits/STATE_LOG.txt b/saved exit=0 expected=0
+b/kct_06b_r1 verify_draft b/valid b/ref 1 b/commits 00000001 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/valid b/ref 2 b/commits 00000002 exit=1 expected=1
+../review2/b/kct_04a_gen cp b/ref/CHAIN.txt b/listed/CHAIN.txt exit=0 expected=0
+b/kct_06b_r1 verify_draft b/valid b/listed 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1_probes tamper b/ref/capsule_00000001.cml.xml exit=0 expected=0
+b/kct_06b_r1 verify_draft b/valid b/ref 1 b/commits 00000002 exit=1 expected=1
+../review2/b/kct_same_g b/saved b/commits/STATE_LOG.txt exit=0 expected=0
+mkdir a/m3 exit=0 expected=0
+../review2/a/kct_capsule seal a/m3 a/f/v2_c1.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/m3 a/f/v2_c2.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/m3 a/f/v2_c3.cml.xml exit=0 expected=0
+../review2/a/kct_capsule verify a/m3 exit=0 expected=0
+../review2/a/kct_recall a/m3 a/f/q_mem.txt 5 a/m3/recall.xml exit=0 expected=0
+a/kct_counts next a/f/log_99_2.log = a/c99 exit=0 expected=0
+a/kct_05b_select select math_99_2 a/f/pr_17_18.xml a/f/log_99_2.log a/c99 a/m2 a/f/dict.xml a/f/lessons.xml a/f/rule_none.xml a/ans exit=0 expected=0
+../review2/a/kct_same_g a/math1 05B/raw_run_a/math_99_2_v1.out exit=0 expected=0
+a/kct_05b_select select math_99_2 a/f/pr_17_18.xml a/f/log_99_2.log a/c99 a/m3 a/f/dict.xml a/f/lessons.xml a/f/rule_none.xml a/ans exit=0 expected=0
+../review2/a/kct_same_g a/math2 05B/raw_run_a/math_99_2_v2.out exit=0 expected=0
+a/kct_05b_select select decisive_gate a/f/pr_act.xml a/f/log_act.log a/counts2 a/m2 a/f/dict.xml a/f/lessons.xml a/f/rule_unrel_beta.xml NONE exit=0 expected=0
+../review2/a/kct_same_g a/unrel 05B/raw_run_a/DECISIVE_UNREL_RULE.out exit=0 expected=0
+a/kct_05b_select select damaged_xml a/f/pr_17_18.xml a/f/log_99_2.log a/f/damaged_bad_cnt.xml a/m2 a/f/dict.xml a/f/lessons.xml a/f/rule_none.xml a/ans exit=1 expected=1
+../review2/a/kct_same_g a/damagexml 05B/raw_run_a/probe_damaged_xml.out exit=0 expected=0
+a/kct_05b_select select damaged_mismatch a/f/pr_17_18.xml a/f/log_99_2.log a/f/damaged_mismatch_cnt.xml a/m2 a/f/dict.xml a/f/lessons.xml a/f/rule_none.xml a/ans exit=1 expected=1
+../review2/a/kct_same_g a/damagemismatch 05B/raw_run_a/probe_damaged_mismatch.out exit=0 expected=0
+../review2/a/kct_same_g 05B/ACTUAL_05B_SUMMARY.txt 05B/PREDICT_05B_SUMMARY.txt exit=1 expected=1
+a/kct_06b_r1 q13 a/q13 exit=0 expected=0
+mkdir a/refs2 exit=0 expected=0
+../review2/a/kct_capsule seal a/refs2 a/r1/seed_c1_v1.cml.xml exit=0 expected=0
+../review2/a/kct_capsule seal a/refs2 a/r1/seed_c2_v2.cml.xml exit=0 expected=0
+a/kct_06b_r1 verify_draft a/q13 a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_altered.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_dup.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_empty_ans.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_empty_q12.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_missing.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_swapped.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_trailing.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_truncated.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_unrelated.txt a/refs2 1 a/commits 00000002 exit=1 expected=1
+a/kct_06b_r1 verify_draft a/r1/neg_unresolved_ref.xml a/refs2 1 a/commits 00000002 exit=1 expected=1
+../review2/a/kct_same_g a/saved a/commits/STATE_LOG.txt exit=0 expected=0
+../review2/a/kct_same_g a/slot/PENDING_INDEX.txt a/s9/PENDING_INDEX.txt exit=1 expected=1
+mkdir b/m3 exit=0 expected=0
+../review2/b/kct_capsule seal b/m3 b/f/v2_c1.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/m3 b/f/v2_c2.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/m3 b/f/v2_c3.cml.xml exit=0 expected=0
+../review2/b/kct_capsule verify b/m3 exit=0 expected=0
+../review2/b/kct_recall b/m3 b/f/q_mem.txt 5 b/m3/recall.xml exit=0 expected=0
+b/kct_counts next b/f/log_99_2.log = b/c99 exit=0 expected=0
+b/kct_05b_select select math_99_2 b/f/pr_17_18.xml b/f/log_99_2.log b/c99 b/m2 b/f/dict.xml b/f/lessons.xml b/f/rule_none.xml b/ans exit=0 expected=0
+../review2/b/kct_same_g b/math1 05B/raw_run_a/math_99_2_v1.out exit=0 expected=0
+b/kct_05b_select select math_99_2 b/f/pr_17_18.xml b/f/log_99_2.log b/c99 b/m3 b/f/dict.xml b/f/lessons.xml b/f/rule_none.xml b/ans exit=0 expected=0
+../review2/b/kct_same_g b/math2 05B/raw_run_a/math_99_2_v2.out exit=0 expected=0
+b/kct_05b_select select decisive_gate b/f/pr_act.xml b/f/log_act.log b/counts2 b/m2 b/f/dict.xml b/f/lessons.xml b/f/rule_unrel_beta.xml NONE exit=0 expected=0
+../review2/b/kct_same_g b/unrel 05B/raw_run_a/DECISIVE_UNREL_RULE.out exit=0 expected=0
+b/kct_05b_select select damaged_xml b/f/pr_17_18.xml b/f/log_99_2.log b/f/damaged_bad_cnt.xml b/m2 b/f/dict.xml b/f/lessons.xml b/f/rule_none.xml b/ans exit=1 expected=1
+../review2/b/kct_same_g b/damagexml 05B/raw_run_a/probe_damaged_xml.out exit=0 expected=0
+b/kct_05b_select select damaged_mismatch b/f/pr_17_18.xml b/f/log_99_2.log b/f/damaged_mismatch_cnt.xml b/m2 b/f/dict.xml b/f/lessons.xml b/f/rule_none.xml b/ans exit=1 expected=1
+../review2/b/kct_same_g b/damagemismatch 05B/raw_run_a/probe_damaged_mismatch.out exit=0 expected=0
+../review2/b/kct_same_g 05B/ACTUAL_05B_SUMMARY.txt 05B/PREDICT_05B_SUMMARY.txt exit=1 expected=1
+b/kct_06b_r1 q13 b/q13 exit=0 expected=0
+mkdir b/refs2 exit=0 expected=0
+../review2/b/kct_capsule seal b/refs2 b/r1/seed_c1_v1.cml.xml exit=0 expected=0
+../review2/b/kct_capsule seal b/refs2 b/r1/seed_c2_v2.cml.xml exit=0 expected=0
+b/kct_06b_r1 verify_draft b/q13 b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_altered.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_dup.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_empty_ans.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_empty_q12.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_missing.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_swapped.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_trailing.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_truncated.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_unrelated.txt b/refs2 1 b/commits 00000002 exit=1 expected=1
+b/kct_06b_r1 verify_draft b/r1/neg_unresolved_ref.xml b/refs2 1 b/commits 00000002 exit=1 expected=1
+../review2/b/kct_same_g b/saved b/commits/STATE_LOG.txt exit=0 expected=0
+../review2/b/kct_same_g b/slot/PENDING_INDEX.txt b/s9/PENDING_INDEX.txt exit=1 expected=1

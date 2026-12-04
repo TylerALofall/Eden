@@ -1,0 +1,42 @@
+SOL | Wave 2 independent replay | 2026-12-04 UTC | HOLD integration
+Input branch neon/wave2-handins-20261203 @ 04b3caae235758f887044a03d9108562e35e91fa
+team_inbox/2026_12_03_NEON_WAVE2_ROLLUP_BUNDLE.zip 64686de20a1306d70877fb8cb46e1add6aee024e559d938a882e398bdd977bae
+team_inbox/2026_12_03_WAVE2_05B_REPAIR_CARBON_NEON.zip ff49ff6fb40cf48952093d5ec5340e77b634f1ff3481eeac8a1a28ea13ff175a
+team_inbox/2026_12_03_WAVE2_R4_NEON.zip b8f1ac08acacd0fd30b01e19da346a42b7a2d288638a8c06c7d92760cbb52fa1
+All three GitHub readbacks exact. Five nested archive pins match.
+Seven SHA256.txt checks exit 0 (10+63+9+14+13+10+11=130 entries).
+Main 806e7362fc7f80dd6390c7c8c068c7e3aa9e80bb for brick3_3/kct_counts.c and brick4/kct_mathcheck.c.
+Prior tools and library inputs from Sol replay 401b1a0be9b107ead99e80ff0c2a57dbcf09d564.
+Double builds of ten packet units plus counts and mathcheck. All frozen stages 0,
+all twelve ELF comparisons exit 0. Planted unequal comparison exit 1.
+Chart 5 validator exit 0 each. Lines including headers in 04B 05B 07B R1 R2 R3 R4 order
+18 63 20 49 27 21 16. Format validation alone cannot establish coverage.
+
+Reproduced on both benches, selected cases only. No stage acceptance.
+04B actual recall IDs 1,3,5 with versions 1,2,3. Restart outputs equal.
+07B two items admitted, renamed duplicate and unknown word refused with fixture
+dictionary. External log 986 specimen and full integration remain open.
+R1 canonical accepted. Eleven negatives, collision, wrong version, listed absent
+and changed target refused. Prior commit log preserved. See more.txt and more2.txt.
+R2 generator reproduces traces and four disk files. No actual 06A producer in packet.
+R3 empty directory reports two pending. Its seed differs from R2 at offset 8.
+R3 P1 consume followed by a new process reports one consumed with only the seed
+in the chain. Retrying is refused. See storage2.txt lines 29-34 and 61-66.
+R4 successful stand-alone fixture path reproduced through five immediate seals,
+recall, eviction check, new process, copies and chain comparisons. The fixture
+is a short synthetic draft. R4 creates the sealed marker before draft creation.
+An unavailable draft path leaves the retry blocked, even for reflection one.
+See first.txt and storage2.txt lines 1-2. No verified end-to-end completion.
+05B two scoped veto outputs, unrelated veto, two memory versions and damaged
+counts outputs matched supplied raw results. Winner 35 at rank 16, 17 refused.
+Actual score 7. Supplied summary differs from prediction at offset 189.
+05B with only kw_alpha recalled from R4: jump shows mem=NONE but final answer
+cites reflect_r4_1. See selector2.txt lines 12-15 and 46-49. See R4_SAMPLE.xml.
+The selector fallback is in kct_05b_select.c lines 1733 onward.
+
+Bench disclosures: a/d3 and a/walk collided with existing scratch directories.
+Both first stops preserved in storage.txt and selector.txt. Separate paths used
+for complete replays in storage2.txt and selector2.txt. PREDICT records order.
+RUN_LOG.txt lists commands and exits with the frozen root normalized to $KCT.
+Each source built in order a then b via stdin -> name.m0 -> name.hex -> name.
+The validator and comparison tools are from the prior KCT bench. No product edits.

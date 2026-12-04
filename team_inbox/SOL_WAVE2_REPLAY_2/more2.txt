@@ -1,0 +1,58 @@
+sealed 00000001 93428a9d8eae970b6b17cc7c505a49eddfb521c5cdcaeb1b8e0425d7319f9c85
+sealed 00000002 d11cd9ca03f5822c2b20ed6d1d5c8ae0cf21fbfd78e76e97eea8a5974759d7c0
+sealed 00000003 110bd5ede54c95dcdd2a8c3831e4fb1f27f474685bc1ad13e7a21ef787d9c69c
+OK 3
+CASE math_99_2 kind=math subject=math_s5 rule_id=R_NONE rule_src=/scratch/rules/rule_none.xml rule_state=INACTIVE mem_chain=2 recalled=1
+CAND rank=1 tok=34 origin=brick3_3_log raw_cnt=99 scoped_cnt=99 first_seen=1 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=2 tok=35 origin=brick3_3_log raw_cnt=2 scoped_cnt=2 first_seen=100 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=mem_v1_c2@v1 calc=PASS status=ELIGIBLE
+DECISION case=math_99_2 winner=35 rank=2 scoped_cnt=2 first_seen=100 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+CASE math_99_2 kind=math subject=math_s5 rule_id=R_NONE rule_src=/scratch/rules/rule_none.xml rule_state=INACTIVE mem_chain=3 recalled=1
+CAND rank=1 tok=34 origin=brick3_3_log raw_cnt=99 scoped_cnt=99 first_seen=1 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=2 tok=35 origin=brick3_3_log raw_cnt=2 scoped_cnt=2 first_seen=100 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=mem_v2_c3@v2 calc=PASS status=ELIGIBLE
+DECISION case=math_99_2 winner=35 rank=2 scoped_cnt=2 first_seen=100 mem_ref=/store/capsule_00000003 mem_id=mem_v2_c3 mem_ver=2 mem_epoch=403 recall_score=7 pub=1
+DIAG_REFUSED case=damaged_xml reason=DAMAGED_COUNTS_XML pub=0
+DIAG_REFUSED case=damaged_mismatch reason=DAMAGED_COUNTS_MISMATCH pub=0
+DIFF at offset 189
+sealed 00000001 564c04289bb4836012f2f3ba9a7f016fdab6f81becff45cda6d2349bb496d4c6
+sealed 00000002 bae7bc2bcd77abf16ed77059d649a86ab474ac90f02d420023e202ca64d13d84
+REFUSED reason=BAD_STRUCTURE
+REFUSED reason=ALTERED_PROMPT
+REFUSED reason=DUPLICATE_PROMPT
+REFUSED reason=EMPTY_ANSWER
+REFUSED reason=BAD_Q12_TAGS
+REFUSED reason=MISSING_PROMPT
+REFUSED reason=SWAPPED_PROMPT
+REFUSED reason=TRAILING_BYTES
+REFUSED reason=TRUNCATED_PROMPT
+REFUSED reason=BAD_STRUCTURE
+REFUSED reason=UNRESOLVED_REF
+DIFF at offset 8
+sealed 00000001 93428a9d8eae970b6b17cc7c505a49eddfb521c5cdcaeb1b8e0425d7319f9c85
+sealed 00000002 d11cd9ca03f5822c2b20ed6d1d5c8ae0cf21fbfd78e76e97eea8a5974759d7c0
+sealed 00000003 110bd5ede54c95dcdd2a8c3831e4fb1f27f474685bc1ad13e7a21ef787d9c69c
+OK 3
+CASE math_99_2 kind=math subject=math_s5 rule_id=R_NONE rule_src=/scratch/rules/rule_none.xml rule_state=INACTIVE mem_chain=2 recalled=1
+CAND rank=1 tok=34 origin=brick3_3_log raw_cnt=99 scoped_cnt=99 first_seen=1 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=2 tok=35 origin=brick3_3_log raw_cnt=2 scoped_cnt=2 first_seen=100 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=mem_v1_c2@v1 calc=PASS status=ELIGIBLE
+DECISION case=math_99_2 winner=35 rank=2 scoped_cnt=2 first_seen=100 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+CASE math_99_2 kind=math subject=math_s5 rule_id=R_NONE rule_src=/scratch/rules/rule_none.xml rule_state=INACTIVE mem_chain=3 recalled=1
+CAND rank=1 tok=34 origin=brick3_3_log raw_cnt=99 scoped_cnt=99 first_seen=1 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=2 tok=35 origin=brick3_3_log raw_cnt=2 scoped_cnt=2 first_seen=100 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=mem_v2_c3@v2 calc=PASS status=ELIGIBLE
+DECISION case=math_99_2 winner=35 rank=2 scoped_cnt=2 first_seen=100 mem_ref=/store/capsule_00000003 mem_id=mem_v2_c3 mem_ver=2 mem_epoch=403 recall_score=7 pub=1
+DIAG_REFUSED case=damaged_xml reason=DAMAGED_COUNTS_XML pub=0
+DIAG_REFUSED case=damaged_mismatch reason=DAMAGED_COUNTS_MISMATCH pub=0
+DIFF at offset 189
+sealed 00000001 564c04289bb4836012f2f3ba9a7f016fdab6f81becff45cda6d2349bb496d4c6
+sealed 00000002 bae7bc2bcd77abf16ed77059d649a86ab474ac90f02d420023e202ca64d13d84
+REFUSED reason=BAD_STRUCTURE
+REFUSED reason=ALTERED_PROMPT
+REFUSED reason=DUPLICATE_PROMPT
+REFUSED reason=EMPTY_ANSWER
+REFUSED reason=BAD_Q12_TAGS
+REFUSED reason=MISSING_PROMPT
+REFUSED reason=SWAPPED_PROMPT
+REFUSED reason=TRAILING_BYTES
+REFUSED reason=TRUNCATED_PROMPT
+REFUSED reason=BAD_STRUCTURE
+REFUSED reason=UNRESOLVED_REF
+DIFF at offset 8

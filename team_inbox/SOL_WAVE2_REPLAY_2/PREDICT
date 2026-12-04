@@ -1,0 +1,11 @@
+Predict all manifest rows match, archive and integrity checks 0
+Predict 12 units 0/0/0 x2, equal exit 0, all seven validators exit 0.
+Both benches predict fixture generation exit 0. For R4 with unavailable draft destination predict DRAFT_WRITE_FAIL 1, then ALREADY_SEALED 1 on fresh valid retry despite no draft or store entry.
+R4 each bench 1..5 expect prepare, seal, verify, recall, evict, reopen all exit 0. Retry 1, chain unchanged, copies equal 0. Planted unequal 1. R3 empty directory predicted false pending=2, valid P1 consume reports success before seal while chain stays OK 1, retry refused.
+Launcher error at A3: a/d3 already R3 seed directory. Preserve and retry corrected filename expecting false ALREADY_SEALED and OK 2, then use distinct new bench paths for both runs with same expectations.
+R4 each bench 1..5 expect prepare, seal, verify, recall, evict, reopen all exit 0. Retry 1, chain unchanged, copies equal 0. Planted unequal 1. R3 empty directory predicted false pending=2, valid P1 consume reports success before seal while chain stays OK 1, retry refused.
+05B both benches predict exact rule flip exit 0 walk/jump with recall_score 7, rank16 winner 35 exit 0, rank17 refuses 1. Unrelated kw_alpha recall predicted to show mem=NONE yet cite reflect_r4_1 on jump exit 0.
+Launcher collided with existing a/walk directory. Preserve and repeat using .out and fresh store and counts. Predictions unchanged.
+05B both benches predict exact rule flip exit 0 walk/jump with recall_score 7, rank16 winner 35 exit 0, rank17 refuses 1. Unrelated kw_alpha recall predicted to show mem=NONE yet cite reflect_r4_1 on jump exit 0.
+04B seal five and reload ranked IDs 1,3,5 twice identical exit 0. 07B clean 0, renamed duplicate and unresolved 1. R2 generated input traces and persisted files equal exit 0. R1 valid 0 then existing state, wrong version, missing and changed target refuse 1 and preserve prior state.
+Both benches 05B 99:2 math winner 35, score 7, references 2/v1 and 3/v2. Unrelated veto still jump. Damaged XML and mismatched counts refuse 1, pub=0. All five outputs compare equal with supplied actuals, summary vs prediction unequal 1. R1 ten negative files plus Q13 plaintext refuse 1. R2 actual pending file compared to R3 seed unequal 1.

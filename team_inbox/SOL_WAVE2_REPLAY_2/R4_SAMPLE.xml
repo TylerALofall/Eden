@@ -1,0 +1,8 @@
+<item name="capsule">
+<item name="prev" value="none"/>
+<item name="identity" value="reflect_r4_1"/>
+<item name="version" value="1"/>
+<item name="epoch" value="2001"/>
+<item name="reflection_state" value="immediate_lt"/>
+<item name="body" value="reflection batch 1 kw_alpha"/>
+</item>

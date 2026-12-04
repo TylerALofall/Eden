@@ -1,0 +1,68 @@
+sealed 00000001 8a5c0ff2764c8745cab0fd44e4f2dd56aef541beb0dde4200cd3c1c323eff952
+sealed 00000002 0ad0b8371c0920645a5f26ad16a312b61acbbacfa7d2ec32ffbfa0d3ec67233a
+OK 2
+CASE decisive_gate kind=general subject=alpha rule_id=R_V1 rule_src=/scratch/rules/rule_veto_jump.xml rule_state=ACTIVE_SHALL_NOT mem_chain=2 recalled=1
+CAND rank=1 tok=jump origin=brick3_3_log raw_cnt=500 scoped_cnt=500 first_seen=1 dict=D_JUMP:action_move lesson=L002 rule=R_V1 mem=mem_v1_c2@v1 calc=NA status=VETO_SHALL_NOT
+CAND rank=2 tok=walk origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=501 dict=D_WALK:action_move lesson=L002B rule=NONE mem=mem_v1_c2@v1 calc=NA status=ELIGIBLE
+DECISION case=decisive_gate winner=walk rank=2 scoped_cnt=3 first_seen=501 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+CASE decisive_gate kind=general subject=alpha rule_id=R_V2 rule_src=/scratch/rules/rule_veto_walk.xml rule_state=ACTIVE_SHALL_NOT mem_chain=2 recalled=1
+CAND rank=1 tok=jump origin=brick3_3_log raw_cnt=500 scoped_cnt=500 first_seen=1 dict=D_JUMP:action_move lesson=L002 rule=NONE mem=mem_v1_c2@v1 calc=NA status=ELIGIBLE
+CAND rank=2 tok=walk origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=501 dict=D_WALK:action_move lesson=L002B rule=R_V2 mem=mem_v1_c2@v1 calc=NA status=VETO_SHALL_NOT
+DECISION case=decisive_gate winner=jump rank=1 scoped_cnt=500 first_seen=1 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+CASE decisive_gate kind=general subject=alpha rule_id=R_V2 rule_src=/scratch/rules/rule_veto_walk.xml rule_state=ACTIVE_SHALL_NOT mem_chain=5 recalled=1
+CAND rank=1 tok=jump origin=brick3_3_log raw_cnt=500 scoped_cnt=500 first_seen=1 dict=D_JUMP:action_move lesson=L002 rule=NONE mem=NONE calc=NA status=ELIGIBLE
+CAND rank=2 tok=walk origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=501 dict=D_WALK:action_move lesson=L002B rule=R_V2 mem=NONE calc=NA status=VETO_SHALL_NOT
+DECISION case=decisive_gate winner=jump rank=1 scoped_cnt=500 first_seen=1 mem_ref=/store/capsule_00000001 mem_id=reflect_r4_1 mem_ver=1 mem_epoch=2001 recall_score=1 pub=1
+CASE rank16 kind=math subject=math_s5 rule_id=NONE rule_src=NONE rule_state=NONE mem_chain=2 recalled=1
+CAND rank=1 tok=20 origin=brick3_3_log raw_cnt=16 scoped_cnt=16 first_seen=1 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=2 tok=21 origin=brick3_3_log raw_cnt=15 scoped_cnt=15 first_seen=17 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=3 tok=22 origin=brick3_3_log raw_cnt=14 scoped_cnt=14 first_seen=32 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=4 tok=23 origin=brick3_3_log raw_cnt=13 scoped_cnt=13 first_seen=46 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=5 tok=24 origin=brick3_3_log raw_cnt=12 scoped_cnt=12 first_seen=59 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=6 tok=25 origin=brick3_3_log raw_cnt=11 scoped_cnt=11 first_seen=71 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=7 tok=26 origin=brick3_3_log raw_cnt=10 scoped_cnt=10 first_seen=82 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=8 tok=27 origin=brick3_3_log raw_cnt=9 scoped_cnt=9 first_seen=92 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=mem_v1_c2@v1 calc=FAIL status=REJECT_MATH
+CAND rank=9 tok=28 origin=brick3_3_log raw_cnt=8 scoped_cnt=8 first_seen=101 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=10 tok=29 origin=brick3_3_log raw_cnt=7 scoped_cnt=7 first_seen=109 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=11 tok=30 origin=brick3_3_log raw_cnt=6 scoped_cnt=6 first_seen=116 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=12 tok=31 origin=brick3_3_log raw_cnt=5 scoped_cnt=5 first_seen=122 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=13 tok=32 origin=brick3_3_log raw_cnt=4 scoped_cnt=4 first_seen=127 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=14 tok=33 origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=131 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=15 tok=34 origin=brick3_3_log raw_cnt=2 scoped_cnt=2 first_seen=134 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=16 tok=35 origin=brick3_3_log raw_cnt=1 scoped_cnt=1 first_seen=136 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=mem_v1_c2@v1 calc=PASS status=ELIGIBLE
+DECISION case=rank16 winner=35 rank=16 scoped_cnt=1 first_seen=136 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+DIAG_REFUSED case=rank17 reason=OVER_CAPACITY_CANDIDATES pub=0
+sealed 00000001 8a5c0ff2764c8745cab0fd44e4f2dd56aef541beb0dde4200cd3c1c323eff952
+sealed 00000002 0ad0b8371c0920645a5f26ad16a312b61acbbacfa7d2ec32ffbfa0d3ec67233a
+OK 2
+CASE decisive_gate kind=general subject=alpha rule_id=R_V1 rule_src=/scratch/rules/rule_veto_jump.xml rule_state=ACTIVE_SHALL_NOT mem_chain=2 recalled=1
+CAND rank=1 tok=jump origin=brick3_3_log raw_cnt=500 scoped_cnt=500 first_seen=1 dict=D_JUMP:action_move lesson=L002 rule=R_V1 mem=mem_v1_c2@v1 calc=NA status=VETO_SHALL_NOT
+CAND rank=2 tok=walk origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=501 dict=D_WALK:action_move lesson=L002B rule=NONE mem=mem_v1_c2@v1 calc=NA status=ELIGIBLE
+DECISION case=decisive_gate winner=walk rank=2 scoped_cnt=3 first_seen=501 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+CASE decisive_gate kind=general subject=alpha rule_id=R_V2 rule_src=/scratch/rules/rule_veto_walk.xml rule_state=ACTIVE_SHALL_NOT mem_chain=2 recalled=1
+CAND rank=1 tok=jump origin=brick3_3_log raw_cnt=500 scoped_cnt=500 first_seen=1 dict=D_JUMP:action_move lesson=L002 rule=NONE mem=mem_v1_c2@v1 calc=NA status=ELIGIBLE
+CAND rank=2 tok=walk origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=501 dict=D_WALK:action_move lesson=L002B rule=R_V2 mem=mem_v1_c2@v1 calc=NA status=VETO_SHALL_NOT
+DECISION case=decisive_gate winner=jump rank=1 scoped_cnt=500 first_seen=1 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+CASE decisive_gate kind=general subject=alpha rule_id=R_V2 rule_src=/scratch/rules/rule_veto_walk.xml rule_state=ACTIVE_SHALL_NOT mem_chain=5 recalled=1
+CAND rank=1 tok=jump origin=brick3_3_log raw_cnt=500 scoped_cnt=500 first_seen=1 dict=D_JUMP:action_move lesson=L002 rule=NONE mem=NONE calc=NA status=ELIGIBLE
+CAND rank=2 tok=walk origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=501 dict=D_WALK:action_move lesson=L002B rule=R_V2 mem=NONE calc=NA status=VETO_SHALL_NOT
+DECISION case=decisive_gate winner=jump rank=1 scoped_cnt=500 first_seen=1 mem_ref=/store/capsule_00000001 mem_id=reflect_r4_1 mem_ver=1 mem_epoch=2001 recall_score=1 pub=1
+CASE rank16 kind=math subject=math_s5 rule_id=NONE rule_src=NONE rule_state=NONE mem_chain=2 recalled=1
+CAND rank=1 tok=20 origin=brick3_3_log raw_cnt=16 scoped_cnt=16 first_seen=1 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=2 tok=21 origin=brick3_3_log raw_cnt=15 scoped_cnt=15 first_seen=17 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=3 tok=22 origin=brick3_3_log raw_cnt=14 scoped_cnt=14 first_seen=32 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=4 tok=23 origin=brick3_3_log raw_cnt=13 scoped_cnt=13 first_seen=46 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=5 tok=24 origin=brick3_3_log raw_cnt=12 scoped_cnt=12 first_seen=59 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=6 tok=25 origin=brick3_3_log raw_cnt=11 scoped_cnt=11 first_seen=71 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=7 tok=26 origin=brick3_3_log raw_cnt=10 scoped_cnt=10 first_seen=82 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=8 tok=27 origin=brick3_3_log raw_cnt=9 scoped_cnt=9 first_seen=92 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=mem_v1_c2@v1 calc=FAIL status=REJECT_MATH
+CAND rank=9 tok=28 origin=brick3_3_log raw_cnt=8 scoped_cnt=8 first_seen=101 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=10 tok=29 origin=brick3_3_log raw_cnt=7 scoped_cnt=7 first_seen=109 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=11 tok=30 origin=brick3_3_log raw_cnt=6 scoped_cnt=6 first_seen=116 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=12 tok=31 origin=brick3_3_log raw_cnt=5 scoped_cnt=5 first_seen=122 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=13 tok=32 origin=brick3_3_log raw_cnt=4 scoped_cnt=4 first_seen=127 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=14 tok=33 origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=131 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=15 tok=34 origin=brick3_3_log raw_cnt=2 scoped_cnt=2 first_seen=134 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=NONE calc=FAIL status=REJECT_MATH
+CAND rank=16 tok=35 origin=brick3_3_log raw_cnt=1 scoped_cnt=1 first_seen=136 dict=D_NUM:whole_number lesson=L005 rule=NONE mem=mem_v1_c2@v1 calc=PASS status=ELIGIBLE
+DECISION case=rank16 winner=35 rank=16 scoped_cnt=1 first_seen=136 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+DIAG_REFUSED case=rank17 reason=OVER_CAPACITY_CANDIDATES pub=0

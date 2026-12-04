@@ -1,0 +1,11 @@
+sealed 00000001 8a5c0ff2764c8745cab0fd44e4f2dd56aef541beb0dde4200cd3c1c323eff952
+sealed 00000002 0ad0b8371c0920645a5f26ad16a312b61acbbacfa7d2ec32ffbfa0d3ec67233a
+OK 2
+CASE decisive_gate kind=general subject=alpha rule_id=R_V1 rule_src=/scratch/rules/rule_veto_jump.xml rule_state=ACTIVE_SHALL_NOT mem_chain=2 recalled=1
+CAND rank=1 tok=jump origin=brick3_3_log raw_cnt=500 scoped_cnt=500 first_seen=1 dict=D_JUMP:action_move lesson=L002 rule=R_V1 mem=mem_v1_c2@v1 calc=NA status=VETO_SHALL_NOT
+CAND rank=2 tok=walk origin=brick3_3_log raw_cnt=3 scoped_cnt=3 first_seen=501 dict=D_WALK:action_move lesson=L002B rule=NONE mem=mem_v1_c2@v1 calc=NA status=ELIGIBLE
+DECISION case=decisive_gate winner=walk rank=2 scoped_cnt=3 first_seen=501 mem_ref=/store/capsule_00000002 mem_id=mem_v1_c2 mem_ver=1 mem_epoch=302 recall_score=7 pub=1
+/bin/bash: line 8: a/walk: Is a directory
+cat: a/walk: Is a directory
+ERR: read failed
+STOP ../review2/a/kct_same_g a/walk 05B/raw_run_a/DECISIVE_VETO_WALK.out exit=1 expected=0

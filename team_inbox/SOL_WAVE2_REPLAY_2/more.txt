@@ -1,0 +1,64 @@
+sealed 00000001 5ff1473d5f71b6e4630316ea1197c542aaedf48ce7be62fd2b8804caebc4d0c2
+sealed 00000002 9a98b21209f7f9821a3257c0f64cb8570e01d03f2cbd63562a3386922beebfcd
+sealed 00000003 c5a96945af2e866bfdc8f722c53ff9749dcfa07b60675670690438872f54f44a
+sealed 00000004 2e2ca9629cd24a25f362abbd3d3d5b455261cef053a9012e0692ceca073d81d8
+sealed 00000005 3d6f1835e9f9d3ab4e3f91b5d8347cb21e70cae6b95d6d70416b85c038c06cd1
+OK 5
+LOADED rank=1 cap=00000001 id=mem_alpha ver=1 bytes=179
+LOADED rank=2 cap=00000003 id=mem_alpha ver=2 bytes=235
+LOADED rank=3 cap=00000005 id=mem_alpha ver=3 bytes=230
+EVICTED_RAM_BYTES=644 LOADED_COUNT=3
+OK 5
+ADMIT_OK recs=2 dict_resolved=1
+REFUSED reason=RENAMED_DUPLICATE_CONTENT
+REFUSED reason=UNRESOLVED_DICT_SENSE
+TRACE call=9 pending=0 epoch=1001 beat=9 slot=7 ticks=0 retries=1 non_calls=2
+TRACE call=10 pending=1 epoch=1001 beat=10 slot=7 ticks=0 retries=1 non_calls=2
+TRACE call=11 pending=1 epoch=1001 beat=31 slot=7 ticks=20 retries=1 non_calls=2
+TRACE call=19 pending=1 epoch=1001 beat=39 slot=7 ticks=20 retries=3 non_calls=3
+TRACE call=20 pending=2 epoch=1001 beat=40 slot=7 ticks=20 retries=3 non_calls=3
+STORED_CLOCK CALLS=20 PENDING=2 EPOCH=1001 BEAT=40 TICKS=20 RETRIES=3 NON_CALLS=3
+STORED_PENDING_BEGIN
+P1 1..10 1001 10 9
+P2 11..20 1001 40 9
+STORED_PENDING_END
+sealed 00000001 564c04289bb4836012f2f3ba9a7f016fdab6f81becff45cda6d2349bb496d4c6
+sealed 00000002 bae7bc2bcd77abf16ed77059d649a86ab474ac90f02d420023e202ca64d13d84
+OK 2
+VERIFY_OK prompts=13 q12_tags=10 q13_ref=/store/capsule_00000001.cml.xml ref_ver=1 seq=00000001
+REFUSED reason=STATE_EXISTS_NO_OVERWRITE
+REFUSED reason=REF_WRONG_VERSION
+REFUSED reason=REF_MISSING_CAPSULE
+REFUSED reason=REF_CHANGED_CAPSULE
+sealed 00000001 5ff1473d5f71b6e4630316ea1197c542aaedf48ce7be62fd2b8804caebc4d0c2
+sealed 00000002 9a98b21209f7f9821a3257c0f64cb8570e01d03f2cbd63562a3386922beebfcd
+sealed 00000003 c5a96945af2e866bfdc8f722c53ff9749dcfa07b60675670690438872f54f44a
+sealed 00000004 2e2ca9629cd24a25f362abbd3d3d5b455261cef053a9012e0692ceca073d81d8
+sealed 00000005 3d6f1835e9f9d3ab4e3f91b5d8347cb21e70cae6b95d6d70416b85c038c06cd1
+OK 5
+LOADED rank=1 cap=00000001 id=mem_alpha ver=1 bytes=179
+LOADED rank=2 cap=00000003 id=mem_alpha ver=2 bytes=235
+LOADED rank=3 cap=00000005 id=mem_alpha ver=3 bytes=230
+EVICTED_RAM_BYTES=644 LOADED_COUNT=3
+OK 5
+ADMIT_OK recs=2 dict_resolved=1
+REFUSED reason=RENAMED_DUPLICATE_CONTENT
+REFUSED reason=UNRESOLVED_DICT_SENSE
+TRACE call=9 pending=0 epoch=1001 beat=9 slot=7 ticks=0 retries=1 non_calls=2
+TRACE call=10 pending=1 epoch=1001 beat=10 slot=7 ticks=0 retries=1 non_calls=2
+TRACE call=11 pending=1 epoch=1001 beat=31 slot=7 ticks=20 retries=1 non_calls=2
+TRACE call=19 pending=1 epoch=1001 beat=39 slot=7 ticks=20 retries=3 non_calls=3
+TRACE call=20 pending=2 epoch=1001 beat=40 slot=7 ticks=20 retries=3 non_calls=3
+STORED_CLOCK CALLS=20 PENDING=2 EPOCH=1001 BEAT=40 TICKS=20 RETRIES=3 NON_CALLS=3
+STORED_PENDING_BEGIN
+P1 1..10 1001 10 9
+P2 11..20 1001 40 9
+STORED_PENDING_END
+sealed 00000001 564c04289bb4836012f2f3ba9a7f016fdab6f81becff45cda6d2349bb496d4c6
+sealed 00000002 bae7bc2bcd77abf16ed77059d649a86ab474ac90f02d420023e202ca64d13d84
+OK 2
+VERIFY_OK prompts=13 q12_tags=10 q13_ref=/store/capsule_00000001.cml.xml ref_ver=1 seq=00000001
+REFUSED reason=STATE_EXISTS_NO_OVERWRITE
+REFUSED reason=REF_WRONG_VERSION
+REFUSED reason=REF_MISSING_CAPSULE
+REFUSED reason=REF_CHANGED_CAPSULE

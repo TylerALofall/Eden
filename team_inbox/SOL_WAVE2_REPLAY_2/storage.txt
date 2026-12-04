@@ -1,0 +1,13 @@
+DIFF at offset 14
+PREPARE_OK idx=1 kw=kw_alpha
+sealed 00000001 4c60d913f73153b586846c32c73ca7f4c9b5ee9d2545ea24f5faf0d52bf3182d
+OK 1
+RECALLED cap=00000001 evicted_ram=1
+REFUSED reason=ALREADY_SEALED
+PREPARE_OK idx=2 kw=kw_bravo
+sealed 00000002 f74b7d72608c6083af0c24495e99a1980613bc22b3abcac9b786f047d54e2c91
+OK 2
+RECALLED cap=00000002 evicted_ram=1
+REFUSED reason=ALREADY_SEALED
+REFUSED reason=DRAFT_WRITE_FAIL
+STOP a/kct_06b_r4 prepare 3 a/state a/d3 a/q3 exit=1 expected=0
