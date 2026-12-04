@@ -1,0 +1,1513 @@
+ASTRA - INDEPENDENT G1 COUPLED R4 ARCHITECTURAL REVIEW 1
+Date: 2026-12-04, Pacific
+Authority: Tyler Allen Lofall
+Repository: TylerALofall/Eden
+Review baseline: 559a54cc3033c7121cdef2acf0eba844be0bb7d8
+Candidate: 2026_12_04_G1_L3_COUPLED_R4_NEON.zip
+Candidate SHA256:
+50d4416149e9a32be1c2cc181e4fe979798df6c8581f781300fdea3ec2c1f334
+
+1. DECISION
+
+R4 builds reproducibly, and one complete resumed experience was returned by
+a single cue with exact byte equality. R4 also fails three independently
+executed state-transition checks. Recommend G1 HOLD. Sol retains independent
+acceptance and dependency control. Neon retains sole implementation ownership.
+
+The three measured failures are:
+  A01: an admitted but unconsumed experience can become permanently stranded
+       after its working copy is evicted;
+  A02: recovery followed immediately by a distinct admission can acknowledge
+       success, then lose that admission on the next fresh restore;
+  A09: the protected-data entry point accepts state 0, writes a checkpoint,
+       and reports success although a fresh reader rejects that checkpoint.
+
+There is also a direct source-level requirement violation: the thirteen
+questions in R4 differ from the established thirteen questions preserved by
+the current runtime order. Successful serialization and recall do not repair
+that mismatch.
+
+These findings do not show deletion or alteration of the permanent bundles
+in the executed cases. Brick1 verification still returned OK 2 after A01
+and OK 4 after A02. The failures concern transaction progress, working-memory
+publication, validation, and the content contract for reflection.
+
+Existing downstream holds should remain: WO04 preparation only; 06C and 07C
+must not inherit an accepted G1 status from this report. No production source,
+compiler, STONE file, capacity, decay policy, or official staffing order was
+changed by this audit. Repository writes are review hand-ins and an append-
+only status entry, authorized by Tyler's instruction to push the work.
+
+2. EVIDENCE LEVELS AND REVIEW SCOPE
+
+OBSERVED EXECUTION means the unchanged frozen-KCT programs were run here and
+their actual exit and output were recorded. SOURCE FINDING means a specific
+code path or contract mismatch was inspected. SOURCE PREDICTION means its
+runtime consequence was derived but that exact sequence was not executed.
+PENDING EVIDENCE is an explicit unclosed proof obligation, never a hidden PASS.
+
+This review covers the governing architecture, current G1 memory candidate,
+its direct Brick1/Brick2 dependencies, frozen build environment, and the
+interfaces that subsequent runtime and school work would inherit. It does
+not certify every file in Eden, kernel boot, all sensory implementations,
+the full school, or the completed continuous reasoning loop.
+
+Phase 1 was frozen at 07:01:47 Pacific / 15:01:47 UTC before this audit opened
+G1_ACCEPTANCE_MATRIX_1.txt. The root reviewer had prior conversation history.
+A separate Astra source-review pass started without inherited conversation
+history, with Extra High reasoning, and did not read the matrix before the
+freeze. This is a fresh source pass plus an independently initialized review,
+not a claim that the root had forgotten earlier messages. The packaged source
+comments, harness and producer receipt were visible source evidence.
+
+The frozen Phase 1 record and test predictions were preserved in
+team_inbox/ASTRA_G1_R4_AUDIT_20261204/CHECKPOINT_1.txt, commit
+4e6c43ec3b73d1901d207709c972e30a69252a36. That checkpoint remains unchanged.
+This report supplies final qualifications, matrix reconciliation, and the
+literal build replay record in addition to the behavioral receipts.
+
+The ZIP's fingerprint matched the board and matrix. All 15 entries in its
+SHA256.txt passed the inventory check. Inventory and archive transport checks
+are not acceptance of program behavior. The submitted broad shell was read
+but not executed as the independent judge. Native submitted fixture tools
+created the behavioral test inputs and the changed-byte fault. Host commands
+provided workspace setup, transport, launch, and read-only inspection.
+
+3. GOVERNING CONTRACT
+
+The current order is team_inbox/WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt, especially
+A4, A5, A6 and G1, at the review baseline. Its Git blob is
+6f5cefb8b8342b337e87dde72efaa1d735da2934.
+
+The unit of permanent memory is the complete experience plus its reflection.
+After verification, permanent admission is immediate and immutable. Working
+copies may gradually compact and eventually leave STM. Resident lessons and
+permanent bytes do not decay. Pending or failed admission remains protected.
+A retry must preserve the original admission beat and avoid duplicate durable
+bundles or duplicate consumption. Recall returns the entire verified bundle.
+The thirteen established questions keep their established order, while the
+answers must be the actual captured answers for that experience.
+
+The established questions are recorded in Addendum 1 of
+kct/team/SHAKTI_RESPONSE_DESIGN_1.txt, Git blob
+7826655c2cfc2e070ab192bc198d8fc05240e416. That older document also contains a
+five-reflection promotion rule; the newer runtime A4 expressly supersedes
+that retention timing. A5 expressly preserves the established questionnaire.
+This report does not revive the superseded timing rule or an impact scale.
+
+The frozen KCT limitations and current process-interruption scope remain.
+The audit does not demand physical power-loss guarantees, new syscalls,
+another compiler, heap allocation, or newly chosen production capacities.
+Test heartbeat thresholds 10 and 20 are existing fixture parameters; they
+are not a production decay schedule or a wall-clock conversion.
+
+4. OBSERVED BUILD AND RECALL RESULTS
+
+4.1 Frozen bench
+
+The compiler, m0 and hex2 were obtained unchanged from the pinned repository.
+Two preliminary compiler attempts returned 66 because the isolated staging
+directory lacked the original menus, then KCT_HEADERS.txt. Each stopped at
+the first refusal. Exact pinned dependencies were staged; neither compiler
+nor candidate source was repaired. Subsequent builds succeeded.
+
+All six programs were built twice as a/b and compared by KCT kct_same_g.
+For a fully preserved literal transcript, the same sources were then built
+again into fresh c/d output names. Each c/d build returned 0 / 0 / 0. Every
+c/d pair and every a/c pair compared equal using the already built KCT
+comparer. The recorded replay contains 36 successful build-stage commands,
+12 successful binary comparisons, a successful identical-input control,
+and an unequal-input control returning 1 with DIFF at offset 13.
+
+Executable SHA256 inventory, also equal to Neon's recorded fingerprints:
+
+kct_same_g
+a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92
+kct_capsule
+42443c0ab285c02003b8b7268bba48359c1632f8cdb15364b18196f5f525eab0
+kct_recall
+b6840bbd3336bfa59a0ff2d2519f0e6ad53baf2542d60174db5698b72d8cffa0
+kct_06b_l3
+a1b3f05c33ff9cdb698889f2f4da7d4b46d599bfacc487fa7d92f99ff875ad9f
+kct_06b_l3_pool
+e2b0c491f17b10bed4c81c5b23e7ac53994b3eb2f009e30ca9f34345043727d1
+kct_06b_l3_probes
+a560fda99b26cbe64ccf3081d0c7667a264804a3bcc2b5d5c2b51a506db70967
+
+The build-access blocker is resolved for this bench. This does not imply
+that another seat has the same checkout or that Sol has accepted G1.
+
+4.2 Resumed experience and actual returned bytes
+
+Native ingest of the 22-call fixture returned:
+INGEST_DONE calls=22 batches=2 trailing_calls=2 trailing_bytes=475 resumed_calls=0
+
+A fresh invocation with the native eight-call continuation returned:
+INGEST_DONE calls=30 batches=3 trailing_calls=0 trailing_bytes=0 resumed_calls=2
+
+P3 was prepared and verified before sealing. Its full pre-seal bundle was
+4,859 bytes, with fingerprint:
+7e6a57f4bf398c750da8b0002596d4cc8929d6ec7a55c2599eff2a996216dbe7
+
+After the recovery/admission failure had left no exposed P3 STM slot, a fresh
+Brick2 invocation received the single cue for=121 and limit 1. A fresh
+recall_bundle_store invocation took the store, recall XML and output path;
+it had no original-answer-file argument. It returned:
+RECALL_STORE_OK cap=00000004 score=1 bytes=4859 q13_cap=00000001 ref_ver=1 sha256=7e6a57f4bf398c750da8b0002596d4cc8929d6ec7a55c2599eff2a996216dbe7 ram_evicted=1
+
+KCT kct_same_g compared the file actually returned by recall against the
+complete pre-seal P3 draft and returned 0. This is returned-payload evidence,
+not merely a second hash of the file in permanent storage. It covers the
+whole generated P3 bundle, including its ordered context and all thirteen
+R4 answer fields. It does not approve R4's replacement questionnaire.
+
+Keep the coverages separate: 475 bytes describes the incomplete two-call
+checkpoint; 4,859 bytes describes the completed P3 experience/reflection
+bundle. Brick1's sealed capsule also contains its chain-link metadata and
+therefore has a separate stored-capsule hash. None of these fingerprints can
+stand in for the others.
+
+This is one passing cue/fixture, with a version-1 reference. It does not prove
+every recorded cue, all reference versions, resident reinsertion, or a live
+continuous reasoning owner. Those remain named obligations below.
+
+5. ACTUAL FUNCTION CONNECTIONS
+
+Intake: main dispatches ingest_06a to do_ingest_06a. That function reads a
+06A transcript file, builds batch context files, appends PENDING_INDEX, and
+manages incomplete context records. This hand-in supplies a transcript and
+a native generator for trailing/continuation fixtures; it does not run real
+tool dispatch for those generated continuation records.
+
+Reflection: prepare_bundle_actual reads a context file and the actual answer
+file, resolves the Q13 reference, and serializes a draft. verify_bundle_actual
+checks decoded context and answer fields. Both writer and verifier use the
+same q_text function, so their agreement is not an independent questionnaire
+authority check.
+
+Permanent storage: the separate Brick1 kct_capsule program seals the draft
+and maintains CHAIN.txt. R4's find_sealed_match then searches for exact draft
+bytes after removing the stored capsule's prev line.
+
+Working memory: the separate pool program restores an A/B checkpoint into
+its actual static ram_pool, admits or changes slots, and saves an inactive
+generation. The process then exits. Its state is real memory during that
+invocation; a durable image is how a later invocation reconstructs it.
+
+Consumption: the separate L3 commit command rechecks the bundle and sealed
+match, runs its own pool-publication validator, then writes a consume marker.
+The publication-to-consumption interval is therefore an exposed transition.
+
+Recall: Brick2 writes a ranked match document. L3 recall_bundle_store loads
+the selected permanent capsule, validates members, strips prev, and exports
+the complete draft-shaped payload. No function here inserts that returned
+payload into the continuously running reasoning arena. Normal coupled_admit
+also refuses a durably evicted admission identity, so it cannot simply stand
+in for an explicitly defined recall-copy insertion path.
+
+Orphan state and misleading trace: L3's ram_pool and slot arrays at lines
+59-68 are unused declarations in that translation unit. zero_ram at 172-177
+clears staging buffers, not the separate pool executable's RAM. The printed
+ram_evicted=1 at 1164 is not proof of live-pool eviction. The header still
+mentions do_stm_admit, stm_live_bench and stm_live_restart, while the actual
+dispatcher at 1182-1206 exposes none of those names. These observations are
+about this package, not a claim that no other Eden component exists.
+
+6. CONSOLIDATED FINDINGS
+
+Severity terms used below:
+BLOCKER: a necessary G1 invariant is violated or the current hand-in cannot
+support the claimed acceptance boundary.
+HIGH: a source-derived integrity, progress, or capacity defect needs a
+specified refusal/recovery proof before the affected path is accepted.
+MEDIUM / PROOF GAP: missing provenance or integration proof; not promoted to
+a measured runtime failure without execution.
+
+All line locations below refer to exact files in the submitted R4 ZIP unless
+an original repository dependency or governing document is named.
+
+A01. PENDING CONSUMPTION CAN BE STRANDED BY ORDINARY DECAY
+Severity: BLOCKER. Evidence: OBSERVED EXECUTION, T1 and separate control.
+Source: src/kct_06b_l3_pool.c do_coupled_admit 509-555, tick 572-595;
+src/kct_06b_l3.c commit_verified_actual 1055-1099, especially 1075-1079.
+
+Sequence: seal and verify P1; admit it at beat 100; leave consumption pending;
+advance the existing test heartbeat to 120 with thresholds 10/20; retry
+consumption and then re-admission. No process was killed: the public state
+after the relevant interruption was reached by withholding the next command.
+
+Observed: admission and initial inspection returned 0. Tick returned 0 and
+evicted=1. Fresh inspection returned 1, SLOT_ABSENT. Commit returned 1,
+STM_NOT_PUBLISHED. Admission retry returned 1, ALREADY_EVICTED. Store verify
+returned OK 2; status showed consumed=0. The permanent bundle is valid, but
+the supplied public completion path cannot finish this pending transaction.
+
+The separate control admitted the same valid experience, committed once
+with exit 0, and refused an extra commit with ALREADY_CONSUMED. Its consumed
+count was 1. The failing path is not a general inability to commit.
+
+Expected: elapsed heartbeat must not destroy the ability to complete exactly
+once with the original admission beat. Either the transition remains
+recoverable or a harmful mutation refuses before it strands the transaction.
+This does not prescribe pausing heartbeat or invent a new decay policy.
+
+Dependencies: WO01-03 transaction and decay acceptance; all downstream
+continuous experience and school completion paths. Matrix: M06, also M05/M07;
+its existing counterexample B is now reproduced on this bench.
+
+A02. ACKNOWLEDGED ADMISSION DOES NOT SURVIVE FRESH RESTORE
+Severity: BLOCKER. Evidence: OBSERVED EXECUTION, T2.
+Source: pool allocator 235-253, successor check 322-339, save 345-386,
+restore 390-438, durable-eviction reconciliation 444-459.
+
+Sequence: build and seal P1/P2/P3; admit P1 at 100 and P2 at 105; tick at 120
+to evict P1 and compact P2. Use the submitted native flip_byte_at probe to
+change byte 0 of generation A's descriptor. This forces recovery of valid B.
+Immediately admit the distinct sealed P3 at 121, then inspect P3 in a fresh
+process. This is a changed-byte recovery test, not an actual process-kill or
+physical-power-loss test.
+
+Observed admission returned 0:
+RECOVERED_PREV_GEN=1 slot=B gen=2
+COUPLED_ADMIT_OK batch=P3 cap=00000004 occ=9867 free=6517 beat=121
+
+The generated successor descriptor contained these rows in this order:
+SLOT P3 st=3 off=5008 len=4859 sb=121 cap=00000004
+SLOT P2 st=3 off=0 len=5008 sb=105 cap=00000003
+
+Fresh inspection rejected that successor, fell back to B, and returned 1:
+RECOVERED_PREV_GEN=1 slot=B gen=2
+SLOT_ABSENT name=P3
+
+P2 remained inspectable with its expected full-byte hash. Brick1 verified
+all four permanent capsules. The lost state is the acknowledged P3 working
+publication, not the sealed P3 permanent payload.
+
+Cause: reconciliation clears an earlier descriptor index while retaining a
+later live index. The allocator reuses the first free index but appends data
+after the existing bytes. Save writes index order; restore requires offset
+order. verify_written_slot checks the header and image hash but not complete
+descriptor semantics, and therefore approves a successor its reader rejects.
+
+Precision: a normal intervening fresh restore can pack descriptor indexes.
+The demonstrated reachable trigger is recovery, durable-eviction reconciliation,
+then immediate admission before another operation normalizes the layout.
+Do not overstate this as proof that every ordinary slot reuse fails.
+
+Expected: every successful publication must survive the next authoritative
+reader, preserving all live identities, bytes, original beats, and protected
+records. Validate the entire successor against the same reader contract.
+Dependencies: allocation, recovery, compaction and all later context use.
+Matrix: M03-M05, existing counterexample A, now made concrete and reproduced.
+
+A03. THE ESTABLISHED QUESTIONNAIRE HAS BEEN REPLACED
+Severity: BLOCKER. Evidence: SOURCE FINDING plus generated fixture output.
+Source: L3 q_text 188-203, writer 693-705, checker 785-791; pool compactor
+268-294 and L3 compact checker 1032-1044 embed the replacement Q12 wording.
+
+The authorized list includes title of the last ten calls, summary, completion
+and success, what to redo, tools used and desired, Tyler's possible assistance,
+saved files and paths, recalled memories by epoch, notes, tags, and exact
+cross references. R4 instead asks what it was trying to do, what it actually
+did, what happened, what worked, what did not, surprises, omissions, lessons,
+and open issues. These are not the same thirteen prompts in the same order.
+
+Exact examples: established Q1 is "Title the last 10 tool calls"; R4 Q1 is
+"What was I trying to do?". Established Q6 is "Tools used"; R4 Q6 is
+"What did not work?". Established Q9 asks saved files and paths; R4 Q9 asks
+what it would do differently next time.
+
+Sequence: feed thirteen valid captured answer lines, prepare, verify, seal,
+recall. Writer and checker agree because both call q_text; the agreement can
+preserve the replacement questionnaire perfectly. That is what byte equality
+proves. It cannot prove conformity to the governing questions.
+
+Expected: bind serialization and verification to the established question
+identities, wording and order, using an authority fixture independent of the
+writer's own q_text. Repair all dependent compaction/cue parsing together.
+Keep old receipts and immutable records; corrections append rather than
+silently rewriting historical permanent memory.
+
+Dependencies: every reflected experience, later recall, learning and school.
+Matrix M01 requires thirteen actual answers but does not explicitly list the
+governing prompt comparison. Add this concrete check under existing A5/M01.
+
+A04. SAVE, RESTORE AND CONSUME USE DIFFERENT VALIDATORS
+Severity: BLOCKER for unified acceptance. Evidence: SOURCE PREDICTION; the
+weak save validator is also exercised by A02/A09.
+Source: pool verify_written_slot 322-339; pool_restore_files 390-438 and
+pool_restore_full 462-492; L3 load_valid_pool_slot 949-979 and
+verify_stm_published 982-1052.
+
+The save check validates header generation/used and the image hash. The pool
+reader additionally parses slot rows, beat and start beat, names and capsule
+fields. The consumption reader omits beat/start validation and full identity
+checks, and never reconciles the durable eviction log. Consequently a
+descriptor/image can support consumption while being refused or reconciled
+away by the pool's authoritative reader.
+
+Predicted sequence: take a valid pending publication and make its beat/start
+field malformed without changing payload bytes, or force an older generation
+whose slot has a durable eviction record. Compare pool inspection and actual
+commit on equivalent preserved states. They must make the same validity and
+visibility decision before any consume marker can be created.
+
+The image checksum covers payload bytes, not the descriptor's timer, state,
+name, generation or capsule association. Checking that checksum alone cannot
+establish the correctness of those fields. Even the stricter pool reader
+lacks a full uniqueness/canonical-field contract; sharing it unchanged would
+not, by itself, prove every matrix invariant.
+
+Expected: one complete validation contract, implemented once if feasible in
+KCT or independently proved equivalent at every boundary. Validate the actual
+selected generation after candidate probing, retaining R4's existing reload
+fix. Matrix M04-M05 and counterexample C already cover this concern. Its full
+cross-reader execution battery remains [PENDING EVIDENCE].
+
+A05. INTAKE HAS EARLIER INTERRUPTION WINDOWS THAN SEAL/CONSUME
+Severity: HIGH. Evidence: SOURCE PREDICTION.
+Source: L3 find_latest_incomplete_seq 342-349; is_seq_retired 351-358;
+do_ingest_06a 486-609, particularly 544-560 and 568-599.
+
+Sequence A: stop after exclusive creation of batch_Pn.ctx but before its
+PENDING_INDEX append. Retry derives the old batch number from the index and
+tries to create the same existing context file. Source predicts
+BATCH_WRITE_FAIL rather than completion of the interrupted intake.
+
+Sequence B: resume an incomplete experience with fewer than enough new calls
+to finish its ten-call batch. The old incomplete sequence is retired before
+the successor context, metadata and discovery-log append are completed. A
+stop in that interval can leave the old bytes physically present but retired,
+with no discoverable successor. Recovery can skip the only complete prefix.
+
+Further weaknesses: PENDING_INDEX read failure or over-cap is treated like
+zero batches; incomplete discovery is based on line count; restart does not
+verify the saved context against its recorded hash/count metadata; every
+DRAIN prefix counts, without source-call identity/uniqueness validation.
+Replaying an already accepted transcript is not deduplicated at this boundary.
+
+Expected: define and test every durable intake prefix, including repeated
+intake, partial index/log append and corrupt checkpoint metadata. A retry must
+preserve the original ordered calls and complete once, or refuse unchanged
+without reinterpreting unreadable state as an empty history.
+Dependencies: WO01 capture, all later reflection/capsule identities and counts.
+Matrix M01/M05/M08 cover the principles but their named interruption sequence
+focuses on publication/consume. Add these earlier intake boundaries explicitly.
+
+A06. R4'S CHAIN READER FAILS WELL BEFORE THE ORIGINAL STORE LIMIT
+Severity: HIGH. Evidence: SOURCE PREDICTION with exact boundary derivation.
+Source: L3 FILE_CAP 25; reference resolution 298-301; sealed-match 893-895;
+status 447-449; recall 1117-1119. Pool FILE_CAP 16 and sealed-match 144-145.
+Original kct/shakti/loop/brick1/kct_capsule.c CHAIN_CAP 37, chain-format
+validation 563-581; Brick2 kct_recall.c CHAIN_CAP 34.
+
+R4 reads the whole chain through a 65,536-byte file buffer. Original Brick1
+and Brick2 permit 1,048,576 bytes. The original valid chain format is 79 bytes
+for its first line including LF and 139 for each later line including LF.
+Therefore:
+  471 total capsules: 79 + 470 * 139 = 65,409 bytes.
+  472 total capsules: 79 + 471 * 139 = 65,548 bytes.
+
+At the 472nd total capsule, a still-valid original-store chain exceeds R4's
+reader. Reference resolution and bundle matching fail, recall reports missing
+chain, and status can report sealed=0 while returning success. The total
+includes anchors, not just experience capsules. This boundary was calculated
+from source and format; a 472-capsule execution was not performed.
+
+Expected: a consistent bounded chain-processing contract across storage,
+reference checks, matching, status and recall. Use the established design to
+choose a compatible solution; do not silently invent a larger production RAM
+cap. Over-cap state must not be relabeled absent or empty. Add 471/472-boundary
+and earliest-capsule recall cases. Dependencies: lifetime memory, all consumers.
+Matrix: specific missing boundary under M02/M03/M08.
+
+A07. RAW INPUT BOUNDS DO NOT GUARANTEE A USABLE WHOLE BUNDLE
+Severity: HIGH. Evidence: SOURCE PREDICTION.
+Source: L3 caps 25-28; ingest preflight 516-530; prepare 632-713;
+pool_alloc_slot 235-253; submitted harness seal-before-admission sequence.
+
+Ingest allows a raw context up to CTX_CAP=16,384. The whole STM arena is also
+16,384. A full raw context plus the required envelope and thirteen answers
+cannot fit as a whole working copy, even in an otherwise empty arena. XML
+escaping can expand both context and answers; prepare does not precompute
+the complete serialized byte count against FILE_CAP or STM fit before it
+creates the draft. Raw-answer preflight alone does not close this boundary.
+
+Predicted sequence: accept a valid raw near-limit ten-call context and bounded
+answers; write and seal the full bundle; attempt real whole-pool admission.
+It can become a sealed pending experience that can never fit this arena, or
+produce a draft larger than the later reader will accept.
+
+Expected: before irreversible publication, prove the actual canonical whole
+representation can enter the required downstream path, or refuse with the
+specified unchanged pending/permanent state. Test bytes and slot count,
+exact-fit and plus-one, maximum escaped inputs, protected occupancy, and the
+legitimate empty-pool boundary. No new production capacity is set here.
+Dependencies: capture, admission, full recall into working memory; M01-M03/M08.
+
+A08. BYTE CONSISTENCY DOES NOT FULLY BIND EXPERIENCE IDENTITY
+Severity: HIGH. Evidence: SOURCE PREDICTION.
+Source: L3 extract_bundle_ctx 716-743; check_bundle_members_core 750-829;
+check_bundle_strict_actual 832-854; pool batch-id check 522-525.
+
+Strict-actual verification compares decoded context to a file chosen from the
+caller batch, and compares answer fields. It does not bind the complete top
+envelope, epoch, version, reflection state and identity to authoritative
+expected values. Context entry names need only begin with e; sequential
+e1/e2/... names are not enforced. The saved pending-index hash is not the
+authority checked by this verifier. Pool admission adds a batch_id check,
+but does not close the other envelope fields.
+
+Predicted sequence: preserve valid decoded context and answers while changing
+an epoch/identity field or a context ordinal label. The current checks can
+accept internally consistent bytes without proving the intended experience
+identity. A byte hash protects whichever record was hashed, including a
+record whose identity was incorrectly admitted.
+
+Expected: independent authoritative identity, order, member cardinality and
+version checks, with named negatives for each envelope/member field. Keep
+whole-return byte equality as an additional invariant, not its substitute.
+Dependencies: references, attribution, ordering, counts, later school records.
+Matrix: M01/M02/M08; add explicit identity-field fixtures.
+
+Related direct-entry boundary: resolve_ref_version_in_store, find_sealed_match
+and recall_bundle_store check selected capsule/row hashes but do not reproduce
+the original Brick1/Brick2 full predecessor-chain validation. A changed chain
+link field with unchanged selected capsule hashes can therefore be treated
+differently at these entry points. The normal Brick2 call verifies more than
+R4's standalone follow-on call. The caller must establish and retain that
+full-chain precondition, or the direct entry must enforce it. Test a broken
+link independently from changed capsule bytes. This is a source prediction,
+not an executed chain-corruption finding in this audit.
+
+A09. INVALID PROTECTED STATE IS ACKNOWLEDGED AND THEN UNREADABLE
+Severity: HIGH; violates the publication boundary. Evidence: OBSERVED
+EXECUTION, T3, with an independent cold state-1 positive control.
+Source: pool do_load_protected 558-569; allocator 235-253; save 369-382;
+reader state and aggregate checks 424-436.
+
+Both control and negative input used the native 137-byte resident lesson.
+load_protected LESSON 1 returned 0; fresh inspect returned 0 with st=1.
+load_protected LESSON 0 also returned 0 and printed:
+PROTECTED_LOADED name=LESSON len=137 used=137
+
+Its descriptor contained a header with used=137 and no SLOT row. Fresh inspect
+returned 1, CORRUPT_POOL_CHECKPOINT. State 0 denotes a free slot, so the writer
+omits it while retaining its bytes in the aggregate used count.
+
+Expected: reject invalid protected-state input before mutation. Boundaries for
+states that permit decay or cannot be restored must also be refused by this
+protected entry point. The state-0 failure is observed; state-3/4/5 variants
+are source predictions, not additional claimed runs.
+Dependencies: resident lessons, pending protection, publication semantics.
+Matrix: concrete missing input fixture under M03/M04/M08 and runtime A6.
+
+A10. INPUT AND NAME BOUNDS ARE NOT ENFORCED CONSISTENTLY
+Severity: HIGH. Evidence: SOURCE PREDICTION.
+Source: L3 join_path 142-149, make_marker_name 164-170, get_ans_line 611-627,
+prepare 640-658, CLI 1180-1205; pool join_path 94-99, allocator 248-250,
+numeric readers 309-319 and protected loader 558-569.
+
+Path and marker concatenation do not receive/check destination capacity.
+The CLI ignores kct_arg failure. A long caller batch can therefore reach a
+small marker/tag buffer; individually bounded directory and filename inputs
+can also exceed the combined output-path buffer.
+
+Pool names are truncated to 31 bytes after duplicate lookup on the full input.
+Long names sharing a stored prefix can become indistinguishable after save.
+Numeric readers accept a digit prefix without proving the complete field is
+canonical, and do not provide overflow checks. Descriptor checks must include
+these properties before state is selected or exposed.
+
+Answer line counting counts LF characters, not complete semantic records.
+Thirteen newline-terminated answers followed by an unterminated suffix can
+pass the line-count gate while the suffix is ignored. An embedded NUL can
+survive raw line extraction but be lost through later C-string serialization
+and equality checks. A byte-exact actual-answer contract needs character and
+length validation rather than two matching truncated strings.
+
+Expected: strict bounded input decisions before any write, with exact failure
+and unchanged-state receipts. Test full fields, terminators, invalid controls,
+combined paths, long identities and numeric bounds. These are predictions;
+no stress or memory-corruption execution is claimed here.
+Dependencies: every public entry point; M01/M04/M08.
+
+A11. SOME PERSISTENCE ERRORS CAN LEAVE INCOMPLETE OUTPUT OR HIDDEN FAILURE
+Severity: HIGH. Evidence: SOURCE PREDICTION.
+Source: L3 ingest writes 548-560 and 588-599; prepare writes 671-713;
+recall output 1152-1155. Compare pool_save_full's checked write chain.
+
+Prepare discards most write_kv/write_xml_escaped/write_all return values and
+checks only its final closing-line write. Several index and retirement writes
+also discard earlier results. Recall writes directly to its final output
+path; a write failure after a prefix can leave partial output. A successful
+last write does not prove every earlier write succeeded. Close results are
+not checked for the claimed persistence boundary.
+
+Predicted sequence: a permitted I/O failure or process stop occurs after an
+output prefix; a later write succeeds, or a retry encounters the exclusive
+partial final path. Distinguish a named validation refusal before output from
+an actual partial-write recovery case; the former does not prove the latter.
+
+Expected: propagate and record every persistence outcome; preserve a valid
+previous generation and a defined way to recognize incomplete new records
+within the frozen primitive set. Do not demand unavailable power-loss APIs
+or substitute host file operations as the acceptance proof.
+Dependencies: all draft, intake and recall publication paths; M05/M08.
+Actual injected short-write/close-error receipts: [PENDING EVIDENCE].
+
+A12. WHOLE FILE RECALL IS PROVEN ONCE; CONTINUOUS RAM REINSERTION IS NOT
+Severity: PROOF GAP, blocking any claim of completed continuous integration.
+Evidence: SOURCE FINDING and observed file-output recall.
+Source: L3 unused pool declarations 59-68, zero_ram 172-177, recall 1103-1165,
+dispatcher 1182-1206; pool dispatcher 618-634; producer shell orchestration.
+
+The executed file export is useful and passed its exact-byte check. The
+package does not supply a continuously running owner that admits that returned
+copy into the reasoning loop alongside resident and pending context, applies
+the correct timer policy, and continues heartbeat. The printed ram_evicted=1
+does not establish that the actual pool was cleared or repopulated.
+
+Expected: before G3/06C acceptance, trace the actual caller, arena owner,
+capacity preflight, complete recalled-copy insertion and use, and lifecycle
+identity distinct from replaying an already-evicted original admission. Show
+the existing continuous heartbeat and protected lessons across that use.
+Do not label preparatory CLI components worthless, and do not label their
+file outputs completed continuous-runtime integration.
+Dependencies: WO02 integration, later runtime/school work, 06C then 07C.
+
+A13. THE HAND-IN'S PROOF RECORD DOES NOT COVER ITS FULL CLAIMS
+Severity: MEDIUM / PROOF GAP. Evidence: SOURCE FINDING.
+Source: run_g1_coupled_r4.sh, particularly startup 1-37 and recalled cue
+248-251; FUNCTION_RECORDS_G1_COUPLED_R4.txt; L3 q_name/q_text 179-203.
+
+The producer shell uses set -u but does not assert every command's exit or
+make final shell success a reliable acceptance decision. Several mutations
+and checks rely on host cp/mv/rm, truncation and text pipelines. Its 58-line
+summary is useful producer evidence but not a transcript proving all omitted
+intermediate operations. This audit chose individually recorded native runs.
+
+The ZIP omits the original compiler environment and dependency source pins.
+Those were recoverable from the pinned repository, and this report records
+them. This is a packaging/provenance gap, not a claim that the project uses
+an unauthorized runtime or that the exact builds could not be reproduced.
+
+The script does not invoke verify_bundle_actual or the positive
+make_answers_v3_xml fixture. A version-3 anchor alone does not prove a complete
+version-3 experience/reflection/recall path. The native audit here explicitly
+called verify_bundle_actual but did not run all version/answer variations.
+
+The function record repeats a generic connected-function description, but
+omits the actual q_name and q_text functions. Those functions are connected
+to the writer and validator; they are undocumented in that inventory, not
+unreachable functions. Their omission matters because q_text contains A03.
+The approved Chart 5 validator was not run here: [PENDING EVIDENCE].
+
+Expected: enumerate the actual functions, document concrete origins and
+destinations, pin every dependency, preserve exact command/exit receipts,
+and compare against independent expected bytes/identities. The existing
+matrix requires this already; these are M09 closure details, not new WOs.
+
+A14. COMPLETION MARKERS HAVE WEAKER IDENTITY AND BOUNDED RECOVERY SLOTS
+Severity: HIGH for identity binding; residual boundary for retry exhaustion.
+Evidence: SOURCE PREDICTION.
+Source: L3 check_consume_marker_file 370-383, is_consume_complete 385-405,
+choose_consume_marker_path 408-423, early completion check 1060-1061.
+
+The complete-marker check verifies batch syntax and eight capsule digits,
+not that the capsule is the matching sealed experience. A complete-looking
+record with the wrong capsule number can make a retry return ALREADY_CONSUMED
+before rechecking the intended bundle.
+
+The partial-marker recovery namespace contains the base slot plus nine
+recovery slots. Ten incomplete marker files exhaust it. This is a derived
+finite recovery limit, not a demonstrated event and not a demand for infinite
+resources. The hand-in needs an explicit safe behavior at that boundary so
+repeated interruptions cannot be mistaken for successful completion.
+
+Expected: bind completion to the actual verified experience/capsule and test
+wrong identity, partial markers and recovery exhaustion. Retain history and
+name any fixed limit; do not silently recycle a completed identity.
+Dependencies: exactly-once accounting and all subsequent call batches; M05/M06.
+
+7. RECONCILIATION WITH SOL'S EXISTING MATRIX
+
+Matrix: team_inbox/NEON_CAPTAIN_CHAIN_1/G1_ACCEPTANCE_MATRIX_1.txt at baseline,
+Git blob 169bda83c3dbd452ee9537ae458527f0bfb33dfc.
+
+The matrix already named the slot-reuse, pending-eviction and divergent-reader
+counterexamples. This report does not claim those three were new discoveries.
+A01 and A02 now have independent execution receipts, with a precise reachable
+recovery-to-admission sequence for A02. A04 remains source-derived except for
+the weak-writer-check portions exercised by A02/A09.
+
+M01 Capture: one 22+8 resume and actual-answer verification ran successfully.
+Add governing-question comparison, input terminator/control-byte boundaries,
+saved checkpoint hash validation, and intake interruption/replay cases.
+M02 Permanent admission/recall: one full returned-payload comparison passed.
+Add full envelope/identity and chain-size boundaries; no universal cue verdict.
+M03 Pool ownership: A02/A09 fail. Check byte order, index reuse, names, actual
+capacity, protected states and all live slots after acknowledged publication.
+M04 Publication: A02 proves writer/reader disagreement. Close all readers'
+complete shared semantics, canonical numeric fields and selected state.
+M05 Recovery: one changed-byte recovery path failed its next admission/restore.
+Add earlier intake boundaries and actual process-stop transitions. This audit
+does not re-label changed-byte injection as a killed-process test.
+M06 Transaction/liveness: A01 fails with elapsed heartbeat before consumption.
+The ordinary exactly-once control passed. Add marker identity and exhaustion.
+M07 Decay: tick did perform actual compaction/eviction, and permanent stores
+remained valid in executed cases. Pending protection failed; continuous recall
+insertion remains unproven. Keep lessons and LTM outside experience decay.
+M08 Negatives: three focused failures plus positive controls are recorded.
+The full missing/extra/duplicate/reordered/changed-member/cap+1 battery was not
+replayed independently here and must not inherit Neon's reported PASS.
+M09 Proof: exact KCT access, double builds, comparisons and these raw receipts
+are now available. Full approved-validator and independent acceptance remain.
+
+Duplicated responsibility requiring one explicit contract:
+  - pool save verification, pool restoration and L3 consumption validation;
+  - compaction representation generation and compact-byte verification;
+  - chain/reference checks duplicated beside the original Brick1/Brick2 checks;
+  - reflection question identity used by writer, verifier and cue compactor;
+  - lifecycle state split across context index, sealed chain, pool checkpoint,
+    durable eviction log and consumption marker.
+
+The matrix's invariants are broadly sound. The additional cases above specify
+omitted boundaries under those invariants; they do not authorize a new memory
+policy, compiler change or independent replacement implementation.
+
+8. REPAIR AND ACCEPTANCE HANDOFF
+
+Neon: retain this R4 source and receipts as the failing baseline. Repair the
+existing WO01-03 path as one canonical candidate. Prioritize transaction
+progress and full successor validation together, including recovery followed
+immediately by a different admission. Restore the established questionnaire
+and all dependent compact/cue handling in the same reviewed contract. Close
+the protected loader's state boundary. Then address intake recovery, identity,
+chain/capacity limits and unchecked I/O before representing those paths as
+accepted. No competing implementation is supplied by this audit.
+
+Sol: preserve M01-M09 and the named predictions. Independently replay the
+literal failing sequences on the repaired exact candidate, including their
+positive controls and fresh reads. Inspect every live slot and original beat;
+do not accept a successful header-only check. Keep complete returned-bundle
+comparisons separate from stored-capsule hashes and checkpoint hashes.
+
+Suggested consolidated evidence order within the existing acceptance scope:
+  1. Rebuild exact candidate and approved judges twice; run equal/unequal controls.
+  2. Validate governed question identities and actual captured answers.
+  3. Replay intake interruption prefixes and the 22+8 continuation.
+  4. Replay publication/consume with intervening heartbeat and additional retries.
+  5. Replay recovery, distinct admission, fresh restore, then recovery again.
+  6. Test all protected-state, identity, descriptor and byte/slot bounds.
+  7. Test exact-fit/cap+1, chain-size, version and complete-cue recall boundaries.
+  8. Validate trace records, then record Sol's subgate verdicts and dependencies.
+
+No need to ask Tyler to repeat the settled memory design. Long-term bundles
+are immutable complete experiences; only eligible short-term copies decay or
+compress. Open production rates/capacities remain open rather than being
+silently chosen as repairs. Integration planning can continue while release
+holds remain attached to the failing prerequisites.
+
+9. EXPLICIT PLACEHOLDERS / REMAINING EVIDENCE
+
+[PENDING EVIDENCE: full independent M01-M09 acceptance by Sol]
+[PENDING EVIDENCE: approved Chart 5 validator result]
+[PENDING EVIDENCE: separate missing-member and exact capacity-plus-one runs,
+ named refusal + zero partial payload + unchanged pending/permanent state]
+[PENDING EVIDENCE: actual process-stop runs before/after seal, during every
+ publication/intake boundary and partial consume-marker write]
+[PENDING EVIDENCE: complete cross-reader descriptor/eviction decision battery]
+[PENDING EVIDENCE: executed 471/472 total-capsule boundary]
+[PENDING EVIDENCE: alternate established reference versions through full recall]
+[PENDING EVIDENCE: continuous recalled-copy insertion and actual arena use]
+[PENDING EVIDENCE: independently re-established resident lessons on restart]
+
+Physical power-loss durability is outside the accepted scope, not a hidden
+missing gate. G1 correctness failures above are sufficient to recommend HOLD
+without claiming that every outstanding test would also fail.
+
+10. SOURCE AND BENCH PROVENANCE
+
+R4 source SHA256:
+src/kct_06b_l3.c
+b9ed15585b09990ec52e4773e007e7ae6fa680e070e04cd85446314ab0e46f62
+src/kct_06b_l3_pool.c
+9e7ea1e07ecf9d0324443d47230b655f2afb0cab9c42579dd50d19e95518672d
+src/kct_06b_l3_probes.c
+f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b
+calls_06a_ba038ad.out
+d74a14896b5bc02b9f47a2c82cab9e37d68ceffc4c24e59e0cb7c64b5b41078a
+
+All following repository dependencies are pinned at the review baseline.
+Identifiers here are Git blob IDs, not SHA256 executable fingerprints.
+kct/lane_fixed/kct_cc_lane
+47397e719501e303e84f4d53f9f16c036219f51c
+layer5_m0/m0
+66b6791843ddc8edbfc8740691ee5ee8408442a6
+layer3_hex2_gen2/hex2_gen2
+17fba1d9016d99c212b9769d40110126b4b6ba83
+kct/lib/kct_argc.c
+e0dde2a812ccd2856be7ef33714d9aa33bb793ff
+kct/lib/kct_arg.c
+a3b4f0ea97af2da154617a956f909d8d11a6ac4d
+kct/lib/kct_sha256.c
+a51a5bf441b3b6595b72c3cd696b1a0ed2717e89
+kct/lib/KCT_HEADERS.txt
+f0d858801602955b3fccef6decf08cb1f736984a
+kct/menu/kct_approved_arg.m0
+85c45c20f54504227a1dc11c2420f92ac598ec82
+kct/menu/kct_approved_argc.m0
+a6f3fd1dcfe710d5bd01097645457ab7561b7f23
+kct/menu/kct_approved_fdinfo.m0
+8075edbab15ff4c97ce9c5803d53230491e8236f
+kct/menu/kct_master_definition_kct.c
+d34cea9afd09a4497723b2cc1121c1fef9f7c2e0
+kct/menu/kct_master_definition_sec1.c
+93473b6116349b61f9950e51944c38e2c1225a9b
+kct/menu/kct_master_definition_sec2.c
+ad97662a3b07ec4ab371103fd624006246752aa0
+kct/shakti/loop/brick1/kct_capsule.c
+6747051c59d345244699417bdf896b38e9b40385
+kct/shakti/loop/brick2/kct_recall.c
+c31a61d0d3b20d2050cb500a599034251521a1c1
+kct/shakti/loop/brick1/kct_same_g.c
+9760e307e1ba47d1453d2f850c6e0a0814e6b265
+
+Reproduction layout: restore the compiler, m0, hex2, menus and kct/lib files
+at their original relative paths inside a new isolated bench. Copy the three
+original Brick sources unchanged to its root. Extract the exact R4 ZIP into
+the sibling audit_r4 directory. Run from audit_bench. The behavioral receipts
+use bin/*_a; the later recorded c/d builds compare exactly to those binaries.
+Host mkdir/chmod are workspace/execution setup, not the program judges. Every
+semantic fixture and the injected changed byte were produced by the existing
+KCT-built probe executable. The full producer shell was not used.
+
+Create empty, distinct test directories before replay: tests/fixtures,
+tests/t1/slot9 and store, tests/control/slot9 and store, tests/t2/slot9 and
+store, tests/t3_good/slot9, tests/t3_bad/slot9. Do not reuse an existing test
+folder: exclusive-create behavior is part of these receipts. The recorded
+commands below run in sequence and create their own payloads and state.
+
+APPENDIX A. LITERAL RECORDED BUILD REPLAY
+
+ASTRA R4 BUILD RECEIPT REPLAY
+Purpose: put a complete literal command/exit transcript into the repository
+hand-in. The earlier a/b builds and KCT pair comparisons already succeeded;
+this recorded replay uses new c/d outputs and never overwrites them.
+No source, compiler, dependency, menu, policy, or test is changed.
+Working directory: /workspace/scratch/b6d5b6f75600/audit_bench
+For each source below, execute these three stages sequentially for c, then d:
+kct/lane_fixed/kct_cc_lane < SOURCE > build/NAME_SUFFIX.M1
+layer5_m0/m0 < build/NAME_SUFFIX.M1 > build/NAME_SUFFIX.hex2
+layer3_hex2_gen2/hex2_gen2 < build/NAME_SUFFIX.hex2 > bin/NAME_SUFFIX
+Each predicted stage exit is 0. Stop on the first nonzero stage.
+NAME=kct_same_g SOURCE=kct_same_g.c
+NAME=kct_capsule SOURCE=kct_capsule.c
+NAME=kct_recall SOURCE=kct_recall.c
+NAME=kct_06b_l3 SOURCE=../audit_r4/src/kct_06b_l3.c
+NAME=kct_06b_l3_pool SOURCE=../audit_r4/src/kct_06b_l3_pool.c
+NAME=kct_06b_l3_probes SOURCE=../audit_r4/src/kct_06b_l3_probes.c
+After each successful pair use existing KCT-built bin/kct_same_g_a to compare
+bin/NAME_c against bin/NAME_d, then bin/NAME_a against bin/NAME_c. Both exits
+predicted 0; these comparisons bind the behavioral runs to the replayed builds.
+Comparer self-source control: kct_same_g.c vs itself, expected 0.
+Comparer unequal-source control: ../audit_r4/src/kct_06b_l3.c versus
+../audit_r4/src/kct_06b_l3_pool.c, expected 1 with first difference offset 13.
+Host SHA256 inventory may record binary fingerprints but is not the KCT judge.
+This replay is build provenance only, not a broader acceptance run.
+
+ASTRA R4 RECORDED BUILD REPLAY
+Working directory: isolated audit_bench.
+Expected outcomes were recorded in PREDICT_BUILD_RECEIPT_1.txt.
+
+[B1]
+$ kct/lane_fixed/kct_cc_lane < kct_same_g.c > build/kct_same_g_c.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+
+[B2]
+$ layer5_m0/m0 < build/kct_same_g_c.M1 > build/kct_same_g_c.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B3]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_same_g_c.hex2 > bin/kct_same_g_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B4]
+$ kct/lane_fixed/kct_cc_lane < kct_same_g.c > build/kct_same_g_d.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+
+[B5]
+$ layer5_m0/m0 < build/kct_same_g_d.M1 > build/kct_same_g_d.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B6]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_same_g_d.hex2 > bin/kct_same_g_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B7]
+$ bin/kct_same_g_a bin/kct_same_g_c bin/kct_same_g_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B8]
+$ bin/kct_same_g_a bin/kct_same_g_a bin/kct_same_g_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B9]
+$ kct/lane_fixed/kct_cc_lane < kct_capsule.c > build/kct_capsule_c.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B10]
+$ layer5_m0/m0 < build/kct_capsule_c.M1 > build/kct_capsule_c.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B11]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_capsule_c.hex2 > bin/kct_capsule_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B12]
+$ kct/lane_fixed/kct_cc_lane < kct_capsule.c > build/kct_capsule_d.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B13]
+$ layer5_m0/m0 < build/kct_capsule_d.M1 > build/kct_capsule_d.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B14]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_capsule_d.hex2 > bin/kct_capsule_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B15]
+$ bin/kct_same_g_a bin/kct_capsule_c bin/kct_capsule_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B16]
+$ bin/kct_same_g_a bin/kct_capsule_a bin/kct_capsule_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B17]
+$ kct/lane_fixed/kct_cc_lane < kct_recall.c > build/kct_recall_c.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B18]
+$ layer5_m0/m0 < build/kct_recall_c.M1 > build/kct_recall_c.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B19]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_recall_c.hex2 > bin/kct_recall_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B20]
+$ kct/lane_fixed/kct_cc_lane < kct_recall.c > build/kct_recall_d.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B21]
+$ layer5_m0/m0 < build/kct_recall_d.M1 > build/kct_recall_d.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B22]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_recall_d.hex2 > bin/kct_recall_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B23]
+$ bin/kct_same_g_a bin/kct_recall_c bin/kct_recall_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B24]
+$ bin/kct_same_g_a bin/kct_recall_a bin/kct_recall_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B25]
+$ kct/lane_fixed/kct_cc_lane < ../audit_r4/src/kct_06b_l3.c > build/kct_06b_l3_c.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B26]
+$ layer5_m0/m0 < build/kct_06b_l3_c.M1 > build/kct_06b_l3_c.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B27]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_06b_l3_c.hex2 > bin/kct_06b_l3_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B28]
+$ kct/lane_fixed/kct_cc_lane < ../audit_r4/src/kct_06b_l3.c > build/kct_06b_l3_d.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B29]
+$ layer5_m0/m0 < build/kct_06b_l3_d.M1 > build/kct_06b_l3_d.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B30]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_06b_l3_d.hex2 > bin/kct_06b_l3_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B31]
+$ bin/kct_same_g_a bin/kct_06b_l3_c bin/kct_06b_l3_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B32]
+$ bin/kct_same_g_a bin/kct_06b_l3_a bin/kct_06b_l3_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B33]
+$ kct/lane_fixed/kct_cc_lane < ../audit_r4/src/kct_06b_l3_pool.c > build/kct_06b_l3_pool_c.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B34]
+$ layer5_m0/m0 < build/kct_06b_l3_pool_c.M1 > build/kct_06b_l3_pool_c.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B35]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_06b_l3_pool_c.hex2 > bin/kct_06b_l3_pool_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B36]
+$ kct/lane_fixed/kct_cc_lane < ../audit_r4/src/kct_06b_l3_pool.c > build/kct_06b_l3_pool_d.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B37]
+$ layer5_m0/m0 < build/kct_06b_l3_pool_d.M1 > build/kct_06b_l3_pool_d.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B38]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_06b_l3_pool_d.hex2 > bin/kct_06b_l3_pool_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B39]
+$ bin/kct_same_g_a bin/kct_06b_l3_pool_c bin/kct_06b_l3_pool_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B40]
+$ bin/kct_same_g_a bin/kct_06b_l3_pool_a bin/kct_06b_l3_pool_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B41]
+$ kct/lane_fixed/kct_cc_lane < ../audit_r4/src/kct_06b_l3_probes.c > build/kct_06b_l3_probes_c.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B42]
+$ layer5_m0/m0 < build/kct_06b_l3_probes_c.M1 > build/kct_06b_l3_probes_c.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B43]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_06b_l3_probes_c.hex2 > bin/kct_06b_l3_probes_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B44]
+$ kct/lane_fixed/kct_cc_lane < ../audit_r4/src/kct_06b_l3_probes.c > build/kct_06b_l3_probes_d.M1
+expected_exit=0 actual_exit=0
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+
+[B45]
+$ layer5_m0/m0 < build/kct_06b_l3_probes_d.M1 > build/kct_06b_l3_probes_d.hex2
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B46]
+$ layer3_hex2_gen2/hex2_gen2 < build/kct_06b_l3_probes_d.hex2 > bin/kct_06b_l3_probes_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B47]
+$ bin/kct_same_g_a bin/kct_06b_l3_probes_c bin/kct_06b_l3_probes_d
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B48]
+$ bin/kct_same_g_a bin/kct_06b_l3_probes_a bin/kct_06b_l3_probes_c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B49]
+$ bin/kct_same_g_a kct_same_g.c kct_same_g.c
+expected_exit=0 actual_exit=0
+(no stdout/stderr)
+
+[B50]
+$ bin/kct_same_g_a ../audit_r4/src/kct_06b_l3.c ../audit_r4/src/kct_06b_l3_pool.c
+expected_exit=1 actual_exit=1
+DIFF at offset 13
+
+APPENDIX B. PREDICTED CASES AND OBSERVED BEHAVIORAL RECEIPTS
+
+ASTRA R4 TARGETED EXECUTION PREDICTIONS
+Unchanged binaries rebuilt twice using the frozen chain at main 559a54c.
+All six executable pairs compared equal by KCT kct_same_g; comparer positive
+control returned 0 and planted unequal source control returned 1 at offset 13.
+Exact executable hashes match the six builder-reported hashes.
+No production mutation. No new C implementation or host-generated data fixture.
+Only the submitted C fixture generator creates fixture payloads and faults.
+Host mkdir creates isolated folders; commands/exits/raw outputs are recorded.
+The submitted broad shell is NOT executed. It contains rm/cp/mv/truncation and
+unasserted intermediate commands, which this audit does not use as its judge.
+
+T1: PUBLICATION, ELAPSED HEARTBEAT, RETRY
+Cold folder t1. Seed and seal anchor version 1. Generate calls_22 from supplied
+06A output with submitted make_trailing, then ingest; expected 22 calls, two
+batches, trailing 2 calls/475 bytes. Generate v1 answers; prepare P1; verify;
+seal; coupled_admit P1 at beat 100. All setup exits expected 0.
+Positive control: fresh inspect P1 succeeds before the tick, and ordinary
+commit on a separate clean control folder succeeds once, then refuses retry.
+T1 deliberately withholds commit, matching the public state after interruption
+between publication and consumption. No process kill is claimed.
+Tick 120 with existing fixture thresholds 10/20: source predicts exit 0 and
+eviction of P1 despite pending consumption. Fresh inspect P1 predicts exit 1
+SLOT_ABSENT; commit predicts exit 1 STM_NOT_PUBLISHED; re-admit predicts exit 1
+ALREADY_EVICTED. Expected architectural result instead is exactly-once progress
+with original admission beat, or refusal before destroying recovery ability.
+Observe permanent-store verification and pending/consume status after retry.
+
+T2: EVICTION RECOVERY FOLLOWED IMMEDIATELY BY DISTINCT ADMISSION
+Cold folder t2. Create P1/P2/P3 with distinct ordered source context using
+submitted 22+8 generators. Use v1 answers for all three for an in-capacity test.
+Seed+seal anchor; prepare, verify and seal all three. Admit P1 at 100, P2 at
+105. Expected two valid generations. Tick 120 (10/20) evicts P1 and compacts
+P2, writing generation 3 into A. Native flip_byte_at changes byte 0 of A's
+descriptor, forcing valid-B recovery; this is changed-byte fault injection,
+not a claimed actual process kill. Immediately coupled_admit P3 at 121.
+Source predicts success, but descriptor order is P3-after-P2 in bytes while
+P3 precedes P2 in slot records. Fresh inspect P3 predicts SLOT_ABSENT after
+fallback to B. Architectural expectation: successful admission survives
+fresh restore, P2/P3 bytes and timers preserved, without resurrecting P1.
+
+T3: PROTECTED-STATE INPUT BOUNDARY
+Cold folders t3_good and t3_bad. Native fixture generator creates a resident
+lesson. load_protected name=LESSON state=1 in good folder predicts success
+and successful fresh inspection. Same operation with invalid state=0 in bad
+folder should refuse without creating checkpoint. Source predicts it instead
+returns success with used bytes but no SLOT line; fresh inspect then refuses
+CORRUPT_POOL_CHECKPOINT. This is a negative-control input, not a new policy.
+
+If a setup or instrument has an unexpected outcome, STOP that sequence and
+report the exact first command and exit. Do not modify code or the instruments.
+Each fault case is independent; no result is a full G1 acceptance verdict.
+
+[1] repro-fixtures
+$ bin/kct_06b_l3_probes_a make_trailing ../audit_r4/calls_06a_ba038ad.out tests/fixtures/calls_22.out
+exit=0
+(no stdout/stderr)
+
+[2] repro-fixtures
+$ bin/kct_06b_l3_probes_a make_next8 tests/fixtures/calls_next8.out
+exit=0
+(no stdout/stderr)
+
+[3] repro-fixtures
+$ bin/kct_06b_l3_probes_a make_answers_v1 tests/fixtures/answers_v1.txt
+exit=0
+(no stdout/stderr)
+
+[4] repro-fixtures
+$ bin/kct_06b_l3_probes_a make_resident_lesson tests/fixtures/lesson.xml
+exit=0
+(no stdout/stderr)
+
+[5] t1-setup
+$ bin/kct_06b_l3_a seed_anchor_ver tests/t1/anchor.cml.xml 1 ANCHOR
+exit=0
+(no stdout/stderr)
+
+[6] t1-setup
+$ bin/kct_capsule_a seal tests/t1/store tests/t1/anchor.cml.xml
+exit=0
+sealed 00000001 aaa57c4fe097822de9eddc830eaec6fc4492ac548f72ff6ec1da7530e2e9dbab
+
+[7] t1-setup
+$ bin/kct_06b_l3_a ingest_06a tests/fixtures/calls_22.out tests/t1/slot9
+exit=0
+INGEST_DONE calls=22 batches=2 trailing_calls=2 trailing_bytes=475 resumed_calls=0
+
+[8] t1-setup
+$ bin/kct_06b_l3_a prepare_bundle_actual tests/t1/slot9 tests/t1/store P1 201 tests/fixtures/answers_v1.txt tests/t1/draft_P1.cml.xml
+exit=0
+(no stdout/stderr)
+
+[9] t1-setup
+$ bin/kct_06b_l3_a verify_bundle_actual tests/t1/slot9 tests/t1/store P1 tests/t1/draft_P1.cml.xml tests/fixtures/answers_v1.txt 1
+exit=0
+VERIFY_ACTUAL_OK batch=P1 bytes=4787 q13_cap=00000001 ref_ver=1 sha256=7239c13355d291f09fb6793729df5a8a555ede106a2825778714344ab479f94b
+
+[10] t1-setup
+$ bin/kct_capsule_a seal tests/t1/store tests/t1/draft_P1.cml.xml
+exit=0
+sealed 00000002 c1d2993960ed5d4ab0ad79438636a03e9b18fefec75924f930e99b5d931e298c
+
+[11] t1-setup
+$ bin/kct_06b_l3_pool_a coupled_admit tests/t1/slot9 tests/t1/store P1 tests/t1/draft_P1.cml.xml 100
+exit=0
+COUPLED_ADMIT_OK batch=P1 cap=00000002 occ=4787 free=11597 beat=100
+
+[12] t1-setup
+$ bin/kct_06b_l3_pool_a inspect_slot tests/t1/slot9 P1
+exit=0
+SLOT_OK name=P1 st=3 len=4787 sha=7239c13355d291f09fb6793729df5a8a555ede106a2825778714344ab479f94b
+
+[13] t1-fault
+$ bin/kct_06b_l3_pool_a coupled_tick tests/t1/slot9 120 10 20
+exit=0
+COUPLED_TICK_OK beat=120 compacted=0 evicted=1 used=0 free=16384
+
+[14] t1-fault
+$ bin/kct_06b_l3_pool_a inspect_slot tests/t1/slot9 P1
+exit=1
+SLOT_ABSENT name=P1
+
+[15] t1-fault
+$ bin/kct_06b_l3_a commit_verified_actual tests/t1/slot9 tests/t1/store P1 tests/t1/draft_P1.cml.xml tests/fixtures/answers_v1.txt 1
+exit=1
+REFUSED reason=STM_NOT_PUBLISHED
+
+[16] t1-fault
+$ bin/kct_06b_l3_pool_a coupled_admit tests/t1/slot9 tests/t1/store P1 tests/t1/draft_P1.cml.xml 125
+exit=1
+REFUSED reason=ALREADY_EVICTED
+
+[17] t1-fault
+$ bin/kct_capsule_a verify tests/t1/store
+exit=0
+OK 2
+
+[18] t1-fault
+$ bin/kct_06b_l3_a status tests/t1/slot9 tests/t1/store
+exit=0
+STATUS pending=2 consumed=0 incomplete_active=1 incomplete_calls=2 incomplete_bytes=475 sealed=2 refusals=1
+
+[19] t1-positive-control
+$ bin/kct_06b_l3_a seed_anchor_ver tests/control/anchor.cml.xml 1 ANCHOR
+exit=0
+(no stdout/stderr)
+
+[20] t1-positive-control
+$ bin/kct_capsule_a seal tests/control/store tests/control/anchor.cml.xml
+exit=0
+sealed 00000001 aaa57c4fe097822de9eddc830eaec6fc4492ac548f72ff6ec1da7530e2e9dbab
+
+[21] t1-positive-control
+$ bin/kct_06b_l3_a ingest_06a tests/fixtures/calls_22.out tests/control/slot9
+exit=0
+INGEST_DONE calls=22 batches=2 trailing_calls=2 trailing_bytes=475 resumed_calls=0
+
+[22] t1-positive-control
+$ bin/kct_06b_l3_a prepare_bundle_actual tests/control/slot9 tests/control/store P1 201 tests/fixtures/answers_v1.txt tests/control/draft_P1.cml.xml
+exit=0
+(no stdout/stderr)
+
+[23] t1-positive-control
+$ bin/kct_06b_l3_a verify_bundle_actual tests/control/slot9 tests/control/store P1 tests/control/draft_P1.cml.xml tests/fixtures/answers_v1.txt 1
+exit=0
+VERIFY_ACTUAL_OK batch=P1 bytes=4787 q13_cap=00000001 ref_ver=1 sha256=7239c13355d291f09fb6793729df5a8a555ede106a2825778714344ab479f94b
+
+[24] t1-positive-control
+$ bin/kct_capsule_a seal tests/control/store tests/control/draft_P1.cml.xml
+exit=0
+sealed 00000002 c1d2993960ed5d4ab0ad79438636a03e9b18fefec75924f930e99b5d931e298c
+
+[25] t1-positive-control
+$ bin/kct_06b_l3_pool_a coupled_admit tests/control/slot9 tests/control/store P1 tests/control/draft_P1.cml.xml 100
+exit=0
+COUPLED_ADMIT_OK batch=P1 cap=00000002 occ=4787 free=11597 beat=100
+
+[26] t1-positive-control
+$ bin/kct_06b_l3_a commit_verified_actual tests/control/slot9 tests/control/store P1 tests/control/draft_P1.cml.xml tests/fixtures/answers_v1.txt 1
+exit=0
+COMMIT_ACTUAL_OK batch=P1 cap=00000002 exact_bytes=4787 q13_cap=00000001 ref_ver=1 rec_slot=0
+
+[27] t1-positive-control
+$ bin/kct_06b_l3_a commit_verified_actual tests/control/slot9 tests/control/store P1 tests/control/draft_P1.cml.xml tests/fixtures/answers_v1.txt 1
+exit=1
+REFUSED reason=ALREADY_CONSUMED
+
+[28] t1-positive-control
+$ bin/kct_06b_l3_pool_a inspect_slot tests/control/slot9 P1
+exit=0
+SLOT_OK name=P1 st=3 len=4787 sha=7239c13355d291f09fb6793729df5a8a555ede106a2825778714344ab479f94b
+
+[29] t1-positive-control
+$ bin/kct_06b_l3_a status tests/control/slot9 tests/control/store
+exit=0
+STATUS pending=2 consumed=1 incomplete_active=1 incomplete_calls=2 incomplete_bytes=475 sealed=2 refusals=0
+
+[30] t2-setup
+$ bin/kct_06b_l3_a seed_anchor_ver tests/t2/anchor.cml.xml 1 ANCHOR
+exit=0
+(no stdout/stderr)
+
+[31] t2-setup
+$ bin/kct_capsule_a seal tests/t2/store tests/t2/anchor.cml.xml
+exit=0
+sealed 00000001 aaa57c4fe097822de9eddc830eaec6fc4492ac548f72ff6ec1da7530e2e9dbab
+
+[32] t2-setup
+$ bin/kct_06b_l3_a ingest_06a tests/fixtures/calls_22.out tests/t2/slot9
+exit=0
+INGEST_DONE calls=22 batches=2 trailing_calls=2 trailing_bytes=475 resumed_calls=0
+
+[33] t2-setup
+$ bin/kct_06b_l3_a ingest_06a tests/fixtures/calls_next8.out tests/t2/slot9
+exit=0
+INGEST_DONE calls=30 batches=3 trailing_calls=0 trailing_bytes=0 resumed_calls=2
+
+[34] t2-setup
+$ bin/kct_06b_l3_a prepare_bundle_actual tests/t2/slot9 tests/t2/store P1 201 tests/fixtures/answers_v1.txt tests/t2/draft_P1.cml.xml
+exit=0
+(no stdout/stderr)
+
+[35] t2-setup
+$ bin/kct_06b_l3_a verify_bundle_actual tests/t2/slot9 tests/t2/store P1 tests/t2/draft_P1.cml.xml tests/fixtures/answers_v1.txt 1
+exit=0
+VERIFY_ACTUAL_OK batch=P1 bytes=4787 q13_cap=00000001 ref_ver=1 sha256=7239c13355d291f09fb6793729df5a8a555ede106a2825778714344ab479f94b
+
+[36] t2-setup
+$ bin/kct_capsule_a seal tests/t2/store tests/t2/draft_P1.cml.xml
+exit=0
+sealed 00000002 c1d2993960ed5d4ab0ad79438636a03e9b18fefec75924f930e99b5d931e298c
+
+[37] t2-setup
+$ bin/kct_06b_l3_a prepare_bundle_actual tests/t2/slot9 tests/t2/store P2 202 tests/fixtures/answers_v1.txt tests/t2/draft_P2.cml.xml
+exit=0
+(no stdout/stderr)
+
+[38] t2-setup
+$ bin/kct_06b_l3_a verify_bundle_actual tests/t2/slot9 tests/t2/store P2 tests/t2/draft_P2.cml.xml tests/fixtures/answers_v1.txt 1
+exit=0
+VERIFY_ACTUAL_OK batch=P2 bytes=5008 q13_cap=00000001 ref_ver=1 sha256=e5122973bc2e5b948f521415731f80f5a34480bcf7e19ea9148af3d31fb11d7a
+
+[39] t2-setup
+$ bin/kct_capsule_a seal tests/t2/store tests/t2/draft_P2.cml.xml
+exit=0
+sealed 00000003 7cda5f0afd22565ed27b3c63cc24ff8585243dfd22dc874624a32d01c5850e3d
+
+[40] t2-setup
+$ bin/kct_06b_l3_a prepare_bundle_actual tests/t2/slot9 tests/t2/store P3 203 tests/fixtures/answers_v1.txt tests/t2/draft_P3.cml.xml
+exit=0
+(no stdout/stderr)
+
+[41] t2-setup
+$ bin/kct_06b_l3_a verify_bundle_actual tests/t2/slot9 tests/t2/store P3 tests/t2/draft_P3.cml.xml tests/fixtures/answers_v1.txt 1
+exit=0
+VERIFY_ACTUAL_OK batch=P3 bytes=4859 q13_cap=00000001 ref_ver=1 sha256=7e6a57f4bf398c750da8b0002596d4cc8929d6ec7a55c2599eff2a996216dbe7
+
+[42] t2-setup
+$ bin/kct_capsule_a seal tests/t2/store tests/t2/draft_P3.cml.xml
+exit=0
+sealed 00000004 b5a7822e04b93a4e5d3460b577e82f2c4b185388545ace51952dda425e0ba85e
+
+[43] t2-setup
+$ bin/kct_06b_l3_pool_a coupled_admit tests/t2/slot9 tests/t2/store P1 tests/t2/draft_P1.cml.xml 100
+exit=0
+COUPLED_ADMIT_OK batch=P1 cap=00000002 occ=4787 free=11597 beat=100
+
+[44] t2-setup
+$ bin/kct_06b_l3_pool_a coupled_admit tests/t2/slot9 tests/t2/store P2 tests/t2/draft_P2.cml.xml 105
+exit=0
+COUPLED_ADMIT_OK batch=P2 cap=00000003 occ=9795 free=6589 beat=105
+
+[45] t2-setup
+$ bin/kct_06b_l3_pool_a coupled_tick tests/t2/slot9 120 10 20
+exit=0
+COUPLED_TICK_OK beat=120 compacted=1 evicted=1 used=138 free=16246
+
+[46] t2-fault
+$ bin/kct_06b_l3_probes_a flip_byte_at tests/t2/slot9/stm_pool_desc_a.txt 0
+exit=0
+(no stdout/stderr)
+
+[47] t2-fault
+$ bin/kct_06b_l3_pool_a coupled_admit tests/t2/slot9 tests/t2/store P3 tests/t2/draft_P3.cml.xml 121
+exit=0
+RECOVERED_PREV_GEN=1 slot=B gen=2
+COUPLED_ADMIT_OK batch=P3 cap=00000004 occ=9867 free=6517 beat=121
+
+[48] t2-fault
+$ bin/kct_06b_l3_pool_a inspect_slot tests/t2/slot9 P3
+exit=1
+RECOVERED_PREV_GEN=1 slot=B gen=2
+SLOT_ABSENT name=P3
+
+[49] t2-fault
+$ bin/kct_06b_l3_pool_a inspect_slot tests/t2/slot9 P2
+exit=0
+RECOVERED_PREV_GEN=1 slot=B gen=2
+SLOT_OK name=P2 st=3 len=5008 sha=e5122973bc2e5b948f521415731f80f5a34480bcf7e19ea9148af3d31fb11d7a
+
+[50] t2-fault
+$ bin/kct_capsule_a verify tests/t2/store
+exit=0
+OK 4
+
+[51] t2-fault
+$ bin/kct_06b_l3_a status tests/t2/slot9 tests/t2/store
+exit=0
+STATUS pending=3 consumed=0 incomplete_active=0 incomplete_calls=0 incomplete_bytes=0 sealed=4 refusals=0
+
+[52] t2-fault
+$ cat tests/t2/slot9/stm_pool_desc_a.txt
+exit=0
+gen=3 used=9867 beat=121 img_sha="c979bc78f6bc7ae0bca7d341748f885c1c78123a0730d7c6aa94f69f1d7851e4"
+SLOT P3 st=3 off=5008 len=4859 sb=121 cap=00000004
+SLOT P2 st=3 off=0 len=5008 sb=105 cap=00000003
+
+[53] t3
+$ bin/kct_06b_l3_pool_a load_protected tests/t3_good/slot9 LESSON 1 tests/fixtures/lesson.xml
+exit=0
+PROTECTED_LOADED name=LESSON len=137 used=137
+
+[54] t3
+$ bin/kct_06b_l3_pool_a inspect_slot tests/t3_good/slot9 LESSON
+exit=0
+SLOT_OK name=LESSON st=1 len=137 sha=7032cd2c4474a40e3054ba4876de36aca5e987ad834efca042daef5c8c226fcb
+
+[55] t3
+$ bin/kct_06b_l3_pool_a load_protected tests/t3_bad/slot9 LESSON 0 tests/fixtures/lesson.xml
+exit=0
+PROTECTED_LOADED name=LESSON len=137 used=137
+
+[56] t3
+$ bin/kct_06b_l3_pool_a inspect_slot tests/t3_bad/slot9 LESSON
+exit=1
+REFUSED reason=CORRUPT_POOL_CHECKPOINT
+
+[57] t3
+$ cat tests/t3_bad/slot9/stm_pool_desc_a.txt
+exit=0
+gen=1 used=137 beat=0 img_sha="7032cd2c4474a40e3054ba4876de36aca5e987ad834efca042daef5c8c226fcb"
+
+APPENDIX C. SINGLE-CUE RETURNED-BUNDLE RECEIPT
+
+ASTRA R4 SINGLE-CUE RETURNED-BYTES CHECK
+Scope: one existing fixture, not full G1 acceptance or questionnaire approval.
+Use T2 after its recovery/admission failure. P3 has no exposed STM slot;
+its sealed permanent capsule remains in the Brick1-verified four-capsule store.
+T2 previously resumed the two saved calls with eight native-generated calls.
+P3 was verified before sealing: 4859 bytes, SHA256
+7e6a57f4bf398c750da8b0002596d4cc8929d6ec7a55c2599eff2a996216dbe7.
+Generate single cue for=121 with existing native make_cue. Run original Brick2
+kct_recall with limit 1. Run recall_bundle_store using only store, recall XML,
+and new output path; it has no external answer-file argument. All exits
+predicted 0, capsule=00000004, 4859 returned bytes and the pre-recorded hash.
+KCT kct_same_g must compare the returned file to the original pre-seal draft
+and return 0. This compares recall output, not merely the stored capsule.
+No source or fixture changes; each operation runs in a fresh process.
+The answer fields use R4's questionnaire, whose authority mismatch remains
+a separate source finding. This does not prove every cue or runtime RAM use.
+Stop on first unexplained result, preserve all state and outputs.
+
+[58] single-cue-return
+$ bin/kct_06b_l3_probes_a make_cue for=121 tests/t2/cue_P3.txt
+exit=0
+(no stdout/stderr)
+
+[59] single-cue-return
+$ bin/kct_recall_a tests/t2/store tests/t2/cue_P3.txt 1 tests/t2/recall_P3.xml
+exit=0
+(no stdout/stderr)
+
+[60] single-cue-return
+$ bin/kct_06b_l3_a recall_bundle_store tests/t2/store tests/t2/recall_P3.xml tests/t2/recalled_P3.cml.xml
+exit=0
+RECALL_STORE_OK cap=00000004 score=1 bytes=4859 q13_cap=00000001 ref_ver=1 sha256=7e6a57f4bf398c750da8b0002596d4cc8929d6ec7a55c2599eff2a996216dbe7 ram_evicted=1
+
+[61] single-cue-return
+$ bin/kct_same_g_a tests/t2/draft_P3.cml.xml tests/t2/recalled_P3.cml.xml
+exit=0
+(no stdout/stderr)
+
+APPENDIX D. ESTABLISHED THIRTEEN QUESTIONS
+
+From SHAKTI_RESPONSE_DESIGN_1.txt, Addendum 1; current runtime A5 retains
+these questions and order. The newer immediate-LTM timing rule governs.
+
+1. Title the last 10 tool calls
+2. Summary
+3. Did I finish - if no, the reason
+4. Was it successful
+5. If I was to redo it, what would I do different
+6. Tools used
+7. What tools would have helped
+8. What could Tyler have done different to help
+9. What files did I save, and their paths
+10. Memories recalled that helped, by the epoch of the first memory in the batch
+11. Notes
+12. Meta tags for auto-search - shoot for 15
+13. Cross reference - override all additional memory sets to link this to:
+
+END OF CONSOLIDATED REPORT
+The placeholders above identify unfinished evidence. They do not obscure
+any observed failure or imply an acceptance verdict that was not earned.
