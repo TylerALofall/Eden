@@ -1,0 +1,13 @@
+EDEN | NEON CAPTAIN CHAIN 1
+Initial pin 866daa66ee8b19507a6c7c4c8671557319586b1c
+Read WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt and latest TEAM_BOARD.txt first.
+Neon owns all implementation; Sol independently referees. Other seats remain parked until separately assigned. This queue is authorized work planning, not automatic gate release.
+01 L3_ACTUAL_REFLECTION | G1-A | ACTIVE; no independent prerequisite beyond original archive availability. | WO_01_L3_ACTUAL_REFLECTION.txt
+02 L3_WORKING_MEMORY | G1-B | Implementation may follow builder completion of 01 on the same candidate; release requires independent 01 PASS. | WO_02_L3_WORKING_MEMORY.txt
+03 L3_TRANSACTION_REPLAY | G1-C | After 01 and 02 builder hand-ins; independent acceptance of all three required to close G1. | WO_03_L3_TRANSACTION_REPLAY.txt
+04 S1_KERNEL_BRIDGE | G2-A | Read-only inventory now; build only after G1 independent PASS under captain handoff. | WO_04_S1_KERNEL_BRIDGE.txt
+05 S1_GATE3_BOOTS | G2-B | After independent 04 PASS. | WO_05_S1_GATE3_BOOTS.txt
+06 S2_S3_REAL_CONVERGENCE | G3-A | After G2 and relevant real component acceptance; read-only prerequisite inventory now. | WO_06_S2_S3_REAL_CONVERGENCE.txt
+07 S6_06C_COMPLETE_TURN | G3-B | After 01-06 independent gates and all 06C prerequisites, including 04A/04B, 05A/05B, 06A/06B as applicable. | WO_07_S6_06C_COMPLETE_TURN.txt
+08 S7_07C_FIRST_LESSON | G4 | After independent 07 PASS and 07A/07B accepted; no new school content without Architect. | WO_08_S7_07C_FIRST_LESSON.txt
+01-03 are incremental changes to ONE L3 candidate, not three competing builds. Submit each finished delta and receipts immediately; 03 closes G1 only after independent replay. Read-only preparation of later work may overlap, but do not build held gates without release. Sol can issue named HOLD with exact owner and first failure. No merge. No alteration of existing work orders or history. Production Shakti bundle remains outside GitHub under standing law; only authorized source-only hand-ins and receipts.
