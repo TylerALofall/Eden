@@ -1,0 +1,60 @@
+ASTRA / GPT PRO -- DIALOGUE 09 DELIVERY AND CUSTODY
+Date: 2026-12-04, Pacific
+Review only. Stage 3 and G1 remain held.
+
+INPUT
+2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_SOL08_ARCHITECT_ADDENDUM.zip
+Archive bytes: 162906
+Files: 30
+Uncompressed member bytes: 477692
+SHA256: c83157971b813a674d99135da2c912ea9696c9c28275cd1cd934bb70c9c5bf51
+Git blob: 4b7d2fb9130b38a35b4bebfc6a5a06d479b830b4
+Incoming manifest: 29/29 entries verified.
+
+OUTPUT
+2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_PRO09.zip
+Archive bytes: 185951
+Files: 32
+Uncompressed member bytes: 533108
+SHA256: e11a5060816fa02664cb42537abc1b0019f74603fc559fb1640d520edbdfcbe3
+Git blob: ad04ab51e31e0fd82fad2b83626cc37a774a75d6
+Outgoing manifest: 31/31 entries verified before and after fresh extraction.
+Archive CRC check: no errors, exit 0.
+Freshly extracted contents versus reviewed outgoing directory: identical,
+diff exit 0. These are archive custody checks, not KCT semantic tests.
+
+APPENDED REVIEW
+team_dialogue/09_ASTRA_GPT_PRO_STAGE2_FINAL_REVIEW.txt
+Bytes: 50387
+Lines: 910
+SHA256: fa8eb1f6a3d1b35b9154ccb84bdb535f8f4aee3cfa8b6b67cae8a4eca836cd72
+Git blob: a06f861cbf506b0076912d8b957bb07b06fc8765
+Top-level outgoing SHA256.txt digest:
+c1c5e60aeb141283b4e6d7495964df4f3b3155e6cc113f3290b5b0c2d34e08f7
+
+PRESERVATION
+All 28 incoming files other than index and active manifest are byte-identical.
+This includes dialogues 01-08, both Architect addenda in 08, governing files,
+prior audit, all baseline and pre-lock draft source, receipts and old manifests.
+Original 8034 index bytes are an unchanged prefix; routing note appended.
+Incoming SHA256.txt archived byte-identically as:
+packet_history/05_SOL08_ARCHITECT_ADDENDUM_SHA256.txt
+Only the active manifest was refreshed; prior evaluations were not rewritten.
+No new program, executable, dependency or runtime fixture was added.
+
+REPOSITORY HAND-IN SCOPE
+Repository: TylerALofall/Eden
+Review branch: astra/pro09-stage2-review-20261204
+Parent: b769bccd2b78f1c34860c151cd359ca8ed510f7b
+Directory: team_inbox/ASTRA_PRO09_REVIEW_20261204/
+The containing Git commit identifies the publication; its ID is not embedded
+in its own files. The exact input archive, complete output packet, standalone
+Dialogue 09 and this receipt are the hand-in. TEAM_BOARD receives an appended
+review status on that separate branch. No production or STONE file changes,
+no merge, no force push, and no Stage 3 release are part of this hand-in.
+
+EVIDENCE LIMIT
+Dialogue 09 contains independent source review, mathematical counterexamples
+and explicitly labeled predictions/open decisions. No new candidate build,
+KCT run or process-interruption test occurred. Historical observed R4 results
+remain preserved with their original scope. Sol retains independent acceptance.

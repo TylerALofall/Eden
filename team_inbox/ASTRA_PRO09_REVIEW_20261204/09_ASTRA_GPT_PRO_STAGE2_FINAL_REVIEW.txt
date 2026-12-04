@@ -1,0 +1,910 @@
+========================================================================
+STAGE 2 DIALOGUE (09) -- ASTRA / GPT PRO INDEPENDENT FINAL DESIGN REVIEW
+Authority: Tyler Allen Lofall
+Date: 2026-12-04, Pacific
+To: Tyler, Sol, Neon; Carbon Max and other reviewers as routed
+Role: architectural and adversarial inspection; no construction
+Disposition: RETENTION CLARIFICATIONS CONCUR; IMPLEMENTATION HOLD CONTINUES
+========================================================================
+
+0. VERDICT, EVIDENCE AND CUSTODY
+-------------------------------
+The architecture's separation of permanent experience, working experience,
+and protected knowledge is coherent. The current reservation and transaction
+contracts are not yet complete enough to release Stage 3. I concur with
+Sol's S08-01..05 holds and both Architect clarifications. I do not concur
+that C01-C08, as presently written, close all of the engineering questions.
+
+There are specific reasons, not a request to redesign everything:
+  * The quota predicate can accept states from which lawful release fails.
+    It can also promise remaining byte capacity with no descriptor to use it.
+  * Pre-seal preparation, one captured reflection, real placement and the
+    original admission beat are not yet bound into one recoverable operation.
+  * Local A/B validity does not establish a complete cross-store history.
+  * The proposed chain rule contains a concrete mismatch with frozen Brick 1.
+  * Frozen seal interruption and safe exhaustion limits need explicit owners.
+  * The prediction table is an index; its concrete fixtures remain unfrozen.
+
+No new G1 implementation, production policy, state ID, capacity, school order,
+quarantine clock, STONE change or acceptance decision is authorized by 09.
+Neon retains sole implementation ownership. Sol retains independent G1
+acceptance. Actual recalled-copy use remains at G3/06C. Discovery growth is
+a separately scoped capability, not an added prerequisite for G1.
+
+INPUT ARCHIVE:
+2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_SOL08_ARCHITECT_ADDENDUM.zip
+162906 bytes; 30 files; 477692 uncompressed bytes.
+SHA256:
+c83157971b813a674d99135da2c912ea9696c9c28275cd1cd934bb70c9c5bf51
+All 29 entries in the incoming SHA256.txt verified. This verifies the
+received packet, not the execution claims contained in historical receipts.
+
+READ ORDER AND METHOD:
+Read the index, Architect requirements, audit parts, dialogues 01 through 08
+in order, including both final 08 addenda. Reconciled the governing runtime
+order, acceptance matrix, response design, preserved R4 source/receipts,
+pre-lock amendment differences and the previously inspected frozen sources.
+Three additional read-only analysis passes challenged allocation mathematics,
+transaction recovery and discovery semantics. They produced no code, builds,
+candidate execution, file edits or official team decisions. This report is
+my consolidated review; their reasoning is not independent KCT acceptance.
+
+EVIDENCE CLASSES USED BELOW:
+MATH: a counterexample or proof about the proposed contract.
+SOURCE: an inspected function, format or call ordering in pinned source.
+PRED: a failure sequence inferred from source or an unresolved design choice.
+HISTORICAL OBSERVED: execution already recorded in the unchanged R4 audit.
+OPEN: a decision or fixture not yet specified sufficiently to judge.
+
+No Stage 2 repaired candidate was compiled or executed for Dialogue 09.
+No new process-stop, fault-injection or runtime result is claimed. The
+historical A01/A02/A09 observations and whole-return P3 proof keep their
+original evidence class. Withholding consume was not an actual process kill;
+a changed descriptor byte was not a physical power-loss experiment.
+
+The historical draft_amendments/ contains code and builder-reported runs.
+It predates the Stage 2 lock. Its presence is not permission to implement
+the present proposal, and its successful receipts do not prove this design.
+
+PRESERVATION RULE FOR THIS HAND-IN:
+Keep every earlier dialogue, both 08 addenda, source, receipt and historical
+manifest byte-identical. Append only this dialogue and the routing index.
+Archive the incoming manifest as:
+packet_history/05_SOL08_ARCHITECT_ADDENDUM_SHA256.txt
+Refresh the top-level manifest for the resulting packet. Do not rewrite
+historical predictions to make them agree with this review.
+
+SOURCE KEY:
+D01..D08 = the respective numbered files under team_dialogue/.
+L3 = r4_baseline/src/kct_06b_l3.c
+POOL = r4_baseline/src/kct_06b_l3_pool.c
+WO = governing/WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt
+MATRIX = governing/G1_ACCEPTANCE_MATRIX_1.txt
+RESPONSE = governing/SHAKTI_RESPONSE_DESIGN_1.txt
+Line references below name the incoming, unchanged text.
+
+FROZEN DEPENDENCY INSPECTED OUTSIDE THE TRAVELING ZIP:
+Repository: TylerALofall/Eden
+Packet main and read-only main observation:
+b769bccd2b78f1c34860c151cd359ca8ed510f7b
+kct/shakti/loop/brick1/kct_capsule.c
+Git blob: 6747051c59d345244699417bdf896b38e9b40385
+SHA256: bb9ec175ecd85d738091960a829a4ee326cd65eb7772ee774c89c5482c5f21ae
+kct/shakti/loop/brick2/kct_recall.c
+Previously pinned Git blob: c31a61d0d3b20d2050cb500a599034251521a1c1
+Local inspected SHA256:
+24a2ccf5bc054fc9d2fb73745bdce92d8d2314e3aeff16c2c1dc32f3620391a6
+These are the original dependencies already identified in the preserved
+audit, lines 770-784. Brick 1's blob was also confirmed at the packet main
+pin. They are read-only evidence, not new files injected into Shakti.
+
+1. RETENTION, OWNERSHIP AND KNOWLEDGE -- CONCURRENCE WITH THE ARCHITECT
+--------------------------------------------------------------------
+The controlling retention clarification is D08:274-319. It applies in every
+tier and on every recovery path. No reserve argument in 09 assumes all RAM
+can decay. All counterexamples explicitly keep protected occupants fixed.
+
+Five independent questions must remain separate:
+  1. Determinism: can the stated derivation be reproduced from its inputs?
+  2. Knowledge status: what support or refutation currently applies?
+  3. Retention: which physical working bytes may compact or be released?
+  4. Ownership/access: where are actual spans, and which tiers access them?
+  5. Authority: which admission, correction and tool actions are permitted?
+
+Eden foundation, established resident lessons and verification records do
+not decay. A current experience is protected while admission is pending.
+The original permanent experience remains complete and immutable. Only an
+eligible experience working copy enters its authorized decay lifecycle.
+Successful publication must preserve the original admission beat. Pending
+consumption cannot be stranded by eviction. See WO:12-15 and D08:277-288.
+
+Several tiers may reference one owned span. That does not duplicate bytes,
+grant another ownership claim, or change retention. The tier quota sums in
+D07 are meaningful only after the team specifies whether each counted tier
+denotes an actual owning allocation or an overlapping access view. A view
+of an existing lesson cannot manufacture new occupied bytes or a new free
+reservation. Do not use an allocator counterexample to reject a view-only
+architecture; do not use a view diagram to prove actual allocator capacity.
+
+G1's proposed st and tier fields can express its retention projection:
+st=1 resident and st=2 pending remain protected in any permitted tier;
+st=3/4 describe whole/compact experience copies. This requires semantic
+binding to the actual resident or transaction identity. A plausible rewrite
+of st or tier cannot authorize decay. A complete image hash alone cannot
+establish that binding. See D05:68-79,175-180; D07:67-78; D08:137-162.
+
+Those states do not themselves encode a knowledge claim, proof, dependency
+version, quarantine or authority. Do not reinterpret st=2 as quarantined
+knowledge or st=3 as an established fact. That later mechanism is addressed
+in section 12 without adding state IDs or implementation work to G1.
+
+2. S09-01 -- RESERVE PROMISE NEEDS BYTES, DESCRIPTORS AND RELEASE CLOSURE
+----------------------------------------------------------------------
+Severity: BLOCKER for the proposed contiguous-reserve contract.
+Evidence: MATH; no candidate execution.
+References: D06:C01/C02; D07:30-65; D08:63-104,290-314.
+Downstream: allocation, compaction, eviction, restore, protected loads;
+M03/M07 and P08/P09/P10/P15/P24.
+
+2.1 WHAT THE EXACT SEARCH DOES PROVE
+
+For the specific suffix-nested windows ending at 65536, C02's search is a
+valid static test for TWO remaining contiguous byte demands. Within a
+chosen maximal gap, placing the focus witness at its top leaves the largest
+lower contiguous remainder available to mid. If the witnesses use different
+gaps, the focus placement cannot reduce the other gap. Enumerating every
+feasible focus gap therefore covers both arrangements. The stated bound is
+at most 17 by 17 gap-pair checks for 16 live slots.
+
+This proof assumes exactly the stated nested windows and two demands. It
+does not prove a multi-request guarantee, future decay closure, descriptor
+availability for a positive byte demand, or arbitrary window geometries.
+It also does not authorize the proposed 65536-byte bench profile.
+
+2.2 SOL'S RELEASE COUNTEREXAMPLE STANDS WITH PROTECTED KNOWLEDGE
+
+D08:67-82 gives the following actual spans, not duplicate views:
+  B1, base, protected: [0,32768), 32768 bytes.
+  M1, mid, protected: [32768,40960), 8192 bytes.
+  B2, base, protected: [40960,49152), 8192 bytes.
+  F1, focus, eligible: [49152,53248), 4096 bytes.
+  B3, base, protected: [53248,57344), 4096 bytes.
+  F2, focus, eligible: [57344,61440), 4096 bytes.
+  B4, base, protected: [61440,65536), 4096 bytes.
+
+Protected occupancy is 57344 bytes. F1 and F2 are distinct admitted, consumed
+experience copies. Current focus credit is 8192, so no focus gap is required.
+After either first eviction there is one 4096-byte gap and a 4096-byte focus
+obligation. After both, the obligation becomes 8192 but the two 4096-byte
+gaps are separated by protected B3. There is no contiguous 8192-byte gap.
+
+This is also compatible with an allocation prefix under the proposed
+predicate: place the focus and mid spans first, then fill protected base
+spans while the byte obligations are already credited. No knowledge has to
+move or decay. If a different ownership model rules this state unreachable,
+the team must state and validate that restriction, not simply dismiss it.
+
+Expected result: either the selected reserve definition admits this release
+sequence lawfully, or the entry contract rejects the incompatible placement
+before accepting it. A legal saved state must not later become corrupt solely
+because eligible copies were lawfully released. Permanent tick refusal is
+not a substitute for a defined lifecycle. Preserve all protected bytes and
+offsets and the independent heartbeat throughout.
+
+2.3 NEW: BYTES CAN BE RESERVED WITH NO DESCRIPTOR THAT CAN USE THEM
+
+Use 16 live protected slots in the proposed 65536-byte profile:
+  F1 focus [49152,50176), 1024 bytes.
+  F2 focus [50176,51200), 1024 bytes.
+  M1 mid   [32768,36864), 4096 bytes.
+  M2 mid   [36864,40960), 4096 bytes.
+  Twelve distinct base slots, 1024 bytes each, covering [0,12288).
+
+Every span is in its tier window; all remaining bytes are zero. The total
+live occupancy is 2048 + 8192 + 12288 = 22528 bytes. There are 43008 free
+bytes overall.
+The focus free gap [51200,65536) alone is 14336 bytes.
+
+The proposed predicate computes:
+  rem_focus_bytes = 8192 - 2048 = 6144.
+  rem_mid_bytes = 0.
+  rem_focus_slots = max(0,2-2) = 0.
+  rem_mid_slots = max(0,2-2) = 0.
+  free_descriptors = 0, which satisfies the current descriptor check.
+It accepts the state because a focus gap of at least 6144 bytes exists.
+
+But no new focus allocation, even one byte, has a free descriptor. The
+current command contract creates distinct slots; it promises no in-place
+growth operation for an existing protected slot. All occupants are protected,
+so tick cannot free a descriptor. This is reachable under the predicate:
+add F1/F2, then M1/M2, then the twelve base slots. Each prefix satisfies the
+stated checks. An executable fixture must still supply independently valid
+protected payloads of these lengths; none was constructed or run here.
+
+This is distinct from Sol's converse warning: a spare descriptor with no
+remaining byte quota does not promise another useful nonzero payload.
+Independent byte totals and slot counts do not define a usable request.
+
+Expected closure: name the guaranteed request shapes and bind the required
+free bytes and descriptors for those same requests. If the contract means
+only aggregate entitlement already served by existing slots, say that;
+do not call it spare landing room. No new quota or minimum payload is chosen
+by this report.
+
+2.4 NEW: A SAME-TIER ENVELOPE IS NOT SUFFICIENT BY ITSELF
+
+D08:91-94 offers reclaimable envelopes as an example requiring proof, not
+as an adopted fix. A weaker rule, "only same-tier spans and free bytes may
+occupy the focus envelope," still fails with protected focus knowledge.
+
+Put these three consecutive focus allocations in [49152,57344):
+  eligible E1: [49152,51200), 2048 bytes.
+  protected resident R: [51200,55296), 4096 bytes.
+  eligible E2: [55296,57344), 2048 bytes.
+E1/E2 are distinct admitted, consumed copies eligible for release. Protected
+base spans occupy [0,32768), [40960,49152) and [57344,65536); protected mid
+occupies [32768,40960). These are seven live slots with nine free descriptors.
+Mid has one remaining descriptor obligation and focus has none. The focus
+envelope contains only focus allocations and provides 8192 credited bytes.
+Initially the remaining focus byte obligation is zero. Release either E:
+2048 bytes are required and available contiguously. Release both: 4096 bytes
+are required, but only two 2048-byte gaps remain, separated by resident R.
+
+Expected closure: any envelope proof must distinguish reclaimable experience
+ownership from protected same-tier ownership and prove the actual promised
+request shape after every permitted release. Merely excluding other tiers
+from the envelope does not establish this property. R remains untouched.
+
+2.5 THE DECISION TO RESOLVE
+
+Neon and Carbon should return one explicit contract covering:
+  * Actual spans versus references into an existing span.
+  * Aggregate capacity versus one or more contiguous requests.
+  * Byte and descriptor requirements of those exact requests.
+  * Allowed placement freedom and the preflight that enforces it.
+  * Closure under compaction, either release order and recovery prefixes.
+
+The two-gap search remains useful under its proven static scope. Do not
+discard it because a different lifecycle property is missing. Conversely,
+do not claim the 289 static checks prove that lifecycle property.
+
+3. S09-02 -- ONE PENDING EXPERIENCE NEEDS ONE CANONICAL TRANSACTION
+----------------------------------------------------------------
+Severity: BLOCKER for no-duplicate seal and immediate-admission claims.
+Evidence: SOURCE plus PRED about the current design gaps.
+References: D05:119-122,157-165; D07:67-97,146-149;
+D08:106-135; L3:632-713,886-931; WO:12,19.
+Downstream: prepare, seal, publication, consume, retry; M01/M02/M06/M08;
+P04/P05/P16/P18.
+
+3.1 CONTEXT IDENTITY IS NOT THE ENTIRE REFLECTION IDENTITY
+
+The proposed intake state binds context filename, context digest and rids.
+Preparation still receives actual answers and caller epoch separately.
+R4 check_sealed searches for exact draft bytes after removing the seal's
+prev line. Therefore this prefix needs a defined result:
+  1. P1 context is captured and protected.
+  2. Prepare draft X from answers A, epoch E and exact reference versions.
+  3. X seals successfully.
+  4. Stop before working publication or consume.
+  5. Retry reconstructs draft Y using changed answers or epoch, same batch.
+  6. Exact lookup of Y does not find X.
+
+The current prose says "reuse the seal" but does not yet bind which captured
+reflection the retry must reuse. Batch uniqueness in a later pool or consume
+marker cannot prevent an earlier second immutable same-batch seal.
+
+Expected contract: preserve the authoritative prepared bytes, or a binding
+that can reconstruct and independently verify those exact bytes. Retry must
+reuse X's verified seal or refuse a same-batch canonical-content conflict
+before another irreversible write. Preserve all actual answers and reference
+versions while pending; do not recapture or substitute them silently. A
+legitimate later correction is a separately identified appended record,
+not another completion of the same pending transaction.
+
+This does not require a particular journal or new file design. It requires
+the implementation plan to identify where the authoritative binding lives.
+
+3.2 EMPTY BASE SIZE IS NOT A REAL PLACEMENT RESERVATION
+
+D05 prepare knows a base maximum; D07's explicit tier and offset appear in
+coupled_admit_pyr. A canonical length above 16384 and at most 49152 can pass
+that base bound but never fit the 16384-byte focus window. Fixed protected
+occupants and protected descriptor exhaustion can prevent a smaller object
+from ever fitting its requested placement. A later tick is not a remedy
+when the obstruction is protected.
+
+Before seal, the owner must bind the actual profile, requested tier/offset
+or specified auto-placement, exact working representation, descriptors and
+protected occupancy. Either it reserves an admissible placement through
+publication or the team explicitly reconciles a sealed-but-pending route
+with A4's admission timing. Do not call mere size fitness a reservation.
+Do not start a timer while no valid working publication exists.
+
+The 49152 figure is a proposed empty-base geometry bound for one bench
+profile. It is not a universal file, focus, legacy or protected-occupancy
+bound. No new production size policy is selected here.
+
+3.3 REQUIRED TRANSACTION BOUNDARIES
+
+Name the authoritative owner and evidence at: captured context; captured
+answers/canonical preparation; placement reservation; verified seal;
+verified working publication with original beat; consume completion;
+working compaction; working eviction. For each boundary specify what a
+restart discovers, which later step is still pending, and what a repeat
+does. A reservation must have an owner and a retry/abandonment rule; it
+must not remain permanently stranded after its process disappears.
+
+This is one logical operation across several stores, not a demand to make
+all files appear simultaneously. Each observable committed prefix must be
+recoverable or explicitly refused without inventing missing information.
+
+4. S09-03 -- ORIGINAL ADMISSION TIME CANNOT BE RECOVERED FROM ABSENT DATA
+----------------------------------------------------------------------
+Severity: BLOCKER for blanket A-only/B-only recovery guarantees.
+Evidence: MATH indistinguishability argument plus SOURCE.
+References: D08:164-192; D07:132-137; POOL:248-250,540-549;
+L3:632-678,1081-1091. Downstream: M04/M05/M06, P13/P14/P16/P24.
+
+Consider two histories with identical older pool A, context, draft, sealed
+capsule and complete consume marker:
+  H100: pool B successfully admits P3 with original beat 100.
+  H101: pool B successfully admits P3 with original beat 101.
+The marker in both cases is only CONSUMED batch=P3 cap=<same cid>.
+The preparation epoch is not the later pool admission beat. Now lose B.
+
+The surviving inputs can be identical, while the correct original beat is
+different. No deterministic recovery function of those inputs can recover
+both histories correctly. Re-reading the complete permanent bundle does
+not restore a beat that was never stored in it. The same issue arises
+before consume, when there is no complete marker at all.
+
+Expected closure: identify independently recoverable admission evidence
+for the promised metadata, including original beat and actual ownership.
+Where that evidence is missing, refuse the ambiguous mutation or use, with
+an explicit limitation. Do not choose the current beat, invent zero, reset
+the timer, or silently treat an older pool as the full acknowledged history.
+
+Separate three cases in P13/P14:
+  A. Incomplete successor; the authoritative predecessor is preserved.
+  B. Fully valid successor; its acknowledgement was lost.
+  C. Previously acknowledged successor later becomes unreadable/corrupt.
+Case C is stronger than process interruption. A/B alone does not prove
+recovery from it. Cases A and B need different selected-generation results.
+Observed corruption fixtures must not be relabeled as process-stop proofs.
+
+An acknowledgement is an observation by a caller. It is not necessarily
+the durable commit boundary; the latter must be defined by recoverable
+state. Section 5 gives the corresponding intake example.
+
+5. S09-04 -- INTAKE COMMIT POINT AND PARTIAL MULTI-BATCH REPLAY ARE OPEN
+---------------------------------------------------------------------
+Severity: HIGH; blocks the claimed no-skipped-prefix intake contract.
+Evidence: PRED and logical counterexamples to current wording.
+References: D05:113-134; D06:172-175; D07:88-109; D08:183-192;
+r4_baseline/calls_06a_ba038ad.out:30-40. Downstream: M01/M05, P01-P03.
+
+5.1 COMPLETE FOOTER, LOST ACKNOWLEDGEMENT
+
+D05 says the predecessor remains authoritative if interrupted at ANY byte
+of new-state writing. That includes a problematic last-byte boundary:
+write all referenced payloads, header, rows, STATE_SHA and its final LF;
+then stop before close, writer readback or return 0. If restart reads the
+complete higher generation and independently validates it, it cannot know
+whether the old writer reached its success print.
+
+Expected contract: define publication by the complete recoverable format
+and semantic checks. A valid successor is adopted once even if its original
+acknowledgement was lost; an incomplete/invalid successor does not replace
+the predecessor. Pin the boundary immediately before and after final footer
+completion, after close and after readback. Do not tie authority solely to
+an unrecorded control-flow event in the dead process.
+
+5.2 COMMITTED PREFIX OF A LARGER INGEST
+
+If state is published per completed batch:
+  Start calls=0; ingest the 22-call transcript.
+  Publish P1 and calls=10; stop before P2/incomplete publication.
+  Retry the original 22-call transcript.
+A blanket duplicate-rid rejection now rejects the already committed prefix
+and can prevent progress on calls 11-22. P02's partial first payload and
+P03's wholly accepted transcript replay do not specify this case. C06's
+filename/hash correction fixes lookup, not invocation-level resumption.
+
+Choose and freeze one contract: one publication for the whole invocation;
+verified identical-prefix skipping plus suffix continuation; or a concrete
+accepted-watermark retry interface. Do not infer which one is intended.
+If a caller must resubmit a suffix, show the exact byte boundary, including
+context lines between DRAIN calls. A last_rid number alone does not locate
+all context bytes in this transcript.
+
+5.3 BOUNDS ARE PART OF THE CONTRACT
+
+The state contains cumulative BATCH rows but lacks a frozen lifetime byte/
+row bound and a policy for their continued presence. Recovery-slot naming,
+generation/call/batch/rid increments and incomplete sequences also have
+bounds. Define safe exhaustion before publication, without deleting prior
+evidence or inventing a new retention policy. A streamable CHAIN does not
+make these other structures unlimited.
+
+6. S09-05 -- EVERY DURABLE EVICTION PREFIX MUST RECOVER LAWFULLY
+-------------------------------------------------------------
+Severity: BLOCKER for unqualified all-or-nothing tick/recovery claims.
+Evidence: SOURCE and PRED; no interrupted tick was executed here.
+References: POOL:52-53,189-231,297-307,444-451,572-595;
+D07:138-141; D08:63-104,164-203. Downstream: M05-M07, P09/P14-P17.
+
+R4 appends an eviction name before clearing the slot in RAM and before the
+eventual pool checkpoint. It processes slots one at a time. The log name
+and final LF are separate writes. Therefore:
+
+  Complete P1 tombstone, stop before pool save:
+  Recovery must remove original P1 from the older pool exactly once, while
+  retaining every unaffected protected/live byte, identity, offset and beat.
+
+  Complete P1 tombstone, later P2 processing or final save fails:
+  P1 may already be durably evicted despite a nonzero tick exit. A receipt
+  claiming zero mutation for that entire failed invocation would be false.
+  Name the permitted committed prefix and the next recoverable step.
+
+  Partial tombstone or missing LF:
+  The current log reader rejects the log and restore fails closed. That
+  protects against silent resurrection but does not complete recovery.
+  Define the bounded recovery/refusal path. Blindly appending a retry name
+  after a torn tail does not reconstruct the missing record boundary.
+
+The connection to S09-01 is essential: release closure must hold for EVERY
+durable subset/prefix allowed by the chosen write order. Validating only the
+final multi-slot tick image does not prove that a stop after the first
+tombstone can recover. If the design instead promises atomic all-or-nothing
+tick publication, identify the actual commit mechanism that makes it true.
+
+P15's complete-log older-generation case remains useful. Add actual
+interruption during the log append, after one of two complete tombstones,
+and before final A/B publication. Record exact allowed state deltas.
+Distinguish a preflight refusal with zero mutation from an I/O failure
+after committed progress. Heartbeat continuity is a separate obligation;
+it must not depend on completing a blocked storage mutation.
+
+7. S09-06 -- CORRECT THE CHAIN LINK RULE AGAINST THE FROZEN WRITER
+---------------------------------------------------------------
+Severity: BLOCKER before freezing the shared chain validator.
+Evidence: direct SOURCE mismatch; repaired execution not attempted.
+References: D02:206-219, specifically line 217; D03:49;
+D04:195-204; D05:136-147; D07:P06/P07.
+Frozen kct_capsule.c:512-516,600-650,694-702,745-760.
+Downstream: every status/reference/sealed-match/recall/consume chain reader;
+M01/M02/M06/M08 and P04-P07/P17/P20.
+
+D02 explicitly says row n's prev_sha equals row[n-1].csha. That is NOT
+the frozen format. There are two distinct linkages:
+
+  CHAIN row n, field 2:
+  SHA256 of the complete sealed capsule n bytes.
+
+  CHAIN row n, field 3, for n > 1:
+  SHA256 of the previous CHAIN row bytes EXCLUDING its trailing LF.
+
+  Capsule n's first child named prev:
+  SHA256 of the previous sealed CAPSULE bytes, not the previous chain row.
+
+Row 1 uses lowercase none for the chain predecessor; its capsule prev also
+uses none. The writer carries separate prev_line_sha and prev_cap_sha.
+The verifier compares field 3 to expect_prev_line at lines 613-617 and the
+capsule child to expect_prev_cap at 643-645. It computes the next line hash
+without LF at line 650.
+
+Failure sequence: construct a valid two-capsule store with the unchanged
+writer, then apply D02's proposed comparison. It compares the previous
+capsule hash to the previous-row hash and normally rejects a valid row 2.
+The later phrase "exact prev_sha linkage" does not explicitly correct
+the earlier formula; an implementer could faithfully copy the wrong one.
+
+Expected closure: append an explicit superseding formula. Preserve D02 as
+history. Pin a real two-record positive fixture plus independent negatives:
+wrong previous-row link, wrong capsule prev child, wrong capsule bytes/hash,
+and malformed/truncated row. Verify the whole chain even if a requested
+target appears before a later corrupt row. Do not accept linkage-only proof
+as proof that all referenced capsule bytes are valid.
+
+8. S09-07 -- FROZEN SEAL IS TWO WRITES, NOT AN ATOMIC COMMIT PRIMITIVE
+-------------------------------------------------------------------
+Severity: HIGH frozen-dependency conflict; BLOCKER for an end-to-end
+claim covering arbitrary interruption inside seal.
+Evidence: SOURCE/PRED, not an observed process-stop failure in this review.
+References: frozen kct_capsule.c:95-103,658-779; L3:886-931;
+D08:122-135,164-203; MATRIX:10,17-18; WO:19.
+
+The frozen seal calls the existing-chain verifier, chooses k+1, creates the
+final capsule path with exclusive creation, writes the capsule, then
+separately appends its row to CHAIN.txt. The writer has no transaction-aware
+adoption of an orphan capsule. Its write_all returns void; write/close
+outcomes are not propagated through the two final writes.
+
+There is a further first-initialization ambiguity in that same boundary:
+verify_store(store,1) treats read_file_all == -1 as missing/empty at lines
+537-542, although the reader uses -1 for all failed opens and read errors
+at 215-216,227-230. The outer owner must distinguish genuine absence from
+unreadable existing CHAIN before permitting mutation. A zero result from
+this verifier mode alone proves neither true emptiness nor valid history.
+
+Exact source-derived interruption sequence:
+  1. Existing CHAIN contains k valid records.
+  2. Seal creates/writes capsule k+1.
+  3. Stop before appending the CHAIN row.
+  4. Retry sees the same k-record chain and selects k+1 again.
+  5. Exclusive create refuses because that capsule filename already exists.
+
+The complete-or-partial orphan is not a chain member. The current
+check_sealed path scans CHAIN and therefore does not adopt it. A different
+prefix, partial CHAIN append, makes the frozen verifier reject the chain.
+Neither is repaired merely by adding an A/B pool or intake descriptor.
+
+Expected design response: specify the seal sub-operation's exact failure
+scope and the approved recovery owner. If a permitted outer transaction
+can verify and finish the appropriate prefix using frozen primitives,
+describe its identity and write checks before claiming recovery. If the
+frozen interfaces cannot support the required recovery, name the dependency
+blocker and seek a separately authorized contract/work order. Do not modify
+STONE or frozen Brick 1 under the G1 repair by implication.
+
+Stops immediately BEFORE a seal call and AFTER a verified complete seal are
+still valid original Q3 tests. They do not test stops INSIDE the frozen
+writer. Do not quietly broaden those receipts into an arbitrary-interruption
+guarantee. Safe refusal protects integrity but is not automatic liveness.
+Physical power-loss durability remains outside the stated scope.
+
+9. S09-08 -- THE 7544-RECORD READ CEILING NEEDS A PRE-WRITE GUARD
+-------------------------------------------------------------
+Severity: HIGH; blocks a claim of safely handled lifetime exhaustion.
+Evidence: SOURCE and arithmetic prediction; no large store was built here.
+References: D05:141-147; D08:188-203;
+frozen kct_capsule.c:36-37,209-237,670-677,745-779.
+Downstream: permanent store, status, all recall/reference readers; P06/P07/P21.
+
+The known arithmetic is correct:
+  7544 rows: 79 + 7543*139 = 1048556 bytes.
+  7545 rows: 79 + 7544*139 = 1048695 bytes.
+The frozen buffer is 1048576 bytes and its reader reserves a terminator.
+Both facts leave 7544 as the last readable complete row count here.
+
+But the frozen seal's count guard is k >= 99999999, not k >= 7544 or a
+projected CHAIN byte limit. It verifies the existing 7544-row chain, then
+can create capsule 7545 and append its row. With successful I/O it returns
+success without re-verifying the expanded store. A later verify rejects
+the now oversized chain. Thus "7544 ceiling documented" alone does not
+establish refusal before damaging the readability of the prior prefix.
+
+Expected closure: the approved owner preflights the next canonical row
+length and downstream readable boundary before capsule creation/append.
+An attempted out-of-bound admission must preserve every prior capsule and
+chain byte, keep the experience pending, and start no timer. Pin the
+authority preventing production callers from bypassing that guard. A direct
+raw seal bench must not be mistaken for the guarded production path.
+
+This does not authorize changing Brick 1, enlarging storage or deleting
+history. Distinguish chain capacity, capsule file capacity, R4 wrapper
+FILE_CAP=65536, raw CTX_CAP=16384, and working arena capacity. Brick 1's
+own FILE_CAP is 1048576. The canonical experience returned by G1 and the
+sealed capsule including its prev child are different byte coverages;
+record the relevant length and digest at each boundary.
+
+10. S09-09 -- ONE VALIDATED VIEW; OPERATION-SPECIFIC RESULTS
+----------------------------------------------------------
+Severity: HIGH; independent concurrence with S08-03, still unresolved.
+Evidence: SOURCE/design comparison, not repaired execution.
+References: D05:68-79; D07:128-139; D08:137-162;
+MATRIX:M04-M06. Downstream: all pool readers/writers and P11-P17/P24.
+
+P12 demands identical refusal across five operations for an evicted older
+generation. P15 requires recovery of that generation with the evicted slot
+removed. The correct shared invariant is one authoritative validated and
+reconciled view, not one exit code regardless of the requested operation.
+
+For a valid older generation containing P1 and live P2, with a valid P1
+eviction record, the common view has P1 absent and P2 intact. Inspect P2
+can succeed; inspect original P1 reports absent; original P1 readmission
+refuses; legitimate permanent whole recall remains available. An authorized
+save/tick can operate on the reconciled state if its other preconditions
+hold. D08 already calls for this separation; the final ledger must reflect it.
+
+The descriptor digest must bind all canonical fields, the image digest,
+generation, schema and the semantic profile/geometry identity. Binding only
+arena_cap is insufficient if different window/quota definitions share that
+number. Profile identity must resolve to exactly one authorized definition.
+
+Test both ordinary byte corruption and self-consistent but semantically
+wrong metadata. Recomputing a digest after changing a resident to an eligible
+experience, or changing sb=100 to 101, does not make that change authorized.
+Use the authoritative record/transaction binding to detect it. A hash checks
+byte identity; it is not truth, permission or an independent timer witness.
+
+Keep the core validator side-effect-free. Reconciliation must name its
+allowed mutations and return the same effective view to every consumer.
+No reader may select A's descriptor while retaining B's payload buffer,
+ignore a contradictory complete marker, or conflate missing and unreadable
+state, especially by treating unreadable existing state as absent.
+
+11. S09-10 -- FREEZE AN EXECUTABLE LEDGER AND THE REAL CALLER CONTRACT
+------------------------------------------------------------------
+Severity: HIGH; prediction freeze and Stage 3 remain held.
+Evidence: OPEN design/coverage gaps, plus the concrete findings above.
+References: D04:156-179 and section 6; D05:91-111;
+D07:99-164; D08:205-265. Downstream: M01-M09 and the entire repair hand-in.
+
+11.1 THE TABLE IS AN INDEX, NOT 27 EXECUTED TESTS
+
+The preserved table has 27 executable prediction groups and one G3_HOLD
+row, P23: 28 labeled rows total. No repaired execution is established by
+that count. Each group may require several independent cold cases.
+
+Append a concrete case ledger under the existing P IDs. Preserve the old
+table verbatim and state which new expectations supersede its ambiguities.
+For every case give exact input/pre-state byte counts and digests; profile;
+all relevant identities, original beats and counters; caller and entry point;
+precise stop or corruption position; expected exit, named output and bytes;
+allowed mutation set; restart/retry sequence; independent comparator; and
+evidence class. Freeze these before execution, not after seeing the output.
+
+Where no exact bytes or selected contract yet exist, use an honest field:
+  [UNFROZEN: fixture bytes and SHA256]
+  [UNDECIDED: canonical refusal name and exit for this exact condition]
+Those are missing work, not green checks. Do not invent hashes or an exit
+name to make this review look like a finished executable prediction ledger.
+
+11.2 REQUIRED ADDITIONS TO THE EXISTING GROUPS
+
+P01-P03:
+  Complete orphan payload reuse versus partial/conflicting payload; recovery
+  slot 9 and exhaustion; lost acknowledgement after complete state footer;
+  partial multi-batch replay; genuine first initialization versus unreadable
+  existing state. Include exact context bytes between call records.
+
+P04/P04b/P05:
+  Correct fixed prompts with independently captured variable answers; a retry
+  with changed answers, epoch or reference version for the same batch; exact
+  canonical prepared identity. New schema-v2 admission rejects old-format
+  writes; preserved schema-v1 history remains available through a clearly
+  identified historical whole-return path. Do not rewrite old prompt bytes
+  or make the current questionnaire retroactively erase historical recall.
+
+P06/P07:
+  Correct dual chain linkage from S09-06; corrupt a later row after an early
+  matching target; distinguish unreadable store from no match. Specify real
+  471/472/473 total-record fixtures and downstream exhaustion protection.
+  Capsule 1 in the ordinary R4 fixture is a minimal anchor (L3:472-483),
+  not a ten-call/thirteen-answer experience. L3:1146-1148 requires experience
+  members. Separate Brick 2 anchor recall from full recall of the earliest
+  actual experience. Pin which payload and comparator each case proves.
+
+P08/P09/P10:
+  Both Sol release orders; compaction then release; the 16-slot usable-space
+  counterexample; protected same-tier obstacle; actual owned spans versus
+  access views; unchanged protected offsets and bytes; more than live-slot
+  capacity in lifetime admissions. Test all permitted durable release prefixes.
+
+P11/P12/P12b:
+  Resident and pending protection across permitted tiers; metadata-only
+  changes; recomputed-digest semantic conflicts; identical same-generation
+  copies versus divergent same-generation copies; common effective views
+  with different valid target-specific exits; profile/geometry mismatch.
+
+P13/P14/P15:
+  Incomplete successor, complete successor with lost acknowledgement, and
+  acknowledged-generation loss as separate cases. Bind original admission
+  beat. One complete tombstone before save; one of two evictions before a
+  failure; partial tail; recovery after recovery. Freeze the precise durable
+  prefix and preserve every unaffected live/protected identity and byte.
+
+P16/P17/P17b:
+  Whole-to-compact while consume remains pending; delayed consume succeeds
+  without timer reset; next eligible eviction; complete marker with lost
+  acknowledgement; one valid marker among partials; two identical complete
+  markers; conflicting complete markers anywhere in all ten slots; all
+  partial slots exhausted; read error distinct from absence. P17's "fake
+  cap status=0" must say whether it means count or exit. Contradictory
+  completion evidence must not become an ordinary successful zero count.
+
+P18a/P18b:
+  Reachable canonical exact-fit and +1 inputs for the selected profile/tier;
+  fixed-offset constraints; protected occupancy and descriptor exhaustion;
+  exact reservation ownership before seal and after restart; no duplicate
+  seal or new timer on retry. A size-check-only specimen is not an end-to-end
+  captured experience. A fixture with eligible occupants that eventually
+  free space is not proof that every full arena will become admissible.
+
+P19/P20:
+  Maximum accepted escaped cue and exact canonical compact representation;
+  post-restart cue-return bytes compared with the independent pre-eviction
+  whole-experience capture, with all thirteen actual answers and versions.
+  The original 475-byte checkpoint is only two saved calls. Keep its digest
+  separate from the completed ten-call bundle and the sealed container.
+  Reading a capsule to hash it is not a cue-driven returned-payload test.
+
+P21:
+  Each concrete invalid argument, path, text and numeric specimen gets one
+  exact expected result. Check arithmetic after parsing: generation+1,
+  call/batch/rid/sequence increments and byte sums must not wrap at the
+  accepted signed-long maximum. Separate preflight zero mutation from an
+  I/O failure after explicitly committed progress. No "1 or 2" or "etc."
+  remains in a frozen concrete case.
+
+P22:
+  Actual frozen builds and limits, complete assembled-source byte equality,
+  all required validators, independent benches and planted unequal control.
+  Predicted small translation units are not measured compiler headroom.
+
+P23/P24:
+  Keep actual recalled reinsertion/use at G3_HOLD. For G1, prove protected
+  resident bytes and retention through save/restart/reconciliation/tick.
+  Actual curriculum re-establishment and use remain at the separate gate.
+
+11.3 REAL OWNER AND SOURCE ASSEMBLY
+
+Four CLI modules are a useful bench partition, not evidence of a continuously
+running resident owner. Name the owner serializing intake, canonical capture,
+reservation, seal, pool mutation and consume. Identify how its direct calls
+reach the shared functions using the frozen build/link capability. Name
+which raw bench commands bypass its guards and are not production paths.
+Do not add an internal subprocess router or infer concurrent-writer safety
+from serial command invocations.
+
+For the proposed kct_tu_join, retain D08's bounded input/output contract,
+immutable input identities, distinct output, checked reads/writes/closes,
+newline boundary and cap/+1 cases. Prefix equality alone does not prove
+the body or complete TU. The exact assembled output needs independent
+comparison, then actual compiler stage exits and measured counts. The tool
+must pass the existing assembly/readme and Chart 5 governance before use.
+
+D02's 65536-byte test profile and bounded KCT source joiner still require
+Tyler's explicit authorization. This review supplies neither. The team
+should finish the concrete engineering contract first so any requested
+architectural/tool decision is reviewable. Tyler is not being asked to
+vote away engineering contradictions.
+
+12. DETERMINISTIC DISCOVERY -- COMPATIBLE DIRECTION, SEPARATE CAPABILITY
+---------------------------------------------------------------------
+Disposition: CONCUR with the separation; later contract decisions OPEN.
+Evidence: conceptual reasoning, not implemented behavior or new G1 gates.
+References: D08:326-375; WO:12-15; RESPONSE:1-2,30-39.
+
+12.1 PRESERVE THE ARCHITECT'S WORDS AND THE INTERPRETATION BOUNDARY
+
+Tyler's exact statement is preserved in D08:327. It establishes deterministic
+discoveries, optional quarantine, the possibility of refutation and growth
+into Eden. Sol explicitly labels the detailed extension/admission mechanism
+an interpretation for review at D08:335-353. I support its direction, while
+keeping its proof standard, duration, record schema and authority open.
+
+Do not infer that every discovery must wait a mandatory time. Do not infer
+that Tyler must individually approve every future finding. An approved
+admission rule could authorize Shakti to act automatically within its scope;
+that authority has not been specified here.
+
+12.2 REPEATABILITY AND TRUTH HAVE DIFFERENT CHECKS
+
+Example candidate: for every nonnegative integer n, n*n > n.
+A deterministic checker tests n=2 and n=3 and always reports success.
+The universal claim is false at n=0 and n=1. Repeating the two successful
+checks or waiting through quarantine adds no coverage of those cases.
+
+The record must distinguish the claim, domain/conditions, exact premises,
+source versions, derivation and what the check establishes. Stored derivation
+and result bytes preserve what was checked; hashes can bind and verify those
+records. Hash equality alone cannot prove an untested universal statement.
+This does not require probabilistic machinery or demand that
+every empirical finding be a mathematical theorem. The evidence standard
+must match the type and scope of the claim under the approved rules.
+
+"Not disproved yet" is meaningful current information. It is not a proof
+that no future counterexample exists. Quarantine can schedule additional
+examination, but elapsed time alone cannot supply missing evidence. Define
+what warrants admission now and how later evidence changes current use.
+
+12.3 IMMUTABLE HISTORY SUPPORTS CORRECTABLE CONCLUSIONS
+
+An immutable record can preserve that K was established at event E using
+premises P and checker V. A later immutable record can preserve a specific
+counterexample and its effect on that support. Both records remain true
+accounts of what happened, even though the current interpretation of K
+changes. Keeping history must not force continued unconditional use of a
+refuted relationship. Correcting the interpretation must not erase history.
+
+Refutation is not a new physical decay permission. Protected lesson bytes
+remain protected under the current law. Candidate working storage, durable
+evidence and established resident knowledge need explicit later retention
+and capacity contracts; this review does not assign them new G1 states.
+
+12.4 RECHECK SUPPORT, NOT JUST A PROPOSITION LABEL
+
+Let P say every integer is even. Let Q say four is even. A derivation of Q
+using P loses its support when three refutes P. Q is still independently
+provable by 4=2*2. Therefore a refuted prerequisite invalidates the dependent
+support that uses it; it does not automatically prove every dependent
+conclusion false. Preserve independent valid support, or suspend unconditional
+use while the affected relationship is revalidated. Unsupported and refuted
+are distinct conclusions; no new persisted state encoding is selected here.
+
+Dependencies must name exact established records/versions. Silently resolving
+an old dependency to a newer definition changes its premises without replay.
+New establishment records must retain the ordered dependency law: one
+newly established distinction/relationship, prior established prerequisites,
+and no orphan, forward or circular self-establishment. Revalidation records
+must identify the existing relationship, exact supporting versions and checks;
+revalidation does not itself require a new distinction. A candidate cannot
+make another candidate authoritative merely by citing it back.
+
+12.5 RECOVERY MUST NOT RESURRECT A REFUTED CONCLUSION'S AUTHORITY
+
+Future case: K is established; an acknowledged correction later refutes
+its support; recovery selects an older individually valid knowledge view
+that omits that correction. The bytes can all hash correctly while the
+effective reasoning state is stale. Before normal use, reconstruct the
+correction-consistent view from authoritative history, or refuse use where
+that history is ambiguous. This is the later knowledge analogue of S08-04,
+not new discovery implementation work for G1.
+
+12.6 KNOWLEDGE DOES NOT GRANT PERMISSION
+
+A finding that a tool can change a file does not authorize that change.
+Remembered and discovered content remains data within existing controls.
+An Eden extension must not override STONE immutability, school authority
+or tool gates. A contradiction involving a foundational premise must be
+recorded and surfaced under the approved authority; no automatic foundation
+rewrite follows from it.
+
+12.7 FINITE RESOURCES STILL REQUIRE AN EXPLICIT GROWTH BOUNDARY
+
+If every new accepted item permanently adds positive resident bytes or a
+descriptor, a finite arena eventually fills. That is a capacity fact, not
+permission to evict knowledge. Non-decaying records, their working placement
+and the future extension's residency rules must be stated separately. Keep
+the current resident-lesson guarantee. At an approved bound, preserve the
+existing state and defer/refuse new admission under a defined rule; do not
+silently increase memory or discard history. The proposed 65536-byte bench
+is not a production knowledge-growth limit.
+
+The later design therefore owes: claim-scoped evidence/admission rules;
+optional quarantine entry/exit authority; append-only extension location;
+exact-version support and correction semantics; recovery of current validity;
+candidate/evidence/resident ownership; and safe capacity exhaustion. None
+of those open later choices blocks a correctly scoped G1 by itself.
+
+13. RELEASE DEPENDENCIES AND NEXT HANDOFF
+-----------------------------------------
+S08-01 remains OPEN: S09-01 supplies additional reachable counterexamples
+and identifies exactly what C02 proves.
+S08-02 remains OPEN: S09-02 binds full captured reflection, real placement
+and the transaction's pending/committed stages.
+S08-03 remains OPEN: S09-09 preserves one effective view and metadata meaning.
+S08-04 remains OPEN: S09-03..08 cover lost evidence, intake prefixes, eviction
+prefixes and the frozen chain/seal/exhaustion boundaries.
+S08-05 remains OPEN: S09-10 requires concrete caller/build contracts and
+individually frozen cases, not another broad prediction summary.
+
+NEXT ENGINEERING RESPONSE, ONE CONSOLIDATED RETURN:
+Neon should append the next dialogue with a disposition for each S08 and
+S09 item: accepted correction, a specific contrary proof, or a named open
+Architect/frozen-tool conflict. Return the selected reserve meaning, the
+owned transaction state transitions, exact chain formulas, bounded failure
+scope and the expanded case ledger under the existing P IDs. Carbon Max
+independently challenges those proofs; Neon reconciles; Sol controls the
+prediction freeze and eventual independent acceptance. Preserve monotonic
+dialogue numbering and all earlier bytes. Momma participates as Tyler routes.
+
+No presumed agreement from silence. No competing implementation. This is
+one consolidated review within WO01-03 and the existing M01-M09 obligations,
+not a new queue of unrelated feature work. WO04 read-only preparation may
+continue; 06C/07C retain their existing holds.
+
+RELEASE ORDER:
+  1. Resolve the engineering contract and scope conflicts with explicit proof.
+  2. Freeze exact reconciled prediction cases and their provenance.
+  3. Obtain the remaining specific Architect/tool authorizations.
+  4. Only then release canonical construction to Neon.
+  5. Sol independently executes and decides the existing acceptance gates.
+
+Final disposition: ARCHITECT RETENTION AND DISCOVERY DIRECTION CONCUR.
+CONTIGUOUS RESERVE / CROSS-STORE RECOVERY / PREDICTION FREEZE NOT CLOSED.
+STAGE 3 AND G1 HOLD. No production changes or KCT execution in Dialogue 09.
+========================================================================
