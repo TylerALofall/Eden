@@ -1,0 +1,48 @@
+CARDS 046 / 051 / 052 / 061 / 072 - ARCHITECT CONVERGENCE CAPACITY RULING 4
+2026-12-05 | Design clarification and preparation directive; not construction release.
+Architect: "It has to merge with the convergemce loop  too which needs to have a lot more like several GB"
+Read alongside the 128 MiB individual sensory payload ceiling at
+fa6c6e6c2b2170c87e9a962b52b2916a672c6fb5. That ceiling remains in effect.
+The total connected convergence working arena must be multi-gigabyte;
+exact total and partition sizes are not yet selected by the Architect.
+
+GOVERNING INTERFACES
+WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt at 76de3da28b66dbd1840145b682c7f5cf5dd23bad,
+blob 6f5cefb8b8342b337e87dde72efaa1d735da2934, A2-A4/A6-A7 and G3.
+Integrate live sensory payloads with the continuously circulating STM
+text/context/convergence arena and actual experience identity. Do not design
+a disconnected sensory store or independent duplicate experience owner.
+Preserve 1 beat : 64 audio slices : 32 sight frames, adjustable playback
+speed, independent text pace and continuous heartbeat. Join by established
+beat/slot and experience identity; preserve exact complete-bundle semantics.
+Resident lessons, pending experience, verified circulating copies and
+read-only L0 construction access have distinct protection/retention rules.
+Immutable LTM remains separate; no permanent raw-frame retention inferred.
+No decay of resident lessons or pending/failed admission.
+
+PREP NOW
+M37/Duet-Q3: calculate simultaneous live sensory ownership and actual
+staging/reconstruction/consumer overhead for 128 MiB individual ceiling.
+Momma CAP-GEOMETRY and Work row map: coordinate the applicable convergence
+working-set and protection contracts; no policy release or Rev5 changes.
+SOL-COORD: consolidate a single memory map and explicit allocation accounting
+with exact byte units, payload/descriptor limits, protected ranges, free
+space, alignment and overflow checks. Evaluate 4/8 GiB as example options
+only, not selected sizes. Verify target available physical RAM, address
+width, compiler/ELF/link/load limitations, boot reservation and actual
+native allocation/launch capability before choosing a budget. A 4 GiB
+arena is 4294967296 bytes; cannot represent that size in uint32_t.
+Use fixed bounded capacities and no heap; no assumption that the current
+KCT accepts giant static arrays or 64-bit operations without proof.
+Prefer a single logical ownership contract; physical layout, bounded
+allocation policy and exact transfer/copy mechanics require approved design.
+Separate live sensory working bytes, pending and active convergence, complete
+recalled working copies, resident school and permanent store. Account for
+all simultaneously occupied backing storage once; aliases are not extra
+physical bytes. Preserve free-space headroom. No premature pressure reclaim,
+or hidden extra allocation. Freeze exact boundary, recovery and protection
+forecasts only after the governing scope decision.
+
+No exact GiB total selected; no production memory-map change, competing
+candidate, gate release, compiler/STONE change or G1 repair change. Keep
+CAP-T01..T18 and current independent acceptance obligations unchanged.
