@@ -1,0 +1,160 @@
+out/r4.a.pool init_pool baseline4 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+out/r4.a.pool coupled_admit_pyr baseline4 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+out/r4.a.pool init_pool ctrl4 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+out/r4.a.pool coupled_admit_pyr ctrl4 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+out/r4.a.pool coupled_admit_pyr ctrl4 1 D 1 0 999 P1
+REFUSED reason=EPOCH_MISMATCH
+rc=1
+out/r4.a.pool coupled_admit_pyr ctrl4 1 D 1 0 100 P1
+REFUSED reason=DUPLICATE_ACTIVE_OWNER
+rc=1
+out/r4.a.commit commit_verified_actual ctrl4 store P1 1 D
+REFUSED reason=SEAL_HASH_MISMATCH
+rc=1
+out/same_a ctrl4/pool_arena_a.bin baseline4/pool_arena_a.bin
+rc=0
+out/same_a ctrl4/pool_arena_b.bin baseline4/pool_arena_b.bin
+rc=0
+out/same_a ctrl4/pool_state_a.txt baseline4/pool_state_a.txt
+rc=0
+out/same_a ctrl4/pool_state_b.txt baseline4/pool_state_b.txt
+rc=0
+out/same_a ctrl4/pool_witness_b.txt baseline4/pool_witness_b.txt
+rc=0
+out/r4.a.commit commit_verified_actual ctrl4 store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/r4.a.pool init_pool roll4 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+out/r4.a.pool coupled_admit_pyr roll4 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+out/r4.a.commit commit_verified_actual roll4 store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/r4.a.probes flip_byte_at roll4/pool_state_a.txt 0
+rc=0
+out/r4.a.pool inspect_slot roll4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+out/r4.a.commit status roll4 store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+out/r4.a.commit commit_verified_actual roll4 store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+out/r4.a.commit commit_verified_actual roll4 store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+out/r4.a.pool coupled_tick roll4 20
+TICK_OK ticks=20 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+rc=0
+out/r4.a.pool inspect_slot roll4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=3
+rc=0
+out/r4.a.commit status roll4 store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+out/r4.a.pool init_pool age4 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+out/r4.a.pool coupled_admit_pyr age4 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+out/r4.a.pool coupled_tick age4 20
+TICK_OK ticks=20 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+rc=0
+out/r4.a.pool inspect_slot age4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=3
+rc=0
+out/r4.a.commit commit_verified_actual age4 store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=4 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/r4.a.pool coupled_tick age4 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=5
+rc=0
+out/r4.a.pool inspect_slot age4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=5
+rc=0
+out/r4.a.pool coupled_tick age4 8
+TICK_OK ticks=8 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=6
+rc=0
+out/r4.a.pool inspect_slot age4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=9 epoch=100 name=P1 gen=6
+rc=0
+out/r4.a.pool coupled_tick age4 1
+TICK_OK ticks=1 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=7
+rc=0
+out/r4.a.pool inspect_slot age4 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=7
+rc=0
+out/r4.a.pool coupled_tick age4 9
+TICK_OK ticks=9 compacted=0 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=8
+rc=0
+out/r4.a.pool inspect_slot age4 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=19 epoch=100 name=P1 gen=8
+rc=0
+out/r4.a.pool coupled_tick age4 1
+TICK_OK ticks=1 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=9
+rc=0
+out/r4.a.pool inspect_slot age4 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=9
+rc=0
+out/r3.a.pool init_pool mix3 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+out/r3.a.pool coupled_admit_pyr mix3 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+out/r3.a.pool coupled_admit_pyr mix3 15 store/capsule_00000001.cml.xml 1 0 100 batch_P1
+ADMIT_OK slot=15 off=4802 len=4835 tier=1 res_focus=8192 res_mid=8192 cycle=2 gen=3
+rc=0
+out/r3.a.commit commit_verified_actual mix3 store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=2 commits=1 gen=4 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/r3.a.commit status mix3 store
+STATUS_OK cap=65536 slots=16 used=9637 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=2 compact=0 empty=14 cycles=2 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+out/r3.a.pool inspect_slot mix3 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=4
+rc=0
+out/r3.a.pool inspect_slot mix3 15
+SLOT_INFO slot=15 st=3 tier=1 off=4802 len=4835 consumed=1 age=0 epoch=100 name=batch_P1 gen=4
+rc=0
+out/r4.a.pool init_pool mix4 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+out/r4.a.pool coupled_admit_pyr mix4 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+out/r4.a.pool coupled_admit_pyr mix4 15 store/capsule_00000001.cml.xml 1 0 100 batch_P1
+ADMIT_OK slot=15 off=4802 len=4835 tier=1 res_focus=8192 res_mid=8192 cycle=2 gen=3
+rc=0
+out/r4.a.commit commit_verified_actual mix4 store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=AMBIGUOUS_MULTIPLE_OWNERS
+rc=1
+out/r4.a.commit status mix4 store
+STATUS_OK cap=65536 slots=16 used=9637 res_focus=8192 res_mid=8192 prot=0 act_u=2 act_c=0 compact=0 empty=14 cycles=2 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=3
+rc=0
+out/r4.a.pool inspect_slot mix4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=3
+rc=0
+out/r4.a.pool inspect_slot mix4 15
+SLOT_INFO slot=15 st=3 tier=1 off=4802 len=4835 consumed=0 age=0 epoch=100 name=batch_P1 gen=3
+rc=0
+out/cap.a verify store
+OK 1
+rc=0
+out/same_a store/CHAIN.txt r5/replay_inputs/store/CHAIN.txt
+rc=0
+out/same_a store/capsule_00000001.cml.xml r5/replay_inputs/store/capsule_00000001.cml.xml
+rc=0

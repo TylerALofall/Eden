@@ -1,0 +1,6 @@
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+ADMIT_OK slot=15 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+TICK_OK ticks=20 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=4 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+TICK_OK ticks=10 compacted=1 evicted=0 active=0 arena_used=119 res_focus=8192 res_mid=8192 gen=5
+SLOT_INFO slot=15 st=4 tier=1 off=0 len=119 consumed=1 age=10 epoch=100 name=P1 gen=5

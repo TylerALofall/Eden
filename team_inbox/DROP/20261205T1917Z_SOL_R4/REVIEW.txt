@@ -1,0 +1,33 @@
+SOL-R4-BOUNDARY-01 | WO01-03 F31 unchanged. Predict Rev4 76c2e195 and H f7f4b813 double builds 0/0/0 identical matching receipt, 8 joins and TU comparisons 0, QA 68, native manifests clean. D ef0ca318 C d0db55b1 CHAIN 5284d5ff. Fresh pyr64k each. Wrong D as seal rc1 SEAL_HASH_MISMATCH then valid C rc0 consumes one. Epoch 999 and exact duplicate rc1 EPOCH_MISMATCH/DUPLICATE_ACTIVE_OWNER unchanged. Pending 20 age0, commit then 1/9 active, 10 compact, 19 compact, 20 empty. Rev3 mixed slot15 batch_P1+C after D/P1 slot0 admitted rc0 commit consumes 2. Rev4 contract second admit must refuse unchanged; predict rc0 then commit rc1 AMBIGUOUS_MULTIPLE_OWNERS. After commit corrupt gen3 state offset0 with H: expect gen2 cons0 despite history1, retry twice rc1 DUPLICATE_CAPSULE_COMMIT, tick20 still pending, violates recovery. No literal crash inferred.
+Control predicts slot15 compact length119 vs slot0 length118 due to slot digits, both rc0 age10. Repeat mix and fallback on build B expecting same first differences.
+Sol independent bounded replay. Forecast recorded before running, published with results. Main 8b429e2d9b5c04eb737e6614bf0b6f570146e132, F31/C31 L276-277,286. Matrix 169bda83c3dbd452ee9537ae458527f0bfb33dfc M03-06. Astra d7e62f9b351a3ce959bda9b6416d9a5763eabf19. Rev3 ff2557084983c79b81964a23cae98994d604d093. D/STORE c8a4d625a917864686bcc2c90222d5245e95b729. Host fingerprints only:
+1e59c08a69e9eab319275b812df326d0d4a3d1cd4b7d615ff25e6b8ed4e9e158  r1.zip
+f853f92293a32ed02036acef002d4a3aa76ecca21b1b0956ee1ac5d4024c42b7  r2.zip
+824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd  r3.zip
+76c2e195136e520bf711d72e095ed70f07d584de2679cca9a87fc3b1765c2899  r4.zip
+759233d0f4e21a616143d75ebe63ae0414a1db3bb40fe2169ce40e268249d639  r5.zip
+59bf21f60a660fa9d1a9f1d7fc2f60c7d663172d147f2180c4cbeb642af0f782  r6.zip
+73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0  ../m.zip
+8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f  ../b.zip
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  D
+5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac  store/CHAIN.txt
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac  store/capsule_00000001.cml.xml
+e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78  out/join_a
+a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92  out/same_a
+900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54  out/qa_a
+42443c0ab285c02003b8b7268bba48359c1632f8cdb15364b18196f5f525eab0  out/cap.a
+f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b  ../m/r4_baseline/src/kct_06b_l3_probes.c
+8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223  out/r4.b.intake
+d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba  out/r4.b.bundle
+d2f96d08acb37c15d8497d3b54941cd78205b643db095aad194d79acb566ac6a  out/r4.b.pool
+29c2dff0c3a92b78b3649e3780e26b18d9bf15c6c1fc6897d7bc819c68ace470  out/r4.b.commit
+a560fda99b26cbe64ccf3081d0c7667a264804a3bcc2b5d5c2b51a506db70967  out/r4.b.probes
+b0c5e91013e54e1e2908688cf076a43d88cf9bd82d2f43011733d88b4ae1148b  out/r4.b.probes.M1
+1ab85b009d8f3748203ffc4e2841e26eee5f9b6ecc895a95c2ddc688375b322e  out/r4.b.probes.hex2
+6d2e5dbdceeda790fc712688d492362ba7732ff879a23da5a443c847ef99a08b  sol4.log
+aa0ec4010116ab87a1196f2e7a1a37456e438aec1445b92a6805b861bf845bb4  sol4b.log
+f36c79aaee5a8099003325ba28b538c08ae16c02038b82fe4700414bcfa84051  slot15.log
+
+CShell check BENCH_MANIFEST.sha256 54/54 before and after, check SHA256SUMS.txt Rev4 14/14 and replay inputs 6/6. qa_a qa/stage3_g1_function_records.txt VALID_OK lines=68. Native same_a run_a_bench_output.txt vs run_b_bench_output.txt rc0 (supplied logs only). D and store files native equal to replay inputs. For modes a,b and each src/g1_mod*.c, join_a OUT.c src/g1_shared_contract.c MODULE then same_a OUT.c tu/kct_06b_l3_NAME.c (8/8 each exit0). H direct source. From bench kct/lane_fixed/kct_cc_lane <SRC >OUT.M1, layer5_m0/m0 <OUT.M1 >OUT.hex2, layer3_hex2_gen2/hex2_gen2 <OUT.hex2 >OUT, all 0/0/0 twice, same_a A B rc0 all five. Hashes match Rev4 and L300. No historical host fixture script run. Full matrix remains open.
+NATIVE.txt commands, output, exits. B.txt independent second build repeats failures. SLOT15.txt repeats pending 20 then commit and tick 10 at slot 15, all exits 0. Slot digits explain 118 vs 119 (pool L722-732).
+Implementation differences: pool L636 raw name/hash check misses aliases before mutation. Commit L548-562 ledger duplicate prevents replay but leaves unreconciled prior owner after fallback. L616-617 write gap source risk only. No process stop injected. No gate change.

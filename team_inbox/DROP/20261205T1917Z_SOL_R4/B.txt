@@ -1,0 +1,60 @@
+out/r4.b.pool init_pool broll4 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+out/r4.b.pool coupled_admit_pyr broll4 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+out/r4.b.commit commit_verified_actual broll4 store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/r4.b.probes flip_byte_at broll4/pool_state_a.txt 0
+rc=0
+out/r4.b.pool inspect_slot broll4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+out/r4.b.commit status broll4 store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+out/r4.b.commit commit_verified_actual broll4 store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+out/r4.b.commit commit_verified_actual broll4 store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+out/r4.b.pool coupled_tick broll4 20
+TICK_OK ticks=20 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+rc=0
+out/r4.b.pool inspect_slot broll4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=3
+rc=0
+out/r4.b.commit status broll4 store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+out/r4.b.pool init_pool bmix4 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+out/r4.b.pool coupled_admit_pyr bmix4 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+out/r4.b.pool coupled_admit_pyr bmix4 15 store/capsule_00000001.cml.xml 1 0 100 batch_P1
+ADMIT_OK slot=15 off=4802 len=4835 tier=1 res_focus=8192 res_mid=8192 cycle=2 gen=3
+rc=0
+out/r4.b.commit commit_verified_actual bmix4 store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=AMBIGUOUS_MULTIPLE_OWNERS
+rc=1
+out/r4.b.commit status bmix4 store
+STATUS_OK cap=65536 slots=16 used=9637 res_focus=8192 res_mid=8192 prot=0 act_u=2 act_c=0 compact=0 empty=14 cycles=2 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=3
+rc=0
+out/r4.b.pool inspect_slot bmix4 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=3
+rc=0
+out/r4.b.pool inspect_slot bmix4 15
+SLOT_INFO slot=15 st=3 tier=1 off=4802 len=4835 consumed=0 age=0 epoch=100 name=batch_P1 gen=3
+rc=0
+out/cap.a verify store
+OK 1
+rc=0
+out/same_a store/CHAIN.txt r5/replay_inputs/store/CHAIN.txt
+rc=0
+out/same_a store/capsule_00000001.cml.xml r5/replay_inputs/store/capsule_00000001.cml.xml
+rc=0
