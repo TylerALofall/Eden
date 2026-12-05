@@ -1,0 +1,32 @@
+CARD 046 / 03A-G6 - ARCHITECT CAPACITY RULING 3
+2026-12-05 | Design capacity decision; not a construction release.
+Architect: "Then make it 128 mib"
+Supersedes the 1 MiB ruling at e71a4756e26944907e7fa4083a897f147824ff45
+and all earlier 32/64/128 KiB and 1 MiB alternatives for this capacity.
+Preserve earlier records as history.
+
+MAXIMUM INDIVIDUAL TEMPORARY SENSORY PAYLOAD = 128 MiB = 134217728 bytes.
+Interpretation: individual payload ceiling follows the immediately preceding
+discussion of 64 MiB per individual payload and a separately sized arena.
+Do not confuse this ceiling with total arena size or reserve 128 MiB
+unconditionally for every slot. Unused space remains available.
+
+M37/Duet-Q3: calculate the complete bounded working set, including live
+queue ownership, simultaneous groups/lanes, staging, decoded media, bit
+planes, reconstruction, consumer copies and metadata. Report exact
+geometry and total static allocation for approval before construction.
+Existing 03A capacity table at 00ee6a4eca147e3c29db1cb225e982d040331509,
+team_inbox/DUET_WAVE2_03A/CAPACITY_TABLE.txt, remains historical evidence.
+Check actual KCT target address/size and arithmetic limits; no heap, no
+silent truncation or unchecked size arithmetic. Preserve real specimens
+and historical controls. Forecast new cap-1/cap/cap+1, simultaneous
+occupancy, overflow refusal before mutation, caller reuse and recovery.
+Use supported formats and exact dimensions; a byte cap is not a new
+format or resolution contract. 8K RGB8 (7680 x 4320 x 3) is 99532800
+bytes, leaving 34684928 bytes within this individual payload ceiling,
+before any additional overhead charged to that payload.
+
+Card 051 durable object/change-chain and live vision requirements remain
+separate. No permanent raw-frame retention by this ruling. No G1 repair
+change, competing candidate, gate release or new implementation authority.
+Neon remains sole canonical implementation owner after applicable release.
