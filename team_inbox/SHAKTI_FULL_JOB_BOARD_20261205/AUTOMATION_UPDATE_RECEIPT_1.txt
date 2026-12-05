@@ -1,0 +1,81 @@
+SHAKTI FULL JOB BOARD | AUTOMATION UPDATE RECEIPT 1 | FLOW-03
+2026-12-05 21:20:46 UTC | Actual operations and readback, not a proposal
+
+BOARD PUBLICATION
+Main commit 878595df8df77d0d3bab4a0c40410dd8526677b2.
+15 changed/new documentary files independently fetched after publication and
+compared byte-for-byte with reviewed content: 15/15 exact. Existing prefixes
+of JOB_BOARD, TEAM_BOARD, Captain INDEX, MOMMA_SHIFT and BUILDER_TASKS preserved.
+121 unique job IDs; all 121 have STATE, WHY, NEEDS, PREP NOW, PRODUCER / BUILDER,
+CHECKER, DONE and SOURCE. Eight manifest-listed documents verify 8/8. These are
+documentary integrity checks, not native Shakti execution or stage acceptance.
+
+ACTUAL AUTOMATION CHANGES
+Only each named task's prompt was supplied to the update operation. No new
+scheduler was created. Prior configurations were read immediately before the
+updates; prompts still matched the previously inspected originals.
+
+WORK-CHECK
+Task ID: Automation_2dfdd4ed501481918b98fc96cda021b3
+Existing title: Watch Eden Work Orders
+Update succeeded: 2026-12-05T21:20:31.187580+00:00.
+Installed prompt exactly equals BEGIN WORK PROMPT through END WORK PROMPT's
+interior in AUTOMATION_PROMPTS_1.txt (marker lines excluded).
+Schedule before and after is byte-identical:
+BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20261204T191500
+RRULE:FREQ=HOURLY;BYMINUTE=15;BYSECOND=0
+END:VEVENT
+Timezone America/Los_Angeles; enabled true; timing mode preserved.
+Next scheduled occurrence returned on readback: 2026-12-05T14:15:00-08:00.
+This is a scheduled occurrence, not evidence that the future run executed.
+
+LEGACY-VERIFY
+Task ID: Automation_0dc11be6a70081918ebf2270cc4f23b5
+Existing Sol verification-watch title unchanged.
+Update succeeded: 2026-12-05T21:20:34.397202+00:00.
+Installed prompt exactly equals BEGIN LEGACY PROMPT through END LEGACY PROMPT's
+interior in AUTOMATION_PROMPTS_1.txt (marker lines excluded).
+Schedule before and after is byte-identical:
+BEGIN:VEVENT
+DTSTART:20261203T185745Z
+RRULE:FREQ=HOURLY;INTERVAL=3
+END:VEVENT
+Timezone America/Los_Angeles; enabled true; timing mode preserved.
+Next scheduled occurrence returned on readback: 2026-12-05T13:57:45-08:00.
+This is not a claim of execution at that future time.
+
+READBACK
+Both tasks were independently retrieved again after update. Both prompts
+exactly matched the reviewed replacement text. All 13 compared non-prompt
+settings were unchanged: schedule, timezone, timing mode, enabled state,
+title, model, reasoning effort, maximum hourly iterations, environment selection,
+environments, thread mode, thread identity and conversation identity. Unset
+fields remained unset. Update timestamp naturally changed.
+
+BEHAVIOR INSTALLED
+Read current main/FLOW-03 and later same-scope dispositions. Continue valid
+claims and unchanged assigned work when exact inputs and release are ready.
+Use distinct approved ready fallback for a blocked case; no future :30 input
+at :15, stale accepted-revision replay or automatic claim theft. Preserve the
+legacy task's applicable 05B/06B/06C verification intent without overriding
+current holds or active owners. No automatic old Carbon order relay.
+Keep Sol-C routing distinct from Sol-A acceptance, native KCT proof and original
+three voters. No speculative candidate, self-approval or new builder authority.
+Quiet unchanged checks remain quiet; material returns publish immediately.
+
+EXTERNAL SCHEDULER LIMIT
+No external Momma, Gemini/Neon, personal Sol or Opus/Duet service configuration
+was changed or verified by these two updates. Their core dispatch/routing is
+published in SCHEDULE_AND_AUTHORITY_1.txt and AUTOMATION_PROMPTS_1.txt. Actual
+holders retain the eight existing core windows and record activation/receipt
+ACKs once. Sol's already recorded :40 -> :12 correction remains credited;
+it was not moved again here. Neon :55, Work :15 and the three-hour task remain
+separate from the eight core windows. No duplicate schedules or extra votes.
+
+PROOF LIMIT
+This receipt confirms board publication and task-content configuration only.
+It does not confirm future worker activation, Rev5 delivery, native PASS,
+S09-07 choice, capacity-policy release or any downstream milestone.
+Original board, work orders, forecasts and dialogues remain preserved.
+

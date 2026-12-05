@@ -219,3 +219,13 @@ Tyler invitation. A genuine wait names the exact decision/input, responsible
 producer and clearing action. New technical scope and held stages retain their
 explicit releases; no self-acceptance, merge, STONE/compiler change or finished
 Shakti publication. Automation prompt installation is separately receipted.
+
+
+### FLOW-03 automation routing verified - 2026-12-05
+
+Work's hourly :15 task and the legacy three-hour verifier now use the reviewed
+current-board/dependency instructions. Both prompt updates were read back exact;
+existing schedules and other settings remain unchanged. Actual receipt:
+team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/AUTOMATION_UPDATE_RECEIPT_1.txt
+External core scheduler configuration changes are not claimed. Their current
+routing and required holder ACKs are in SCHEDULE_AND_AUTHORITY_1.txt.
