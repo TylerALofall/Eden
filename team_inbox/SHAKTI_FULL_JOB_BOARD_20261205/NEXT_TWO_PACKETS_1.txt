@@ -1,0 +1,361 @@
+SHAKTI FULL JOB BOARD | NEXT TWO PACKETS 1 | FLOW-03
+2026-12-05 | Prepared for the existing captain and acceptance owners
+Evidence baseline: main f7008f60f38f76e304ef4e7134bb63a9a1858cee.
+Full-roadmap claim: a0ee13fe12754b23b44bcd879ae6ea7806e600b6.
+Read newer exact returns before acting. These packets preserve existing work
+orders and technical gates. Queue position is not a build or acceptance release.
+
+CURRENT Q0: RECEIVE AND INDEPENDENTLY DISPOSITION EXACT REV5
+
+Jobs: G1-CUSTODY, G1-DISPOSITION, G1-FORECAST, G1-REPLAY, G1-SCOPE,
+G1-RECOVERY as required by the scope decision, and G1-CLOSE.
+Existing order: SOL-R4-RETURN-01, F31 and C31-01-R2; WO01-03/M01-M09.
+Producer: NEON-BUILD for the canonical source and answers.
+Custody owner: MOMMA-ORIGINAL; Sol-C coordinates one effective courier.
+Independent receiver/acceptance: SOL-ACCEPT, the :47 seat.
+Do not confuse SOL-COORD's local custody with SOL-ACCEPT's receipt.
+
+Q0 INPUTS ALREADY IDENTIFIED
+
+1. Exact current candidate:
+   2026_12_05_STAGE3_G1_NEON_REV5.zip
+   64610 bytes; SHA256
+   4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4.
+   Momma custody and builder handoff at
+   028a2e872ca3bace0e27c595216257bd53dfd1f0:
+   team_inbox/NEON_STAGE3_G1_REV5_RECEIPT_20261205.txt
+   team_inbox/NEON_STAGE3_G1_REV5_HANDIN_20261205.txt.
+   Their blobs are 6da83b988385f1891ea3af30aa2a0f25bafb25ad and
+   04bc783b1f14627c9269ba1a299ab5e496ecc596 respectively.
+   These text records are not the original archive or an independent verdict.
+
+2. Existing replay originals:
+   c8a4d625a917864686bcc2c90222d5245e95b729:
+   team_inbox/DROP/20261205_NEON_REPLAY_INPUTS_TEXT/replay_inputs/
+   draft_P1.cml.xml: 4802 bytes; SHA256
+   ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c.
+   store/capsule_00000001.cml.xml: 4835 bytes; SHA256
+   d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac.
+   store/CHAIN.txt: 79 bytes; SHA256
+   5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac.
+
+3. Frozen M30 and previous candidate originals:
+   sol/replay-r4-76c2e195 at f7c3f54c91e5cf927416f198c47865334263e939:
+   team_inbox/DROP/20261205T1917Z_SOL_R4/M30.zip
+   759979 bytes; SHA256
+   73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0.
+   REV1.zip, REV2.zip and REV4.zip are in that same hand-in directory.
+   Native Rev4 REVIEW.txt/NATIVE.txt/B.txt there define the named return.
+
+4. Historical H probe identity already supplied and independently matched:
+   source 16297 bytes; SHA256
+   f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b.
+   ELF 30393 bytes; SHA256
+   a560fda99b26cbe64ccf3081d0c7667a264804a3bcc2b5d5c2b51a506db70967.
+   Source text: team_inbox/DROP/20261205_PRO_R4_PROBE_TEXT/.
+   Keep original native stage identities and bench requirements from the
+   accepted receipts. Do not redo A19 or call H identity an open omission.
+
+5. Acceptance evidence to dispose, not repeat as a missing assignment:
+   Momma Rev3 01/02: team_inbox/MOMMA_GFR3_REPLAY_01_02_RESULT_20261205.txt,
+   blob 771867ca9efa781ea5133c5c6fc83169b6b53b7c; delivered at c813a867.
+   Work Rev3 03/04: 3fd5393bb6d486bbaf8ab81b251b1e25ef2ab2f3;
+   already independently accepted by Sol at TEAM_BOARD L308.
+   The latter is completed historical reproduction, not a Rev5 verdict.
+
+Q0 FIRST BLOCKER AND ACTION
+
+At the evidence baseline, the requested path
+team_inbox/DROP/20261205_NEON_REV5/ORIGINAL.zip
+returned HTTP404. No Rev5 source-member publication was found in the checked
+main or branch inventory. Momma and Sol-C report holding the original; the
+SOL-ACCEPT bench's possession remains unconfirmed. Confirm fresh state first.
+
+Momma's 20:30 handoff reports missing local-file-to-binary GitHub binding,
+unauthenticated native Git and unavailable native Git/DNS. It supplies no
+failing command/exit; preserve it as a session capability report. Sol-C also
+reports a session-specific transport limitation. These reports do not prove
+that every authorized courier lacks binary-safe repository storage.
+
+Action now under existing custody authority:
+  a. SOL-ACCEPT checks whether the exact original is already present on its
+     own bench and returns an actual size/hash ACK or the exact absent input.
+  b. If absent, Sol-C names ONE courier with access to the existing original
+     AND a working authorized binary-capable transfer. MOMMA-ORIGINAL retains
+     the delivery claim until that explicit handoff is recorded.
+  c. Courier publishes unchanged bytes and returns branch/commit/path/size/hash.
+     No ZIP regeneration or text file standing in for the binary archive.
+  d. SOL-ACCEPT fetches the actual original and verifies it independently.
+     Receipt of a custody note does not complete this step.
+  e. If all actual holders have returned concrete transfer blockers, Sol-C
+     presents one necessary external action using the already existing original.
+     Do not send Tyler through another generic 'please resend' loop.
+
+Required transport return: ORIGINAL pin, transport receipt, consumer ACK and
+the exact retained original identity. Existing DROP conventions apply.
+
+Q0 EXECUTION AND OUTPUTS
+
+G1-DISPOSITION: SOL-ACCEPT dispositions Momma's delivered Rev3 return and
+credits Work's accepted return. Preserve the native evidence; no automatic
+rerun of completed assignments or acceptance of Rev5 by analogy.
+
+G1-FORECAST: SOL-ACCEPT pins the exact candidate, commands, permitted fault
+model, expected exits/bytes/state and required unaffected frozen controls.
+This is already assigned work; no new invitation from Tyler is necessary.
+Distinguish process interruption from prepared corruption and from subsequent
+loss of acknowledged history. Never write an observed output into a prediction.
+
+G1-REPLAY: perform the existing SOL-R4-RETURN-01 requirements on that exact pin:
+  acknowledged-history reconciliation before exposing a fallback;
+  interrupted ledger/checkpoint ordering and retry completion;
+  mixed D/C owner refusal before mutation, including alternate aliases;
+  singleton, wrong-cap, exact-epoch and pending-protection controls;
+  actual join-refusal caller stop;
+  complete required unaffected F31/D30 controls and retained-state checks.
+Keep both cold KCT builds, native comparisons/planted inequality, exact raw
+outputs/exits, Chart 5 validation and first mismatch. Builder reports are
+comparison targets, not independent results. No fabricated process kill.
+
+Return: PREDICT, INPUTS, raw native run receipts, exact state comparisons,
+function-record/validator evidence and RESULT using the existing hand-in law.
+Use the established task ID and a new immutable hand-in revision.
+
+Sol-A owns the acceptance test plan. Sol-C routes qualified M07/Work capacity
+into distinct already authorized checks after active-claim/ownership review.
+Record that division; do not transfer a claimed test silently or create a new
+implementation lane. A new tool or changed technical scope retains its gate.
+
+Failure routes to NEON-BUILD with exact failing control and observed bytes.
+Neon repairs under the existing released scope, then the same controls rerun.
+Until that return exists, preserve Rev5 and answer source questions; no
+speculative Rev6 or capacity-policy addition.
+
+G1-CLOSE requires the actual independent dispositions for WO01-03/M01-M09 and
+explicit resolution of G1-SCOPE/S09-07. Neither an uploaded archive, successful
+compilation nor passage of the four repair probes alone closes G1.
+Consumer: WO04-B only after G1-CLOSE and the named WO04 release.
+
+Q0 APPROVED FALLBACKS WHILE EXACT INPUT IS UNAVAILABLE
+
+Sol-A: disposition already delivered evidence; prepare exact existing forecast
+and record the first missing input. M07: finish bench qualification or a
+distinct assigned ready check. Work: clarify its delivered exact row map if
+needed, or take a distinct approved nonauthor check. Momma: produce the missing
+capacity geometry/event contract. Sol-C: prepare Q1/Q2 and resolve courier
+ownership. Neon: source answers and already permitted next-input inventory.
+No duplicate courier, new acceptance claim or another broad architecture loop.
+
+NEXT Q1: WO04 REAL KERNEL BRIDGE - PREPARE NOW
+
+Jobs: WO04-P1..P5, then WO04-B and WO04-Q.
+Existing scope: OPUS-S1-PREP-01 plus Captain Chain WO04.
+Preparation owner: OPUS-PREP, existing claim/availability to be acknowledged.
+Sol-C may arrange an explicit preparation handoff if that seat is unavailable;
+do not mark silent private work abandoned or claim its output already exists.
+Canonical implementation after release: NEON-BUILD.
+Independent checker and release/disposition: SOL-ACCEPT.
+
+KNOWN INPUTS / PRODUCERS
+
+team_inbox/NEON_CAPTAIN_CHAIN_1/WO_04_S1_KERNEL_BRIDGE.txt
+  blob 61c1d0b07aeb4deb549686412522251e1112ba43.
+team_inbox/ASTRA_ALIGNMENT_20261205/BUILDER_TASKS_1.txt section 4 contains
+the existing OPUS-S1-PREP-01 detailed assignment and original source pins.
+Read the original assignment plus its current-status addendum.
+Also read team_inbox/WO_ASTRA_ROUND1_S1_S2.txt and
+team_inbox/OPUS_HANDOFF_ASTRA_SOL_20261203.txt.
+
+PR18 source baseline: ea236a6c4d22e626cf16a82c8738843a24261d6f.
+Mothership receipt: 0053caba2275b4b842eb8c036825d9989ee12228,
+  kct/receipts/mothership_2026_11_19/.
+Original main link hand-in:
+  team_inbox/2026_12_03_S1_KERNEL_LINK_RECEIPT_NEON.zip,
+  SHA256 5c569961401f86e90a4563dbf8f294c27d9a698d90d76c19d7553407b732cd92.
+Existing order names original header/archive prefix 9583e572 and later plumbing
+archive prefix 5d5c46b4. Resolve original full identities; a prefix is not a hash.
+Pin any later actual source/receipt that supersedes a historical observation.
+
+CONCRETE PREPARATION RETURNS
+
+WO04-P1: INPUTS.txt. Pin original bridge archives/source/receipts, manifests,
+exact archive identities and source provenance. Name the missing original
+or receiving capability instead of reconstructing it.
+WO04-P2: HEADER_REFERENCES.txt. Account for live includes, redirects, build
+inputs and manifest references to kct_boot_info.h and kct_diag_fmt.h.
+Preserve historical header blobs and identify required current references.
+WO04-P3: SYMBOL_AND_ABI_MAP.txt. Extract actual unresolved symbols and map
+each to its definition or exact gap; include entry point, calling convention,
+code/data placement and boot boundary. Confirm the historical fn_main/hooks
+failure against the latest real source, not memory or a mock replacement.
+WO04-P4: RESULT.txt source-findings section. Reconcile the boot contract,
+actual kmain and six bodies, UART divisor-versus-data behavior, raw CRLF and
+required lock/rodata/root-authentication evidence. Credit the existing harness
+separately from actual integrated kernel behavior.
+WO04-P5: POST_RELEASE_PLAN.txt. Pin the approved construction path, exact
+tools and their supported operations. Provide the runnable command/receipt
+plan from real support; if a true-link operation is unavailable, identify
+that operation and its owner. No guessed host linker/assembler substitute.
+
+Return these files under the existing team_inbox/OPUS_S1_PREP_01/ hand-in
+scope, on the actual claimed or explicitly announced successor branch.
+Every factual row has a commit/path/blob or receipt. Unknowns stay explicit.
+Preparation completion means the packet is concrete and independently
+reviewable; it does not mean the integrated kernel links.
+
+WO04-B remains conditional on G1-CLOSE, usable preparation inputs, the actual
+approved support and Sol's named WO04 release. Neon then constructs the one
+actual bridge with the existing KCT/native proof contract.
+WO04-Q is Sol's independent acceptance of that real link and required UART/
+symbol/ABI evidence. A host harness or old standalone green proof is not it.
+Consumer: WO05 image-specific prediction/authentication and actual boots.
+
+Q1 FALLBACK
+Complete any independent missing inventory among P1..P5 while another original
+is being fetched. Send the exact unsupported tool/link operation to Sol-C as
+a bounded dependency job. Do not wait for G1 to read sources; do not start the
+held integrated construction to compensate for a missing preparation packet.
+
+AFTER THAT Q2: WO05 INTEGRATED BOOT AND LOCK - PREPARE NOW
+
+Jobs: WO05-P, WO05-Q0, WO05-B, WO05-F, WO05-R and WO05-G.
+Preparation: OPUS-PREP within the existing WO04/05 preparation scope.
+Actual integrated builder/operator: NEON-BUILD after release.
+Independent execution and acceptance: SOL-ACCEPT, with distinct qualified
+nonauthor checks assigned under its plan.
+
+KNOWN INPUTS / PRODUCERS
+
+team_inbox/NEON_CAPTAIN_CHAIN_1/WO_05_S1_GATE3_BOOTS.txt
+  blob 984c793b399184b25a634fdaecb695139aa3bd19.
+kct/l0/gate3_kct_pure_2/REPORT_GATE3_KCT_PURE_2.txt and the actual PR18
+contract/source/receipts supply the existing lock and QEMU observation contract.
+WO04-B produces the actual integrated image and link/symbol evidence.
+WO04-Q supplies independent predecessor acceptance. These future image-specific
+bytes, addresses and acceptance receipts are not yet available at this snapshot.
+
+WO05-P PREPARATION RETURN
+
+Produce a bounded boot packet now containing:
+  the required WO04 predecessor receipt checklist;
+  exact existing approved boot/observation tools and their actual invocation;
+  bench availability/limitations, with no assumed QEMU availability;
+  separate clean, planted-fault and required recall cases;
+  independent expected serial/exit/address relationships from the governing
+  contract, with image-dependent values explicitly awaiting WO04's exact pin;
+  input, output, tamper-refusal and before/after evidence requirements;
+  one named operator and independent checker for each required case.
+Do not fill missing numeric addresses or actual boot text with guesses.
+
+FOLLOWING WO04-Q AND THE NAMED RELEASE
+
+WO05-Q0: independently authenticate the exact image and applicable root/lock
+evidence before treating it as the permitted boot artifact. Pin required real
+addresses from the accepted image and freeze image-specific predictions.
+WO05-B: run the integrated clean boot; capture raw serial, exact invocation,
+image identity, exit and measured required state.
+WO05-F: run the integrated planted-fault boot; prove the required fault output
+and exact CR2 equality with __night_start using the actual image's address.
+WO05-R: execute the required below/guest recall behavior where specified by
+the approved contract, with the exact expected receiver behavior and receipts.
+WO05-G: Sol independently dispositions Q0/B/F/R and all applicable lock/tamper
+requirements. Standalone Gate3-v2 proof is credited but does not close these.
+
+QEMU or another required approved operation unavailable: return BLOCKED with
+the exact runnable handoff and missing operation. Do not fabricate a boot.
+Consumer after G2 closure: WO06 with its separate real component prerequisites.
+
+Q2 FALLBACK
+Prepare the receipt contract and known tool/input inventory now. If the actual
+image has not arrived, continue the existing Q1 or WO06 readiness work that is
+assigned and READY; image-specific execution remains conditional.
+
+SEPARATE DECISION PACKET: G1-SCOPE / S09-07
+
+Question for explicit disposition:
+Does the limited G1 milestone accept guarded refusal for an interrupted frozen
+seal's ambiguous prefix, with automatic recovery explicitly deferred, or must
+automatic recovery inside that frozen writer be provided before G1 closes?
+
+This is a recorded existing decision, not a new physical-power-loss requirement.
+The G1 matrix expressly limits the scope to process interruption.
+
+WHY THE DECISION IS REAL
+
+The frozen seal writes capsule k+1 and separately appends CHAIN. A process stop
+after creating the capsule but before the append leaves an orphan. Retry sees
+k chain rows, selects k+1 and exclusive creation refuses. A torn CHAIN append
+is a distinct prefix. The frozen writer does not propagate all final write/
+close results. An A/B working-pool or consume ledger alone does not make this
+two-file permanent-store operation automatically recoverable.
+These are recorded source-derived sequences, not new execution by this packet.
+Before-seal and after-verified-seal tests remain valid within their actual scope.
+Prepared corruption/orphan fixtures are not actual process-stop/short-write proof.
+Physical power-loss and arbitrary media-loss durability are outside this scope.
+
+OPTION A - EXPLICIT LIMITED G1 SEAL SCOPE
+
+Architect/team expressly accept fail-closed handling of ambiguous inside-seal
+prefixes for the limited G1 milestone. New writes refuse; already verified
+prefix access remains available only where its own verification permits it.
+No orphan adoption/deletion, STONE change or automatic-liveness claim follows.
+Keep G1-RECOVERY as a separately owned follow-up for the remaining automatic
+recovery capability; its final-system dependency must be visible on the board.
+All other G1 controls and independent acceptance remain required.
+This option takes effect only when the explicit scope disposition is recorded.
+
+OPTION B - AUTHORIZE THE BOUNDED RECOVERY CONTRACT FIRST
+
+Require automatic process-interruption recovery inside seal before G1 closes.
+Sol/Neon prepare the smallest exact contract: authoritative identity, allowed
+prefixes, checked I/O, retry/adoption rules, refusal behavior, frozen dependency
+limits and independently reproducible fault controls. Authorize it separately.
+Then Neon constructs only the released recovery scope; independent checkers
+execute its actual boundaries and regressions; Sol dispositions G1-RECOVERY.
+If frozen interfaces cannot support it, name that exact dependency and obtain
+its separate work order. No implied edit of frozen Brick 1, compiler or STONE.
+
+RECOMMENDATION AND IMMEDIATE NEXT ACTION
+
+Sol should present Option A as the bounded limited-G1 decision already proposed
+in Dialogue 19, with G1-RECOVERY named and retained for the full automatic
+operation requirement. It preserves integrity and permits an honestly limited
+milestone, without calling refusal automatic recovery. If Tyler requires the
+first G1 closure itself to guarantee recovery inside seal, select Option B.
+Do not interpret this recommendation, the full-roadmap request, A19 approval,
+forecast freeze, or passage of Rev5 repair probes as the decision.
+
+Sol-C assembles one short decision return with the two options and exact scope;
+Sol-A confirms the acceptance consequence; the existing Architect/team authority
+records the choice. Record ID, chosen scope, evidence revision, required owner,
+native acceptance conditions and downstream effect. Until then S09-07 remains
+unwaived and G1-CLOSE remains held, while the already authorized Rev5 replay
+and Q1/Q2 preparation continue.
+
+S09-07 SOURCE PINS
+
+G1 matrix blob 169bda83c3dbd452ee9537ae458527f0bfb33dfc.
+WO03 blob 9e2d67278ff870415b71221123cd7ecafe17b697.
+Preserved NEON27 original at
+team_inbox/ASTRA_ALIGNMENT_20261205/
+2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip,
+SHA256 b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d.
+Members read from that original:
+team_dialogue/09_ASTRA_GPT_PRO_STAGE2_FINAL_REVIEW.txt, section 8,
+  SHA256 fa8eb1f6a3d1b35b9154ccb84bdb535f8f4aee3cfa8b6b67cae8a4eca836cd72.
+team_dialogue/19_SOL_STAGE2_PREDICTION_FREEZE_DISPOSITION.txt, sections 4/6,
+  SHA256 a1201120cac1a6085a5559d8fd048fae13bc9386eb1007b54eefcd7bb3240a60.
+team_dialogue/20_NEON_STAGE2_CONTRACT_CONFIRMATION.txt, section 3,
+  SHA256 64ff9a3d26736a642b3b93228ca37875eafaae4e0dd73f8621be166e6bcf6aaf.
+team_dialogue/23_MOMMA_INDEPENDENT_CROSSCHECK.txt, disposition,
+  SHA256 933c9d8d3f56e150c07f9e9d71bd6a3c0119081e61759da9f4d68123c1a8d628.
+
+PACKET MAINTENANCE
+
+Publish each completed packet immediately. The receiver ACKs the exact input;
+do not wait for an arbitrary later minute. Carry unfinished work to the next
+eligible cycle, with its existing claim and approved alternative preserved.
+After Q0 closes, advance Q1 to current, Q2 to next and prepare WO06 as the new
+second successor. A failed Q0 routes only its named repair; Q1/Q2 preparation
+is retained. No acceptance, scope waiver or new construction occurs merely
+because this documentation is published.

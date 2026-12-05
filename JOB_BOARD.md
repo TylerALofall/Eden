@@ -172,3 +172,50 @@ work, count worker seats as votes, or restart broad architecture reviews.
 Use TEAM_BOARD.txt for the public queue and CO_CAPTAIN_CHAT/README_2.txt for
 immutable coordination. Preserve historical files, forecasts and first failures.
 This update changes routing/status only; no new acceptance or technical release.
+
+
+## Full remaining Shakti board - 2026-12-05 - FLOW-03
+
+Tyler directs the complete remaining job/dependency board and active crew routing.
+Current entry: team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/START_HERE.txt
+Full ledger: team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/JOBS_1.txt
+Dependency order: team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/DEPENDENCIES_1.txt
+Scheduler and authority: team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/SCHEDULE_AND_AUTHORITY_1.txt
+
+The packet contains 121 unique job cards and 25 blocker families, through S11
+verification, private delivery and final release. Every card names current state,
+why unfinished, actual prerequisites, work that can be prepared now, producer or
+builder, independent checker, closing evidence and source. Prior text is history;
+newer exact receipts advance these snapshot states without erasing old failures.
+
+CREDIT: A19 accepted; F31 frozen; C31-R2 canonical repair authority recorded.
+D/STORE/M30/H originals and identities, Work Rev3 replay/row map, Neon's direct
+note/fit inventory and Pro review are delivered. Momma Rev3 01/02 is delivered
+for Sol's disposition. These are no longer missing producer duties.
+
+NOW: exact Rev5 receiver custody and independent replay, plus explicit S09-07
+scope decision before G1 closes. Original Momma and SOL-COORD hold Rev5; this
+does not prove SOL-ACCEPT has received it. G1-CUSTODY names one effective courier
+and actual :47 fetch/hash ACK. Rev5 builder claims remain unaccepted here.
+Sol prepares the two existing inside-seal scope options; no implied waiver.
+
+READY PARALLEL: Opus WO04-P1..P5 and WO05-P; Duet existing isolated claims;
+M07 actual bench then assigned execution; M22 real coverage/gap; M37 actual
+sensory/media prerequisites; M52 school references; Momma exact capacity
+geometry/event contract using delivered Work/Neon inputs. All 18 controls stay.
+No current capacity-policy change enters Rev5. No speculative Rev6.
+
+Core hourly windows remain :00/:07/:12/:22/:30/:37/:47/:52 Pacific. Work :15,
+Neon :55 and the legacy three-hour verifier are separately identified. A :15
+consumer cannot require this hour's future :30 output. It consumes the exact
+required already-completed revision or takes approved fallback until a later
+wake. Producers publish immediately; consumers ACK actual bytes. No assumed
+run duration, duplicate scheduler, automatic claim transfer or extra voter.
+
+SOL-COORD routes and prepares two successors. SOL-ACCEPT owns forecasts, test
+division and acceptance. Neon owns canonical implementation. Original Momma
+coordinates QA/damage control. Existing released duties proceed without another
+Tyler invitation. A genuine wait names the exact decision/input, responsible
+producer and clearing action. New technical scope and held stages retain their
+explicit releases; no self-acceptance, merge, STONE/compiler change or finished
+Shakti publication. Automation prompt installation is separately receipted.

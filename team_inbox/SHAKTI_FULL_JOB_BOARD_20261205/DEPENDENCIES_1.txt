@@ -1,0 +1,252 @@
+SHAKTI FULL JOB BOARD | DEPENDENCY ORDER 1 | FLOW-03 | 2026-12-05
+
+This is the dispatch order for JOBS_1.txt, not a runtime implementation.
+Every listed arrow means an actual accepted artifact/decision, as specified
+by the card. It never means 'the preceding worker's scheduled start arrived'.
+Input custody, independent acceptance, scope decision and build release remain
+different prerequisites. PREP NOW on each card may run before final execution.
+No task is marked RUNNING merely because a model has a scheduler.
+
+1. HOW SOL SELECTS THE NEXT JOB
+
+First resume the seat's active claim. Otherwise select the earliest critical-
+path or assigned parallel job whose precise phase is READY. Confirm exact input
+revision, receiver ACK, required predecessor acceptance, qualified checker and
+released scope. Sol-C routes; Sol-A divides and accepts the native test battery.
+If a required input is absent, name its producer and use a distinct approved
+READY fallback. A completed historical job leaves the blocker queue with its
+receipt. A late result cannot silently displace an active owner.
+
+READINESS PHASES
+PREP: inspect, inventory, preserve originals, draft forecasts/decision packet.
+BUILD: construct only after actual inputs, scope and predecessor gates are ready.
+CHECK: independently execute exact source/fixture/forecast under assigned scope.
+CLOSE: named acceptance owner dispositions all required evidence.
+RELEASE: captain/Architect applies the existing work-order or final authority.
+One card can contain more than one phase. Do not hold PREP behind its BUILD
+dependencies, or call BUILD complete because PREP is complete.
+
+2. FIRST WAVE - USEFUL WORK AVAILABLE BEFORE G1 CLOSES
+
+Operations: OPS-CLAIMS, OPS-BENCH, OPS-TOOLS coverage, OPS-HANDOFF,
+OPS-SCHEDULE and AUX-STALE-ROWS are active coordination/readiness duties.
+They are per-scope obligations, not one global gate stopping qualified benches.
+
+Current memory: G1-CUSTODY, G1-DISPOSITION, G1-FORECAST preparation,
+G1-SCOPE decision packet. G1-REPLAY starts on actual custody/forecast readiness.
+
+Two successors: WO04-P1/P2/P3/P4/P5 and WO05-P preparation.
+WO04-P2/P3/P4 may inspect available sources while P1 locates remaining originals;
+their complete packet requires those exact pins. P5 closes after P1-P4.
+
+Sensory: S2-DOC, S2-P, 03A-G7 documentary alias, 03A-G8 capability,
+WO06-P source/media map, WO06-F format inventory, WO06-V minimum-path trace.
+Existing Duet Q1/Q2/Q3 tests remain under their actual claims and approved
+scope. Necessary contract decisions precede repairs, not source inspection.
+
+Mind: C1/C2/C3/L1/L2 independently released component work using their actual
+existing inputs; S4-BIND source map and S6-CONTRACT preparation. C3 can check
+the exact R3 in isolation now; its final connected verdict uses S4-BIND.
+
+School: 07A-V1/V2/V3 inventory and assigned component checks, existing07B-V4
+tests on real available inputs; SCHOOL-VOICES/VISUALS inventory;
+SCHOOL-L00-L05 coverage map; SCHOOL-L42-DEFINE and L06..L10 definition
+templates/decision lists; SCHOOL-MOVE-CONTRACT, dictionary coverage/source
+lineage inventory, FOREIGN/VOICE/GLYPH original-input/contract preparation.
+Do not invent lesson content while awaiting the Architect's definitions.
+
+Later-scope preparation: KNOWLEDGE-CONTRACT, S9-CONTRACT, S10-CONTRACT and
+PLAT scope reconciliation. Only bounded source/contract work under assigned
+authority now; their future construction remains explicit.
+
+Separate policy: CAP-GEOMETRY and CAP-CONTRACT preparation. Neither blocks
+unchanged Rev5 independent replay. AUX original-input/scope duties are separate.
+
+3. REQUIRED CORE MILESTONES, IN ORDER
+
+MEMORY
+G1-CUSTODY + applicable G1-FORECAST -> G1-REPLAY.
+G1-SCOPE is a parallel explicit decision, not a reason to skip existing replay.
+G1-REPLAY accepted + G1-SCOPE chosen -> G1-CLOSE, plus G1-RECOVERY if the
+selected G1 scope requires inside-seal recovery before closing this milestone.
+Any actual failure returns to Neon's existing canonical repair claim and exact
+regression checks. This is a new revision of one job, not a circular dependency
+permitting competing candidates or an excuse to erase the failed revision.
+
+KERNEL BRIDGE
+WO04-P1 -> complete WO04-P2, WO04-P3, WO04-P4 -> WO04-P5.
+G1-CLOSE + usable P1-P5 + named WO04 release -> WO04-B -> WO04-Q.
+Preparation is already eligible; construction is not.
+
+INTEGRATED BOOTS
+WO05-P preparation + WO04-Q + actual independent root authority/release
+  -> WO05-Q0 -> WO05-B and WO05-F, and required WO05-R.
+All applicable independent boot/lock/recall receipts -> WO05-G (G2).
+Each image's actual source/address/hash is pinned before its execution.
+
+SENSORY COMPONENTS AND REAL CONVERGENCE
+S2-DOC -> 03A-G7 closure; one custody job, not two clock rewrites.
+03A-G1/G2/G3 follow existing Duet-Q1 coverage and the real owner/identity rules.
+03A-G4/G5 follow Q2; their bounded missing/late contract precedes any repair.
+03A-G6 follows Q3 + exact real supported-range/working-set contract.
+03A-G8/OPS-BENCH/OPS-TOOLS qualify actual required operations per worker.
+WO06-P -> WO06-F supported-path completion and WO06-V actual minimum path.
+WO05-G + accepted relevant components/G1-G8 dispositions + scoped WO06 release
+  -> WO06-I, S2-I, S2-R and WO06-V integrated execution.
+WO06-I + S2-I + S2-R + WO06-V + required independent component evidence
+  -> WO06-Q (G3-A).
+No full S9-WORKSPACE -> WO06-V dependency exists. Minimal real page feedback
+has its own bounded authorized interface; full navigation/workstation is later.
+
+COMPLETE MIND / TURN
+G1-CLOSE + exact04A/04B -> S4-BIND final connected proof.
+Existing05A -> C1/C2; exact05B-R3 + its true inputs -> C3 component proof.
+Existing06A -> L1/L2. None of these is an automatic fullS9/school dependency.
+S6-CONTRACT + true accepted interfaces + WO07 prerequisite/release conditions
+  -> S6-GOALS, S6-NOTEBOOK, 06B-L3 and bounded S6-RESEARCH.
+G1-CLOSE + WO04-Q + WO05-G + WO06-Q + S4-BIND + C1/C2/C3 + L1/L2 +
+S6-CONTRACT/GOALS/NOTEBOOK + 06B-L3 + required S6-RESEARCH evidence
+  -> 06C independent acceptance (first complete checked turn / G3).
+CAP-INTEGRATE is included here only if explicitly adopted for this release.
+The actual component implementations are checked before the final06C gate;
+they do not require that same final gate as their own completion prerequisite.
+
+FIRST SCHOOL EXPERIENCE
+07A-V1/V2/V3 for the selected actual inputs -> 07B-V4 actual meaning proof.
+S4-BIND + established selected record + actual restart/retention interface
+  -> RESIDENT-PROOF; the accepted record can exist before integrated07C.
+06C + selected07A evidence + 07B-V4 + RESIDENT-PROOF + the chosen lesson's
+real required bindings -> 07C (first controlled integrated lesson / G4).
+No SCHOOL-CLOSE/all15voices/allfuturelessons/fullS9 prerequisite is imposed
+on07C. Selection cannot bypass a genuinely missing input for that lesson.
+
+4. POLICY BRANCH - NO CAPACITY/SCHOOL CYCLE
+
+CAP-GEOMETRY -> complete CAP-CONTRACT -> CAP-DECISION.
+If adopted, sequenced current-candidate disposition + scoped release and exact
+successor forecast -> CAP-BUILD -> CAP-ACCEPT core evidence.
+If rejected/deferred, record the applicable continuing contract; do not pretend
+the user retention rules were rejected or that the future feature is complete.
+CAP-ACCEPT + actual released pre-STM/school interfaces + true component inputs
+  -> CAP-INTEGRATE stage-specific evidence for CAP-T13/T14 and related callers.
+Do not require final WO06-Q/06C/07C to construct/check an integration whose
+receipt is needed to pass that same final milestone. Use available component
+interfaces, then run the integrated cases before that gate's verdict.
+If a profile is explicitly deferred, keep it as an unsatisfied named obligation
+at its later gate. All18 controls remain tracked. Protected resident/pending
+state is required throughout, even before a later circulation profile exists.
+
+5. FULL SCHOOL AND KNOWLEDGE BRANCHES
+
+Current defined curriculum:
+07C + accepted real required bindings -> SCHOOL-L00-L05 full coverage;
+existing records/cards/fonts are reused, not rebuilt as if absent.
+
+Each undefined group is its own definition-before-build pair:
+SCHOOL-L42-DEFINE -> SCHOOL-L42-BUILD.
+SCHOOL-L06-DEFINE -> SCHOOL-L06-BUILD.
+SCHOOL-L07-DEFINE -> SCHOOL-L07-BUILD.
+SCHOOL-L08-DEFINE -> SCHOOL-L08-BUILD.
+SCHOOL-L09-DEFINE -> SCHOOL-L09-BUILD.
+SCHOOL-L10-DEFINE -> SCHOOL-L10-BUILD.
+Each BUILD also needs07B-V4, actual earlier records and its actual assets;
+integrated exercise needs07C. Data preparation can precede07C.
+The real content definition adds exact earlier-record dependency edges.
+No fabricated6->7->8 content graph. Required teaching order is still honored.
+
+SCHOOL-MOVE-CONTRACT + true pointers/permission -> SCHOOL-MOVE.
+SCHOOL-MOVE +07C + exact qualifying-use contract -> SCHOOL-GROUNDED-GROWTH.
+DICT-DUPLICATES and DICT-CONTENT close independent gaps;
+their relevant receipts + existing coverage map -> DICT-STRESS remaining cases.
+FOREIGN-EXTRACT -> FOREIGN-RESTORE, on exact original render/data inputs.
+VOICE-HOME-CONTRACT -> VOICE-HOME; no implied deletion/migration of old records.
+GLYPH-CLOSE uses accepted current style and actual display/eye interfaces.
+SCHOOL-VOICES and SCHOOL-VISUALS supply only the actual assets their consumers
+require; no blanket new dependency of unrelated tests.
+
+07C + RESIDENT-PROOF + full SCHOOL-L00-L05 + L42/L06..L10 BUILD closures +
+required assets, word-command and dictionary/glyph evidence -> SCHOOL-CLOSE.
+Foreign/voice-home auxiliary scope remains explicit; incomplete work cannot
+disappear merely because it is not the firstlesson's critical path.
+
+KNOWLEDGE-CONTRACT + accepted evidence/derivation/resident interfaces
+  -> KNOWLEDGE-DISCOVERY -> KNOWLEDGE-CORRECTION.
+These are actual deterministic discovery, optional quarantine and append-only
+correction/dependent-review jobs. They do not follow automatically from file
+quarantine, time without contradiction or protected placement. No change to
+immutable experience history or sealed foundation is inferred.
+
+6. HANDS, WORKSTATION, WORLD AND PLATFORM
+
+06C + WO04-Q + exact action authority/inventory -> S8-DISPATCH baseline.
+S8-DISPATCH + permitted construction-record/inspection contract -> S8-L0;
+actual reconstruction uses its separate applicable trial/recovery scope.
+Do not make later platform extensions prerequisites of baseline dispatch.
+
+07C + bounded authorized action + required dispatch/feedback path
+  -> S9-PAGE and S9-FILE.
+S10-CONTRACT + required object/coordinate authority +07C + actual bounded
+dispatch/render path -> S10-XYZ. Full S10-WORLD is not its prerequisite.
+S9-CONTRACT + S8-DISPATCH + accepted required page/file capabilities +07C +
+WO06-Q -> S9-WORKSPACE.
+S10-CONTRACT + exact supported file/object mapping + real file/dispatch/render
+interfaces -> S10-FILE-ENTITY.
+S10-CONTRACT + S8-DISPATCH + required XYZ/file-entity capabilities + accepted
+real kit/turn inputs -> S10-WORLD.
+
+Platform paths are separately reconciled scope:
+WO05-G + baselineS8 authority + exact trial release -> PLAT-IDENTITY
+  -> PLAT-RECALL -> PLAT-RESTORE.
+WO05-R supplies applicable earlier proof; broader trial claims require their
+own actual noncooperative/crashed-guest/restoration evidence.
+PLAT-MIRROR, PLAT-SOURCE, PLAT-CATALOG and PLAT-HARDWARE first reconcile the
+actual current requirement. Implement only released necessary scope; preserve
+explicit decline/defer/supersession. Historical proposals are not automatic new
+G1/firstlesson/final gates. Catalog uses one S8/S9 path, not a duplicate shell.
+Hardware proof needs the actual named physical target; QEMU is not that proof.
+
+7. FINAL CLOSURE
+
+All applicable accepted S1-S10/knowledge/school/capacity capabilities, the
+remaining full automatic recovery requirement, and explicit auxiliary/platform
+scope dispositions -> S11-VERIFY actual independent whole-system proof.
+Accepted exact final candidate + permitted private custody/restore handoff
+  -> S11-DELIVERY.
+S11-VERIFY + S11-DELIVERY + Architect's actual final release -> S11-CLOSE.
+If G1-SCOPE accepted a narrower early milestone, G1-RECOVERY remains necessary
+before claiming the final automatic inside-seal capability. A scoped limitation
+can be reported honestly; it is not a completed capability by omission.
+No finished Shakti build goes to GitHub. This board and review evidence may.
+
+8. WHAT A CLOCK CAN AND CANNOT ORDER
+
+Eight core checkpoints, local America/Los_Angeles:
+:00 Momma input -> :07 bench -> :12 Sol-C dispatch -> :22 tools/coverage ->
+:30 Momma QA/contract -> :37 sensory preparation -> :47 Sol-A acceptance ->
+:52 school preparation. Neon:55 and Work:15 are separate actual lanes.
+This notation describes routing, not a requirement that all eight finish in
+that hour. Independent readiness streams run alongside the serial core.
+
+If Work at3:15 needs Momma's3:30 output, its earliest normal check after that
+output is4:15, or later if the run remains active. A correct already accepted
+2:30 return can be used only when it is exactly the required revision. Never
+assume a future result, consume an obsolete pin or issue an unearned PASS.
+If Sol's:47 replay is still running at:55, Neon does not start a speculative
+repair. It performs its permitted source/input work and consumes the actual
+independent return when available. The same rule holds across hours/days.
+
+No credible completion dates or run durations are present in the evidence.
+Sol records actual start/end/blocked time and then refines throughput estimates.
+The full dependency order can be fixed now; a fabricated calendar cannot.
+
+9. RESTART / DELAYED RETURN
+
+At a handoff, retain task/seat ID, claim, exact input and expected output pin,
+completed step, active operation, last actual result, next permitted action,
+unresolved gate, checker, consumer and approved fallback. Receiver ACKs usable
+bytes and resumes. No silent claim release, evidence reconstruction from memory,
+automatic task duplication, forecast rewriting or historical deletion.
+
+New independent findings add a named scoped issue and its real downstream
+dependency; they do not reorder unrelated finished work or invent a new global
+hold. SOL-COORD maintains the queue; SOL-ACCEPT owns technical acceptance.

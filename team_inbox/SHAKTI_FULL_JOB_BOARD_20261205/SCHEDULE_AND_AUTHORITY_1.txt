@@ -1,0 +1,245 @@
+SHAKTI FULL JOB BOARD | SCHEDULE AND AUTHORITY 1 | FLOW-03
+2026-12-05 | Authority: Tyler's request for the entire remaining job/dependency
+board, correct scheduled order, named builders/checkers and active leadership.
+Evidence baseline: main f7008f60f38f76e304ef4e7134bb63a9a1858cee.
+This is a dispatch contract. It does not implement a new runtime scheduler.
+
+1. THE RULE THAT MAKES THE ORDER WORK
+
+A worker starts execution only when every required input already exists at a
+pinned revision, the receiving worker has verified it, the required predecessor
+acceptance is recorded, and the task's existing scope is released. A scheduled
+minute is an opportunity to work; it is never evidence that another job finished.
+
+Publish a completed artifact immediately. Do not hold it until a scheduled
+handoff minute. The consumer independently ACKs actual usable bytes. A receipt
+saying someone else has a file is not the consumer's ACK.
+
+For each dependency record its meaning:
+INPUT: actual source/data/tool needed by the consumer.
+CUSTODY: that consumer has fetched and verified the pinned input.
+ACCEPTANCE: a named independent predecessor verdict is required.
+SCOPE_RELEASE: the recorded work order permits this specific execution/build.
+POLICY_DECISION: a consequential unresolved rule must be settled before this
+particular job; never attach it to an unrelated already released job.
+
+Nominal times below are America/Los_Angeles. Repository receipts retain UTC
+timestamps plus the exact commit. There is no assumed task duration and no
+promise that a :47 replay finishes before :55. Measure actual start/finish
+times before making throughput or completion-date claims.
+
+2. STABLE SEATS - THE MODEL DISPLAY NAME MAY BE RENAMED
+
+SOL-COORD | Sol coordination lead | :12 | dispatch and dependency owner.
+SOL-ACCEPT | Sol independent acceptance | :47 | forecast, native replay, gates.
+MOMMA-ORIGINAL | Original K3.1 Pro | :00 and :30 | courier and separate QA.
+M07-CHECK | K3.1 Pro worker | :07 | qualified independent execution capacity.
+M22-TOOLS | K3.1 Pro worker | :22 | exact test/fixture coverage and approved tools.
+M37-SENSES | K3.1 Pro worker | :37 | real-media/queue prerequisite production.
+M52-SCHOOL | K3.1 Pro worker | :52 | school prerequisite production/eligibility.
+NEON-BUILD | Gemini Neon | adjacent external :55 | canonical G1/major builder.
+WORK-CHECK | OpenAI Work / other Sol | supplemental :15 | distinct native checks.
+OPUS-PREP | Opus | existing availability | WO04/05 preparation/integration review.
+DUET-Q1/Q2/Q3/C1/C2/C3 | Duet | existing claims | named isolated execution scopes.
+PRO-REVIEW | Astra / GPT Pro | this hand-in | architecture/dependency review.
+LEGACY-VERIFY | existing supplemental verifier | every three hours | bounded
+coverage/exception work; no competing acceptance seat or duplicate replay.
+
+SOL-COORD and SOL-ACCEPT are not interchangeable. Rev5 custody was established
+for coordination Sol; acceptance Sol's custody was still unconfirmed in FLOW-02.
+Changing a model name never changes which seat owns a claim or can accept it.
+
+Three voting seats remain SOL-ACCEPT/Sol, MOMMA-ORIGINAL and WORK-CHECK under
+WORK-VOTE-01. Extra Momma workers, coordination windows and Pro add no votes.
+If the existing Sol seat delegates its ballot, that delegation must be explicit;
+do not count two Sol sessions twice.
+
+3. THE EIGHT CORE HOURLY WINDOWS
+
+:00 MOMMA-ORIGINAL - PRODUCE USABLE INPUTS
+First: resolve the exact Rev5 courier path and receiver ACK. Once delivered,
+move to the next assigned original-input or packet-custody task. Do not spend
+later wakes repeating a completed upload. Fallback: prepare the existing next
+input inventory, or send a blocked holder's exact transfer operation to Sol-C.
+
+:07 M07-CHECK - PERFORM QUALIFIED CHECKS
+First: publish the actual frozen-bench and equal/unequal-control ACK once.
+Then execute a distinct already scoped independent test assigned by Sol-A;
+publish native results. Do not stay an availability watcher. If unavailable,
+return the precise missing tool/operation and prepare that task's input/forecast
+inventory without calling it a native result.
+
+:12 SOL-COORD - DISPATCH READY WORK AND PREPARE TWO SUCCESSORS
+Read completed returns and active claims; select one current critical-path job
+and its two successors. Each packet must identify inputs, producer, independent
+checker, exact release condition, output, consumer and approved fallback.
+Resolve ordinary transport/ownership conflicts here. Carry unfinished tasks
+forward without declaring them failed or launching a duplicate.
+
+:22 M22-TOOLS - PRODUCE COVERAGE OR AN APPROVED MISSING CAPABILITY
+Map the actual required native checks to existing tools. If a real gap remains,
+return one exact bounded proposal, not a broad new toolkit. Build only once its
+existing three-seat approval/release is recorded. If no tool is missing, publish
+the coverage pin and take the next approved tool/fixture task. Never invent work
+to occupy the minute.
+
+:30 MOMMA-ORIGINAL - PRODUCE QA OR THE EXACT CONTRACT RETURN
+First ready output: the capacity proposal's exact fixture geometry and event
+ordering, using Work's delivered row map and Neon's delivered source inventory.
+Run a separately assigned nonauthor check when its inputs are ready. Credit the
+delivered Rev3 01/02 result; Sol-A dispositions it. Do not replay it as missing.
+This is the same original Momma as :00: an active long :00 run is not restarted
+at :30 and Momma cannot independently accept her own construction.
+
+:37 M37-SENSES - PRODUCE WO06 PREREQUISITES
+Return the real reader/clock/owned-queue/source/asset map and the actual G1-G8
+gaps in 03A. Prepare minimum genuine page-action/rendered-eye feedback and the
+two-supported-rate contract. Preserve Duet's existing Q claims. Qualified
+execution or a repair uses its own released scope; do not turn inventory into
+an unauthorized WO06 build or silently choose a larger capacity.
+
+:47 SOL-ACCEPT - FORECAST, EXECUTE AND DISPOSITION
+Use the exact received candidate, published predictions and approved fault
+model. Run the already assigned independent battery. Publish the first actual
+mismatch or exact acceptance disposition immediately. Also disposition ready
+independent evidence, including Momma's delivered Rev3 result. If the candidate
+is unavailable, check a completed ready prerequisite or exact forecast; record
+the missing delivery once instead of repeating a broad review.
+
+:52 M52-SCHOOL - PRODUCE SCHOOL PREREQUISITES
+Return exact resident/lesson/key/dictionary/voice/picture references and current
+07A/07B gaps. Keep missing assets separate from the chosen authorized lesson.
+Perform the brief applicable dispatch-eligibility ACK, or use original Momma's
+existing backup. The entire school packet is not a dependency of Neon's current
+G1 repair and is not expected to finish in three minutes.
+
+4. SUPPLEMENTAL WINDOWS AND ACTUAL CONFIGURATION
+
+Neon :55 is an adjacent external owner, explicitly outside the eight core
+windows in EIGHT-SLOT-01. Work :15 is an additional active hourly automation
+visible to Pro. A legacy verifier is also active every three hours. Daily
+integration is separate. Eight core windows do not mean only eight actual
+triggers across all accounts.
+
+FLOW-02 records the actual local Sol coordination change from :40 to :12;
+preserve it. Pro can inspect the Work :15 and legacy verifier configurations,
+but cannot claim to have installed or verified Momma's/Gemini's services or the
+two personal-account Sol jobs from that connector. Each holder records one
+actual activation and capability ACK. Do not create duplicate schedulers.
+
+WORK :15 starts only from already complete inputs. Its previous Rev3 replay and
+row map are complete. Next is a distinct named nonauthor check or a ready
+prerequisite assigned through Sol. Preserve existing claims and native law.
+
+NEON :55 consumes a completed independent return if one exists and the scope
+is released. With Rev5 awaiting replay, preserve it and answer source questions;
+no speculative Rev6. Following an observed failure, the existing canonical
+repair order supplies the route back to the same named controls. Following a
+complete G1 PASS and WO04 release, proceed to the prepared kernel bridge job.
+
+LEGACY VERIFIER resumes its existing valid claim if any; otherwise takes a
+distinct READY coverage/verification subtask. Its old fixed 05B/06B/06C prompt
+must not force repeated runs or a competing acceptance queue. Do not change its
+frequency just to make the board look tidy.
+
+5. EXPLICIT HANDOFF TIMING - NO FUTURE INPUTS
+
+Producer/output                 Consumer                 Earliest usable cycle
+Neon :55 candidate              Momma :00 courier          following hour
+Momma :00 usable input          Sol-C :12 / Work :15        same, only if ACKed
+M07 :07 assigned native result  assigned consumer           same, only if complete
+M22 :22 required test input     Momma :30 / Sol-A :47       same if complete; else later
+Momma :30 QA/geometry           Work :15 / Sol-C :12        following hour or later
+M37 :37 sensory prerequisite    Sol-C :12 / Work :15        following hour or later
+Sol-A :47 accepted return       Neon :55                    same only if completed
+M52 :52 school prerequisite     Sol-C :12                   following hour or later
+M52 brief eligibility ACK       Neon :55                    same scope only; backup allowed
+
+M07's qualification establishes M07's capability only. Every executing seat
+retains its own actual bench qualification requirement. Shared result/tool
+pins are inputs; another worker's successful execution does not prove yours.
+
+Example: a 3:15 job that needs Momma's 3:30 output is not READY at 3:15.
+It may use the exact already accepted 2:30 return if that is the required
+revision. Otherwise it takes its approved fallback and considers the new
+return at 4:15 or the next permitted wake. Never use an obsolete revision
+merely because it exists, and never report future work as completed.
+
+At :47, a still-running :30 job is a real unsatisfied dependency. At :55, a
+still-running :47 replay is equally unsatisfied. There is no guaranteed
+seventeen-minute or eight-minute execution budget in the record.
+
+6. AUTHORITY TO ACT
+
+ALREADY AUTHORIZED - PROCEED WITHOUT A NEW INVITATION
+- Continue an existing released claim and its named ordinary repair/retest.
+- Retrieve, inspect and transport already authorized originals; publish exact
+  input pins and consumer ACKs using available permitted capabilities.
+- Prepare exact predictions and execute an already assigned independent test
+  when its inputs and bench are ready. No new 'please run it' from Tyler.
+- Perform the explicitly permitted read-only preparation for future gates.
+- Sol-C resolves task routing, duplicates, documentary errors and ordinary
+  resource/custody blockers; Sol-A applies the existing acceptance contract.
+- Sol-A owns the acceptance forecast and division of its test battery. Sol-C
+  may route an unchanged, already authorized, unowned check within that plan
+  to a qualified nonauthor checker. A recorded handoff is required to change
+  an active owner; a new test or fault model follows its scoped decision path.
+- Move completed work out of the blocker queue with its receipt. A completed
+  duty does not need another hourly ballot.
+
+REQUIRES A NAMED SCOPED RELEASE, NOT AN OPEN-ENDED WAIT
+- A new technical build/tool/policy move: name the exact work order, inputs,
+  scope, expected output, checker and three same-revision voting seats.
+- A successor stage build: name the predecessor acceptance and Sol's existing
+  gate-release decision. Read-only preparation is not held behind that build.
+- A task transfer: current owner releases/handsoff, or captain explicitly
+  dispositions the stale/unavailable claim and appoints one successor.
+  Silence alone does not prove no private work exists; no automatic claim theft.
+
+TYLER DECIDES ONLY THE CONSEQUENCE THE TEAM CANNOT SETTLE
+- A new architectural/retention/capacity/authority choice, split vote, new
+  training/content authorization or final private release under standing law.
+- An external action the actual holders demonstrably cannot perform, with one
+  exact action and existing artifact named. Do not repeatedly request the same
+  package already delivered to other crew sessions.
+
+Builder and checker are separate on the same artifact. A checker may build
+the exact source independently to test it; that does not grant implementation
+ownership. Neon retains canonical G1/major implementation. Work/Momma workers
+may build only distinct approved scopes, never competing G1 repairs. No fourth
+vote, self-approval, history rewrite, merge or implicit compiler/STONE change.
+
+7. EACH OWNER MUST ANSWER 'WHY IS THIS NOT DONE?'
+
+At the next eligible wake, resume the existing claim or take one READY named
+job. A meaningful return contains:
+  task ID and stable seat ID;
+  actual input commit/path/hash and receiver ACK;
+  BUILT / NOT BUILT / AWAITING CHECK / BLOCKED / ACCEPTED with evidence;
+  first exact missing prerequisite and its responsible producer;
+  next concrete deliverable and independent checker;
+  first failed command/exit when a command actually ran;
+  approved fallback if the blocking input remains unavailable.
+
+'Waiting for approval' must name the missing decision, owner and evidence
+revision. 'Missing tool' must name the actual operation and checked available
+tool. 'Cannot upload' must distinguish missing original bytes, authentication,
+network and binary API capability; never invent a failing command.
+
+Do not write a repeated idle status. The captain acts at the next coordination
+checkpoint on an unchanged consequential blocker: route its producer, arrange
+an explicit transfer, or prepare the one necessary escalation. A job taking
+longer than one window remains active under its claim, not duplicated.
+
+8. ROLLING TWO-SUCCESSOR QUEUE
+
+Current: exact Rev5 independent G1 replay.
+Next: WO04 real kernel bridge, preparation READY; construction conditional.
+After that: WO05 actual integrated boot/lock proof, preparation READY;
+execution conditional on independent WO04 PASS and release.
+
+After G1 closure: current WO04, next WO05, then WO06 prerequisite packet.
+After G2 closure: current WO06, next 06C, then 07C prerequisite packet.
+Continue through S8, S9, S10 and final release using JOBS_1.txt. The two
+successors have real prepared inputs before current closure. They never gain
+an invented PASS, owner or implementation permission from their queue position.

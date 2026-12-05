@@ -1,0 +1,243 @@
+SHAKTI FULL JOB BOARD | WHY EACH AREA IS NOT FINISHED | FLOW-03
+2026-12-05 | Read JOBS_1.txt for the individual job cards and exact producers.
+Evidence baseline f7008f60f38f76e304ef4e7134bb63a9a1858cee;
+later Momma coordination c42d70e0a4d23f756dca7c6b9a389166f4993dba included.
+Source keys resolve in SOURCE_PINS_1.txt. No new native result in this audit.
+
+THE CURRENT CRITICAL PATH
+
+Exact Rev5 receiver custody -> independent existing G1 battery + explicit
+S09-07 scope decision -> G1-CLOSE -> real WO04 kernel bridge and independent
+acceptance -> WO05 integrated clean/fault/required lock/recall proof -> G2 ->
+WO06 actual continuous sensory path -> complete checked turn 06C -> first
+integrated lesson 07C -> complete school/knowledge/tools/workstation/world ->
+whole-system S11 acceptance and private Architect release.
+
+Preparation and independently scoped component tests run alongside this path.
+An early component test need not wait for a later integrated milestone. A
+future whole workstation is not a prerequisite of the minimum WO06 visual
+feedback specimen. Full later curriculum is not a prerequisite of the first
+authorized lesson. The pressure-policy proposal is not a prerequisite of
+the unchanged Rev5 transaction repair. These separations remove false waits.
+
+CURRENT BLOCKER REGISTER
+
+B01 - REV5 RECEIVER CUSTODY, NOT CONSTRUCTION CAPACITY
+Rev5 is built according to Neon and held by original Momma and coordination
+Sol. Acceptance Sol is a different seat. The inspected main/hand-in locations
+contain text receipts but no exact target ORIGINAL.zip; actual :47 receiver
+ACK is missing. Momma's upload limitations are session-specific reports.
+Action: one effective courier using existing bytes, then receiver fetch/hash.
+Owner: original Momma + Sol-C; consumer/checker Sol-A. Job G1-CUSTODY.
+Do not ask Tyler to resend what the crew already holds. Do not rebuild the ZIP.
+
+B02 - INDEPENDENT CURRENT VERDICT
+Rev4's measured stranded-history and mixed-owner defects are real historical
+findings. Rev5 claims repairs; no independent Rev5 PASS is located. A new
+candidate is not needed merely because the next builder wake arrives.
+Action: Sol-A executes exact current forecasts and unaffected controls.
+Jobs G1-FORECAST, G1-REPLAY, G1-CLOSE. Neon repairs a measured named mismatch.
+
+B03 - S09-07 EXPLICIT DECISION
+Source predicts orphan/torn-prefix refusal after interruption inside frozen
+seal. Before/after-seal tests do not prove inside-writer recovery. The existing
+order requires explicit limited G1 scope OR a separately authorized recovery
+contract. No scope choice was found; safe refusal is not automatic liveness.
+Action: Sol presents the concrete two-option packet, records the actual choice
+and carries remaining recovery to the final-scope ledger. Jobs G1-SCOPE/RECOVERY.
+This is process interruption, not a new physical-power-loss requirement.
+
+B04 - CAPACITY POLICY CONTRACT, SEPARATE FROM REV5
+Work's exact forecast-row map, Neon's fit inventory and Pro's P01-P08 review
+are delivered. Still needed: Momma's precise geometry, qualifying-use/event
+order, authoritative roots, plan-before-mutation and refusal contract; Sol's
+single consolidated delta; same-revision scoped decision. All18 controls stay.
+Action: CAP-GEOMETRY -> CAP-CONTRACT -> CAP-DECISION, then one canonical build
+and independent core proof if adopted; actual pre-STM/school controls later.
+No reuse of current F31 as if it silently accepted changed trigger rules.
+
+B05 - ACTUAL KERNEL LINK / WO04
+Boot headers and corrected UART harness exist. Last recorded real integrated
+link is 0/0/7 with fn_main and architecture hooks unresolved. Header-name/live
+reference collisions, real ABI/placement and exact approved construction
+operation need one source-pinned packet. No completed Opus prep located here.
+Action: Opus WO04-P1..P5 now; Neon WO04-B only after G1-CLOSE and release;
+Sol WO04-Q independent proof. Missing status does not establish Opus absent.
+
+B06 - INTEGRATED BOOTS / WO05
+Standalone Gate3-v2 proof is not the accepted integrated kernel. Root-image
+authority, actual clean/fault receipts and required recall-from-below remain.
+Complement agreement alone cannot authenticate both copies against coordinated
+change. Source observations about rodata/GDT and serial state require closure.
+Action: WO05-P now; image-specific Q0/B/F/R after WO04 acceptance and release.
+
+B07 - CLOCK INTEGRATION, NOT AN UNBUILT CLOCK
+S2 R2 is independently accepted20/20. The exact13-boundary receipt copy is a
+custody gap. Million-beat continuous integration, two supported speeds, 1:64:32
+ordering and independent text pace still require actual WO06 evidence.
+Action: S2-DOC/S2-P now; S2-I/S2-R under WO06. No new clock rewrite inferred.
+
+B08 - 03A QUEUE OWNERSHIP / G1-G3
+Actual prototype exists. Source/report gaps: trusts caller payload hash;
+fixture writes held directly; source predicts repeated source/window release
+after drain/reuse (03A G3 says it was not executed). These are exact connection
+and ownership checks, not a missing entire S3 implementation.
+Action: preserve Duet Q1, obtain return or explicit transfer, close03A-G1..G3.
+
+B09 - 03A INCOMPLETE/LATE POLICY / G4-G5
+Repeated incomplete inputs may fill all four groups indefinitely; only 16 late
+rows stored while count grows and retention field unused. Exact bounded
+missing/late/overflow behavior must be settled before canonical repair.
+Action: existing Q2 probes, pinned contract, named repair and independent proof.
+
+B10 - REAL MEDIA CAPACITY / G6
+Current slot1024B. Reported actual48kHz monoPCM16 slice1500B; 68 tested real
+school pictures30000B; table's calculated supported-reader worst slice96000B.
+Old32768B widening is a proposal, not authorized coverage of all accepted input.
+Action: M37/Q3 pin supported range, complete working-set and physical ownership,
+then scoped storage choice, implementation and whole-payload/retained-state/
+staging-reuse controls. This does not add an unruled durable queue-restart gate.
+
+B11 - EXACT LAUNCH AND VISUAL CONNECTION / G7-G8, WO06
+G7 is S2 evidence custody. G8 needs the actual approved native launch/extraction
+path, not host-written judges. WO06 also needs a genuine authorized page action
+whose rendered bytes reach eyes while idle frames continue. Full S9 comes later.
+Action: M07/M22/M37 readiness now; WO06-F/V/I/Q after real prerequisites/release.
+
+B12 - MATHEMATICS AND EVIDENCE CHECKER COVERAGE
+05A exists; remaining C1 write/error/retry boundaries and C2 actual drawn-card
+meaning checks are not proven by caption-only tests. 05B-R3 repair exists but
+needs independent acceptance; older failed05B is not the current verdict.
+Action: preserve Duet C1, route distinct C2/C3 native coverage under Sol-A.
+Done requires unsupported-memory honesty, rule scope, version/count refusals
+and real input meaning, not a builder test count alone.
+
+B13 - REAL REASONING LOOP / GOALS / NOTEBOOK
+06A's 'heard N bytes' is an infrastructure receipt. Goal slot3 and notebook
+slot4 remain unbuilt; actual response selection belongs to06C. Consumed-ledger,
+queue, duplicate, drain/retry and final-beat boundaries remain L1/L2 jobs.
+Action: scoped S6 contract prep now, component checks now where released,
+actual goals/notebook/caller and checked response under WO07 after prerequisites.
+
+B14 - CANONICAL REFLECTION CALLER / 06C
+Reflection cannot be satisfied by re-reading capsule files or a stand-in
+writer. The actual call ledger, ten-call batch,13 real answers, canonical G1
+admission and whole recall must be connected to the complete turn.
+Action: 06B-L3 and06C exact end-to-end native proof, including output-full and
+interrupted-store cases. Accepted components do not automatically accept06C.
+
+B15 - REAL FIRST-LESSON REFERENCES / 07A/07B/07C
+The school prototype and selected collector replay exist. Remaining class/key/
+voice/media/sense checks and real meaning bindings are not settled by a fixture
+dictionary.30 of34 words had unresolved sense selection in the reported audit.
+Action: M52 V1-V3 actual subset, V4 actual references, resident protection,
+then07C after06C. Choose an authorized lesson with complete required inputs.
+
+B16 - FULL CURRICULUM AND ASSETS
+Current closed class list defines0-5, marks4.2 TO FILL and does not define6-10.
+Current MISSING lists15 voices. These are real full-school blockers, not an
+instruction to invent lessons or require every future recording for07C.
+Action: one consolidated Architect definition/recording packet; separate
+definition and build/check jobs for4.2 and each6-10, with actual earlier
+dependencies only after content is defined. Existing assets stay credited.
+
+B17 - VOCABULARY / DICTIONARY PROVENANCE
+Move-word and sentence-grounded self-add need exact authorized semantics.
+Independent dictionary audit has real duplicate and source-content comparison
+gaps. Existing converter/checker reuse does not create independent verification.
+Action: dictionary/source/one-shape and A1-A8 coverage jobs, then authorized
+vocabulary behavior and negative controls. Preserve historical word references.
+
+B18 - FOREIGN RECORDS / VOICE HOME / GLYPH FINISH
+Foreign extraction/restoration has a named WO but no located hand-in; voice-home
+order needs current one-shape rewrite and exact inventory; glyph runtime/style
+closure remains separate from completed font custody/math-card construction.
+Action: original source inputs and scoped contracts first; no delete/move of
+old voice records or bulk rebuilding of delivered assets.
+
+B19 - DETERMINISTIC KNOWLEDGE GROWTH
+Architect requires discoveries, optional quarantine, established/refuted states
+and immutable correction history. This is not implemented by file quarantine.
+Admission authority/evidence, quarantine handling and dependent re-evaluation
+need an exact contract. Reproducibility alone does not prove correct premises;
+mere time without contradiction is not a truth test.
+Action: knowledge contract -> scoped implementation -> contradiction/cascade
+and protected-history native proof. Keep retention separate from knowledge
+status and physical placement. No new policy silently inferred by this board.
+
+B20 - SHAKTI'S OWN HANDS AND WORKSTATION
+Team CShell and command components exist; a permission-checked actual Shakti
+dispatcher and own-workstation feedback are separate integration work. Compile
+permission is not execute permission. Swift/C boundary needs reconciliation.
+Action: S8 command/permission contracts and actual dispatch, then fullS9 with
+Tyler's screen-reader access and all nine slots. Reuse components, no bulk port.
+
+B21 - WORLD / XYZ / FILE-TO-ENTITY
+File-to-3D entity remains explicitly open. Real scene/flat-display conversion,
+object identity/provenance and permitted XYZ actions must be tied to actual
+rendered feedback and replayed world state. A reserved plot/avatar is not proof.
+Action: S10 representation/authority contracts -> actual world/control proof.
+
+B22 - PLATFORM TRIAL / RECOVERY / HARDWARE SCOPE
+Goal5 build/boot identity, noncooperative/crashed guest recall and restoration
+need the real integrated L0 path. Shadow-first secondELF/source-protection and
+nativeUEFI/accessibility are recorded later scope, not silently newG1 gates.
+Action: PLAT jobs reconcile exact applicable contract/target, then build/check
+only released work. QEMU proof does not establish realhardware operation.
+
+B23 - FINAL WHOLE-SYSTEM RELEASE
+No independent S11 full-system acceptance or final private bundle exists in
+the reviewed record.07C is first integrated lesson, not birth or graduation.
+Action: close applicable staged jobs, explicit scope dispositions, required
+recovery/retention/permissions and full-school/knowledge obligations; exact
+reproducible final manifest, private restore/handoff and Architect release.
+Finished Shakti build must not be uploaded to GitHub.
+
+B24 - AUXILIARY ORIGINALS / UNCLEAR FOLLOW-UPS
+K1 awaits exact original atoms/k3 references including Lovelace A5->0. K2 awaits
+a qualifying original delivery. Collector follow-up scope and proposed attack
+orders need exact disposition, not automatic new tool construction.
+Action: AUX-K1/K2/COLLECTOR/ATTACK-SCOPE. None is an invented globalG1 gate.
+
+B25 - PASSIVE ROUTING / TIMING
+Some workers repeat availability while ready prep exists; old prompts force
+stale tasks; local file custody is confused with receiver delivery. These are
+coordination defects the captain can resolve under existing authority.
+Action: OPS-CLAIMS/BENCH/HANDOFF/SCHEDULE. Take one READY job, name a real
+blocker and its producer, and use an approved fallback. No new Tyler invitation
+for unchanged assigned work. A delayed long run is preserved, not duplicated.
+
+COMPLETED OR SUPERSEDED - DO NOT KEEP REQUESTING OR REBUILDING
+
+- A19-02 bounded source-assembly tool independently accepted, F31 frozen,
+  C31-R2 canonical repair authority recorded. No automatic S09-07 waiver.
+- D/STORE exact originals delivered; H probe identity supplied/matched;
+  M30 original published; Work Rev3 03/04 and row map delivered;
+  Momma Rev3 01/02 delivered for disposition; Neon's direct note/fit inventory
+  delivered; Pro P01-P08 advisory complete. Earlier 'missing' notes are history.
+- Eight boot headers checked; corrected UART harness native490-byte receipt.
+  Actual integrated link/boot remains open.
+- S2 R2 independently accepted20/20. Integration and receipt custody distinct.
+- Owned-slot Q core/Wave1 standalone proof and03A prototype exist. Main old
+  PR25 queue source is quarantined regression baseline, not the repaired core.
+- Bricks1-5, school order checker/negative controls, font custody,3200 math
+  cards, dictionary render2 and34-word personal list exist. Specific remaining
+  integration/source-meaning checks stay on the board.
+- Bulk209-toolbox port stopped by ruling1029. Reuse justified components only.
+- Thirteen reflection prompts settled, impact scale withdrawn, immediate
+  verified reflection admission replaces old five-reflection waiting rule.
+- Eden/resident/permanent records never decay. Placement pyramid does not
+  decide retention. Eligible short-term working copies may compact/evict under
+  the governing policy; protected pending experience cannot be sacrificed.
+- Human-only-console reading superseded: Shakti sees/controls her own workspace
+  through permission boundaries. FullS9 remains separate from minimumWO06.
+- Old counter64/128 and broad unbuilt labels require exact receipt reconciliation
+  against current implementations, not automatic new rewrites.
+
+LIMIT OF COMPLETENESS
+
+This board covers every remaining named task and architectural endpoint found
+in the inspected governing orders, current board, design/rulings and hand-ins.
+Unknown lesson content, unpublished private results and unselected future
+platform targets cannot be invented. They have explicit definition/custody/
+scope jobs so they cannot silently disappear or be counted complete.

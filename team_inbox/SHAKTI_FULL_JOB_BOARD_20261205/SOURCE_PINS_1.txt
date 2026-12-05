@@ -1,0 +1,266 @@
+SHAKTI FULL JOB BOARD | SOURCE PINS 1 | FLOW-03 | 2026-12-05
+Repository: TylerALofall/Eden
+
+This is a documentary/dependency audit. Pro ran no new Shakti native build,
+fixture battery or candidate execution. Reported native results belong to
+their named authors. Source-derived predictions remain predictions. A missing
+return in inspected locations is not proof that no private work exists.
+Git blob IDs identify repository file objects; SHA256 values identify the
+specific whole archive/member/output. They are not interchangeable.
+
+BASELINE
+main f7008f60f38f76e304ef4e7134bb63a9a1858cee
+tree 15b8565d0ae0e7d0da58aeb1f39e0a65a0313a7b
+FLOW-03 claim a0ee13fe12754b23b44bcd879ae6ea7806e600b6
+Later read c42d70e0a4d23f756dca7c6b9a389166f4993dba added MOMMA00 only.
+Files below are at baseline unless another commit is stated.
+Final publication/readback evidence is recorded on the main board; this
+snapshot does not predict results of later scheduler runs.
+
+GOV / CURRENT BOARD
+AGENTS.md blob 3ca459b222366801df474cf82fd1b70d6a555d93.
+JOB_BOARD.md blob a6198ef10301527718e5b237c5cff6e8f63ff951.
+TEAM_BOARD.txt blob bca71cddb3b0853a551304892455c7e953dfc9db.
+TEAM_ORDERS_1.txt blob 0fb8526c8a2e58292ae38be624a27e3406e7ad8a.
+team_inbox/NEON_CAPTAIN_CHAIN_1/INDEX.txt
+  blob a5ba3df3a3141fa26623dc988321f107e6fca08a.
+CLAUDE.md on claude/shakti-loop-bricks
+  blob 701ce1f2cc342be8606453ff22bfa4b7bbaf7a3e.
+Work branch read at 825fcb6073cbb700e4d1ab969daf3c812883c933.
+Current dated appendices supersede obsolete summary rows without deleting them.
+Tyler explicitly authorizes this turn's main board/status/task-note update.
+
+SPEC / DESIGN / SECTION / RULES
+SHAKTI_BUILD_SPEC_1.md blob c1b6a5b9983192aa548eac0a0be2c8769c555c2d.
+DESIGN_TRACE_1.md blob 5a857d7bbed5b619d67b0b9efcc6693df34b121e.
+SECTION_MAP.md blob 8a199fdcf7f494509ed8705411d9ae016dd356ff.
+RULINGS_LIST.txt blob 4ad53ea69177b0ff1a0436b94598cbdd247ca3b4.
+Later rulings supersede old bulk-port, impact-scale, five-reflection waiting
+and human-only console assumptions. Historical scope is not current release.
+
+HANDOFF / CONTINUOUS RUNTIME
+team_inbox/WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt
+  blob 6f5cefb8b8342b337e87dde72efaa1d735da2934.
+A1-A7 and G1-G4 distinguish own workstation, continuous senses, retention,
+resident knowledge, permission controls and staged actual integration.
+
+CHAIN / WO01-WO08
+Prefix team_inbox/NEON_CAPTAIN_CHAIN_1/.
+WO_01_L3_ACTUAL_REFLECTION.txt
+  blob 0916dbd2c4d3e90b9db6d667bd54e2cd16bdee49.
+WO_02_L3_WORKING_MEMORY.txt
+  blob 58f1ad368231a1550d34d3885ff5e01e60b67f16.
+WO_03_L3_TRANSACTION_REPLAY.txt
+  blob 9e2d67278ff870415b71221123cd7ecafe17b697.
+WO_04_S1_KERNEL_BRIDGE.txt
+  blob 61c1d0b07aeb4deb549686412522251e1112ba43.
+WO_05_S1_GATE3_BOOTS.txt
+  blob 984c793b399184b25a634fdaecb695139aa3bd19.
+WO_06_S2_S3_REAL_CONVERGENCE.txt
+  blob d673528a5f13da6c9cb892ba895e1a16e60d7ea1.
+WO_07_S6_06C_COMPLETE_TURN.txt
+  blob e32fde0f8b56fc98b4e16da8d2b527c3a2ded34c.
+WO_08_S7_07C_FIRST_LESSON.txt
+  blob 2032fc3e7097f160a66907d88f276288bfe4dd00.
+G1M: G1_ACCEPTANCE_MATRIX_1.txt
+  blob 169bda83c3dbd452ee9537ae458527f0bfb33dfc.
+Matrix's original R4 source predictions are historical; current F31 and later
+candidate dispositions govern current replay without weakening invariants.
+
+FLOW02 / EIGHT / COORDINATION
+team_inbox/CO_CAPTAIN_CHAT/20261205_SOL_FLOW_02_TWO_AHEAD.txt
+  blob c4f4edc33c1e25ab3c10eec0c1ecd898db2a0d88;
+  introduced 55a89e6ad48d51146505dcf36cbaf0c71a812d3e.
+team_inbox/CO_CAPTAIN_CHAT/20261205_SOL_EIGHT_SLOT_DISPATCH_01.txt
+  blob 7554f66b7a6c8d6002415fce3623fa0493a9f842;
+  introduced 35aec8d179af757b480d08cf389ce3ab632dee0b.
+team_inbox/CO_CAPTAIN_CHAT/20261205_SOL_COORDINATION_LEAD_01.txt
+  blob 8291f6a2f6d2aaa4c65d01560392acad508d7176;
+  introduced e50ae1996297fbe657f35db6e4319faf04d3a77f.
+MOMMA SHIFT: team_inbox/MOMMA_SHIFT_DISPATCH_20261205.txt
+  blob 3f1599f295429881c8cdd53095519a6c773f5975.
+BUILDER TASKS: team_inbox/ASTRA_ALIGNMENT_20261205/BUILDER_TASKS_1.txt
+  blob fe6aaff27ab52fdecce517324b2a221073423f44.
+OPUS PREP: team_inbox/OPUS_HANDOFF_ASTRA_SOL_20261203.txt
+  blob 6e7ee36dc96516e2cf4b4be78a123c049b212d0a.
+ROUND1: team_inbox/WO_ASTRA_ROUND1_S1_S2.txt
+  blob eb512bd1ac68841e9c082907b9253566b8e9a0f6.
+
+REV5 / CURRENT CUSTODY
+team_inbox/NEON_STAGE3_G1_REV5_RECEIPT_20261205.txt
+  blob 6da83b988385f1891ea3af30aa2a0f25bafb25ad.
+team_inbox/NEON_STAGE3_G1_REV5_HANDIN_20261205.txt
+  blob 04bc783b1f14627c9269ba1a299ab5e496ecc596.
+Both introduced 028a2e872ca3bace0e27c595216257bd53dfd1f0.
+Recorded original 2026_12_05_STAGE3_G1_NEON_REV5.zip: 64610 bytes,
+  SHA256 4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4.
+16 unique regular members, 15/15 listed hashes according to nonauthor custody
+receipts. Pro did not recover the original here and claims no native Rev5 proof.
+MOMMA2030: team_inbox/MOMMA_CONSTRUCTION_HANDOFF_20261205_2030.txt
+  blob 5005221c96b59fac6587fb32b7288fe2c49ac586.
+MOMMA00: team_inbox/MOMMA_COORDINATION_20261206_00.txt at
+  c42d70e0a4d23f756dca7c6b9a389166f4993dba, read in full.
+Its filename/date are preserved as authored. It still confirms no Rev5 PASS.
+Its suggestion that 'Sol already received' does not identify SOL-ACCEPT;
+FLOW02's actual receiver ACK requirement remains controlling.
+
+SOL-R4 / MOMMA-R3 / WORK RESULTS
+SOL-R4: TEAM_BOARD at baseline L304-L305 and linked independent Rev4 report.
+  Candidate SHA256 76c2e195136e520bf711d72e095ed70f07d584de2679cca9a87fc3b1765c2899.
+  Reported native pending protection/epoch/duplicate fixes, acknowledged
+  fallback stranded state and mixed-owner post-admission failure.
+MOMMA-R3: team_inbox/MOMMA_GFR3_REPLAY_01_02_RESULT_20261205.txt
+  commit c813a867464b18550649302226a8af031011136c;
+  blob 771867ca9efa781ea5133c5c6fc83169b6b53b7c.
+Work Rev3 03/04 acceptance is recorded in TEAM_BOARD L308.
+
+F31 / M30
+Freeze evidence 05dfc3d2c9eb9f90bd906bf4a97e1e953083c29b.
+Original M30.zip at f7c3f54c91e5cf927416f198c47865334263e939,
+  team_inbox/DROP/20261205T1917Z_SOL_R4/M30.zip.
+Work's recovered 759979-byte original has custody SHA256
+  73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0.
+D30 member SHA256
+  0a64e7c1a8856013858f6cfe7fb0e7902fec7a0646caedaa909e4e54cff3e3e1.
+M30 supplement SHA256
+  e46c4ab213bb81dc120dec0c2b69ba7b520338447f82e0461b3659062202fcf0.
+See ROWMAP for full D22/D25/D27/D28/D30 supersession and original member pins.
+Prior Pro missing-input status is superseded by these delivered originals.
+
+CAP18 / ROWMAP / NEON-FIT / PRO-CAP
+CAP18 includes BOTH files:
+  team_inbox/MOMMA_CAPACITY_GATE_01_REVIEW.txt
+    blob 464ab2029841045d527c6f75cd6b976c4c52df35;
+  team_inbox/MOMMA_CAPACITY_GATE_01_PLAN_FIRST_ADDENDUM.txt
+    blob 866b1db51e89d5c34dd29222f1220b4b79144245.
+  All CAP-T01..T18 retained. Proposed controls, not executed policy proof.
+Sol delta: team_inbox/SOL_CAPACITY_GATE_01_SCOPED_DELTA.txt
+  blob 3d20a501fa2e7c1d5919c09a53e5754495a87553.
+ROWMAP: team_inbox/WORK_CAPACITY_F31_ROW_MAP_20261205/ROW_MAP.txt
+  at 6def04418f297b6aa4691794a9c1bdaa7456161a;
+  blob db6814c9293f86c20912a02b982672e0ec6c66d4;
+  10054 bytes, SHA256 ee733ad95083cb84a07058f99aa783f9acb812d1d293b0fa21eb99ca0db3eb51.
+NEON-FIT at c8a4d625a917864686bcc2c90222d5245e95b729:
+  team_inbox/DROP/20261205_NEON_REPLAY_INPUTS_TEXT/NEON_FIT_REFUSAL_COMPACTION_INVENTORY.txt
+    blob 075c793368703e2f6917767fd1dbaa099f6a72b1;
+  same directory NEON_ORIGINAL_REV4_PROPOSAL_AND_PRO_NOTE.txt
+    blob 94b132a886a00730def531e303cd833c633a12fa.
+PRO-CAP: team_inbox/PRO_CREW_REVIEW_20261205/PRO_INTEGRATION_REVIEW_1.txt
+  blob 6b18475dc699ade96c79b25c626589e81a50f2a7;
+  published d4bb4031bda7eb96ce3aa27e808a1424697aecc0.
+P01-P08 analysis/control refinements remain evidence. Its historical missing
+Work/Neon/D/STORE/M30 statuses are superseded, not repeated as current blockers.
+
+SEAL-D09 / SEAL-D19 / SEAL-D20 / SEAL-D23
+Preserved archive:
+team_inbox/ASTRA_ALIGNMENT_20261205/2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip
+  SHA256 b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d.
+Unchanged members under team_dialogue/:
+09_ASTRA_GPT_PRO_STAGE2_FINAL_REVIEW.txt
+  SHA256 fa8eb1f6a3d1b35b9154ccb84bdb535f8f4aee3cfa8b6b67cae8a4eca836cd72;
+  section8 lines510-555 source-derived process-interruption sequence.
+19_SOL_STAGE2_PREDICTION_FREEZE_DISPOSITION.txt
+  SHA256 a1201120cac1a6085a5559d8fd048fae13bc9386eb1007b54eefcd7bb3240a60;
+  lines148-152 and201-207 require explicit scope decision before G1 release.
+20_NEON_STAGE2_CONTRACT_CONFIRMATION.txt
+  SHA256 64ff9a3d26736a642b3b93228ca37875eafaae4e0dd73f8621be166e6bcf6aaf.
+23_MOMMA_INDEPENDENT_CROSSCHECK.txt
+  SHA256 933c9d8d3f56e150c07f9e9d71bd6a3c0119081e61759da9f4d68123c1a8d628.
+
+S1 / PR18 / GATE3 / PLATFORM
+PR18 remains open, head ea236a6c4d22e626cf16a82c8738843a24261d6f:
+  kct/boot/gate3/README.txt blob d15b56e7c0ecfe4c6820f008c22738fdddfe249e;
+  INTEGRATED_BUILD_REFUSAL_20261202.txt
+    blob c142ff29f6ca721d78061709c89ee524dd37fc4d.
+  Last recorded actual link stages 0/0/7, not integrated kernel acceptance.
+Gate3 standalone report kct/l0/gate3_kct_pure_2/REPORT_GATE3_KCT_PURE_2.txt
+  blob 2a0914d47fc40283ffcbcc134c4405a442bcd12d.
+Historical platform scope only:
+kct/branch_utf8/receipts/GEMINI_MASTER_PROJECT_OUTLINE_RELAYED.txt
+  blob b7326e076b7281ddbed6f73a9e5782dffb2d824e.
+RULES logs642/643,751/752,992,997/998,1029/1031 provide identity, trial,
+mirror/source-protection, no-bulk-port and file-to-world context.
+
+S2 / SOL1 / W2 / 03A / DUET-CLAIMS
+S2 accepted R2 source SHA256
+  7e4a94c819fe0b5f790c902dfe76afdd75a0c670bd7ff07029c9b88b0553c010;
+  ELF e500fca7ca15ff2327d590a74c4d925ac92ccddf0fb5741376861e520efcc895;
+  output 756d5ea8f160a544fc6b9f298e46540f1277a4b179891554d99962438c1a1087.
+  Sol's 20/20 acceptance recorded TEAM_BOARD L129.
+W2 / PR27 head 1972da1ddadaf03a514a640b07694440551f4f0e:
+  team_inbox/NEON_WAVE2/README.md blob b22390939bf2f76db0c439349bfbc49098450963;
+  S3_JOIN.txt blob 29a99d33d79510cc93ee157609d740ab4c5de502;
+  S4_MEMORY.txt blob daa632f309f749f5f3df0c1b30eb0d910e71a920;
+  S5_CHECKS.txt blob 74d124ab678af1d57514c7bf29db93b0eadc76e8;
+  S6_LOOP.txt blob 0cc8b4e156887ca4b683d3e4aa009fb144e95f2a;
+  S7_SCHOOL.txt blob 64414223b75fffd260652cea86eca43ae9d1509a.
+SOL1: team_inbox/SOL_WAVE1/RESULT.txt at PR27 head,
+  blob 357cf07a7a3e099d6488e9cb376ec22737a2ca9e.
+03A at 00ee6a4eca147e3c29db1cb225e982d040331509,
+  team_inbox/DUET_WAVE2_03A/RESULT.txt blob 887fa6d508e0bbf79e861da229ec6c8d2793dd0a;
+  CAPACITY_TABLE.txt blob b0dfa33f86cedcf41978e06325b63d18d3f35279;
+  SYMBOL_MAP.txt blob ff6d7f991ad0b2aab121f9e67636d6859dde82a8.
+Later 03A branch deb347410dad615aacdc41241ae657d77eaebd17 adds board text only.
+DUET-CLAIMS at aeeb1d78ae348645f998fa1e352edb65c76e918b,
+  team_inbox/DUET_WAVE2/BOARD_LINES_FOR_SOL.txt
+  blob 9f080e1b237f25ad473e98cd4c69219525a4ac65.
+
+05A / 06A / 07A / SOL2 / 05B-R3
+At aeeb1d78ae348645f998fa1e352edb65c76e918b:
+  team_inbox/DUET_WAVE2_05A/RESULT.txt
+    blob e08bbf1b48613bd1a5ac1b6ede137de44740d240;
+  team_inbox/DUET_WAVE2_06A/RESULT.txt
+    blob 234c94a944b08f3a36fc8f7e24a64085c37cc2c8;
+  team_inbox/DUET_WAVE2_07A/RESULT.txt
+    blob fe6b75b79907e378ea7f71edf79a720de1fd0002.
+SOL2 at de391c489bb4602545453fb34ed9f8d5bac4f953:
+  team_inbox/SOL_WAVE2_REPLAY_2/RESULT.txt
+  blob 594fe8aae8433557e0df34eb67c430a481ac7aa5.
+05B-R3 on main: team_inbox/2026_12_03_WAVE2_05B_R3_CARBON_NEON.zip
+  blob 5e490f207de86d357dde4cd118649b088e226dc5;
+  SHA256 0e35fda992d0ee80636942df31eac48f97a92568814d63a5cf8b7ed9a082dfcf.
+
+FLOW / RESPONSE / SCHOOL
+flowcharts/THE_SCHOOL_FLOW_CHART_MOMMA_1.txt
+  blob baffc40e650ae2c3ba0b81bb8923c49026608819.
+kct/team/SHAKTI_RESPONSE_DESIGN_1.txt
+  blob 7826655c2cfc2e070ab192bc198d8fc05240e416.
+kct/school/CLASS_LIST_1.txt blob 082c7424eddc6d8b669e751a7b7bd84bb776929e.
+kct/school/library/MISSING.txt blob c572ac98a1e8ece7f4b68b1e75dea6098b614651.
+kct/school/RECORDING_LIST_1.txt blob 32e0a0028ad01510695f41de4405def6fc9e24ca.
+The class list is closed: 4.2 TO FILL and absent6-10 require actual definitions;
+the board does not invent their content or lesson-to-lesson prerequisite edges.
+
+DICT / ANC
+kct/team/WO_TEAM_STRESS_DICTIONARY_1.txt
+  blob 05e9e4bf000ebf989a554a61523f0d9902e803ee.
+kct/team/tools/kct_dict_audit.c blob c45cb4d2a50c8a31390ca2b185e11c5c5103d514.
+kct/school/POCKET_DICTIONARY_PLAN_1.txt
+  blob 0f3706977cc3ddc67d5b3b0b715a34ce4e76dccd.
+kct/team/WO_DUET_FOREIGN_CHARACTERS_1.txt
+  blob 98a64392a793b1708e4e61671adbcadad462e994.
+kct/team/WO_GEMINI_VOICE_HOME_1.txt
+  blob 475fc815efbce1a7b1f3fd850d93218edaf4a54f.
+kct/team/WO_ASTRA_SCHOOL_CORRECTIONS_1.txt
+  blob 8583a8c24fd9ab208ab4c21444a0e6f8fd0d8928.
+Existing font/math-card/order-checker receipts remain credited in JOBS_1.txt;
+these source inventories do not manufacture a new independent execution PASS.
+
+ARCHITECT DIRECT INSTRUCTIONS / KNOWLEDGE
+Tyler's conversation supplied SOL08 retention and deterministic-discovery
+addenda: Eden foundation/resident lessons/permanent capsules never decay;
+current pending experience protected; only eligible working copies decay;
+placement/access does not determine retention. Deterministic discoveries may
+enter optional quarantine and established knowledge; correction history stays.
+The exact admission/quarantine/extension authority remains a contract decision.
+This board cites that supplied text as authority, not a newly recovered SOL08
+ZIP or evidence of already implemented knowledge growth.
+
+AUTOMATION
+Read actual Work Automation_2dfdd4ed501481918b98fc96cda021b3, hourly :15
+America/Los_Angeles; and legacy Automation_0dc11be6a70081918ebf2270cc4f23b5,
+every3hours from DTSTART 20261203T185745Z. Both enabled at inspection.
+Configuration source is the connected automation service, not Git repository.
+Prompt updates and preserved cadence are verified in a later explicit receipt.
+External core worker services were not exposed through that service here;
+published dispatch instructions do not claim their configuration was changed.

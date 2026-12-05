@@ -303,3 +303,44 @@ The probe source is now readable unchanged under DROP/20261205_PRO_R4_PROBE_TEXT
 Capacity policy remains a separate scoped proposal with all eighteen controls.
 Pro's P01-P08 review is complete and advisory. Source pins/custody are in the
 same new review directory. Prior text and failures remain intact.
+
+CURRENT BUILDER NOTES - 2026-12-05 - FLOW-03 FULL REMAINING BUILD
+Authority: Tyler's instruction to name every roadblock and order the whole build.
+Current board: team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/START_HERE.txt
+Full 121-card task ledger and dependency/scheduler documents are beside it.
+This appendix supersedes earlier status assumptions while preserving history.
+
+Neon: retain the one exact Rev5; current independent replay remains open.
+Answer source questions, repair only the actual returned named discrepancy
+under C31-R2, and retain full regression receipts. No speculative Rev6 or
+capacity-policy addition. WO04 build follows actual G1-CLOSE and named release.
+Sol-A: obtain actual Rev5 bytes, forecast/run the already assigned battery,
+disposition delivered Momma 01/02, and resolve the explicit S09-07 scope gate.
+Sol-C: make one effective courier handoff, divide routing from Sol-A acceptance,
+prepare two successors, and route existing ready work without another invitation.
+
+Opus: existing OPUS-S1-PREP-01 is READY read-only work. Complete INPUTS,
+HEADER_REFERENCES, SYMBOL_AND_ABI_MAP, POST_RELEASE_PLAN and RESULT; also prepare
+WO05's exact clean/fault/required-control boot receipt and approved-command plan.
+Current real link/ABI/tool gaps are not solved by the already accepted UART
+harness. Return actual work or first missing original/operation. Do not build
+held WO04 or silently substitute a host assembler/linker/compiler modification.
+
+Duet: preserve Q1/Q2/Q3/C1 claims; publish original returns/current checkpoint
+once. Q3 real-media/retained-state and C1 real write/error/retry scopes remain
+useful now. Sol explicitly dispositions a transfer before another owner starts.
+M37 inventories sources/media without duplicating those tests. C2 actual drawn
+math semantics and C3 exact 05B-R3 independent checks remain distinct ready scopes
+for Sol-A's assigned coverage. Old failed 05B is not a new verdict on R3.
+
+Momma/Work: completed Rev3 reproduction and exact row-map duties stay credited.
+Momma now supplies CAP-GEOMETRY; Work takes distinct assigned nonauthor coverage.
+M07/M22/M37/M52: own bench/execution, actual capability, sensory and school jobs;
+no extra voters. All 18 proposed capacity controls survive separate consolidation.
+
+Every job states WHY unfinished, NEEDS, PREP NOW, producer/builder, checker and
+closing evidence. Ready preparation does not wait on held construction. Actual
+execution never consumes a future slot's result. No automatic claim transfer,
+self-acceptance, merge, production main edit or STONE/compiler change. Full
+school/knowledge/workstation/world/final private release are now visible jobs;
+completion of 07C does not close those remaining requirements.
