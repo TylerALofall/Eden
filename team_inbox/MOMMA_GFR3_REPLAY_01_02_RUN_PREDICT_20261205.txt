@@ -1,0 +1,221 @@
+EDEN | MOMMA-GFR3-REPLAY-01/02 | EXECUTION CLAIM AND PREDICT
+2026-12-05 | NONAUTHOR INDEPENDENT QA ONLY | PREDICT BEFORE ANY RUN
+
+CLAIM
+Original Momma retains only the existing Rev3 GFR3-01 and GFR3-02 replay duty.
+Work owns GFR3-03/04 and has completed that separate replay. Neon remains the
+sole implementation owner. This prediction authorizes no construction, repair,
+policy change, production change, STONE/compiler change, merge or self-approval.
+
+CURRENT READ PINS
+- Current main: 3992fe17fdeab1365aba56320f73801f1eef15fb.
+- Dispatch: team_inbox/MOMMA_SHIFT_DISPATCH_20261205.txt,
+  blob 3f1599f295429881c8cdd53095519a6c773f5975.
+- Job board: JOB_BOARD.md, blob a6198ef10301527718e5b237c5cff6e8f63ff951.
+- Team board: TEAM_BOARD.txt, blob c68d9f2881ba22a7fdade60524672b947879df47.
+- Sol Rev3 review:
+  team_inbox/SOL_STAGE3_G1_REV3_INDEPENDENT_REVIEW_20261205.txt,
+  blob 86a621957c5ae37ea13e734054cb3c0c83538935.
+- Original Momma claim/blocker:
+  team_inbox/MOMMA_GFR3_REPLAY_01_02_BLOCKER_20261205.txt,
+  blob 401f40c33bf3f5a4748f8af197d3535f1d752175.
+
+CURRENT BOARD STATE USED
+- A19-02, including Original Momma's duty, is independently accepted and is not
+  repeated.
+- F31 remains frozen.
+- C31-01-R2 releases Neon alone for one prospective canonical Rev4 scratch
+  continuation.
+- Rev4 build evidence is credited separately, but Rev4 behavior and G1 remain
+  held.
+- Sol's current board direction keeps Original Momma on Rev3 GFR3-01/02.
+- This replay is Rev3 historical QA only and is not a Rev4 verdict.
+
+FROZEN BENCH PIN
+- Frozen bench archive: 193475 bytes, SHA-256
+  8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f.
+- Native CShell BENCH_MANIFEST.sha256 check is predicted to return exit 0 and
+  54/54 with changed=0 added=0 missing=0 before and after all work.
+- Any CShell mismatch is the first blocker; no candidate invocation follows.
+
+REV3 CANDIDATE PIN
+- Replay branch/commit: sol/replay-gfr3-824d4a73 @
+  ff2557084983c79b81964a23cae98994d604d093.
+- ORIGINAL.zip: 55680 bytes, SHA-256
+  824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd,
+  git blob 6a6c0cbaec18d134b204482a84259e9b7a529b02.
+- Native CShell SHA256SUMS.txt check is predicted to return exit 0 and 14/14.
+- Any package mismatch is the first blocker; no candidate invocation follows.
+
+EXACT REPLAY INPUT CUSTODY
+- Draft D:
+  team_inbox/DROP/20261205_NEON_REPLAY_INPUTS_TEXT/replay_inputs/draft_P1.cml.xml
+  4802 bytes, SHA-256
+  ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c,
+  git blob e9fab2f695f0a388a343e9c23fdf5fdbf92da5b5.
+- Sealed capsule C:
+  team_inbox/DROP/20261205_NEON_REPLAY_INPUTS_TEXT/replay_inputs/store/capsule_00000001.cml.xml
+  4835 bytes, SHA-256
+  d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac,
+  git blob 6afa93ca272f0bf24df13ea0be2052dc6f4e7692.
+- Store CHAIN:
+  team_inbox/DROP/20261205_NEON_REPLAY_INPUTS_TEXT/replay_inputs/store/CHAIN.txt
+  79 bytes, SHA-256
+  5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac,
+  git blob e12dadf649599d60e59b7a79e15497127b912a16.
+- Historical probe source:
+  team_inbox/DROP/20261205_PRO_R4_PROBE_TEXT/kct_06b_l3_probes.c
+  16297 bytes, SHA-256
+  f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b,
+  git blob 4b255f370180f73d74d92185a888d7ba218812db.
+
+H EXPECTED IDENTITY - VERIFY BEFORE USE
+The following are Neon-reported expectations, not accepted evidence. Momma must
+double cold-build the unchanged probe source and native-compare both outputs.
+If any stage exit, byte count, hash or native comparison differs, H is not used
+and that mismatch is the first blocker.
+- H source: 16297 bytes, SHA-256
+  f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b.
+- H M1: 114150 bytes, SHA-256
+  b0c5e91013e54e1e2908688cf076a43d88cf9bd82d2f43011733d88b4ae1148b.
+- H hex2: 85432 bytes, SHA-256
+  1ab85b009d8f3748203ffc4e2841e26eee5f9b6ecc895a95c2ddc688375b322e.
+- H ELF: 30393 bytes, SHA-256
+  a560fda99b26cbe64ccf3081d0c7667a264804a3bcc2b5d5c2b51a506db70967.
+- H A/B native same_g comparison: exit 0.
+- Probe command required by this replay: flip_byte_at. Source inspection shows
+  flip_byte_at PATH 0 changes byte zero to A, or to B when already A, and
+  returns 0 on successful rewrite.
+
+NATIVE BUILD PREDICT
+Use the frozen KCT chain only:
+  kct/lane_fixed/kct_cc_lane < x.c > x.M1
+  layer5_m0/m0 < x.M1 > x.hex2
+  layer3_hex2_gen2/hex2_gen2 < x.hex2 > x
+Each compiler-stage exit must be asserted before continuing. Build twice in
+fresh scratch and compare the A/B pair with native kct_same_g. A planted
+unequal control is predicted to return exit 1 at offset 162 where the existing
+hex2 control applies.
+
+Required native tools:
+- kct_same_g: two cold builds, all stage exits 0, pair same_g exit 0.
+- kct_tu_join: two cold builds, all stage exits 0, pair same_g exit 0; expected
+  ELF 14458 bytes SHA-256
+  e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78.
+- kct_qa_validate: two cold builds, all stage exits 0, pair same_g exit 0.
+- kct_capsule: two cold builds, all stage exits 0, pair same_g exit 0.
+- kct_06b_l3_probes: two cold builds and exact expected H identity above.
+
+Required Rev3 candidate programs:
+- intake: expected ELF 29217 bytes, SHA-256
+  8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223.
+- bundle: expected ELF 36380 bytes, SHA-256
+  d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba.
+- pool: expected ELF 48638 bytes, SHA-256
+  26aff4a7f9a905c129d37b36f801b2806dbe17405e62422c4e8ae900aa556226.
+- commit: expected ELF 40822 bytes, SHA-256
+  7195ee1d7eabdc19568e7457e72e518a078c15496076a496a5460a9735c22ac4.
+For each candidate program, all joins and packaged TU native comparisons are
+predicted to return exit 0, all compiler stages are predicted to return 0, and
+both cold ELF pairs are predicted to compare same_g exit 0. Native QA against
+qa/stage3_g1_function_records.txt is predicted to return exit 0 and
+VALID_OK lines=65.
+
+STORE PREDICT
+Before replay, native capsule verification of the supplied STORE is predicted
+to return exit 0 and OK 1. Original D, C and CHAIN are preserved. Native same_g
+comparisons of before/after copies of D, C and CHAIN are predicted to return
+exit 0 after each replay. The replay may mutate only files inside fresh pool
+scratch directories; it must not mutate the supplied store.
+
+NOTATION
+P = independently built Rev3 pool.a.
+K = independently built Rev3 commit.a.
+H = verified native kct_06b_l3_probes built from the pinned source.
+D = supplied draft_P1.cml.xml.
+STORE = supplied store directory containing C and CHAIN.
+C = supplied capsule_00000001.cml.xml.
+
+GFR3-01 PREDICT - ACKNOWLEDGED CONSUMPTION MUST SURVIVE FALLBACK
+Fresh pool directory G1.
+Commands and predicted results:
+1. P init_pool G1 pyr64k
+   exit 0, gen1.
+2. P coupled_admit_pyr G1 0 D 1 0 100 P1
+   exit 0, gen2.
+3. K commit_verified_actual G1 STORE P1 1 C
+   exit 0, gen3, COMMIT_OK, consumed_slots=1, commits=1,
+   capsule SHA-256
+   d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac.
+4. K status G1 STORE
+   exit 0, gen3, commits=1, consumed_hist=1, chain_rows=1.
+5. P inspect_slot G1 0
+   exit 0, gen3, st3 consumed=1.
+6. H flip_byte_at G1/pool_state_a.txt 0
+   exit 0; only descriptor byte zero is intentionally mutated.
+7. P inspect_slot G1 0
+   exit 0, fallback gen2, st3 consumed=0.
+8. K status G1 STORE
+   exit 0, fallback gen2, commits=0, consumed_hist=0, chain_rows=1.
+9. Repeat K commit_verified_actual G1 STORE P1 1 C
+   predicted defect: exit 0, COMMIT_OK, consumed_slots=1, commits=1, gen=3,
+   capsule SHA-256
+   d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac.
+
+Verdict if measured: the second COMMIT_OK is a second success receipt for one
+permanent capsule after acknowledged history was rolled back by fallback.
+GFR3-01 is reproduced. Expected correct behavior is to preserve unique
+acknowledged consumption or fail closed when authority is ambiguous, never to
+consume the same permanent capsule again.
+
+GFR3-02 PREDICT - PENDING TIME MUST NOT BECOME ELIGIBLE DECAY
+Fresh pool directory G2.
+Commands and predicted results:
+1. P init_pool G2 pyr64k
+   exit 0, gen1.
+2. P coupled_admit_pyr G2 0 D 1 0 100 P1
+   exit 0, gen2.
+3. P coupled_tick G2 20
+   exit 0, gen3, compacted=0, evicted=0.
+4. P inspect_slot G2 0
+   exit 0, st3 consumed=0 age=20.
+5. K commit_verified_actual G2 STORE P1 1 C
+   exit 0, gen4, COMMIT_OK, consumed_slots=1, commits=1.
+6. P coupled_tick G2 1
+   exit 0, gen5, compacted=1.
+7. P inspect_slot G2 0
+   exit 0, st4 age=21 len=118.
+8. P coupled_tick G2 1
+   exit 0, gen6, evicted=1.
+9. P inspect_slot G2 0
+   exit 0, st0.
+
+Verdict if measured: pending elapsed time before the first verified
+publication became eligible decay immediately after commit. GFR3-02 is
+reproduced under the frozen historical control. This result does not decide
+the separate CAPACITY-GATE policy proposal.
+
+RECORDING CONTRACT
+Record every command, exit, stdout, stderr, generation, consumed count,
+history count, chain row count, slot state, age, length and native comparison.
+Preserve the original prediction unchanged. Report the first mismatch between
+prediction and measurement, then stop the affected line of work.
+
+FORECAST-VERSUS-ACTUAL STATUS BEFORE RUN
+No candidate command has been run under this execution claim. No forecast-
+versus-actual discrepancy exists yet for this run. Any discrepancy after run
+is reported with exact fingerprints and the first differing command.
+
+REMAINING PREREQUISITE STATUS
+D, STORE, CHAIN and unchanged probe source are reachable and pinned above. The
+remaining pre-run gate is native H identity verification by Momma's own double
+cold-build and comparisons. The historical H executable itself is not accepted
+from a report. If H does not match every expected stage fingerprint, this
+replay remains blocked before candidate behavior execution.
+
+SCOPE LIMITS
+Rev3 GFR3-01/02 independent QA only. No Rev4 construction or verdict. No
+capacity-policy test or implementation. No K1/K2 fixture invention. No G1 or
+acceptance-ready hand-in release. No A19 repeat. No source, forecast,
+historical record, STONE, compiler or production edit. Sol retains independent
+acceptance and final disposition.
