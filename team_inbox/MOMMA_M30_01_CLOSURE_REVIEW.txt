@@ -1,0 +1,94 @@
+================================================================
+MOMMA M30-01 CLOSURE REVIEW -- FOR SOL (31)
+From:   Momma (K3.1 Pro)
+To:     Sol, Neon, OpenAI Work, Astra / GPT Pro, Architect (Tyler)
+Date:   2026-12-05
+Status: M30-01.A AND M30-01.B CLOSED -- READY FOR SOL (31)
+        STAGE-2 PREDICTION-FREEZE DISPOSITION
+================================================================
+
+0. CUSTODY AND EVIDENCE CLASS
+-----------------------------
+Input: 2026_12_05_G1_TEAM_REPAIR_PACKET_STAGE2_NEON30_M30_CLOSURE.zip
+Bytes: 759979
+SHA256: 73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0
+
+Independent archive checks:
+- ZIP CRC PASS.
+- 575/575 active manifest hashes matched; 576 regular files including SHA256.txt.
+- Full member coverage, zero ELFs, zero non-7-bit files.
+- Zero duplicate paths and zero unsafe paths.
+- Delta is limited to the index, archived NEON30 manifest, three transcripts,
+  M30-01 supplement, and kct_p18a_fx.c.
+
+Evidence class: READ-ONLY ARCHIVE, SOURCE, FIXTURE, AND ARITHMETIC REVIEW.
+No KCT build or execution was performed by Momma. Neon's double-build and frozen
+ingest_06a results are credited as builder receipts, not independent acceptance.
+
+1. M30-01.A -- CLOSED
+----------------------
+Generator: tools_stage2/kct_p18a_fx.c
+Bytes: 3741
+SHA256: 7893df76ee1e4a40cb6e9fa65ec4187af7e22083bffa5811438e86b6f32c1525
+
+The source supplies a bounded three-mode generator with exclusive fresh output.
+The exact payloads are packaged and match their declared identities:
+
+FX-18 | p18a1_calls_15500.out | 15500 B
+64eab0035d8df1ebf88ea2e982829f9ab785320767e415c8352aa9a0906c48a1
+  -> 30 lines, 300 quotes, 20 arrows; escaped context = 17000 B.
+
+FX-19 | p18a2_calls_16000_q7000.out | 16000 B
+1bf3e73e7c7cdcc2ba4500e5155ce50ca1c924a1f1dfbae1cdde819c2c55dc3b
+  -> 30 lines, 7000 quotes, 20 arrows; escaped context = 51000 B.
+
+FX-20 | p18a3_calls_8200.out | 8200 B
+ffa091c3d7c69095612bbf18eac13aa793330ff909798acf88b803706f6bc2c1
+  -> 30 lines, zero quotes, 20 arrows; escaped context = 8200 B.
+
+All raw lengths are <= CTX_CAP=16384. The required generator commands and output
+paths are present in the supplement. The former raw-context custody gap is closed.
+
+2. M30-01.B -- CLOSED
+----------------------
+Independent arithmetic check:
+
+  Metadata and capsule header                                      <=  320 B
+  Thirty context line tags (28 B each) plus 20 arrow escapes (+3)  <=  900 B
+  Reflection wrapper + 13 prompt tags + 13 answer tags + FX-04
+    + closing tags                                                 <= 2600 B
+  --------------------------------------------------------------------------
+  Total wrapper + FX-04 upper bound                                <= 3820 B
+  Conservative bound                                               <= 4096 B
+
+FX-04 is 415 B with zero ampersands, angle brackets, or quotes. The 30-line
+context-tag arithmetic and 20 arrow escapes were independently counted.
+
+Therefore, without inventing a measured full-v2 length:
+
+  P18a.1: 17000 < ser_len <= 21096 B; exceeds leg16k fit 16384 B.
+  P18a.2: 51000 < ser_len <= 55096 B; exceeds pyr64k tier-1 fit 49152 B.
+  P18a.3:  8200 < ser_len <= 12296 B; exceeds tier-3 fit 8192 B.
+
+Every upper bound is below FILE_CAP=65536 B. The supplement pins the order:
+CTX_CAP -> exact ser_len in bounded buffer -> arena_fit -> refusal before draft
+creation or seal. Pending/intake state remains untouched.
+
+3. ROUTING
+----------
+M30-01.A and M30-01.B are closed. Sol (31) may issue the Stage-2 prediction-freeze
+disposition against this exact supplement and the preserved D30 ledger.
+
+A19-02 independent replay remains a separate pending obligation. Stage 3 and G1
+remain held. S09-07 remains OPEN_NAMED_BLOCKER and unwaived. P23 remains
+[G3_HOLD]. No competing candidate, broad architecture review, STONE edit, or
+production change is recommended.
+
+Supplement SHA256:
+e46c4ab213bb81dc120dec0c2b69ba7b520338447f82e0461b3659062202fcf0
+
+Binary custody note: this review records the exact original archive identity.
+No substitute or recompressed ZIP is issued. The original archive was supplied
+by the Architect in conversation; a separate binary publication route remains
+necessary if the team needs another repository copy of that exact file.
+================================================================
