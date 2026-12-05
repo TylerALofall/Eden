@@ -1,0 +1,254 @@
+CMD check_manifest BENCH_MANIFEST.sha256
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD check_submission
+OK: check SHA256SUMS.txt files 14 same 14 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < kct/shakti/loop/brick1/kct_same_g.c > same.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < same.a.M1 > same.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < same.a.hex2 > same.a
+rc=0 expected=0
+CMD chmod +x same.a
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < join.c > join.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < join.a.M1 > join.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < join.a.hex2 > join.a
+rc=0 expected=0
+CMD chmod +x join.a
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < validators/kct_qa_validate.c > qa.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < qa.a.M1 > qa.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < qa.a.hex2 > qa.a
+rc=0 expected=0
+CMD chmod +x qa.a
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < kct/shakti/loop/brick1/kct_capsule.c > capsule.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < capsule.a.M1 > capsule.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < capsule.a.hex2 > capsule.a
+rc=0 expected=0
+CMD chmod +x capsule.a
+rc=0 expected=0
+CMD ./join.a pool.a.c submission/src/g1_shared_contract.c submission/src/g1_mod3_pool.c
+TU_JOIN_OK inputs=2 bytes=33735 sha256=d900e7b07592df1c831f8bb7253aa8990588abb9954cb64ab9f2a2b16ca16238
+rc=0 expected=0
+CMD ./same.a pool.a.c submission/tu/kct_06b_l3_pool.c
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < pool.a.c > pool.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < pool.a.M1 > pool.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < pool.a.hex2 > pool.a
+rc=0 expected=0
+CMD chmod +x pool.a
+rc=0 expected=0
+CMD ./join.a commit.a.c submission/src/g1_shared_contract.c submission/src/g1_mod4_commit.c
+TU_JOIN_OK inputs=2 bytes=27843 sha256=2be27a468f816e6c06e98f7b0911fd4158d328854fdbff6399dc5afd68f6d87b
+rc=0 expected=0
+CMD ./same.a commit.a.c submission/tu/kct_06b_l3_commit.c
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < commit.a.c > commit.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < commit.a.M1 > commit.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < commit.a.hex2 > commit.a
+rc=0 expected=0
+CMD chmod +x commit.a
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < kct/shakti/loop/brick1/kct_same_g.c > same.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < same.b.M1 > same.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < same.b.hex2 > same.b
+rc=0 expected=0
+CMD chmod +x same.b
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < join.c > join.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < join.b.M1 > join.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < join.b.hex2 > join.b
+rc=0 expected=0
+CMD chmod +x join.b
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < validators/kct_qa_validate.c > qa.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < qa.b.M1 > qa.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < qa.b.hex2 > qa.b
+rc=0 expected=0
+CMD chmod +x qa.b
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < kct/shakti/loop/brick1/kct_capsule.c > capsule.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < capsule.b.M1 > capsule.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < capsule.b.hex2 > capsule.b
+rc=0 expected=0
+CMD chmod +x capsule.b
+rc=0 expected=0
+CMD ./join.b pool.b.c submission/src/g1_shared_contract.c submission/src/g1_mod3_pool.c
+TU_JOIN_OK inputs=2 bytes=33735 sha256=d900e7b07592df1c831f8bb7253aa8990588abb9954cb64ab9f2a2b16ca16238
+rc=0 expected=0
+CMD ./same.b pool.b.c submission/tu/kct_06b_l3_pool.c
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < pool.b.c > pool.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < pool.b.M1 > pool.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < pool.b.hex2 > pool.b
+rc=0 expected=0
+CMD chmod +x pool.b
+rc=0 expected=0
+CMD ./join.b commit.b.c submission/src/g1_shared_contract.c submission/src/g1_mod4_commit.c
+TU_JOIN_OK inputs=2 bytes=27843 sha256=2be27a468f816e6c06e98f7b0911fd4158d328854fdbff6399dc5afd68f6d87b
+rc=0 expected=0
+CMD ./same.b commit.b.c submission/tu/kct_06b_l3_commit.c
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < commit.b.c > commit.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < commit.b.M1 > commit.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < commit.b.hex2 > commit.b
+rc=0 expected=0
+CMD chmod +x commit.b
+rc=0 expected=0
+CMD ./same.a same.a same.b
+rc=0 expected=0
+CMD ./same.a join.a join.b
+rc=0 expected=0
+CMD ./same.a qa.a qa.b
+rc=0 expected=0
+CMD ./same.a capsule.a capsule.b
+rc=0 expected=0
+CMD ./same.a pool.a pool.b
+rc=0 expected=0
+CMD ./same.a commit.a commit.b
+rc=0 expected=0
+CMD ./same.a layer3_hex2/hex2 layer3_hex2_gen2/hex2_gen2
+DIFF at offset 162
+rc=1 expected=1
+CMD ./qa.a submission/qa/stage3_g1_function_records.txt
+VALID_OK lines=65
+rc=0 expected=0
+CMD ./capsule.a verify store
+OK 1
+rc=0 expected=0
+
+V: SINGLE VALID OWNER CONTROL
+CMD ./pool.a init_pool V pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD ./pool.a coupled_admit_pyr V 0 draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD ./commit.a commit_verified_actual V store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0 expected=0
+CMD ./pool.a inspect_slot V 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=3
+rc=0 expected=0
+CMD ./commit.a status V store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0 expected=0
+
+E: GFR3-03
+CMD ./pool.a init_pool E pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD ./pool.a coupled_admit_pyr E 0 draft_P1.cml.xml 1 0 999 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD ./commit.a commit_verified_actual E store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0 expected=0
+CMD ./pool.a inspect_slot E 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=999 name=P1 gen=3
+rc=0 expected=0
+CMD ./commit.a status E store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0 expected=0
+
+T: GFR3-04
+CMD ./pool.a init_pool T pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD ./pool.a coupled_admit_pyr T 0 draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD ./pool.a coupled_admit_pyr T 1 draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=1 off=4802 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=2 gen=3
+rc=0 expected=0
+CMD ./commit.a commit_verified_actual T store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=2 commits=1 gen=4 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0 expected=0
+CMD ./pool.a inspect_slot T 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=4
+rc=0 expected=0
+CMD ./pool.a inspect_slot T 1
+SLOT_INFO slot=1 st=3 tier=1 off=4802 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=4
+rc=0 expected=0
+CMD ./commit.a status T store
+STATUS_OK cap=65536 slots=16 used=9604 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=2 compact=0 empty=14 cycles=2 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0 expected=0
+CMD ./capsule.a verify store
+OK 1
+rc=0 expected=0
+CMD ./same.a before_store/CHAIN.txt store/CHAIN.txt
+rc=0 expected=0
+CMD ./same.a before_store/capsule_00000001.cml.xml store/capsule_00000001.cml.xml
+rc=0 expected=0
+CMD check_manifest BENCH_MANIFEST.sha256
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
