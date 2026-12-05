@@ -1,0 +1,29 @@
+CARD 046 / 03A-G6 - ARCHITECT CAPACITY CLARIFICATION
+2026-12-05 | Documentary decision input; not a build release.
+Architect's exact response to the 32768-byte sensory capacity proposal:
+"That's too small it should be 64 or 128k"
+Source card: JOBS_1.txt at 76de3da28b66dbd1840145b682c7f5cf5dd23bad,
+blob 46cc8fe39cae747f61689fa2308b0fa7a2030588, 03A-G6.
+
+Existing measured queue capacity 1024 B per slot; historical 32768 B
+proposal is not an approved default. Retain historical 1024/1025 control.
+Architect rejects the 32768 B proposal as too small and gives two alternatives.
+For exact comparison, interpret k provisionally as KiB:
+64 KiB = 65536 bytes; 128 KiB = 131072 bytes.
+The card's reader-calculated maximum sound slice is 96000 bytes; 65536
+does not accommodate it, 131072 does. This is arithmetic, not a native
+measurement or a confirmed supported media maximum.
+
+SOL-COORD recommendation: evaluate 131072-byte temporary payload capacity
+if a single supported atomic slice actually requires 96000 bytes. M37/Q3
+must confirm actual supported dimensions, formats, rates, slice semantics,
+metadata, number of simultaneously live slots, staging/consumer copies,
+and total bounded working-set before exact cap selection. Distinguish
+transient payload ownership from durable object/change-chain storage.
+Do not allocate permanent raw-frame storage or invent supported rates.
+Preserve pre-mutation refusal and caller-buffer-reuse tests. Predict exact
+cap-1/cap/cap+1 and real legal specimens before native checks.
+Both alternatives remain open; per-slot vs shared-arena allocation and
+final exact cap are not yet selected. Card 051 remains linked for feedback
+architecture. Resolve before affected WO06 construction; no new scope,
+implementation, gate release or changes to current G1 repair.
