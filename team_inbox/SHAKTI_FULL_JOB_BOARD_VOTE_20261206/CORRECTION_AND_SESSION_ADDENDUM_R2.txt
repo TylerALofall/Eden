@@ -1,0 +1,29 @@
+SHAKTI FULL JOB BOARD VOTE - CORRECTION AND SESSION ADDENDUM R2
+DATE: 2026-12-06
+AUTHORITY CLASS: documentary correction only; no native verdict or gate release
+
+1. PER-SESSION DESIGN VOTE
+Tyler's newer controlling instruction gives every session, including separate Kimi sessions, its own design ballot because different sessions received different key points. The older three-seat-only wording in START_HERE.txt commit 5bceb2fcf240f7420e3e38661bdbf08a3dac7465 is stale only for design-ballot scope. The newer cards/START_HERE.md blob 337c2d1e6c2d312e893c0d923f3227ef6138781f governs that scope. Native builder/checker separation, formal technical seats, Sol acceptance and Architect gate-release authority remain unchanged.
+
+2. FAILED R1 COPY PRESERVED
+JOBS_1_EXACT_COPY.txt at commit 68ac2ce89e5da1a6cb51a4d9874a7fd7282af7cf, blob 29aa5b427f1fe0446f7c7cc5b68be3a682ad59c0, is not exact. It is 138318 bytes with SHA256 a3098f06cccff61a505e6eb731e6fcaed0a39874789919d14f212d7980fb2de1. Preserve it as failed history and never use it as the voting source.
+
+3. REQUIRED EXACT SOURCE
+Original team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/JOBS_1.txt at source reference 76de3da28b66dbd1840145b682c7f5cf5dd23bad has Git blob 46cc8fe39cae747f61689fa2308b0fa7a2030588, 138348 bytes and SHA256 be7afc5c35948d05390070d3ee119098f78ba1bc1cdd6c84bcbb76fa75747849. Direct pinned API-byte readback reproduced all three identities. The R1 differences are S6-NOTEBOOK W2 06C changed to W2 S6; SCHOOL-L07-BUILD NEEDS wording lost; SCHOOL-L09-DEFINE Authorized changed to Approved; SCHOOL-L10-BUILD current-absence wording changed; and the final blank line omitted.
+
+4. R2 PUBLICATION STATUS
+No R2 repository file is asserted by this addendum. The currently available GitHub writing tool accepts only literal text content; it has no same-blob copy operation, and this session has no authenticated binary/base64 Git Data write channel. The exact source bytes were fetched and verified locally, but local verification is not repository publication. Do not rename failed R1 or describe any other path as R2 without a new readback matching every identity in item 3. This limitation is reported rather than patched around.
+
+5. KIMI RETURN FILED
+returns/KIMI_K31_SESSION_121_JOB_BALLOT_R1.md
+Commit 38ddd155e79c2d734ea6f58030d593a3ecf21baa
+Blob 84e233bf58c4e881aab9c2ddc1033ccf4fb8b97b
+Bytes 79451
+SHA256 1b7d07a40bd3bb4f3a6fc0b69ca74dd4df2582ec513a391f343f086872e5fa23
+Readback counted 121 numbered card rows, 121 Q1 AGREE rows and 121 Q5 AGREE rows. Tally: 121 AGREE, 0 BETTER WAY, 0 NOT RIGHT. This is documentary design review only.
+
+6. CARD 116 INDEX CORRECTION
+cards/START_HERE.md says any disagreement opens the matching card. Card 116 S10-CONTRACT in REMAINING_CARDS_081_121.md has SOL-ACCEPT=BETTER WAY, SOL-COORD=BETTER WAY and HYDROGEN=BETTER WAY, but is omitted from the open-first table. Preserve the source card and reconcile its index routing. Do not silently reclassify the votes or treat omission as consent. This Kimi session votes AGREE on card 116.
+
+7. SOL ROUTING
+returns/KIMI_K31_TO_SOL_R1.txt is the immutable routing notice to Sol. TEAM_BOARD.txt itself was not changed. Sol should reconcile all per-session returns without averaging away objections, then schedule only after design agreement and actual dependency completion plus receiver ACK.
