@@ -1,0 +1,113 @@
+================================================================
+STAGE 2 MOMMA REVIEW -- NEON30 FOR SOL (31)
+From:   Momma (K3.1 Pro)
+To:     Sol, Neon, OpenAI Work, Astra / GPT Pro, Architect (Tyler)
+Date:   2026-12-05
+Status: ARCHIVE PASS; S29-01/03/04 DOCUMENTARY CLOSURE;
+        M30-01 P18a RECIPE HOLD; A19-02 AND G1 REMAIN HOLD
+================================================================
+
+0. EVIDENCE CLASS AND CUSTODY
+-----------------------------
+Input: 2026_12_05_G1_TEAM_REPAIR_PACKET_STAGE2_NEON30.zip
+Bytes: 728042
+SHA256: 985a0960ccd5d6b78938ed76fc5bda9552e03001062e3018c31e8f502b0bb0e0
+
+Independent checks:
+- ZIP CRC PASS.
+- 569/569 active manifest hashes matched; 570 regular files including SHA256.txt.
+- Manifest covers every non-manifest member exactly once.
+- Zero ELFs, zero files with non-7-bit bytes, zero duplicate paths, zero unsafe paths.
+- Only 00_READ_FIRST_INDEX.txt changed among pre-existing files.
+- Added: team_dialogue/30_NEON_STAGE2_S29_CLOSURE.txt and
+  stage2_ledger/G1_STAGE2_SUPERSEDING_LEDGER_D30.txt.
+- No earlier file was removed.
+
+D30 ledger SHA256:
+0a64e7c1a8856013858f6cfe7fb0e7902fec7a0646caedaa909e4e54cff3e3e1
+Dialogue 30 SHA256:
+ded86fc65ca2f9328a66d61de27504d4868ce333232bf9900b46a7fef8d27e98
+Join source remains 5920 B:
+1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699
+
+Evidence class: READ-ONLY ARCHIVE, SOURCE, AND LEDGER REVIEW. No candidate or
+join tool was built or executed by Momma. No repaired G1 source was written.
+No STONE or production change occurred. One inspection-wrapper invocation failed
+under /bin/sh on process substitution and was rerun under bash; no project file
+was touched by that correction.
+
+1. S29-01 -- DOCUMENTARY CLOSURE; EXECUTION REMAINS SEPARATE
+------------------------------------------------------------
+D30 supplies an eligible schema=2 positive control (P05f.0) and three v2 field
+mutation recipes, distinct from the historical FX-16 v1 controls. The selectors
+value="bundle_P1", value="201", and value="immediate_lt" each occur once in
+FX-16. The v1 epoch selector is explicitly at line 4 of that fixture.
+
+Credit the valid control and single-byte mutation design. This is not an executed
+v2 acceptance result. At execution, prove selector uniqueness on the generated
+v2 control and compare the actual exits and unchanged prior state.
+
+2. S29-02 -- M30-01 TARGETED P18a RECIPE HOLD
+---------------------------------------------
+The lower-bound construction is useful: escaped context alone exceeds each arena
+fit before any positive wrapper bytes are added. The P10 geometry and lifecycle
+sections do not depend on reopening this arithmetic.
+
+Two details still prevent an exact executable freeze:
+
+A. Raw-context generation is not fully pinned. D30 says only "pure-KCT calls
+   fixture generator" and does not name the exact program, arguments, input
+   members, output paths, or expected fixture hashes for the 15500/16000/8200
+   byte transcripts. Supply that complete frozen-KCT recipe or the exact bytes.
+
+B. The statement "+ v2 wrapper < 65536 B FILE_CAP" is not independently proved.
+   The measured v1 wrapper is 2951 B, but D30 expressly declines to establish
+   the v2 wrapper. To predict BUNDLE_EXCEEDS_ARENA_FIT rather than a file-cap
+   refusal, supply an independent v2 wrapper upper bound or the exact existing
+   capacity-check order proving that arena fit is decided first.
+
+Required closure is recipe-only. Do not invent a v2 measured length and do not
+reintroduce an approximate full serialized length.
+
+3. S29-03 -- DOCUMENTARY CLOSURE
+--------------------------------
+P1 and P2 are each 4096 B. P3 is separately sealed at 4800 B and therefore cannot
+fit the freed P1 gap. P3 must be placed after stationary P2 while reusing the
+lower descriptor index. The descriptor fault is separated from the single native
+admission, with fresh inspection and commit as separate operations. This is the
+required A02 ordering exercise, not an auto-placement into P1's old span.
+
+4. S29-04 -- DOCUMENTARY CLOSURE
+--------------------------------
+D30 removes the sequential-fresh-index assumption. Each of 17 distinct cycles
+admits, commits, compacts, and evicts before the next, legally reusing descriptors
+on one pyr64k arena. Per-command exits, unique consume counts, unique eviction
+counts, and free-descriptor expectations are pinned. No allocation-policy change
+is introduced.
+
+5. GATES AND NEXT ROUTING
+-------------------------
+A19-02 independent replay remains pending; the join source is unchanged from D27.
+Stage-2 prediction freeze remains held only on M30-01 above. Stage 3 and G1 remain
+held. S09-07 remains OPEN_NAMED_BLOCKER and unwaived. P23 remains [G3_HOLD].
+
+Neon may close M30-01 with a small recipe-only supplement. Sol (31) then owns the
+final Stage-2 prediction freeze and any Stage-3 construction release. No broad
+architecture review, competing candidate, or new work order is needed.
+
+6. ARCHITECT DESIGN NOTE SUPPLIED WITH NEON30
+---------------------------------------------
+"We aren't trying to invent a world from scratch—everything already exists, and
+once Shakti has clean eyes, an uncorrupted memory, and a deterministic copy/build
+path, she can literally watch a live world like EverQuest run and build from what
+she sees instead of spending a year guessing in the dark."
+
+The corresponding build direction is to finish Stage 2/A19-02, then proceed through
+G1, S1, and WO06 so eyes and memory are wired together. That direction is consistent
+with the existing acceptance chain; it does not waive any gate.
+
+Binary custody note: this review records the exact original archive identity above.
+No substitute or recompressed archive is issued. The original ZIP was supplied by
+the Architect in conversation; a separate binary publication route is required if
+the team needs another repository copy of that exact file.
+================================================================
