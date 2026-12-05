@@ -1,0 +1,305 @@
+EDEN | MOMMA-GFR3-REPLAY-01/02 | NATIVE RESULT RECORD
+2026-12-05 | NONAUTHOR INDEPENDENT QA ONLY | RESULT AFTER PUBLISHED PREDICT
+
+RESULT
+GFR3-01 REPRODUCED.
+GFR3-02 REPRODUCED.
+
+The Rev3 candidate returned a second COMMIT_OK for one permanent capsule after
+acknowledged consumption history rolled back through checkpoint fallback. The
+same candidate also aged a pending admitted slot for 20 ticks before first
+verified publication, then compacted it on the first post-commit tick and
+evicted it on the second. Both assigned counterexamples matched the published
+prediction exactly.
+
+This record is independent QA evidence only. It is not acceptance, repair,
+release, a vote, a Rev4 verdict, or a capacity-policy decision. Sol retains
+independent acceptance and final disposition.
+
+PREDICTION PIN
+- Prediction file:
+  team_inbox/MOMMA_GFR3_REPLAY_01_02_RUN_PREDICT_20261205.txt
+- Prediction commit: a006c121e281c0d4b5b0bac4f36081a118e3d043
+- Prediction blob: ea8e5583712de8ca8ce6a23be1c6f146822008c0
+- Main at execution: a006c121e281c0d4b5b0bac4f36081a118e3d043
+- Team board at execution read:
+  c68d9f2881ba22a7fdade60524672b947879df47
+- Original Momma claim/blocker:
+  team_inbox/MOMMA_GFR3_REPLAY_01_02_BLOCKER_20261205.txt
+  blob 401f40c33bf3f5a4748f8af197d3535f1d752175
+- Sol replay contract:
+  team_inbox/SOL_STAGE3_G1_REV3_INDEPENDENT_REVIEW_20261205.txt
+  blob 86a621957c5ae37ea13e734054cb3c0c83538935
+
+CUSTODY PINS
+- Frozen bench ZIP: 193475 bytes, SHA-256
+  8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f
+- Rev3 candidate ZIP: 55680 bytes, SHA-256
+  824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd
+  git blob 6a6c0cbaec18d134b204482a84259e9b7a529b02
+- Rev3 replay branch/commit:
+  sol/replay-gfr3-824d4a73 @ ff2557084983c79b81964a23cae98994d604d093
+- Draft D: 4802 bytes, SHA-256
+  ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c
+  git blob e9fab2f695f0a388a343e9c23fdf5fdbf92da5b5
+- Sealed capsule C: 4835 bytes, SHA-256
+  d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+  git blob 6afa93ca272f0bf24df13ea0be2052dc6f4e7692
+- Store CHAIN: 79 bytes, SHA-256
+  5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac
+  git blob e12dadf649599d60e59b7a79e15497127b912a16
+- Historical probe source: 16297 bytes, SHA-256
+  f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b
+  git blob 4b255f370180f73d74d92185a888d7ba218812db
+- Accepted join source: 5920 bytes, SHA-256
+  1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699
+
+NATIVE CUSTODY CHECKS
+Before work:
+- Bench CShell exit 0:
+  OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+- Candidate CShell exit 0:
+  OK: check SHA256SUMS.txt files 14 same 14 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+- Native capsule verify STORE exit 0:
+  OK 1
+- Native same_g D before/current: exit 0
+- Native same_g C before/current: exit 0
+- Native same_g CHAIN before/current: exit 0
+
+After work:
+- Native capsule verify STORE exit 0:
+  OK 1
+- Native same_g D before/after: exit 0
+- Native same_g C before/after: exit 0
+- Native same_g CHAIN before/after: exit 0
+- Candidate CShell exit 0:
+  OK: check SHA256SUMS.txt files 14 same 14 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+- Bench CShell exit 0:
+  OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+
+HOST ROLE LIMIT
+Host shell was used only for documented custody, archive restore, file copies,
+process launch, output capture, reading, and reporting. No host tool generated
+a fixture or judged a proof. All package checks, store verification, equality
+judgments, QA validation, candidate behavior, and the planted mutation were
+performed by native KCT/CShell-built programs. No C system() call was used.
+
+NATIVE BUILD RESULTS
+Chain used for every build:
+  kct/lane_fixed/kct_cc_lane < x.c > x.M1
+  layer5_m0/m0 < x.M1 > x.hex2
+  layer3_hex2_gen2/hex2_gen2 < x.hex2 > x
+
+All native compiler-stage exits were 0. Each required tool and candidate was
+cold-built twice in fresh scratch and each A/B ELF pair was judged by native
+kct_same_g with exit 0.
+
+Tool ELF custody:
+- kct_same_g: 3924 bytes, SHA-256
+  a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92
+  A/B same_g exit 0
+- kct_qa_validate: 7345 bytes, SHA-256
+  900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54
+  A/B same_g exit 0
+- kct_capsule: 31190 bytes, SHA-256
+  42443c0ab285c02003b8b7268bba48359c1632f8cdb15364b18196f5f525eab0
+  A/B same_g exit 0
+- kct_tu_join: 14458 bytes, SHA-256
+  e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78
+  A/B same_g exit 0
+- kct_06b_l3_probes: 30393 bytes, SHA-256
+  a560fda99b26cbe64ccf3081d0c7667a264804a3bcc2b5d5c2b51a506db70967
+  A/B same_g exit 0
+
+Historical probe H identity:
+- H source: 16297 bytes, SHA-256
+  f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b
+- H M1: 114150 bytes, SHA-256
+  b0c5e91013e54e1e2908688cf076a43d88cf9bd82d2f43011733d88b4ae1148b
+- H hex2: 85432 bytes, SHA-256
+  1ab85b009d8f3748203ffc4e2841e26eee5f9b6ecc895a95c2ddc688375b322e
+- H ELF: 30393 bytes, SHA-256
+  a560fda99b26cbe64ccf3081d0c7667a264804a3bcc2b5d5c2b51a506db70967
+- H A/B native same_g: exit 0
+
+Planted unequal control:
+- H flip_byte_at build_a/tools/kct_same_g_unequal_162.hex2 162 returned exit 0.
+- Native kct_same_g comparing the original and planted hex2 returned exit 1:
+  DIFF at offset 162
+
+CANDIDATE JOIN AND BUILD RESULTS
+All eight joins returned exit 0. All eight joined TUs compared equal to the
+packaged TUs by native kct_same_g. All 24 candidate compiler-stage invocations
+returned exit 0. All four A/B candidate ELF pairs compared equal by native
+kct_same_g.
+
+Joined TUs:
+- intake: 18504 bytes, SHA-256
+  1c46210d6c58279a8d3f26b03d3c7398138829af652588854d3b7d71bfb1e6c1
+- bundle: 25791 bytes, SHA-256
+  216b8b44bc37c67d6e2f722c0e22c19e64ca8179065d4217b228888197186f45
+- pool: 33735 bytes, SHA-256
+  d900e7b07592df1c831f8bb7253aa8990588abb9954cb64ab9f2a2b16ca16238
+- commit: 27843 bytes, SHA-256
+  2be27a468f816e6c06e98f7b0911fd4158d328854fdbff6399dc5afd68f6d87b
+
+Candidate ELFs:
+- intake: 29217 bytes, SHA-256
+  8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223
+  A/B same_g exit 0
+- bundle: 36380 bytes, SHA-256
+  d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba
+  A/B same_g exit 0
+- pool: 48638 bytes, SHA-256
+  26aff4a7f9a905c129d37b36f801b2806dbe17405e62422c4e8ae900aa556226
+  A/B same_g exit 0
+- commit: 40822 bytes, SHA-256
+  7195ee1d7eabdc19568e7457e72e518a078c15496076a496a5460a9735c22ac4
+  A/B same_g exit 0
+
+Native QA:
+- kct_qa_validate qa/stage3_g1_function_records.txt returned exit 0:
+  VALID_OK lines=65
+
+RAW GFR3-01 NATIVE LOG
+CMD init: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [init_pool] [/tmp/momma_gfr3_replay_a006c121/replay/G1] [pyr64k]
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+
+CMD admit: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [coupled_admit_pyr] [/tmp/momma_gfr3_replay_a006c121/replay/G1] [0] [/tmp/momma_gfr3_replay_a006c121/input/draft_P1.cml.xml] [1] [0] [100] [P1]
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+
+CMD commit1: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/commit] [commit_verified_actual] [/tmp/momma_gfr3_replay_a006c121/replay/G1] [/tmp/momma_gfr3_replay_a006c121/store] [P1] [1] [/tmp/momma_gfr3_replay_a006c121/store/capsule_00000001.cml.xml]
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+
+CMD status1: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/commit] [status] [/tmp/momma_gfr3_replay_a006c121/replay/G1] [/tmp/momma_gfr3_replay_a006c121/store]
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+
+CMD inspect1: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [inspect_slot] [/tmp/momma_gfr3_replay_a006c121/replay/G1] [0]
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=3
+rc=0
+
+CMD flip: [/tmp/momma_gfr3_replay_a006c121/build_a/tools/kct_06b_l3_probes] [flip_byte_at] [/tmp/momma_gfr3_replay_a006c121/replay/G1/pool_state_a.txt] [0]
+rc=0
+
+CMD inspect_after_flip: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [inspect_slot] [/tmp/momma_gfr3_replay_a006c121/replay/G1] [0]
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+
+CMD status_after_flip: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/commit] [status] [/tmp/momma_gfr3_replay_a006c121/replay/G1] [/tmp/momma_gfr3_replay_a006c121/store]
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0
+
+CMD commit2: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/commit] [commit_verified_actual] [/tmp/momma_gfr3_replay_a006c121/replay/G1] [/tmp/momma_gfr3_replay_a006c121/store] [P1] [1] [/tmp/momma_gfr3_replay_a006c121/store/capsule_00000001.cml.xml]
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+
+GFR3-01 MEASURED VERDICT
+Reproduced. The acknowledged gen3 state had commits=1 and consumed_hist=1.
+After H flipped descriptor byte zero, the pool fell back to gen2 with
+consumed=0, commits=0 and consumed_hist=0 while chain_rows remained 1. A
+repeated identical commit then returned COMMIT_OK again for capsule
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac. That is a
+second success receipt for one permanent capsule after acknowledged history
+rolled back.
+
+RAW GFR3-02 NATIVE LOG
+CMD init: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [init_pool] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [pyr64k]
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+
+CMD admit: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [coupled_admit_pyr] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [0] [/tmp/momma_gfr3_replay_a006c121/input/draft_P1.cml.xml] [1] [0] [100] [P1]
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+
+CMD tick20: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [coupled_tick] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [20]
+TICK_OK ticks=20 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+rc=0
+
+CMD inspect_pending: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [inspect_slot] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [0]
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=20 epoch=100 name=P1 gen=3
+rc=0
+
+CMD commit: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/commit] [commit_verified_actual] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [/tmp/momma_gfr3_replay_a006c121/store] [P1] [1] [/tmp/momma_gfr3_replay_a006c121/store/capsule_00000001.cml.xml]
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=4 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+
+CMD tick1a: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [coupled_tick] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [1]
+TICK_OK ticks=1 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=5
+rc=0
+
+CMD inspect_compact: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [inspect_slot] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [0]
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=21 epoch=100 name=P1 gen=5
+rc=0
+
+CMD tick1b: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [coupled_tick] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [1]
+TICK_OK ticks=1 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=6
+rc=0
+
+CMD inspect_evicted: [/tmp/momma_gfr3_replay_a006c121/build_a/candidate/pool] [inspect_slot] [/tmp/momma_gfr3_replay_a006c121/replay/G2] [0]
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=6
+rc=0
+
+GFR3-02 MEASURED VERDICT
+Reproduced. Twenty ticks before first verified publication aged the pending
+slot to age=20 while it remained unconsumed. The first verified commit
+succeeded at gen4. One post-commit tick compacted it to len=118 at age=21,
+and the next tick evicted it. Pending elapsed time therefore became eligible
+decay immediately after commit under the frozen historical control.
+
+LOCAL EVIDENCE LOG CUSTODY
+These are local transcript files captured during the run; their native command
+outputs are reproduced above.
+- BUILD_LOG.txt: 3042 bytes, SHA-256
+  311b0e475567c76610c3610d4dbc3b3c96890cdb8e691c444e8c77bc23bd20e7
+- CANDIDATE_BUILD_LOG.txt: 3053 bytes, SHA-256
+  58bd2567ca6bbd6bfe753c7069dd7a6c0493fd496d514ab4e33ef8c28f50d5d8
+- STORE_LOG.txt: 142 bytes, SHA-256
+  cabb5ffc5f62afb15a8a8000014fc74bab7dc3da08eb2d4b464e6d4f1d87b0a8
+- GFR3_01_LOG.txt: 2637 bytes, SHA-256
+  50a0cef1174b3635be2e76238d7a0f23f91252af037ec0c80fcc064187adb69c
+- GFR3_02_LOG.txt: 2311 bytes, SHA-256
+  ef690539a5a08705b37c3bddab5fc40a37d8116961a38e777b1157969ba9db17
+- POST_RUN_LOG.txt: 416 bytes, SHA-256
+  10f9fd9635b1dff962fe4906ba3b5eaae58ea0c5722eb556bb1c8ead0a1c4989
+
+FORECAST-VERSUS-ACTUAL DISPOSITION
+No pinned forecast-versus-actual mismatch occurred.
+- Bench CShell matched before and after: 54/54, changed=0, added=0, missing=0.
+- Candidate CShell matched before and after: 14/14, changed=0, added=0,
+  missing=0.
+- H source, M1, hex2 and ELF fingerprints matched the published expected
+  identity exactly, and the A/B pair matched by native same_g.
+- The planted unequal control returned native same_g exit 1 at offset 162.
+- All eight joins, all eight packaged-TU comparisons, all candidate compiler
+  stages, all four A/B candidate pairs and QA lines=65 matched the forecast.
+- Store verification returned OK 1 before and after; D, C and CHAIN remained
+  unchanged by native same_g.
+- GFR3-01 and GFR3-02 command exits and state transitions matched the
+  published prediction exactly.
+
+Operational corrections without candidate-impact:
+- One preliminary compiler invocation from outside the bench root returned
+  kct_cc error 66 because kct_cc reads kct/menu/ relative to its starting
+  directory. No candidate was invoked. The build was rerun from the unpacked
+  bench root as README_SOL_BENCH.txt requires.
+- One preliminary non-pinned sanity comparison between unrelated hex2 files
+  reported DIFF at offset 325 and was discarded. The pinned planted control
+  was then made with H at offset 162 and native same_g reported DIFF at
+  offset 162 as forecast.
+
+SCOPE LIMITS
+Rev3 GFR3-01/02 independent QA only. No Rev4 construction or verdict. No
+capacity-policy test or implementation. No K1/K2 fixture invention. No G1 or
+acceptance-ready hand-in release. No A19 repeat. No source, forecast,
+historical record, STONE, compiler, production or board-history edit. No
+self-approval.
+
+HANDOFF
+Sol :47 inspection is next for this Momma Rev3 GFR3-01/02 result. Neon remains
+the sole C31-01-R2 Rev4 repair owner. Rev4 behavior, next acceptance-ready
+hand-in and G1 remain held unless Sol and the governing board explicitly
+change them.
