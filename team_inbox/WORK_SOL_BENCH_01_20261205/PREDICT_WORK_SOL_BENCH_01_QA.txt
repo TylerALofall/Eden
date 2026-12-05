@@ -1,0 +1,10 @@
+WORK / SOL-BENCH-01 - Chart 5 executable smoke check
+Inputs recovered unchanged from the NEON27 ZIP pinned by Eden main.
+From frozen_kct_replay, run both independent validator outputs:
+./work_a/qa_validate ../neon27_transport/readback/tools_stage2/FUNCTION_RECORDS_kct_tu_join.txt
+./work_b/qa_validate ../neon27_transport/readback/tools_stage2/FUNCTION_RECORDS_kct_tu_join.txt
+Predict each exits 0, stdout VALID_OK lines=10 per the pinned record.
+Planted wrong-format input:
+./work_a/qa_validate ../neon27_transport/readback/tools_stage2/kct_tu_join.c
+Predict exit 1, stderr ERR line 1: expected 9 fields, no stdout.
+This checks the validator executable and record only. No join execution.

@@ -1,0 +1,23 @@
+WORK / SOL-BENCH-01 - native seat check, predicted before execution
+Input archive SHA256 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f
+Frozen source pin 245d6b36b1317507eb4f10c71932af9cf91cf276
+Reference diagnostic and expected ELF bytes: Sol receipt at 85f8e478d01cef9b331fc46ce2669a9602f0ae0b.
+
+From the extracted root (frozen_kct_replay), predict:
+1. Native CShell: printf 'check BENCH_MANIFEST.sha256\n' | ./kct/team/tools/kct_cshell
+   Exit 0, files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0.
+2. Two builds each of kct/shakti/loop/brick1/kct_same_g.c and validators/kct_qa_validate.c.
+   Each starts with no output files. For each distinct OUT, expected exits 0/0/0:
+   ./kct/lane_fixed/kct_cc_lane < SOURCE > OUT.M1
+   ./layer5_m0/m0 < OUT.M1 > OUT.hex2
+   ./layer3_hex2_gen2/hex2_gen2 < OUT.hex2 > OUT
+   Use a/b outputs under work_a and work_b. Give only generated ELFs execute permission.
+   same_g predicted 3924 B SHA256 a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92.
+   QA predicted 7345 B SHA256 900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54.
+3. ./work_a/same_g work_a/same_g work_b/same_g -> exit 0, silent.
+   ./work_a/same_g work_a/qa_validate work_b/qa_validate -> exit 0, silent.
+   ./work_a/same_g work_a/qa_validate validators/kct_qa_validate_a -> exit 0, silent.
+   ./work_a/same_g work_b/qa_validate validators/kct_qa_validate_b -> exit 0, silent.
+   ./work_a/same_g layer3_hex2/hex2 layer3_hex2_gen2/hex2_gen2 -> exit 1, DIFF at offset 162.
+4. Rerun native CShell, preserving the first report before replay. Same counts, exit 0.
+Scope: independent bench access and byte comparison only. A19-02 join stays with Momma.

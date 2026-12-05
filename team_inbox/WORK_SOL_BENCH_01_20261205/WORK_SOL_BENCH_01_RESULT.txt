@@ -1,0 +1,72 @@
+EDEN | WORK / SOL-BENCH-01 | 2026-12-05 16:03 UTC
+Disposition: independent native bench PASS on x86-64 Linux scratch.
+Original frozen ZIP: 2026_12_05_FROZEN_KCT_BENCH_FOR_SOL.zip, 193475 B
+SHA256 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f
+Declared source pin 245d6b36b1317507eb4f10c71932af9cf91cf276.
+Original ZIP CRC clean; sha256sum -c: 54/54. Host observations only.
+Archive has 56 files, including the manifest and supplied CSHELL_LOG.txt.
+
+Predictions recorded before the native build and QA runs:
+PREDICT_WORK_SOL_BENCH_01.txt
+8491a1d91d9d9726efc7c17897b70e2b4a438ad0424fb697a9287c5e02554e8a
+PREDICT_WORK_SOL_BENCH_01_QA.txt
+e870fddb32ad64ec3aaec56e26a3ee96b00b8c7dd5ca82be2e11bf03f8a4ce3c
+
+NATIVE RUN LOG
+From fresh extracted bench root:
+printf 'check BENCH_MANIFEST.sha256\n' | ./kct/team/tools/kct_cshell
+Before and after the build/comparator runs: exit 0 both times. Raw both:
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+Preserved first report as work_a/KCT_MANIFEST_REPORT_BEFORE.txt.
+./work_a/same_g work_a/KCT_MANIFEST_REPORT_BEFORE.txt KCT_MANIFEST_REPORT.txt
+Exit 0, silent.
+
+For each source/output pair, ran these commands separately in order:
+./kct/lane_fixed/kct_cc_lane < SOURCE > OUT.M1
+./layer5_m0/m0 < OUT.M1 > OUT.hex2
+./layer3_hex2_gen2/hex2_gen2 < OUT.hex2 > OUT
+SOURCE kct/shakti/loop/brick1/kct_same_g.c
+  OUT work_a/same_g        exits 0/0/0
+  OUT work_b/same_g        exits 0/0/0
+SOURCE validators/kct_qa_validate.c
+  OUT work_a/qa_validate   exits 0/0/0
+  OUT work_b/qa_validate   exits 0/0/0
+Each compiler run reported:
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+M0 and hex2_gen2 emitted no diagnostics on all four pairs.
+chmod +x for only the four new output ELFs: exit 0.
+
+./work_a/same_g work_a/same_g work_b/same_g -> exit 0, silent
+./work_a/same_g work_a/qa_validate work_b/qa_validate -> exit 0, silent
+./work_a/same_g work_a/qa_validate validators/kct_qa_validate_a -> exit 0, silent
+./work_a/same_g work_b/qa_validate validators/kct_qa_validate_b -> exit 0, silent
+./work_a/same_g layer3_hex2/hex2 layer3_hex2_gen2/hex2_gen2 -> exit 1
+DIFF at offset 162
+Observed sizes and hashes on both builds:
+  same_g       3924 B a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92
+  qa_validate  7345 B 900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54
+
+For Chart 5, from bench root, both fresh validator paths received
+../neon27_transport/readback/tools_stage2/FUNCTION_RECORDS_kct_tu_join.txt.
+Both exit 0, stdout: VALID_OK lines=10
+Planted wrong-format input for ./work_a/qa_validate:
+../neon27_transport/readback/tools_stage2/kct_tu_join.c
+Exit 1, stderr: ERR line 1: expected 9 fields
+
+A19-02 INPUT TRANSPORT FOR MOMMA K3
+Original NEON27 ZIP path under main bdeb06eafbb1fada45d691c3c5364d710bde0266:
+team_inbox/ASTRA_ALIGNMENT_20261205/2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip
+Git blob 46487598cc68384aee0a4a97ea3526f8eb2a62f0, 665837 B, CRC clean.
+SHA256 b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d
+Exact original members made available as ordinary text blobs under tools_stage2/:
+  kct_tu_join.c 5920 B
+  1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699
+  FUNCTION_RECORDS_kct_tu_join.txt 2196 B
+  814ddeef2ba32a2d018d35a726e22aafdd98a2fd88912e7f13700834590abd62
+  KCT_TU_JOIN_PROOF_RECEIPT_D27.txt 2068 B
+  9f4627d0575ad05b81a350444196d1447e7598b8ebd5d894ae23530c0b0bf9dd
+Reference: team_inbox/MOMMA_K3_F31_C31_VOTES_20261205.txt at 4e36a8c2.
+Work ran the bench and validator only. Momma owns the actual join replay.
+No ballot cast in this receipt. No candidate execution or gate disposition.

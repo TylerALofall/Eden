@@ -1,0 +1,30 @@
+========================================================================
+A19-02 UPDATED PROOF RECEIPT -- kct_tu_join.c (C26-03 & C26-06, NEON 27)
+========================================================================
+Source file:       tools_stage2/kct_tu_join.c (5920 B)
+Source SHA-256:    1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699
+Frozen KCT build:  kct_cc_lane | layer5_m0/m0 | layer3_hex2_gen2/hex2_gen2
+Double-build:      Pass A == Pass B (cmp=0), 4189 .hex2 lines, 14458 B ELF
+ELF SHA-256:       e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78
+Zero ELFs in ZIP:  YES (binary stays in scratch; independent Sol acceptance)
+
+Executed Proof Battery (C26-03 Native LF & Pure-KCT kct_same_g Verification):
+- T_131072_LF:  rc=0, kct_same_g=0, TU_JOIN_OK inputs=2 bytes=131072 sha256=2e73ff3a5f513e6df2d6ccadbd852a80561d15ec65231e7ee627e7e75ce6abda
+- T_131073:     rc=1, output absent=1, REFUSED reason=OVER_CAPACITY
+- T_NO_LF:      rc=1, output absent=1, REFUSED reason=MISSING_TRAILING_LF
+- T_EMPTY_IN:   rc=1, output absent=1, REFUSED reason=MISSING_TRAILING_LF
+- T_ALIAS:      rc=1, REFUSED reason=OUT_ALIAS_INPUT
+- T_EXISTS:     rc=1, REFUSED reason=OUT_EXISTS_OR_OPEN_FAIL
+- T_LIB_JOIN:   rc=0, kct_same_g=0 (kct_argc.c + kct_arg.c -> 2372 B sha256=f9e51c173b3f7fb3e1db60d3fc2b1348cb611e4620e47d3aaa40c1ef97de8201)
+
+Pure-KCT Caller Contract (Zero Host Shell Judges):
+- Stage 3 build harness checks immutable inputs and assembled TU equality
+  strictly via frozen pure-KCT kct_same_g (never host shell text utilities).
+- kct_tu_join.c natively enforces non-empty trailing-LF (0x0A) on every input
+  before O_CREAT|O_EXCL output creation.
+- Caller MUST NOT invoke kct_cc_lane if kct_tu_join returns nonzero.
+
+Chart 5 QA Validator Status (C26-06):
+- Function records: tools_stage2/FUNCTION_RECORDS_kct_tu_join.txt (9/9 complete)
+- Validator status: EXECUTED (/working_dir/c_5fb34baec2fda5a5/tmp/sol_qa_helper/work/kct_qa_validate_a): VALID_OK lines=10
+========================================================================
