@@ -1,0 +1,39 @@
+CARDS 046 / 051 / 052 / 061 / 072 - ARCHITECT MEMORY PROFILE RULING 5
+2026-12-05 | Design configuration directive; not a construction release.
+Architect: "If it's ram on my phone I want 2 gb if it's on a cpu 8 gb that runs on most places so if we can leave that loose or does that have to be decided ?"
+Read with R3 fa6c6e6c2b2170c87e9a962b52b2916a672c6fb5 and R4
+6d90acec3a38e40ec1eadb6bada9633182620a4b.
+
+PROPOSED CONFIGURATION CONTRACT FOR ARCHITECT'S STATED TARGETS
+MOBILE convergence working arena target: 2 GiB = 2147483648 bytes.
+DESKTOP convergence working arena target: 8 GiB = 8589934592 bytes.
+Individual temporary sensory payload ceiling: 128 MiB = 134217728 bytes.
+Binary units follow the preceding MiB/GiB discussion.
+These are configurable target budgets, not a claim that every host can
+provide them or a requirement to hard-code a single total. No actual
+phone entitlement or desktop physical-memory availability is verified.
+Host platform must demonstrate usable budget including non-arena overhead;
+mobile OS process limits may be below physical RAM. An unsupported selected
+profile must be reported/refused before normal execution, not silently
+substituted with a smaller configuration.
+
+Keep one C99 memory/ownership implementation. Select an authorized profile
+before startup using a validated configuration or boot manifest; no manual
+source edits. If KCT requires build-time fixed backing regions, derive the
+profile-specific layout through the authorized deterministic build/config
+path, not an assumed dynamic heap. Do not invent a native allocation API.
+Validate checked wide arithmetic, address bounds, alignment, nonoverlap,
+metadata and actual physical reservations, including kernel, resident
+knowledge and other protected memory. Preserve unused space and the
+128 MiB individual ceiling within each profile's actual supported geometry.
+Record configuration identity with every relevant build/run/forecast.
+Replay on equal configuration and inputs; different capacities can have
+different pressure outcomes and must not be asserted byte-equal.
+Do not resize or change capacity mid-run without a separately approved
+transition contract. Preserve prior permanent history and resident/pending
+protection across restart. Exact layout and metadata/reserve accounting
+remain to be prepared by M37/Duet-Q3, Momma and Work under existing scope.
+
+No new production implementation, compiler/STONE edits, gate release,
+capacity-policy adoption, or G1 repair change. Existing CAP-T01..T18 and
+independent native acceptance remain in effect.
