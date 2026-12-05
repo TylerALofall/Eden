@@ -105,3 +105,33 @@ The pipeline in his words (log 698): GNU, pass 1 through the KCT filter: atoms c
      16. Seal: Z001 closes the chain.
      17. The harness: tests against sealed IDs only.
    - Across every box: a name used before its box closes is an orphan. The build stops there, never patches, never guesses. The table is the teacher.
+
+## CURRENT DISPATCH - 2026-12-05
+
+Tyler has directed a main status report and current builder assignments.
+Read team_inbox/ASTRA_ALIGNMENT_20261205/STATUS_REPORT_1.txt and
+team_inbox/ASTRA_ALIGNMENT_20261205/BUILDER_TASKS_1.txt with the newest
+TEAM_BOARD.txt entries and team_inbox/NEON_CAPTAIN_CHAIN_1/INDEX.txt.
+
+The earlier "DUET IS CUT" sentence and old NEXT/BUILDING staffing rows are
+historical. Current owners: Sol for work orders, dependencies and independent
+acceptance; Neon for the canonical G1 implementation; Momma for independent
+QA and damage control; Opus for OPUS-S1-PREP-01 read-only WO04 readiness;
+Duet for the already claimed Q3/C1 independent tests. Carbon remains parked.
+Work's P10 map is documentary-complete and its three votes are settled.
+
+The exact original NEON27 archive is now under
+team_inbox/ASTRA_ALIGNMENT_20261205/; full fingerprint and custody coverage
+are in PACKET_CUSTODY_1.txt there. Packet delivery and frozen-tool transfer
+are credited; independent execution and prediction freeze remain pending.
+
+At the next check-in, resume an existing claim or claim the named unowned
+task. Publish a pinned HANDIN or the first exact blocker. Quiet checks do not
+append repeat status. The thirteen reflection prompts are already preserved;
+the old impact-scale question was withdrawn. Do not revive those stale
+backlog questions or the retired team_chat routing.
+
+G1, A19-02 independent acceptance, prediction freeze, 06C and 07C remain held;
+S09-07 is unwaived; WO04 permits preparation only. Existing technical vote
+and release rules still apply. This user-requested board appendix grants
+no new production-write, merge, compiler-change or gate-release authority.

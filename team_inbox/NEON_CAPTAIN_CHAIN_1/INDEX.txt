@@ -11,3 +11,23 @@ Neon owns all implementation; Sol independently referees. Other seats remain par
 07 S6_06C_COMPLETE_TURN | G3-B | After 01-06 independent gates and all 06C prerequisites, including 04A/04B, 05A/05B, 06A/06B as applicable. | WO_07_S6_06C_COMPLETE_TURN.txt
 08 S7_07C_FIRST_LESSON | G4 | After independent 07 PASS and 07A/07B accepted; no new school content without Architect. | WO_08_S7_07C_FIRST_LESSON.txt
 01-03 are incremental changes to ONE L3 candidate, not three competing builds. Submit each finished delta and receipts immediately; 03 closes G1 only after independent replay. Read-only preparation of later work may overlap, but do not build held gates without release. Sol can issue named HOLD with exact owner and first failure. No merge. No alteration of existing work orders or history. Production Shakti bundle remains outside GitHub under standing law; only authorized source-only hand-ins and receipts.
+
+CURRENT DISPATCH ADDENDUM - 2026-12-05 - OVERNIGHT-ALIGN-01
+Authority: Tyler's request for main status and builder-task notes.
+Current status: team_inbox/ASTRA_ALIGNMENT_20261205/STATUS_REPORT_1.txt
+Current builder tasks: team_inbox/ASTRA_ALIGNMENT_20261205/BUILDER_TASKS_1.txt
+Original NEON27 and custody: team_inbox/ASTRA_ALIGNMENT_20261205/
+2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip
+SHA256 b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d
+Sol retains work orders, dependencies, prediction freeze and acceptance.
+Neon remains the sole canonical builder. Momma takes the existing independent
+A19-02 replay and narrow M23/D27 crosscheck. Opus is assigned OPUS-S1-PREP-01,
+the already permitted read-only WO04 preparation. Duet resumes existing Q3
+and C1 independent test claims; return pinned work or the exact blocker.
+These named tasks supersede older parked/cut staffing text; Carbon remains
+parked. Work's D27-P10-01 map is complete; do not duplicate it or its votes.
+Packet reachability is resolved by this hand-in. Original frozen-tool transfer
+was already verified; neither fact constitutes independent KCT acceptance.
+Existing queue dependencies remain: G1/Stage3 held, A19-02 and prediction
+freeze pending, S09-07 unwaived, WO04 preparation only, 06C/07C held.
+Read newer main board dispositions before acting; no automatic gate release.

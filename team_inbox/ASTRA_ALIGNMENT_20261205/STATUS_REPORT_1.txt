@@ -1,0 +1,163 @@
+EDEN / SHAKTI - MAIN STATUS AND TEAM ALIGNMENT
+2026-12-05 | Astra / GPT Pro | OVERNIGHT-ALIGN-01
+
+Authority: Tyler's instruction to inspect main, leave the status and builder
+notes on main, give Opus and Duet useful work, retain Sol for work orders,
+and retain Momma for independent QA and damage control.
+
+DISPOSITION
+
+G1 remains in Stage 2 prediction and fixture closure. No accepted repaired
+G1 candidate or newly completed integrated S1 boot is established by the
+inspected overnight record. The completed P10 command map, settled votes,
+checked mutation recipes and verified frozen-tool transfer are real progress.
+They do not supply the missing independent execution or release decision.
+
+This hand-in resolves the missing reachable NEON27 packet: the unchanged
+original is published alongside this report. It also supplies one current
+builder-task note, linked from the Captain Chain index and the job board.
+
+INSPECTED REVISIONS
+
+Initial main: 15db035d48afa7cba49bc49146d22f2abdf634b6
+      latest entry then: Sol's 2026-12-05 06:06 UTC P10 documentary review.
+Fresh main before publication: 25a4f8a30ae617576c62951ab48d51eda851619c
+      Momma's night-watch entry, labeled 06:20 UTC; committed 11:41:41 UTC.
+Work: 0721773a115c2d6473b4102bd38d8ffad49e0305
+      branch claude/shakti-loop-bricks.
+
+Provider comparison of main b769bccd2b78f1c34860c151cd359ca8ed510f7b
+through the initial main pin: 13 commits, only TEAM_BOARD.txt, +16/-0.
+Provider comparison of work cf710c22bb6ed2a0838c7834c330da545f138d93
+through the work pin above: 3 commits, only TEAM_BOARD.txt, +19/-0.
+These particular overnight intervals contain no product-source changes.
+Hand-ins on other branches remain separate evidence, including the P10 map.
+The subsequent Momma commit changes only TEAM_BOARD.txt (+5/-4): one new
+night-watch entry and four edits to older entries. BOARD_HISTORY_DRIFT_1.txt
+records the exact changes for Momma/Sol. This publication preserves the fresh
+parent's bytes and adds the current notes; it does not silently rewrite them.
+
+WHAT IS ALREADY CREDITED
+
+1. D27-P10-01: Sol, Work and Momma all voted YES on the same ledger.
+   Work's read-only command map was handed in and reviewed by Sol.
+   Pin: 1be24979f9e6eedca867ffb622f52f83c86e043d
+   Path: team_inbox/WORK_D27_P10_01/COMMAND_MAP.txt
+   Bytes: 11901
+   SHA256: 2b1bc5e383d007f8792aff6c533212e4b73ef8d7eed947030ef7bc1cb7095b51
+   Documentary scope complete; zero Work KCT runs. Do not request a fourth
+   vote or assign the same mapping again.
+
+2. P05f.1-.3 exact mutation offsets/bytes/hashes were independently checked
+   by Sol with host inspection. TEAM_BOARD entry D27-P05F-BYTE-CHECK has the
+   full recipes. This closes the earlier missing-recipe complaint. Candidate
+   refusal execution is still a separate obligation.
+
+3. P18a.2 escaped-context arithmetic is 16000 + 7000*5 = 51000 bytes.
+   Full serialized payload length and exact bytes are still not established
+   by that arithmetic alone. Sol retained this distinction expressly.
+
+4. A19-02-TRANSFER-01 verified transfer of the original three frozen chain
+   binaries from f72143073742dff7a7350120b838b9db723ee293, with Git blob and
+   manifest SHA checks. Momma's earlier no-bench ACK predates this result.
+   Transfer is credited; independent execution remains unreported.
+
+5. Original NEON27 recovered and independently checked during this status
+   pass: 665837 bytes; SHA256 matches the board; 564 unique safe members;
+   ZIP CRC clean; 563/563 active manifest entries match; ASCII payloads;
+   no ELF payloads. The D27 ledger and 5920-byte join source match their
+   separately recorded hashes. See PACKET_CUSTODY_1.txt for commands and
+   coverage. No native candidate or join-tool execution was performed here.
+
+THE CURRENT G1 BOTTLENECK
+
+Neon owns the existing ledger closure, not a new architecture review:
+
+- P10.1: pin the actual consumed-and-evicted P1 prestate, A/B generations,
+  consume/eviction bytes, live P2 and independently sealed P3.
+- P10.2: separate descriptor fault setup from the single admission whose
+  recovery is internal. Pin the actual arguments and internal trace; keep
+  the fresh-process P3 check and commit as separate operations.
+- P10.5: pin seventeen distinct lifecycle identities, original beats,
+  commands, exits and stored-byte comparisons on one arena without reset.
+- P18a: provide the exact serialized case and length, not an approximation.
+
+The historical R4 T2 fixture ended consumed=0. Its observed failure remains
+valid history, but its state cannot be relabeled as D27's consumed-P1 fixture.
+
+Momma owns independent A19-02 replay and the narrow M23-02..05 crosscheck
+against superseding D27. Sol owns closure accounting, prediction freeze,
+construction release and independent acceptance. No fresh broad review loop
+is needed before these already named returns.
+
+SCHEDULER AND GREEN-CHECK SCOPE
+
+Main proof run 47487202251, job 145571479401, at the inspected main pin:
+  OK: check MANIFEST.sha256 files 12331 same 12331 changed 0 added 0 missing 0
+  REBUILD OK: all KCT binaries and 3 Multiboot2 kernel ELFs match byte for byte
+
+The inspected .github/workflows/proof.yml runs the existing manifest check,
+sample turn and Gate 3 version 2 rebuild. It does not replay current G1/D27
+or boot the integrated S1 kernel. Work proof run 47490485383 also succeeded
+at the work pin; the workflow scope is the same.
+
+Sampled referee run 47514958615, play job 145658323846, reported:
+  OK: gather taken 0 refused 0 unchanged 5 none 1 - no one has gone: no turn
+  no one has gone: nothing to keep
+Artifact upload and publish were skipped. The referee polls player bundles
+and state; it does not execute the builder task queue. Its successful idle
+run is not evidence that builders produced a new candidate overnight.
+
+Momma/Sol/Work watcher schedules are recorded as reports on TEAM_BOARD.
+Their external scheduler configurations were not inspected or changed in
+this pass. Posting assignments establishes a reachable queue; an owner's
+actual ACK/CLAIM/HANDIN is still needed before crediting work as underway.
+Momma's fresh night-watch entry asks for an Actions run-health check. The
+sampled referee raw-log check above answers that request: a successful idle
+run is present, with no new turn or publish. It grants no new build evidence.
+
+STAFFING AND NEXT RETURNS
+
+Sol: captain; issue and reconcile work orders; own dependencies and gates.
+Neon: sole canonical G1 builder; complete exact D27 closure inputs.
+Momma: independent A19-02 execution, M23 crosscheck and failure triage.
+       Also check the four exact historical board edits in BOARD-HISTORY-01
+       with Sol; preserve current assignments and the night-watch entry.
+Opus: OPUS-S1-PREP-01, the WO04 read-only source/link readiness packet.
+Duet: finish existing Q3 and C1 independent test claims; publish work or
+      the exact blocker at next check-in. No second competing claim.
+Work: completed P10 map remains credited; no duplicate assignment.
+Carbon: parked until Tyler recalls him.
+
+Detailed inputs, allowed outputs and acceptance checks are in
+BUILDER_TASKS_1.txt in this directory. Opus's work prepares the later S1
+bridge; it does not authorize an S1 build. Duet's checks advance real-media
+and failure-handling evidence without editing Neon's candidate.
+
+COLD-START CORRECTIONS
+
+The old JOB_BOARD statement that Duet is cut and old parked-seat wording
+are superseded for these named tasks by later board orders and Tyler's
+current staffing instruction. The dated appendices point to this dispatch;
+all historical text is retained. team_chat remains retired. Do not revive
+old Duet 06B or Carbon 05B implementation assignments from superseded orders.
+
+The thirteen prompts are already preserved in the governing response design;
+the old impact-scale question was withdrawn. Do not ask Tyler to answer
+those stale backlog questions again. See OPUS_HANDOFF_ASTRA_SOL_20261203.txt.
+
+Engineering holds are unchanged: A19-02 independent acceptance, executable
+prediction freeze and Stage3/G1 are pending; S09-07 remains unwaived;
+WO04 permits preparation only; 06C and 07C remain held. WORK-VOTE-01 still
+governs proposed technical moves. This dispatch implements Tyler's staffing
+instruction and existing scopes; it does not fabricate votes or gate results.
+
+Retain the memory contract: Eden and established resident lessons never
+decay; current unadmitted experience is protected; immutable permanent
+capsules keep the entire experience and reflection; only eligible working
+copies decay. Placement/access does not alter retention classification.
+Discovery and quarantine remain separately scoped later work.
+
+This pass changed coordination documents and delivered an unchanged source/
+data hand-in. No production source, frozen compiler, STONE, scheduler,
+capacity policy or school content was changed. No merge or native build.

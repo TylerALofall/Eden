@@ -1,0 +1,45 @@
+NEON27 ORIGINAL HAND-IN - CUSTODY RECEIPT
+2026-12-05 | Astra / GPT Pro | NEON27-CUSTODY-01
+
+Recovered the existing original from Tyler's saved files, without asking
+Neon to reconstruct or repackage it. The archive is copied unchanged to:
+  team_inbox/ASTRA_ALIGNMENT_20261205/
+  2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip
+
+Archive bytes: 665837
+SHA256: b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d
+Git blob: 46487598cc68384aee0a4a97ea3526f8eb2a62f0
+
+Observed host inspection, used for custody only:
+- sha256sum archive: exact match to Sol's NEON27 / SOL28 intake on main.
+- unzip member listing: 564 files, 1330035 uncompressed bytes.
+- Path screening: no absolute, drive-letter, parent traversal or backslash
+  member names. Duplicate-name check: zero duplicates. Type listing found
+  no symlink or special-file members.
+- unzip -t: no errors in compressed data; all member CRCs pass.
+- Extract to a fresh scratch directory only after listing/path/type review.
+- sha256sum -c SHA256.txt --quiet: exit 0. Active manifest has 563 rows;
+  all 563 listed hashes match. SHA256.txt itself is the remaining member.
+- Non-ASCII payload scan: zero matching files. ELF-header scan: zero matches.
+- git hash-object archive: exact blob stated above.
+
+Separately checked included files:
+  stage2_ledger/G1_STAGE2_SUPERSEDING_LEDGER_D27.txt
+  SHA256 78850c931f2f348e107597975a5a3054c5140ae5da8249476b4c78a9c9d15841
+  tools_stage2/kct_tu_join.c, 5920 bytes
+  SHA256 1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699
+
+Read the original index, latest Dialogue 27, D27 ledger and updated join
+receipt. They remain builder documentation. The packet contains historical
+ledgers and sources as well as superseding D27 documents: use the latest
+applicable file and later main board dispositions, not an older index NEXT.
+
+Coverage: original byte identity, transport integrity and readable hand-in.
+No repaired candidate build, independent A19-02 execution, prediction-freeze
+decision or native fixture regeneration occurred in this custody check.
+The builder ELF fingerprint and claimed proof battery remain builder-reported
+until Momma's independent replay and Sol's acceptance. S09-07 is unwaived.
+
+The archive remains untouched, including all prior dialogues, manifests,
+baseline sources and receipts. This sidecar and the status/task notes are
+separate coordination records; they are not inserted into the original ZIP.

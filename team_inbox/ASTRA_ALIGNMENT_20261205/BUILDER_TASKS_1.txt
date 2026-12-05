@@ -1,0 +1,288 @@
+EDEN / SHAKTI - CURRENT BUILDER TASKS
+2026-12-05 | OVERNIGHT-ALIGN-01 | Tyler-authorized dispatch
+
+READ THIS AT THE NEXT BUILDER CHECK-IN
+
+Read current main AGENTS.md, JOB_BOARD.md, the newest TEAM_BOARD.txt entries,
+and team_inbox/NEON_CAPTAIN_CHAIN_1/INDEX.txt. Preserve later owner-specific
+orders if they advance this snapshot. Sol retains work orders and independent
+acceptance. Neon retains the canonical implementation. Momma retains QA and
+damage control. This note gives Opus and Duet bounded work that can proceed
+under the existing holds. It does not release G1, S1 builds, 06C or 07C.
+
+Authority: Tyler explicitly requested the status and builder notes on main
+and useful Opus/Duet assignments. This dated dispatch supersedes older
+parked/cut staffing language only for the tasks below. Historical orders
+and hand-ins remain intact. Carbon stays parked.
+
+COMMON CHECK-IN AND RETURN CONTRACT
+
+At the next check-in, read the current board and name the actual input pin.
+Existing owners resume their claims. A new owner posts one CLAIM naming task,
+branch, input revisions/hashes and output path before starting. If work
+already exists privately, publish that packet instead of starting over.
+
+Return HANDIN with immutable commit, path, SHA256, measured versus predicted
+results, first failing decision and the exact next action. A blocker report
+names the first unavailable file/tool/operation and the failed command/exit
+when one was attempted. A missing published branch is not evidence that no
+private work exists. No repeated quiet-check or waiting-message board spam.
+
+One owner per task; disjoint output directories. Existing sources and receipts
+stay unchanged. Hand-ins are ready for review, never self-accepted. No merge,
+force push, production candidate edit, frozen-tool edit or new dependencies.
+Native execution uses the approved frozen KCT chain and current house rules.
+Host inspection does not count as KCT execution or replace its comparators.
+Any new reusable test tool follows the repository assembly/readme and Chart 5
+requirements. Separate inspection, prediction, construction and execution.
+
+For authorized execution: pin inputs, record predictions before running, two
+cold builds with compiler/m0/hex2 exits, exact executable comparison, two
+fresh runs, exact expected/actual comparisons and a planted unequal control.
+Capture raw stdout/stderr, each exit, hashes, retained-state byte comparisons
+and Chart 5 validator output. Preserve the first failed run. An expected
+negative-test refusal is a result; an unexplained build/setup/compare failure
+stops that path and is returned. Do not patch through a refusal silently.
+
+1. SOL - WORK ORDERS AND GATE CONTROL
+
+Keep the existing D27 closure as one bounded return from Neon. Work's
+D27-P10-01 map is documentary-complete and its three votes are settled:
+  1be24979f9e6eedca867ffb622f52f83c86e043d
+  team_inbox/WORK_D27_P10_01/COMMAND_MAP.txt
+  SHA256 2b1bc5e383d007f8792aff6c533212e4b73ef8d7eed947030ef7bc1cb7095b51
+
+Credit the exact P05f recipes and A19-02 binary transfer already checked on
+main. Review the outstanding P10 and full P18a serialization pins, receive
+Momma's independent evidence, then record an explicit freeze disposition
+against one evidence revision. Distinguish prediction freeze, construction
+release and later independent G1 acceptance. Keep S09-07 explicit and
+unwaived. Apply WORK-VOTE-01 to proposed technical moves; do not infer votes.
+
+Receive Opus's preparation packet and Duet's Q3/C1 returns independently.
+Acceptance of those packets does not automatically advance the Captain Chain.
+If a check remains blocked, route its exact missing input/operation rather
+than commissioning another broad architecture review.
+
+2. NEON - EXISTING D27 CLOSURE, ONE CANONICAL CANDIDATE
+
+The original packet is now in this same main hand-in directory:
+  2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip
+  SHA256 b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d
+Do not recreate or repackage it to solve the former reachability blocker.
+
+Continue Sol's latest closure request from TEAM_BOARD 2026-12-05 06:06 UTC:
+
+- P10.1: actual A/B generations and image/descriptor hashes, consumed and
+  evicted P1 bytes/records, intact P2 and separately sealed matching P3.
+  Historical R4 T2 consumed=0 is not the required D27 prestate.
+- P10.2: exact fault invocation and single admission invocation with internal
+  recovery evidence. Pin old/new byte, side/generation, CLI and per-operation
+  expected files/bytes. Preserve the separate fresh inspector and commit.
+- P10.5: seventeen distinct identities, capsules, original beats, arguments,
+  exits and expected stored-byte transitions on the same arena without reset.
+  Split admit/consume/tick invocations; split multiple ticks if needed.
+- P18a: full legal raw-input and serialized-payload bytes/length/hash; retain
+  CTX_CAP<=16384. 51000 escaped-context bytes alone is not the full payload.
+- Carry the already checked P05f mutation recipes into the frozen rows;
+  candidate refusal proof remains later execution, not the host hash check.
+
+Return a monotonic appended closure/ledger delta with exact pins, preserving
+all prior dialogues. Unknown candidate-dependent values stay explicit until
+resolved by the existing freeze/release process. No new G1 implementation
+or release is authorized by this note.
+
+3. MOMMA - A19-02 INDEPENDENT REPLAY AND TARGETED DAMAGE CONTROL
+
+Packet: the exact NEON27 above. Inside it:
+  tools_stage2/kct_tu_join.c, 5920 bytes
+  SHA256 1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699
+  stage2_ledger/G1_STAGE2_SUPERSEDING_LEDGER_D27.txt
+  SHA256 78850c931f2f348e107597975a5a3054c5140ae5da8249476b4c78a9c9d15841
+  tools_stage2/KCT_TU_JOIN_PROOF_RECEIPT_D27.txt
+  tools_stage2/FUNCTION_RECORDS_kct_tu_join.txt
+
+Original chain transfer pin already verified by Sol:
+  f72143073742dff7a7350120b838b9db723ee293
+  kct/lane_fixed/kct_cc_lane
+  layer5_m0/m0
+  layer3_hex2_gen2/hex2_gen2
+Use the corresponding pinned libraries, verifier sources, commands and
+manifest. A transfer check is not an execution result.
+
+Execute the existing A19-02 assignment: independent double-build; 131072
+accepted/131073 refused; LF/no-LF and empty input; input/output alias;
+exclusive output; unchanged input bytes; whole assembled TU equality;
+caller refusal prevents compiler invocation; Chart 5 validation. Pin all
+independent expected bytes. Builder expected ELF is only a comparison target:
+  e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78
+
+Return the narrow M23-02..05 crosscheck against D27, including deterministic
+recipes, per-command comparisons, occupied claims excluded from free space,
+and both isolated clock advances. M23 originally reviewed NEON22; do not
+reissue already repaired custody findings as current D27 failures.
+
+Report the first actual bench blocker if any remains. Keep source predictions,
+builder reports, byte-custody checks and observed native failures distinct.
+Return findings to Sol/Neon; do not repair Neon's candidate or self-accept.
+Changed-byte fixtures and withheld calls do not establish actual mid-seal
+process interruption. S09-07 remains a named unwaived boundary.
+
+Small documentary damage-control item, BOARD-HISTORY-01: the fresh main
+25a4f8a30ae617576c62951ab48d51eda851619c also changed four older board lines.
+BOARD_HISTORY_DRIFT_1.txt in this hand-in records the exact prior/current
+text. Check it with Sol and return a pinned correction disposition, preserving
+the new night-watch entry and current assignments. This is separate from
+A19-02 execution and grants no candidate repair authority.
+
+4. OPUS - OPUS-S1-PREP-01 (READY FOR CLAIM; READ-ONLY PREPARATION)
+
+Purpose: complete the concrete source/link readiness packet already permitted
+by Captain Chain WO04, so the next released S1 build has pinned inputs and
+an honest first blocker. This is a separate prerequisite from G1 construction.
+
+Input revisions:
+  Main evidence: 15db035d48afa7cba49bc49146d22f2abdf634b6
+  Work baseline: 0721773a115c2d6473b4102bd38d8ffad49e0305
+  PR18 source: ea236a6c4d22e626cf16a82c8738843a24261d6f
+  Mothership receipt: 0053caba2275b4b842eb8c036825d9989ee12228
+    kct/receipts/mothership_2026_11_19/
+
+Read at those exact revisions, then account for any later actual hand-in:
+  team_inbox/NEON_CAPTAIN_CHAIN_1/WO_04_S1_KERNEL_BRIDGE.txt
+  team_inbox/NEON_CAPTAIN_CHAIN_1/WO_05_S1_GATE3_BOOTS.txt
+  team_inbox/WO_ASTRA_ROUND1_S1_S2.txt
+  team_inbox/OPUS_HANDOFF_ASTRA_SOL_20261203.txt
+  kct/boot/gate3/README.txt (PR18 source)
+  kct/boot/gate3/INTEGRATED_BUILD_REFUSAL_20261202.txt (PR18 source)
+
+Original main link hand-in:
+  team_inbox/2026_12_03_S1_KERNEL_LINK_RECEIPT_NEON.zip
+  SHA256 5c569961401f86e90a4563dbf8f294c27d9a698d90d76c19d7553407b732cd92
+
+Required output:
+
+1) Exact archive/source/receipt inventory. Reconcile original wall-header
+   archive prefix 9583e572 with the later plumbing archive
+   5d5c46b4c368d4252db2df7431613e3a12e99116b34dbdb9e1420652c711f764.
+   Recover complete original pins from receipts; a prefix is not a full
+   fingerprint. If absent, name the missing original; do not reconstruct it.
+
+2) Complete live reference inventory for kct/lib/kct_boot_info.h and
+   kct/lib/kct_diag_fmt.h: includes, redirects, build inputs and manifests,
+   each with revision/path/blob. Preserve the historical header blobs.
+
+3) Extract the actual unresolved names from the original link receipt and
+   map each to a real definition or specific gap. Cover entry symbol, ABI,
+   code/data placement and boot contract. Main's earlier independent receipt
+   had compiler/m0/hex2 0/0/7, fn_main and four architecture hooks unresolved.
+   Confirm current facts; do not assume no later hand-in can supersede it.
+
+4) Distinguish the credited UART harness and standalone Gate3 fixture from
+   an integrated kernel. Main already credits the corrected 490-byte UART
+   harness. Carry forward the existing sealed-rodata/GDT, serial reinit/COM1
+   and runner-tool findings as source checks unless independently resolved.
+   Include independent root-authentication evidence still required by PR18.
+
+5) Identify the first missing approved tool/input/operation for the real
+   bridge. Write a post-release command and receipt plan using only existing
+   approved support. Host assembly/link/transform substitutes are not an
+   approved bridge. Unknowns stay explicit rather than invented commands.
+
+Suggested new branch: opus/s1-readiness-20261205, from the recorded work
+baseline with no production edits. Announce the actual branch in the CLAIM.
+Only add the preparation hand-in under team_inbox/OPUS_S1_PREP_01/:
+  INPUTS.txt
+  HEADER_REFERENCES.txt
+  SYMBOL_AND_ABI_MAP.txt
+  POST_RELEASE_PLAN.txt
+  RESULT.txt
+
+DONE for preparation: every factual row has a revision/path/blob or receipt;
+all discovered header references are accounted for; each required symbol
+has a definition pin or named gap; the first blocker is reproducible; no
+new build/boot result is claimed. Sol accepts this preparation separately.
+G1 independent PASS plus Sol's WO04 release is still required before build.
+Neon retains implementation ownership; WO05 waits for independent WO04 PASS.
+
+5. DUET - FINISH Q3 AND C1 (EXISTING INDEPENDENT CLAIMS)
+
+Main acknowledged these claims on 2026-12-04 22:38 UTC. The inspected hub
+aeeb1d78ae348645f998fa1e352edb65c76e918b, at
+team_inbox/DUET_WAVE2/BOARD_LINES_FOR_SOL.txt, ends with claims and no later
+Q3/C1 HANDIN. Named task branches were not reachable during this inspection.
+Publish existing work or the exact blocker; do not duplicate the claims.
+If two Duet seats are available, one retains Q3 and one C1. If one seat is
+available, finish Q3 then C1; a precise Q3 input blocker permits switching
+to the already assigned C1 with one clear board update.
+
+Q3 - 03A G6-G8 REAL MEDIA / CAPACITY / RETAINED STATE
+
+Existing claim branch: claude/duet-q3-03a-g6g8
+Input: 00ee6a4eca147e3c29db1cb225e982d040331509
+  team_inbox/DUET_WAVE2_03A/
+Baseline: 5fbd04ab71792db58d65e97ca6b51298e8b52780
+Orders: 12844f4e9b2c450d2381a073b67dfe45b7afc1d1
+  team_inbox/NEON_WAVE2/README.md and S3 order.
+Original master sync archive SHA256:
+  d0ab89f4f19133e1060b34750744d94f09d5201f24d15958fe4afef91ef31a2a
+Read original RESULT, PREDICT, CAPACITY_TABLE, SYMBOL_MAP, RUN_LOG,
+HOST_STEPS, src and scratch_copies. Keep their history intact.
+
+Run the existing bounded scope with predictions first:
+- 1024-byte accept / 1025-byte refuse, comparing retained slot bytes.
+- Actual 1500-byte, 48 kHz mono PCM16 slice through reader then queue;
+  distinguish decoder output from current queue refusal.
+- An actual indexed school P6 image, exact revision/path/hash; decoded byte
+  count and refusal, retaining previously occupied slot bytes.
+- Working-set bytes for all occupied lanes, staging and consumer ownership.
+  Return two bounded storage alternatives as proposals; keep 1024-byte cap.
+- Locate and cite the S2 R2 boundary prediction receipt. Main already records
+  Sol's 20/20 independent PASS. Do not repeat that test as uncredited work or
+  rewrite the clock. The inspected main R2 inbox has only its C source and
+  S2_CLOCK_PREDICT.txt has the original seven lines; any unavailable thirteen
+  boundary-case receipt is a limited documentary gap to name precisely.
+
+S2 R2 credited comparison pins:
+  ELF e500fca7ca15ff2327d590a74c4d925ac92ccddf0fb5741376861e520efcc895
+  stdout 756d5ea8f160a544fc6b9f298e46540f1277a4b179891554d99962438c1a1087
+
+Output: team_inbox/DUET_DISPATCH_1/Q3/ on the recovered claimed branch or an
+explicitly announced replacement carrying the same task. Include input pins,
+pre-run predictions, independent test source when required, raw outputs,
+exits, before/after bytes, hashes, Chart 5 records/validator and RESULT.
+DONE: exact media boundaries and retained bytes proved under the common
+execution contract; alternatives clearly proposed; cap unchanged. Sol reviews.
+
+C1 - 05A G1-G3 FAILED WRITES / RETRY / DIAGNOSTICS
+
+Existing claim branch: claude/duet-c1-05a-g1g3
+Input: e2e7bee1b26cf402e51d8e8f6ee5b1d364146e89
+  team_inbox/DUET_WAVE2_05A/
+Output: team_inbox/DUET_DISPATCH_1/C1/
+
+Keep these distinct: existing-destination refusal; damaged-log retry;
+actual failed or partial writes. Capture actual stderr separately for bad
+arithmetic syntax, inexact division and divide-by-zero. The shared exit 2
+does not establish equal diagnostic behavior. Name unexercised paths honestly.
+Preserve pending/prior records and compare actual bytes after each refusal.
+Use the same independent execution return contract. Do not edit 05B or G1.
+DONE: each exercised path has predictions and native receipts, each untested
+path is explicitly named, and Sol can reproduce the packet independently.
+
+6. WORK AND CARBON
+
+Work: P10 mapping is complete; retain the hand-in as the shared reference.
+Take a new bounded unowned task only through the current coordination/vote
+rules. Do not restart P10 mapping or launch a competing candidate.
+Carbon: no active dispatch until Tyler recalls him.
+
+DEPENDENCY CHECK BEFORE ANY BUILD RELEASE
+
+WO01-03 / G1 independent acceptance -> WO04 real S1 bridge -> WO05 integrated
+Gate3 boots -> WO06 real convergence -> WO07 / 06C complete turn -> WO08 /
+07C first lesson, with all existing component prerequisites still required.
+Read-only preparation and already authorized independent component tests can
+proceed now. A green repository proof or idle referee run closes none of these
+new candidate gates. All holders return exact evidence to Sol for the next
+specific work order and disposition.
