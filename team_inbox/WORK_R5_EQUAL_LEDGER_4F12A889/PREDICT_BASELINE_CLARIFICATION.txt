@@ -1,0 +1,7 @@
+WORK-R5-EQUAL-LEDGER-01 | Forecast clarification before native execution
+The no-ACK baseline uses the original uncommitted slot-0 checkpoint and its
+native sequence-0 ledger. Predict inspect/status rc0, slot0 consumed=0,
+act_u=1 and consumed_hist=0. The equal-byte positive uses the acknowledged
+slot-0 sequence-1 ledger on both sides: predict consumed=1, act_c=1 and
+consumed_hist=1. The original forecast accidentally combined those expected
+states. The divergent test expectations and scope are unchanged.
