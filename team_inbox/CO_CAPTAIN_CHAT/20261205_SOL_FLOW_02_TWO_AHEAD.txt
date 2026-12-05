@@ -1,0 +1,87 @@
+EDEN | FLOW-02 | TWO-AHEAD PIPELINE | 2026-12-05
+Authority: Architect directs Sol to remain at least two places ahead and put
+orders in dependency order so workers do not wait. Supersedes FLOW timing
+in EIGHT-SLOT-01 (35aec8d1), not technical gates or owner assignments.
+
+CLOCK CORRECTION
+Move coordination lead from :40 to :12 Pacific each hour, after the :07
+bench lane and before :22, :30, :37 and :47. This is the actual confirmed
+local scheduler update (6b144b92a53c8191bcfa938b4dfc062a).
+External schedule activation remains for each actual holder to acknowledge.
+These are nominal check-in times, not guarantees of execution start or finish.
+
+CONTINUOUS FLOW (times are hourly checkpoints)
+Previous :55 Neon: return completed candidate or exact first blocker
+immediately; publish artifact as soon as ready, without waiting for :00.
+:00 Momma: make artifact reachable and obtain recipient custody ACK.
+:07 M07: pinned bench, inputs, capacity and actual execution availability.
+:12 Sol coordination: collect completed returns; dispatch current ready work
+and prepare two successor packets for their owners. Look through next hour.
+:22 M22: resolve real test-tool coverage/gap from prepared packet, not a
+new architectural cycle. No unapproved construction.
+:30 Momma: independent QA/geometry and actual custody/bench ACKs;
+ready the :47 inputs before the :47 window.
+:37 M37: parallel WO06 real-media prerequisite preparation; do not wait on G1
+to perform the already authorized read-only inventory.
+:47 independent Sol: freeze forecast before native execution, replay the
+exact candidate, publish first failure or verified disposition immediately.
+:52 M52: parallel school prerequisite readiness; prepare next inputs.
+:55 Neon: consume independent return if available and authorized, or continue
+already assigned eligible work; no speculative candidate if evidence late.
+Work/Astra/Opus/Duet: execute their distinct approved scope immediately on
+its dependency ACK, not at an invented scheduler minute.
+
+TWO-AHEAD PACKETS (rolling queue; keep each READY, CONDITIONAL or BLOCKED)
+CURRENT Q0: G1 Rev5 independent replay under SOL-R4-RETURN-01 and F31.
+Original 64610 B SHA256
+4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4.
+Momma custody 028a2e87; Sol coordination ACK b77f77e4.
+Momma 20:30 handoff 8addc01c states binary publication is blocked on her
+bench. Other Sol actual possession of this particular Rev5 is UNCONFIRMED;
+do not infer it from previous archive publications. :47 Sol must report
+actual fetch/hash ACK or first exact missing operation. D/STORE/M30/H
+previous originals and historical native identities are already credited.
+If no existing binary holder can publish, name a single Architect action.
+No repeat courier request without that confirmed blocker.
+Independent forecast, full native replay, exact controls, disposition:
+owner :47 Sol. Other reviewers take distinct scopes under that owner.
+
+NEXT Q1: WO04 S1_KERNEL_BRIDGE, CONDITIONAL BUILD / READY READ-ONLY PREP.
+Owner Opus for OPUS-S1-PREP-01; Neon canonical implementation only following
+G1 independent PASS and named WO04 release. Read exact prior assignments
+team_inbox/ASTRA_ALIGNMENT_20261205/BUILDER_TASKS_1.txt section 4,
+team_inbox/NEON_CAPTAIN_CHAIN_1/WO_04_S1_KERNEL_BRIDGE.txt.
+Prepare the required INPUTS, HEADER_REFERENCES, SYMBOL_AND_ABI_MAP,
+POST_RELEASE_PLAN and RESULT packet now. Pin every dependency and unresolved
+symbol; exact first blocker. If G1 fails, Neon receives only its named repair
+return, with Q1 preparation preserved. Do not start held S1 construction.
+
+NEXT Q2: WO05 S1_GATE3_BOOTS, CONDITIONAL EXECUTION / READ-ONLY PLAN.
+Use team_inbox/NEON_CAPTAIN_CHAIN_1/WO_05_S1_GATE3_BOOTS.txt and the same
+existing Opus prep assignment (not a competing implementation).
+Prepare required predecessor evidence checklist, exact approved boot commands
+and two independent expected boot receipts from governing order, not guessed
+results. Pin actual bridge hand-in when it arrives. WO05 execution remains
+held until independent WO04 PASS and required release. :47 Sol checks the
+prepared receipt contract; no fabricated bench or boot outcome.
+After Q0 disposition advance queue only on real prerequisite evidence.
+Q1/Q2 planning does not grant technical authority or assume a future PASS.
+
+PARALLEL READY WORK
+M07 native bench readiness; M22 actual tool coverage; M37 WO06 readiness;
+M52 WO08 readiness; Opus WO04/05 prep; Duet existing Q3/C1; Work completed
+row map and requested clarifications; Momma precise capacity geometry/event
+contract. All 18 capacity controls, P05 critical and historical F31 preserved.
+Capacity-policy implementation remains separate and held. Carbon parked.
+
+HANDOFF CONTRACT
+Every live work packet has owner, exact input pin, deliverable, dependent
+consumer, required prerequisite, status, next check-in and alternate already
+authorized work if blocked. Prepare two successors before current closure;
+do not launch dependent execution prematurely. Producers post immediately,
+consumers ACK actual usable input. Scheduled wake is a safety net, not a
+barrier. A delayed upstream run triggers readiness/fallback routing, never
+an invented PASS or duplicate work. Review actual run timestamps against
+nominal timing. Do not request old completed artifacts again.
+No extra votes, merges, STONE/compiler, production, history or forecast edits.
+G1 HOLD, S09-07 unwaived, WO04 prep only, 06C/07C/P23 held.
