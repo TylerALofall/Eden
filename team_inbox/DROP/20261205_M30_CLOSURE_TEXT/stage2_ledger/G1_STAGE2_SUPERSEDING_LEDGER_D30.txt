@@ -1,0 +1,101 @@
+========================================================================
+G1 STAGE 2 TARGETED S29-01..04 CLOSURE DELTA (NEON 30 FOR SOL FREEZE)
+Date:       2026-12-05 (Pacific)
+Supersedes: P05f, P18a, P10.1..2, and P10.5 in D28/D27/D25/D22 ledgers
+            (all earlier ledgers & receipts preserved verbatim as history)
+Closes:     Sol 29 S29-01, S29-02, S29-03, and S29-04 (2b53a89)
+Status:     PRE-EXECUTION FROZEN PREDICTIONS ONLY -- ZERO CANDIDATE CODE
+========================================================================
+
+1. S29-01 -- ELIGIBLE v2 POSITIVE CONTROL + v2 FIELD MUTATIONS (P05f)
+--------------------------------------------------------------------
+Distinguishes historical v1 mutations (FX-16, used for P04b schema=1
+refusal) from eligible schema=2 candidate input:
+- P05f.0  | leg16k | POSITIVE CONTROL: prepare_bundle_actual (schema=2,
+          | 13 A5 prompts, P1, rver=1, FX-04) -> draft_P1_v2.cml.xml, then
+          | verify_bundle draft_P1_v2.cml.xml FX-04 -> exit 0 VERIFY_OK schema=2
+- P05f.1v2| leg16k | verify_bundle on mutated draft_P1_v2.cml.xml: replace
+          | exact substring value="bundle_P1" -> value="bundle_P9" (1 byte
+          | '1'->'9' in identity) -> exit 1 REFUSED reason=IDENTITY_MISMATCH
+          | [PRECHECK] zero mutation; kct_same_g=0 on prior state
+- P05f.2v2| leg16k | verify_bundle on mutated draft_P1_v2.cml.xml: replace
+          | exact substring value="201" -> value="209" (1 byte '1'->'9' in
+          | epoch) -> exit 1 REFUSED reason=IDENTITY_MISMATCH
+          | [PRECHECK] zero mutation; kct_same_g=0 on prior state
+- P05f.3v2| leg16k | verify_bundle on mutated draft_P1_v2.cml.xml: replace
+          | exact substring value="immediate_lt" -> value="immediate_lX" (1 byte
+          | 't'->'X' in reflection_state) -> exit 1 REFUSED reason=IDENTITY_MISMATCH
+          | [PRECHECK] zero mutation; kct_same_g=0 on prior state
+(Historical FX-16 v1 mutations off=59/125/213 remain preserved as v1 controls.)
+
+2. S29-02 -- P18a UNCONDITIONAL ESCAPED-CTX LOWER BOUNDS (ZERO WRAPPER ASSUMPTION)
+----------------------------------------------------------------------------------
+Measured R4 v1 reference (calls_22.out -> batch_P1.ctx = 1421 B, FX-04 = 415 B,
+FX-16 = 4787 B -> v1 wrapper = 2951 B). No full-v2 ser_len is claimed as
+measured prior to Stage 3 execution. Instead, every P18a subcase uses a
+deterministic 10-call raw .ctx (<= 16384 B CTX_CAP, generated via pure-KCT
+calls fixture generator) whose ESCAPED CONTEXT BYTES ALONE strictly exceed
+the target arena fit BEFORE adding any v2 wrapper bytes (> 0 B):
+- P18a.1 | leg16k (max fit = 16384 B):
+         | raw_ctx = 15500 B (<= 16384 CTX_CAP, passes ingest_06a exit 0)
+         | containing 300 '"' chars -> XML &quot; adds +1500 B ->
+         | escaped_ctx_alone = 17000 B (> 16384 B leg16k fit by +616 B;
+         | + v2 wrapper < 65536 B FILE_CAP) ->
+         | prepare_bundle_actual -> exit 1 REFUSED reason=BUNDLE_EXCEEDS_ARENA_FIT
+         | [PRECHECK] 0 draft, 0 seal, intake_state intact
+- P18a.2 | pyr64k tier=1 use_res=0 (max fit = 49152 B):
+         | raw_ctx = 16000 B (<= 16384 CTX_CAP, passes ingest_06a exit 0)
+         | containing 7000 '"' chars (700 per DRAIN line x 10 lines) ->
+         | XML &quot; adds +35000 B -> escaped_ctx_alone = 51000 B
+         | (> 49152 B pyr64k tier=1 fit by +1848 B; + v2 wrapper < 65536 FILE_CAP) ->
+         | prepare_bundle_pyr -> exit 1 REFUSED reason=BUNDLE_EXCEEDS_ARENA_FIT
+         | [PRECHECK] 0 draft, 0 seal, pending intact
+- P18a.3 | pyr64k tier=3 use_res=0 (W_FOCUS unreserved max fit = 8192 B):
+         | raw_ctx = 8200 B (<= 16384 CTX_CAP, passes ingest_06a exit 0),
+         | 0 '"' chars -> escaped_ctx_alone = 8200 B (> 8192 B fit by +8 B) ->
+         | prepare_bundle_pyr -> exit 1 REFUSED reason=BUNDLE_EXCEEDS_ARENA_FIT
+         | [PRECHECK] 0 draft, 0 seal, pending intact
+
+3. S29-03 -- FORCED P10.1/2 GEOMETRY (REUSED LOWER DESCRIPTOR, P3 AFTER P2)
+---------------------------------------------------------------------------
+To genuinely exercise Astra A02 (reused lower descriptor index with physical
+placement AFTER stationary P2, preventing auto-placement in P1's gap):
+- Batch sizes (all schema=2, tier=1, off=auto, use_res=0):
+  P1: ser_len = 4096 B (admitted at off1, desc_idx=0)
+  P2: ser_len = 4096 B (admitted at off2 = off1 + 4096, desc_idx=1)
+  P3: ser_len = 4800 B (> P1's 4096 B freed gap! Prepared & sealed separately:
+      ingest_06a calls_P3 -> prepare_bundle_pyr P3 203 FX-04 draft_P3_v2 ->
+      kct_capsule seal -> cid=00000005, draft_P3_v2 SHA256 pinned pre-test).
+- P10.1a..e (same consumed-P1 + compacted + evicted sequence as D28):
+  After P10.1e, P1 is evicted (gap [off1, off1+4096) = 4096 B zeroed 0x00,
+  desc_idx=0 freed), P2 remains stationary at [off2, off2+4096) in desc_idx=1,
+  stm_pool is gen=4 B, evict_state is gen=1 (P1 evicted).
+- P10.2-F: kct_06b_l3_probes flip_byte_at <slot9>/stm_pool_desc_b.txt 0
+  -> exit 0 (silent); kct_same_g(pre, post) == 1 (first diff off=0); all other
+     files match P10.1e snapshot (kct_same_g == 0).
+- P10.2-A: kct_06b_l3_pool coupled_admit_pyr <slot9> <store> P3 <draft_P3_v2> 131 1 auto 0
+  -> exit 0 COUPLED_ADMIT_OK (RECOVERED_PREV_GEN=1 from valid gen=3 A +
+     evict_state gen=1 excluding P1; because 4800 B > 4096 B gap [off1,off2),
+     P3 MUST be placed physically AFTER stationary P2 at off3 >= off2 + 4096,
+     reusing freed lower desc_idx=0 while emitting successor descriptor rows
+     in strictly ascending offset order: P2 [off2] before P3 [off3]; P2 bytes
+     & offset unchanged; [off1,off2) 0x00; P1 absent; zero dup seal).
+- P10.3: fresh-process inspect_slot P3 -> exit 0 SLOT_OK (off3 >= off2+4096,
+  kct_same_g(P3_slot_bytes, draft_P3_v2) == 0); inspect_slot P1 -> exit 1 SLOT_ABSENT.
+- P10.4: commit_verified_actual P3 -> exit 0 COMMIT_ACTUAL_OK.
+
+4. S29-04 -- P10.5 17 DISTINCT LIFECYCLES WITH LEGAL DESCRIPTOR REUSE
+---------------------------------------------------------------------
+Remove any claim that B02..B16 take sequential fresh indices 1..15:
+each cycle i=1..17 (B01..B17, rid 1..10 .. 161..170, distinct schema=2
+capsules, beats 100..600) frees its descriptor at P10.5-E before B<i+1>
+starts, so coupled_admit_pyr legally reuses an available free descriptor
+(free_desc_before == 16, free_desc_after == 15 >= 2) on one continuous
+pyr64k arena without reset:
+- Every cycle i=1..17 executes 4 separate commands with per-command checks:
+  (P10.5-A<i>) coupled_admit_pyr -> exit 0 COUPLED_ADMIT_OK (unique live B<i>, kct_same_g=0)
+  (P10.5-C<i>) commit_verified_actual -> exit 0 COMMIT_ACTUAL_OK (unique consumed == i)
+  (P10.5-T1<i>) coupled_tick (beat+10) -> exit 0 TICK_OK compacted=1 evicted=0
+  (P10.5-E<i>) coupled_tick (beat+20) -> exit 0 TICK_OK compacted=0 evicted=1
+               (B<i> absent, span 0x00, free_desc_after == 16, durable eviction count == i).
+========================================================================
