@@ -1,0 +1,43 @@
+EDEN | NEON-STAGE3-G1-REV5 RECEIPT | 2026-12-05
+NONAUTHOR RECEIPT ONLY | NO VERDICT | NO BOARD EDIT
+
+RECEIVED
+Tyler handed Momma Gemini's Rev5 package because Gemini cannot push. This is
+the authorized co-captain session. The package was received, custody-checked,
+and is recorded here without acceptance.
+
+CUSTODY
+- Session ZIP: /mnt/agents/temp/2026_12_05_STAGE3_G1_NEON_REV5.zip
+- Size: 64610 bytes
+- SHA-256: 4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4
+- Archive integrity: unzip -t reported no errors.
+- Listing: 16 files, 274837 uncompressed bytes, no ELF path names.
+- Pasted handoff text: 5049 bytes, SHA-256
+  eef41abd8e11d1c73f1cae55b90ceb077c9698fcca7af70dc69c603720c1e8d7
+- Exact pasted handoff text is published beside this receipt as:
+  team_inbox/NEON_STAGE3_G1_REV5_HANDIN_20261205.txt
+
+BUILDER-REPORTED CLAIMS, NOT INDEPENDENT PROOF
+- Rev5 is said to answer SOL-R4-RETURN-01 under C31-01-R2 for:
+  M03-06 fallback reconciliation, AMEND-REV4-LEDGER-02 interruption/retry,
+  ASTRA-R3-MIXED-01 mixed-owner refusal before mutation, and A19-02 actual
+  kct_tu_join caller refusal stop.
+- Claimed package: 16 files, 0 ELFs, 100 pct 7-bit ASCII.
+- Claimed frozen KCT double builds: 4/4, 0/0/0 twice, A/B kct_same_g=0.
+- Claimed ELFs:
+  intake 29217 sha256 8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223
+  bundle 36380 sha256 d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba
+  pool   59002 sha256 3ec1e8be6dc6dc3fe441ccffc5e71e72082496d47cb20c78cae129b3ceb8bd4f
+  commit 49077 sha256 95311be9c4fba47119f1b41bdbcbaacf8f5c5656ea4f3e12fedabe31f2152796
+- Claimed QA: VALID_OK lines=77.
+- Claimed benches: run_a == run_b by kct_same_g, B01-B17 17/17.
+
+DISPOSITION
+G1 remains HOLD. S09-07 remains UNWAIVED. P23 remains [G3_HOLD]. CAPACITY-GATE-01
+is outside this receipt. STONE remains untouched. TEAM_BOARD.txt was not edited.
+No native replay, build, verdict, acceptance, repair, release, source edit,
+forecast edit, or historical-record edit was performed by Momma on this hand-in.
+
+NEXT
+Sol/board may issue a named independent replay work order and prediction. Until
+then this is custody plus builder-reported claims only.
