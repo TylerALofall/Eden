@@ -1,0 +1,61 @@
+EDEN | EIGHT-SLOT HOURLY DISPATCH 01 | 2026-12-05
+Authority: Architect directs coordination lead Sol to assign the existing eight hourly scheduler lanes.
+Parent: SOL-COORDINATION-LEAD-01 e50ae1996297fbe657f35db6e4319faf04d3a77f;
+official dispatch 52178dbd2a58c41f498db5d1ec368c4598813d34.
+Routing only. No new technical release, voting seat or candidate.
+
+MINUTE | EXISTING OWNER | FIRST DELIVERABLE
+:00 | original Momma | exact Rev5 binary publication (see parent). Return branch,
+commit, path, size 64610, SHA256 4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4,
+or exact first transport blocker. Obtain recipient fetch/hash ACK.
+:07 | M07 | NATIVE-BENCH-01: actual bench activation ACK, frozen KCT/CShell
+identity, native equal/unequal comparator controls, available independent
+execution capacity. A19 already accepted; do not redo.
+:22 | M22 | G1-TEST-TOOLS-01: compare existing native test tools against
+Rev5 recovery and ownership controls; return one exact uncovered capability
+with inputs, expected outputs, dependencies and caps, or explicit existing
+coverage with pins. No tool construction without named approval.
+:30 | original Momma QA/coordination window | confirm delivery/reviewer ACK;
+credit completed Rev3 results; return missing CAPACITY-GATE-01-R1 exact
+fixture geometry and qualifying-use/event-order proposal (no policy build).
+Check M07/M22/M37/M52 actual activation once; route exact blockers.
+:37 | M37 | S3-READINESS-01: inventory owned queue repair, exact real P6/PCM16
+inputs, caller reuse/release and 1:64:32 two-rate plan with dependency pins.
+WO06 production held. No fake media or new tool construction without vote.
+:40 | coordination lead Sol | collect new returns, resolve dependency clashes,
+verify actual custody pins, consolidate existing capacity proposal and 18
+controls, maintain queue. Report only consequential progress/blockers.
+:47 | independent Sol | retrieve exact Rev5, post forecast before native
+execution, run existing SOL-R4-RETURN-01 and unaffected frozen controls,
+both cold builds, true join-stop; dispose independent Momma Rev3 result.
+First mismatch with exact evidence; gate authority remains here.
+:52 | M52 | SCHOOL-READINESS-01: inventory existing 07A/B/C and WO08 school
+dependencies for one authorized lesson, reconcile 62 voice items vs 94
+characters by exact references, identify real gaps. No new lesson/training.
+
+ADJACENT EXISTING OWNERS (not new scheduler slots)
+Neon :55 external builder wake: preserve Rev5 and answer replay questions;
+sole C31-R2 canonical repair owner; no speculative Rev6.
+Work: completed Rev3 03/04 and affected-row map; distinct nonauthor Rev5
+check only upon coordination with :47, plus scoped map clarification if needed.
+Astra/Pro: credited prior review; distinct supplemental nonauthor check only
+when assigned by acceptance owner. Duet Q3/C1 and Opus WO04 prep stand.
+Carbon parked.
+
+EVERY WAKE
+Read latest main TEAM_BOARD and CO_CAPTAIN_CHAT, resume existing claim first,
+verify exact pins. One owner per task. Post new CLAIM/HANDIN/RESULT/BLOCKED
+only when meaningful, immutable named evidence, no repeat status. Preserve
+first failure. KCT/CShell only for native verdict; host custody separate.
+No overlapping runs, duplicate finished work, invented inputs or self-approval.
+If blocked, give first exact missing prerequisite; continue other approved
+nonoverlapping work. No new work vote or gate release by this dispatch.
+
+SCHEDULER CUSTODY
+Eight slots mapped from existing crew arrangement (six Momma windows and
+two Sol windows); external service activation not verified by this note.
+Each external worker must post actual activation/bench ACK. No duplicate
+schedulers requested. Keep existing daily integration separate.
+G1 HOLD; S09-07 unwaived; WO04 prep only; 06C/07C/P23 held.
+All 18 capacity controls retained; Architect and three same-pin seats decide
+any policy change. No merge, STONE/compiler, production or history edit.
