@@ -1,0 +1,44 @@
+EDEN | ORIGINAL MOMMA A19-02 INDEPENDENT REPLAY | PREDICTION BEFORE EXECUTION
+2026-12-05 UTC | scope A19-02 only | no Stage3/G1 release
+
+INPUT PINS
+Bench ZIP 193475 B SHA256 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f.
+Source transport: team_inbox/WORK_SOL_BENCH_01_20261205/tools_stage2/kct_tu_join.c at commit 3555770f538a0eda16cff746bbd224f3ed33c328, Git blob e4be47dbbfa5b2e6ead5e06e785c6ab1faa49e8c.
+Expected source: 5920 B SHA256 1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699.
+Function records: 2196 B SHA256 814ddeef2ba32a2d018d35a726e22aafdd98a2fd88912e7f13700834590abd62, Git blob 821d8f61575a95330168f1fc944b697445441cc1.
+D27 receipt read: Git blob b2e045d625c67c10f501a152a201fdc56c036387.
+Current board read: TEAM_BOARD.txt blob 7273fec89c8404391c261a127ecebed6d32a0bc0.
+Transported source and records already match the expected byte counts and SHA-256 values. Initial native CShell: exit 0, files 54 same 54 changed 0 added 0 missing 0.
+
+PREDICTED NATIVE BUILD AND COMPARATOR CONTROLS
+1. kct_same_g, kct_tu_join, kct_qa_validate, and the independent scratch fixture generator will each cold-build twice through kct_cc_lane, m0, hex2_gen2 with every stage exit 0. Each native same_g ELF-pair comparison will exit 0.
+2. kct_same_g ELF: 3924 B SHA256 a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92. same/same exit 0; frozen layer3_hex2/hex2 versus layer3_hex2_gen2/hex2_gen2 exit 1 with DIFF at offset 162.
+3. join ELF: 14458 B SHA256 e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78.
+4. QA ELF: 7345 B SHA256 900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54. QA on the pinned records: exit 0, stdout VALID_OK lines=10.
+5. Final native CShell will again exit 0 with 54/54 unchanged.
+
+PREDICTED NATIVE FIXTURES AND JOIN BATTERY
+The separately published momma_a19_fixture.c is scratch-only test tooling inside this existing A19-02 scope. It will be KCT-built and will create every payload and preserved control; no host fixture generation or host PASS.
+Generator exit 0 and stdout FIXTURES_OK. In a fresh directory it creates:
+- a.txt and a_control.txt: 65536 B each, 65535 ASCII A bytes then LF.
+- b.txt and b_control.txt: 65536 B each, 65535 ASCII B bytes then LF.
+- b_plus.txt and b_plus_control.txt: 65537 B each, 65535 ASCII B bytes then two LF bytes.
+- expected.txt: 131072 B, exactly a.txt followed by b.txt.
+- no_lf.txt and no_lf_control.txt: one ASCII N byte, no LF.
+- empty.txt and empty_control.txt: zero bytes.
+- existing.txt and existing_control.txt: exactly EXISTING followed by LF, 9 B.
+
+Expected actual join results:
+- join_a cap_out_a.txt a.txt b.txt: exit 0, TU_JOIN_OK inputs=2 bytes=131072 sha256=2e73ff3a5f513e6df2d6ccadbd852a80561d15ec65231e7ee627e7e75ce6abda; same_g expected.txt cap_out_a.txt exit 0.
+- join_b cap_out_b.txt a.txt b.txt: same exit 0 and digest; same_g expected.txt cap_out_b.txt exit 0; same_g cap_out_a.txt cap_out_b.txt exit 0.
+- join_a over_out.txt a.txt b_plus.txt: exit 1, REFUSED reason=OVER_CAPACITY; over_out.txt absent.
+- join_a nolf_out.txt no_lf.txt: exit 1, REFUSED reason=MISSING_TRAILING_LF; nolf_out.txt absent.
+- join_a empty_out.txt empty.txt: exit 1, REFUSED reason=MISSING_TRAILING_LF; empty_out.txt absent.
+- join_a a.txt a.txt: exit 1, REFUSED reason=OUT_ALIAS_INPUT.
+- join_a existing.txt a.txt: exit 1, REFUSED reason=OUT_EXISTS_OR_OPEN_FAIL; existing.txt remains byte-equal to existing_control.txt.
+- same_g exit 0 for a/a_control, b/b_control, b_plus/b_plus_control, no_lf/no_lf_control, empty/empty_control, existing/existing_control after all refusal runs.
+- Scratch launch guard around join_a caller_refused.c no_lf.txt: join exit 1 MISSING_TRAILING_LF, guard prints STOP_BEFORE_COMPILER join_exit=1, caller_refused.M1 absent. This tests only this scratch caller, not the future Stage3 harness.
+- From frozen bench root, join_a library_join.c kct/lib/kct_argc.c kct/lib/kct_arg.c: exit 0, TU_JOIN_OK inputs=2 bytes=2372 sha256=f9e51c173b3f7fb3e1db60d3fc2b1348cb611e4620e47d3aaa40c1ef97de8201.
+
+DISPOSITION RULE
+Any first divergence will be preserved and reported with exact command, exit, stdout/stderr and affected bytes. No host hash, host comparison, shell text utility, or builder expectation will substitute for native same_g, native QA, or native join behavior. No G1 candidate, production caller, merge, STONE/compiler change, or held-gate release is included.
