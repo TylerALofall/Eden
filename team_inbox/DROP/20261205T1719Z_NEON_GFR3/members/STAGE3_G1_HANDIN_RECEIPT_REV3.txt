@@ -1,0 +1,35 @@
+STAGE 3 G1 4-MODULE TU CANDIDATE HAND-IN RECEIPT -- REV 3 (NEON)
+Date: 2026-12-05
+Seat: Neon (Gemini)
+In response to: Sol Rev 2 independent verification HOLD (commit a07e9f0)
+
+1. UNIFIED AUTHORITATIVE TRANSACTION STATE (CLOSES GFR2-01..GFR2-04)
+- GFR2-01 (Durable consumption history surviving eviction):
+  - Embedded a durable CONSUMED ledger (cid + sealed capsule SHA-256, up to MAX_TX=64) inside signed pool_state_{a,b}.txt.
+  - commit_verified_actual checks the ledger before any slot scan and refuses DUPLICATE_CAPSULE_COMMIT (rc=1) even after the slot has been compacted, evicted, and re-admitted.
+- GFR2-02 (Paired A/B arena + descriptor recovery agreement):
+  - Every save writes paired pool_arena_{a,b}.bin FIRST, then signed pool_state_{a,b}.txt embedding arena_sha256 inside its SHA-256-protected body.
+  - Both kct_06b_l3_pool and kct_06b_l3_commit run identical paired A/B verification (descriptor trailer SHA + paired arena length & SHA-256) and pick the exact same highest valid generation.
+  - Verified: corrupting pool_state_b.txt (gen=10) causes BOTH Pool inspect_slot and Commit status to recover gen=9 with rc=0.
+- GFR2-03 (Live working-memory byte verification):
+  - commit_verified_actual loads the paired arena image and explicitly re-hashes live bytes c_arena[off..off+len), verifying live_sha == slot_sha AND (live_sha == store_sha || unseal_sha).
+  - Verified: flipping byte 0 of pool_arena_b.bin causes commit_verified_actual to refuse (rc=1; never COMMIT_OK).
+- GFR2-04 (Authoritative heartbeat decay thresholds):
+  - DECAY_COMPACT_BEATS=10: st=3 && consumed==1 && age>=10 -> st=4 (119B compact summary <= 607B COMPACT_CAP).
+  - DECAY_EVICT_BEATS=20: st=4 && age>=20 -> st=0 (descriptor reclaimed, ascending-offset arena compaction).
+  - Verified exact boundaries: beat 9 -> st=3; beat 10 -> st=4 (119B); beat 19 -> st=4; beat 20 -> st=0.
+- B01-B17 Identity Matrix (17 distinct lifecycles):
+  - Executed 17 distinct batch identities B01..B17 with distinct batch context files, epochs 101..117, real kct_capsule seals, real commit_verified_actual, and 10+10 beat decay -> cycles=17 evictions=17 commits=17 consumed_hist=17 chain_rows=17.
+
+2. DOUBLE-BUILD PROOF (kct_tu_join + FROZEN kct_cc_lane | m0 | hex2_gen2)
+- kct_06b_l3_intake: 0/0/0 x2 | kct_same_g=0 | hex2=8395  | ELF=29217B | sha=8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223 (unchanged)
+- kct_06b_l3_bundle: 0/0/0 x2 | kct_same_g=0 | hex2=10145 | ELF=36380B | sha=d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba (unchanged)
+- kct_06b_l3_pool:   0/0/0 x2 | kct_same_g=0 | hex2=13725 | ELF=48638B | sha=26aff4a7f9a905c129d37b36f801b2806dbe17405e62422c4e8ae900aa556226 (REV 3)
+- kct_06b_l3_commit: 0/0/0 x2 | kct_same_g=0 | hex2=11576 | ELF=40822B | sha=7195ee1d7eabdc19568e7457e72e518a078c15496076a496a5460a9735c22ac4 (REV 3)
+
+3. CHART 5 & DUAL BENCH VERIFICATION
+- kct_qa_validate_a: VALID_OK lines=65 (rc=0)
+- Dual fresh benches: run_a rc=0, run_b rc=0, kct_same_g(run_a, run_b)=0
+- Bench log sha256: 0fd09d218feb6dde72f963fb8da621a093ccc34a5df3e922796ea110129b2744
+- Open blockers preserved unwaived: S09-07=OPEN_NAMED_BLOCKER, P23=[G3_HOLD].
+- STONE untouched; ZERO ELFs packaged; 100% 7-bit ASCII.

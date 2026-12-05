@@ -1,0 +1,65 @@
+STAGE3_G1_SHARED | g1_shared_contract.c | get_arg | 1 | helper | long idx, char *buf, long cap | long | Pure 5-syscall KCT C99 helper get_arg in g1_shared_contract.c (7 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | slen | 2 | helper | char *s | long | Pure 5-syscall KCT C99 helper slen in g1_shared_contract.c (7 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | streq | 3 | helper | char *a, char *b | long | Pure 5-syscall KCT C99 helper streq in g1_shared_contract.c (7 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | str_starts | 4 | helper | char *s, char *pre | long | Pure 5-syscall KCT C99 helper str_starts in g1_shared_contract.c (10 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | write_all | 5 | helper | long fd, char *p, long n | long | Pure 5-syscall KCT C99 helper write_all in g1_shared_contract.c (11 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | ws | 6 | helper | char *s | long | Pure 5-syscall KCT C99 helper ws in g1_shared_contract.c (4 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | wdec | 7 | helper | long v | long | Pure 5-syscall KCT C99 helper wdec in g1_shared_contract.c (22 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | refuse | 8 | helper | char *reason, long code | long | Pure 5-syscall KCT C99 helper refuse in g1_shared_contract.c (7 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | parse_u63_strict | 9 | helper | char *s, long *out | long | Pure 5-syscall KCT C99 helper parse_u63_strict in g1_shared_contract.c (22 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | valid_name | 10 | helper | char *s | long | Pure 5-syscall KCT C99 helper valid_name in g1_shared_contract.c (14 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | valid_text_bytes | 11 | helper | char *buf, long len | long | Pure 5-syscall KCT C99 helper valid_text_bytes in g1_shared_contract.c (12 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | join_path_checked | 12 | helper | char *dir, char *name, char *out | long | Pure 5-syscall KCT C99 helper join_path_checked in g1_shared_contract.c (16 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | read_file_checked | 13 | helper | char *path, char *buf, long cap | long | Pure 5-syscall KCT C99 helper read_file_checked in g1_shared_contract.c (27 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | write_file_checked | 14 | helper | char *path, char *buf, long len, long excl | long | Pure 5-syscall KCT C99 helper write_file_checked in g1_shared_contract.c (12 lines) | yes
+STAGE3_G1_SHARED | g1_shared_contract.c | a5_prompt | 15 | helper | long idx | char * | Pure 5-syscall KCT C99 helper a5_prompt in g1_shared_contract.c (16 lines) | yes
+STAGE3_G1_MOD1_INTAKE | g1_mod1_intake.c | ap_str | 1 | helper | char *dst, long pos, long cap, char *s | long | Pure 5-syscall KCT C99 helper ap_str in g1_mod1_intake.c (12 lines) | yes
+STAGE3_G1_MOD1_INTAKE | g1_mod1_intake.c | ap_bytes | 2 | helper | char *dst, long pos, long cap, char *s, long n | long | Pure 5-syscall KCT C99 helper ap_bytes in g1_mod1_intake.c (11 lines) | yes
+STAGE3_G1_MOD1_INTAKE | g1_mod1_intake.c | parse_intake_state | 3 | helper | char *buf, long len, long *o_gen, long *o_lrid, long *o_bat, long *o_tc, long *o_tb | long | Pure 5-syscall KCT C99 helper parse_intake_state in g1_mod1_intake.c (67 lines) | yes
+STAGE3_G1_MOD1_INTAKE | g1_mod1_intake.c | load_intake_ab | 4 | helper | char *slot9 | long | Pure 5-syscall KCT C99 helper load_intake_ab in g1_mod1_intake.c (40 lines) | yes
+STAGE3_G1_MOD1_INTAKE | g1_mod1_intake.c | save_intake_ab | 5 | helper | char *slot9 | long | Pure 5-syscall KCT C99 helper save_intake_ab in g1_mod1_intake.c (32 lines) | yes
+STAGE3_G1_MOD1_INTAKE | g1_mod1_intake.c | write_batch_ctx | 6 | helper | char *slot9, long bnum, char *data, long len | long | Pure 5-syscall KCT C99 helper write_batch_ctx in g1_mod1_intake.c (37 lines) | yes
+STAGE3_G1_MOD1_INTAKE | g1_mod1_intake.c | do_ingest_06a | 7 | command | char *in_path, char *slot9 | long | Pure 5-syscall KCT C99 command do_ingest_06a in g1_mod1_intake.c (100 lines) | yes
+STAGE3_G1_MOD1_INTAKE | g1_mod1_intake.c | main | 8 | entrypoint | void | long | Pure 5-syscall KCT C99 entrypoint main in g1_mod1_intake.c (15 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | m2_ap | 1 | helper | char *dst, long pos, long cap, char *s | long | Pure 5-syscall KCT C99 helper m2_ap in g1_mod2_bundle.c (12 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | m2_ap_esc | 2 | helper | char *dst, long pos, long cap, char *s, long n | long | Pure 5-syscall KCT C99 helper m2_ap_esc in g1_mod2_bundle.c (21 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | g1_verify_existing_store | 3 | helper | char *store | long | Pure 5-syscall KCT C99 helper g1_verify_existing_store in g1_mod2_bundle.c (105 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | g1_authorize_new_seal | 4 | helper | char *store | long | Pure 5-syscall KCT C99 helper g1_authorize_new_seal in g1_mod2_bundle.c (28 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | parse_13_answers | 5 | helper | char *ans_path | long | Pure 5-syscall KCT C99 helper parse_13_answers in g1_mod2_bundle.c (31 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | do_seed_anchor_ver | 6 | command | char *out_p, char *ver_s, char *tag_s | long | Pure 5-syscall KCT C99 command do_seed_anchor_ver in g1_mod2_bundle.c (17 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | arena_fit_for | 7 | helper | char *prof, long tier, long use_res | long | Pure 5-syscall KCT C99 helper arena_fit_for in g1_mod2_bundle.c (14 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | do_prepare_bundle_pyr | 8 | command | char *slot9, char *store, char *batch, char *epoch_s, char *ans_p, char *draft_out, char *tier_s, char *ures_s, char *prof | long | Pure 5-syscall KCT C99 command do_prepare_bundle_pyr in g1_mod2_bundle.c (110 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | buf_contains | 9 | helper | char *buf, long len, char *lit | long | Pure 5-syscall KCT C99 helper buf_contains in g1_mod2_bundle.c (15 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | do_verify_bundle | 10 | command | char *draft_p, char *ans_p, char *exp_batch, char *exp_epoch | long | Pure 5-syscall KCT C99 command do_verify_bundle in g1_mod2_bundle.c (60 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | do_recall_bundle_store | 11 | command | char *store, char *cid_s, char *out_p | long | Pure 5-syscall KCT C99 command do_recall_bundle_store in g1_mod2_bundle.c (32 lines) | yes
+STAGE3_G1_MOD2_BUNDLE | g1_mod2_bundle.c | main | 12 | entrypoint | void | long | Pure 5-syscall KCT C99 entrypoint main in g1_mod2_bundle.c (27 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | p_ap | 1 | helper | char *dst, long pos, long cap, char *src | long | Pure 5-syscall KCT C99 helper p_ap in g1_mod3_pool.c (13 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | p_ap_num | 2 | helper | char *dst, long pos, long cap, long v | long | Pure 5-syscall KCT C99 helper p_ap_num in g1_mod3_pool.c (7 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | p_next_tok | 3 | helper | char *buf, long len, long *pos, char *out, long cap | long | Pure 5-syscall KCT C99 helper p_next_tok in g1_mod3_pool.c (18 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | p_read_tok_u63 | 4 | helper | char *buf, long len, long *pos, long *out | long | Pure 5-syscall KCT C99 helper p_read_tok_u63 in g1_mod3_pool.c (6 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | pool_recompute_reserves | 5 | helper | void | long | Pure 5-syscall KCT C99 helper pool_recompute_reserves in g1_mod3_pool.c (21 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | pool_parse_pair | 6 | helper | char *buf, long len, char *dir, char *arena_fn, char *arena_dst, long *out_gen | long | Pure 5-syscall KCT C99 helper pool_parse_pair in g1_mod3_pool.c (73 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | pool_load_state | 7 | helper | char *dir | long | Pure 5-syscall KCT C99 helper pool_load_state in g1_mod3_pool.c (41 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | pool_save_state | 8 | helper | char *dir | long | Pure 5-syscall KCT C99 helper pool_save_state in g1_mod3_pool.c (91 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | write_witness_b | 9 | helper | char *dir, char *phase, long slot, long off, long len, char *sha, long ep, char *name | long | Pure 5-syscall KCT C99 helper write_witness_b in g1_mod3_pool.c (23 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | pool_compact_ascending | 10 | helper | void | long | Pure 5-syscall KCT C99 helper pool_compact_ascending in g1_mod3_pool.c (61 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | do_init_pool | 11 | command | char *dir, char *prof | long | Pure 5-syscall KCT C99 command do_init_pool in g1_mod3_pool.c (42 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | do_load_protected_pyr | 12 | command | char *dir, char *slot_s, char *in_p, char *tier_s, char *ures_s, char *ep_s, char *name | long | Pure 5-syscall KCT C99 command do_load_protected_pyr in g1_mod3_pool.c (63 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | do_grant_slot_view | 13 | command | char *dir, char *slot_s, char *out_p | long | Pure 5-syscall KCT C99 command do_grant_slot_view in g1_mod3_pool.c (22 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | do_coupled_admit_pyr | 14 | command | char *dir, char *slot_s, char *in_p, char *tier_s, char *ures_s, char *ep_s, char *name | long | Pure 5-syscall KCT C99 command do_coupled_admit_pyr in g1_mod3_pool.c (71 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | do_coupled_tick | 15 | command | char *dir, char *ticks_s | long | Pure 5-syscall KCT C99 command do_coupled_tick in g1_mod3_pool.c (95 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | do_inspect_slot | 16 | command | char *dir, char *slot_s | long | Pure 5-syscall KCT C99 command do_inspect_slot in g1_mod3_pool.c (19 lines) | yes
+STAGE3_G1_MOD3_POOL | g1_mod3_pool.c | main | 17 | entrypoint | void | long | Pure 5-syscall KCT C99 entrypoint main in g1_mod3_pool.c (35 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_ap | 1 | helper | char *dst, long pos, long cap, char *src | long | Pure 5-syscall KCT C99 helper c_ap in g1_mod4_commit.c (13 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_ap_num | 2 | helper | char *dst, long pos, long cap, long v | long | Pure 5-syscall KCT C99 helper c_ap_num in g1_mod4_commit.c (7 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_buf_contains | 3 | helper | char *buf, long len, char *needle | long | Pure 5-syscall KCT C99 helper c_buf_contains in g1_mod4_commit.c (15 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_next_tok | 4 | helper | char *buf, long len, long *pos, char *out, long cap | long | Pure 5-syscall KCT C99 helper c_next_tok in g1_mod4_commit.c (18 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_read_tok_u63 | 5 | helper | char *buf, long len, long *pos, long *out | long | Pure 5-syscall KCT C99 helper c_read_tok_u63 in g1_mod4_commit.c (6 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_parse_pair | 6 | helper | char *buf, long len, char *dir, char *arena_fn, char *arena_dst, long *out_gen | long | Pure 5-syscall KCT C99 helper c_parse_pair in g1_mod4_commit.c (72 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_load_pool | 7 | helper | char *dir | long | Pure 5-syscall KCT C99 helper c_load_pool in g1_mod4_commit.c (41 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_save_pool | 8 | helper | char *dir | long | Pure 5-syscall KCT C99 helper c_save_pool in g1_mod4_commit.c (91 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_strip_prev_line | 9 | helper | char *src, long slen_in, char *dst | long | Pure 5-syscall KCT C99 helper c_strip_prev_line in g1_mod4_commit.c (30 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | c_verify_store | 10 | helper | char *store, long target_cid | long | Pure 5-syscall KCT C99 helper c_verify_store in g1_mod4_commit.c (64 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | do_commit_verified_actual | 11 | command | char *pool_dir, char *store_dir, char *batch, char *cid_s, char *cap_file | long | Pure 5-syscall KCT C99 command do_commit_verified_actual in g1_mod4_commit.c (134 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | do_status | 12 | command | char *pool_dir, char *store_dir | long | Pure 5-syscall KCT C99 command do_status in g1_mod4_commit.c (49 lines) | yes
+STAGE3_G1_MOD4_COMMIT | g1_mod4_commit.c | main | 13 | entrypoint | void | long | Pure 5-syscall KCT C99 entrypoint main in g1_mod4_commit.c (19 lines) | yes

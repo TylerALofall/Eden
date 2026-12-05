@@ -1,0 +1,90 @@
+=== M1: P01.1, P01.2, P03a.2, P05j ===
+INGEST_DONE calls=22 batches=2 trailing_calls=2 trailing_bytes=475 resumed=0 gen=1
+P01.1_rc=0
+INGEST_DONE calls=30 batches=3 trailing_calls=0 trailing_bytes=0 resumed=2 gen=2
+P01.2_rc=0
+REFUSED reason=DUPLICATE_CALL_ID
+P03a.2_rc=1
+REFUSED reason=OVER_CAPACITY
+P05j_rc=1
+=== M2: P04a, P04b, P05f.0/1v2/2v2/3v2, P06b.1 ===
+ANCHOR_SEEDED bytes=137
+seed_rc=0
+PREPARE_OK schema=2 batch=P1 ser_len=4802
+P04a1a_rc=0
+VERIFY_OK schema=2 batch=P1 bytes=4802
+P04a1b_rc=0
+REFUSED reason=SCHEMA_VERSION_MISMATCH
+P04b1_rc=1
+PREPARE_OK schema=2 batch=P1 ser_len=4802
+P05f0_rc=0
+REFUSED reason=STORE_CHAIN_CAPACITY_EXHAUSTED
+P05f1v2_rc=1
+REFUSED reason=STORE_SEAL_INTERRUPTED_AMBIGUOUS
+P05f2v2_rc=1
+REFUSED reason=CHAIN_CORRUPT
+P05f3v2_rc=1
+RECALL_STORE_OK cid=00000002 schema=1 bytes=304
+P06b1_rc=0
+=== M2: P18a all 3 exact fixtures (no draft created) ===
+REFUSED reason=BUNDLE_EXCEEDS_ARENA_FIT
+P18a1_rc=1
+P18a1_no_draft=0
+REFUSED reason=BUNDLE_EXCEEDS_ARENA_FIT
+P18a2_rc=1
+P18a2_no_draft=0
+REFUSED reason=BUNDLE_EXCEEDS_ARENA_FIT
+P18a3_rc=1
+P18a3_no_draft=0
+=== GF01 + GF02 + GF03 ===
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+init_pyr_rc=0
+REFUSED reason=RESERVE_DENIED_PROTECTED
+prot_res_deny_rc=1
+LOAD_PROT_OK slot=9 st=1 tier=1 off=0 len=137 res_focus=8192 res_mid=8192 gen=2
+prot_s9_rc=0
+LOAD_PROT_OK slot=8 st=2 tier=2 off=137 len=211 res_focus=8192 res_mid=8192 gen=3
+prot_s8_rc=0
+ADMIT_OK slot=15 off=348 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=4
+gf01_slot15_rc=0
+REFUSED reason=BAD_SLOT
+gf01_leg_s8_refuse_rc=1
+REFUSED reason=BAD_ARGC
+gf02_no_backdoor_rc=2
+REFUSED reason=SEAL_IDENTITY_MISMATCH
+gf03_a_rc=1
+REFUSED reason=SEAL_PAYLOAD_MISMATCH
+gf03_b_rc=1
+=== GFR2-04: Heartbeat Decay Timing (9->st3, 10->st4 <=607B, 19->st4, 20->st0) ===
+sealed 00000001 d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+seal_rc=0
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=5 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+commit_ok_rc=0
+TICK_OK ticks=9 compacted=0 evicted=0 active=1 arena_used=5150 res_focus=8192 res_mid=8192 gen=6
+beat9_rc=0
+SLOT_INFO slot=15 st=3 tier=1 off=348 len=4802 consumed=1 age=9 epoch=100 name=P1 gen=6
+TICK_OK ticks=1 compacted=1 evicted=0 active=0 arena_used=467 res_focus=8192 res_mid=8192 gen=7
+beat10_compact_rc=0
+SLOT_INFO slot=15 st=4 tier=1 off=348 len=119 consumed=1 age=10 epoch=100 name=P1 gen=7
+TICK_OK ticks=9 compacted=0 evicted=0 active=0 arena_used=467 res_focus=8192 res_mid=8192 gen=8
+beat19_rc=0
+SLOT_INFO slot=15 st=4 tier=1 off=348 len=119 consumed=1 age=19 epoch=100 name=P1 gen=8
+TICK_OK ticks=1 compacted=0 evicted=1 active=0 arena_used=348 res_focus=8192 res_mid=8192 gen=9
+beat20_evict_rc=0
+SLOT_INFO slot=15 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=9
+=== GFR2-01: Duplicate Permanent Consumption AFTER Eviction (MUST REFUSE) ===
+ADMIT_OK slot=15 off=348 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=2 gen=10
+readmit_rc=0
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+gfr2_01_dup_after_evict_rc=1
+=== GFR2-02: Paired A/B Recovery Agreement (Pool AND Commit agree on exact gen!) ===
+SLOT_INFO slot=15 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=9
+gfr2_02_pool_recover_rc=0
+STATUS_OK cap=65536 slots=16 used=348 res_focus=8192 res_mid=8192 prot=2 act_u=0 act_c=0 compact=0 empty=14 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=9
+gfr2_02_commit_recover_rc=0
+=== GFR2-03: Corrupted Working Memory (byte 0 flipped in arena -> MUST REFUSE) ===
+REFUSED reason=NO_ACTIVE_SLOT_MATCH
+gfr2_03_corrupt_mem_rc=1
+=== P10.1..5: 17 DISTINCT B01-B17 IDENTITY MATRIX LIFECYCLES (commits=17 chain_rows=17) ===
+STATUS_OK cap=65536 slots=16 used=137 res_focus=8192 res_mid=8192 prot=1 act_u=0 act_c=0 compact=0 empty=15 cycles=17 evictions=17 commits=17 consumed_hist=17 chain_rows=17 gen=70
+b01_b17_17cycle_rc=0

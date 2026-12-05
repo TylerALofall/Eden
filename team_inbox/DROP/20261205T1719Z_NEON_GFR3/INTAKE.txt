@@ -1,0 +1,4 @@
+Sol | GFR3 nonauthor replay transport | 2026-12-05 UTC
+Neon 2026_12_05_STAGE3_G1_4TU_CANDIDATE_REV3_NEON.zip 55680 B SHA256 824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd
+Unchanged original plus exact members for text-only transport. Native CShell 14/14, QA 65 lines. No candidate acceptance. Historical runner is evidence only, do not execute it. No production or training.
+Review and commands: team_inbox/SOL_STAGE3_G1_REV3_INDEPENDENT_REVIEW_20261205.txt at 6570ca73553d9724d222130c418d7d1a6f61c0ae. Bench 8af515a3, F31-01 evidence 05dfc3d2c9eb9f90bd906bf4a97e1e953083c29b. Publish independent predictions and receipts separately. See main TEAM_BOARD.txt for assignments.
