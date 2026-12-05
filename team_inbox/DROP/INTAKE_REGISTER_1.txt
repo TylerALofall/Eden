@@ -1,0 +1,34 @@
+EDEN DROP INTAKE REGISTER 1 | 2026-12-05 15:49 UTC
+Status values refer to custody and review only, never gate acceptance.
+
+1. 2026_12_05_G1_TEAM_REPAIR_PACKET_STAGE2_NEON30.zip
+   Bytes: 728042
+   SHA256: 985a0960ccd5d6b78938ed76fc5bda9552e03001062e3018c31e8f502b0bb0e0
+   Status: ARCHIVE PASS; Momma review on main at commit 8a8a89c.
+   Current result: M30-01 recipe hold filed; Sol 31 retained.
+   Binary repository copy: pending exact binary-safe courier.
+
+2. 2026_12_05_G1_TEAM_REPAIR_PACKET_STAGE2_NEON30_M30_CLOSURE.zip
+   Bytes: 759979
+   SHA256: 73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0
+   Status: ARCHIVE PASS; M30-01.A and M30-01.B CLOSED by Momma at 2b692d9.
+   Current result: ready for Sol 31 prediction-freeze disposition.
+   Binary repository copy: pending exact binary-safe courier.
+
+3. 2026_12_05_FROZEN_KCT_BENCH_FOR_SOL.zip
+   Bytes: 193475
+   SHA256: 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f
+   Status: ARCHIVE PASS; 54/54 manifest; local persistent custody established.
+   Expected ELFs: 7. CSHELL_LOG.txt is the additional unmanifested log.
+   Execution: not performed by Momma during setup.
+   Binary repository copy: pending exact binary-safe courier.
+
+4. NEON27 original
+   SHA256: b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d
+   Online original: team_inbox/ASTRA_ALIGNMENT_20261205/
+   Frozen-chain transfer pin: f72143073742dff7a7350120b838b9db723ee293
+   Status: reachable; A19-02 independent execution remains separate.
+
+Next processing owner for the three new chat-supplied originals: binary-safe
+courier for exact online custody, then Sol/Momma according to existing work
+orders. No new candidate, merge, STONE change, or release is inferred.

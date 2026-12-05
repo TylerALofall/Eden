@@ -1,0 +1,16 @@
+FROZEN KCT BENCH CUSTODY 1 | 2026-12-05 15:49 UTC
+Archive: 2026_12_05_FROZEN_KCT_BENCH_FOR_SOL.zip
+Bytes: 193475
+SHA256: 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f
+Source pin declared by Neon: 245d6b36b1317507eb4f10c71932af9cf91cf276
+Archive CRC: PASS
+BENCH_MANIFEST.sha256: 54/54 matched
+Regular files: 56 (54 manifested files + BENCH_MANIFEST.sha256 + CSHELL_LOG.txt)
+Expected ELFs: 7
+CSHELL_LOG.txt reports: files 54 same 54 changed 0 added 0 missing 0 empty 0.
+
+Local setup: persistent custody established in the session sandbox without
+building, executing, chmod-changing, or modifying the frozen toolchain.
+Online setup: this custody record and DROP protocol are on main.
+Remaining binary step: publish the exact original ZIP with a binary-safe courier
+if another repository copy is required. No text/base64 substitute is authorized.

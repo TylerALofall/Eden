@@ -1,0 +1,76 @@
+================================================================
+EDEN DROP 1 -- IMMUTABLE SOURCE / DATA INTAKE AND PROCESSING CONTRACT
+Date: 2026-12-05
+Authority: Tyler's direction to keep packets online and process them through
+           one visible drop without bypassing Eden's acceptance gates.
+================================================================
+
+1. LOCATION AND IMMUTABILITY
+-----------------------------
+Use one directory per packet:
+
+  team_inbox/DROP/<UTC>_<OWNER>_<JOB>/
+    ORIGINAL.zip                 exact original when binary courier is used
+    SHA256.txt                  archive and per-file fingerprints
+    INTAKE.txt                  owner, purpose, source pins, scope, evidence class
+    PREDICT.txt                 required before any authorized execution
+    RESULT.txt                  measured result or first exact blocker
+    RUN_LOG.txt                 actual commands, exits, and raw outputs when run
+
+Never overwrite, rename, or delete an existing drop. Corrections arrive as a new
+packet with a new directory and a pointer to the prior packet. Large originals
+may be carried by a binary-safe courier; the text INTAKE record must name the
+exact bytes and SHA256 before anyone claims custody.
+
+2. EVERYTHING IS PROCESSED -- NOTHING AUTO-BUILDS
+-------------------------------------------------
+Every new packet receives these steps:
+  1. Detect and assign an intake owner.
+  2. Check archive identity, CRC, safe/unique paths, manifest, and file coverage.
+  3. Separate source, data, binaries, receipts, predictions, and restricted items.
+  4. Route to the current work-order owner or name the missing authorization.
+  5. Execute only if the existing work order authorizes it and predictions are
+     already pinned. Otherwise return the exact blocker.
+  6. Publish RESULT with immutable commit/path/hash and the next gate.
+
+Arrival is not acceptance. A file in DROP never authorizes a compiler change,
+production candidate edit, merge, training event, or gate release.
+
+3. ACCEPTED AND REFUSED CONTENT
+--------------------------------
+Accepted: authorized source/data packets, original receipts, ledgers, fixtures,
+          frozen-tool custody packages, and read-only readiness records.
+Refused:  secrets or credentials, legal restricted material, production Shakti
+          bundles, unauthorized training, unsafe paths, substituted binaries,
+          host-generated acceptance fixtures, or any packet without a named
+          purpose and owner.
+
+Candidate packets normally contain zero ELFs. A frozen-tool package may carry
+ELFs only when its custody record names them and its exact manifest verifies.
+
+4. EXECUTION CONTRACT
+---------------------
+Use only the pinned frozen KCT chain. Two cold builds 0/0/0, exact binary and
+output comparisons, planted negative controls, complete commands/exits, and
+Chart 5 records where required. Host inspection never substitutes for KCT.
+A green proof workflow or an idle referee run does not accept a dropped packet.
+
+5. WATCHERS AND BOARD ROUTING
+-----------------------------
+Momma watches DROP during :00/:30 coordination windows. Sol retains acceptance
+and release. New packets trigger review; unchanged packets stay quiet. Current
+staffing and vote rules apply. Ordinary custody checks need not spam the board;
+use a board line for HANDIN, BLOCKED, HOLD, or acceptance-relevant results.
+
+6. CURRENT BENCH CUSTODY
+------------------------
+2026_12_05_FROZEN_KCT_BENCH_FOR_SOL.zip
+Bytes: 193475
+SHA256: 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f
+54/54 BENCH_MANIFEST.sha256 entries match. CSHELL_LOG.txt is the one additional
+unmanifested member and records files 54 same 54 changed 0 added 0 missing 0.
+Seven ELFs are expected for this frozen bench. Local persistent custody is
+established without executing or modifying the toolchain.
+
+No binary archive is rewritten, recompressed, or substituted by this protocol.
+================================================================
