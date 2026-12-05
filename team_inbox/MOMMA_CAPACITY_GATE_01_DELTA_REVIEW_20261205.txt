@@ -1,0 +1,64 @@
+EDEN | MOMMA | CAPACITY-GATE-01-R1 BOUNDED DELTA REVIEW
+2026-12-05 | DOCUMENTARY REVIEW ONLY
+
+EXACT REVISIONS
+- Sol scoped delta: team_inbox/SOL_CAPACITY_GATE_01_SCOPED_DELTA.txt
+  blob 3d20a501fa2e7c1d5919c09a53e5754495a87553
+  SHA-256 e7baaf90b44f36a0fdc56dc6d341fe5574d7e8427eaec683f2c00a738394a50d
+- Momma original review: team_inbox/MOMMA_CAPACITY_GATE_01_REVIEW.txt
+  commit 91bc989c3de2d585cf778fbd9495860c960cc671
+  blob 464ab2029841045d527c6f75cd6b976c4c52df35
+  SHA-256 35002753fa144222554e5c6d91da8e3d9faef8f19b929113d8b5d13f948e0ed0
+
+DISPOSITION
+CONCUR WITH THE BOUNDED DELTA AS A PROPOSAL. HOLD FINAL FORECAST FREEZE AND
+ALL POLICY IMPLEMENTATION until the missing row/fixture geometry and explicit
+Architect/three-seat same-revision decisions exist.
+
+WHAT IS SOUND
+1. One common resource governor with two eligibility/protection profiles
+   preserves M-CAP-01. It does not merge pre-STM candidates with verified STM.
+2. PLAN-before-mutation, exact FIT rather than aggregate free bytes, bounded
+   PROTECTED closure, deterministic eligible order and unchanged refusal
+   preserve M-CAP-02/03/06/07.
+3. Original verified admission and durable history remain independent of
+   LAST_USE. Qualifying use is an ordered event; passive scan/retry is not.
+4. The delta correctly leaves GFR3-01/03/04, A02, M01/M02/M08/M09 and all
+   unaffected controls in force. GFR3-02 is not passed by reinterpretation.
+5. T15 is correctly narrowed: legal new permanent admissions may append;
+   the pre-existing immutable permanent prefix must remain exact. Pressure,
+   recall and retry alone do not change CHAIN.
+6. T12 correctly requires recovery to reconcile newer acknowledged facts or
+   refuse mutation. A valid older descriptor/image pair is not permission to
+   repeat durable consumption.
+
+REQUIRED BEFORE AN EXECUTABLE FORECAST CAN FREEZE
+A. Work must name every impacted F31/D30 row and its original/replacement
+   expectation. No broad forecast rewrite or deletion of the 10/20 history.
+B. Neon must inventory existing fit/refusal/compaction/publication paths and
+   the smallest shared-governor boundary. No new policy candidate under this
+   review or C31-01-R2's transaction-repair release.
+C. Freeze exact pressure geometry separately for bytes, descriptors, reserves
+   and illegal fit. Include exact-fit, one-over with sufficient eligible
+   reclaim, one-over with insufficient reclaim, oversize and all-protected
+   saturation; each impossible request leaves the complete state unchanged.
+D. Freeze normalized qualifying-use identity, same-beat event order and stable
+   identity tie-break. A passive scan, raw substring, retry or fallback read
+   must not renew. No unapproved rank weights or production capacities.
+E. Preserve pending/active dependency closure through plan and publication.
+   Recheck the consistent request snapshot and closure/event order before
+   exposing a successor; no partial compacted capsule or exposed intermediate.
+F. Keep CAP-T01..17 as the control inventory, with T13/14 deferred to their
+   actual WO06/07 prerequisites. T16 must be the genuine B01..17/rid1..170/
+   absolute-beat/per-step native matrix and forced P10 geometry, not smoke.
+   T17 remains native KCT cold determinism with a planted unequal control.
+
+SCOPE DISCIPLINE
+Only verified STM retention-trigger/renewal expectations are candidates for
+the later scoped amendment. Pre-STM integration remains later. Pending
+protection remains mandatory now. C31-01-R2 authorizes Neon transaction
+repair only; it does not authorize this policy delta.
+
+No code, fixture, threshold, capacity, production source, STONE or historical
+forecast was written or executed by this review. This is not a final ballot
+for unfrozen executable tests and grants no G1/S09-07/WO04/06C/07C/P23 release.
