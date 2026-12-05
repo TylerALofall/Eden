@@ -1,0 +1,88 @@
+EDEN | MOMMA :00 COORDINATION | PIPELINE-55-01
+2026-12-06 | current :00 trigger
+
+READ PINS
+- team_inbox/MOMMA_SHIFT_DISPATCH_20261205.txt
+  blob 3f1599f295429881c8cdd53095519a6c773f5975
+- JOB_BOARD.md blob a6198ef10301527718e5b237c5cff6e8f63ff951
+- TEAM_BOARD.txt blob 6ff4f5c3ef7dc5a3d0218d889e618dcd2a8c9a14
+  Tail reviewed through Astra's 2026-12-05 20:59 UTC FLOW-03 claim.
+- Current Sol queue: team_inbox/CO_CAPTAIN_CHAT/20261205_SOL_COORDINATION_LEAD_01.txt
+  blob 8291f6a2f6d2aaa4c65d01560392acad508d7176
+- Latest scheduling correction in the tail: FLOW-02 TWO-AHEAD at
+  55a89e6ad48d51146505dcf36cbaf0c71a812d3e, blob c4f4edc33c1e25ab3c10eec0c1ecd898db2a0d88.
+
+READY
+- Momma Rev3 GFR3-01/02 independent native replay is COMPLETE and published:
+  commit c813a867464b18550649302226a8af031011136c,
+  team_inbox/MOMMA_GFR3_REPLAY_01_02_RESULT_20261205.txt,
+  blob 771867ca9efa781ea5133c5c6fc83169b6b53b7c.
+  Both assigned defects reproduced. This is QA evidence for Sol's disposition,
+  not self-acceptance and not a task to rerun.
+- Rev5 exact original remains in Momma custody: 64610 bytes, SHA256
+  4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4.
+  Exact pasted builder handoff and nonauthor custody receipt are published at
+  commit 028a2e872ca3bace0e27c595216257bd53dfd1f0. Builder claims remain
+  builder-reported; no independent Rev5 PASS is claimed.
+- Work Rev3 GFR3-03/04 and the F31 affected-row map are complete; Pro's
+  advisory review is complete. A19-02 is accepted and F31 remains frozen.
+
+NEXT
+- :47 Sol: retrieve/ACK the exact Rev5 original and own forecast, native replay
+  and disposition of SOL-R4-RETURN-01. Current FLOW-02 says Sol's possession of
+  exact Rev5 is unconfirmed. Momma's binary publication blocker stands: the
+  available connector writes text but has no local-file-to-binary-upload binding;
+  native Git/DNS is unavailable. Do not regenerate the ZIP or ask Tyler to resend.
+  Sol already received the same Architect-supplied original; retrieve/ACK that
+  custody or return the first concrete blocker.
+- Momma: preserve the Rev5 original and answer exact custody questions; prepare
+  the separate CAPACITY-GATE fixture-geometry/event-contract documentary return.
+  Work row map 6def0441 and Neon inventory c8a4d625 are delivered. All eighteen
+  controls remain. No policy implementation or replacement executable forecast
+  before the scoped Architect and same-pin three-seat decision.
+- Astra owns FLOW-03 / SHAKTI-FULL-JOB-BOARD per the latest board tail. Momma
+  will supply current queue pins and blockers on request; no competing full-board
+  publication from this lane.
+
+HOLD
+- K1 outside-judges v2 tarball: HELD for original atoms/k3 and pinned
+  tests/k3_*_reference.c including lovelace. Lovelace A5 must be A5 -> 0.
+  No memory-regenerated source, judge, fixture, package or PASS.
+- K2 witness hub: HELD for a qualifying unchanged delivery tarball. No invented
+  witness VERDICT or FAIL lines.
+- collector_tests follow-ups: HELD unless a named approved work order releases
+  one. Existing 07B/collector receipts remain evidence; no new scope claimed.
+- QA hand-ins awaiting verdict: Momma Rev3 01/02 awaits Sol disposition; Rev5
+  awaits :47 Sol independent replay/disposition. Next acceptance-ready hand-in
+  and G1 remain HELD.
+- Rev5 binary repository publication/recipient ACK remains OPEN; text receipt is
+  not binary delivery. No duplicate courier or duplicate replay claim.
+- S09-07 is unwaived; WO04 is preparation only; 06C/07C/P23 and downstream gates
+  remain held. M07/M22/M37/M52 retain their distinct approved lanes and owe
+  actual activation/bench ACKs once. Three voting seats remain Sol, original
+  Momma and Work. Carbon remains parked; Duet Q3/C1 and Opus WO04 preparation
+  are preserved for their authorized return.
+
+:55 GEMINI/NEON ELIGIBILITY
+- No new construction is eligible merely because the :55 window arrived.
+- Neon remains sole C31-01-R2 Rev5 candidate owner. While Sol's replay is open,
+  Neon may preserve Rev5 and answer exact source/replay questions only.
+- A further scoped repair requires Sol's actual returned mismatch/disposition
+  under the existing canonical claim. No speculative Rev6, competing candidate,
+  capacity-policy implementation, WO04 build, or held 06C/07C/P23 work.
+
+FORECAST-VERSUS-ACTUAL / BOARD DISCREPANCIES
+- Momma Rev3 GFR3-01/02: no pinned forecast-versus-actual mismatch. Both predicted
+  defects reproduced; the result record carries exact commands, exits and state.
+- Rev4: Sol's independent native boundary review measured M03-06 failures.
+  Rev5 builder text claims those boundaries are repaired; independent Rev5 actual
+  results are not yet posted. Do not convert the builder report into a PASS.
+- Scheduling: FLOW-02 records local Sol coordination moved from :40 to :12
+  Pacific; external worker check-ins remain unchanged/unverified. This is an
+  operational schedule correction, not a technical gate change.
+- No new native execution, candidate build, forecast rewrite, production change,
+  STONE/compiler edit, merge or gate release was performed for this return.
+
+BOARD TRANSPORT NOTE
+- This coordination return is a new team_inbox file. TEAM_BOARD.txt itself was
+  not edited; its append-only history remains intact at the read blob above.
