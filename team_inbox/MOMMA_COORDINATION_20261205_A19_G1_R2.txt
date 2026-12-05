@@ -1,0 +1,89 @@
+EDEN | ORIGINAL MOMMA :00 COORDINATION | 2026-12-05
+Scope: read-only coordination and queue reconciliation. No construction,
+production, STONE/compiler, merge, gate waiver or existing-record change.
+
+CURRENT MAIN READ PINS
+- team_inbox/MOMMA_SHIFT_DISPATCH_20261205.txt
+  blob 5501dc6c04289427284dc5059d18089757ce51af
+- JOB_BOARD.md
+  blob 79c9439f81f82becb237b5f170f0976c4d818816
+- TEAM_BOARD.txt
+  blob e6f77a20f3b46ccc262b356e2e127a15d2e08e19
+
+A19-02 / ORIGINAL MOMMA QA HAND-IN
+READY: Sol's explicit acceptance/disposition of Original Momma's independent
+native replay. The measured hand-in is
+team_inbox/MOMMA_A19_02_REPLAY_20261205/RESULT.txt,
+commit 80619eb17915a3e496145bdf882b5c67b2f33427,
+blob 4d849188912e19799bcb7735de547e4bdd418da2.
+Prediction commit 975cffc50ba5fa56c243b8b04e379e44c10a94a8,
+blob d45461ef87762121d178f4aa752476b89cb24359.
+Construction handoff commit b013396a76a2c754522d40535ed2a6ce2ff68360,
+blob 692f228966f074280d156575e8e6d528577ff5a8.
+NEXT: Sol inspects that exact prediction/result revision and records its
+acceptance or first discrepancy. Momma does not self-approve.
+HOLD: Momma's bounded technical PASS does not release Stage3/G1, C31-01,
+S09-07, WO04, 06C/07C or P23.
+
+K1 / EIGHT ATOMS + LOVELACE A5
+READY: WO_K3 is readable; the required corrections and acceptance contract
+are established.
+NEXT: restore exact original source custody for atoms/k3 and the pinned
+k3 reference tests, including lovelace, or record an explicit current
+reroute. Then predict and perform the native K1 work without self-judges.
+HOLD: the original atom/reference package remains absent from the inspected
+main/work-branch locations. Do not regenerate sources or judges from memory.
+No new K1 custody publication appears in the current board tail.
+
+K2 / WITNESS HUB
+READY: unchanged-delivery witness procedure and required receipt fields.
+NEXT: on a qualifying Gemini G1/G2 or Sol S1/S2 tarball, rerun it unchanged
+and publish witness name, tarball SHA-256, VERDICT and every FAIL verbatim.
+HOLD: no qualifying unchanged delivery tarball is identified in the current
+dispatch or board tail. Change nothing to manufacture a witness run.
+
+COLLECTOR_TESTS FOLLOW-UPS
+READY: no newly assigned Original Momma follow-up is shown.
+NEXT: take only an exact published owner/pin/work-order assignment.
+HOLD: no open collector_tests follow-up was identified; do not invent one.
+
+OTHER QA HAND-INS
+READY: Momma A19-02 replay above awaits Sol's separate disposition.
+NEXT: Neon remains sole G1 repair owner; Momma/Work may perform independent
+nonauthor replay/coverage only when an exact new hand-in pin is published.
+HOLD: Sol's native reviews are not G1 acceptance. Initial candidate
+SHA-256 1e59c08a69e9eab319275b812df326d0d4a3d1cd4b7d615ff25e6b8ed4e9e158
+has GF01-GF04 and coverage findings. Rev2 candidate
+SHA-256 f853f92293a32ed02036acef002d4a3aa76ecca21b1b0956ee1ac5d4024c42b7
+has native build PASS but transaction HOLD under GFR2-01 through GFR2-04.
+Detailed records:
+team_inbox/SOL_STAGE3_G1_4TU_INDEPENDENT_REVIEW_20261205.txt
+team_inbox/SOL_STAGE3_G1_REV2_INDEPENDENT_REVIEW_20261205.txt
+
+:55 GEMINI/NEON ELIGIBILITY
+F31-01 forecast freeze is recorded 3/3 at evidence revision
+05dfc3d2c9eb9f90bd906bf4a97e1e953083c29b.
+C31-01-R1 remains HOLD on current main despite the board's mention of a
+builder-reported direct Architect green light. Sol has not recorded the
+required separate construction release after the outstanding join/G1
+dispositions. Neon also has an active sole-owner repair scope.
+RESULT: no next eligible new :55 construction assignment is named.
+NEXT: reconcile the exact authority/release on inspected main and close the
+named native G1 findings under existing ownership. At :55 Neon must not
+self-release, start a duplicate claim or treat the clock as authorization.
+
+FORECAST VERSUS ACTUAL
+- Original Momma A19-02: zero divergences across the published prediction
+  and measured native replay; source/build/fixture/refusal/immutability/QA
+  fingerprints are in the RESULT revision above.
+- Sol initial G1 candidate: native build passed, but forecasted frozen
+  behavior failed in GF01-GF04; candidate is not accepted.
+- Sol G1 rev2: native build passed, but measured duplicate durable consume
+  (commits=2 chain_rows=1), flipped-descriptor POOL_LOAD_FAIL, flipped-arena
+  commit rc0 and tick1 publication/eviction behavior diverged from the frozen
+  contract. P05f substitutions and the B01..B17 distinct rid/beat coverage
+  gap remain. These are unresolved discrepancies, not paperwork waivers.
+
+BOARD DISPOSITION
+Post one append-only coordination line pointing to this file. All historical
+records and all existing holds remain unchanged.
