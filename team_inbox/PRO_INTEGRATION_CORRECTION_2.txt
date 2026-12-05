@@ -1,0 +1,5 @@
+PRO HAND-IN CORRECTION 2 | 2026-12-05
+The initial PRO_INTEGRATION_REVIEW_POINTS_1.txt and its first board-line file
+each contain one non-ASCII zero-width character in STONE. Preserve both as
+submitted. The canonical 7-bit successors are PRO_INTEGRATION_REVIEW_POINTS_2.txt
+and MOMMA_PRO_INTEGRATION_BOARD_LINE_2.txt. No original was overwritten or deleted.
