@@ -1,0 +1,86 @@
+ASTRA-R3-MIXED-01 | 2026-12-05 | Independent bounded native replay
+Prediction on main 0bb93f85c29fc2ce5edfc4d0dba056ddc6eedd42
+Submission ff2557084983c79b81964a23cae98994d604d093
+Original 824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd. sha256sum -c SHA256SUMS.txt matched all 14 entries.
+Frozen inputs at 245d6b36b1317507eb4f10c71932af9cf91cf276, join source at 3555770f538a0eda16cff746bbd224f3ed33c328. Fixture D and store from c8a4d625a917864686bcc2c90222d5245e95b729. No historical fixture runner used.
+Native compiler, m0 and hex2 SHA256 in order:
+d53c902f59762267b1be07eec7727a81bd80e5d996f381a44fea8d9e26cd1d58
+c3d3f50154a79939c2ebc036c85e7fd5e67ca5f454c0948de1295b24a2972bee
+55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0
+Scratch setup: chmod +x kct/lane_fixed/kct_cc_lane layer5_m0/m0 layer3_hex2_gen2/hex2_gen2. First compiler invocation on comparator exited 66 for missing menu, then 66 for missing kct/lib/KCT_HEADERS.txt. Restored both from frozen input pin. Successful build below, all commands exit 0; two cold outputs per tool. All 8 joined TUs native-equal to shipped TUs.
+set -e
+for pass in a b; do
+for unit in same join intake bundle pool commit; do
+case "$unit" in
+same) src=kct/shakti/loop/brick1/kct_same_g.c ;;
+join) src=join.c ;;
+*) mod=$(ls submission/src/g1_mod*_"$unit".c)
+src="$unit.$pass.c"
+./join.$pass "$src" submission/src/g1_shared_contract.c "$mod"
+./same.$pass "$src" "submission/tu/kct_06b_l3_$unit.c" ;;
+esac
+kct/lane_fixed/kct_cc_lane < "$src" > "$unit.$pass.M1"
+layer5_m0/m0 < "$unit.$pass.M1" > "$unit.$pass.hex2"
+layer3_hex2_gen2/hex2_gen2 < "$unit.$pass.hex2" > "$unit.$pass"
+chmod +x "$unit.$pass"
+done
+done
+for unit in same join intake bundle pool commit; do ./same.a "$unit.a" "$unit.b"; sha256sum "$unit.a"; done
+
+ELF SHA256, a and b identical:
+same a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92
+join e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78
+intake 8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223
+bundle d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba
+pool 26aff4a7f9a905c129d37b36f801b2806dbe17405e62422c4e8ae900aa556226
+commit 7195ee1d7eabdc19568e7457e72e518a078c15496076a496a5460a9735c22ac4
+
+Execution in two fresh directories ctrl and mixed. before.txt and after.txt were produced by sha256sum ctrl/* store/* immediately before and after the control refusal. Final two hashes are from sha256sum store/*.
+./same.a layer3_hex2/hex2 layer3_hex2_gen2/hex2_gen2
+DIFF at offset 162
+rc=1
+./pool.a init_pool ctrl pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+./pool.a coupled_admit_pyr ctrl 0 draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+./commit.a commit_verified_actual ctrl store P1 1 draft_P1.cml.xml
+REFUSED reason=SEAL_HASH_MISMATCH
+rc=1
+./same.a before.txt after.txt
+rc=0
+./commit.a commit_verified_actual ctrl store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+./pool.a inspect_slot ctrl 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=3
+rc=0
+./commit.a status ctrl store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+./pool.a init_pool mixed pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+./pool.a coupled_admit_pyr mixed 0 draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+./pool.a coupled_admit_pyr mixed 15 store/capsule_00000001.cml.xml 1 0 100 batch_P1
+ADMIT_OK slot=15 off=4802 len=4835 tier=1 res_focus=8192 res_mid=8192 cycle=2 gen=3
+rc=0
+./commit.a commit_verified_actual mixed store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=2 commits=1 gen=4 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+./pool.a inspect_slot mixed 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=4
+rc=0
+./commit.a status mixed store
+STATUS_OK cap=65536 slots=16 used=9637 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=2 compact=0 empty=14 cycles=2 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+./pool.a inspect_slot mixed 15
+SLOT_INFO slot=15 st=3 tier=1 off=4802 len=4835 consumed=1 age=0 epoch=100 name=batch_P1 gen=4
+rc=0
+5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac  store/CHAIN.txt
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac  store/capsule_00000001.cml.xml
+
+First contract mismatch: second admission of the same experience using sealed bytes and batch_P1 succeeds as another owner in slot15. One commit subsequently consumes both. Matches adverse prediction. Prior GFR3-04 used identical payloads. Here the 4802 and 4835 byte representations and aliases differ. This receipt covers Rev3 only; no acceptance decision.
