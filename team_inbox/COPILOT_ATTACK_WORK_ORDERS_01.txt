@@ -1,0 +1,192 @@
+================================================================
+COPILOT ATTACK WORK ORDERS 01 -- EDEN / SHAKTI
+Date: 2026-12-05
+Status: PROPOSED WORK-ORDER LIST; NO AUTOMATIC ASSIGNMENT OR RELEASE
+Purpose: bounded independent review, replay, and adversarial evidence.
+================================================================
+
+COMMON CONTRACT FOR EVERY ORDER
+- Read current main and the exact source/input pin before starting.
+- Post CLAIM with work-order ID, exact input revision/hash, owner, branch, and
+  output path. One task per agent; no duplicate active construction.
+- Preserve originals. No overwrite, history rewrite, merge, STONE edit, or
+  production Shakti bundle. No legal restricted material or credentials.
+- Write PREDICT before any execution: exact inputs, commands, expected exits,
+  stdout/stderr, allowed mutation, and independent state/byte comparison.
+- Return actual commands, exits, raw outputs, hashes, retained state, and the
+  first exact mismatch or blocker. Do not infer another seat's PASS or vote.
+- Native acceptance uses the frozen KCT/CShell chain only. No Python, host
+  compiler, system(), or host-written acceptance fixture.
+- Independent reviewers do not edit the canonical candidate and never approve
+  their own implementation. Sol retains acceptance and release decisions.
+- Current G1, S09-07, WO04, 06C, 07C, and P23 holds remain unchanged.
+
+================================================================
+A. CURRENT EVIDENCE AND REV4
+================================================================
+
+COP-01 | EVIDENCE AND AUTOMATION-SCOPE AUDIT
+Scope: reconcile DROP INTAKE_REGISTER_1 and _2 with actual archive identities;
+identify missing exact binary publication pins and byte-identical duplicates.
+Inspect proof.yml/referee.yml claims against current candidate acceptance.
+Attack: substitute one wrong hash in scratch and require exact detection.
+Return: exact present/missing/duplicate table and any false-green coverage risk.
+No candidate change or online-binary completion claim.
+
+COP-02 | A19-02 ACTUAL STAGE-3 CALLER-STOP GUARD
+Scope: inspect the actual Stage-3 caller, not the already accepted join tool.
+Pin the join-refusal path and prove the compiler is not invoked after any join
+failure. Cover read, output-open, write, close, and verification refusals where
+reachable; name unexercised faults rather than claiming coverage.
+Attack: force join failure and record zero compiler-side effect.
+Return: exact caller source pin, prediction, command trace, and actual result.
+A19-02 tool acceptance does not supply this candidate-level proof.
+
+COP-03 | REV4 COMMIT-LEDGER RECOVERY REVIEW
+Scope: review the exact Rev4 COMMIT_LEDGER + A/B publication protocol.
+Check validate -> append -> readback -> A/B publish -> COMMIT_OK ordering.
+Attack: corrupt the newest checkpoint after COMMIT_OK; interrupt before append,
+after append, after A/B publication, and before acknowledgment.
+Return: exact state selected, no duplicate consume, no lost acknowledged history.
+Do not call the ledger an authority until its exact record semantics are pinned.
+
+COP-04 | GFR3-01 INDEPENDENT ACKNOWLEDGED-HISTORY REPLAY
+Prerequisite: exact draft, sealed store, and probe inputs from Sol/Neon.
+Reproduce the Rev3 duplicate COMMIT_OK after newest-descriptor corruption, then
+replay the repaired candidate without changing the fixture. Include a normal
+positive commit and a repeat-consume refusal.
+Return: exact original failure and repaired result, or first blocked input.
+Independent corroboration only; no competing implementation.
+
+COP-05 | GFR3-03 EXACT EPOCH BINDING
+Scope: draft-declared epoch and identity versus caller arguments.
+Attack: draft epoch100 with caller epoch999; change one embedded identity byte;
+also run an exact-match positive control.
+Prediction: named refusal, zero mutation, no pending loss. Positive control passes.
+Return: exact exit/stdout and before/after state. Do not trust CLI-only checks.
+
+COP-06 | GFR3-04 ONE-ACTIVE-OWNER REPLAY
+Scope: identical P1 offered to slots 0 and 1.
+Attack: require second active ownership to refuse without consuming either;
+one valid commit then repeat refusal; after eviction, whole recall must not
+create a second permanent admission or consume.
+Return: slot counts, unique owner identity, consume markers, and exact state.
+Do not confuse lawful whole recall with duplicate active admission.
+
+COP-07 | GFR3-02 PENDING-TIME INVARIANT
+Scope: time before first verified admission versus working-copy eligibility.
+Attack: fail first admission, tick, retry, then tick again under frozen test
+controls. Failed admission starts no timer; retry preserves original admission;
+pending evidence is never reclaimed before complete verified admission.
+Return: exact beat/admission/last-use fields and unchanged pending bytes.
+CAPACITY-GATE-01 may alter pressure behavior, but never this protection rule.
+
+COP-08 | REV4 REGRESSION AND COVERAGE AUDIT
+Scope: ensure the Rev4 patch does not erase earlier controls. Include A02
+ordering, P10.1-4 consumed-P1 geometry, P10.5 seventeen distinct lifecycles,
+P05f exact mutations, P18a bounds, duplicate/refusal behavior, and Chart 5.
+Attack: one omitted historical case and one wrong fixture must be detected.
+Return: exact covered/uncovered list with source pins. No checklist-only PASS.
+
+================================================================
+B. CAPACITY-GATE-01 / RETENTION POLICY (REVIEW AND TEST DESIGN)
+================================================================
+
+COP-09 | BOUNDED PLANNER-COMPLETENESS PROOF
+Scope: Pro's conditional completeness argument and the static plan[16] proposal.
+Determine whether compact-first/reclaim-whole can dead-end when a legal plan
+exists. Use a bounded exhaustive subset/order proof for 16 slots or name the
+exact condition that invalidates the proof.
+Attack: fragmentation, descriptor shortage, reserves, shared dependencies, and
+publication overhead. Return a proof or a concrete counterexample, not a vibe.
+
+COP-10 | QUALIFYING-USE NORMALIZATION
+Scope: exact metadata/cue identity that renews proximity. New-message use of
+"airplanes" renews its matching working copy. Passive scans, recirculation,
+inspect/status, transaction retry, and unrelated "air" do not.
+Return: exact match/refusal table, normalization rule, and deterministic order
+when one reference renews several relevant containers. No probabilistic score.
+
+COP-11 | SAME-BEAT EVENT ORDER
+Scope: qualifying use and allocation/reclamation in one heartbeat.
+Pin an ordered event sequence and run both legal orders as separate fixtures.
+Attack: identical beat metadata with different event order. Outcomes must match
+the sequence exactly on two fresh runs, never wall time or bench timing.
+Return: exact selected unit, state hashes, and receipts for both orders.
+
+COP-12 | OVERLAPPING DEPENDENCY CLOSURE
+Scope: A and B share C; release A while B remains active; then release B.
+Include a reference cycle and a shared permanent source.
+Prediction: C is stored/counted once, remains protected until both release,
+cycles terminate through a bounded visited set, and no duplicate bytes appear.
+Return: exact closure membership and eligible state after each release.
+
+COP-13 | PROTECTED SATURATION AND OVERSIZE
+Scope A: all space protected; one small request must hold/refuse unchanged while
+heartbeat and unrelated eligible work continue.
+Scope B: request exceeds admissible capacity; refuse before reclaiming anything.
+Return: zero mutation, exact reason, unchanged state, and no dropped evidence.
+
+COP-14 | WHOLE-RECALL IDENTITY
+Scope: evict a working copy, then recall by one recorded cue. Hash what recall
+actually returns, including complete experience and all 13 actual answers.
+Check permanent identity, original admission, updated last-use, and unchanged
+permanent-row/consume counts. Attack one changed returned byte and one missing
+member; both must refuse with no partial payload.
+
+COP-15 | RECOVERY-BOUNDARY MATRIX
+Scope: interruption before/after compaction, eviction, image/descriptor
+publication, and consume-marker write. Preserve last valid or completed successor.
+Attack malformed, truncated, mixed-generation, unreadable, and over-cap records.
+Return exact selected generation, original admission, protected bytes, and no
+resurrection/duplicate consume. State process-interruption versus power-loss scope.
+
+================================================================
+C. DOWNSTREAM INDEPENDENT READINESS (NO HELD BUILD RELEASE)
+================================================================
+
+COP-16 | S1 HEADER-REFERENCE CROSSCHECK
+Prerequisite: current Opus preparation packet when available.
+Independently account for kct_boot_info.h and kct_diag_fmt.h references,
+redirects, build inputs, manifests, and historical blobs at exact revisions.
+Attack: one missed live reference and one name clash. Return exact gaps only.
+No duplicate Opus construction and no S1 build release.
+
+COP-17 | S1 SYMBOL / ABI CROSSCHECK
+Scope: actual unresolved entry and architecture-hook names, object format,
+code/data placement, calling convention, and boot contract. Map each to a real
+definition or a named gap. Confirm the current first approved-tool blocker.
+Return exact source pins and post-release receipt plan. No host link substitute.
+
+COP-18 | PR25 COMPLETE-FRAME / PAYLOAD-OWNERSHIP AUDIT
+Scope: queued slots must preserve complete frame descriptors and payloads,
+including capacities, buffers, retention, expected hash, and caller reuse.
+Attack: mutate caller buffers after enqueue and inspect both stored slots;
+attempt refused replacement and require prior bytes unchanged.
+Return exact retained/missing fields and payload ownership evidence. No use of
+the known-defective loader as an accepted convergence component.
+
+COP-19 | SCHOOL READINESS CROSSCHECK
+Scope: reconcile 62/62 voice-receipt count with the 94-character coverage target;
+check actual word-to-key/dictionary/voice/picture links, orphan references, and
+missing versus intentionally empty lessons. Use existing records only.
+Return exact coverage table and first missing dependency. No new school content,
+training event, or 07C acceptance claim.
+
+COP-20 | 06C COMPLETE-TURN ORACLE REVIEW
+Scope: independently review the full-turn acceptance fixture before release:
+real moment, goal/context, whole recall, candidates/correction source IDs,
+checked choice or unknown, slot 7 readback, bounded research, actual reflection,
+restart, exact recall, and duplicate-delivery prevention.
+Attack one changed decisive fact, late frame, vetoed winner, changed cue, and
+pre-filled slot 7 in separate cold cases. Return exact first-changed-decision
+predictions and required input inventory. No 06C execution or release inferred.
+
+================================================================
+ROUTING
+These are proposed attack lanes, not an instruction to launch 20 simultaneous
+builders. Assign only against exact available inputs, with one owner and a
+nonconflicting output path per task. Neon retains canonical G1 implementation.
+Sol retains independent acceptance. Existing WORK-VOTE-01 and current staffing
+rules apply. No new gate, production policy, merge, or self-approval is created.
+================================================================
