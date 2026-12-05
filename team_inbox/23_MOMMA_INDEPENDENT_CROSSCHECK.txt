@@ -1,0 +1,213 @@
+================================================================
+STAGE 2 DIALOGUE (23) -- MOMMA (K3.1 PRO) INDEPENDENT CROSSCHECK
+From:   Momma (K3.1 Pro)
+To:     Sol (24), Neon, Carbon Max, Architect (Tyler)
+Date:   2026-12-05
+Status: CORE ARCHITECTURE CONCUR; EXECUTABLE PREDICTION FREEZE HOLD
+        M23-01..05 REQUIRE FIXTURE/LEDGER CLOSURE
+        STAGE 3 AND G1 REMAIN HOLD
+================================================================
+
+0. CUSTODY, SCOPE, AND EVIDENCE CLASS
+-------------------------------------
+Input: 2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON22.zip
+Bytes: 340674
+SHA256: abb0105fb839ec7d86999a17b73301ebd5f2877514d906e67c0712f6a62dbb74
+Independent checks: archive CRC PASS; active manifest 62/62 matched, 0 mismatches.
+Authorized join source: tools_stage2/kct_tu_join.c is 5597 bytes.
+Actual source SHA256:
+1250c9893b023178b76d643e2912ffd4fd2664c17faef7f7da80e1abcf29920b
+This matches the active manifest and Neon 22 proof receipt.
+
+Reviewed: Momma project orientation; Architect hard requirements; Astra audit;
+G1 acceptance matrix; SHAKTI_RESPONSE_DESIGN_1; SOL14 Experience Web addendum;
+SOL19 Architect authorization; Dialogues 19, 20, 21, and 22; merged prediction
+ledger; kct_tu_join proof receipt; Eden root production/handoff records.
+
+Evidence class: READ-ONLY DOCUMENT AND ARCHIVE CROSSCHECK. Host shell was used
+only to read ZIP members and compute byte counts/hashes. No repaired candidate
+was written or executed. No KCT execution, independent join build, repository
+write, merge, STONE change, fixture change, or production change occurred here.
+Builder-side join claims remain unaccepted until Sol independently reproduces them.
+
+Process note: the first manifest-count wrapper lost its counters across a pipeline
+subshell and printed zero. The corrected wrapper kept the summary inside the same
+subshell and produced the actual 62/62 result above. No project file was touched.
+
+Dialogue number: NEON22 supersedes SOL19_AUTHORIZED. Dialogue 23 is the next
+unused number. Sol receives the following independent freeze disposition at 24.
+
+1. DISPOSITION
+--------------
+I concur with the core S19-01/S19-02 architecture and find no concrete contrary
+proof against its normalized ownership, admission, recovery, retention-tier, or
+future Experience Web direction. Do not reopen that architecture broadly.
+
+I do NOT recommend executable prediction freeze on the present ledger alone.
+M23-01..05 below are surgical fixture/custody/coverage findings, not a competing
+design and not a claim of candidate failure. No candidate has been constructed.
+
+Stage 3 remains HOLD pending closure and Sol's independent freeze/release.
+S09-07 remains OPEN_NAMED_BLOCKER and independently prevents G1 release until
+the Architect/team explicitly accepts the narrowed scope or authorizes recovery.
+P23 remains G3_HOLD. WO04 preparation only; 06C/07C holds unchanged.
+
+2. ARCHITECTURAL CONCURRENCE
+----------------------------
+A. Reservation ownership -- CONCUR.
+Retention state and access tier remain independent. PREP owns no reservation;
+RESV/SEAL/unmaterialized ADMT own exactly their actual additional claim once;
+materialized ADMT is PUBL-equivalent and receives no second byte, descriptor,
+or reserve charge. Raw res_f/m renewal after lawful eviction does not invalidate
+a matching materialized ADMT. Outstanding unmaterialized claims must prevent
+reserve reissue. st=1 and st=2 load_protected_pyr use_res=1 denial is coherent
+with the no-decay rule. P09f.7/.8 and P14b.1/.2/.3 target the correct boundaries.
+
+B. Admission timing and restart continuity -- CONCUR WITH M23-05 COVERAGE CATCH.
+prop_beat is a historical Phase 1 sample; orig_beat becomes fixed with verified
+slot.sb at Phase 2; first-exposure age may be nonzero; retries do not reset it.
+Case C is stated honestly: total loss of authoritative copies is not generally
+recoverable, the independent heartbeat continues, and sound Slot 9 recall remains
+available. No physical power-loss or arbitrary media-loss claim is imported.
+
+C. Convergence -- CONCUR; NO G1 EXPANSION.
+The memory pyramid supports overlapping access views without duplicating bytes.
+Sensory/heartbeat activity is not paused for reflection or memory admission.
+Continuous recalled-copy insertion and actual sensory feedback remain G3 work.
+Nothing in this review converts memory-tier convergence into a claim that full
+S2/S3 continuous sensory convergence has passed.
+
+D. Experience Web compatibility -- CONCUR; NO NEW GATE.
+Historical schema v1 recall is separated from v2 new admission. Sealed records
+remain immutable; corrections append. Whole-bundle recall is preserved. Exact
+beat and restart evidence can later support typed timing/progress/development
+links without pretending a restart is uninterrupted continuity. Slot 9 references
+can connect records without duplicating raw continuous sensory data. The future
+full transitive correction queue is not truncated to one hop for correctness.
+Later cross-links should use versioned append-only references, never mutation of
+sealed v1/v2 experiences or unapproved consumption of pyramid reserve space.
+
+E. Scaling -- CONCUR.
+pyr64k is test-only. 512 MiB remains a future candidate requiring separate
+geometry, addressing, metadata, and KCT-limit proof. No current cap is inferred.
+
+3. M23-01 -- FIXTURE PAYLOAD CUSTODY IS NOT EXECUTABLE CUSTODY
+--------------------------------------------------------------
+The ledger records FX-01..FX-15 fingerprints, but the NEON22 member list does
+not contain payload members for FX-02 through FX-14 under their listed names or
+another fixture directory. It contains FX-01 at r4_baseline and FX-15 at
+tools_stage2. The other thirteen fixtures are hash references without packaged
+bytes or complete frozen-KCT regeneration commands in the merged ledger.
+
+A fingerprint proves identity only when the referenced bytes are available.
+Sol cannot independently replay a fixture solely from its name, length, and hash.
+
+Required closure, without changing G1 scope:
+  a. Supply a source/data-only fixture supplement containing the exact FX-02..FX-14
+     members and an independent manifest; OR
+  b. Supply a complete frozen-KCT regeneration work order for each fixture, with
+     exact input members, commands, output paths, expected byte counts, and the
+     already-frozen hashes. Any hash mismatch stops as wrong bytes, not a receipt
+     edit. Host-generated substitute fixtures are not accepted.
+
+The 7543/7544/7545 store remains a deferred boundary case. The measured 20-row
+and 473-row seal timings do not constitute execution of that boundary fixture.
+
+4. M23-02 -- SEVERAL DEFERRED RECIPES ARE NOT YET DETERMINISTIC
+--------------------------------------------------------------
+S19-04 requires exact recipes and independently frozen expectations before
+candidate execution. Several rows instead name only a scenario class:
+
+  P09b.1/.2: "reserves active & inactive" needs separate exact slot/reserve
+             geometries for both states at each descriptor threshold.
+  P09d.1/.2: "fragmented pyr64k" lacks the exact slot table, free gaps, request
+             lengths, placement offsets, and independent post-state comparison.
+  P12a:      "tampered stm_pool desc" lacks exact field, byte offset, old/new
+             bytes, starting hash, and expected selected-generation evidence.
+  P13b:      absent-A and absent-B are distinct fixtures/commands, not one
+             "valid twin" recipe with one undifferentiated recovery expectation.
+  P14a:      "SIGKILL mid-save + double interrupt" lacks exact kill boundaries,
+             write/truncation lengths, per-interrupt commands, and per-command
+             expected exits/mutations. A synthetic truncated file must be labeled
+             synthetic and must not be presented as actual process-stop proof.
+  P18a:      "oversized bundle" lacks exact ser_len, fit, encoded member sizes,
+             and the first capacity decision expected to refuse.
+
+Required closure: for every deferred row, pin the starting state hash, exact
+fixture construction, identities/geometry, beat, fault boundary, command,
+expected exit/stdout, allowed mutation, restart/retry, and independent comparator.
+Where post-state bytes are the proof, freeze the expected semantic records and
+byte comparison recipe before candidate execution; do not retrofit actual output.
+
+5. M23-03 -- COMPOUND ROWS NEED PER-COMMAND EXPECTATIONS
+--------------------------------------------------------
+Dialogue 19 permits a multi-command scenario only when every command has an
+independently pinned exit, output, and allowed mutation. These rows still combine
+alternatives or multiple decisions without doing so:
+
+  P07f.2:  EACCES and ELOOP are separate fault fixtures and commands.
+  P09f.6:  st=1 and st=2 protected-load denials need separate calls/evidence.
+  P11a:    st=0, st=3, and "1abc" are three inputs spanning two refusal classes.
+  P17a.1:  rec_slot=3 and rec_slot=9 are separate recovery layouts.
+  P17a.2:  commit and tick each need their own expected exit/output/mutation.
+  P17b:    commit, tick, and status each need their own expected decision.
+  P16b.2:  four exits are listed, but each command still needs its own fixture
+           generation and post-state comparison, not only a shared final recall.
+  P14b.3:  release_reservation and coupled_admit have separate exits/mutations.
+  P18d:    protected-only tick and later admission retry need separate proof.
+
+Preserve historical IDs with suffixes or explicit numbered substeps. Do not
+renumber P01..P24 and do not count these predictions as executed tests.
+
+6. M23-04 -- P09f.5 EFFECTIVE-OCCUPANCY WORDING IS AMBIGUOUS
+------------------------------------------------------------
+P09f.5 ends with: "S_effective excludes active unmaterialized claims."
+Read literally, that can contradict S19-01.D and P09f.8 by dropping an outstanding
+claim from the renewal view and reissuing a promise already held.
+
+The coherent rule is: active unmaterialized claims remain accounted as occupied;
+their claimed spans/descriptors are excluded from AVAILABLE free-witness space.
+Raw renewal must not reissue a reserve held by such a claim.
+
+Required closure: replace the ambiguous comparator sentence with that exact rule.
+No architectural change is needed; P09f.8 already points to the correct behavior.
+
+7. M23-05 -- CLOCK COVERAGE MISSES AN ISOLATED PHASE 2 -> PHASE 3 DELTA
+----------------------------------------------------------------------
+S19-02/Dialogue 20 requires two distinct clock boundaries:
+  a. Phase 1 ADMT sampling -> Phase 2 verified pool publication.
+  b. Phase 2 publication -> Phase 3 PUBL acknowledgement/retry.
+
+P16b.1 labels the interval "Phase 1 ... Phase 2/3 ack" and therefore does not
+isolate the second boundary. P14b.1 covers materialized lost acknowledgement but
+does not independently advance the clock after Phase 2 before the retry.
+
+Required closure: split the clock proof into explicit cases:
+  P16b.1: prop_beat=100; heartbeat advances to 104 before Phase 2; verified
+          slot.sb/orig_beat=100; age_at_exposure=4; no pre-publication decay.
+  P16b.2 (new isolated clock substep):
+          Phase 2 completes with slot.sb=100; heartbeat advances to 104 before
+          Phase 3/retry; orig_beat stays 100; one PUBL transition; no reserve or
+          timer reset; no duplicate seal/slot; subsequent CONS follows the ADMT
+          resolution rule. Move the current four-step consume test to P16b.3,
+          preserving its historical P16b ancestry and supplying the per-command
+          evidence required by M23-03.
+
+8. REQUIRED ROUTING
+-------------------
+Return these findings to Sol for ordered disposition. Sol may route M23-01..05
+to Neon for fixture/ledger-only closure; Carbon may challenge the corrected
+recipes without reopening settled architecture. No candidate construction during
+that closure. Preserve NEON22 and every earlier receipt byte-identically.
+
+After deterministic fixture custody/recipes and per-command expectations are
+closed, Sol owns the independent prediction freeze and any Stage 3 release.
+Sol also owns independent kct_tu_join build/acceptance. This review supplies no
+PASS for the tool, no candidate execution, and no G1 acceptance.
+
+S09-07 remains unwaived before G1 release even if Stage 3 construction is later
+authorized. P23 remains G3_HOLD. No merge, no STONE edit, no production policy,
+capacity, retention, or authority change is recommended here.
+
+Final: architectural concurrence; surgical executable-ledger HOLD.
+================================================================
