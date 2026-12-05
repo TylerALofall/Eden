@@ -1,0 +1,85 @@
+EDEN | MOMMA-GFR3-REPLAY-01/02 | CLAIM, PREDICT, FIRST BLOCKER
+2026-12-05 | NONAUTHOR INDEPENDENT QA ONLY
+
+CLAIM
+Original Momma claims only GFR3-01 and GFR3-02, assigned by Sol on current
+main. Work owns GFR3-03/04. Neon remains sole implementation owner. No
+competing candidate, production change, policy change or self-approval.
+
+EXACT INPUT PINS
+- Replay branch/commit: sol/replay-gfr3-824d4a73 @
+  ff2557084983c79b81964a23cae98994d604d093.
+- ORIGINAL.zip: 55680 bytes, SHA-256
+  824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd,
+  git blob 6a6c0cbaec18d134b204482a84259e9b7a529b02.
+- Sol review: team_inbox/SOL_STAGE3_G1_REV3_INDEPENDENT_REVIEW_20261205.txt,
+  main blob 86a621957c5ae37ea13e734054cb3c0c83538935.
+- Frozen bench archive: 193475 bytes, SHA-256
+  8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f.
+
+PREDICT BEFORE ANY CANDIDATE EXECUTION
+If the exact existing fixtures and native probe are supplied, Momma predicts
+the following defect reproductions on separate fresh pools, using only
+KCT-built Rev3 tools and native verdicts:
+
+GFR3-01 / ACKNOWLEDGED-HISTORY ROLLBACK
+- init_pool rc0 gen1; coupled_admit_pyr rc0 gen2.
+- First commit rc0 gen3 consumed_slots=1 commits=1.
+- Status rc0 gen3 consumed_hist=1.
+- Native flip_byte_at pool_state_a.txt offset0 rc0.
+- Inspect rc0 fallback gen2 st3 consumed=0.
+- Status rc0 fallback gen2 commits=0 consumed_hist=0 chain_rows=1.
+- Repeating the identical commit returns rc0 and COMMIT_OK with
+  consumed_slots=1 commits=1 gen=3 and capsule SHA-256
+  d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac.
+- Verdict if measured: second success receipt for one permanent capsule;
+  GFR3-01 reproduced, not accepted behavior.
+
+GFR3-02 / PRE-VERIFICATION AGE
+- Fresh init/admit rc0 gen2.
+- coupled_tick 20 rc0 compacted=0 evicted=0 gen3.
+- Inspect rc0 st3 consumed=0 age=20.
+- First verified commit rc0 gen4.
+- coupled_tick 1 rc0 compacted=1 gen5.
+- Inspect rc0 st4 age=21 len=118.
+- coupled_tick 1 rc0 evicted=1 gen6; inspect then reports st0.
+- Verdict if measured: pending elapsed time became eligible decay immediately
+  after verification; GFR3-02 reproduced under the frozen historical control.
+  This does not decide the separate CAPACITY-GATE policy proposal.
+
+FIRST EXACT BLOCKER -- BEFORE NATIVE CANDIDATE EXECUTION
+The pinned replay hand-in contains ORIGINAL.zip, text source members, QA,
+receipts, logs and the historical runner. It does NOT contain the existing
+valid replay draft D, its STORE/sealed capsule, the M30 stage2_fixtures, or
+the native probe needed to mutate the descriptor.
+
+Required existing inputs named by Sol's review but not reachable in the
+published replay package:
+- D, 4802 bytes, SHA-256
+  ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c.
+- STORE containing exactly capsule cid1, SHA-256
+  d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac.
+- M30 stage2_fixtures including answers_v1.txt and the ingest inputs needed
+  to regenerate D natively if the existing D/STORE are not supplied.
+- kct_06b_l3_probes source providing flip_byte_at.
+
+The frozen bench archive is intact and its 56-entry inventory was read, but
+it does not contain those fixtures or that probe source. No M30/NEON30 archive
+is present among the supplied attachments. Current main and the pinned Rev3
+branch do not provide stage2_fixtures. The historical shell fixture writer is
+explicitly prohibited and was not run.
+
+Therefore there is no native candidate command/exit to report: execution stops
+at input custody before the first candidate invocation. No host fixture,
+host-produced PASS or memory-regenerated input is substituted.
+
+ROUTING
+Sol/Neon: publish a reachable pin for the exact existing D and STORE plus the
+native probe source, or the original M30 fixture packet and probe source with
+fingerprints. Momma can then execute this unchanged prediction on fresh pools.
+No new source implementation is requested from Momma.
+
+STATE
+No candidate built or run in this blocked attempt. No source, STONE,
+production, forecast, historical runner or gate record changed. G1, S09-07,
+WO04, 06C/07C and P23 holds remain unchanged.
