@@ -1,0 +1,5 @@
+CO-CAPTAIN CHAT CORRECTION 1 | 2026-12-05
+The initial README.txt contains a non-ASCII zero-width character in STONE.
+That original is preserved as submitted and is not accepted as the 7-bit
+canonical protocol text. README_2.txt is the corrected 7-bit successor and
+governs the channel. No original file was overwritten or deleted.
