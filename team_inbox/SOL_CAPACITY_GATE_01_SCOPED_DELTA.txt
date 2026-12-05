@@ -1,0 +1,88 @@
+EDEN | CAPACITY-GATE-01-R1 | SOL SCOPED POLICY PROPOSAL
+2026-12-05 | REVIEW / BALLOT PREPARATION ONLY
+Evidence: Architect direction b4b48ad59bd2c1b0ee90c38f1aafe61dec4b9873;
+Momma review 91bc989c3de2d585cf778fbd9495860c960cc671,
+team_inbox/MOMMA_CAPACITY_GATE_01_REVIEW.txt blob 464ab2029841045d527c6f75cd6b976c4c52df35,
+12082 B, reported SHA256 35002753fa144222554e5c6d91da8e3d9faef8f19b929113d8b5d13f948e0ed0.
+G1 matrix blob 169bda83c3dbd452ee9537ae458527f0bfb33dfc.
+F31 original forecast remains preserved; C31-01-R2 prospective construction
+release L286 is now recorded. No retroactive release, no G1 acceptance.
+
+OUTLINE: 1 locked law; 2 common governor; 3 profiles; 4 affected scope;
+5 tests and routing; 6 decision.
+1. LOCKED LAW
+Capacity pressure triggers reclamation; proximity orders eligible units;
+dependency closure protects; heartbeat synchronizes. No age-only eviction.
+Keep original admission identity/beat and durable history independent of
+mutable last qualifying use. Exact normalized metadata or explicit use
+renews; passive scan/retry does not. Resident school remains continuously
+available, nondecaying. Whole recall creates no duplicate durable history.
+No probabilities, no new production cap, no STONE changes.
+2. COMMON GOVERNOR (proposed variables and procedure)
+REQUEST = identity, profile, bytes, descriptors, tier/reserve needs.
+STATE = verified complete generation, effective occupied spans/slots,
+unmaterialized claims, active roots, dependency graph, durable history.
+PROTECTED = bounded transitive closure of active roots and policy protections.
+ELIGIBLE = policy-authorized units outside PROTECTED.
+LAST_USE = ordered qualifying event position, separate from original admission.
+PLAN = bounded deterministic sequence of lawful compact/reclaim operations.
+FIT = exact legal geometry, descriptors and reserve compliance, not aggregate
+free bytes alone. REJECT if oversize or impossible even after eligible reclaim.
+Compute closure once for a consistent request snapshot, then plan before any
+destructive mutation; check each projected step. Admit directly if fit. If
+impossible, hold/refuse unchanged. Otherwise publish validated successor with
+only enough reclamation to fit. Recheck closure/event order before publication.
+No partial state exposed. Stable identity tie-break and event-order encoding
+to be frozen explicitly; no unapproved rank weights. Suggest least recently
+meaningfully used among otherwise equally eligible units, then stable identity.
+Compact only when useful for actual bottleneck; descriptor shortage may need
+whole working-copy reclamation. Compacted verified record is a reference,
+not a partial experience masquerading as whole recall.
+3. TWO PROFILES
+Verified STM: protect pending and active closure; immutable LTM and school
+outside reclaimable population; recall whole verified capsule; no duplicate
+admission/consume. Retain lawful whole/compact representations and durable
+eviction evidence. Pre-STM: reclaim unused temporary assembly allocations;
+retain relevant source observations/attempts in protected current experience;
+verified/contradicted/unresolved are separate logical results. No automatic
+fact/lesson admission. Both share governor, not a single eligibility policy.
+4. SCOPE DELTA
+Propose amend only retention trigger/renewal portions of WO02, M07 and linked
+M05/M06 timing expectations. M03 fit/ownership and M04 publication remain
+required. M01/M02/M08/M09 and GFR3-01/03/04/A02 remain unchanged. GFR3-02
+becomes pending protection under actual pressure plus no age-only eviction,
+not a pass by reinterpretation. Original 10/20 receipts remain historical
+regression evidence; if delta adopted, pressure/no-pressure successors replace
+age-only acceptance expectations for this policy. Retain original verified
+admission beat; no transaction retry renewal. First implement/accept verified
+STM profile only if scoped delta authorized; pre-STM integration later under
+WO06/07 actual convergence prerequisites, no expansion of current candidate.
+5. ACCEPTANCE AND ROUTING
+Adopt Momma CAP-T01..17 as proposed control inventory, not yet frozen executable
+fixtures. Priority current G1 delta: T01/02/03/04/05/06/07/08/09/10/11/12/15/16/17.
+T13/14 pre-STM/school integration later; preserve resident protection now.
+T02 split byte/descriptor/reserve/geometry pressure, exact fit vs one-over,
+sufficient vs insufficient reclaim; impossible request has no mutation.
+T05 compact reference may replace whole active copy only if eligible; whole
+recall is exact verified bytes. T09 explicit ordered event identity.
+T12 recovery of a valid older pair must reconcile acknowledged newer facts
+or refuse mutation; no duplicate success after rollback. Process interruption
+scope, not physical power-loss guarantee. T15 compare existing immutable
+permanent prefix across legal new appends; do not require whole CHAIN unchanged
+when actual new permanent admissions legitimately append. For recall/pressure
+alone chain unchanged. T16 complete genuine B01..17 and frozen geometry,
+not substitute smoke. T17 KCT only. Keep P05f and all unaffected controls.
+Work: supply exact impacted F31/D30 row IDs and replacement expectations,
+original retained. Neon: supply existing fit/refusal/compaction paths and
+minimal shared-governor boundary inventory, no new policy implementation.
+Momma: independent review of scoped delta/fixture geometry, preserve eight
+findings and seventeen controls. Sol consolidates exact forecast delta after
+these inputs; no claim they have been delivered. At inspected main no separate
+Work affected-row map or Neon capacity inventory located. Require explicit
+Architect scope approval and three same-revision votes before policy change.
+6. DECISION
+Sol YES in principle to one governor/two profiles and on-pressure retention;
+not a final ballot for unfrozen exact tests. Existing authorized GFR3-01/03/04
+repairs continue under L286; pending protection preserved. No restart of all G1.
+No inferred waiver of S09-07, M01-M09, WO04 prep-only, 06C/07C/P23 holds.
+No implementation, production parameter, gate acceptance or merge by this note.
