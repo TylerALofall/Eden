@@ -1,0 +1,227 @@
+================================================================
+MOMMA INDEPENDENT ARCHITECTURAL REVIEW -- CAPACITY-GATE-01
+For: Sol, Neon, OpenAI Work, Astra / GPT Pro, Architect (Tyler)
+Date: 2026-12-05
+Evidence: Eden main b4b48ad59bd2c1b0ee90c38f1aafe61dec4b9873
+Scope:  IDEA-FORMATION-01, PROXIMITY-RETENTION-01, USE-RENEWAL-01,
+        CAPACITY-GATE-01, original Drawings 1 and 3
+Status: REVIEW ONLY -- NO IMPLEMENTATION OR FORECAST REWRITE
+================================================================
+
+0. DISPOSITION
+--------------
+One reusable deterministic ARENA GOVERNOR can serve both pre-STM idea assembly
+and post-admission working-memory management, but only if the shared mechanism
+is resource governance, not one undifferentiated retention rule.
+
+RECOMMENDATION: ONE MECHANISM, TWO POLICY PROFILES.
+
+  - The shared governor handles capacity, descriptors, protection closure,
+    deterministic proximity order, compaction, reclamation, and recovery.
+  - The pre-STM profile handles unverified candidate assembly without turning
+    temporary combinations into facts or discarding source experience.
+  - The post-admission profile handles verified working copies of immutable
+    experience, use renewal, whole-capsule recall, and transaction protection.
+
+Capacity should trigger reclamation. Heartbeat should order continuous work.
+Neither passive circulation nor elapsed age alone should discard evidence.
+
+This is a simplification opportunity: replace a free-running age-driven memory
+reaper with an on-pressure allocation governor. The existing 10/20 timer receipts
+remain historical/regression evidence, not a permanent production mandate.
+
+1. WHAT THE ORIGINAL DRAWINGS SUPPORT
+-------------------------------------
+Drawing 1 (SHA256 339d1bf7682afa7af9adb30cbe5cad2efe4c305681d010f8660863c93daea745):
+- Heartbeat continues; ready packets wait at the gate, not by stopping time.
+- Text/context recirculate; resident memory remains available to the loop.
+- Recalled context and new ideas re-enter the loop.
+- Sensory order remains 1:64:32 with separately adjustable text pace.
+
+Drawing 3 (SHA256 a1320534260bb817237b9a66e1863931ac317a663a680e9ec925200e96a8e22f):
+- Memories and knowledge overlap at working-memory focus.
+- Capacity and data limits are explicit.
+- Memory capsules are recalled and stored as whole records.
+- Actuators, searches, and tool calls remain downstream of the reasoning chain.
+
+Neither drawing authorizes passive scanning to refresh every object, automatic
+admission of a new relationship as fact, or reclamation of pending experience.
+
+2. FINDINGS
+-----------
+
+M-CAP-01 -- ONE GOVERNOR, NOT ONE POLICY
+The common mechanism should answer only: what is protected, what is eligible,
+what fits, and in what exact order can an eligible representation be reclaimed?
+Pre-STM candidate eligibility and verified-memory eligibility differ. Sharing a
+policy table without separating those rules would create semantic contamination.
+
+M-CAP-02 -- RECLAIM ON PRESSURE, NOT MERELY BECAUSE TIME PASSED
+If space is sufficient, an old working copy remains whole regardless of age.
+On an admission/restore/assembly request, check bytes, descriptors, tier/reserve
+constraints, and active unmaterialized claims. If the request does not fit,
+reclaim eligible unused representations in deterministic proximity order,
+compact first where useful, then recheck. No separate always-on decay daemon
+is required for correctness.
+
+M-CAP-03 -- PROTECTION IS A DEPENDENCY CLOSURE, NOT A BOOLEAN PER OBJECT
+Active dependencies overlap. If current work depends on A and B, and both share
+C, C is protected once, not duplicated and not reclaimed after only A finishes.
+Use a bounded visited set and explicit references; cycles terminate on visited
+identity. Shared source bytes are stored once and counted once.
+
+M-CAP-04 -- RENEWAL REQUIRES QUALIFYING USE
+A genuine metadata/context match in a new message renews the relevant working
+copy's inactivity age. Passive recirculation, scans, transaction retries, and
+unrelated substring matches do not. Use exact normalized tags or explicit
+references; "air" must not renew "airplanes." One reference may renew several
+relevant containers deterministically, but a scan must never refresh all.
+
+M-CAP-05 -- ORIGINAL ADMISSION AND LAST USE ARE DIFFERENT RECORDS
+Preserve immutable original verified admission beat and transaction history.
+A mutable last-use position is separate metadata. A legitimate whole recall
+after eviction creates/restores a working view only: no second permanent
+admission, no second consume, and no reset of original history.
+
+M-CAP-06 -- WHOLE-CAPSULE ATOMICITY IS A RECLAMATION UNIT
+A capsule's context, answers, references, versions, and reflection are reclaimed
+or restored as one authorized unit. Never compact or expose a partial capsule.
+A pre-STM failed combination is not admitted as fact, but the failed attempt
+and source observations remain in the full current experience until lawfully
+admitted. Expiry is resource management, never disproof.
+
+M-CAP-07 -- SATURATION MUST FAIL OR HOLD WITHOUT LOSS
+If all space is protected, refuse or hold the new request without changing
+state and without stopping the heartbeat. If the request exceeds admissible
+capacity, refuse before reclaiming anything. Pending/unverified experience,
+active dependencies, resident school, STONE, and immutable LTM remain intact.
+Never initialize an empty pool merely because a checkpoint is unreadable.
+
+M-CAP-08 -- RECOVERY MUST PRESERVE THE LAST VALID GENERATION
+Compaction, eviction, checkpoint publication, and consume-marker writes need
+checked transactional boundaries. An interrupted publication must expose the
+last complete valid generation or the completed successor, never a partial mix.
+Retries preserve original admission and produce no duplicate durable admission
+or consumption. This governor does not resolve GFR3-01 duplicate history,
+GFR3-03 epoch binding, or GFR3-04 unique ownership; those remain regressions.
+
+3. SIMPLIFICATION OPPORTUNITY
+-----------------------------
+Use one request path for pre-STM assembly, verified-memory admission, and recall:
+
+  REQUEST(identity, bytes, policy_profile)
+    -> compute protection closure
+    -> compute effective bytes/descriptors/reserves
+    -> if exact fit: admit without reclamation
+    -> else if no legal reclamation can fit: hold/refuse unchanged
+    -> else select eligible units by proximity and stable identity tie-break
+    -> compact useful units, recheck; reclaim only as needed
+    -> validate complete successor before exposure
+    -> publish transaction receipt
+
+Policy profile supplies eligibility and protection. The governor supplies the
+same deterministic capacity and recovery behavior for both profiles.
+
+4. PROPOSED ACCEPTANCE TESTS
+----------------------------
+Use existing pyr64k/16-descriptor test geometry where suitable. These are test
+fixtures, not proposed production capacities. Freeze exact fixture bytes and
+expected state comparisons before candidate execution. Every test includes a
+positive control, planted negative, actual exit, and complete before/after state.
+
+CAP-T01 NO-PRESSURE PRESERVATION
+Old eligible copies remain whole when a new request fits without reclamation.
+Prediction: no compaction, no eviction, unchanged hashes, heartbeat continues.
+
+CAP-T02 EXACT-FIT / ONE-OVER
+Exact fit succeeds without unnecessary reclamation. One-over either reclaims
+exactly the required eligible unit or refuses unchanged if none is eligible.
+Prediction must distinguish these two initial states, not bundle them.
+
+CAP-T03 DETERMINISTIC PROXIMITY AND TIE
+A has earlier qualifying use than B; C is protected. Under one-unit pressure,
+A is reclaimed, B and C are unchanged. Repeat with equal last-use positions:
+the pre-frozen stable identity/address tie-break selects the same unit twice.
+
+CAP-T04 OVERLAPPING DEPENDENCIES
+A and B both reference shared C. Releasing A while B remains active preserves C.
+Only after both A and B release does C become eligible. A reference cycle uses
+a bounded visited set and terminates without duplicate bytes or infinite work.
+
+CAP-T05 WHOLE-CAPSULE ATOMICITY
+Pressure against a multi-member capsule produces either the complete lawful
+working representation or no exposed result. No partial context, answer,
+reference, or reflection may survive as if it were a complete recall.
+
+CAP-T06 PROTECTED SATURATION
+Fill the arena with protected pending/resident/active records. Request one more
+small item. Prediction: explicit hold/refusal, zero mutation, no dropped pending,
+and the next heartbeat and unrelated eligible work continue.
+
+CAP-T07 OVERSIZE BEFORE RECLAMATION
+Request exceeds maximum admissible size. Prediction: immediate named refusal,
+zero reclamation, unchanged prior state, and no partial output.
+
+CAP-T08 QUALIFYING USE VERSUS PASSIVE ACTIVITY
+A new message genuinely uses metadata "airplanes": matching A renews to zero
+inactivity; unrelated B does not renew. Passive recirculation/scan and a
+transaction retry do not renew. Raw substring "air" does not match "airplanes."
+
+CAP-T09 SAME-BEAT EVENT ORDER
+A qualifying use and capacity pressure occur in one beat. The ordered event
+sequence determines the result identically on two fresh runs. Do not let an
+undifferentiated timestamp make the result race- or bench-dependent.
+
+CAP-T10 WHOLE RECALL WITHOUT DUPLICATE HISTORY
+Evict A, then use a recorded cue. Prediction: complete verified A returns,
+original admission beat and immutable identity remain, last-use updates, and
+permanent-row and consume-marker counts do not increase.
+
+CAP-T11 PENDING TRANSACTION PROTECTION
+Fail publication and separately consume. Pending evidence remains protected;
+retry preserves original admission and produces exactly one durable admission
+and one consume. An additional retry changes neither.
+
+CAP-T12 RECOVERY AT EVERY PUBLICATION BOUNDARY
+Interrupt before/after compaction, eviction, descriptor/image publication, and
+consume-marker write. Recover exact last-valid or completed-successor state,
+with no partial exposure, no resurrection of evicted identity, and no duplicated
+eviction or consume record.
+
+CAP-T13 PRE-STM CANDIDATE RECLAMATION
+An unused uncombined temporary candidate may be reclaimed under pressure.
+Source observations and the relevant failed-attempt record remain intact in the
+current experience; no new fact or school relationship is admitted automatically.
+Contradiction and unresolved remain distinct.
+
+CAP-T14 SCHOOL CIRCULATION WITHOUT GLOBAL REFRESH
+Continuous school search remains available. Passive scanning does not refresh
+all school containers. A genuinely used knowledge reference may renew its
+eligible working view; resident school and permanent checks never decay.
+
+CAP-T15 PERMANENT IMMUTABILITY
+After all pressure, recall, retry, and recovery cases, permanent capsule bytes,
+CHAIN, resident lessons, and STONE inputs match their original hashes exactly.
+
+CAP-T16 EXISTING TRANSACTION REGRESSIONS
+Retain independent controls for GFR3-01 duplicate acknowledged history,
+GFR3-03 epoch binding, GFR3-04 unique owner, A02 descriptor ordering, and the
+17-lifecycle reuse matrix. A retention-policy change must not reclassify these
+as solved without measured independent replay.
+
+CAP-T17 COLD DETERMINISM
+Two fresh processes with identical inputs produce identical outputs, selected
+units, state hashes, and receipts. Include one planted unequal comparison that
+exits 1; no host comparator or substitute compiler decides acceptance.
+
+5. ROUTING
+----------
+Sol should consolidate one scoped forecast delta from these tests with Neon's
+existing fit/refusal inventory and Work's affected-row map. Preserve the original
+F31 forecasts and 10/20 receipts. Architect and the three required seats decide
+the policy scope before implementation. Current G1 repairs and all existing
+holds remain in force.
+
+No candidate was written or executed. No production source, STONE, scheduler,
+capacity, or retention policy was changed by this review.
+================================================================
