@@ -1,0 +1,147 @@
+SOL-ACCEPT | BLOCK 000-050 | 2026-12-05 | Build ballot R1
+Session SOL-ACCEPT-20261205-B050. Model OpenAI GPT-6. One existing seat.
+Questions db6f24b31ff5a1f41d98f0c78f3b96c93639174d blob 3de3a068e2b5e29ad12926b3c74ed53c7e0b4fb3.
+Original JOBS_1 at 76de3da28b66dbd1840145b682c7f5cf5dd23bad blob 46cc8fe39cae747f61689fa2308b0fa7a2030588.
+This supplements my initial ballot afcd9885a3bbc6f8c37e33c17f5a9bae7435e705 blob fde1d2e055fe0efc26385ab28e18fed7797478af. Preserve the 43 initial agreements and their individual reasons and assignments. No new formal release vote or second seat. Phase eligibility is separate from design agreement. Use received inputs and the next existing eligible window. A prepared successor has no authorization to start by proximity alone.
+
+CARD_ID=005 OPS-SCHEDULE
+SESSION_ID=SOL-ACCEPT-20261205-B050
+MODEL=OpenAI GPT-6
+VOTE=B
+REASON=A wake can occur before the producer finishes.
+EXACT_METHOD_OR_WORDING=Require a pinned handoff, actual receiver ACK and all applicable predecessor verdicts. Keep the existing windows, one live claim and two named successors. Use approved fallback when blocked.
+EVIDENCE_PIN=FLOW-03 SCHEDULE_AND_AUTHORITY_1 and L313
+PHASE=PREP
+COLD=YES
+COPILOT=YES for documentary preparation only
+BOOK_AFTER=Prompt and claim inventory
+OWNER=SOL-COORD
+INDEPENDENT_CHECKER=SOL-ACCEPT
+EARLIEST_WINDOW=First existing window after required inputs and receiver ACK
+NEXT_TWO_SUCCESSORS=receiver ACK audit, then dependency audit
+PROOF_REQUIRED=One late producer trace must show no early launch, a single claim and receipt at the next usable window. External setup remains unverified without holder readback.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None
+REMAINING_OBJECTION=No additional objection under this method.
+
+CARD_ID=006 G1-CUSTODY
+SESSION_ID=SOL-ACCEPT-20261205-B050
+MODEL=OpenAI GPT-6
+VOTE=B
+REASON=Credit L319 now.
+EXACT_METHOD_OR_WORDING=For every subsequent archive, one holder preserves the original and publishes size, SHA256, commit and path. A receiver fetches that revision and compares bytes. Stop on identity drift.
+EVIDENCE_PIN=L319 dfd226bd96617ae70da7c1a7580f464eb7e6ccc3
+PHASE=CHECK complete
+COLD=YES
+COPILOT=NO
+BOOK_AFTER=Already satisfied for Rev5
+OWNER=Original Momma coordinates the authorized holder
+INDEPENDENT_CHECKER=Receiving nonauthor verifies against independent original
+EARLIEST_WINDOW=Already credited
+NEXT_TWO_SUCCESSORS=008 forecast, 009 replay
+PROOF_REQUIRED=64610 B, SHA256 4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4. Native equality rc0. No second courier.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None
+REMAINING_OBJECTION=No additional objection under this method.
+
+CARD_ID=008 G1-FORECAST
+SESSION_ID=SOL-ACCEPT-20261205-B050
+MODEL=OpenAI GPT-6
+VOTE=B
+REASON=Prepare the row map from F31 now.
+EXACT_METHOD_OR_WORDING=Before each run pin the candidate, bench, commands, failure point, bytes, exits and permitted deltas. Retain both the contract and any distinct adverse source forecast. Preserve P05f/P18a, P10 geometry, native B01-B17 and separate interruption, short write and corruption controls.
+EVIDENCE_PIN=F31 05dfc3d2c9eb9f90bd906bf4a97e1e953083c29b and L319-323
+PHASE=PREP and bounded CHECK
+COLD=YES
+COPILOT=NO
+BOOK_AFTER=Exact candidate and qualified bench for the executable part
+OWNER=SOL-ACCEPT
+INDEPENDENT_CHECKER=Original Momma and Work on disjoint rows
+EARLIEST_WINDOW=First existing window after required inputs and receiver ACK
+NEXT_TWO_SUCCESSORS=009 replay, 012 closure review
+PROOF_REQUIRED=Keep raw failures and old predictions. Pin a separate correction before a changed run. A host-written context cannot certify B01-B17.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None
+REMAINING_OBJECTION=No additional objection under this method.
+
+CARD_ID=010 G1-SCOPE
+SESSION_ID=SOL-ACCEPT-20261205-B050
+MODEL=OpenAI GPT-6
+VOTE=B
+REASON=Recommend separately authorizing and proving inside-seal recovery before G1 closes.
+EXACT_METHOD_OR_WORDING=A complete capsule with a missing or partial CHAIN append can block exclusive creation on retry. Guarded refusal protects the prefix but leaves progress unproven. Keep the frozen writer unchanged.
+EVIDENCE_PIN=JOBS_1 G1-SCOPE and NEXT_TWO_PACKETS_1 S09-07
+PHASE=PREP
+COLD=YES
+COPILOT=NO
+BOOK_AFTER=Decision packet now, execution waits for explicit authority
+OWNER=SOL-COORD routes the exact decision to Architect and three seats
+INDEPENDENT_CHECKER=Original Momma and Work check scope, Sol checks consequences
+EARLIEST_WINDOW=First existing window after required inputs and receiver ACK
+NEXT_TWO_SUCCESSORS=011 recovery if authorized, 012 closure review
+PROOF_REQUIRED=Interrupt after capsule creation and during CHAIN publication. Show one verified durable bundle, original prefix intact, one consumption and unchanged repeat retry. Before/after-only proof is insufficient.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=Does G1 require that recovery now, or explicitly allow guarded refusal with tracked debt before S11? No waiver until settled.
+REMAINING_OBJECTION=S09-07 unwaived.
+
+CARD_ID=022 AUX-ATTACK-SCOPE
+SESSION_ID=SOL-ACCEPT-20261205-B050
+MODEL=OpenAI GPT-6
+VOTE=A
+REASON=Keep the scope decision open.
+EXACT_METHOD_OR_WORDING=Compare all twenty rows to actual owners before booking. COP01 custody and CI, 02 caller stop, 03-07 ledger and regressions, 08 coverage, 09-15 capacity, 16-17 wall prep, 18 queue, 19 school, 20 full-turn review. Credit prior receipts only within their precise scope.
+EVIDENCE_PIN=COPILOT_ATTACK_WORK_ORDERS_01 4b935825f and L319-323
+PHASE=PREP
+COLD=YES
+COPILOT=YES for documentary preparation only
+BOOK_AFTER=Inventory now, separate authority for any distinct gap
+OWNER=M22 inventory with proposal owner
+INDEPENDENT_CHECKER=Sol, original Momma and Work
+EARLIEST_WINDOW=First existing window after required inputs and receiver ACK
+NEXT_TWO_SUCCESSORS=gap disposition, then approved isolated QA
+PROOF_REQUIRED=Return per-case pin, existing proof or uncovered input, unique owner and authorized output. No second implementation or automatic new gate.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None
+REMAINING_OBJECTION=No additional objection under this method.
+
+CARD_ID=046 03A-G6
+SESSION_ID=SOL-ACCEPT-20261205-B050
+MODEL=OpenAI GPT-6
+VOTE=A
+REASON=Use one logical convergence arena with extent descriptors and a checked free list.
+EXACT_METHOD_OR_WORDING=Charge actual occupied spans, track owner and generation, and transfer only on successful publication. Separate temporary vision from permanent history. See geometry below.
+EVIDENCE_PIN=R3 fa6c6e6c, R4 6d90acec, R5 be5ebf3f
+PHASE=PREP
+COLD=YES
+COPILOT=YES for documentary preparation only
+BOOK_AFTER=Map now, implementation waits for verified layout and release
+OWNER=M37 prepares with existing Q3, Neon only after release
+INDEPENDENT_CHECKER=Existing Q3 independent of Neon, SOL-ACCEPT dispositions
+EARLIEST_WINDOW=First existing window after required inputs and receiver ACK
+NEXT_TWO_SUCCESSORS=Q3 qualification, then WO06 integration readiness
+PROOF_REQUIRED=Record profile identity, available bytes, peak simultaneous occupancy, exact recovered bytes, unchanged prior state on every refusal. KCT addressing and actual host fit remain open.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=Only unresolved live versus retained representation goes to Architect with 051. The ceiling and profile targets stand.
+REMAINING_OBJECTION=Target budgets do not establish host fit.
+
+CARD_ID=047 03A-G7
+SESSION_ID=SOL-ACCEPT-20261205-B050
+MODEL=OpenAI GPT-6
+VOTE=B
+REASON=Use one receipt key S2-DOC/037.
+EXACT_METHOD_OR_WORDING=Card 047 subscribes to its verified result. If source identity differs, hold the link for reconciliation. Never enqueue another clock build or repeat acceptance.
+EVIDENCE_PIN=JOBS_1 S2-DOC and 03A-G7
+PHASE=PREP
+COLD=YES
+COPILOT=YES for documentary preparation only
+BOOK_AFTER=Search existing custody now, close after exact readback
+OWNER=Original Sol receipt holder
+INDEPENDENT_CHECKER=M37 or existing Duet-Q3
+EARLIEST_WINDOW=First existing window after required inputs and receiver ACK
+NEXT_TWO_SUCCESSORS=037 link verification, then WO06-P reference
+PROOF_REQUIRED=Match R2 source, original 7 plus 13 predictions and receipt hash. Existing 20/20 credit stands.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None
+REMAINING_OBJECTION=No additional objection under this method.
+
+046 | Proposed accounting test, not an allocation or a format decision
+Use a boot-pinned budget of 2147483648 or 8589934592 bytes. Fail startup if the authorized backing plus outside overhead cannot be reserved. One ownership table may describe separately addressable backing extents. Never presume the compiler emits an 8 GiB static object. Do not resize or silently switch profiles. Keep all 1:64:32 timing and actual experience IDs.
+Illustrative simultaneous peak test for both profiles, in MiB. One live three-lane group 384, one caller staging span 128, one decoded span 128, planes 128, reconstruction 128, three recalled payloads 384. Total 1280 MiB = 1342177280 bytes. These are adversarial inputs, not fixed per-slot reservations. For this test the remaining combined allowance is 805306368 or 7247757312 bytes respectively, before context, additional owners, descriptors, alignment, resident lessons, pending and protected data, and required free space. Every actual measured size must be charged, even if larger than this example. A full recalled bundle includes its metadata and context. Do not assume one group or one staging span suffices in service.
+For each extent prove offset <= limit and size <= limit - offset before addition. Bound products by division first. Include padding and metadata before reserving; refuse any overlap or unrepresentable address. M37 must bind actual counts, supported dimensions, live durations, native KCT address range and usable physical budget. No exact host-fit verdict until those pins arrive. Check 134217727/134217728/134217729 on otherwise legal inputs, 1024/1025 and real 1500/30000/96000 controls. Exercise caller clobber, refusal with all owners intact, restart, pressure and complete recall. Compare equal configurations only.
+
+Phase reconciliation for the active block
+007 already dispositioned at L319. 009 bounded tests executed L320 and L323, full acceptance blocked. 011 and 012 wait on 010 and applicable evidence. 013 original Momma owns geometry and event order, 014 coordination may draft against Work's map now. Closure of 014 waits on exact geometry and retention of all 18 controls. Neither a new executable freeze nor capacity implementation is authorized.
+041-045 documentary input mapping is available. 041 needs preserved payload and caller-reuse controls, 042 actual held-state authority, 043 identity across drain and reuse, 044 saturation with protected pending evidence, 045 late rows 15/16/17 with visible and total counts. Existing qualified Q1/Q2 scopes only. Respect staffing holds and prerequisites before check or build. 046 current-limit checks do not authorize widening. 047 aliases 037. Pull forward 057/058 decisions before affected wall release.
