@@ -1,0 +1,60 @@
+SOL-R5-01 independent bounded disposition. Candidate dfd226bd96617ae70da7c1a7580f464eb7e6ccc3, board L319, F31 05dfc3d2c9eb9f90bd906bf4a97e1e953083c29b, G1 matrix 169bda83c3dbd452ee9537ae458527f0bfb33dfc. Second forecast recorded locally before execution, published with receipts:
+SOL-R5-M07-01 | F31 M07 frozen historical test only. On each build use two fresh pyr64k pools, D/P1 slot0 100 -> C commit cid1 -> tick10 then 10, expected exits 0 gen5 empty eviction1. First pool H flip state A byte0 rc0. M07 forbids exposing evicted P1. Predict inspect/status instead rc0 compact length118 age10 gen4 evictions0. Second fault-free pool retry same D/P1: expect refusal unchanged per evicted identity invariant, source predicts rc0 gen6 pending, old C commit rc1 DUPLICATE_CAPSULE_COMMIT. Minimal single-P1 control, not full P12d with P2. Recall store 1 exit0 equals C. No successor policy inference.
+Both builds reproduce M07 failure at m07.log 25 and 97. Dual corruption native5.log 209-224 and 463-478 is supplementary, distinct from single corruption or process interruption. No crash injection claimed. Native pair and caller guards passed. Native same_g shipped TUs, logs and archive rc0. Exact archive was extracted into five for inspection and retrieved5.zip fetched from GitHub for independent cold builds in an empty test5. Build5 log includes compiler diagnostics. Shell only orchestrated, historical run_stage3_bench.sh not executed (host-written contexts L163-164). B01-17 remain reported. D/C/CHAIN L298 and H L300. No new forecast or policy approval.
+Commands in replay order
+set -e
+(cd five; printf 'check SHA256SUMS.txt\n'|../bench/kct/team/tools/kct_cshell; ../out/qa_a qa/stage3_g1_function_records.txt; ../out/same_a run_a_bench_output.txt run_b_bench_output.txt)
+unzip -q retrieved5.zip -d test5
+export KCT_BENCH_DIR=$PWD/bench KCT_TU_JOIN=$PWD/out/join_a KCT_SAME_G=$PWD/out/same_a
+mkdir test5/build
+rc=0; sh test5/build_stage3_g1.sh --test-join-stop || rc=$?; echo stop=$rc; find test5 -name 'join_stop*'; test $rc = 1
+sh test5/build_stage3_g1.sh
+for f in five/tu/*; do out/same_a "$f" "test5/tu/${f##*/}"; done
+sha256sum test5/build/*.a
+out/cap.a verify store
+run(){ echo "$@"; "$@"; echo rc=$?; }
+C=store/capsule_00000001.cml.xml
+commit(){ run $K commit_verified_actual "$d" store P1 1 "$C"; }
+inspect(){ run $P inspect_slot "$d" 0; run $K status "$d" store; }
+for mode in a b; do
+P=test5/build/kct_06b_l3_pool.$mode; K=test5/build/kct_06b_l3_commit.$mode
+for type in base mixed age fallback ledger both; do
+d=five-$mode-$type; mkdir "$d" || exit 1
+run $P init_pool "$d" pyr64k
+run $P coupled_admit_pyr "$d" 0 D 1 0 100 P1
+case $type in
+base) continue;;
+mixed) run $P coupled_admit_pyr "$d" 1 D 1 0 999 P1; run $P coupled_admit_pyr "$d" 1 D 1 0 100 P1
+for alias in batch_P1 OTHER_ALIAS; do run $P coupled_admit_pyr "$d" 15 "$C" 1 0 100 "$alias"; done
+run $K commit_verified_actual "$d" store P1 1 D
+for i in "$d"/*; do run out/same_a "$i" "five-$mode-base/${i##*/}";done
+run $P inspect_slot "$d" 15; inspect; commit; inspect; continue;;
+age) run $P coupled_tick "$d" 20; inspect; commit;;
+*) commit
+if [ "$type" != fallback ];then run out/probe.a flip_byte_at "$d/COMMIT_LEDGER_A.txt" 0;fi
+if [ "$type" != ledger ];then run out/probe.a flip_byte_at "$d/pool_state_a.txt" 0;fi
+inspect; commit; commit;; esac
+for n in 1 9 10;do run $P coupled_tick "$d" $n; inspect; done
+done;done
+run out/cap.a verify store
+for f in store/* D; do v=r5/replay_inputs/$f; if [ "$f" = D ];then v=r5/replay_inputs/draft_P1.cml.xml;fi; run out/same_a "$f" "$v"; done
+(cd bench; printf 'check BENCH_MANIFEST.sha256\n' | ./kct/team/tools/kct_cshell)
+run(){ echo "$@"; "$@"; echo rc=$?; }
+C=store/capsule_00000001.cml.xml
+for mode in a b; do
+P=test5/build/kct_06b_l3_pool.$mode; K=test5/build/kct_06b_l3_commit.$mode
+for type in evict retry; do
+d=m07-$mode-$type; mkdir "$d" || exit 1
+run $P init_pool "$d" pyr64k
+run $P coupled_admit_pyr "$d" 0 D 1 0 100 P1
+run $K commit_verified_actual "$d" store P1 1 "$C"
+run $P coupled_tick "$d" 10; run $P coupled_tick "$d" 10
+run $P inspect_slot "$d" 0; run $K status "$d" store
+if [ "$type" = evict ];then run out/probe.a flip_byte_at "$d/pool_state_a.txt" 0;else run $P coupled_admit_pyr "$d" 0 D 1 0 100 P1; run $K commit_verified_actual "$d" store P1 1 "$C";fi
+run $P inspect_slot "$d" 0; run $K status "$d" store
+run test5/build/kct_06b_l3_bundle.$mode recall_bundle_store store 1 "$d.recall"
+run out/same_a "$C" "$d.recall"
+done;done
+run out/cap.a verify store
+for f in store/*;do run out/same_a "$f" "r5/replay_inputs/$f";done
+(cd bench; printf 'check BENCH_MANIFEST.sha256\n'|./kct/team/tools/kct_cshell)

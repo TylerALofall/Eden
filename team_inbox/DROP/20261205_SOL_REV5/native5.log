@@ -1,0 +1,518 @@
+test5/build/kct_06b_l3_pool.a init_pool five-a-base pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-base 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_pool.a init_pool five-a-mixed pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-mixed 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-mixed 1 D 1 0 999 P1
+REFUSED reason=EPOCH_MISMATCH
+rc=1
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-mixed 1 D 1 0 100 P1
+REFUSED reason=DUPLICATE_ACTIVE_OWNER
+rc=1
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-mixed 15 store/capsule_00000001.cml.xml 1 0 100 batch_P1
+REFUSED reason=DUPLICATE_ACTIVE_OWNER
+rc=1
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-mixed 15 store/capsule_00000001.cml.xml 1 0 100 OTHER_ALIAS
+REFUSED reason=DUPLICATE_ACTIVE_OWNER
+rc=1
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-mixed store P1 1 D
+REFUSED reason=SEAL_HASH_MISMATCH
+rc=1
+out/same_a five-a-mixed/COMMIT_LEDGER_B.txt five-a-base/COMMIT_LEDGER_B.txt
+rc=0
+out/same_a five-a-mixed/pool_arena_a.bin five-a-base/pool_arena_a.bin
+rc=0
+out/same_a five-a-mixed/pool_arena_b.bin five-a-base/pool_arena_b.bin
+rc=0
+out/same_a five-a-mixed/pool_state_a.txt five-a-base/pool_state_a.txt
+rc=0
+out/same_a five-a-mixed/pool_state_b.txt five-a-base/pool_state_b.txt
+rc=0
+out/same_a five-a-mixed/pool_witness_b.txt five-a-base/pool_witness_b.txt
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-mixed 15
+SLOT_INFO slot=15 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=2
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-mixed 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-mixed store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-mixed store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-mixed 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-mixed store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+test5/build/kct_06b_l3_pool.a init_pool five-a-age pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-age 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-age 20
+TICK_OK ticks=20 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-age 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-age store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-age store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=4 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-age 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-age 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=5
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-age store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-age 9
+TICK_OK ticks=9 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-age 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=6
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-age store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-age 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=7
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-age 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=7
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-age store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=7
+rc=0
+test5/build/kct_06b_l3_pool.a init_pool five-a-fallback pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-fallback 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-fallback store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/probe.a flip_byte_at five-a-fallback/pool_state_a.txt 0
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-fallback 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-fallback store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-fallback store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-fallback store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-fallback 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-fallback 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-fallback store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-fallback 9
+TICK_OK ticks=9 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-fallback 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=4
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-fallback store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-fallback 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-fallback 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=5
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-fallback store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a init_pool five-a-ledger pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-ledger 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-ledger store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/probe.a flip_byte_at five-a-ledger/COMMIT_LEDGER_A.txt 0
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-ledger 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-ledger store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-ledger store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-ledger store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-ledger 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-ledger 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=4
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-ledger store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-ledger 9
+TICK_OK ticks=9 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-ledger 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=5
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-ledger store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-ledger 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-ledger 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=6
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-ledger store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.a init_pool five-a-both pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr five-a-both 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-both store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/probe.a flip_byte_at five-a-both/COMMIT_LEDGER_A.txt 0
+rc=0
+out/probe.a flip_byte_at five-a-both/pool_state_a.txt 0
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-both 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-both store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-both store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual five-a-both store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-both 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-both 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=4
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-both store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-both 9
+TICK_OK ticks=9 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-both 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=5
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-both store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick five-a-both 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot five-a-both 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=6
+rc=0
+test5/build/kct_06b_l3_commit.a status five-a-both store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.b init_pool five-b-base pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-base 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_pool.b init_pool five-b-mixed pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-mixed 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-mixed 1 D 1 0 999 P1
+REFUSED reason=EPOCH_MISMATCH
+rc=1
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-mixed 1 D 1 0 100 P1
+REFUSED reason=DUPLICATE_ACTIVE_OWNER
+rc=1
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-mixed 15 store/capsule_00000001.cml.xml 1 0 100 batch_P1
+REFUSED reason=DUPLICATE_ACTIVE_OWNER
+rc=1
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-mixed 15 store/capsule_00000001.cml.xml 1 0 100 OTHER_ALIAS
+REFUSED reason=DUPLICATE_ACTIVE_OWNER
+rc=1
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-mixed store P1 1 D
+REFUSED reason=SEAL_HASH_MISMATCH
+rc=1
+out/same_a five-b-mixed/COMMIT_LEDGER_B.txt five-b-base/COMMIT_LEDGER_B.txt
+rc=0
+out/same_a five-b-mixed/pool_arena_a.bin five-b-base/pool_arena_a.bin
+rc=0
+out/same_a five-b-mixed/pool_arena_b.bin five-b-base/pool_arena_b.bin
+rc=0
+out/same_a five-b-mixed/pool_state_a.txt five-b-base/pool_state_a.txt
+rc=0
+out/same_a five-b-mixed/pool_state_b.txt five-b-base/pool_state_b.txt
+rc=0
+out/same_a five-b-mixed/pool_witness_b.txt five-b-base/pool_witness_b.txt
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-mixed 15
+SLOT_INFO slot=15 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=2
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-mixed 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-mixed store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-mixed store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-mixed 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-mixed store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+test5/build/kct_06b_l3_pool.b init_pool five-b-age pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-age 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-age 20
+TICK_OK ticks=20 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-age 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-age store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-age store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=4 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-age 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-age 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=5
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-age store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-age 9
+TICK_OK ticks=9 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-age 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=6
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-age store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-age 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=7
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-age 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=7
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-age store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=7
+rc=0
+test5/build/kct_06b_l3_pool.b init_pool five-b-fallback pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-fallback 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-fallback store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/probe.a flip_byte_at five-b-fallback/pool_state_a.txt 0
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-fallback 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-fallback store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-fallback store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-fallback store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-fallback 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=3
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-fallback 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-fallback store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-fallback 9
+TICK_OK ticks=9 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-fallback 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=4
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-fallback store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-fallback 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-fallback 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=5
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-fallback store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b init_pool five-b-ledger pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-ledger 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-ledger store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/probe.a flip_byte_at five-b-ledger/COMMIT_LEDGER_A.txt 0
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-ledger 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-ledger store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=3
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-ledger store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-ledger store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-ledger 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-ledger 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=4
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-ledger store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-ledger 9
+TICK_OK ticks=9 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-ledger 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=5
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-ledger store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-ledger 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-ledger 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=6
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-ledger store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.b init_pool five-b-both pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr five-b-both 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-both store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+out/probe.a flip_byte_at five-b-both/COMMIT_LEDGER_A.txt 0
+rc=0
+out/probe.a flip_byte_at five-b-both/pool_state_a.txt 0
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-both 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-both store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-both store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual five-b-both store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-both 1
+TICK_OK ticks=1 compacted=0 evicted=0 active=1 arena_used=4802 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-both 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=1 epoch=100 name=P1 gen=4
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-both store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-both 9
+TICK_OK ticks=9 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-both 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=5
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-both store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick five-b-both 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=6
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot five-b-both 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=6
+rc=0
+test5/build/kct_06b_l3_commit.b status five-b-both store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=6
+rc=0
+out/cap.a verify store
+OK 1
+rc=0
+out/same_a store/CHAIN.txt r5/replay_inputs/store/CHAIN.txt
+rc=0
+out/same_a store/capsule_00000001.cml.xml r5/replay_inputs/store/capsule_00000001.cml.xml
+rc=0
+out/same_a D r5/replay_inputs/draft_P1.cml.xml
+rc=0
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt

@@ -1,0 +1,62 @@
+OK: check SHA256SUMS.txt files 15 same 15 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+VALID_OK lines=77
+REFUSED reason=INPUT_OPEN_FAIL
+CALLER_STOP name=join_stop_probe tag=stop join_rc=1 compiler_skipped=1
+stop=1
+TU_JOIN_OK inputs=2 bytes=18504 sha256=1c46210d6c58279a8d3f26b03d3c7398138829af652588854d3b7d71bfb1e6c1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+BUILD_OK name=kct_06b_l3_intake tag=a join=0 cc=0 m0=0 hex2=0
+TU_JOIN_OK inputs=2 bytes=18504 sha256=1c46210d6c58279a8d3f26b03d3c7398138829af652588854d3b7d71bfb1e6c1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+BUILD_OK name=kct_06b_l3_intake tag=b join=0 cc=0 m0=0 hex2=0
+SAME_CHECK name=kct_06b_l3_intake tu_same=0 bin_same=0
+TU_JOIN_OK inputs=2 bytes=25791 sha256=216b8b44bc37c67d6e2f722c0e22c19e64ca8179065d4217b228888197186f45
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+BUILD_OK name=kct_06b_l3_bundle tag=a join=0 cc=0 m0=0 hex2=0
+TU_JOIN_OK inputs=2 bytes=25791 sha256=216b8b44bc37c67d6e2f722c0e22c19e64ca8179065d4217b228888197186f45
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+BUILD_OK name=kct_06b_l3_bundle tag=b join=0 cc=0 m0=0 hex2=0
+SAME_CHECK name=kct_06b_l3_bundle tu_same=0 bin_same=0
+TU_JOIN_OK inputs=2 bytes=43157 sha256=5197ff64c6a34acf13637e49726558bfd6cba2d1c21f4516715ad5c484b97a5d
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+BUILD_OK name=kct_06b_l3_pool tag=a join=0 cc=0 m0=0 hex2=0
+TU_JOIN_OK inputs=2 bytes=43157 sha256=5197ff64c6a34acf13637e49726558bfd6cba2d1c21f4516715ad5c484b97a5d
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+BUILD_OK name=kct_06b_l3_pool tag=b join=0 cc=0 m0=0 hex2=0
+SAME_CHECK name=kct_06b_l3_pool tu_same=0 bin_same=0
+TU_JOIN_OK inputs=2 bytes=34613 sha256=fb44b0149aa6ff1db92bc2e821e1f94450d995c9bf29d4d67c218af69c48ab4a
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+BUILD_OK name=kct_06b_l3_commit tag=a join=0 cc=0 m0=0 hex2=0
+TU_JOIN_OK inputs=2 bytes=34613 sha256=fb44b0149aa6ff1db92bc2e821e1f94450d995c9bf29d4d67c218af69c48ab4a
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+BUILD_OK name=kct_06b_l3_commit tag=b join=0 cc=0 m0=0 hex2=0
+SAME_CHECK name=kct_06b_l3_commit tu_same=0 bin_same=0
+d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba  test5/build/kct_06b_l3_bundle.a
+95311be9c4fba47119f1b41bdbcbaacf8f5c5656ea4f3e12fedabe31f2152796  test5/build/kct_06b_l3_commit.a
+8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223  test5/build/kct_06b_l3_intake.a
+3ec1e8be6dc6dc3fe441ccffc5e71e72082496d47cb20c78cae129b3ceb8bd4f  test5/build/kct_06b_l3_pool.a
+OK 1

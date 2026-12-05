@@ -1,0 +1,152 @@
+test5/build/kct_06b_l3_pool.a init_pool m07-a-evict pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr m07-a-evict 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual m07-a-evict store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick m07-a-evict 10
+TICK_OK ticks=10 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick m07-a-evict 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot m07-a-evict 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=5
+rc=0
+test5/build/kct_06b_l3_commit.a status m07-a-evict store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+out/probe.a flip_byte_at m07-a-evict/pool_state_a.txt 0
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot m07-a-evict 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=4
+rc=0
+test5/build/kct_06b_l3_commit.a status m07-a-evict store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+test5/build/kct_06b_l3_bundle.a recall_bundle_store store 1 m07-a-evict.recall
+RECALL_STORE_OK cid=00000001 schema=2 bytes=4835
+rc=0
+out/same_a store/capsule_00000001.cml.xml m07-a-evict.recall
+rc=0
+test5/build/kct_06b_l3_pool.a init_pool m07-a-retry pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr m07-a-retry 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual m07-a-retry store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick m07-a-retry 10
+TICK_OK ticks=10 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_tick m07-a-retry 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a inspect_slot m07-a-retry 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=5
+rc=0
+test5/build/kct_06b_l3_commit.a status m07-a-retry store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.a coupled_admit_pyr m07-a-retry 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=2 gen=6
+rc=0
+test5/build/kct_06b_l3_commit.a commit_verified_actual m07-a-retry store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_pool.a inspect_slot m07-a-retry 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=6
+rc=0
+test5/build/kct_06b_l3_commit.a status m07-a-retry store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=2 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=6
+rc=0
+test5/build/kct_06b_l3_bundle.a recall_bundle_store store 1 m07-a-retry.recall
+RECALL_STORE_OK cid=00000001 schema=2 bytes=4835
+rc=0
+out/same_a store/capsule_00000001.cml.xml m07-a-retry.recall
+rc=0
+test5/build/kct_06b_l3_pool.b init_pool m07-b-evict pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr m07-b-evict 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual m07-b-evict store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick m07-b-evict 10
+TICK_OK ticks=10 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick m07-b-evict 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot m07-b-evict 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=5
+rc=0
+test5/build/kct_06b_l3_commit.b status m07-b-evict store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+out/probe.a flip_byte_at m07-b-evict/pool_state_a.txt 0
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot m07-b-evict 0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=118 consumed=1 age=10 epoch=100 name=P1 gen=4
+rc=0
+test5/build/kct_06b_l3_commit.b status m07-b-evict store
+STATUS_OK cap=65536 slots=16 used=118 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=1 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=4
+rc=0
+test5/build/kct_06b_l3_bundle.b recall_bundle_store store 1 m07-b-evict.recall
+RECALL_STORE_OK cid=00000001 schema=2 bytes=4835
+rc=0
+out/same_a store/capsule_00000001.cml.xml m07-b-evict.recall
+rc=0
+test5/build/kct_06b_l3_pool.b init_pool m07-b-retry pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr m07-b-retry 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual m07-b-retry store P1 1 store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick m07-b-retry 10
+TICK_OK ticks=10 compacted=1 evicted=0 active=0 arena_used=118 res_focus=8192 res_mid=8192 gen=4
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_tick m07-b-retry 10
+TICK_OK ticks=10 compacted=0 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b inspect_slot m07-b-retry 0
+SLOT_INFO slot=0 st=0 tier=0 off=0 len=0 consumed=0 age=0 epoch=0 name=none gen=5
+rc=0
+test5/build/kct_06b_l3_commit.b status m07-b-retry store
+STATUS_OK cap=65536 slots=16 used=0 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=0 compact=0 empty=16 cycles=1 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=5
+rc=0
+test5/build/kct_06b_l3_pool.b coupled_admit_pyr m07-b-retry 0 D 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=2 gen=6
+rc=0
+test5/build/kct_06b_l3_commit.b commit_verified_actual m07-b-retry store P1 1 store/capsule_00000001.cml.xml
+REFUSED reason=DUPLICATE_CAPSULE_COMMIT
+rc=1
+test5/build/kct_06b_l3_pool.b inspect_slot m07-b-retry 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=6
+rc=0
+test5/build/kct_06b_l3_commit.b status m07-b-retry store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=2 evictions=1 commits=1 consumed_hist=1 chain_rows=1 gen=6
+rc=0
+test5/build/kct_06b_l3_bundle.b recall_bundle_store store 1 m07-b-retry.recall
+RECALL_STORE_OK cid=00000001 schema=2 bytes=4835
+rc=0
+out/same_a store/capsule_00000001.cml.xml m07-b-retry.recall
+rc=0
+out/cap.a verify store
+OK 1
+rc=0
+out/same_a store/CHAIN.txt r5/replay_inputs/store/CHAIN.txt
+rc=0
+out/same_a store/capsule_00000001.cml.xml r5/replay_inputs/store/capsule_00000001.cml.xml
+rc=0
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
