@@ -1,0 +1,2118 @@
+SHAKTI FULL JOB BOARD | JOBS 1 | FLOW-03 | 2026-12-05
+121 individual job cards: 23 operations/G1/capacity/auxiliary, 37 runtime/platform,
+and 61 mind/school/knowledge/own-tools/workstation/world/final-release jobs.
+
+Cards are grouped by subject for reading. DEPENDENCIES_1.txt governs actual
+execution order; grouping never grants readiness. Each card has STATE, WHY,
+NEEDS, PREP NOW, PRODUCER / BUILDER, CHECKER, DONE and SOURCE. Existing native
+results are credited to their authors; this board adds no native verdict.
+Read START_HERE.txt and the latest main appendices before acting. Preserve all
+prior claims, scope decisions and immutable evidence; current routing supersedes
+only obsolete status assumptions. Later explicit same-scope returns may advance
+these snapshot states. No future PASS or undefined teaching content is inferred.
+
+SHAKTI FULL JOB BOARD | OPERATIONS, G1 AND CAPACITY JOBS 1 | FLOW-03
+2026-12-05 | Baseline main f7008f60f38f76e304ef4e7134bb63a9a1858cee.
+Later c42d70e0a4d23f756dca7c6b9a389166f4993dba coordination note inspected.
+Source keys resolve in SOURCE_PINS_1.txt. Historical results stay historical.
+
+READINESS AND AUTHORITY
+READY means the particular stated action is already authorized, its inputs
+are present and ownership is clear. READY PREP permits the listed inspection,
+contract preparation or transport, not a later held build. WAIT_INPUT,
+WAIT_ACCEPTANCE and WAIT_SCOPE_DECISION name different missing prerequisites.
+RUNNING requires an actual claim/checkpoint; a scheduler slot is not a run.
+REPORTED means someone else's receipt, never new execution by this review.
+ACCEPTED requires the named independent disposition on the exact revision.
+Existing instructions and accepted scope govern; a roadmap row is not a new
+construction release. All future owner assignments are routing proposals
+until Sol records the applicable scope and owner ACK. Existing claims remain.
+
+For each row, NEEDS governs execution/closure. PREP NOW can run earlier when
+explicitly stated. A conditional branch is not an unconditional dependency.
+All builders use frozen KCT/C99 rules and the established assembly/README
+process for new tools. No host substitute, Python, heap, hidden dependency,
+compiler/STONE change, self-acceptance, merge or finished-build publication.
+
+JOB OPS-CLAIMS | One active owner per task, one current queue
+STATE: READY coordination; existing Duet/Opus claims remain valid evidence.
+WHY: Several historical hand-ins end in CLAIM, without a located later return.
+  That is unconfirmed current status, not proof the work never occurred.
+NEEDS: Current main board, work-branch returns and latest applicable orders.
+PREP NOW: Sol-C obtains one actual status/return pin from Duet Q1/Q2/Q3/C1 and
+  Opus OPUS-S1-PREP-01; checks other active claims before routing new coverage.
+PRODUCER / BUILDER: SOL-COORD; each current owner supplies its actual return.
+CHECKER: SOL-ACCEPT checks acceptance ownership; original Momma checks QA overlap.
+DONE: Each scope has one RUNNING/READY/WAIT state, exact input and output pin,
+  independent checker and consumer. An explicit handoff or captain disposition
+  precedes reassignment. Other unowned prep proceeds during a status gap.
+SOURCE: GOV, FLOW02, EIGHT, DUET-CLAIMS, MOMMA00.
+
+JOB OPS-BENCH | Qualify each new execution seat once
+STATE: READY; M07/M22/M37/M52 activation and exact bench ACKs not yet located.
+WHY: Existing Sol/Momma/Work native results prove available benches there;
+  they do not prove a newly named worker can run the required operation.
+NEEDS: That seat's actual frozen chain and already authorized control inputs.
+PREP NOW: Inventory actual capabilities and report first missing operation.
+PRODUCER / BUILDER: M07 coordinates; each new worker ACKs its own environment.
+CHECKER: SOL-ACCEPT or assigned qualified nonauthor verifies the evidence.
+DONE: Exact chain/tool/input pins, actual equal and unequal controls, commands,
+  exits and raw output, plus authorized launch/transport method. No assumed
+  access. Existing qualified seats continue; this is not a global G1 hold.
+SOURCE: EIGHT, FLOW02, G1M, 03A.
+
+JOB OPS-TOOLS | Resolve actual missing native test capability
+STATE: READY inventory; any new tool construction awaits its own scoped release.
+WHY: Old generic 'no KCT bench' and missing host build/unzip commands conflate
+  transport, launch and native judging. A19-02 is already accepted.
+NEEDS: Exact assigned test plan, approved existing tools, per-seat OPS-BENCH.
+PREP NOW: M22 maps each required operation to a working approved tool. Name
+  the one unsupported operation if any; check existing tools before proposing.
+PRODUCER / BUILDER: M22 inventory; one scoped approved builder if a real gap.
+CHECKER: SOL-ACCEPT, with original Momma/Work in the existing decision process.
+DONE: Reproducible approved operation or one bounded tool contract/forecast,
+  independent native proof and proper tool registration. No speculative toolkit.
+SOURCE: EIGHT, FLOW02, G1M, A19/F31 in GOV.
+
+JOB OPS-HANDOFF | Half-aware restart and unfinished-work handoff
+STATE: READY operating duty at every material checkpoint and stop.
+WHY: A new session can confuse coordination Sol with acceptance Sol, repeat a
+  completed job, or assume another session's file is already in its custody.
+NEEDS: Current task ID, active claim, exact source/input pins and last result.
+PREP NOW: Each owner records a compact restart note with next permitted action.
+PRODUCER / BUILDER: Every active owner; SOL-COORD maintains the queue pointer.
+CHECKER: Actual receiving owner ACKs usable input and understands the next step.
+DONE: Note names completed steps, still-running operation, first missing input,
+  exact expected next output, predictions/actuals separately, applicable hold,
+  checker and fallback. Receiver resumes from evidence, not recollection.
+SOURCE: Tyler's handoff instruction; FLOW02; SCHEDULE_AND_AUTHORITY_1.txt.
+
+JOB OPS-SCHEDULE | Dependency-safe hourly dispatch
+STATE: READY; core :40 -> :12 correction already recorded as installed by Sol.
+WHY: Eight core windows coexist with Work :15, Neon :55 and a legacy verifier.
+  A minute ordering alone cannot guarantee a producer has finished.
+NEEDS: Published full board and each actual scheduler holder's configuration.
+PREP NOW: Audit ownership/prompts, preserve existing schedules, stage precise
+  ready-task and fallback instructions. Do not create another scheduler.
+PRODUCER / BUILDER: SOL-COORD; Pro updates accessible stale prompts only;
+  external holders apply/ACK their own unchanged-window routing instructions.
+CHECKER: Configuration readback plus next actual receiver/result checkpoint.
+DONE: Consumers require completed pinned inputs and acceptance, never future
+  :30 work at :15. Stable seat IDs, active-run protection, two successors ready,
+  no duplicate votes or repeated idle reports. Actual changes recorded separately.
+SOURCE: EIGHT, FLOW02, AUTOMATION snapshot, SCHEDULE_AND_AUTHORITY_1.txt.
+
+JOB G1-CUSTODY | Exact Rev5 to the actual acceptance receiver
+STATE: WAIT_INPUT at SOL-ACCEPT; courier action READY for existing holders.
+WHY: Original Momma and SOL-COORD hold Rev5. SOL-ACCEPT :47 possession remains
+  unconfirmed. Text receipts are published; target ORIGINAL.zip was not found
+  in inspected repository paths/branches at this baseline.
+NEEDS: Existing unchanged 2026_12_05_STAGE3_G1_NEON_REV5.zip, 64610 bytes,
+  SHA256 4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4.
+PREP NOW: One courier routes existing bytes to one verified receiver. Check
+  each holder's actual native/API transport. A connector with create_blob
+  encoding=base64 can transport exact existing binary bytes; this is not a
+  rebuilt ZIP or a published base64 text substitute. Capability is session
+  specific. This Pro session lacks the original locally and cannot invent it.
+PRODUCER / BUILDER: MOMMA-ORIGINAL coordinates existing holder/capable courier;
+  SOL-COORD resolves capability handoff. Neon supplies source answers only.
+CHECKER: SOL-ACCEPT independently fetches and hashes the actual original.
+DONE: Branch/commit/path, exact byte count/hash and actual SOL-ACCEPT ACK.
+  No second request to Tyler for an archive already held by the crew. If every
+  holder is truly blocked, return one exact access action, with observed limits.
+SOURCE: REV5, FLOW02, MOMMA2030, MOMMA00; no native result claimed here.
+
+JOB G1-DISPOSITION | Close delivered historical replay assignments
+STATE: READY acceptance disposition; do not rerun delivered cases as missing.
+WHY: Momma Rev3 GFR3-01/02 native result is delivered but still awaits Sol's
+  disposition. Work Rev3 GFR3-03/04 is delivered and accepted.
+NEEDS: Momma result c813a867464b18550649302226a8af031011136c and original pins.
+PREP NOW: Compare reported outputs to the existing forecasts and scope once.
+PRODUCER / BUILDER: MOMMA-ORIGINAL already delivered; no new construction.
+CHECKER: SOL-ACCEPT.
+DONE: Named disposition records both reproduced defects as historical evidence,
+  links the current candidate's corresponding regression rows, and removes
+  this completed producer duty from the live missing-input queue.
+SOURCE: MOMMA-R3, GOV latest lines, MOMMA00.
+
+JOB G1-FORECAST | Current Rev5 independent coverage and exact predictions
+STATE: READY existing-contract preparation; candidate-dependent pins wait on
+  G1-CUSTODY. F31 remains frozen; do not rewrite old predictions from actuals.
+WHY: Builder QA77 and repair claims are not independent acceptance. Sol owns
+  the full current battery; disjoint delegated cases need an explicit map.
+NEEDS: F31, M30 original ledger, G1M, exact Rev5 for source-dependent fixtures,
+  actual approved fault mechanism and qualified checkers.
+PREP NOW: Allocate unchanged coverage; pin identity/history, all descriptor
+  validation paths, returned full-bundle bytes and actual interruption points.
+PRODUCER / BUILDER: SOL-ACCEPT forecast; Momma/Work/M07 take assigned cases.
+CHECKER: Independent nonauthor review of expected bytes before execution.
+DONE: Per-command inputs, expected exits/payload/allowed mutation, restart and
+  retry counts. Retain P05f/P18a, forced P10 geometry and 17 real B01..B17
+  lifecycles; distinguish actual stop/short write from planted corruption.
+  Candidate-specific expectations frozen before that candidate is executed.
+SOURCE: G1M, F31/M30, SOL-R4, FLOW02, ROWMAP unchanged-control notes.
+
+JOB G1-REPLAY | Independent native Rev5 battery
+STATE: WAIT_INPUT for SOL-ACCEPT custody; execution already assigned.
+WHY: Current paired-ledger/reconciliation/mixed-owner/join-stop repairs are
+  builder-reported. No independent Rev5 PASS located in the reviewed record.
+NEEDS: G1-CUSTODY; applicable G1-FORECAST; qualified frozen bench and assigned
+  disjoint coverage. No new invitation from Tyler is required for this test.
+PREP NOW: Validate input/forecast inventory and finish G1-DISPOSITION.
+PRODUCER / BUILDER: Neon owns unchanged candidate; no speculative Rev6.
+CHECKER: SOL-ACCEPT with assigned nonauthor Momma/Work/M07 cases.
+DONE: Cold native builds/actual replay, first discrepancy or full explicit
+  result. Check acknowledged generation/history loss, equal-sequence divergent
+  ledgers, absent authority, mixed-owner refusal before mutation, singleton,
+  actual join-stop/retry and unaffected full F31 controls. Hash recall-returned
+  completed bundle with all 13 answers against pre-eviction independent bytes;
+  disk storage hash alone does not prove recall. Preserve all prior history.
+  A measured failure routes one named repair to Neon under C31-R2, then exact
+  regression replay; this repair iteration is not a second implementation.
+SOURCE: REV5, SOL-R4, G1M, F31/M30, FLOW02.
+
+JOB G1-SCOPE | Resolve S09-07 inside-seal interruption scope
+STATE: WAIT_SCOPE_DECISION; precise decision packet preparation READY now.
+WHY: Frozen seal creates/writes capsule k+1 before separate CHAIN append.
+  A stop between them leaves an orphan; retry selects k+1 and exclusive create
+  refuses. This is a source-derived counterexample, not a new executed failure.
+  Guarded refusal protects integrity but does not establish automatic liveness.
+NEEDS: D09 section8 and D19 separate scope ruling, current frozen interfaces.
+PREP NOW: Sol presents two exact options and downstream consequences using
+  NEXT_TWO_PACKETS_1.txt. No new broad architectural review is necessary.
+PRODUCER / BUILDER: SOL-ACCEPT defines acceptance consequence; SOL-COORD routes
+  the decision; Architect and existing three seats decide the same exact scope.
+CHECKER: Original Momma/Work verify the selected wording and preserved limits.
+DONE: Explicit narrowed G1 scope with guarded refusal and named recovery debt,
+  OR explicit separate recovery contract/release. Neither A19 approvals nor F31
+  silently waive S09-07. Before/after-seal tests are not inside-writer tests.
+  Physical power-loss durability is outside this process-interruption scope.
+SOURCE: SEAL-D09, SEAL-D19, SEAL-D20, SEAL-D23, G1M.
+
+JOB G1-RECOVERY | Authorized automatic recovery for inside-seal prefixes
+STATE: WAIT_SCOPE_DECISION. Conditional separate work; no implied STONE edit.
+WHY: Complete/partial orphan, torn CHAIN append and unreadable-vs-missing
+  initialization cannot be declared recovered from an A/B-pool receipt alone.
+NEEDS: G1-SCOPE selecting/authorizing a recovery contract; exact permitted
+  frozen operations, ownership, identity/write checks and actual fault model.
+PREP NOW: Inventory the exact frozen limits and candidate outer-owner paths.
+PRODUCER / BUILDER: Neon under the separately released bounded work order.
+CHECKER: SOL-ACCEPT with original Momma independent fault execution.
+DONE: Approved real process-stop/short-write/retry cases either restore the
+  verified intended state exactly once or return the precisely scoped safe
+  state; no false empty store, hidden orphan adoption, history loss or partial
+  exposure. State the actual liveness coverage. If narrowed G1 is selected,
+  this remains a visible downstream item before claiming full automatic scope.
+SOURCE: SEAL-D09/D19/D20/D23. Source prediction until independent execution.
+
+JOB G1-CLOSE | WO01-03 / M01-M09 independent release
+STATE: WAIT_ACCEPTANCE and WAIT_SCOPE_DECISION; current G1 HOLD.
+WHY: Current independent candidate verdict and S09-07 explicit disposition
+  are still missing. A green builder packet cannot supply either.
+NEEDS: G1-REPLAY accepted on one exact revision; G1-SCOPE decided; G1-RECOVERY
+  only if the selected G1 scope requires it before release; all applicable
+  M01-M09/F31 receipts and unresolved discrepancies closed.
+PREP NOW: Sol maintains a precise missing-receipt list; Opus prepares WO04/05.
+PRODUCER / BUILDER: SOL-COORD compiles evidence; Neon answers exact questions.
+CHECKER: SOL-ACCEPT issues the independent gate disposition.
+DONE: Explicit G1 PASS with exact source/fixture/receipt pins, actual scope and
+  any separately authorized follow-up. Sol then releases WO04 only under its
+  standing prerequisites. This never automatically releases 06C/07C/P23.
+SOURCE: G1M, WO01-03, FLOW02, SEAL-D19.
+
+JOB CAP-GEOMETRY | Exact pressure-policy geometry and event contract
+STATE: READY documentary return by original Momma; implementation held.
+WHY: Work's row map, Neon's fit inventory and Pro P01-P08 review are delivered.
+  Exact legal pressure fixtures, qualifying-use order and plan/root obligations
+  remain to be consolidated. Do not continue listing delivered inputs missing.
+NEEDS: ROWMAP, NEON-FIT, CAP18 and PRO-CAP at their preserved pins.
+PREP NOW: Specify actual pending/protected/eligible owners, contiguous versus
+  aggregate fit contract, bounded plan outcome and no-mutation refusal state.
+PRODUCER / BUILDER: MOMMA-ORIGINAL; Neon answers exact source geometry questions.
+CHECKER: Work checks mapped rows; Sol checks shared contract against all18.
+DONE: Exact fixture geometry and event sequence for success/no-legal-fit/
+  planning-limit, deterministic qualifying use and preserved ownership. No
+  proposed status/threshold/CLI is represented as an implemented interface.
+SOURCE: ROWMAP, NEON-FIT, PRO-CAP, CAP18, MOMMA00.
+
+JOB CAP-CONTRACT | Consolidated successor policy and forecast delta
+STATE: READY PREP, completing after CAP-GEOMETRY.
+WHY: Existing age-triggered working-copy rules and proposed pressure/use rules
+  must not be mixed into one unnamed candidate or prediction history.
+NEEDS: CAP-GEOMETRY, delivered ROWMAP and NEON-FIT, all CAP-T01..T18.
+PREP NOW: Sol consolidates unchanged controls and exact proposed replacements.
+PRODUCER / BUILDER: SOL-COORD compiles; SOL-ACCEPT freezes executable forecasts
+  only after the scoped decision; original Momma/Work reconcile evidence.
+CHECKER: Architect and existing three seats on the same proposed revision.
+DONE: Exact changed rows P10.1d/e, P10.5-T1/E, P16b.3a/d (3b prestate),
+  P18b.1/.2 and P14b.2 setup; unaffected history/identity/permanent-fitness
+  controls retained. Pending/current experience, Eden and resident lessons
+  protected; permanent capsules immutable. Placement does not set retention.
+SOURCE: ROWMAP, CAP18, NEON-FIT, PRO-CAP, Architect retention clarification.
+
+JOB CAP-DECISION | Adopt or reject the exact policy successor
+STATE: WAIT_SCOPE_DECISION, not a blocker for unchanged Rev5 replay.
+WHY: Pressure-driven reclaim is a proposed architectural change, not a repair
+  permission inferred from the current C31-R2 candidate.
+NEEDS: CAP-CONTRACT exact revision, all18 controls, bounded implementation and
+  native forecast plan with named owner/checker and production limits explicit.
+PREP NOW: Prepare one decision, not repeated ballots on delivered inputs.
+PRODUCER / BUILDER: Sol routes; Architect and the same three seats decide.
+CHECKER: SOL-ACCEPT records scope and supersession without rewriting F31.
+DONE: Explicit adoption/rejection/defer decision, exact affected work orders,
+  unchanged invariants, permitted profile and native acceptance coverage.
+  Rejection/defer keeps current policy visible; it does not erase user retention
+  requirements or authorize decay of protected knowledge.
+SOURCE: CAP18, ROWMAP, GOV, PRO-CAP.
+
+JOB CAP-BUILD | Canonical capacity-governor successor, if adopted
+STATE: WAIT_SCOPE_DECISION and WAIT_ACCEPTANCE; no parallel G1 candidate.
+WHY: Policy implementation has not been released. Current Rev5 is in replay.
+NEEDS: CAP-DECISION adoption; settled current G1 candidate disposition and
+  explicit sequenced canonical release; accepted exact successor forecasts.
+PREP NOW: Neon preserves source inventory and answers bounded questions.
+PRODUCER / BUILDER: Neon alone within the released capacity scope.
+CHECKER: SOL-ACCEPT; original Momma/Work run assigned independent controls.
+DONE: Whole-to-compact-to-evicted working copies only on legal eligible demand,
+  complete plan before destructive mutation, proven real fit or unchanged
+  refusal, consistent persistent recovery and protected knowledge intact.
+  No new production size, ratio or lifetime cap inferred from a test profile.
+SOURCE: CAP-CONTRACT/DECISION, all18 controls, ROWMAP, PRO-CAP.
+
+JOB CAP-ACCEPT | Independent core capacity acceptance
+STATE: WAIT_INPUT for adopted candidate and its explicit release.
+WHY: A documentary consensus or builder run does not establish the new policy.
+NEEDS: CAP-BUILD exact pin; independent predictions and qualified nonauthor bench.
+PREP NOW: Separate core controls from later real pre-STM/school integration.
+PRODUCER / BUILDER: Neon supplies complete hand-in and unchanged original inputs.
+CHECKER: SOL-ACCEPT with assigned original Momma/Work cases.
+DONE: Every applicable core control executed, all18 tracked; T13/T14 explicitly
+  remain downstream integration obligations where their actual components do
+  not yet exist. No paper PASS for deferred integration and no cycle making
+  full school a prerequisite for core-governor checking.
+SOURCE: ROWMAP gate-level notes, CAP18, PRO-CAP.
+
+JOB CAP-INTEGRATE | Actual pre-STM and school pressure controls
+STATE: CONDITIONAL downstream integration if CAP-DECISION adopts the policy.
+WHY: CAP-T13/T14 require real pre-STM/school paths, not stand-in fixtures or
+  early invented components. Resident protection remains required meanwhile.
+NEEDS: CAP-ACCEPT core result, G1-CLOSE, S6-CONTRACT, applicable real released
+  pre-STM/school component interfaces and explicit integration release. The
+  final WO06-Q/06C/07C acceptance gates are not prerequisites of an integration
+  needed to pass those same gates. Does not gate unchanged G1 or core proof.
+PREP NOW: Map exact later consumers and required protected-byte observations.
+PRODUCER / BUILDER: Neon integrates once under the applicable order.
+CHECKER: SOL-ACCEPT with M37/M52 nonauthor cases after bench qualification.
+DONE: T13/T14 actual callers and all remaining integration obligations close;
+  no pending/resident/lesson decay, no partial ownership or duplicated physical
+  spans, deterministic fit/refusal and restart. Full policy acceptance then
+  names both core and integration receipts.
+SOURCE: ROWMAP, CAP18, HANDOFF, WO06/07/08.
+
+JOB AUX-K1 | Outside-judges v2 original source custody
+STATE: WAIT_INPUT; original atoms/k3 and pinned reference sources unresolved.
+WHY: Existing hold identifies tests/k3_*_reference.c including Lovelace; no
+  unchanged original package located in the current named hand-in.
+NEEDS: Original producer's exact atoms/k3 and reference-file commits/hashes.
+PREP NOW: Momma identifies the original supplier and exact missing file once.
+PRODUCER / BUILDER: Original source holder; scoped K1 owner after custody.
+CHECKER: Independent native checker under K1; Sol records scope disposition.
+DONE: Exact originals acquired, Lovelace A5 -> 0 retained, predictions before
+  native execution, approved package and receipt. No regenerated originals,
+  fixtures, judges or invented PASS. Not an automatic prerequisite of G1.
+SOURCE: MOMMA00, original K1 order identified by that owner.
+
+JOB AUX-K2 | Qualifying unchanged witness delivery
+STATE: WAIT_INPUT for the delivery tarball named by the existing K2 scope.
+WHY: A witness hub cannot attest a package that has not actually arrived.
+NEEDS: Qualifying unchanged Gemini G1/G2 or Sol S1/S2 delivery, exact producer,
+  source pin and governing K2 contract.
+PREP NOW: Pin which qualifying delivery is expected and its supplying owner.
+PRODUCER / BUILDER: Original delivery owner; Momma coordinates custody.
+CHECKER: Independent K2 witness under the existing order; Sol dispositions.
+DONE: Actual package verified and native witness receipt; no fabricated VERDICT
+  or FAIL lines. Unrelated current component checks continue while it waits.
+SOURCE: MOMMA00 and existing K2 scope.
+
+JOB AUX-COLLECTOR | Reconcile remaining collector follow-up scope
+STATE: READY documentary reconciliation; no new tool repair authorized.
+WHY: Later Momma note retains a generic hold while prior selected 07B/collector
+  receipts exist. A historical hold is not proof of a new executable defect.
+NEEDS: Current collector work order, original T1-T4 receipts, active claim list.
+PREP NOW: Sol/Momma identify one exact unclosed required case, or retire the
+  stale missing-duty row with its evidence. Preserve all older receipts.
+PRODUCER / BUILDER: SOL-COORD plus original scoped owner.
+CHECKER: SOL-ACCEPT; 07B-V4 covers real meaning integration separately.
+DONE: Exact remaining released job linked to 07B-V4, or explicit no-follow-up
+  disposition. No duplicate collector implementation or broadened authority.
+SOURCE: MOMMA00, SOL2, WO08, GOV.
+
+JOB AUX-ATTACK-SCOPE | Disposition proposed adversarial work orders
+STATE: WAIT_SCOPE_DECISION for proposed COPILOT_ATTACK_WORK_ORDERS_01.
+WHY: Board records proposals as not released; they are not active construction
+  authority or substitutes for the already assigned G1 acceptance battery.
+NEEDS: Exact proposal, source pin, nonoverlapping intended case and owner.
+PREP NOW: Sol maps useful cases to existing coverage and records duplicates.
+PRODUCER / BUILDER: Proposal owner; no implementation pending scoped decision.
+CHECKER: Existing Sol/original Momma/Work decision seats.
+DONE: Approved bounded distinct scope or explicit decline/defer; no extra
+  candidate, voter, compiler/STONE change or invented release.
+SOURCE: GOV latest L308 and referenced proposal.
+
+JOB AUX-STALE-ROWS | Retire superseded blockers without erasing history
+STATE: READY documentary reconciliation.
+WHY: Old bulk toolbox port, unanswered 13 questions, five-reflection delay,
+  old counter capacities, generic absent bench and human-only console rows
+  conflict with later governing rulings or real delivered components.
+NEEDS: Current rulings, exact accepted receipts and source-reference map.
+PREP NOW: Link old row -> superseding ruling -> remaining actual integration.
+PRODUCER / BUILDER: SOL-COORD; Pro provides BLOCKERS_AND_COMPLETED_1.txt.
+CHECKER: SOL-ACCEPT or responsible source owner verifies factual closure.
+DONE: Current board credits completed work and names real remaining obligations;
+  old text preserved as history. No implementation rebuild merely to satisfy
+  a stale counter or previously superseded model of Shakti.
+SOURCE: GOV, SPEC, RULES, BLOCKERS_AND_COMPLETED_1.txt.
+
+
+EDEN / SHAKTI | RUNTIME JOB CARDS 1 | 2026-12-05
+Inspection: main f7008f60f38f76e304ef4e7134bb63a9a1858cee.
+Scope: S0-S3, WO04-WO06, and separately recorded platform follow-ons.
+Evidence: documentary/source inspection only; no new native execution.
+NEEDS names completion prerequisites. PREP NOW states work that can proceed
+before those prerequisites close. A scheduled minute never supplies evidence.
+Conditional jobs require the existing named release; these cards grant none.
+Historical proposed features below are not new core acceptance gates.
+
+CREDIT ALREADY EARNED
+S0 blanket toolbox port is STOPPED by ruling 1029; never reschedule all 209
+files from the old spec. Use the drawings and preserve reusable accepted parts.
+S2 R2: Sol independently accepted 20/20, seven original and thirteen boundary
+cases, board L129. Source SHA256
+7e4a94c819fe0b5f790c902dfe76afdd75a0c670bd7ff07029c9b88b0553c010.
+ELF e500fca7ca15ff2327d590a74c4d925ac92ccddf0fb5741376861e520efcc895;
+stdout 756d5ea8f160a544fc6b9f298e46540f1277a4b179891554d99962438c1a1087.
+S1 corrected UART harness: Sol board L128 records two equal KCT builds,
+exit 0 and raw 490-byte output equal prediction. It is not an integrated boot.
+Wave1 owned-slot/CAP proof is independently credited for its bounded fixture;
+03A exists, with its explicit G1-G8 gaps. Here 03A-G1 is a queue finding,
+not the overall memory gate named G1-CLOSE.
+Gate3 pure v2 is credited standalone proof, not integrated S1 acceptance.
+
+JOB WO04-P1 | Pin original bridge inputs
+STATE: READY - read-only preparation; no G1 wait.
+WHY: Original wall-header prefix 9583e572, later plumbing archive 5d5c46b4,
+  and the link receipt do not yet have one complete current input inventory.
+  Historical short commit 71e1f432 was not resolvable in this inspection.
+NEEDS: Existing original archives, source revisions and receipt access.
+PREP NOW: Inventory available originals; publish full pins and the first exact
+  missing original. Do not regenerate an archive or treat a prefix as a hash.
+PRODUCER / BUILDER: Opus OPUS-S1-PREP-01; Neon supplies existing original inputs.
+CHECKER: Sol verifies source identity/custody independently.
+DONE: INPUTS.txt identifies eight headers, six bodies, plumbing kmain, harness,
+  original/corrected versions, exact archive member paths and full hashes.
+SOURCE: R01 L124-131; R04; R07 section 4; R09.
+
+JOB WO04-P2 | Resolve header references without overwrite
+STATE: READY - read-only preparation.
+WHY: kct_boot_info.h and kct_diag_fmt.h already have historical definitions.
+  A replacement cannot silently overwrite them or leave live stale references.
+NEEDS: WO04-P1 input inventory for complete closure.
+PREP NOW: Read current includes, redirects, build inputs and manifests; inspect
+  historical header blobs while remaining archive custody is resolved.
+PRODUCER / BUILDER: Opus inventories; Neon implements only after WO04 release.
+CHECKER: Sol or assigned nonauthor reviewer; Sol records disposition.
+DONE: HEADER_REFERENCES.txt accounts for every live reference and identifies
+  a preservation/rename disposition for both old blobs, without history loss.
+SOURCE: R04; R07 section 4; R09.
+
+JOB WO04-P3 | Map real entry symbols and ABI
+STATE: READY - read-only preparation.
+WHY: The last independent integrated link returned compiler/m0/hex2 0/0/7:
+  fn_main and four architecture hooks unresolved. Standalone C harness success
+  does not establish the real C/architecture boundary.
+NEEDS: WO04-P1 exact link receipt and real source inputs.
+PREP NOW: Extract actual unresolved names and trace each to a definition or
+  concrete missing operation. Do not invent the four hook names or commands.
+PRODUCER / BUILDER: Opus symbol inventory; Neon answers canonical source gaps.
+CHECKER: Sol verifies symbol, ABI and placement claims against actual inputs.
+DONE: SYMBOL_AND_ABI_MAP.txt pins entry symbol, every hook, code/data placement,
+  calling convention, actual format and first unsupported operation.
+SOURCE: R01 L130-131; R04; R07 section 4; R09.
+
+JOB WO04-P4 | Reconcile boot contract and source findings
+STATE: READY - read-only preparation; source findings not execution results.
+WHY: PR18 has unresolved source checks: GDT in sealed rodata may mutate before
+  verification, serial reinitialization may discard final COM1 bytes, and the
+  runner uses host transformations inconsistent with current construction law.
+NEEDS: WO04-P1 and the actual PR18/preserved mothership source.
+PREP NOW: Trace the three findings and the original boot/Root Seal contract.
+  Establish whether later canonical source resolves each, without assuming so.
+PRODUCER / BUILDER: Opus/Momma inspect; Neon owns any released canonical repair.
+CHECKER: Sol independently disposes each finding and its evidence class.
+DONE: Each finding has exact source locations, outcome, required negative
+  control and a resolved or explicit open disposition; root authority is named.
+SOURCE: R01 L183; R04; R07 section 4; R08.
+
+JOB WO04-P5 | Pin approved bridge construction path
+STATE: READY - read-only preparation.
+WHY: A real link needs an available approved construction path, not a host
+  assembler/linker fixture or a compiler extension smuggled into the bridge.
+NEEDS: WO04-P1, WO04-P2, WO04-P3, WO04-P4.
+PREP NOW: Assemble existing supported command/tool inventory and forecast;
+  identify a precise missing operation while the other preparation runs.
+PRODUCER / BUILDER: Opus POST_RELEASE_PLAN; Neon existing-tool/source inventory.
+CHECKER: Sol verifies the actual tool interfaces and authority.
+DONE: POST_RELEASE_PLAN.txt plus RESULT.txt gives exact usable inputs/commands,
+  construction scope, prediction contract and first blocker. Any genuinely new
+  tool gets its own bounded work order; it is not presumed approved here.
+SOURCE: R04; R07 section 4; R08; R19.
+
+JOB WO04-B | Build the actual kernel bridge
+STATE: CONDITIONAL BUILD - not released by this roadmap.
+WHY: G1 acceptance is still pending, and the actual integrated link remains
+  unqualified. Header/harness success does not close either dependency.
+NEEDS: G1-CLOSE; WO04-P1 through WO04-P5; named Sol WO04 release.
+PREP NOW: Complete the five preparation cards. Preserve the corrected UART
+  prediction, DLAB divisor behavior, actual transmitted 0x01 and raw CRLF.
+PRODUCER / BUILDER: Neon, one canonical implementation.
+CHECKER: Sol independent; separate nonauthor probes as assigned.
+DONE: Two cold frozen-chain builds all stages 0; native executable equality;
+  real plumbing kmain/six bodies, no unresolved required symbols, and exact
+  placement/ABI evidence. Return first refusal with the original receipt.
+SOURCE: R04; R07; R09; R01 L126-131.
+
+JOB WO04-Q | Independently accept the kernel bridge
+STATE: CONDITIONAL CHECK - requires exact WO04-B hand-in.
+WHY: No independent integrated G2-A PASS was located. Builder output and the
+  earlier UART/fixture passes do not establish this acceptance.
+NEEDS: WO04-B source, predictions, native receipts and input fingerprints.
+PREP NOW: Freeze independent positive/refusal cases from WO04-P3/P4/P5 and
+  establish the checker bench before the candidate arrives.
+PRODUCER / BUILDER: Neon supplies the unchanged candidate and full receipts.
+CHECKER: Sol; Momma/Work take distinct nonauthor checks under his assignment.
+DONE: Independent builds/replay, planted inequality, UART regression, strict
+  symbol/ABI checks and meaningful Chart 5 records; explicit G2-A PASS or the
+  first reproducible failure pinned to the exact candidate.
+SOURCE: R04; R07; R19.
+
+JOB WO05-P | Prepare integrated boot predictions and bench
+STATE: READY - read-only preparation; second prepared successor under FLOW-02.
+WHY: Waiting until the bridge passes to locate boot inputs and write expected
+  receipts would create avoidable idle time. Actual boot remains conditional.
+NEEDS: WO05 governing contract and existing approved observation mechanism;
+  image-specific fields close after WO04-Q supplies its accepted image.
+PREP NOW: Pin clean/fault receipt forms, real approved invocations, required
+  addresses, verifier identity and actual QEMU/serial observation availability.
+PRODUCER / BUILDER: Opus existing preparation scope; M07 verifies bench access.
+CHECKER: Sol freezes the independent receipt contract before execution.
+DONE: A runnable post-release handoff with exact prerequisites, expected
+  clean/fault controls and first missing operation; no guessed image or result.
+SOURCE: R05; R08; R16 Q2.
+
+JOB WO05-Q0 | Independently authenticate the boot image
+STATE: CONDITIONAL CHECK - independent root authority remains open in PR18.
+WHY: Light/Night complement agreement can survive both copies being changed
+  together. It is not independent authentication of the approved boot image.
+NEEDS: WO04-Q; WO05-P; exact approved image fingerprint/verifier authority and
+  named WO05 release under the existing contract.
+PREP NOW: Identify the independent authority and tamper/mismatch prediction;
+  preserve the credited standalone Gate3 checks.
+PRODUCER / BUILDER: Neon supplies the actual image/source; no self-acceptance.
+CHECKER: Sol/nonauthor checker independent of image construction.
+DONE: Exact approved image verified before boot, mismatched image refused,
+  independent fingerprint evidence and applicable sealed-range checks.
+SOURCE: R05; R08 README; R17; R18 logs 997-998.
+
+JOB WO05-B | Run the integrated clean boot
+STATE: CONDITIONAL EXECUTION.
+WHY: No accepted current integrated clean-boot receipt was located. Existing
+  pure-v2 and old host-built boots concern different artifacts.
+NEEDS: WO04-Q; WO05-P; WO05-Q0; named WO05 execution release.
+PREP NOW: Prepare the exact command, image/serial custody and predicted output.
+PRODUCER / BUILDER: Neon supplies the real integrated clean image and run.
+CHECKER: Sol independently observes/replays using the approved QEMU contract.
+DONE: Exact image SHA, actual invocation/exit and raw COM1 output establish
+  the specified clean boot through the actual integrated lock.
+SOURCE: R05; R08; R17.
+
+JOB WO05-F | Run the integrated planted-fault boot
+STATE: CONDITIONAL EXECUTION.
+WHY: No accepted current integrated fault boot proves CR2 equals that image's
+  __night_start. A fixed print string or another fixture's address is not proof.
+NEEDS: WO04-Q; WO05-P; WO05-Q0; named WO05 execution release.
+PREP NOW: Freeze separate fault image/expected output and exact address
+  comparison; retain explicit failure if a forbidden write unexpectedly works.
+PRODUCER / BUILDER: Neon supplies the real fault variant and raw observation.
+CHECKER: Sol independently verifies image-matched fault evidence.
+DONE: Raw COM1, image identity, actual observed fault/CR2 and exact equality to
+  that build's __night_start; applicable lock/tamper controls retained.
+SOURCE: R05; R08; R17.
+
+JOB WO05-R | Prove required recall from below
+STATE: CONDITIONAL - applicable S1/Goal5 recall scope must be explicit.
+WHY: Booting or receiving a cooperative guest exit does not prove recovery
+  control held below a guest that ignores recall.
+NEEDS: WO04-Q; WO05-P; WO05-Q0; qualified integrated control mechanism and
+  named recall forecast/release. Use WO05-B/F evidence where required.
+PREP NOW: Pin the existing required S1 recall case and external authority;
+  separate it from capsule-memory recall and the later broader Goal5 trial.
+PRODUCER / BUILDER: Neon canonical control path.
+CHECKER: Sol/Momma independent, with exact noncooperative witness.
+DONE: The required integrated S1 recall-from-below case is observed with no
+  guest acknowledgement substituted; evidence scope and remaining Goal5 cases
+  are explicit. No physical-power-loss claim inferred.
+SOURCE: R05; R03 G2; R18 logs 642-643.
+
+JOB WO05-G | Close integrated wall acceptance
+STATE: HELD - G2 is not closed by standalone Gate3 green status.
+WHY: Actual bridge, independent authentication and required integrated boot,
+  lock and recall evidence must agree on one exact implementation.
+NEEDS: WO04-Q; WO05-Q0; WO05-B; WO05-F; WO05-R for the applicable scope.
+PREP NOW: Maintain the evidence checklist and prepare WO06 dependencies.
+PRODUCER / BUILDER: Neon final exact integrated source/image hand-in.
+CHECKER: Sol independent acceptance owner.
+DONE: Explicit G2-B/G2 disposition naming the accepted source, images, raw
+  receipts, tested limits and every unresolved condition; no implicit release.
+SOURCE: R05; R03; R16.
+
+JOB S2-DOC | Recover the existing clock boundary receipt
+STATE: READY - custody only; the clock's independent 20/20 PASS is credited.
+WHY: 03A's reviewer did not find the exact thirteen boundary-case prediction
+  file. Main S2_CLOCK_PREDICT.txt has the seven original lines. This is a
+  documentary gap, not a newly failed clock or a reason to rewrite it.
+NEEDS: Existing Sol R2 predictions/output receipt and the accepted source pin.
+PREP NOW: Publish the original receipt or its exact reachable historical pin.
+PRODUCER / BUILDER: Sol original evidence holder; no new implementation.
+CHECKER: Duet Q3/M37 verify custody against the accepted R2 identities above.
+DONE: Original seven-plus-thirteen expected/actual evidence is reachable and
+  cited; prior native acceptance remains credited rather than rerun as new work.
+SOURCE: R01 L129; R07 Q3; R10; R12 G7.
+
+JOB S2-P | Pin supported playback and text-pace tests
+STATE: READY - interface/forecast preparation.
+WHY: A3 requires two supported playback rates, independent text pace and
+  preserved ordering. The exact authorized profile must be pinned before run.
+NEEDS: Existing actual clock/rate/pace interfaces and authorized test values.
+PREP NOW: Inventory those values; freeze rate-change boundary, checked-index,
+  order and refusal expectations without choosing a new production capacity.
+PRODUCER / BUILDER: M37 inventories; Neon supplies current interface; Sol
+  consolidates the exact test contract through the existing scope process.
+CHECKER: Sol/nonauthor reviewer checks predictions independently.
+DONE: Two named supported rates, text-pace independence, beat/slot identities,
+  overflow/refusal behavior and deterministic event order are all specified.
+SOURCE: R03 A3; R06; R10; R15 M37.
+
+JOB S2-I | Prove integrated idle heartbeat and no-epoch progress
+STATE: CONDITIONAL EXECUTION under WO06; accepted R2 core stays credited.
+WHY: Isolated clock arithmetic does not demonstrate the integrated runtime
+  keeps progressing while packets, responses or reflections are pending.
+NEEDS: WO05-G; S2-P; actual accepted clock and real WO06 component inputs;
+  named WO06 release. S2-DOC supplies historical custody, not a new clock gate.
+PREP NOW: Pin the million-beat/no-epoch prediction and idle/pending cases.
+PRODUCER / BUILDER: Neon actual integration.
+CHECKER: Sol or assigned nonauthor native execution checker.
+DONE: 1,000,000 beats without epoch stalls, continuing idle heartbeat, checked
+  positions and preserved refusal outputs, with exact repeated native traces.
+SOURCE: R02 S2; R03 A3/G3; R06; R10.
+
+JOB S2-R | Prove integrated speed and ordering
+STATE: CONDITIONAL EXECUTION under WO06.
+WHY: Variable playback and separate text pace are specified but not established
+  by the existing accepted twenty clock cases alone.
+NEEDS: WO05-G; S2-P; actual real-media input path and named WO06 release.
+PREP NOW: Prepare the exact rate-change and out-of-order negative controls.
+PRODUCER / BUILDER: Neon actual clock/media integration.
+CHECKER: Sol assigns a nonauthor checker; preserves the R2 original results.
+DONE: Two supported playback rates preserve 1:64:32 and accepted event order;
+  text pace is independent; ready packets wait without holding the clock.
+SOURCE: R03 A3; R06; R15 M37.
+
+JOB 03A-G1 | Close queue payload-integrity gap
+STATE: OPEN SOURCE-REPORTED GAP; existing Q1 execution scope.
+WHY: 03A RESULT says the queue stores the caller-supplied hash without checking
+  its payload. Rebuild and consumption checks live outside the queue.
+NEEDS: Exact 03A/Q-core input pins; scoped repair release before implementation.
+PREP NOW: Preserve Duet-Q1 claim; trace the boundary and predict bad-payload
+  versus supplied-fingerprint cases at enqueue, rebuild and consumption.
+PRODUCER / BUILDER: Neon canonical queue repair, after the named release.
+CHECKER: Existing Duet-Q1 or explicitly transferred nonauthor scope; Sol accepts.
+DONE: Actual required boundary checks refuse mismatched bytes before exposure,
+  preserve prior owned payload, and retain valid positive controls.
+SOURCE: R12 G1; R13; R14 Q1; R01 L159.
+
+JOB 03A-G2 | Connect real held-state authority
+STATE: OPEN SOURCE/INTERFACE GAP; existing Q1 scope.
+WHY: The held-case fixture sets a flag directly; 03A records no real unit
+  setting it. A fixture write does not establish the operating interface.
+NEEDS: Exact accepted owner/control contract and current queue interface.
+PREP NOW: M37 traces the actual authority, acquisition/release and callers;
+  Q1 predicts valid and invalid transitions without creating a new queue.
+PRODUCER / BUILDER: Neon canonical interface connection if repair is required.
+CHECKER: Existing Duet-Q1 or explicit nonauthor successor; Sol accepts.
+DONE: Real authorized interface establishes/relinquishes held state; invalid
+  transitions preserve prior state and only valid complete groups release.
+SOURCE: R12 G2; R13; R14 Q1; R15 M37.
+
+JOB 03A-G3 | Prevent repeat release after drain and reuse
+STATE: OPEN SOURCE-PREDICTED FAILURE; Q1 reproduction required.
+WHY: 03A predicts a mask-1 source can queue/release the same window again after
+  drain because the Q core does not remember released windows.
+NEEDS: Exact 03A input; frozen logical release identity; scoped repair release.
+PREP NOW: Run or return the existing Q1 prediction on the original only under
+  its authorized test scope. Preserve the first observed result and bytes.
+PRODUCER / BUILDER: Neon sole canonical repair; no alternate queue fork.
+CHECKER: Existing Duet-Q1 or explicit transfer; Sol disposition.
+DONE: Same-source/same-window retry cannot publish a second moment; distinct
+  source and next-window positives still work; all retained bytes accounted for.
+SOURCE: R12 G3; R14 Q1; R01 L159.
+
+JOB 03A-G4 | Resolve incomplete-group saturation
+STATE: OPEN BEHAVIOR/CONTRACT GAP; existing Q2 scope.
+WHY: Incomplete groups retain their slots indefinitely; four repeated misses
+  can occupy all four groups. Recording missing lanes alone does not free them.
+NEEDS: Exact missing/late/evidence-custody contract and bounded overflow
+  disposition before canonical repair; existing Q2 input available now.
+PREP NOW: Preserve Q2 claim; predict four incomplete groups then a complete
+  group, including masks, free slots, clock progression and actual delivery.
+PRODUCER / BUILDER: Neon after Sol's scoped contract/release disposition.
+CHECKER: Existing Duet-Q2 or explicitly transferred nonauthor; Sol accepts.
+DONE: No indefinite resource deadlock or silent evidence loss; missing/late
+  data has an explicit owner/disposition, heartbeat progresses, exact delivery
+  and queue state match the frozen contract under saturation and reuse.
+SOURCE: R12 G4; R14 Q2; R01 L160; R06.
+
+JOB 03A-G5 | Resolve bounded late-log and retention behavior
+STATE: OPEN SOURCE/BOUNDARY GAP; existing Q2 scope.
+WHY: 03A stores only sixteen late rows while its count continues increasing;
+  the retention field is stored but unused. Overflow semantics are unproved.
+NEEDS: Exact approved late-record retention/overflow contract; original 03A pins.
+PREP NOW: Q2 predicts rows 15/16/17 and compares stored rows against the total;
+  distinguish historical metadata, actual evidence and refused new custody.
+PRODUCER / BUILDER: Neon canonical repair after scoped disposition.
+CHECKER: Existing Duet-Q2 or explicit successor; Sol accepts.
+DONE: Exact bounded record retention/count/overflow behavior with no hidden
+  truncation or fabricated row; prior records preserved on refusal.
+SOURCE: R12 G5; R14 Q2; R01 L160.
+
+JOB 03A-G6 | Qualify real media capacity and whole-frame ownership
+STATE: OPEN MEASURED COVERAGE LIMIT; existing Duet-Q3 scope.
+WHY: Current queue holds 1024 bytes per slot. The 03A native receipt reports
+  a 1500-byte 48 kHz mono PCM16 slice refused; all 68 tested school images are
+  30000 bytes and do not fit. These are that pinned inventory, not a fresh
+  claim about every current school asset.
+NEEDS: Q3 independent receipt; current real-media inventory; scoped supported
+  range/storage decision before any widening and canonical repair release.
+PREP NOW: M37 inventories all occupied lanes/staging/consumer ownership. Q3
+  preserves 1024/1025 and real-media controls, and returns two bounded options.
+PRODUCER / BUILDER: Neon canonical storage implementation after authorization.
+CHECKER: Duet-Q3 existing active claim; Sol independent acceptance.
+DONE: Exact supported specimen range, whole payload retained through reuse,
+  pre-mutation overflow refusal, complete working-set accounting and recovery.
+  The historical 32768-byte proposal is not an approved default; the reader's
+  calculated maximum 96000-byte sound slice is outside that proposal.
+SOURCE: R12 G6; R13 CAPACITY_TABLE; R14 Q3; R07 Q3; R15 M37.
+
+JOB 03A-G7 | Close the clock-receipt custody gap
+STATE: READY DOCUMENTARY CLOSE; alias of S2-DOC, not a second clock job.
+WHY: The 03A reviewer lacked the thirteen-boundary prediction copy, while Sol's
+  independent 20/20 acceptance and original source remain recorded.
+NEEDS: S2-DOC.
+PREP NOW: Reference the one custody return; do not reclassify the clock as failed
+  or rerun completed acceptance as if it had never happened.
+PRODUCER / BUILDER: Sol original receipt holder.
+CHECKER: Duet-Q3/M37 verifies the provided exact identity.
+DONE: Q3 references the original accepted clock evidence in its own hand-in.
+SOURCE: R12 G7; R07 Q3; R10; R01 L129.
+
+JOB 03A-G8 | Pin approved launch and archive mechanics
+STATE: READY READINESS/CUSTODY CHECK; not a universal native-bench failure.
+WHY: Original 03A noted no CShell build/unzip command and disclosed host launch
+  steps. Current bench success does not by itself identify every consumer's
+  actual usable launch/extraction path.
+NEEDS: Existing approved KCT/CShell/transport mechanisms and input access.
+PREP NOW: M07/M22 inventory the actual command interfaces; Q3 records exactly
+  which transport/launch steps were used. Reuse accepted tools first.
+PRODUCER / BUILDER: M07 bench; M22 coverage inventory; no new tool by default.
+CHECKER: Sol validates the approved mechanism; native tools remain the judges.
+DONE: Reproducible permitted commands and exact native tool pins, or a named
+  unavailable operation. No host-generated fixtures, code or PASS verdict.
+SOURCE: R12 G8; R14 relay; R15; R19.
+
+JOB WO06-P | Prepare exact sensory sources and real media
+STATE: READY - existing M37 read-only lane, independent of G1 closure.
+WHY: The integrated path needs accepted identities and explicit G1-G8
+  dispositions; main NEON_S3_QUEUE/kct_shakti_queue.c is the quarantined PR25
+  regression baseline, not the corrected owned-slot core.
+NEEDS: Existing 03A/S2/Q-core/decoder and media source pins for complete inventory.
+PREP NOW: Read PR25/27, 03A, S2 R2 and real assets; map each producer output to
+  consumer input, capacities, ownership, source symbols and exact blockers.
+PRODUCER / BUILDER: M37 S3-READINESS-01; Neon supplies canonical source inventory.
+CHECKER: Sol; preserve existing Duet-Q1/Q2/Q3 claims rather than duplicate them.
+DONE: One source/symbol/media/capacity packet, each G1-G8 disposition, exact
+  current whole-frame core pin and smallest real integration proof plan.
+SOURCE: R06; R11; R12; R13; R15 M37.
+
+JOB WO06-F | Account for every supported sensory-format path
+STATE: READY INVENTORY / CONDITIONAL IMPLEMENTATION.
+WHY: Drawings name documents, images, video and hearing; the recorded real
+  component demonstration has bounded P5/P6 and PCM16 paths. Broad sensory
+  coverage cannot be inferred from those small examples.
+NEEDS: WO06-P; actual approved parsers, specimens and supported-format contract;
+  implementation/execution also needs WO05-G and named WO06 release.
+PREP NOW: Map classify/reshape/slice/tag/prepare/assemble/wait/publish/compact
+  to actual functions; name unsupported formats and missing connections.
+PRODUCER / BUILDER: M37 inventory; Neon real integration after release.
+CHECKER: Sol assigns exact independent decoder/reconstruction controls.
+DONE: Every declared supported path has source and specimen identity, exact
+  reconstruction and corruption refusal. Unsupported forms refuse explicitly;
+  no invented codec, external format dependency or silent truncation.
+SOURCE: R02 S3; R03; R06; R11 S3_JOIN; R12.
+
+JOB WO06-V | Prove minimum real visual feedback
+STATE: READY INTERFACE TRACE / CONDITIONAL ADAPTER AND EXECUTION.
+WHY: WO06 requires an authorized page action to change an actual rendered
+  frame consumed by eyes, with idle frames continuing. A fixed report is not
+  that loop. Full S9 is later and must not become a circular prerequisite.
+NEEDS: WO06-P; actual authorized control, renderer and eye-input interfaces;
+  execution needs WO05-G, relevant component acceptance and WO06 release.
+PREP NOW: M37 pins the smallest existing real specimen/control/render path.
+  Keep S9 full workstation and S10 file-to-world expansion separately scoped.
+PRODUCER / BUILDER: Neon minimum real adapter; M37 source/interface preparation.
+CHECKER: Sol/Momma independent sensory-feedback observation.
+DONE: A permitted page change causes an actual subsequent rendered frame with
+  changed bytes reaching eyes; unchanged idle operation continues. No fixed
+  screen design, new full GUI or prewritten frame proof substituted.
+SOURCE: R03 A1-A3/G3; R06; R02 DESIGN_TRACE.
+
+JOB WO06-I | Integrate real clock, media, owned queue and convergence
+STATE: CONDITIONAL BUILD/EXECUTION - relevant component gates remain open.
+WHY: Standalone counter, manual group fixtures and a partially owned queue
+  do not deliver the real complete moment required by 06C.
+NEEDS: WO05-G; WO06-P; WO06-F; relevant 03A-G1..G8 dispositions and accepted
+  component sources; exact supported storage contract; named WO06 release.
+PREP NOW: Preserve the 03A real-symbol map, freeze exact integrated forecasts
+  and prepare ownership/refusal/late/missing cases while G1/S1 complete.
+PRODUCER / BUILDER: Neon single canonical runtime integration.
+CHECKER: Sol independent, with disjoint nonauthor cases.
+DONE: One real clock and queue, actual readers and owned payloads survive
+  staging reuse; exact masks/order/stamps/bytes reach the consumer; corrupt,
+  missing, late and overflow cases follow the frozen contract without drift.
+SOURCE: R06; R11 S3_JOIN; R12; R13 SYMBOL_MAP.
+
+JOB WO06-Q | Independently accept real sensory convergence
+STATE: HELD - G3-A requires the complete integrated evidence.
+WHY: No accepted end-to-end real sensory/liveness/feedback packet was located.
+  Integration is distinct from the credited Wave1 and original 03A examples.
+NEEDS: WO06-I; S2-I; S2-R; WO06-V; complete independent component dispositions.
+PREP NOW: Sol assembles the exact native acceptance plan and prepares the
+  actual moment/interface expected by the later 06C consumer.
+PRODUCER / BUILDER: Neon full integrated hand-in with unchanged source pins.
+CHECKER: Sol independent acceptance, supported by named nonauthor checks.
+DONE: Exact independent native comparisons, real reconstruction, ownership,
+  idle/rate/visual feedback and negative controls; explicit G3-A PASS or first
+  failure. 06C receives the accepted actual moment, not a synthetic substitute.
+SOURCE: R06; R03 G3; R11; R16.
+
+JOB PLAT-IDENTITY | Qualify bounded-trial image identity and reach
+STATE: RECORDED FOLLOW-ON - reconcile current scope before implementation.
+WHY: Goal5 requires the actual bounded-RAM-built image to match boot bytes
+  and L0 to limit guest reach. Ordinary compilation or a static Gate3 fixture
+  does not establish those dynamic trial boundaries.
+NEEDS: WO05-G; S8-DISPATCH compile/execute capability contract; exact Goal5
+  trial scope/forecast and named release. No new gate for current G1 inferred.
+PREP NOW: Reconcile existing approved trial controls; reuse WO05-Q0 root
+  authentication rather than introducing a competing validator.
+PRODUCER / BUILDER: Neon platform implementation when specifically released;
+  Opus/Astra source/contract preparation as assigned.
+CHECKER: Sol/Momma independent image-mismatch and forbidden-access controls.
+DONE: L0 fingerprints the built candidate, verifies exact boot identity, and
+  rejects/logs a guest request outside its approved reach before execution.
+SOURCE: R18 logs 642-643; R20 phases 5.3/6; R03 A7.
+
+JOB PLAT-RECALL | Recall a noncooperative or crashed trial guest
+STATE: RECORDED FOLLOW-ON - full Goal5 trial evidence not located.
+WHY: Capsule recall and cooperative guest exit do not prove control recovery
+  from below. Goal5 explicitly includes ignored recall and guest crash.
+NEEDS: PLAT-IDENTITY; WO05-R credited applicable S1 witness; exact separate
+  bounded-trial control/forecast and named release.
+PREP NOW: Pin the existing lower authority and two independent guest cases;
+  reuse applicable WO05-R evidence without claiming it covers untested cases.
+PRODUCER / BUILDER: Neon canonical platform mechanism under released scope.
+CHECKER: Sol/Momma independent; guest acknowledgement cannot be the witness.
+DONE: L0 regains control while guest ignores recall and after guest crash,
+  with exact trial/image/control receipts and no guest cooperation.
+SOURCE: R18 logs 642-643; R20 phase 6; R05.
+
+JOB PLAT-RESTORE | Verify original-state recovery and separate trial history
+STATE: RECORDED FOLLOW-ON - exact restoration proof not located.
+WHY: Returning control is insufficient if the original state cannot be shown
+  restored or the trial evidence is lost/mixed with guest-controlled history.
+NEEDS: PLAT-IDENTITY; PLAT-RECALL; exact prior-state/custody contract and release.
+PREP NOW: Define the existing original-state fingerprint coverage, independent
+  restoration comparison and separate L0 trial log from recorded requirements.
+PRODUCER / BUILDER: Neon released platform implementation.
+CHECKER: Sol/Momma independent before/after and planted-mismatch controls.
+DONE: Original state identified before entry, exact required restoration after
+  recall proved, separate L0 trial log preserved; limits stated explicitly.
+SOURCE: R18 log 643; R20 phase 6.
+
+JOB PLAT-MIRROR | Reconcile and prove the shadow-first second-ELF design
+STATE: RECORDED DESIGN BACKLOG - no automatic current construction authority.
+WHY: JOB_BOARD names Astra's shadow-first mirror. Log 997 says the supplied
+  Night twin is same-order complement, with the mirrored second ELF still next.
+  Later Gate3 pure-v2 success does not establish all commitment/mirror semantics.
+NEEDS: Exact current Architect/team scope and forecast; relevant accepted
+  WO05-G source for any implementation; named release. Not a G1 prerequisite.
+PREP NOW: Distinguish already accepted complement checks from remaining
+  shadow-first/commit-before-event requirements; pin the smallest actual gap.
+PRODUCER / BUILDER: Astra/Opus contract inspection; Neon canonical implementation
+  only after a specific release, not an unannounced second gate.
+CHECKER: Sol/Momma independent mutation, ordering and recovery controls.
+DONE: Scoped semantics and source pins, then independent native receipts for
+  the specifically released mirror behavior; no blanket repeat of Gate3 v2.
+SOURCE: R01 JOB_BOARD backlog; R18 logs 997-998; R17.
+
+JOB PLAT-SOURCE | Reconcile protected load source and honeypot proposal
+STATE: HISTORICAL PROPOSAL / LATER SCOPE; not an immediate core blocker.
+WHY: Logs 751/752 record protected real-source loading and an exposed tripwire
+  copy as a proposal; log 992 places the honeypot after the build. No current
+  implementation/acceptance should be invented from those intentions.
+NEEDS: Explicit current scope/authority and named release; approved S1/L0
+  identity/access primitives when implemented. Not required by G1-CLOSE or
+  S11-CLOSE solely because this historical card exists.
+PREP NOW: Reconcile the original proposal with actual accepted wall/permission
+  behavior; preserve history and identify only unsatisfied approved requirements.
+PRODUCER / BUILDER: Opus/Astra reconciliation; Neon only under a specific order.
+CHECKER: Sol/Momma independent scope and subsequent exact source/tamper controls.
+DONE: Recorded disposition of proposal; if released later, prove approved real
+  copy authority, mismatch refusal and separate tripwire history as specified.
+SOURCE: R18 logs 751-752/992; R20 historical platform scope.
+
+JOB PLAT-CATALOG | Reconcile interactive kernel catalog inspection
+STATE: HISTORICAL OPEN SCOPE - align with current S8/S9 before implementation.
+WHY: The old outline calls for interactive read-only COM1 atom/molecule
+  catalog queries. Boot-time catalog output alone does not prove that path.
+NEEDS: S8-DISPATCH and the actual accepted kernel/permission interface for
+  execution; current scoped order/release. Do not create a duplicate shell.
+PREP NOW: Map existing catalog reader, console and dispatcher ownership, and
+  determine which remaining requirement is already covered by S8/S9.
+PRODUCER / BUILDER: Opus interface inventory; Neon only for released canonical
+  platform connection, coordinated with the S8-DISPATCH owner.
+CHECKER: Sol/nonauthor exact query, refusal and unchanged-state comparisons.
+DONE: One accepted read-only interactive catalog path, with current actual
+  atom/molecule identities and permissions, or an explicit superseding scope.
+SOURCE: R20 phase 4.3; R03 A7; R02 S8/S9 design trace.
+
+JOB PLAT-HARDWARE | Reconcile native boot and accessible physical-device proof
+STATE: HISTORICAL SEPARATE HARDWARE MILESTONE; target/authority unconfirmed now.
+WHY: Historical outline names BOOTX64.EFI and non-RS232 accessibility on a
+  Dell XPS 9530. Emulator success cannot prove a physical machine works.
+NEEDS: Current agreed target and separate hardware release; accepted image and
+  relevant S8/S9 control path. This is not an automatic first-lesson gate.
+PREP NOW: Locate existing hardware/UEFI receipts, name actual available target
+  and accessible observation/control path, and reconcile current scope.
+PRODUCER / BUILDER: Opus platform preparation; canonical builder assigned by
+  Sol under the specific release; physical access must be actually available.
+CHECKER: Independent observer with the real target and exact image identity.
+DONE: Native approved image boots on the named physical target, required
+  accessible controls/output work, and exact hardware receipts are preserved;
+  otherwise report the specific missing target/operation, not an emulator PASS.
+SOURCE: R20 phase 7.2; R02 S9; R03 A1/A2.
+
+SOURCE REGISTER
+R01 Main f7008f60f38f76e304ef4e7134bb63a9a1858cee:
+  TEAM_BOARD.txt blob bca71cddb3b0853a551304892455c7e953dfc9db.
+  JOB_BOARD.md blob a6198ef10301527718e5b237c5cff6e8f63ff951.
+  Board L124-134 header/harness/clock/link/queue, L147-161 component jobs,
+  L176 holds, L183 PR18 checks, L205 runtime correction, L233 Q3, L313 flow.
+R02 At R01 main:
+  SHAKTI_BUILD_SPEC_1.md blob c1b6a5b9983192aa548eac0a0be2c8769c555c2d;
+  DESIGN_TRACE_1.md blob 5a857d7bbed5b619d67b0b9efcc6693df34b121e;
+  SECTION_MAP.md blob 8a199fdcf7f494509ed8705411d9ae016dd356ff.
+  Later rulings supersede blanket port, old impact question and human-only UI.
+R03 At R01 main: team_inbox/WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt
+  blob 6f5cefb8b8342b337e87dde72efaa1d735da2934, A1-A7 and G1-G4.
+R04 At R01 main: team_inbox/NEON_CAPTAIN_CHAIN_1/
+  WO_04_S1_KERNEL_BRIDGE.txt blob 61c1d0b07aeb4deb549686412522251e1112ba43.
+R05 Same prefix: WO_05_S1_GATE3_BOOTS.txt
+  blob 984c793b399184b25a634fdaecb695139aa3bd19.
+R06 Same prefix: WO_06_S2_S3_REAL_CONVERGENCE.txt
+  blob d673528a5f13da6c9cb892ba895e1a16e60d7ea1.
+R07 At R01 main: team_inbox/ASTRA_ALIGNMENT_20261205/BUILDER_TASKS_1.txt
+  blob fe6aaff27ab52fdecce517324b2a221073423f44; sections 4/5 and newest addendum.
+R08 PR18 open/unmerged, head ea236a6c4d22e626cf16a82c8738843a24261d6f:
+  kct/boot/gate3/README.txt blob d15b56e7c0ecfe4c6820f008c22738fdddfe249e;
+  INTEGRATED_BUILD_REFUSAL_20261202.txt
+  blob c142ff29f6ca721d78061709c89ee524dd37fc4d.
+  Actual mothership input 0053caba2275b4b842eb8c036825d9989ee12228.
+R09 At R01 main: team_inbox/OPUS_HANDOFF_ASTRA_SOL_20261203.txt
+  blob 6e7ee36dc96516e2cf4b4be78a123c049b212d0a;
+  team_inbox/WO_ASTRA_ROUND1_S1_S2.txt
+  blob eb512bd1ac68841e9c082907b9253566b8e9a0f6.
+  Original link: team_inbox/2026_12_03_S1_KERNEL_LINK_RECEIPT_NEON.zip
+  Git blob dfb422a88c8e4fd6909fd720b7817f976d0e252f,
+  SHA256 5c569961401f86e90a4563dbf8f294c27d9a698d90d76c19d7553407b732cd92.
+  Later plumbing archive SHA256
+  5d5c46b4c368d4252db2df7431613e3a12e99116b34dbdb9e1420652c711f764.
+R10 S2 accepted source: team_inbox/CARBON_S2_ROUND1_R2/kct_shakti_clock.c
+  at f032b3c (board's recorded pin); full source/ELF/output SHA256 above.
+  R01 main S2_CLOCK_PREDICT.txt blob 68fefcdbc8825d7a5e706fd208dc26b7c847bf8e.
+R11 PR27 open/unmerged, head 1972da1ddadaf03a514a640b07694440551f4f0e:
+  team_inbox/NEON_WAVE2/README.md blob b22390939bf2f76db0c439349bfbc49098450963;
+  S3_JOIN.txt blob 29a99d33d79510cc93ee157609d740ab4c5de502;
+  team_inbox/SOL_WAVE1/RESULT.txt blob 357cf07a7a3e099d6488e9cb376ec22737a2ca9e.
+  Original master sync SHA256
+  d0ab89f4f19133e1060b34750744d94f09d5201f24d15958fe4afef91ef31a2a.
+R12 At 00ee6a4eca147e3c29db1cb225e982d040331509:
+  team_inbox/DUET_WAVE2_03A/RESULT.txt
+  blob 887fa6d508e0bbf79e861da229ec6c8d2793dd0a.
+  Explicit measured examples, fixture policies and open G1-G8, no stage PASS.
+R13 Same 03A prefix/pin:
+  CAPACITY_TABLE.txt blob b0dfa33f86cedcf41978e06325b63d18d3f35279;
+  SYMBOL_MAP.txt blob ff6d7f991ad0b2aab121f9e67636d6859dde82a8.
+  Actual Q core SHA256
+  19fd89bd8242372392b86719f3338b10ed68a6996f14eb44e2ca3a556a5c57cb.
+R14 At aeeb1d78ae348645f998fa1e352edb65c76e918b:
+  team_inbox/DUET_WAVE2/BOARD_LINES_FOR_SOL.txt
+  blob 9f080e1b237f25ad473e98cd4c69219525a4ac65; latest inspected hub ends claims.
+  Actual 03A branch deb347410dad615aacdc41241ae657d77eaebd17 differs from 00ee6a4
+  only by 55 added Duet board lines; no candidate repair in that comparison.
+  Named Q1/Q2/Q3 branches absent from retrieved current branch inventory;
+  this is not proof that their private work does not exist. Preserve claims.
+R15 At R01 main: team_inbox/MOMMA_SHIFT_DISPATCH_20261205.txt
+  blob 3f1599f295429881c8cdd53095519a6c773f5975; M37 and current addendum.
+  team_inbox/NEON_S3_QUEUE/WORK_ORDER.txt
+  blob 9c2a0d89f5938ce41484341926e3e8136e99dca0.
+  PR25 merged 35feb6947a16cede2f7a58630227b694ceb6e702 remains quarantined
+  for partial-frame behavior; merge status is not corrected acceptance.
+R16 At R01 main: team_inbox/CO_CAPTAIN_CHAT/20261205_SOL_FLOW_02_TWO_AHEAD.txt
+  blob c4f4edc33c1e25ab3c10eec0c1ecd898db2a0d88.
+R17 At R01 main: kct/l0/gate3_kct_pure_2/REPORT_GATE3_KCT_PURE_2.txt
+  blob 2a0914d47fc40283ffcbcc134c4405a442bcd12d.
+R18 At R01 main: RULINGS_LIST.txt
+  blob 4ad53ea69177b0ff1a0436b94598cbdd247ca3b4; logs 642/643,751/752,
+  992,997/998,1029/1031. Source records read; no new execution claimed.
+R19 Work branch 825fcb6073cbb700e4d1ab969daf3c812883c933 CLAUDE.md
+  blob 701ce1f2cc342be8606453ff22bfa4b7bbaf7a3e, BUILDER RULES;
+  later explicit main/user authorizations govern current staffing/routing.
+R20 At R01 main:
+  kct/branch_utf8/receipts/GEMINI_MASTER_PROJECT_OUTLINE_RELAYED.txt
+  blob b7326e076b7281ddbed6f73a9e5782dffb2d824e.
+  Historical 2026-11-23 working outline, NOT current status/release. Its old
+  r44/compiler/gauntlet numbers and assignments are not revived by this ledger.
+
+
+SHAKTI FULL ROADMAP - MIND, SCHOOL, KNOWLEDGE AND S8-S11
+Revision: 2
+Audit baseline: TylerALofall/Eden main
+Commit: f7008f60f38f76e304ef4e7134bb63a9a1858cee
+Date: 2026-12-05 UTC
+Purpose: Source-pinned documentation for the captain's consolidated job board.
+Method: Read-only repository/source/receipt inspection. No native execution,
+construction, production edit, repository write, merge or scheduler change.
+
+HOW TO READ THIS DOCUMENT
+
+STATE distinguishes existing evidence, missing evidence, and future design.
+A builder's reported PASS is not independent replay or Sol acceptance. This
+document creates no technical release, new voting seat or active construction
+claim. Suggested future owners require an explicit scoped assignment/release.
+
+Dependencies are accepted artifacts and decisions, not scheduled start times.
+A checker may inspect a previously pinned hand-in; it must not depend on a later
+producer slot in the same hour. An exact-input shortage blocks that test only,
+not unrelated ready component tests or read-only preparation.
+
+Current roles: Neon owns the one canonical G1 implementation. Sol owns work
+orders, dependencies, forecasts and independent acceptance. Original Momma owns
+QA coordination and damage control. M07/M22/M37/M52 are worker lanes, not four
+additional voters. Preserve Duet's existing Q3/C1 independent claims and Opus's
+WO04 preparation assignment. Carbon remains parked under the last specific
+instruction. Historic Gemini/Neon names do not establish independent lineage.
+
+FIRST COMPLETE TURN: 06C.
+FIRST CONTROLLED INTEGRATED LESSON: 07C, after 06C and its school prerequisites.
+FULL SPECIFIED SCHOOL: SCHOOL-CLOSE, including definitions/assets beyond lesson 5.
+FINAL SYSTEM RELEASE: S11-CLOSE, after the applicable S1-S10 and added knowledge
+requirements. WO08/07C explicitly is not final birth.
+
+External milestone IDs used here:
+G1-CLOSE = acceptance of the exact canonical memory/reflection transaction.
+G1-RECOVERY = eventual full automatic process-recovery proof; a narrower G1
+acceptance does not silently waive this final system capability.
+WO04-Q = independently accepted kernel bridge, not merely WO04 preparation.
+WO05-G = accepted integrated S1 wall/boot G2, not the loader/sensory component.
+WO06-Q = accepted continuous-runtime and minimal actual visual-feedback gate.
+CAP-ACCEPT = separate accepted capacity-policy contract and core evidence.
+PLAT-IDENTITY, PLAT-RECALL, PLAT-RESTORE, PLAT-MIRROR, PLAT-SOURCE,
+PLAT-CATALOG and PLAT-HARDWARE are platform jobs owned by the runtime roadmap.
+Historical proposals are not automatic new first-lesson prerequisites.
+
+CAPACITY DEPENDENCY RULE
+
+G1-CLOSE is judged against its frozen accepted contract. The separate capacity
+proposal does not silently change it. CAP-INTEGRATE is owned by the root document
+OPERATIONS_G1_CAPACITY_JOBS_1.txt and consumes CAP-ACCEPT. CAP-ACCEPT must not
+depend on CAP-INTEGRATE, WO06-Q, 06C or 07C. CAP-INTEGRATE is
+split into existing-interface preparation and released integration. If its
+adopted requirements become a prerequisite of WO06-Q/06C, it must not itself
+require those final acceptance receipts. Existing ready component tests proceed.
+If a future profile is explicitly deferred, the decision must name that profile
+and its later gate; it must not waive current retention or ownership invariants.
+
+SOURCE REGISTER
+
+Unless another commit is stated, all paths below are at the audit baseline.
+
+GOV:
+  AGENTS.md blob 3ca459b222366801df474cf82fd1b70d6a555d93.
+  JOB_BOARD.md blob a6198ef10301527718e5b237c5cff6e8f63ff951.
+  TEAM_BOARD.txt blob bca71cddb3b0853a551304892455c7e953dfc9db.
+  Current appendices supersede historical staffing and superseded holds.
+SPEC:
+  SHAKTI_BUILD_SPEC_1.md blob c1b6a5b9983192aa548eac0a0be2c8769c555c2d.
+  DESIGN_TRACE_1.md blob 5a857d7bbed5b619d67b0b9efcc6693df34b121e.
+  SECTION_MAP.md blob 8a199fdcf7f494509ed8705411d9ae016dd356ff.
+FLOW:
+  flowcharts/THE_SCHOOL_FLOW_CHART_MOMMA_1.txt
+  blob baffc40e650ae2c3ba0b81bb8923c49026608819.
+HANDOFF:
+  team_inbox/WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt
+  blob 6f5cefb8b8342b337e87dde72efaa1d735da2934.
+RESPONSE:
+  kct/team/SHAKTI_RESPONSE_DESIGN_1.txt
+  blob 7826655c2cfc2e070ab192bc198d8fc05240e416.
+  Later governing rulings supersede impact scale and five-reflection waiting.
+CHAIN:
+  team_inbox/NEON_CAPTAIN_CHAIN_1/INDEX.txt
+  blob a5ba3df3a3141fa26623dc988321f107e6fca08a.
+  WO_07_S6_06C_COMPLETE_TURN.txt in that directory
+  blob e32fde0f8b56fc98b4e16da8d2b527c3a2ded34c.
+  WO_08_S7_07C_FIRST_LESSON.txt in that directory
+  blob 2032fc3e7097f160a66907d88f276288bfe4dd00.
+W2:
+  Wave 2 work orders under team_inbox/NEON_WAVE2/ at commit
+  1972da1ddadaf03a514a640b07694440551f4f0e.
+  S4_MEMORY blob daa632f309f749f5f3df0c1b30eb0d910e71a920.
+  S5_CHECKS blob 74d124ab678af1d57514c7bf29db93b0eadc76e8.
+  S6_LOOP blob 0cc8b4e156887ca4b683d3e4aa009fb144e95f2a.
+  S7_SCHOOL blob 64414223b75fffd260652cea86eca43ae9d1509a.
+05A:
+  team_inbox/DUET_WAVE2_05A/RESULT.txt at commit
+  aeeb1d78ae348645f998fa1e352edb65c76e918b,
+  blob e08bbf1b48613bd1a5ac1b6ede137de44740d240.
+  Original hand-in e2e7bee1b26cf402e51d8e8f6ee5b1d364146e89.
+06A:
+  team_inbox/DUET_WAVE2_06A/RESULT.txt at the same aeeb1d78 commit,
+  blob 234c94a944b08f3a36fc8f7e24a64085c37cc2c8.
+07A:
+  team_inbox/DUET_WAVE2_07A/RESULT.txt at the same aeeb1d78 commit,
+  blob fe6b75b79907e378ea7f71edf79a720de1fd0002.
+SOL2:
+  team_inbox/SOL_WAVE2_REPLAY_2/RESULT.txt at commit
+  de391c489bb4602545453fb34ed9f8d5bac4f953,
+  blob 594fe8aae8433557e0df34eb67c430a481ac7aa5.
+  Selected independent checks only; explicitly no stage acceptance.
+05B-R3:
+  team_inbox/2026_12_03_WAVE2_05B_R3_CARBON_NEON.zip
+  blob 5e490f207de86d357dde4cd118649b088e226dc5.
+  Original archive SHA256
+  0e35fda992d0ee80636942df31eac48f97a92568814d63a5cf8b7ed9a082dfcf.
+SCHOOL:
+  kct/school/CLASS_LIST_1.txt blob 082c7424eddc6d8b669e751a7b7bd84bb776929e.
+  kct/school/library/MISSING.txt blob c572ac98a1e8ece7f4b68b1e75dea6098b614651.
+  kct/school/RECORDING_LIST_1.txt blob 32e0a0028ad01510695f41de4405def6fc9e24ca.
+DICT:
+  kct/team/WO_TEAM_STRESS_DICTIONARY_1.txt
+  blob 05e9e4bf000ebf989a554a61523f0d9902e803ee.
+  kct/team/tools/kct_dict_audit.c
+  blob c45cb4d2a50c8a31390ca2b185e11c5c5103d514.
+  kct/school/POCKET_DICTIONARY_PLAN_1.txt
+  blob 0f3706977cc3ddc67d5b3b0b715a34ce4e76dccd.
+FOREIGN:
+  kct/team/WO_DUET_FOREIGN_CHARACTERS_1.txt
+  blob 98a64392a793b1708e4e61671adbcadad462e994.
+VOICE:
+  kct/team/WO_GEMINI_VOICE_HOME_1.txt
+  blob 475fc815efbce1a7b1f3fd850d93218edaf4a54f.
+GLYPH:
+  kct/team/WO_ASTRA_SCHOOL_CORRECTIONS_1.txt
+  blob 8583a8c24fd9ab208ab4c21444a0e6f8fd0d8928.
+  kct/school/STEP_005_PRINTS.txt
+  blob 5852485e4296028c0992714f47b1a9f17dc6f136.
+  Open PR2 head ee49f74409a43380696d593a4f39186f0132bb17.
+MATH:
+  kct/school/MATH_CARD_PROOF.txt
+  blob f1a6576a5d97a9d4f1cac136a645ddfbab34a48e.
+RULES:
+  RULINGS_LIST.txt blob 4ad53ea69177b0ff1a0436b94598cbdd247ca3b4.
+  Relevant logs 997-1002, 1031.
+USER-KNOWLEDGE:
+  Architect's current supplied SOL08 addendum and discovery instruction in
+  this conversation. This is user authority, not a claimed repository source
+  or executed implementation receipt. Admission criteria, quarantine duration
+  and knowledge-extension authority were explicitly still open in the supplied
+  packet account. Preserve that distinction until resolved and published.
+
+JOB S4-BIND | Bind accepted memory components to later consumers
+STATE: Component evidence exists; final current-interface binding remains open.
+WHY: Bricks 1-5 are landed. Selected 04A and repaired nonconsecutive-version 04B
+  behavior was independently replayed. That does not prove later 05B/06C callers
+  use the exact accepted G1 store, recall and reference-validation contract.
+NEEDS: G1-CLOSE for final binding; exact 04A/04B source and schema pins. Source
+  inventory and prior-receipt reconciliation do not wait for G1-CLOSE.
+PREP NOW: Map each consumer to source function, input/output record, reference
+  version, owner and refusal; identify applicable prior evidence without rerun.
+PRODUCER / BUILDER: Neon canonical inventory and future released connection.
+CHECKER: Momma coordinates a nonauthor Work/worker replay; Sol accepts.
+DONE: Pinned consumer map and current-revision proof of whole returned bundles,
+  exact references, all-or-none admission and immutable permanent history.
+SOURCE: W2 S4; SOL2; HANDOFF A4-A7; CHAIN; GOV.
+
+JOB C1 | Close 05A write and diagnostic boundaries
+STATE: Existing Duet independent claim; no completed new hand-in located.
+WHY: Baseline counts/math/self-play is builder-reported. Real failed writes,
+  damaged/partial log retry and distinct exit 2 stderr remain named gaps. The
+  fixture writer can quietly return success after its write helper fails.
+NEEDS: Pinned 05A hand-in, native bench and frozen exact boundary predictions.
+  This independent component job does not wait for G1-CLOSE.
+PREP NOW: Resume existing claim; pin write-failure, damaged-log and malformed,
+  inexact and divide-by-zero cases with separate expected stderr/state.
+PRODUCER / BUILDER: Duet existing independent-test claim; Neon repairs only if
+  a concrete finding is routed under an explicit bounded release.
+CHECKER: Momma or another nonauthor checks hand-in; Sol dispositions acceptance.
+DONE: Actual commands/exits/bytes show named refusals, no silent success,
+  unchanged or correctly recoverable log, exact retry and baseline regression.
+SOURCE: 05A; GOV current dispatch; TEAM_BOARD existing Duet C1 assignment.
+
+JOB C2 | Close 05A real-media and function coverage
+STATE: Named independent coverage gap; no completed hand-in located.
+WHY: Existing tests check math captions, not necessarily what actual rendered
+  cards depict. Chart 5 descriptions need source-backed complete coverage.
+NEEDS: Pinned 05A sources and existing real math-card assets and receipts.
+  Independent inspection/testing of these inputs does not wait for G1-CLOSE.
+PREP NOW: Map each tested operation to actual code and rendered card. Credit
+  MATH's existing conversion/roundtrip proof instead of rebuilding all cards.
+PRODUCER / BUILDER: Suggested Opus or M52 read-only audit after scoped assignment;
+  any code repair belongs to an explicitly released builder.
+CHECKER: Nonauthor native checker nominated by Momma; Sol accepts disposition.
+DONE: Actual drawn-card-to-answer evidence, meaningful complete function records,
+  or exact first missing connection; no claim based only on captions.
+SOURCE: 05A gaps G4-G6; W2 S5; MATH; GOV Chart 5.
+
+JOB C3 | Independently accept the exact 05B-R3 checks repair
+STATE: R3 builder-reported; no later exact-R3 independent acceptance located.
+WHY: SOL2 measured unsupported memory attribution and a prediction mismatch in
+  an older candidate. R3 reportedly preserves whole context when mem_ref=NONE.
+  The older observed failure is not a new verdict on R3.
+NEEDS: Exact 05B-R3 archive; pinned 04B and 05A interfaces/receipts; exact real
+  meaning/check inputs. Component replay may proceed before final G1-CLOSE if
+  it uses already-pinned components; final connected acceptance needs S4-BIND.
+PREP NOW: Freeze repaired and old regression cases; identify any fixture-only
+  meaning or memory dependency; preserve original predictions and failures.
+PRODUCER / BUILDER: Neon repairs only findings requiring a released delta.
+CHECKER: Momma/Work independent execution; Sol separate acceptance.
+DONE: NONE retains full context without invented helping-memory attribution;
+  calculated math beats wrong frequency; scoped SHALL NOT veto works; quoted
+  rule words gain no authority; ties/unknowns, corrupt counts and changed memory
+  version produce exact predicted result and state; real meaning path identified.
+SOURCE: 05B-R3; SOL2; W2 S5; HANDOFF.
+
+JOB L1 | Close 06A counter and queue boundary coverage
+STATE: Reported router exists; named boundary and lifetime gaps remain.
+WHY: 65th consumed ID, full slot 9 and final-beat rollover were unexercised.
+  Earlier fixture bounds can mask a later boundary. Fixture capacities are not
+  production capacity rulings or an accepted ledger lifetime policy.
+NEEDS: Pinned 06A; exact boundary forecasts; applicable counter/ownership rules.
+  Existing independent component tests do not wait for G1-CLOSE.
+PREP NOW: Inventory every masking bound and arrange fixtures to reach the actual
+  owner of each limit; document any still-unruled production lifetime choice.
+PRODUCER / BUILDER: Scoped independent test producer assigned by Momma; Neon
+  owns any subsequently released canonical repair.
+CHECKER: Nonauthor worker/Work; Sol accepts.
+DONE: Each named boundary reached and printed; explicit refusal preserves pending
+  data, never wraps/consumes accidentally, and does not silently select new caps.
+SOURCE: 06A gaps G2-G4; W2 S6.
+
+JOB L2 | Close 06A routing, duplicate and output retry behavior
+STATE: Router report exists; complete retry coverage remains open.
+WHY: Duplicate/same-beat cases and full-slot 7/drain/retry need exact evidence.
+  Existing outbound receipt resembling 'heard N bytes' is not a checked answer.
+NEEDS: Pinned 06A and explicit slot-owner/queue contract; native bench and forecast.
+  This independent component job does not wait for G1-CLOSE.
+PREP NOW: Map slot producer/consumer, in/out bytes, ordering and refusal states.
+PRODUCER / BUILDER: Scoped independent test producer; Neon repairs if required.
+CHECKER: Momma/Work independent check; Sol accepts.
+DONE: Duplicate prevention, same-beat deterministic order, full-output refusal,
+  exactly-once drain/retry and byte-exact before/after states on real queues.
+SOURCE: 06A; W2 S6 06A; HANDOFF.
+
+JOB S6-CONTRACT | Freeze the complete-turn connection and ownership contract
+STATE: Preparation is available now; complete connected implementation not accepted.
+WHY: Existing component receipts do not establish connected goals, notebook,
+  checked response, actual call ledger, sensory feedback and retention ownership.
+NEEDS: Governing drawings, HANDOFF, RESPONSE and CHAIN; existing source inventory.
+  Final connection release needs current component dispositions, not guesses.
+PREP NOW: Write exact function/record/owner/authority connections and a complete
+  predecessor checklist. Separate ready component tests from held integration.
+  Preserve fixed 13 questions; do not reopen impact scale or five-reflection wait.
+PRODUCER / BUILDER: Sol work-order owner; Neon supplies canonical source map;
+  Opus/Work can prepare bounded documentary sections if assigned.
+CHECKER: Momma adversarial contract check; Sol records readiness separately.
+DONE: One pinned connection contract with actual source endpoints, no orphan
+  calls, exact refusal/ownership records and forecasts for all nine steps.
+SOURCE: RESPONSE; HANDOFF; CHAIN WO07; W2 S6; 06A.
+
+JOB S6-GOALS | Implement actual goals in slot 3
+STATE: Explicitly unbuilt in 06A; assigned to complete-turn work.
+WHY: Routing a slot does not supply real goal records or connect them to reasoning.
+NEEDS: S6-CONTRACT; accepted goal ownership/authority schema; 06A router;
+  S4-BIND for final connected state. Scoped WO07 construction release required.
+PREP NOW: Map fields, earlier references, reader/writer, retention and refusals;
+  do not invent substantive goals or infer authority from remembered text.
+PRODUCER / BUILDER: Neon under released WO07 scope.
+CHECKER: Momma-coordinated nonauthor test; Sol accepts.
+DONE: Actual goal changes a permitted candidate choice, required restart keeps
+  exact identity/state, and memory or notebook text cannot grant new authority.
+SOURCE: 06A goals gap; W2 06C; CHAIN WO07; HANDOFF.
+
+JOB S6-NOTEBOOK | Implement actual notebook in slot 4
+STATE: Explicitly unbuilt in 06A.
+WHY: Notebook data ownership, persistence and actual reasoning use are not
+  established by router tests or a fixed-response driver.
+NEEDS: S6-CONTRACT; notebook schema/authority; 06A router; S4-BIND for final
+  connected persistence; scoped WO07 release.
+PREP NOW: Map reads/writes, provenance, versioning and retention classification.
+  Separate resident knowledge, protected current experience and eligible copies.
+PRODUCER / BUILDER: Neon under released WO07 scope.
+CHECKER: Momma/Work independent test; Sol accepts.
+DONE: Real notebook data influences a permitted turn; exact update/restart;
+  invalid references and denied writes preserve previous state and evidence.
+SOURCE: 06A notebook gap; W2 S6; CHAIN WO07; HANDOFF A4-A7.
+
+JOB 06B-L3 | Connect real call batches to accepted reflection and memory
+STATE: Canonical G1 work exists; later real-caller integration remains required.
+WHY: Old R1-R4 work aliases to WO01-03. A second reflection writer would compete
+  with the canonical implementation. Fake traces do not prove real 06A calls.
+NEEDS: G1-CLOSE; real 06A ledger and S4-BIND; accepted caller contract.
+PREP NOW: Map actual call IDs, completed groups, pending answers and references;
+  preserve existing exact prompts and original failure evidence.
+PRODUCER / BUILDER: Neon, one canonical implementation under existing chain.
+CHECKER: Momma/Work nonauthor checker; Sol accepts integration separately.
+DONE: Actual calls 9/10/11/19/20, actual 13 answers, pending restart and immediate
+  verified permanent admission; exactly-once consumption; whole returned recall;
+  first completed reflection usable before a second; no five-reflection gate.
+SOURCE: W2 06B; HANDOFF A4-A5; CHAIN WO01-03/WO07; SOL2.
+
+JOB S6-RESEARCH | Connect bounded research and checked self-play
+STATE: Standalone math self-play exists; integrated undecided-turn path is open.
+WHY: Existing brick 5 does not prove actual reasoning invokes bounded research,
+  validates its result and changes counts through the authorized path.
+NEEDS: C1/C2 disposition, C3, S6-CONTRACT, real router/goal/context interfaces and
+  accepted admission contract. Broader continuous self-play scheduling requires
+  an explicit policy; do not invent a production beat share or rate.
+PREP NOW: Forecast one bounded authorized local research case and wrong-result
+  refusal. Separate required WO07 case from a later broad scheduling policy.
+PRODUCER / BUILDER: Neon under WO07 scope.
+CHECKER: Momma/Work independent execution; Sol accepts.
+DONE: A real undecided turn invokes bounded research; failed checks do not alter
+  counts; accepted result has provenance and actual reflection; retry is bounded.
+SOURCE: RESPONSE steps 6/8 and open(e); W2 06C; 05A; CHAIN WO07.
+
+JOB 06C | Accept the first complete checked turn
+STATE: Held; no accepted connected full-turn evidence located.
+WHY: Real sensory/context, goals/notebook, recall/candidates/checks, outbound
+  response, actual reflection and recovery have not all closed on one revision.
+NEEDS: G1-CLOSE, WO04-Q, WO05-G, WO06-Q; S4-BIND,C1,C2,C3,L1,L2,S6-CONTRACT,
+  S6-GOALS,S6-NOTEBOOK,06B-L3,S6-RESEARCH dispositions. Include CAP-INTEGRATE only
+  when explicitly adopted for this release. Full S9 is not a prerequisite.
+PREP NOW: Pin exact input/memory state and perturbation forecasts; inventory every
+  real function edge. WO06 minimal authorized action/render/eyes path is required.
+PRODUCER / BUILDER: Neon under released WO07.
+CHECKER: Momma/Work independent replay; Sol separate acceptance.
+DONE: Real input -> current context/goal -> whole recall -> reflection-corrected
+  candidates -> real checks -> checked output -> actual reflection -> permanent
+  seal/whole recall. Same controlled input and memory gives same answer/capsule
+  on two benches. One-fact, late-frame, veto, recall-byte, full-output and
+  interrupted-store controls behave exactly; failures/corrections remain recorded.
+SOURCE: CHAIN WO07; W2 06C; HANDOFF G3; RESPONSE.
+
+JOB 07A-V1 | Close class, item and media-index correspondence
+STATE: 07A inventory exists; named graph-coverage gaps remain.
+WHY: Reported 3364 records/231795 earlier pointers and zero indexed faults do not
+  prove class member names match layer records or item sight/sound matches indexes.
+NEEDS: Exact existing school/library/class-list pins and media index. Existing
+  read-only and independently released component checks do not wait for G1-CLOSE.
+PREP NOW: Traverse class-to-item-to-media links and prepare planted mismatch.
+PRODUCER / BUILDER: M52 documentary readiness lane; future test scope explicit.
+CHECKER: Momma assigns nonauthor native checker; Sol dispositions completeness.
+DONE: Exact graph and every missing/mismatched edge; planted class/index mismatch
+  refused at the responsible walk; no invented item or silent patching.
+SOURCE: 07A gap G6; SCHOOL; FLOW; W2 07A.
+
+JOB 07A-V2 | Close personal-word keys and character voice-chain coverage
+STATE: Key references, voice-chain checks and sealed stale-text disposition open.
+WHY: HER_WORDS key references and S101-S137 chain need coverage. Eight color
+  records still say awaiting recording. A 62/62 receipt is not 94-character coverage.
+NEEDS: Exact key tree, character ledger, voice originals and binding records.
+PREP NOW: Enumerate actual required coverage and missing edges. Record correction
+  disposition for stale sealed text without editing original history.
+PRODUCER / BUILDER: M52 inventory; Neon only for a released binding/correction.
+CHECKER: Momma-coordinated independent checker; Sol accepts coverage.
+DONE: Required key/character/voice graph resolves by fingerprint; exact omissions
+  remain named; append-only correction accounts for eight stale color statements.
+SOURCE: 07A G4/G6; SCHOOL; FLOW; W2 07A.
+
+JOB 07A-V3 | Resolve actual specimen provenance and dictionary senses
+STATE: Original reviewed specimen and real sense-binding proof remain incomplete.
+WHY: Original red one-shape specimen was absent from the reviewed packet;
+  30 of 34 words have ambiguous dictionary entries. Render 2 is not committed because
+  it is 146397009 bytes, but deterministic reproduction is already documented.
+NEEDS: Exact original specimen where that proof requires it; pinned render 2
+  inputs; Architect-approved taught meanings and prior established records.
+PREP NOW: Locate source custody; reproduce only if needed/authorized; identify
+  exact candidate senses per chosen lesson. Existing-order work need not stop
+  solely because a different original specimen is missing.
+PRODUCER / BUILDER: M52/Opus inventory if assigned; Neon/source holder supplies
+  exact existing artifacts; no invented definitions.
+CHECKER: Independent meaning/provenance checker nominated by Momma; Sol accepts.
+DONE: Original provenance or explicit narrow deferral; exact render 2 hash;
+  unambiguous intended meaning references for the chosen lesson and remaining gap
+  inventory for full school. No fixture dictionary substituted for real meaning.
+SOURCE: 07A G1/G2/G5; W2 07A/07B; DICT; RULES log 1002.
+
+JOB 07B-V4 | Accept canonical school append and independent readback
+STATE: Selected append/refusal tests replayed; real-source full integration open.
+WHY: SOL2 used a fixture dictionary. Two-item roundtrip/duplicate refusal does
+  not establish all original semantics, media binding and school integration.
+NEEDS: Approved one-shape schema; exact established ledger; 07A-V1/V2/V3 closure
+  for selected inputs. Independent existing-component work does not require
+  G1-CLOSE unless it actually consumes the new G1 implementation.
+PREP NOW: Map original IDs, escapes, versions and negative fixtures; keep broken
+  fixtures separate from the standing definitions ledger.
+PRODUCER / BUILDER: Neon canonical 07B; existing candidate before new repair.
+CHECKER: Independent V4 checker assigned by Momma; Sol accepts.
+DONE: Real-source roundtrip, stable version references, collector T1-T4; forward,
+  self, missing, renamed duplicate, sibling duplicate, unresolved sense, swapped
+  audio/pixel and changed-byte cases refuse with previous library unchanged.
+SOURCE: W2 07B; SOL2; FLOW; 07A.
+
+JOB RESIDENT-PROOF | Prove nondecaying resident lesson access and restart
+STATE: Governing requirement; integrated lesson receipt not located.
+WHY: Permanent bytes surviving on disk does not establish protected resident
+  knowledge in working focus across pressure, access tiers and cold restart.
+NEEDS: Accepted retention/ownership profile; S4-BIND; actual established lesson
+  record and real restart path. CAP-INTEGRATE applies only if adopted profile.
+PREP NOW: Pin representative foundational/resident records and required access
+  graph. Distinguish retention class from physical placement/access tier.
+PRODUCER / BUILDER: Neon under scoped resident/runtime integration.
+CHECKER: Momma/Work independently verify returned/accessed knowledge; Sol accepts.
+DONE: Foundational knowledge and established lessons remain exact and available
+  through idle/pressure/decay cycles; restart re-verifies source before use;
+  overlapping access does not duplicate physical ownership; no knowledge decay.
+SOURCE: HANDOFF A4/A6/A7; CHAIN WO08; FLOW; USER-KNOWLEDGE retention correction.
+
+JOB 07C | Accept the first controlled integrated lesson
+STATE: Held pending 06C and selected real school prerequisites.
+WHY: A library inventory or 07B fixture test is not a learned real-sensory lesson.
+NEEDS: 06C; 07A-V1/V2/V3 for selected lesson; 07B-V4; RESIDENT-PROOF; all actual
+  key/dictionary/voice/picture bindings required by one already-authorized lesson.
+  All 15 missing voices, full S9 and all future lessons are not blanket prerequisites.
+PREP NOW: Select a complete authorized lesson and exact changed-surface/second-word
+  anti-constant controls; list only its real prerequisite records and assets.
+PRODUCER / BUILDER: Neon under released WO08.
+CHECKER: Momma/Work independent execution; Sol acceptance separate from builder.
+DONE: Real aligned senses, checked response, one new distinction, actual 13 answers,
+  whole returned recall after restart and resident use. Forward/orphan/duplicate/
+  two-new attempts refuse with ledger unchanged. Transfer control defeats fixed
+  answer fixtures. This receipt is first lesson, not full school or final birth.
+SOURCE: CHAIN WO08; W2 07C; HANDOFF G4; FLOW.
+
+JOB SCHOOL-VOICES | Close the exact 15 currently missing school recordings
+STATE: Current main lists 15 missing voice files; not a blanket first lesson blocker.
+WHY: Required fullcurriculum assets have not been supplied/bound. Existing note
+  says Architect planned a batch around 300 titles, so repeated urgent asks drift.
+NEEDS: Exact approved spoken titles and source recordings from Architect; current
+  accepted binding format. Test chosen complete lesson independently meanwhile.
+PREP NOW: Keep one deduplicated list: unit, rod, flat, cube, ten thousand,
+  hundred thousand, million, ten million, hundred million, billion, triangle,
+  square, pentagon, hexagon, question. Verify no later delivered originals exist
+  before asking. pulse.wav is received but its teaching placement is unnamed.
+PRODUCER / BUILDER: Architect supplies voice content; M52 maintains inventory;
+  Neon binds after scoped release and source receipt.
+CHECKER: Independent fingerprint/format/meaning/binding checker; Sol closes.
+DONE: Required recordings have exact originals/provenance and correct bindings;
+  wrong/changed/missing recording refuses; full missing list reconciled without
+  substituting synthesized teaching content or guessing pulse placement.
+SOURCE: SCHOOL MISSING/RECORDING_LIST; 07A; FLOW.
+
+JOB SCHOOL-VISUALS | Close required visual-asset custody and bindings
+STATE: Visual_pure remains backlog; existing 07A counts 68 physical pictures.
+WHY: Neither all-pictures-missing nor all-future-assets-complete is supported.
+NEEDS: Actual authorized lesson requirements and existing asset inventory;
+  original absent assets only where the selected lesson requires them.
+PREP NOW: Map every required visual to exact source, dimensions, fingerprint and
+  lesson meaning. Credit existing 3200 math cards and existing pictures.
+PRODUCER / BUILDER: M52 inventory; Architect supplies absent authorized content;
+  Neon implements separately released binding/loader changes.
+CHECKER: Independent wrong-image/changed-byte/binding checks; Sol accepts.
+DONE: All required scoped assets accounted for and actually resolved/seen; wrong
+  visual refused or detected; remaining curriculum gaps explicit, no invented art.
+SOURCE: GOV backlog; 07A; W2 S7; MATH; SCHOOL.
+
+JOB SCHOOL-L42-DEFINE | Authorize lesson 4 layer 2 definitions
+STATE: Explicit TO FILL in current class list.
+WHY: No approved substantive records exist for this empty layer.
+NEEDS: Architect-approved content and its actual earlier definitions; FLOW rules.
+  No invented dependency on an unrelated later lesson or G1 completion.
+PREP NOW: Prepare record templates, source/binding checklist and candidate earlier
+  reference inventory without supplying teaching substance.
+PRODUCER / BUILDER: Architect content authority; Sol work order; M52 preparation.
+CHECKER: Independent no-orphan/one-distinction contract review; Sol disposition.
+DONE: Authorized exact definitions and real prerequisite graph, media/sense needs
+  and predicted admissions/refusals. Numerical lesson labels are not guessed edges.
+SOURCE: SCHOOL CLASS_LIST lesson 4 layer 2; FLOW; GLYPH.
+
+JOB SCHOOL-L42-BUILD | Build and verify authorized lesson 4 layer 2
+STATE: Future scoped construction after definitions.
+WHY: Undefined content cannot be safely implemented as an invented filler lesson.
+NEEDS: SCHOOL-L42-DEFINE; 07B-V4; actual earlier records and required assets.
+  Integrated exercise requires 07C; data preparation need not wait for 07C.
+PREP NOW: Inventory reusable reader, schema and tests; no new definitions.
+PRODUCER / BUILDER: Neon or explicitly released noncompeting auxiliary builder.
+CHECKER: Momma assigns independent school checker; Sol accepts.
+DONE: Exact authorized records append/read back, required media resolves, each
+  admission adds one distinction, negatives leave ledger unchanged, integrated
+  lesson exhibits expected learning rather than a fixed answer.
+SOURCE: SCHOOL; FLOW; W2 S7; CHAIN WO08 boundary.
+
+JOB SCHOOL-L06-DEFINE | Authorize lesson 6 and its real prerequisite graph
+STATE: Lesson 6 absent from current class list and library inventory.
+WHY: Curriculum substance and required dependencies have not been established.
+NEEDS: Architect-approved lesson 6 content; FLOW; actual earlier established IDs.
+PREP NOW: Prepare templates and content/asset decision inventory; do not infer
+  a prerequisite merely from a lesson number or invent teaching substance.
+PRODUCER / BUILDER: Architect content authority; Sol work order; M52 preparation.
+CHECKER: Independent graph/one-distinction review; Sol disposition.
+DONE: Approved records, exact real prerequisites, meanings/assets and forecasts.
+SOURCE: SCHOOL; 07A lesson 6-10 absent; SPEC S7; FLOW.
+
+JOB SCHOOL-L06-BUILD | Build and independently verify authorized lesson 6
+STATE: Future scoped construction after definition.
+WHY: No authorized lesson 6 implementation can be completed from current records.
+NEEDS: SCHOOL-L06-DEFINE; 07B-V4; approved actual earlier records/assets.
+  Integrated exercise additionally needs 07C; preparation does not.
+PREP NOW: Reuse established schema/reader/test plan and inventory missing assets.
+PRODUCER / BUILDER: Neon or explicitly released auxiliary builder, no competing
+  canonical code and no active claim implied by this recommendation.
+CHECKER: Independent Momma-assigned school checker; Sol acceptance.
+DONE: Authorized lesson 6 exact readback and real integrated response/reflection;
+  forward/orphan/duplicate/two-new/media mismatch controls leave ledger unchanged.
+SOURCE: SCHOOL; FLOW; W2 S7; SPEC S7.
+
+JOB SCHOOL-L07-DEFINE | Authorize lesson 7 and its real prerequisite graph
+STATE: Lesson 7 absent; no approved definition located.
+WHY: Dependency edges cannot be inferred from numeric sequence alone.
+NEEDS: Architect-approved lesson 7 content and its actual earlier established IDs.
+PREP NOW: Prepare template, source inventory and asset requirements only.
+PRODUCER / BUILDER: Architect content authority; Sol work order; M52 preparation.
+CHECKER: Independent graph/one-distinction review; Sol disposition.
+DONE: Approved exact content, actual prerequisite graph and predicted outcomes.
+SOURCE: SCHOOL; 07A; FLOW; SPEC S7.
+
+JOB SCHOOL-L07-BUILD | Build and independently verify authorized lesson 7
+STATE: Future scoped construction after definition.
+WHY: Current library does not contain an authorized lesson 7.
+NEEDS: SCHOOL-L07-DEFINE; 07B-V4; approved actual earlier records/assets.
+  Integrated exercise needs 07C, preparation does not.
+PREP NOW: Identify existing components and exact inputs without invented content.
+PRODUCER / BUILDER: Neon or explicitly released noncompeting auxiliary builder.
+CHECKER: Momma-assigned independent school checker; Sol acceptance.
+DONE: Exact authorized records, bindings, integrated response/reflection and
+  unchanged-ledger negative controls; no unsupported dependency shortcut.
+SOURCE: SCHOOL; FLOW; W2 S7; SPEC S7.
+
+JOB SCHOOL-L08-DEFINE | Authorize lesson 8 and its real prerequisite graph
+STATE: Lesson 8 absent; no approved definition located.
+WHY: Required teaching substance and actual dependency graph are unknown.
+NEEDS: Architect-approved content and named earlier established records.
+PREP NOW: Prepare exact template and decision/asset inventory; do not invent edges.
+PRODUCER / BUILDER: Architect content authority; Sol work order; M52 preparation.
+CHECKER: Independent graph/one-distinction review; Sol disposition.
+DONE: Approved content, exact earlier references, meanings/assets and forecasts.
+SOURCE: SCHOOL; 07A; FLOW; SPEC S7.
+
+JOB SCHOOL-L08-BUILD | Build and independently verify authorized lesson 8
+STATE: Future scoped construction after definition.
+WHY: No existing authorized lesson 8 implementation was located.
+NEEDS: SCHOOL-L08-DEFINE; 07B-V4; approved actual earlier records/assets.
+  Integrated exercise additionally needs 07C; preparation does not.
+PREP NOW: Inventory reusable components and missing authorized assets.
+PRODUCER / BUILDER: Neon or explicitly released noncompeting auxiliary builder.
+CHECKER: Momma-assigned independent school checker; Sol acceptance.
+DONE: Exact authorized records/bindings, real response/reflection and unchanged
+  ledger on forward/orphan/duplicate/two-new or changed-media attempts.
+SOURCE: SCHOOL; FLOW; W2 S7; SPEC S7.
+
+JOB SCHOOL-L09-DEFINE | Authorize lesson 9 and its real prerequisite graph
+STATE: Lesson 9 absent; no approved definition located.
+WHY: Unknown content cannot be replaced with an inferred numeric lesson chain.
+NEEDS: Architect-approved lesson 9 content and its actual earlier established IDs.
+PREP NOW: Prepare template, evidence and asset inventory, without teaching content.
+PRODUCER / BUILDER: Architect content authority; Sol work order; M52 preparation.
+CHECKER: Independent graph/one-distinction review; Sol disposition.
+DONE: Approved exact content and true prerequisites with admission forecasts.
+SOURCE: SCHOOL; 07A; FLOW; SPEC S7.
+
+JOB SCHOOL-L09-BUILD | Build and independently verify authorized lesson 9
+STATE: Future scoped construction after definition.
+WHY: Current school does not implement an authorized lesson 9.
+NEEDS: SCHOOL-L09-DEFINE; 07B-V4; approved actual earlier records/assets.
+  Integrated exercise needs 07C; record preparation does not.
+PREP NOW: Identify existing components and exact missing approved inputs.
+PRODUCER / BUILDER: Neon or explicitly released noncompeting auxiliary builder.
+CHECKER: Momma-assigned independent school checker; Sol acceptance.
+DONE: Exact authorized records/bindings and real integrated learning receipt;
+  negative attempts leave prior ledger and meanings unchanged.
+SOURCE: SCHOOL; FLOW; W2 S7; SPEC S7.
+
+JOB SCHOOL-L10-DEFINE | Authorize lesson 10 and its real prerequisite graph
+STATE: Lesson 10 absent; no approved definition located.
+WHY: Full 0-10 school completion lacks this required definition and actual edges.
+NEEDS: Architect-approved content and named earlier established records.
+PREP NOW: Prepare exact templates, source/binding needs and open decision list.
+PRODUCER / BUILDER: Architect content authority; Sol work order; M52 preparation.
+CHECKER: Independent graph/one-distinction review; Sol disposition.
+DONE: Approved exact lesson 10 content, true prerequisites and test predictions.
+SOURCE: SCHOOL; 07A; FLOW; SPEC S7.
+
+JOB SCHOOL-L10-BUILD | Build and independently verify authorized lesson 10
+STATE: Future scoped construction after definition.
+WHY: No current authorized lesson 10 implementation was located.
+NEEDS: SCHOOL-L10-DEFINE; 07B-V4; approved actual earlier records/assets.
+  Integrated exercise additionally needs 07C; preparation does not.
+PREP NOW: Inventory reusable components and actual missing approved inputs.
+PRODUCER / BUILDER: Neon or explicitly released noncompeting auxiliary builder.
+CHECKER: Momma-assigned independent school checker; Sol acceptance.
+DONE: Exact authorized records and bindings, integrated response/reflection and
+  unchanged-ledger negative controls; no claim that numbering alone proves scope.
+SOURCE: SCHOOL; FLOW; W2 S7; SPEC S7.
+
+JOB SCHOOL-MOVE-CONTRACT | Freeze the move-a-word command semantics
+STATE: Named command backlog; semantics required before enabling it.
+WHY: Personal word pointers exist, but who may add, what qualifies, and historical
+  version behavior must be exact before a command changes the current word list.
+NEEDS: DICT plan; current personal word list; FLOW; RULES log 1002; permission model.
+PREP NOW: Sol drafts command, authority, qualifying school use, duplicate and
+  version rules; distinguish later sentence-based growth from current school words.
+PRODUCER / BUILDER: Sol contract owner; Neon implementation inventory; Opus/Work
+  documentary preparation only if assigned.
+CHECKER: Momma independent ownership/history review; Sol records disposition.
+DONE: Exact permitted input and state transition with forecasted duplicate/invalid
+  refusals; no word removal, historical capsule reference remains its old version.
+SOURCE: W2 07C; DICT; RULES log 1002; HANDOFF.
+
+JOB SCHOOL-MOVE | Implement and verify the move-a-word command
+STATE: No completed enabled command receipt located.
+WHY: Record and personal-list existence do not prove safe runtime command behavior.
+NEEDS: SCHOOL-MOVE-CONTRACT; 07B-V4; exact existing dictionary and taught-word
+  pointers; applicable command permission. Integrated exercise needs 07C.
+PREP NOW: Pin current data versions and exact valid/repeated/invalid move fixtures.
+PRODUCER / BUILDER: Neon after explicit scoped release.
+CHECKER: Momma/Work independent replay; Sol accepts.
+DONE: Authorized taught word enters personal list once as pointer, current view
+  updates, historical capsules keep exact original versions, repeated/invalid
+  moves refuse without damage, and words are never silently taken away.
+SOURCE: W2 07C; DICT; RULES log 1002.
+
+JOB SCHOOL-GROUNDED-GROWTH | Add later sentence-grounded and deliberate vocabulary
+STATE: Later specified behavior; qualifying-use contract not completed.
+WHY: Current rule is school words only. Incidental encounters must not silently
+  flood vocabulary; later sentence/context and deliberate additions need rules.
+NEEDS: SCHOOL-MOVE; 07C; accepted qualifying-use/authority contract and actual
+  grounding. S8-DISPATCH is needed for a shell-based path, not inferred for every
+  already-authorized internal word-list operation.
+PREP NOW: Derive exact accepted/rejected examples from existing rulings; identify
+  what needs an explicit decision without inventing curriculum or a count threshold.
+PRODUCER / BUILDER: Sol contract; Neon after scoped release.
+CHECKER: Momma/Work independent checks; Sol accepts.
+DONE: Qualifying sentence or explicit permitted action admits a grounded pointer;
+  passive encounter does not; repeated uses do not redefine words; original
+  knowledge/history stays intact and denied operations have exact refusal records.
+SOURCE: RESPONSE open(d); RULES log 1002; DICT; HANDOFF.
+
+JOB DICT-DUPLICATES | Complete the independent dictionary duplicate check
+STATE: Source-derived current gap; historical observed failure also recorded.
+WHY: kct_dict_audit.c silently accepts an already-seen path hash. It does not
+  presently establish duplicate-name rejection or exact-byte path identity.
+NEEDS: Exact existing auditor and render 2; bounded repair forecast/release. Not
+  a blanket G1 or first lesson blocker where selected semantics are already proven.
+PREP NOW: Pin same-parent duplicate and valid repeated-reference controls; inspect
+  collision/exact-path handling without treating FNV equality as byte equality.
+PRODUCER / BUILDER: Historical Gemini tool scope; Sol explicitly assigns repair
+  without colliding with Neon canonical G1. No new activation implied here.
+CHECKER: Independent Momma/Work checker; Sol accepts.
+DONE: Duplicate path rejected, legitimate references remain valid, exact identity
+  contract demonstrated, unchanged valid dictionary still passes.
+SOURCE: DICT source blob c45cb4d2a50c8a31390ca2b185e11c5c5103d514;
+  RULES log 999; GOV backlog.
+
+JOB DICT-CONTENT | Establish a complete second content-validation lineage
+STATE: Current independent auditor checks structure, not source content.
+WHY: It takes no original source comparison inputs. Recorded complete content
+  proof remains Claude's checker; Gemini running it is not a new method.
+NEEDS: Pinned original datasets and exact render 2; independently designed complete
+  fact comparison and bounded approved construction/test scope.
+PREP NOW: Inventory source-to-render facts and named omitted/derived fields;
+  preserve original converter/checker provenance and avoid shared comparison logic.
+PRODUCER / BUILDER: Sol assigns a genuinely independent bounded checker producer;
+  current Gemini/Neon naming alone is not separate lineage.
+CHECKER: Nonauthor Momma/Work execution and review; Sol accepts.
+DONE: Bidirectional complete facts/counts match originals; altered definition/link
+  and SHALL NOT->MAY are caught; valid render 2 passes; existing structure proof
+  credited without being relabeled as content proof.
+SOURCE: DICT; RULES logs 995/996/999.
+
+JOB DICT-STRESS | Close only the uncovered A1-A8 dictionary controls
+STATE: Reproduction and structure evidence exists; full independent battery open.
+WHY: Historical Astra/Kimi/Sol returns and some capacities were still missing;
+  repeating completed render/reproduction is not the remaining job.
+NEEDS: Exact original stress order, current source/render pins and receipt map;
+  DICT-DUPLICATES/DICT-CONTENT for their corresponding full-lineage claims.
+PREP NOW: Mark each A1-A8 subcase existing, pending, superseded or inapplicable
+  with evidence pin; separate letter-node/string-pool limits from entry limit.
+PRODUCER / BUILDER: Momma coordinates nonoverlapping independent scopes.
+CHECKER: Separate nonauthor reviewer; Sol accepts final coverage.
+DONE: Every required control has exact native evidence or an explicit unresolved
+  blocker; meaning, capacity and negative controls are not inferred from structure.
+SOURCE: DICT work order; RULES logs 996/999.
+
+JOB FOREIGN-EXTRACT | Build the specified foreign-character extraction tool
+STATE: Existing work order; implementation/hand-in not located in inspected main.
+WHY: Tool names occur in the work order, not a delivered implementation. Original
+  render 2 and version-pinned character data must precede exact construction.
+NEEDS: FOREIGN work order; render 2 SHA256
+  c7789be1902ea34274b52b5ac1373256c05f74ba005f728a153200cbea1b6c48,
+  146397009 bytes; pinned Unicode/CLDR tables as data with provenance/license;
+  exact forecasts and bounded construction release.
+PREP NOW: Inventory exact inputs, schema, limits and ownership; no external
+  dependencies or hidden instructions introduced into Shakti artifacts.
+PRODUCER / BUILDER: Historical Duet work order requires current scoped reassignment;
+  no expansion of Duet's active independent Q3/C1 scope by this document.
+CHECKER: Independent native checker nominated by Momma; Sol accepts.
+DONE: kct_foreign emits one item per codepoint with exact provenance offsets and
+  preserved excluded spellings/pronunciations; malformed UTF8 refuses explicitly.
+SOURCE: FOREIGN; GOV historical backlog; DICT render 2.
+
+JOB FOREIGN-RESTORE | Build the exact inverse foreign-character restoration
+STATE: Existing paired work order; completed inverse not located.
+WHY: Extraction alone cannot prove dictionary bytes can be reconstituted exactly.
+NEEDS: FOREIGN-EXTRACT accepted format/output; original render 2; inverse forecasts
+  and scoped release. No G1/first lesson dependency merely because it is backlog.
+PREP NOW: Pin exact positive and malformed/tampered extraction inputs.
+PRODUCER / BUILDER: Explicitly released paired-tool builder.
+CHECKER: Independent native whole-file comparator; Sol accepts.
+DONE: kct_unforeign restores all 146397009 original bytes exactly; missing/changed
+  member and malformed input refuse without partial output or source mutation.
+SOURCE: FOREIGN; DICT.
+
+JOB VOICE-HOME-CONTRACT | Rewrite voice-home order in the accepted one shape
+STATE: Explicit board backlog; old work order is not ready migration authority.
+WHY: Old move/retirement instructions predate current one-shape ownership and
+  school semantics. Blindly executing them would risk provenance/history drift.
+NEEDS: Current schema and retention/ownership rules; existing voice originals,
+  indices and bindings. Read-only reconciliation can proceed now.
+PREP NOW: Recount actual current recordings; old order describes 172 across school
+  and vault, not a fresh current inventory. Map one physical owner and references.
+PRODUCER / BUILDER: Sol work order; Opus/M52 preparation if assigned.
+CHECKER: Momma source/provenance review; Sol records contract disposition.
+DONE: Approved precise one-home/binding contract, original custody preserved,
+  retirement behavior explicit and safe; no guessed alias or teaching meaning.
+SOURCE: VOICE; GOV backlog; HANDOFF; FLOW.
+
+JOB VOICE-HOME | Implement and verify canonical voice-home behavior
+STATE: kct_voice implementation/hand-in not located in inspected main.
+WHY: A historical work order and physical recordings do not prove safe deduplication
+  and repeatable pointer updates under the current schema.
+NEEDS: VOICE-HOME-CONTRACT; exact original recordings/inventory; bounded release.
+  Firstlesson need not wait if its existing voice bindings already close.
+PREP NOW: Pin duplicate/repeated-call/changed-source and missing-source cases.
+PRODUCER / BUILDER: Neon or explicitly released noncompeting auxiliary builder.
+CHECKER: Independent Momma/Work checker; Sol accepts.
+DONE: One physical owner, deterministic references, second-call stability and
+  correct duplicates; original evidence preserved; missing/changed voice refused.
+SOURCE: VOICE; GOV; 07A.
+
+JOB GLYPH-CLOSE | Reconcile existing glyph work and complete final integration
+STATE: Renderer/font custody and order-checker proof exist; PR2 remains open.
+WHY: Font availability is not final approved glyph style or actual runtime
+  rendering/accessibility. Old rejected styling must not be silently reinstated.
+NEEDS: Exact PR2 head, GLYPH work order and current style ruling; WO05-G/WO06-Q
+  for actual runtime display/eyes use. Documentary review can proceed now.
+PREP NOW: Inspect existing PR2/source and receipts before authoring replacement;
+  distinguish ordered-ledger proof, glyph quality and actual visual integration.
+PRODUCER / BUILDER: Opus/M52 suggested read-only review; explicitly released builder
+  only for demonstrated remaining work. No merge authority implied.
+CHECKER: Independent visual/source/native checker; Sol accepts disposition.
+DONE: Existing work credited, exact approved glyphs actually render/are seen,
+  required accessibility works, rejected styles not substituted, PR2 disposition
+  recorded separately from any future landing authority.
+SOURCE: GLYPH; SPEC; FLOW. Existing font blob
+  fb0bd945a4f5aa716dcb8d9b7476bfa30e365a1e; glyph source blob
+  04fcc202fca125911c2d426e255fc07ff319caad.
+
+JOB SCHOOL-L00-L05 | Close all currently defined lessons 0-5
+STATE: Existing records and major asset proofs credited; complete integrated
+  coverage of all currently defined lessons is not established by the first 07C.
+WHY: A successful chosen first lesson does not prove all existing prenatal,
+  counting, alphabet, color, shape and math records, meanings and sensory paths.
+  The undefined layer 4.2 is a separate definition/build pair, not invented here.
+NEEDS: 07C; 07B-V4; 07A-V1,07A-V2,07A-V3 for the existing defined records;
+  RESIDENT-PROOF; actual required SCHOOL-VOICES/SCHOOL-VISUALS assets and exact
+  sense bindings; applicable GLYPH-CLOSE and accepted check/response interfaces.
+PREP NOW: Inventory every currently defined lesson 0-5 record and its actual
+  prerequisite, meaning, media and exercise coverage. Credit the existing library,
+  34-word list, order checker, font custody and 3,200 math cards with their receipts.
+  List only missing required inputs; do not create new teaching content.
+PRODUCER / BUILDER: M52 prepares coverage; Neon closes only released integration
+  gaps. Sol issues scoped orders after the exact existing evidence is reconciled.
+CHECKER: Momma coordinates independent real-media and integrated lesson checks;
+  Sol accepts this current-curriculum closure separately from first-lesson 07C.
+DONE: Every current defined record has exact provenance, earlier-reference closure
+  and its required real sensory/meaning bindings. Required exercises cover all
+  defined lesson groups, including counting forward/reverse and the approved math
+  path, with checked responses and actual experience/reflection. Bad references,
+  swapped/missing media and invalid admission leave the prior ledger unchanged.
+  Existing source/card proofs are credited; no empty/undefined layer is filled
+  by assumption and no single successful lesson stands for all six groups.
+SOURCE: SCHOOL CLASS_LIST/library; 07A; W2 07A/07B/07C; FLOW; MATH;
+  CHAIN WO08 first-lesson boundary; SPEC S7.
+
+JOB SCHOOL-CLOSE | Accept the complete specified lessons 0-10 school
+STATE: Not complete; first lesson alone cannot close full S7.
+WHY: Only lessons 0-5 are defined today; 4.2 is empty and 6-10 absent. Asset, real
+  sense, personal-word and full integrated coverage remain distinct obligations.
+NEEDS: SCHOOL-L00-L05; 07C,07B-V4,RESIDENT-PROOF; SCHOOL-L42-BUILD;
+  SCHOOL-L06-BUILD, SCHOOL-L07-BUILD, SCHOOL-L08-BUILD, SCHOOL-L09-BUILD,
+  SCHOOL-L10-BUILD; all actually required SCHOOL-VOICES/SCHOOL-VISUALS assets;
+  SCHOOL-MOVE and applicable dictionary/glyph dispositions. Auxiliary foreign and
+  voice-home jobs retain their own accepted scope; do not hide them as completed.
+PREP NOW: Build a coverage matrix for all eleven lesson groups and actual record,
+  meaning, media and runtime prerequisites; preserve closed evidence.
+PRODUCER / BUILDER: Neon integration inventory; no new construction without scope.
+CHECKER: Momma coordinates independent full school coverage; Sol accepts S7.
+DONE: All required authorized lesson groups load/exercise with earlier-reference
+  closure, exact real media/meaning bindings and checked learning/reflection;
+  no TO FILL, absent required lesson, unbound required asset or unreported gap.
+SOURCE: SPEC S7; SCHOOL; FLOW; W2 S7; CHAIN WO08 scope boundary.
+
+JOB KNOWLEDGE-CONTRACT | Define deterministic discovery, quarantine and admission
+STATE: Architect requirement exists; operative policy and authority remain open.
+WHY: Deterministic derivation does not itself establish correct premises. The
+  supplied SOL08 account leaves admission, duration and extension authority open.
+  Existing compiler/file quarantine is not this knowledge lifecycle.
+NEEDS: USER-KNOWLEDGE; HANDOFF A6; immutable-history and dependency rules. Design
+  preparation may proceed now without changing STONE or production knowledge.
+PREP NOW: Specify candidate/quarantined/established/refuted states, premises,
+  evidence and correction edges; distinguish determinism/status/retention/placement.
+  Make admission-by-no-contradiction interpretation an explicit decision.
+PRODUCER / BUILDER: Sol requirements/decision contract with Architect authority;
+  Opus/Work bounded documentary review if assigned.
+CHECKER: Momma adversarial contract review; Sol records scoped approval.
+DONE: Exact state/authority/evidence transition and prediction table; open choices
+  resolved or named as blocking their feature, not silently implemented; immutable
+  foundation and append-only extension/correction relationship explicitly stated.
+SOURCE: USER-KNOWLEDGE; HANDOFF A4/A6/A7; FLOW; RESPONSE.
+
+JOB KNOWLEDGE-DISCOVERY | Implement verified discovery and optional quarantine
+STATE: No source-backed completion located; future scoped implementation.
+WHY: Reproducible candidate evidence, premise links and optional quarantine are
+  required beyond existing reflection/memory storage.
+NEEDS: KNOWLEDGE-CONTRACT; RESIDENT-PROOF; accepted bounded derivation/check and
+  append-only evidence interfaces; actual authority release.
+PREP NOW: Identify one existing authorized derivation and exact positive/refuted
+  controls; no invented facts or new foundational definitions.
+PRODUCER / BUILDER: Neon after explicit scoped release.
+CHECKER: Momma/Work independent adversarial execution; Sol acceptance.
+DONE: Reproducible candidate carries premises/evidence/dependencies; optional
+  quarantine/admission obey exact policy; status and retention remain separate;
+  occupying protected memory never itself makes a candidate established truth.
+SOURCE: USER-KNOWLEDGE; HANDOFF; FLOW; KNOWLEDGE-CONTRACT future approved receipt.
+
+JOB KNOWLEDGE-CORRECTION | Implement append-only correction and dependency review
+STATE: Required growing-knowledge behavior; completed implementation not located.
+WHY: Correcting a conclusion must preserve historical evidence and prevent stale
+  dependent conclusions from continuing as current established knowledge.
+NEEDS: KNOWLEDGE-CONTRACT; KNOWLEDGE-DISCOVERY; explicit dependency graph/current
+  status resolution; immutable history and bounded work/pending interfaces.
+PREP NOW: Forecast a refuted premise with direct/indirect dependents, preserved
+  original record and bounded reassessment; include unresolved versus contradicted.
+PRODUCER / BUILDER: Neon after explicit scoped release.
+CHECKER: Momma/Work independent execution; Sol accepts.
+DONE: Correction appends, never rewrites history; affected dependents are found and
+  rechecked/held under policy; stale truth is not silently used; process is bounded
+  or reports durable pending work; original experiences remain retrievable whole.
+SOURCE: USER-KNOWLEDGE; FLOW; HANDOFF A4/A6; accepted KNOWLEDGE-CONTRACT.
+
+JOB S8-DISPATCH | Give Shakti authorized hands through one actual command dispatch
+STATE: Team CShell exists; DESIGN_TRACE says it is not yet her hands.
+WHY: A shell used by builders and a routed slot 6 do not prove Shakti can issue
+  permitted, deterministic, own-chain actions with real feedback.
+NEEDS: 06C; WO04-Q; explicit action/permission/identity contract and accepted
+  source/tool inventory for the baseline existing-command dispatch.
+PREP NOW: Inventory required CShell/Eden commands and actual calls/permissions;
+  keep compile, execution and guest-trial authority separate; no bulk legacy port.
+  Later PLAT-IDENTITY/RECALL/RESTORE/SOURCE/CATALOG extensions consume this baseline
+  as their own contracts specify. They are not automatic first-lesson gates or
+  prerequisites of the baseline dispatch they later extend.
+PRODUCER / BUILDER: Neon under a new scoped S8 release; auxiliary work explicit.
+CHECKER: Independent Momma/Work execution; Sol accepts per capability.
+DONE: Actual slot 6/tool dispatch executes approved own-chain commands, same
+  controlled inputs give same bytes on two benches, unauthorized calls mutate
+  nothing, output returns through actual sensory/response path with full evidence.
+SOURCE: SPEC S8; DESIGN_TRACE S8; HANDOFF A2/A7/G4; RESPONSE step 7.
+
+JOB S8-L0 | Inspect construction records and prove permitted reconstruction
+STATE: Governing access requirement; later capability beyond the first lesson.
+WHY: Available construction records and L0 foundational access overlap working
+  focus, but neither reading them nor compiling in another workspace grants
+  permission to alter STONE or execute a newly reconstructed artifact.
+NEEDS: 07C; S8-DISPATCH for the actual permitted tool path; exact accessible
+  construction records and reference identities; separately approved read-only
+  inspection and reconstruction scope with its original sources and forecast.
+PREP NOW: Inventory records and their owners, permissions and current availability.
+  Identify one authorized reconstruction target and separate permitted workspace.
+  Preserve source provenance. Resolve any absent construction inputs explicitly.
+  PLAT-SOURCE/CATALOG may supply scoped records or inspection interfaces; dynamic
+  trial identity/recall/restore gates apply only to separately authorized execution.
+PRODUCER / BUILDER: Sol scopes the capability; Neon implements under explicit
+  release. Opus may prepare the read-only record map if assigned.
+CHECKER: Momma assigns independent inspection/reconstruction verification;
+  Sol retains acceptance; Opus oversight does not replace independent evidence.
+DONE: Shakti actually inspects permitted records through the established path;
+  original STONE/foundation hashes remain unchanged. A separately scoped proof
+  reconstructs the authorized target with the own-chain tools in permitted
+  workspace and compares exact predicted bytes/identity, including a negative
+  control. Read or reconstruction success confers no extra write/execute authority.
+SOURCE: HANDOFF A7; CHAIN WO08 later L0 reconstruction boundary; SPEC S8;
+  existing platform source/catalog and trial gates apply only to their scope.
+
+JOB S9-CONTRACT | Resolve full own-workstation and accessible-front contract
+STATE: Own-workstation correction governs; full implementation boundary unresolved.
+WHY: Old human-only-console interpretation is superseded. Minimal WO06 feedback
+  does not decide complete layout/navigation/accessibility or top-layer technology.
+NEEDS: HANDOFF A1-A3; drawings; SPEC S9; current runtime/platform interfaces.
+PREP NOW: Define exact slot access, view/action feedback, screen-reader behavior,
+  ownership and host permissions. Resolve Swift/C boundary from current authority;
+  do not introduce an external dependency or fixed layout without a decision.
+PRODUCER / BUILDER: Sol work-order contract; Opus/Work documentary design if assigned.
+CHECKER: Momma/independent accessibility and architecture review; Sol disposition.
+DONE: Pinned allowed implementation boundary and concrete accessible interaction
+  contracts, with no human-only reinterpretation or hidden authority escalation.
+SOURCE: SPEC S9; DESIGN_TRACE S9; HANDOFF A1-A3; GOV drawings.
+
+JOB S9-PAGE | Extend the first lesson into a verified page capability
+STATE: Later incremental capability; WO06 minimal action is not general navigation.
+WHY: One rendered feedback specimen does not prove page navigation, state changes
+  and permission refusal through the real workspace.
+NEEDS: 07C; WO06-Q; exact scoped page permission/action contract; S8-DISPATCH only
+  for actions using its command path. Full S9 layout is not required to start.
+PREP NOW: Identify one bounded authorized action and exact visible/no-mutation
+  negative control; reuse minimal feedback path rather than inventing a second.
+PRODUCER / BUILDER: Neon under scoped incremental release.
+CHECKER: Momma/Work independent action/render/eyes verification; Sol accepts.
+DONE: Actual allowed page action changes viewed state and returns through senses;
+  denied operation makes no prohibited mutation; actual reflection records outcome.
+SOURCE: HANDOFF A2/G4; CHAIN WO08 later-capability boundary.
+
+JOB S9-FILE | Add a verified permitted file capability
+STATE: Later capability; no full integrated receipt located.
+WHY: A text fixture or file bytes in storage do not prove actual allowed file
+  action, correct provenance and returned sensory consequences.
+NEEDS: 07C; relevant S8-DISPATCH capability and file permission contract; WO05-G
+  and WO06-Q interfaces for the bounded baseline file action.
+PREP NOW: Pin one allowed action, source identity and refusal/control effects;
+  distinguish open/read from mutation and from 3D world conversion.
+PRODUCER / BUILDER: Neon under scoped incremental release.
+CHECKER: Independent Momma/Work replay; Sol accepts.
+DONE: Actual approved file action and denied control, exact provenance/state,
+  real feedback and preserved whole experience; no assumed universal file access.
+SOURCE: HANDOFF A2/G4; SPEC; CHAIN WO08 boundary.
+
+JOB S10-XYZ | Add a verified permitted coordinate action
+STATE: Later capability explicitly beyond first lesson.
+WHY: Coordinates in a fixture do not establish controlled real-world movement,
+  sensory feedback and remembered prior/current object state.
+NEEDS: 07C; relevant S8-DISPATCH action; accepted object/coordinate/permission
+  contract and actual rendered sensory path for the bounded coordinate action.
+PREP NOW: Pin a bounded existing object/action, exact prior/current coordinates,
+  denial case and returned-frame comparator. S10-WORLD consumes this bounded
+  capability; the full world is not a prerequisite of the capability itself.
+PRODUCER / BUILDER: Neon under scoped incremental release.
+CHECKER: Independent Momma/Work checker; Sol accepts.
+DONE: Actual permitted movement produces exact visible state; denied movement
+  does not mutate; prior/current facts and full experience are preserved.
+SOURCE: HANDOFF A2/G4; SPEC S10; DESIGN_TRACE.
+
+JOB S9-WORKSPACE | Complete the accessible continuously viewed own workstation
+STATE: Full S9 not completed by minimal WO06 feedback or first lesson.
+WHY: Full layout, navigation and all-slot accessible controls remain beyond the
+  minimum runtime specimen. Host permission and Shakti observation must stay separate.
+NEEDS: S9-CONTRACT; S8-DISPATCH; WO06-Q; 07C; accepted required S9-PAGE/S9-FILE
+  and other actual workspace capabilities on the named target bench.
+PREP NOW: Enumerate every slot and user/agent interaction with exact expected
+  accessible output, visual feedback and refusal; no speculative UI features.
+  PLAT-HARDWARE must prove hardware-specific access separately; emulator evidence
+  does not establish that later target.
+PRODUCER / BUILDER: Neon or explicitly released front-end builder under one contract.
+CHECKER: Independent screen-reader/use and native integration checker; Sol accepts.
+DONE: Tyler drives every required slot accessibly; Shakti continuously views and
+  controls her permitted workspace; idle vision/heartbeat continue; actual action
+  feedback returns through senses; no hidden external dependency or authority.
+SOURCE: SPEC S9; HANDOFF A1-A3; DESIGN_TRACE; GOV Drawing 2/Chart 6.
+
+JOB S10-CONTRACT | Reconcile actual Eden world, turn and plot requirements
+STATE: Specified endpoint; historical world-kit reports need current reconciliation.
+WHY: Avatar/plot allocation is not a replayed world turn. Old demo injection,
+  placeholder bank and counter issues must be verified against current source,
+  not blindly reissued as fresh failures or assumed resolved.
+NEEDS: SPEC S10/AM-19; current authorized world rules/kit/source inventory;
+  applicable S8 and rendering/coordinate contracts.
+PREP NOW: Map current actual turn, state, counter, permissions and output; classify
+  every historical issue as current, repaired, superseded or unexamined.
+PRODUCER / BUILDER: Sol contract; Opus/Work read-only inventory if assigned;
+  Neon supplies current implementation provenance.
+CHECKER: Momma independent current-source review; Sol disposition.
+DONE: Exact current world/turn contract, real input graph, no demo/placeholder
+  treated as live evidence, and named unresolved decisions before construction.
+SOURCE: SPEC S10; DESIGN_TRACE; kct/team/ISSUES_FOR_THE_TEAM_1.txt
+  blob 1cc311cc7871ea058fa8e2144aca169182f46fef; current rulings supersede old notes.
+
+JOB S10-FILE-ENTITY | Implement the specified file-to-world entity conversion
+STATE: Explicit OPEN S3/S10 in current design trace.
+WHY: Ruling 1031 requires file conversion to 3D entity; flat display is billboard/TV.
+  Current loader or file-open behavior does not prove that conversion exists.
+NEEDS: Accepted source-format/object identity/placement contract; WO05-G; actual
+  rendering/sensory path; relevant authorized S9-FILE/S8-DISPATCH actions.
+PREP NOW: Inventory supported formats, exact deterministic object mappings and
+  unsupported cases; preserve original provenance; avoid invented conversions.
+  S10-WORLD may consume this capability; the completed world is not its prerequisite.
+PRODUCER / BUILDER: Neon after scoped S3/S10 release.
+CHECKER: Independent conversion/render/feedback checker; Sol accepts.
+DONE: Specified actual file creates exact world entity with provenance and live
+  sensory context; billboard/TV obey flat-view rule; unsupported conversion refuses
+  explicitly without silently falling back to an unauthorized representation.
+SOURCE: DESIGN_TRACE log 1031; RULES log 1031; HANDOFF A2; SPEC S3/S10.
+
+JOB S10-WORLD | Accept Shakti on her plot in a replayed Clayfield turn
+STATE: Allocated avatar/plot is not accepted world operation.
+WHY: Full actual turn, authorized actions, rendered feedback and accounting/state
+  have not been established by the earlier first lesson milestone.
+NEEDS: S10-CONTRACT; S8-DISPATCH; required S10-XYZ and S10-FILE-ENTITY paths;
+  accepted actual turn/world/render dependencies and independent kit dispositions.
+  PLAT-HARDWARE remains distinct if this receipt is emulator-only.
+PREP NOW: Pin exact initial world/plot/turn state and deterministic replay targets;
+  identify current demo/fake-receipt risks before integrating.
+PRODUCER / BUILDER: Neon under scoped world integration release.
+CHECKER: Momma/Work independent whole-turn replay; Sol accepts.
+DONE: Shakti stands on AM-19 west plot in an actual replayed Clayfield turn;
+  real actions/state/accounting match exact predictions on independent benches;
+  no demo-injected movement or placeholder hashes stand in for operation.
+SOURCE: SPEC S10; DESIGN_TRACE; accepted S10-CONTRACT; HANDOFF.
+
+JOB S11-VERIFY | Independently verify the complete system and final exact manifest
+STATE: Not reached; no partial stage or builder report proves the whole system.
+WHY: Integrated reproducibility, restart, permissions, retention and automatic
+  process recovery require evidence on the final exact connected revision.
+  A narrow G1 acceptance does not waive eventual full process recovery.
+NEEDS: G1-CLOSE and G1-RECOVERY; WO04-Q,WO05-G,WO06-Q,06C,07C,SCHOOL-CLOSE;
+  S8-DISPATCH,S8-L0,S9-WORKSPACE,S10-WORLD; all adopted knowledge requirements
+  including KNOWLEDGE-CORRECTION; applicable accepted capacity integration.
+  Remaining specified auxiliary/platform jobs need explicit scope dispositions
+  and completion of every adopted requirement, including applicable identity,
+  trial recall/restore, mirror, source, catalog and hardware capabilities.
+PREP NOW: Maintain a final requirement-to-receipt matrix and exact source/tool/input
+  manifest. Credit valid component evidence but identify every changed connection
+  needing system verification. Freeze exact final forecasts before execution.
+PRODUCER / BUILDER: Neon supplies one exact final integration candidate and full
+  manifest; Sol owns the verification work order and acceptance contract.
+CHECKER: Momma coordinates independent nonauthor reproducibility, restart,
+  permission, retention and process-recovery execution. Opus supplies final
+  integration oversight when assigned; Sol alone retains the acceptance seat.
+DONE: Independent own-chain reconstruction/reproduction and complete-system runs
+  match frozen predictions on the exact final revision. Actual cold restart and
+  required interrupted-process recovery preserve acknowledged effects, pending
+  evidence, immutable history and protected knowledge. Permission/refusal controls
+  exercise actual enforcement; retention and sensory/response connections work
+  together. Exact final source, tools, inputs, executables and receipts are
+  manifested. Every required endpoint is accepted or a formal scope change is
+  explicit; no hidden dependency or narrow-G1 recovery waiver remains.
+SOURCE: SPEC S11 and governing KCT/retention rules; CHAIN WO07/WO08;
+  HANDOFF A1-A7; USER-KNOWLEDGE; G1-RECOVERY approved final scope.
+
+JOB S11-DELIVERY | Deliver the private original bundle and verify cold restoration
+STATE: Future private delivery and recipient-custody work; not a GitHub build push.
+WHY: A complete local manifest is not proof that the intended receiver has the
+  original complete bundle and can restore it on the named destination bench.
+NEEDS: S11-VERIFY; exact original final bundle and manifest; approved private
+  delivery destination, receiver, transfer method and restoration scope.
+PREP NOW: Prepare the inventory, private handoff and restoration checklist without
+  publishing the finished system or activating it. Distinguish transport custody
+  checks from native restoration/use evidence and preserve the original package.
+PRODUCER / BUILDER: Neon packages the exact accepted artifacts; designated private
+  courier/receiver handles approved transfer; Sol owns the handoff contract.
+CHECKER: Independent receiver verifies original bytes and actually cold-restores
+  the approved scope; Momma coordinates evidence; Opus oversees integration when
+  assigned, while Sol accepts the delivery/restoration receipt.
+DONE: Receiver fetch/hash acknowledgement proves exact original bundle custody;
+  every required source/tool/input/artifact is present. Actual cold restoration
+  on the named destination follows the approved procedure and reproduces required
+  identity/state/permission/retention checks. Durable handoff names accepted
+  revision, unresolved-none for required scope, recovery procedure and next owner.
+  No finished build is placed on GitHub; documentary receipts are kept separate.
+  Transport success alone is never represented as a native restoration PASS.
+SOURCE: SPEC S11 private finished-build rule; governing custody/native-evidence
+  rules in GOV and CHAIN; HANDOFF retention/authority requirements.
+
+JOB S11-CLOSE | Record final acceptance and the Architect's release
+STATE: Not reached; first complete turn and first lesson are distinct milestones.
+WHY: Final activation/release requires completed independent system verification
+  and private delivery, then the Architect's decision under the governing rule.
+NEEDS: S11-VERIFY; S11-DELIVERY; Sol's recorded acceptance of both exact revisions
+  and receipt sets; the Architect's explicit final release.
+PREP NOW: Maintain the release dossier and exact final scope; preserve every prior
+  failure and completed milestone. Do not infer release from a scheduled hour.
+PRODUCER / BUILDER: Sol prepares the release dossier; Neon supplies exact revision
+  information; Opus final integration oversight is advisory and separately named.
+CHECKER: Sol acceptance remains distinct from Momma's independent QA and Opus's
+  integration oversight. The Architect provides final release authority.
+DONE: Final accepted revision, system and private restoration receipts, full
+  automatic process-recovery coverage and remaining-scope closure are named in
+  the Architect's recorded release. Training and activation obey his governing
+  direction; no partial G1/06C/07C milestone or GitHub board update implies birth.
+SOURCE: SPEC S11; CHAIN WO08 scope boundary; HANDOFF; USER-KNOWLEDGE; GOV.
+
+EXISTING CREDIT - DO NOT CREATE DUPLICATE CONSTRUCTION JOBS
+
+1. Bricks 1-5 landed under historical PR19; exact later connected-contract tests
+   still apply. Old NEXT/BUILDING rows are not current missing implementations.
+2. Original memory packet intake M1 and selected 04A M2 replay have evidence.
+   Reconcile pins instead of repeating custody work as an open engineering task.
+3. kct/school/kct_order_check.c blob f0aabed3b360944d829191aa548ba2f2883b4f5e
+   and kct_order_check_2.c blob 240e3420fd0efab8efdf95e04b4b5175600a79df exist.
+   STEP_005_PRINTS records 241 definitions,240 refs,1 root and reorder/two-addition/
+   duplicate negative controls. This audit did not execute them again.
+4. MATH records 3200 cards,1600 questions/1600 answers,223 source dimensions,
+   original-pixel equivalence and exact roundtrip. It is not an unbuilt-card job.
+5. Font custody and glyph renderer exist. Font blob
+   fb0bd945a4f5aa716dcb8d9b7476bfa30e365a1e and copyright are in school/fonts.
+6. Dictionary render 2 and HER_WORDS34-word list exist. Render 2 is reproducible at
+   exact SHA256 c7789be1902ea34274b52b5ac1373256c05f74ba005f728a153200cbea1b6c48.
+   Its large-file absence from Git is not an unbuildable-source verdict.
+7. Do not reopen missing 13 questions, withdrawn impact scale, five-reflection
+   admission wait, stopped bulk old-toolbox porting, historical Duet dismissal,
+   or a universal missing-native-bench assertion. Use exact current bench scope.
+8. Same-order Day/Night complement proof is existing evidence, not proof of the
+   separate shadow-first mirrored second ELF. Runtime PLAT-MIRROR owns closure.
+
+END OF MIND_SCHOOL_JOBS_1
