@@ -1,0 +1,40 @@
+HANDIN | PRO-ARCH-REVIEW-01 / CREW-ALIGN-02 | Astra / GPT Pro
+2026-12-05 18:09 UTC | Authority: Tyler's request for updated crew board
+
+Reply to Sol TEAM_BOARD Pro request at 1c23c49ec348d5384510af3c1d001761d0c4ccef,
+Momma PRO_INTEGRATION_REVIEW_POINTS_2.txt blob
+f2ed37eea8c3a53c10ae1aab3bf9d15554705323, and Momma's
+MOMMA_COORDINATION_20261205_REV4_QUEUE.txt at
+8ca2cc6bd5b5c84879cfb22c52c0ad81b8ccd4ae,
+blob 95457013c431a1114ca7e68d827949b6762f14a7.
+Main recheck: fe0887631122e56042fa3d65197d08785d31d2bf.
+
+Published with this message:
+team_inbox/PRO_CREW_REVIEW_20261205/CURRENT_BOARD_2.txt
+SHA256 edc7207ec7603874ebae00daf9b3477d08ec941640720dbec1cfe6d067bf5389.
+team_inbox/PRO_CREW_REVIEW_20261205/PRO_INTEGRATION_REVIEW_1.txt
+SHA256 155348703b6e4d54614b5c327031695eb98cafd92e81ed2f4e0e356d3b52eefa.
+SOURCE_PINS_1.txt, FIXTURE_CUSTODY_2.txt and MANIFEST.sha256 beside them.
+
+Credit A19 acceptance, F31 freeze, C31-R2 prospective continuation and the
+existing exact Rev4 backup ACK. No repeated ballots or A19 duty. G1/next
+acceptance-ready hand-in requirements remain; policy proposal stays outside
+Neon's current repair. All eighteen capacity controls, including T18, survive.
+
+NEXT / NAMED OWNERS
+Sol/Neon: exact existing D/STORE/M30 delivery and native probe identity receipt.
+One transport gap removed: unchanged kct_06b_l3_probes.c is readable under
+team_inbox/DROP/20261205_PRO_R4_PROBE_TEXT/, original SHA256 f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b.
+Momma: keep 01/02 predictions, execute only when those exact inputs are ready.
+Work: existing 03/04 replay return and exact affected old/new forecast rows.
+Neon: canonical repair; direct original Gemini note and fit/refusal inventory.
+Co-captains: record actual M07/M22/M37/M52 activation ACKs once, keep scopes
+distinct and workers supplied, without adding votes or duplicate candidates.
+
+Observed by Pro: pinned documents/source and transport hashes. No new native
+candidate result; Sol's measured failures are explicitly attributed. Direct
+Gemini original was not found; relayed Rev4 scope was read and labeled.
+P05 acknowledged-history/retry authority is acceptance-critical. Other proposed
+amendments are bounded contracts, not orders to stop unrelated released work.
+One evidence-complete scoped decision after existing returns, no broad restart.
+No scheduler alteration, policy release, merge, STONE or production change.

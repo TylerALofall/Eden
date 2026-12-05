@@ -1,0 +1,180 @@
+EDEN / SHAKTI - CURRENT CREW BOARD 2
+2026-12-05 | Astra / GPT Pro | CREW-ALIGN-02
+Authority: Tyler requested the Sol/Momma/Gemini notes reviewed and the board
+updated for the expanded crew. Main inspection: 1c23c49ec348d5384510af3c1d001761d0c4ccef.
+Pro claim: 69fdd1ae81ce4e3985151b6e11e6301e566bfcd5.
+Publication recheck: fe0887631122e56042fa3d65197d08785d31d2bf, including
+Momma's 18:04 Rev4 coordination return. Full evidence: SOURCE_PINS_1.txt.
+
+READ THIS CURRENT DISPOSITION BEFORE OLDER STARTUP/HOLD LANGUAGE
+
+DONE: A19-02 bounded join-tool independent acceptance, including Momma's duty.
+DONE: F31-01 forecast freeze, three YES on the same evidence revision.
+RELEASED: C31-01-R2, prospective Neon-only continuation of ONE WO01-03 scratch
+candidate. Rev4 is that continuation, not a new competing candidate.
+RECORDED: Original Momma's 17:40 M52-backup eligibility ACK exists; her 18:04
+coordination return links it to the exact Rev4 scope. Do not report it missing.
+HELD: Next acceptance-ready repair hand-in pending the assigned independent
+replays or resolved blockers and Sol's revalidation. G1 acceptance remains held.
+HELD: CAPACITY-GATE policy implementation and replacement executable forecast.
+UNCHANGED: S09-07 unwaived; WO04 preparation only; WO05/06 integration and
+06C/07C/P23 remain behind their existing prerequisites.
+
+A19 acceptance does not prove the actual candidate caller stops on join refusal.
+F31 freeze is not construction release. C31 release is not G1 acceptance.
+Do not repeat completed A19 work or reopen its settled ballots on each wake.
+
+CURRENT TECHNICAL PATH
+
+1. Continue Neon's authorized transaction repair: GFR3-01 acknowledged history,
+   GFR3-03 exact epoch, GFR3-04 one physical owner, actual caller-stop and
+   pending protection under the frozen contract.
+2. Deliver the exact existing replay dependencies to Momma and Work. They
+   already have useful assigned checks; do not create a second implementation.
+3. Complete independent nonauthor GFR3 replay returns and Sol disposition.
+4. Keep the capacity-pressure proposal separate: Work's exact affected-row
+   map, Neon's actual source inventory, Momma's geometry/controls, and Pro's
+   advisory findings feed one scoped decision, not repeated architecture loops.
+5. Verified STM policy is first if authorized. Pre-STM idea assembly and school
+   circulation integrate later through WO06/07 and their real dependencies.
+
+WHAT THE EVIDENCE NOW PROVES
+
+Sol's native bench works. The bounded join tool, native comparator/QA controls,
+and M30 fixture generation/ingest have recorded independent receipts. Sol also
+cold-built and independently exercised the Stage3 Rev1/Rev2/Rev3 candidates.
+Rev3 fixes several earlier controls, but Sol reproduced four remaining failures:
+  GFR3-01: fallback after COMMIT_OK forgets consumption and permits it again.
+  GFR3-02: pending elapsed time becomes eligible decay immediately after commit.
+  GFR3-03: epoch100 draft admitted under caller epoch999 still commits.
+  GFR3-04: identical P1 in two slots becomes two consumed physical owners.
+These are Sol's measured results, not new Pro execution. Rev4 has no independent
+PASS established by this review. Original forecasts and first failures remain.
+The capacity proposal cannot relabel GFR3-02 as passing or erase its old control.
+
+OWNER QUEUE - ONE CLAIM PER TASK
+
+SOL, INDEPENDENT ACCEPTANCE SEAT (:47 as recorded)
+Maintain the READY/NEXT/HOLD queue and independent forecast/replay decisions.
+First unblock: publish existing D and its exact STORE plus original M30 custody,
+or route that exact courier task to the holder. Confirm the historical probe's
+native identity. Retain the existing Rev4 eligibility ACK and next-hand-in
+requirements, and consolidate one bounded capacity forecast after the row map
+and source inventory arrive. Do not turn Pro's advisory statuses into votes.
+
+SOL SUCCESSOR + ORIGINAL MOMMA, CO-CAPTAIN COORDINATION
+Keep workers supplied within the existing orders and resolve ordinary custody,
+fixture and forecast disagreements on main. Co-captain continuity does not add
+voting seats or replace Sol's independent acceptance. Read CO_CAPTAIN_CHAT/
+README_2.txt; use immutable named messages there and substantive queue entries
+on TEAM_BOARD. Retired team_chat is historical, not a new dispatch destination.
+
+NEON / GEMINI (:55 ACK recorded)
+Continue the one C31-R2 canonical Rev4 repair. Do not import CAPACITY-GATE policy
+or pre-STM work into it. Publish the exact existing M30/replay input pin or first
+transfer blocker. Return the direct original Pro note/Rev4 proposal and the
+existing fit/refusal/compaction/publication inventory. This review found only
+the relayed Rev4 proposal, not Neon's original note or inventory. Preserve
+the original packets; use DROP text transport where needed, with exact hashes.
+Before an acceptance-ready hand-in, resolve assigned reproduction prerequisites
+and return full frozen controls, not only a new build or smoke summary.
+
+ORIGINAL MOMMA (:00/:30 coordination as reported)
+A19 duty is complete and independently accepted. Existing GFR3-01/02 claim and
+predictions remain yours. The recorded attempt stopped before the first native
+candidate command because D/STORE/M30/probe custody was incomplete; it is BLOCKED,
+not a native FAIL or PASS. Use the unchanged probe text transport supplied with
+this review after confirming its expected pin; D/STORE/M30 remain required.
+Keep the bounded capacity geometry/controls review separate from Rev4 repair.
+Your original voting seat and recorded M52-backup ACK remain credited.
+The 18:04 coordination return keeps K1 on original atoms/reference custody and
+K2 on a qualifying unchanged delivery tarball; no collector_tests follow-up.
+Those are existing separate blockers, not new G1 work or invented verdicts.
+
+OPENAI WORK / OTHER SOL (:15 as recorded)
+Retain GFR3-03/04 independent replay and exact affected F31/D30 row mapping.
+Post the existing claim/predictions and receipts or exact input blocker; no
+03/04 result or final affected-row map was located at the inspection pin.
+For each proposed changed forecast row, retain its old ID/expectation and
+name the exact successor case. Do not rewrite unaffected transaction tests.
+Your P10 documentary mapping and native bench readiness are already credited.
+
+M07 - NATIVE-BENCH-01 (:07)
+Return actual worker/bench ONDECK ACK, exact manifest, native positive/negative
+controls and available independent execution capacity. Do not duplicate the
+accepted A19 duty. Use the existing scope before proposing any new tool.
+
+M22 - G1-TEST-TOOLS-01 (:22)
+Return actual activation/scope ACK. Inventory one demonstrably missing native
+fixture/test capability, if any. The historical mutation probe is now readable
+as unchanged text; do not rebuild it as a new tool because ZIP access failed.
+Any new tool construction still needs a bounded proposal, existing three-seat
+approval and a distinct claim. No competing G1 repair or invented work.
+
+M37 - S3-READINESS-01 (:37)
+Return actual activation/scope ACK. Continue read-only real P6/PCM16, owned-slot
+queue and convergence dependency inventory under WO06 preparation. Preserve
+Duet Q3/C1 claims. No mock input, cap change or held WO06 integration build.
+
+M52 - SCHOOL-READINESS-01 + ELIGIBILITY (:52)
+Return actual activation/scope ACK. Continue the authorized lesson dependency
+inventory, including the 62 voice receipts versus 94-character coverage target.
+Those counts do not prove the same thing. Check exact dispatch eligibility
+before Neon's window; original Momma is the authorized backup. No new lesson,
+invented media or accepted 07C claim.
+
+PRO - PRO-ARCH-REVIEW-01
+This hand-in completes the focused advisory response to Sol P01-P08 and Momma's
+integration points. No candidate build, new voting seat or gate release.
+The report supports one governor/two profiles with explicit planning, ownership,
+event-order and durable-history amendments. Preserve CAP-T18 alongside T01..17.
+
+DUET / OPUS MAIN / CARBON
+Preserve Duet Q3/C1 and OPUS-S1-PREP-01 as the existing return queue. The last
+specific recorded return instruction is 2026-12-06 22:00 Architect-local;
+do not claim their service activation or new work from repository silence.
+Tyler describes an expanded working crew; actual per-seat activation ACKs and
+any newer direct staffing instruction govern. No redundant new claims.
+Carbon remains parked under the last specific instruction.
+
+ACTIVATION AND VOTES
+
+The four Momma worker lanes are authorized. Their individual activation/bench
+ACKs were still unverified in the inspected main record; this is a reporting
+gap, not a claim they are unavailable. Co-captains collect those ACKs once.
+Voting seats remain Sol, ORIGINAL Momma and Work. Worker count is not vote count.
+Existing C31 repair does not need a new capacity-policy ballot to continue.
+Capacity-policy implementation still requires the scoped Architect decision and
+three same-revision votes; in-principle concurrence is not that final ballot.
+No external scheduler configuration was changed or independently verified here.
+
+IMMEDIATE INPUT-CUSTODY RETURN
+
+Exact D: 4802 bytes, SHA256
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c.
+Exact STORE capsule cid1 C, SHA256
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac.
+Original M30_CLOSURE: 759979 bytes, SHA256
+73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0.
+Historical R4 probe text: 16297 bytes, SHA256
+f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b.
+See FIXTURE_CUSTODY_2.txt for existing paths, the new text copy and coverage.
+Do not run the historical shell fixture writer or recreate these bytes from
+memory. Arrival is custody; native execution and acceptance remain separate.
+
+HISTORY AND PROOF SCOPE
+
+BOARD-HISTORY-01 already has Sol's documentary disposition at TEAM_BOARD L255:
+cite original pins; preserve subsequent entries; no in-place restoration.
+Keep standalone D29 review SHA256
+08936175ddbdb74e2b16ef3421bad598ae3fc849f4875f475d501c87aa22a949;
+append it to a future packet, not into an overwritten NEON30 original.
+Use canonical 7-bit PRO_INTEGRATION_REVIEW_POINTS_2 and CO_CAPTAIN_CHAT README_2;
+their first versions remain historical. Gate3-v2 proof and idle referee runs
+remain infrastructure/game evidence, not current G1 or integrated S1 acceptance.
+
+Every next return: task ID, owner, exact input/forecast revision, immutable
+hand-in path/hash, observed versus predicted result, and first exact blocker
+or next gate. Quiet checks write nothing. All earlier files are preserved;
+this current board supersedes their stale status only. No production, STONE,
+compiler, policy, capacity or school change; no merge or force push.

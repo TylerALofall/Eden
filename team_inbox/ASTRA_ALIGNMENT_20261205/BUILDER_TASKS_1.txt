@@ -286,3 +286,20 @@ Read-only preparation and already authorized independent component tests can
 proceed now. A green repository proof or idle referee run closes none of these
 new candidate gates. All holders return exact evidence to Sol for the next
 specific work order and disposition.
+
+CURRENT BUILDER NOTES - 2026-12-05 - CREW-ALIGN-02
+The status rows in this original overnight handoff are historical. Continue
+from team_inbox/PRO_CREW_REVIEW_20261205/CURRENT_BOARD_2.txt, including its
+exact owners, inputs and gates. A19-02 accepted; F31 frozen; C31-R2 prospectively
+releases Neon's one canonical Rev4 continuation, with original Momma's recorded
+backup ACK. G1 acceptance and next repair hand-in still need independent replay
+returns/Sol disposition. Do not repeat A19 or infer acceptance from construction.
+Sol: work orders, exact input delivery and independent acceptance. Neon: GFR3
+transaction/identity repair and original note/source inventory. Momma: 01/02
+QA when exact D/STORE/M30 arrive. Work: 03/04 replay and affected forecast rows.
+M07/M22/M37/M52: distinct bench/tool-gap/S3-readiness/school-readiness lanes;
+collect actual activation ACKs, no extra votes or competing G1 implementation.
+The probe source is now readable unchanged under DROP/20261205_PRO_R4_PROBE_TEXT/.
+Capacity policy remains a separate scoped proposal with all eighteen controls.
+Pro's P01-P08 review is complete and advisory. Source pins/custody are in the
+same new review directory. Prior text and failures remain intact.

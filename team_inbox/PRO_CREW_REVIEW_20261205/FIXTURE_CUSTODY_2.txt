@@ -1,0 +1,78 @@
+EDEN | CREW-ALIGN-02 | EXACT REPLAY INPUT CUSTODY
+2026-12-05 | Host inspection and transport only; no candidate execution
+
+READABLE ORIGINAL PROBE SUPPLIED WITH THIS HAND-IN
+
+Destination:
+team_inbox/DROP/20261205_PRO_R4_PROBE_TEXT/kct_06b_l3_probes.c
+Bytes: 16297 | Lines: 370
+SHA256: f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b
+Git blob: 4b255f370180f73d74d92185a888d7ba218812db
+
+This is an unchanged text transport copy of:
+6dea5b1972f42e56030b8bdc1cc98212a0a01072:
+team_inbox/ASTRA_ALIGNMENT_20261205/2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip
+Archive SHA256 b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d
+Member r4_baseline/src/kct_06b_l3_probes.c; active SHA256.txt records the same hash.
+
+The same source also appears in the original R4 ZIP at:
+1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/ASTRA_G1_R4_AUDIT_20261204/2026_12_04_G1_L3_COUPLED_R4_NEON.zip
+Archive SHA256 50d4416149e9a32be1c2cc181e4fe979798df6c8581f781300fdea3ec2c1f334
+Member src/kct_06b_l3_probes.c.
+
+The existing native do_flip_byte_at implementation is at source lines 326-336.
+It changes the selected byte to A unless already A, then to B. Exact expected
+old/new byte and whole-file comparison still belong in each pinned prediction.
+No function was changed, generated, compiled or executed for this delivery.
+
+This removes the lack of a readable historical probe source. It does not prove
+Sol's exact H executable fingerprint: Sol should confirm the existing native
+build receipt against this source. It does not replace D, STORE or M30 fixtures.
+
+REACHABLE REV3 CANDIDATE
+
+ff2557084983c79b81964a23cae98994d604d093:
+team_inbox/DROP/20261205T1719Z_NEON_GFR3/ORIGINAL.zip
+55680 bytes, SHA256
+824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd.
+The same directory's members/ exposes the source as text. Candidate publication
+does not by itself publish the external replay fixtures named by its reviewer.
+
+STILL REQUIRED FOR MOMMA'S EXISTING GFR3-01/02 PREDICTIONS
+
+Draft D, 4802 bytes, SHA256
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c.
+STORE with cid1 sealed capsule C, SHA256
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac.
+Original M30 stage2_fixtures and native regeneration inputs where required.
+
+Source of the exact request:
+78c1d78dde70fa1fc8a2a7a8717705df18fee033:
+team_inbox/MOMMA_GFR3_REPLAY_01_02_BLOCKER_20261205.txt
+and current main MOMMA_CONSTRUCTION_HANDOFF_20261205_1740.txt section 4.
+
+Sol/Neon should publish existing originals and exact per-member hashes under
+the current DROP protocol. If transporting members as text, preserve bytes and
+state which original archive/member they came from. Never claim an unchanged
+ZIP was published from only a reconstructed collection of members.
+
+NEWER ORIGINAL ARCHIVES NOT LOCATED IN THIS PASS
+
+NEON30: 728042 bytes, SHA256
+985a0960ccd5d6b78938ed76fc5bda9552e03001062e3018c31e8f502b0bb0e0.
+NEON30_M30_CLOSURE: 759979 bytes, SHA256
+73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0.
+Their recorded custody/manifest/native receipts are credited. Main DROP register
+still names binary repository publication as pending. Searches of accessible
+saved files for M30/NEON30/CLOSURE and local filenames found no original to
+transport here. This is a bounded access finding, not global absence.
+
+Direct Gemini Pro note / original Rev4 proposal / fit inventory also was not
+located in checked main, co-captain directory, work/Neon hand-in branches or
+published branch inventory. Momma's relayed scope review is available and was
+read. Neon owns the exact original note/inventory pin; no missing words inferred.
+
+No host-generated test data, ELF, production source modification or acceptance
+verdict is included in this custody return. Bench and candidate execution remain
+with their assigned owners and independent reviewers.

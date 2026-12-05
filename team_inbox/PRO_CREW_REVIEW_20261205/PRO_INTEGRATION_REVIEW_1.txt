@@ -1,0 +1,428 @@
+EDEN / SHAKTI - PRO INTEGRATION AND ARCHITECTURE REVIEW
+2026-12-05 | PRO-ARCH-REVIEW-01 / CREW-ALIGN-02
+Reviewer: Astra / GPT Pro | Authority: Tyler's current request
+
+DISPOSITION
+
+The common-governor direction is coherent: share resource planning and
+transactional publication, with separate eligibility/protection profiles for
+verified working memory and later pre-STM assembly. Continue the already
+released canonical transaction repair. Hold the proposed policy implementation
+and its new executable forecast until the narrow contracts below are pinned.
+
+Current facts: A19-02 accepted; F31 frozen; C31-R2 prospectively releases one
+Neon scratch continuation; G1 acceptance remains held. Momma's M52-backup ACK
+exists. The new pressure policy does not ride inside Rev4. This review changes
+no gate, capacity, code, forecast, vote, compiler or STONE record.
+
+Evidence classes used below:
+  DOCUMENT: Pro read the pinned source/receipt or drawing.
+  SOL-NATIVE: Sol records independent native execution; Pro read that receipt.
+  SOURCE: conclusion from the inspected Rev3 code, not a new executed result.
+  REASONING: counterexample or proposed proof obligation, not measured behavior.
+Pro executed no candidate or tool battery. All source pins are in SOURCE_PINS_1.txt.
+Final read through fe0887631122e56042fa3d65197d08785d31d2bf includes Momma's
+18:04 coordination return [S12]; it confirms Rev4 eligibility and custody holds.
+Sol's eight questions are addressed separately; HOLD means the named obligation
+is not proved, not an instruction to stop otherwise released unrelated work.
+
+CONFIRMED STRENGTHS AND IMMEDIATE BLOCKERS
+
+The native bench and bounded join-tool acceptance are real progress. Sol has
+independent Rev1/Rev2/Rev3 builds and measured counterexamples. F31 and C31 are
+separate dispositions. Momma and Work have nonoverlapping reproduction duties.
+The memory law is preserved: complete immutable experiences in LTM, protected
+pending experience and resident knowledge, eligible working copies only.
+
+Sol's Rev3 receipt [S6] measures four failures, not merely suspected defects:
+  01 acknowledged consumption lost by fallback, then accepted again;
+  02 pending time counted toward decay immediately after verification;
+  03 epoch100 content committed with caller epoch999;
+  04 identical P1 in two physical slots consumed as two owners.
+Rev4 must close 01/03/04 under the existing contract; pending protection remains.
+GFR3-02's original timer failure stays recorded even if a later pressure policy
+supersedes its acceptance expectation. No Rev4 source/replay PASS was established
+by this review. SOURCE findings below describe the pinned Rev3 only.
+
+The first practical replay blocker is custody of exact D/STORE/M30 inputs.
+Momma has a CLAIM and predictions but stopped before native candidate execution.
+This hand-in supplies an unchanged readable historical probe source; it does not
+invent D or its sealed store. See FIXTURE_CUSTODY_2.txt. Sol/Neon own the exact
+remaining input return. Work's final affected-row map and Neon's original
+fit/refusal inventory were not located. Gemini's direct original Pro/Rev4 note
+also was not located; this review uses Momma's explicitly relayed scope [S5].
+
+P01 - NONMUTATING FIT PLANNING
+Verdict: AMEND | Severity: HIGH | Policy-freeze obligation
+Sources: S1 section 2; S2 M-CAP-02/07; S3 CAP-T18; S7 pool 112-131,
+369-427, 561-619, 639-722. Controls: T02/T03/T07/T12/T17/T18.
+
+Exact FIT must jointly satisfy physical spans, descriptors, tier/reserve
+witnesses, active unmaterialized claims, protected placement and the resources
+needed to publish the result. Total free bytes alone is insufficient. For
+example, two separated 4096-byte gaps cannot hold a required contiguous
+8192-byte payload while protected occupants between them remain fixed.
+
+Plan storage is not a completeness proof. plan[16] holds one candidate, not
+all possible representation/placement choices. A failed heuristic may have
+missed a legal plan. Freeze distinct outcomes: a verified FIT witness; proven
+NO_FIT under a complete stated method; or PLAN_LIMIT/UNSUPPORTED_GEOMETRY when
+the bounded method has not established impossibility. All refuse/hold without
+reclamation when no complete accepted plan exists. Names are proposed statuses,
+not new production enums imposed by this review.
+
+SIMPLE COMPLETE OPTION, IF ITS PRECONDITIONS ARE PROVED
+
+Avoid a general optimizer if the actual contract permits a monotone method:
+  a. Protected spans/roots and active claims are fixed for one snapshot.
+  b. Every eligible verified working copy may legally be reclaimed whole.
+  c. Releasing an eligible copy only enlarges placement/descriptor choices
+     and cannot invalidate reserve witnesses or consume unreserved publication
+     capacity. This must include all relevant resources, not only payload bytes.
+  d. FIT exactly decides the remaining request and joint reserve geometry.
+
+Under these conditions, the simulated state after whole reclamation of every
+eligible copy dominates every lesser reclamation state: its free-span set and
+descriptor choices contain theirs, and its reserve predicate remains legal.
+If exact FIT fails there, no subset can fit. If FIT succeeds there, a frozen
+finite order that eventually reaches that state must contain a fitting point.
+Plan that order nonmutatingly; stop at its first fitting point and publish one
+validated successor. With 16 eligible slots, an order allowing at most one
+useful compaction and one whole reclaim per slot has at most 32 simulated
+actions, plus the bounded exact FIT work. This proves feasibility under the
+stated model, not globally fewest bytes/copies discarded or a heartbeat deadline.
+
+Compaction is optional and must improve the actual limiting resource. It does
+not free a descriptor merely by shortening payload. Any slot compacted earlier
+must remain eligible for later whole reclaim in this simulation; otherwise a
+compact-first pass can strand descriptor pressure. Unmaterialized claims are
+not reclaimed implicitly. A provisional plan does not consume real event IDs
+or write intermediate eviction/compaction records.
+
+If any precondition fails--for example, eligible moves have nonmonotone reserve
+effects or extra durable-record cost prevents the maximum-release endpoint--
+that proof does not apply. Either freeze a complete bounded alternative for
+that declared action space or return the honest bounded-planning refusal.
+Do not claim brute-force completeness from a fixed array. Even 2^16 eviction
+subsets or 3^16 keep/compact/reclaim combinations is only finite, not evidence
+that a full placement search fits the native scheduling budget.
+
+ACTUAL REUSE BOUNDARY
+Rev3 computes reserves from aggregate free bytes (pool 112-131), appends at
+p_arena_used (561-619), and packs every live state into a prefix (369-427).
+Those functions do not establish the proposed exact sparse/protected planner.
+The compact branch can allocate a larger representation (698-707); reachable
+valid-capsule cases need proof before calling that useful reclamation.
+
+Pool globals 31-36 allocate three 65536-byte arenas, one 65536-byte input buffer
+and two 16384-byte state buffers: 294912 bytes before other globals. This is
+static storage, not a heap violation; it demonstrates that pyr64k names the
+managed payload arena, not total program memory. Pin the additional planner,
+closure, successor and receipt footprint. Reserve publication/history capacity
+before destructive work; a fitting payload with no place to publish is no FIT.
+
+First blocker: exact legal planner/placement contract, Neon path inventory and
+Work's affected forecast map. Recommendation adds no production capacity.
+
+P02 - ACTIVE ROOTS, SHARED OWNERSHIP AND DEPENDENCY CLOSURE
+Verdict: AMEND | Severity: HIGH
+Sources: S1 sections 2-3; S2 M-CAP-03/T04; S8 M03-M06; S9 drawings.
+Controls: T04/T06/T11/T12/T18; T13/T14 at later integration.
+
+A visited set proves termination, not which references are authoritative.
+Freeze acquisition, release and recovery of each active root. Bind a root to
+its owning request and exact object incarnation, not a reusable slot number.
+Release must be explicit and idempotent; an old delayed release must not free
+a new occupant of the same slot. Restart must reconstruct protection from
+authoritative pending work, not silently replace missing roots with an empty set.
+
+Required sequences: A and B both depend on C; release A, C remains protected;
+release B, C becomes eligible only if no other root protects it. Plan to reclaim
+C, then accept a new ordered root for C: publication must reject the stale plan.
+Count the shared physical bytes once while retaining all logical references.
+Closure overflow, stale IDs, missing dependencies and invalid edges must refuse
+unchanged; never truncate the visited set and call the result complete.
+
+Working-reference cycles and knowledge-dependency cycles are different. A
+permitted working cycle can terminate with a visited set. The school law still
+rejects relationships that violate its established topological order. Cycle
+termination is not permission to admit a forbidden knowledge relationship.
+The common governor needs exact physical identities across both profiles so
+cross-profile references cannot be missed or charged twice.
+
+Finally, protection against reclaim and permission to relocate are separate.
+Rev3 prefix packing moves protected states too. Preserve the actual governing
+placement rule; do not infer movable protected bytes from the word compaction.
+If a movable view is allowed, prove all references are rebound atomically. If
+the span is fixed, planning must treat it as an obstacle.
+
+First blocker: authoritative root lifecycle, exact reference schema and restart
+disposition. Sol should freeze those as bounded profile inputs, not let each
+module invent a separate interpretation.
+
+P03 - QUALIFYING USE, PROXIMITY AND EVENT ORDER
+Verdict: AMEND | Severity: HIGH
+Sources: S1 sections 1-2; S2 M-CAP-04/05 and T03/T08/T09; board USE-RENEWAL-01.
+Controls: T01/T03/T08/T09/T10/T11/T17/T18.
+
+Within one beat, USE(X) then ALLOC(Y) may preserve X; ALLOC(Y) then USE(X) may
+evict X and require whole recall. Equal heartbeat numbers do not order those
+events. Bind accepted events to a total checked order with epoch and replay
+identity, using the existing convergence/event contract. Freeze counter bounds
+and rollover; a signed/unsigned wrap must not renew or reorder old evidence.
+No new thread, host timing dependency or hidden priority weights are required.
+
+An already applied event ID is a retry and must not renew again. A genuinely new
+message with repeated words can qualify: content equality alone does not identify
+a retry. Passive scans, validation, fallback reads and transaction retries do not
+renew. Preserve immutable original admission identity/beat independently from
+mutable last qualifying use. Stable ties use immutable logical identity; physical
+address is unsuitable because compaction can change it. Amend T03's ambiguous
+"identity/address" alternative accordingly.
+
+Freeze exact permitted normalization and cue matching. "air" versus "airplanes"
+is one negative control, not the whole normalization contract. A matched cue can
+renew/recall an experience; it does not verify a new relationship as knowledge.
+After an accepted USE followed by refused ALLOC, compare unchanged allocation
+state to the snapshot AFTER USE. Do not erase legitimate earlier renewal merely
+to satisfy an imprecise global unchanged-state sentence.
+
+First blocker: qualifying event identity, normalization, total order and stable
+tie key. These remain proposed contract choices requiring the scoped decision.
+
+P04 - WHOLE/COMPACT BOUNDARY, RECALL AND PROVENANCE
+Verdict: AMEND | Severity: HIGH
+Sources: S1 section 3; S2 M-CAP-05/06; S7 pool 677-710; S8 M01/M02/M07/M08.
+Controls: T05/T10/T11/T13/T15.
+
+A compact record is a typed reference to the same immutable experience. It is
+not a smaller experience and cannot satisfy an API claiming whole recall. Bind
+the original sealed identity and canonical full output length/hash independently
+from current representation length/hash. Rev3 includes the old hash in compact
+text, then stores the compact hash in the descriptor (pool 677-710). A caller
+that treats that current descriptor hash as the original experience hash would
+compare against the wrong object. This is a source-derived integration risk,
+not a measured Rev4 failure.
+
+Pin the complete recall output format before testing: sealed C and unsealed D
+have different wrapper bytes/hashes, so any accepted canonical transformation
+must be explicit. Hash the bytes actually returned by cue recall against the
+independent full-bundle expectation. Include all context, thirteen actual
+answers, references and versions. Reading the capsule from disk again tests
+storage, not the recall result. Missing member or insufficient output capacity
+must produce no partial whole result and preserve the prior view/pending request.
+
+Identity is the experience, not just a label, slot address or digest of selected
+observations. Two distinct events with identical words remain distinct episodes;
+two views of the same sealed experience must not create two physical owners or
+consume events. Exact namespace/epoch/batch/seal binding must define that boundary.
+
+For later pre-STM work, source observations and required attempted derivations
+must have a protected current-experience owner before temporary assembly bytes
+are reclaimed. UNRESOLVED, CONTRADICTED and VERIFIED remain distinct. Resource
+expiry cannot prove falsehood, verify a fact or discard the failed-attempt history.
+
+First blocker: canonical full/compact schemas and reference validation, plus
+the later pre-STM evidence-owner contract. No automatic knowledge admission.
+
+P05 - PUBLICATION AUTHORITY, RECOVERY AND ACKNOWLEDGEMENT
+Verdict: HOLD | Severity: CRITICAL for G1 acceptance
+Sources: S5 section 2; S6 GFR3-01; S7 pool 135-250/253-342 and commit
+127-239/430-562; S8 M02-M06/M08. Controls: T11/T12/T15/T16/T18.
+
+SOL-NATIVE sequence: P1 admit gen2; COMMIT_OK gen3 consumed_hist=1; corrupt
+gen3 descriptor; both readers select valid gen2 consumed_hist=0; identical
+commit returns COMMIT_OK again. Final counter one does not erase two successful
+consumptions. Rev3 commit consults the selected pair's ledger (493-501), saves
+the new entry back into rollback-prone state (531-537), then overwrites
+last_commit.txt without checking that write's result (551-552).
+
+Recovery must establish acknowledged history, not merely a checksum-valid old
+image. Reconcile acknowledged admission, publication, eviction and consume
+against authoritative evidence, or refuse exposure/mutation when the authority
+cannot be established. A consume-only external ledger is a candidate repair,
+not proof that acknowledged pending admissions or evictions cannot be lost.
+Test those event classes separately and preserve evicted-owner tombstones or
+equivalent authority across fallback. No silent empty-pool initialization.
+
+The relayed Rev4 ordering [S5] proposes validate -> append/verify consume record
+-> publish/verify A/B -> COMMIT_OK. Freeze what the record means after a stop
+between append and A/B publication. If intent, it is not yet a public completed
+consume. If the logical commit point, recovery must finish its publication
+without consuming again. A simple early "already consumed, refuse" check must
+not strand a half-completed recorded transaction whose first call never reached
+the promised complete state. Retry must resume or report that SAME operation.
+
+Name one linearization point and one authority for each operation. Bind epoch,
+batch, complete content identity, unique owner and predecessor/successor state.
+Pin record framing and valid-prefix/torn-tail handling; no complete record is
+silently forgotten or duplicated. Validate every affected reader against the
+same state contract. Reserve history, successor-image, descriptor and completion
+space before publishing; a full consumed ledger cannot be cured by clearing
+history or evicting more working copies. Rev3's MAX_TX=64 is a test bound, not
+a new production budget; its honest exhaustion must remain visible.
+
+ACKNOWLEDGEMENT LIMIT
+Exactly-once durable state change is testable. Exactly-once external response
+delivery is not guaranteed by files plus stdout: after durable commit, a process
+can stop around response delivery without knowing what the recipient received.
+Amend the relayed "no duplicated successful delivery" wording to exactly-once
+state effect plus a replayable transaction identity and explicit already-complete/
+recovered status. Repeated status delivery is not a new consume. This distinction
+does not excuse the measured Rev3 loss of acknowledged history. Process-stop
+guarantees must not be presented as physical-power-loss durability or S09-07 proof.
+
+EXISTING VALIDATION BACKSTOPS
+Both Rev3 readers select B when gen_b >= gen_a (pool237, commit227) without
+checking whether two valid same-generation pairs agree. SOURCE prediction:
+hash-valid divergent pairs at one generation are silently resolved by side.
+Retain the existing equal-pair positive and divergent-pair negative control;
+refuse ambiguity unless an already defined independent authority resolves it.
+The parsers check hashes/lengths but do not fully check all state/tier/span,
+overlap/ordering, ownership and exact-profile invariants before accepting a
+pair. A correct hash is not a complete descriptor validator. These are existing
+M03/M04/P12b obligations, not new architecture features or new executed failures.
+
+First blocker: exact Rev4 source/transaction protocol and independent boundary
+receipts. Neon repairs; Sol accepts. This advisory grants neither release nor
+another implementation lane.
+
+P06 - PROTECTED SATURATION AND BOUNDED PROGRESS
+Verdict: AMEND | Severity: HIGH
+Sources: S1 sections 1-2; S2 M-CAP-07/T06; S9 Drawing1 gate/heartbeat.
+Controls: T06/T07/T09/T11/T17/T18.
+
+Finite storage cannot accept unlimited sustained input, retain every accepted
+protected experience, and never apply backpressure/refusal. Define the custody
+boundary: until admission succeeds, the sender retains the payload or a bounded
+pending owner already holds the complete bytes. A queue descriptor alone cannot
+promise to retain evidence whose only payload copy has been discarded.
+
+Distinguish intrinsic oversize/illegal requests, temporarily blocked requests,
+and full pending queues. Each has an explicit outcome before accepting more
+custody than can be honored. Pending/resident/LTM data cannot be reclaimed to
+make an impossible promise look successful. No numerical production limits are
+chosen here; their existing or approved bounds must appear in the contract.
+
+Finite planning is not sufficient proof of heartbeat progress. Bound closure,
+search, validation and dispatch work before returning control, or prove the
+complete worst-case operation fits the actual schedule. A nonmutating bounded
+continuation can resume or be discarded when its source generation changes;
+do not add a hidden process or thread. Prevent an impossible queued request
+from indefinitely blocking unrelated work, using a frozen deterministic order.
+
+T06 must name an unrelated operation whose prerequisites/resources actually
+remain available, preferably no new allocation, and measure the next heartbeat.
+It cannot promise a second allocating request will succeed when all storage is
+protected. Preserve payload/ownership/immutable state while separately predicting
+allowed clock and refusal-receipt changes.
+
+First blocker: ingress/pending ownership, explicit queue overflow and bounded
+dispatch contract. If the requirement demands lossless acceptance of an
+unpausable infinite stream, that is the consequential tradeoff for Tyler.
+
+P07 - CONTROL INVENTORY AND EXACT EXPECTATIONS
+Verdict: AMEND | Severity: HIGH
+Sources: S2 T01..17; S3 T18; S1/S4 refinements; S8 matrix.
+
+There are EIGHTEEN proposed controls. T18 must survive consolidation; S1 and S4
+still refer to seventeen. All are proposed controls, not executed proof.
+Freeze each command/input/exit/output and complete permitted state change.
+
+T01: Existing eligible copies remain whole when the request fits. A new admitted
+     item and permitted clock/receipt changes are not required to stay absent.
+T02: Separate byte, descriptor, reserve and fragmentation pressure; exact fit;
+     one-over with sufficient eligible reclaim; one-over without it; oversize.
+T03: Distinct qualifying-use positions and equal positions; stable logical ID
+     tie-break unchanged by address relocation. Define first-fitting-order goal.
+T04: Shared root released once/twice; stale release after slot reuse; root added
+     after plan; permitted cycle versus forbidden knowledge cycle; overflow.
+T05: Whole bytes and canonical compact reference verified separately; no partial
+     capsule exposed as full recall; compact only when the bottleneck improves.
+T06: Protected saturation retains complete pending bytes; explicit overflow;
+     next heartbeat and a named independently eligible operation continue.
+T07: Illegal/oversize refusal before reclaim, including publication/history
+     exhaustion even when payload space remains. No silent partial output.
+T08: Exact normalized qualifying event, new repeated-content event, duplicate
+     event retry, passive scan, fallback read and substring nonmatch.
+T09: Both use-before-allocation and allocation-before-use orders; independently
+     frozen outputs on two runs; compare refusal against the correct event snapshot.
+T10: Evict then cue-recall; compare ACTUAL returned whole bytes with frozen
+     canonical expectation, retain original identity/beat and durable counts.
+T11: Separate stops before publication, after publication before consume, within
+     record write, and around response delivery. Extra retry adds no event.
+T12: Both A/B sides; acknowledged-newer loss for admit/evict/consume separately;
+     torn/invalid authority; equal-generation disagreement; repeated recovery.
+     Label planted byte faults separately from actual process interruption.
+T13: Pre-STM integration deferred; source observations and required attempts
+     have protected owners before temporary combinations are reclaimed.
+T14: Integrated school circulation deferred; resident nondecay applies now.
+     Passive scan versus qualifying use operates on the correct working view.
+T15: Preserve the original permanent prefix across lawful new appends. Pure
+     pressure/recall/retry does not append CHAIN or mutate prior capsules.
+T16: Keep GFR3-01/03/04, exact epoch/owner/semantic-validator controls, forced
+     P10.1-4 geometry and genuine B01..17/rid1..170/beat/per-step receipts.
+T17: Same pinned inputs AND event order, native cold builds/runs and exact
+     comparisons, planted unequal control. No hidden wall-time/random input.
+T18: Complete nonmutating fit plan, including publication resources, before
+     reclaim. Impossible plan unchanged; bounded search limit is not NO_FIT.
+
+For every row, separate immutable inputs, prior arena/ownership, transaction
+records, output payload and permitted clock/diagnostic changes. This resolves
+the ambiguous global "zero mutation" wording without weakening any protected
+byte comparison. T15's permanent-prefix refinement is already sound; keep it.
+
+First blocker: exact native fixture geometry, per-command predictions and Work's
+row map. Do not substitute a smoke summary for complete state comparisons.
+
+P08 - SEQUENCING AND MINIMUM COMMON BOUNDARY
+Verdict: PASS on sequencing direction; HOLD exact affected-row closure
+Severity: HIGH for change control
+Sources: S1 sections 4-6; S4; S5; S6; S8; current C31-R2 disposition.
+
+Keep the shared boundary small:
+  validated snapshot -> protected closure -> nonmutating fit witness ->
+  generation/event recheck -> validated successor and transactional publication.
+The profile supplies eligibility/protection. It does not create a second
+identity, consume ledger, recovery interpretation or publication authority.
+Share strict validators where the frozen KCT permits; otherwise prove equivalent
+decisions on identical positive/negative bytes. Do not extend the compiler to
+make this policy easier or concatenate beyond the accepted tool/source limits.
+
+Continue current GFR3 transaction repair now. Resolve reproduction custody and
+independent checks. Then consolidate the pressure-policy forecast against exact
+Work rows, Neon's inventory and Momma's fixtures, followed by the actual scoped
+Architect/three-seat decision. Verified STM first; pre-STM and integrated school
+follow WO06/07 prerequisites. Do not restart G1 or merge profiles prematurely.
+
+Known proposed amendment domain is WO02/M07 retention trigger/renewal and linked
+M05/M06 timing expectations. M03/M04, M01/M02/M08/M09, P05f, forced P10 geometry,
+the seventeen genuine lifecycles and GFR3-01/03/04 remain required. The exact
+F31/D30 row-by-row change list is still Work's missing return. This review does
+not claim to reconstruct an unavailable final D30 ledger from older packets.
+
+First blocker: original D30/M30 custody, Work's exact old/new row map, Neon's
+direct original note and minimal source inventory. No new architecture round
+is necessary: these are the already requested bounded inputs.
+
+DECISIONS AND ROUTING
+
+Sol and original Momma: use CURRENT_BOARD_2.txt for the current queue. Credit
+completed tool/freeze/eligibility evidence. Route the exact existing replay data.
+Neon: continue authorized canonical transaction repair and return source/receipts;
+this review is advisory, not a substitute for your original proposal or code.
+Work: complete assigned nonauthor replays and precise forecast mapping.
+Momma: keep all eighteen controls and exact geometry; execute existing predictions
+when their inputs arrive. Expanded workers keep distinct lanes and three voters.
+
+The remaining consequential policy decision is the exact pressure/renewal and
+bounded-planning contract, with explicit ingress behavior at protected saturation.
+Present Tyler one scoped, evidence-complete delta; do not ask him again for
+settled thirteen prompts, retention classifications or a withdrawn impact scale.
+The read drawings support continued heartbeat, gate-held packets and whole
+memory/knowledge access. Their old impact-scale box does not reverse a later
+Architect ruling. Source observations, receipts and proposals stay distinct.
+
+No runtime failure is newly claimed by Pro. No prior dialogue, forecast, packet
+or failure receipt is rewritten. S09-07 remains unwaived and all acceptance
+decisions remain with the existing owners.

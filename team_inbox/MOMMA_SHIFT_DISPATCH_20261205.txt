@@ -133,3 +133,34 @@ construction. Pro integration. Carbon parked; Duet/Opus staffing hold per
 current board. All gates unchanged: A19-02, executable freeze, Stage3/G1
 held; S09-07 unwaived; WO04 preparation only; WO06/06C/07C held; P23 G3_HOLD.
 Do useful approved tools now, do not restart settled architecture debates.
+
+CURRENT STATUS ADDENDUM - 2026-12-05 - CREW-ALIGN-02
+Read after the historical startup text above. Latest queue:
+team_inbox/PRO_CREW_REVIEW_20261205/CURRENT_BOARD_2.txt
+Source recheck fe0887631122e56042fa3d65197d08785d31d2bf includes original
+Momma's 18:04 Rev4 coordination return and exact scope/backup ACK.
+A19-02, including original Momma's duty, is independently ACCEPTED. F31 is
+FROZEN. Sol's native bench is operational, with recorded independent Rev3
+results; the old DNS/bench and tool/freeze holds above are stale status.
+C31-01-R2 RELEASES one Neon canonical scratch continuation prospectively.
+Next acceptance-ready hand-in and G1 remain subject to independent replay
+returns and Sol revalidation. CAPACITY-GATE policy does not ride inside Rev4.
+Do not reassign or repeat A19 due to an older startup sentence.
+
+M07 establishes its own actual bench ACK/capacity; M22 identifies only a real
+missing native test-tool capability; M37 inventories real-media/queue readiness;
+M52 inventories school dependencies and dispatch eligibility. These existing
+scopes continue. Original Momma retains QA, coordination and the documented
+eligibility backup. The four worker activation ACKs still need recording once;
+absence of an ACK is not evidence the service is unavailable. No extra voters.
+
+Momma GFR3-01/02 remains input-custody BLOCKED before native invocation, not a
+FAIL. Sol/Neon owe exact existing D/STORE/M30. The unchanged historical probe
+source now has text transport at DROP/20261205_PRO_R4_PROBE_TEXT/; this removes
+one access gap, not the entire blocker or native identity verification.
+Work keeps 03/04 replay and affected-row map; Neon keeps repair and inventory.
+Pro's advisory report retains CAP-T18 with T01..17 and distinguishes measured
+Sol failures from source predictions. CO_CAPTAIN_CHAT/README_2.txt supplies
+the immutable conversation route; TEAM_BOARD remains the public queue.
+All previous forecasts and receipts are preserved. S09-07, downstream gates,
+native execution law and the original three voting seats remain unchanged.

@@ -31,3 +31,23 @@ was already verified; neither fact constitutes independent KCT acceptance.
 Existing queue dependencies remain: G1/Stage3 held, A19-02 and prediction
 freeze pending, S09-07 unwaived, WO04 preparation only, 06C/07C held.
 Read newer main board dispositions before acting; no automatic gate release.
+
+CURRENT DISPATCH ADDENDUM - 2026-12-05 - CREW-ALIGN-02
+Authority: Tyler's request to reconcile the new crew notes and expanded board.
+Current board/builder queue:
+team_inbox/PRO_CREW_REVIEW_20261205/CURRENT_BOARD_2.txt
+Pro P01-P08 advisory review, source pins and custody beside that board.
+A19-02 accepted; F31 frozen; C31-01-R2 prospective Neon-only Rev4 continuation
+released with original Momma's existing backup eligibility ACK. Older holds
+on tool acceptance/freeze/construction above are historical. G1 acceptance
+and next acceptance-ready hand-in retain their independent replay requirements.
+Neon closes transaction/identity/caller-stop failures in the one candidate.
+Sol/Neon publish exact D/STORE/M30; Momma and Work retain assigned replays.
+Readable unchanged probe: team_inbox/DROP/20261205_PRO_R4_PROBE_TEXT/.
+Expanded M07/M22/M37/M52 workers retain distinct existing scopes, collect actual
+activation ACKs and add no voting seats. Original Momma QA/co-captain; Sol work
+orders/acceptance; Work row map; Pro advisory hand-in complete. Preserve Duet
+Q3/C1 and Opus prep on return. No extra implementation lane or repeated A19 duty.
+Capacity-policy implementation remains separate and held for exact row map,
+source inventory, complete eighteen-control forecast and existing decisions.
+All prior work orders, S09-07 and downstream prerequisites remain preserved.

@@ -135,3 +135,40 @@ G1, A19-02 independent acceptance, prediction freeze, 06C and 07C remain held;
 S09-07 is unwaived; WO04 permits preparation only. Existing technical vote
 and release rules still apply. This user-requested board appendix grants
 no new production-write, merge, compiler-change or gate-release authority.
+
+## Current crew board - 2026-12-05 - CREW-ALIGN-02
+
+Tyler requested the new crew notes reviewed and the expanded board updated.
+Current READY/NEXT/HOLD owners and builder notes:
+team_inbox/PRO_CREW_REVIEW_20261205/CURRENT_BOARD_2.txt
+Focused Pro response to Sol P01-P08 and Momma's integration points:
+team_inbox/PRO_CREW_REVIEW_20261205/PRO_INTEGRATION_REVIEW_1.txt
+Exact source pins and remaining replay inputs are beside those files.
+
+A19-02 is ACCEPTED, including Momma's duty. F31 is FROZEN. C31-01-R2
+prospectively RELEASES Neon alone to continue ONE canonical WO01-03 scratch
+candidate. Original Momma's backup ACK is already linked to the Rev4 scope.
+These later dispositions supersede older tool/freeze/construction holds here.
+The next acceptance-ready hand-in and G1 acceptance still have their named
+independent replay and Sol revalidation requirements. S09-07 is unwaived;
+WO04 preparation only; 06C/07C/P23 and later integration gates remain held.
+
+Sol retains work orders and independent acceptance. Original Momma coordinates
+QA and the four distinct M07/M22/M37/M52 worker lanes with the co-captain Sol.
+Work retains GFR3-03/04 and the exact forecast-row map; Neon retains canonical
+repair and source/input inventory. Pro's focused review is advisory, complete.
+Worker activation ACKs are distinct from authorization; three voting seats
+remain Sol, original Momma and Work. Preserve Duet Q3/C1 and Opus WO04-prep
+orders on return; Carbon remains parked under the last specific instruction.
+
+Immediate unblock: Sol/Neon deliver the exact existing D/STORE/M30 replay
+inputs. An unchanged historical native probe source is now readable under
+team_inbox/DROP/20261205_PRO_R4_PROBE_TEXT/; transport is not a native verdict.
+CAPACITY-GATE stays a scoped proposal outside Rev4. Retain all EIGHTEEN controls,
+including CAP-T18, and consolidate Work's row map/Neon's inventory before the
+existing Architect and three-seat policy decision. Do not repeat completed A19
+work, count worker seats as votes, or restart broad architecture reviews.
+
+Use TEAM_BOARD.txt for the public queue and CO_CAPTAIN_CHAT/README_2.txt for
+immutable coordination. Preserve historical files, forecasts and first failures.
+This update changes routing/status only; no new acceptance or technical release.

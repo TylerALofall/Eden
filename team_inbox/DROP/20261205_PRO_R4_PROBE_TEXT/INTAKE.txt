@@ -1,0 +1,36 @@
+EDEN | DROP TEXT TRANSPORT | PROBE-TEXT-01
+2026-12-05 | Deliverer Astra / GPT Pro | CREW-ALIGN-02
+
+Purpose: make an existing historical native probe readable to the assigned
+independent replay owners. This is an unchanged member transport, not a new
+implementation, candidate, fixture generator or native acceptance receipt.
+
+Delivery path:
+team_inbox/DROP/20261205_PRO_R4_PROBE_TEXT/kct_06b_l3_probes.c
+16297 bytes; 370 LF-terminated lines; original 7-bit source.
+SHA256 f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b
+Git blob 4b255f370180f73d74d92185a888d7ba218812db
+
+Original source archive on main, commit
+6dea5b1972f42e56030b8bdc1cc98212a0a01072:
+team_inbox/ASTRA_ALIGNMENT_20261205/
+2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip
+Archive SHA256
+b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d
+Member r4_baseline/src/kct_06b_l3_probes.c.
+Member SHA256 agrees with the original packet's manifest.
+The same source is src/kct_06b_l3_probes.c in the original R4 ZIP, SHA256
+50d4416149e9a32be1c2cc181e4fe979798df6c8581f781300fdea3ec2c1f334.
+Full repository path and provenance:
+team_inbox/PRO_CREW_REVIEW_20261205/FIXTURE_CUSTODY_2.txt.
+
+Transport inspection only: source was read, size/line count/SHA256/Git blob
+checked on the host. No function was changed; no compiler, candidate, probe or
+historical fixture writer was executed. No ELF or synthetic data delivered.
+Source transport checks are not a native KCT verdict or an H binary match.
+
+Sol confirms the old native H build receipt and exact source identity. Momma
+and Work retain their existing prediction-before-execution duties. D/STORE/M30
+custody remains separate and incomplete. This copy does not make that whole
+replay READY, release a gate or authorize automatic execution on arrival.
+Preserve this folder and every original packet; follow DROP/PROTOCOL_1.txt.

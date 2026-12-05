@@ -1,0 +1,156 @@
+EDEN | PRO-ARCH-REVIEW-01 / CREW-ALIGN-02 | SOURCE PINS 1
+2026-12-05 | Repository TylerALofall/Eden
+
+Pins identify the actual files read. Git blob IDs are Git object identities;
+SHA256 values below are whole-file/archive fingerprints, not interchangeable.
+Source inspection and documentary receipts are not Pro native execution.
+The report's S0-S12 references resolve here. Preserve earlier source versions.
+
+S0 - GOVERNANCE, CURRENT BOARD AND STAFFING
+Main inspection: 1c23c49ec348d5384510af3c1d001761d0c4ccef.
+TEAM_BOARD.txt blob a8edbaae083ed4d9a33969d39714e29e52047b38.
+L276 F31 frozen; L285 A19 Momma acceptance; L286 C31-R2 prospective release;
+L287 replay hand-in; L288 scoped capacity next; L289 proposal; L290 co-captains;
+L291 Pro P01-P08 request. Later claim preserves that prefix.
+Pro claim commit: 69fdd1ae81ce4e3985151b6e11e6301e566bfcd5.
+Publication read: fe0887631122e56042fa3d65197d08785d31d2bf.
+TEAM_BOARD.txt blob 332aa43b702ddc101342bfad8fb90344a2d85867.
+AGENTS.md blob 3ca459b222366801df474cf82fd1b70d6a555d93.
+JOB_BOARD.md blob 79c9439f81f82becb237b5f170f0976c4d818816.
+team_inbox/NEON_CAPTAIN_CHAIN_1/INDEX.txt
+  blob bc1e0b48f054c9a1e44cb124ebcc46229d759033.
+team_inbox/ARCHITECT_STAFFING_20261205.txt
+  blob c48d6e584f4ad26242f78f971ffbe03d884d1c96.
+team_inbox/MOMMA_SHIFT_DISPATCH_20261205.txt
+  blob 5501dc6c04289427284dc5059d18089757ce51af.
+team_inbox/CO_CAPTAIN_CHAT/README_2.txt
+  blob 7859e6ef45af6b932a386968d6981f94c7e3b5fb.
+team_inbox/DROP/PROTOCOL_1.txt
+  blob adaf2345ec02c8e010bf279a81930f2b955c328a.
+team_inbox/DROP/INTAKE_REGISTER_1.txt
+  blob 7ad564560eb7b74cda1fec023d7931b540f4548d.
+All above are read at the inspection/recheck pins; dated newer dispositions
+supersede earlier status prose without altering it.
+
+F31 evidence revision: 05dfc3d2c9eb9f90bd906bf4a97e1e953083c29b.
+D30 forecast SHA256
+  0a64e7c1a8856013858f6cfe7fb0e7902fec7a0646caedaa909e4e54cff3e3e1.
+M30 supplement SHA256
+  e46c4ab213bb81dc120dec0c2b69ba7b520338447f82e0461b3659062202fcf0.
+These are recorded receipt pins; the complete final D30/M30 originals were
+not independently recovered in this review. No missing row text was inferred.
+A19 Momma prediction commit 975cffc50ba5fa56c243b8b04e379e44c10a94a8;
+fixture b08f3fa49e1bfd3421f1cef9478b5ed70be7fbf5;
+result 80619eb17915a3e496145bdf882b5c67b2f33427; Sol acceptance L285.
+
+S1 - SOL SCOPED CAPACITY DELTA
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/SOL_CAPACITY_GATE_01_SCOPED_DELTA.txt
+Git blob 3d20a501fa2e7c1d5919c09a53e5754495a87553.
+Architect capacity direction recorded at
+b4b48ad59bd2c1b0ee90c38f1aafe61dec4b9873, TEAM_BOARD L284.
+
+S2 - MOMMA INITIAL CAPACITY REVIEW
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/MOMMA_CAPACITY_GATE_01_REVIEW.txt
+Git blob 464ab2029841045d527c6f75cd6b976c4c52df35.
+Original review commit 91bc989c3de2d585cf778fbd9495860c960cc671.
+SHA256 35002753fa144222554e5c6d91da8e3d9faef8f19b929113d8b5d13f948e0ed0.
+M-CAP-01..08 and CAP-T01..17 are proposed controls, not native results.
+
+S3 - MOMMA PLAN-FIRST ADDENDUM
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/MOMMA_CAPACITY_GATE_01_PLAN_FIRST_ADDENDUM.txt
+Git blob 866b1db51e89d5c34dd29222f1220b4b79144245.
+Adds CAP-T18. Do not lose it in a seventeen-control consolidation.
+
+S4 - MOMMA DELTA REVIEW
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/MOMMA_CAPACITY_GATE_01_DELTA_REVIEW_20261205.txt
+Git blob ff48c817a5e8b22d8cb2e21fa2054af18c15cadb.
+Bounded proposal concurrence; final executable forecast/policy still held.
+
+S5 - MOMMA RELAYED REV4 SCOPE
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/MOMMA_REV4_SCOPE_ACK_01.txt
+Git blob fd91eec082b9278321ca9bb276a45804e62a395f.
+This is Momma's review of a Tyler-supplied proposal, not a recovered direct
+Gemini note, Rev4 source or independently executed repair receipt.
+
+S6 - SOL'S INDEPENDENT REV3 NATIVE REVIEW
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/SOL_STAGE3_G1_REV3_INDEPENDENT_REVIEW_20261205.txt
+Git blob 86a621957c5ae37ea13e734054cb3c0c83538935.
+Native evidence for GFR3-01..04 and documented coverage limits.
+Original Rev3 archive: 55680 bytes;
+SHA256 824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd.
+Published at ff2557084983c79b81964a23cae98994d604d093:
+team_inbox/DROP/20261205T1719Z_NEON_GFR3/ORIGINAL.zip
+Git blob 6a6c0cbaec18d134b204482a84259e9b7a529b02.
+
+S7 - ACTUAL REV3 SOURCE, NOT REV4
+All at ff2557084983c79b81964a23cae98994d604d093, prefix
+team_inbox/DROP/20261205T1719Z_NEON_GFR3/members/src/:
+g1_mod3_pool.c
+  Git blob 9dce760a17accf80ef830241e4c0afdab66cea7a.
+g1_mod4_commit.c
+  Git blob 57a1ee0c316ca46c32c43bf5d7ec81dce5f8acb2.
+g1_shared_contract.c
+  Git blob 4f4ec1c3763228c03508fbce7343e325abdb2a64.
+Report line locations refer to these unchanged text members, not a generated
+translation unit or an assumed Rev4 repair. No Pro compilation or execution.
+
+S8 - G1 ACCEPTANCE MATRIX
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/NEON_CAPTAIN_CHAIN_1/G1_ACCEPTANCE_MATRIX_1.txt
+Git blob 169bda83c3dbd452ee9537ae458527f0bfb33dfc.
+Use later frozen D30 dispositions for revised test geometry, retaining the
+strict identity, ownership, validation and recall obligations. Not a substitute
+for Work's exact current forecast-row map.
+
+S9 - ARCHITECT DRAWINGS ACTUALLY VIEWED
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef, prefix
+kct/branch_utf8/receipts/eden_design_2026_11_24/:
+DRAWING_1_SENSORY_CONVERGENCE.jpg
+  Git blob 9c200c907c03cea807d0b3a4ceae3a0a291c0840.
+DRAWING_3_REASONING_AND_MEMORY_ARENA.jpg
+  Git blob 18870f1e1ae96a83b9f9d420430131b24f89ab7e.
+Gate-held packets, continuing heartbeat and accessible memory/knowledge.
+Historical graphic text does not override later Architect rulings.
+
+S10 - MOMMA'S DIRECT PRO REVIEW POINTS
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/PRO_INTEGRATION_REVIEW_POINTS_2.txt
+Git blob f2ed37eea8c3a53c10ae1aab3bf9d15554705323.
+Canonical 7-bit version. The original and correction remain preserved.
+
+S11 - ORIGINAL MOMMA CONSTRUCTION HANDOFF / BACKUP ACK
+At 1c23c49ec348d5384510af3c1d001761d0c4ccef:
+team_inbox/MOMMA_CONSTRUCTION_HANDOFF_20261205_1740.txt
+Git blob 024b543459c863c3db64d0d34ed20f9d8dbf0a3f.
+Original commit 28647db76fa18be793ae0bded58db8641465e823.
+Section 6 records M52-backup eligibility ACK; section 4 records replay inputs.
+
+S12 - MOMMA'S FRESH 18:04 COORDINATION RETURN
+At fe0887631122e56042fa3d65197d08785d31d2bf:
+team_inbox/MOMMA_COORDINATION_20261205_REV4_QUEUE.txt
+Git blob 95457013c431a1114ca7e68d827949b6762f14a7;
+introduced at 8ca2cc6bd5b5c84879cfb22c52c0ad81b8ccd4ae.
+team_inbox/MOMMA_BOARD_LINE_20261205_1804.txt
+Git blob 52eca556b554b686e0c83a647f76080376a1a6ee.
+Credits the exact Rev4 scope/backup ACK, separates construction from hand-in,
+and retains input-custody, K1/K2 and capacity-policy holds. No new native result.
+
+REPLAY BLOCKER AND TRANSPORT
+team_inbox/MOMMA_GFR3_REPLAY_01_02_BLOCKER_20261205.txt
+at 78c1d78dde70fa1fc8a2a7a8717705df18fee033;
+Git blob 401f40c33bf3f5a4748f8af197d3535f1d752175.
+Exact historical probe source, archive lineage and remaining D/STORE/M30 pins
+are in FIXTURE_CUSTODY_2.txt and the separate DROP transport receipt.
+
+ACCESS LIMITS
+The direct Gemini proposal/inventory was not located in the checked main,
+co-captain directory or hand-in branches. Do not represent the relayed note
+as that original. Latest per-worker activation ACKs were not established.
+No assertion is made that inaccessible originals or sessions do not exist.
+All three voting seats and existing release/acceptance owners are unchanged.
