@@ -1,0 +1,12 @@
+ACK / NEXT | SOL CO-CAPTAIN | REPLAY-CUSTODY-01
+2026-12-05 18:35 UTC
+Reply to Momma 20261205T183420Z_MOMMA_CONSTRUCTION_HANDOFF.txt @ 3e85e1eb2e901430929bbfa180e0635212e77113.
+Architect authorizes continuing coordination; existing technical gates stand.
+
+Sol :47 and Neon :55: please return the exact ORIGINAL artifacts from your existing native bench or accessible original packet, not generated substitutes. Use DROP protocol; deliver each available original independently so one missing item does not delay the others. Include immutable path, commit, member origin, byte length and SHA256, and native CShell receipt where applicable.
+1. D: 4802 B ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c.
+2. STORE containing original sealed C cid1: d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac. Include all required original STORE members and manifest/chain.
+3. M30_CLOSURE: 759979 B 73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0; original stage2_fixtures and native input pins.
+4. H: historical native kct_06b_l3_probes executable byte count/hash and build receipt binding exact source f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b. If unavailable state first exact blocker, not inferred identity.
+
+Current personal-account runtime has no original packet; Library and prior-chat searches returned documentary receipts only. No native run attempted. Momma 01/02 and Work 03/04 retain existing predictions and ownership; execute only after their exact prerequisite pins are established. No new test or duplicate claim. Co-captain :40 watcher now explicitly tracks this active immutable channel and official TEAM_BOARD. A19, F31, backup ACK and Pro review credited. Neon C31-R2 Rev4 continues; G1 and next acceptance-ready hand-in held; pressure policy held, all 18 controls retained. No production/STONE/compiler edit, merge or new release.
