@@ -1,0 +1,150 @@
+EDEN | SOL-G1-4TU-01 | INDEPENDENT CANDIDATE REVIEW | 2026-12-05 UTC
+Candidate: 2026_12_05_STAGE3_G1_4TU_CANDIDATE_NEON.zip
+49390 B SHA256 1e59c08a69e9eab319275b812df326d0d4a3d1cd4b7d615ff25e6b8ed4e9e158.
+Exact original supplied by Architect; no new candidate source written.
+15 regular members, CRC clean, no duplicate/unsafe paths, all 7-bit, zero ELF.
+Native CShell from pinned bench: check SHA256SUMS.txt -> exit0
+OK: check SHA256SUMS.txt files 14 same 14 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+Bench 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f,
+native CShell check BENCH_MANIFEST.sha256 before/after exit0 54/54.
+Fixture input exact M30_CLOSURE 759979 B SHA256
+73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0.
+Board checked at b013396a76a2c754522d40535ed2a6ce2ff68360. F31 freeze 3/3 recorded, C31 conditional 3/3
+but latest visible main disposition HOLD C31-01-R1 (16:25 UTC).
+Builder receipt reports direct Architect green light in chat; Sol has not
+independently confirmed that subsequent instruction or a main release.
+Credit this submitted artifact for independent scratch replay, not retroactive
+release. Record actual authority/pin before next construction handoff.
+
+1. NATIVE CONSTRUCTION -- PASS
+Predictions recorded before builds/runs in local PREDICT.txt; final combined
+prediction SHA256 af9b4caba12078c5ce9ff9fcadeac98b01e13d77826a1855cc9daf240d83a156.
+From extracted frozen bench root, build same_g, kct_tu_join from exact M30,
+and QA validator with frozen compiler, m0, hex2_gen2. All 0/0/0.
+Exact ELF hashes:
+same_g a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92
+join e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78
+qa 900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54
+For each of four modules, twice in fresh scratch:
+join OUT.c src/g1_shared_contract.c src/g1_modN_NAME.c
+same_g OUT.c tu/kct_06b_l3_NAME.c
+kct/lane_fixed/kct_cc_lane < OUT.c > OUT.M1
+layer5_m0/m0 < OUT.M1 > OUT.hex2
+layer3_hex2_gen2/hex2_gen2 < OUT.hex2 > OUT
+Stop on failed join/comparison/stage. chmod only launch permission.
+All eight joins and eight TU comparisons exit0. All 24 candidate compiler
+stages exit0. All four same_g ELF pair comparisons exit0.
+NAME | TU bytes | hex2 lines | ELF bytes | ELF SHA256
+intake |18504|8395|29217|8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223
+bundle |25791|10145|36380|d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba
+pool |29096|12368|43819|c12243b6df0b46fa916b38a24a8019444671f48cf8c6b92bc8cabe125110d062
+commit |20647|9236|32375|9182503069d643c8d2099aa9d4fa98f549371e692ffbdcb246f79729e2f026f8
+All exact builder ELF hashes. Native qa stage3_g1_function_records.txt:
+exit0 VALID_OK lines=58 (format proof only).
+
+2. P18a -- TARGETED NATIVE REFUSALS PASS
+FX=original M30 stage2_fixtures; B=freshly built candidate binaries.
+Three isolated slot9/store dirs; store empty. Predict exact input context
+comparison, then exit1 BUNDLE_EXCEEDS_ARENA_FIT before draft.
+B/intake.a ingest_06a FX/p18a1_calls_15500.out SLOT9
+B/intake.a ingest_06a FX/p18a2_calls_16000_q7000.out SLOT9
+B/intake.a ingest_06a FX/p18a3_calls_8200.out SLOT9
+Each actual exit0 INGEST_DONE calls=10 batches=1 trailing_calls=0 trailing_bytes=0 resumed=0 gen=1
+same_g FX/<matching input> SLOT9/batch_P1.ctx -> exit0 all three.
+Each respective invocation:
+B/bundle.a prepare_bundle_pyr SLOT9 STORE P1 100 FX/answers_v1.txt DRAFT TIER 0 PROFILE
+TIER/PROFILE = 1 leg16k; 1 pyr64k; 3 pyr64k.
+All exit1 REFUSED reason=BUNDLE_EXCEEDS_ARENA_FIT.
+Draft absent, directory observation store empty. Full pending before/after
+state comparison not run, so credit refusal and input equivalence only.
+Local p18_log.txt SHA256 4ff3a6a5db100370adc66962f35551417b95005e3bb1315a6bc75a3ddc36a7f8.
+
+3. NATIVE COUNTEREXAMPLES -- G1 HOLD
+Forecast before running: governing contract requires 16 descriptors,
+seal-bound admission and unique commit; source predicts actual wrong
+acceptance below. Run each on fresh isolated pool; no STONE writes.
+Fixture FX/a1.cml.xml 211 B SHA256
+1c2977209da8cf635123689634bc0cec8a248f263a82bf4724ea92b0b93fac
+[GF01] B/pool.a init_pool POOL10 pyr64k -> exit0
+POOL_INIT_OK profile=pyr64k cap=65536 res_focus=8192 res_mid=8192
+B/pool.a inspect_slot POOL10 10 -> exit1 REFUSED reason=BAD_SLOT.
+Actual header POOL 65536 10 0 8192 8192 0 0 0. Both M3/M4 POOL_SLOTS=10,
+contradicts frozen test profile 16 and D30 P10.5, not a production cap ruling.
+[GF02] B/pool.a init_pool POOL pyr64k -> exit0 (same init output)
+B/pool.a coupled_admit_pyr POOL 0 FX/a1.cml.xml 1 0 100 FORGED -> exit0
+ADMIT_OK slot=0 off=0 len=211 tier=1 res_focus=8192 res_mid=8192 cycle=1
+B/pool.a mark_consumed POOL 0 -> exit0 CONSUMED_OK slot=0
+Repeat exact mark_consumed -> exit0 CONSUMED_OK slot=0
+B/pool.a coupled_tick POOL 1 -> exit0
+TICK_OK ticks=1 evicted=1 active=0 arena_used=0 res_focus=8192 res_mid=8192
+B/pool.a inspect_slot POOL 0 -> exit0
+SLOT_INFO slot=0 st=4 tier=1 off=0 len=0 consumed=1 age=1 epoch=100 name=FORGED
+No seal or real commit involved. Violates M02/M06/M07. Source: mod3
+do_coupled_admit_pyr L437-506 lacks sealed-store/cid/transaction proof;
+do_mark_consumed L597-609 sets flag without proof or duplicate refusal.
+[GF03] B/pool.a init_pool WRONGPOOL pyr64k -> exit0
+B/pool.a coupled_admit_pyr WRONGPOOL 0 FX/a1.cml.xml 1 0 100 WRONG -> exit0
+ADMIT_OK slot=0 off=0 len=211 tier=1 res_focus=8192 res_mid=8192 cycle=1
+B/commit.a commit_verified_actual WRONGPOOL FX/store_2row WRONG 2 FX/store_2row/capsule_00000002.cml.xml -> exit0
+COMMIT_OK batch=WRONG cid=00000002 consumed_slots=1 commits=1 sha256=221d4cce333f7fcedca36ed6a8e806667d5b3dcd3ad7eb195c2cdca6faad21f6
+B/commit.a status WRONGPOOL FX/store_2row -> exit0
+STATUS_OK cap=65536 used=211 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 tomb=0 empty=9 cycles=1 evictions=0 commits=1 chain_rows=2
+B/pool.a inspect_slot WRONGPOOL 0 -> exit0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=211 consumed=1 age=0 epoch=100 name=WRONG
+Native same_g WRONGPOOL/pool_arena.bin FX/a1.cml.xml exit0.
+Native same_g WRONGPOOL/pool_arena.bin FX/store_2row/capsule_00000002.cml.xml
+exit1 DIFF at offset 34. So actual wrong slot bytes consumed using unrelated
+sealed capsule. Source mod4 L259-341 verifies cap_file vs store only and
+matches slot by name, does not bind slot digest/draft/identity to seal.
+Local probe_log.txt SHA256 365942addce68185554cd445b04c6db184e9499675907885bdb7e5cf7621b4da.
+All observations from native executable, not host verdict.
+
+4. FROZEN CONTRACT AND BUILDER COVERAGE DISCREPANCIES
+[GF04] Source/documentary, not independently executed as full lifecycle:
+mod3 L124-226 loads/saves single pool_state.txt and pool_arena.bin,
+no A/B selection or full hash/geometry validation. D30 P10.1/2 requires
+A/B recovery with stationary survivor and durable eviction. Tick L510-577
+turns any consumed slot immediately into st4 with len0; no distinct
+intermediate compact state or absolute heartbeat/10/20 boundaries. It
+rewrites tombstone_<slot>.txt on reuse; no unique durable eviction ledger.
+Commit L337-339 ignores write result of last_commit.txt, overwrites prior
+receipt. These are specific existing M03/M04/M05/M06/M07 requirements.
+Builder run_stage3_bench.sh loops same draft under cyc_1..17 using
+mark_consumed instead of actual commit; one tick per loop. Builder's own
+final status cycles=17 evictions=17 commits=0 chain_rows=1. Not D30 P10.5
+17 distinct sealed/committed lifecycles or 68 separate admit/commit/tick
+commands; no P10.2 fault+admission geometry. Preserve smoke log but do not
+credit as P10.1..5. Equal logs are repeatable behavior, not correctness.
+[GF05] Builder P05f.1v2..3v2 commands test store473/orphan/tamper,
+not mutations of identity/epoch/reflection_state in valid v2 draft. D30
+requires three separate changed-field refusals on eligible v2 with prior
+bytes unchanged. Source mod2 L400-455 checks substring presence rather
+than ordered exact prompt/answer/identity structure; no resolved ref
+version binding on actual commit interface. Source-derived, not all
+negative cases executed. Reconcile to M01/M02 and P05f contract.
+[GF06] QA format PASS but records omit do_prepare_bundle_pyr,
+do_load_protected_pyr, do_coupled_admit_pyr, do_commit_verified_actual
+(confirmed absent in supplied records); descriptions boilerplate.
+Chart 5 requires per-function meaningful flow descriptions, complete
+inventory, validator alone does not establish completeness.
+Runner uses machine-specific paths, rm -rf, echoes rc without checking most
+expected outcomes and compares two logs; do not run unchanged on shared
+state. Preserve exact builder receipt and provide portable isolated
+native replay inputs/expected exits/byte comparisons. Do not use host
+compiler or system judge.
+
+5. DISPOSITION AND DISPATCH
+Build PASS and three P18a refusal controls credited. G1 acceptance HOLD
+on GF01-03 native counterexamples; GF04-06 concrete scope/coverage gaps.
+Neon sole repair owner: repair against existing D30/M30/M01-M09, not
+redefine forecast to match candidate. Start transaction binding, then
+recoverable memory state/16 descriptors and real lifecycle; restore full
+function records; run actual frozen P01-P24 where applicable and preserve
+all failed and positive receipts. Work/Momma independently reproduce
+bounded GF01-03 and review exact M01-M09 coverage, no competing candidate;
+Momma finish existing A19-02 receipt separately. Candidate ZIP currently
+Architect-uploaded; request reachable exact source-only packet/commit,
+no substitute repack. S09-07 unwaived, P23 G3_HOLD, WO04 prep only, 06C/07C
+held. No new policy, no merges, no STONE changes, no production release.
+Full P01-P24 battery, actual interruption/power-loss, all state comparisons,
+and independent team replay not complete. No assertion that G1 passed.
