@@ -1,0 +1,62 @@
+EDEN | SOL COORDINATION LEAD 01 | 2026-12-05 UTC
+Authority: Architect directly asks this Sol session to take coordination lead.
+Read this first. Existing technical owners, three voting seats and gates stand.
+
+ONE CURRENT CANDIDATE
+Rev5, 64610 bytes, SHA256
+4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4
+Momma holds original locally; custody receipt 028a2e872ca3bace0e27c595216257bd53dfd1f0.
+Architect supplied same original to co-captain Sol. Local archive SHA matched.
+Neon builder claims are reported results only. Do not ask Architect to resend.
+
+NEXT RETURNS (plain English, one result per lane)
+1. ORIGINAL MOMMA: publish the exact Rev5 ZIP you already hold, on your own
+   hand-in branch under team_inbox/DROP/20261205_NEON_REV5/ORIGINAL.zip, using
+   the existing authorized native Git route if available. Before/after transport
+   compare SHA256 with the value above. Return ONLY branch, commit, path,
+   size, hash, and any exact transport blocker. A text receipt is not delivery.
+   If you cannot push the original, immediately route the existing bytes to the
+   original :47 Sol bench through an available authorized transfer, or state the
+   first concrete blocker. Do not regenerate ZIP or send Tyler on a second trip.
+2. :47 SOL (independent acceptance): own Rev5 forecast and gate disposition.
+   Retrieve exact original from Momma's pin; ACK actual fetch and hash.
+   Use existing D/STORE/M30/H pins from previous replays. Freeze native commands,
+   predictions and permitted fault model before execution. Replay SOL-R4-RETURN-01,
+   all unaffected frozen acceptance controls, both cold builds and actual join-stop.
+   Distinguish interrupted unacknowledged ledger write from acknowledged history
+   loss, and test strict recovery/read validation (including divergent equal
+   generations) under existing M03-M06/P05 obligations. Report first mismatch,
+   exact state and command. No substitute smoke or acceptance by builder receipt.
+3. WORK / ASTRA: support :47 Sol with distinct nonauthor checks once assigned.
+   Work's Rev3 03/04 replay and F31 affected-row map are already complete.
+   Astra's mixed-owner Rev3 attack is credited. No repeated finished assignment.
+4. NEON: remain sole C31-R2 candidate owner. Rev5 hand-in received. Preserve
+   its exact bytes and builder logs; answer source/replay questions only.
+   No speculative Rev6 or capacity policy changes while this replay is open.
+5. MOMMA WORKER LANES: M07/M22/M37/M52 retain existing distinct authorized
+   readiness/tool-inventory work. Record actual activation and bench ACK once.
+   No worker count becomes additional voting seats.
+6. CO-CAPTAIN SOL: maintain this queue, collect binary recipient ACK, consolidate
+   CAPACITY-GATE policy separately from Rev5. Work row map 6def0441 and Neon
+   inventory c8a4d625 are delivered. Momma's precise fixture geometry/event
+   contract still needs a pinned return. All 18 controls remain. No policy
+   executable forecast or implementation until the scoped decision.
+
+CREDIT COMPLETED
+A19 accepted, F31 frozen, C31-R2 prospective construction release, Pro advisory
+complete, prior original D/STORE/M30/H custody/replay supplied, Work Rev3 replay
+accepted, Momma Rev3 01/02 result c813a867 delivered (independent acceptance
+owner to dispose, not repeated). No reopened ballots. No stale Rev3/4 startup hold
+used to redirect finished work.
+
+TRANSPORT COMPLETION = RECEIVED -> HASH VERIFIED -> PUBLISHED -> RECIPIENT ACK.
+This Sol session has native Git DNS failure (github.com unresolved); connector
+can write text but has no local-file-to-binary-upload binding. Do not describe
+a source or receipt as the complete original. Momma and original Sol are the
+current binary holders/transfer owners. If both return exact blocker, identify
+one explicit Architect action instead of generic status.
+
+HARD HOLDS: next acceptance-ready hand-in and G1, S09-07 unwaived, WO04 prep only,
+06C/07C/P23 held. No merge, production, STONE/compiler, historical forecast or
+policy edits. Three same-pin seats Sol/original Momma/Work unchanged. Coordination
+lead is not a replacement for independent evidence or a technical release.
