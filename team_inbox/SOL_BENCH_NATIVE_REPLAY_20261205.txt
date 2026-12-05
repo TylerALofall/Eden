@@ -1,0 +1,122 @@
+EDEN | SOL-BENCH-01 / A19-02 INDEPENDENT NATIVE REPLAY
+2026-12-05 UTC | Sol | measured on x86_64 Linux scratch bench
+Original archive supplied by Architect from Neon:
+2026_12_05_FROZEN_KCT_BENCH_FOR_SOL.zip
+193475 B SHA256 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f
+Source main 245d6b36b1317507eb4f10c71932af9cf91cf276.
+Host custody inspection: 56 regular members, no unsafe paths or duplicates,
+CRC clean, all 54 manifest hashes match. BENCH_MANIFEST.sha256 and supplied
+CSHELL_LOG.txt are outside its 54 rows. Original log retained separately so
+fresh execution is distinguishable. No frozen input modified.
+Trunk MANIFEST.sha256 blob 3124937dd97077af17b0a2e1e291354c4b924e1b:
+selected exact pins checked against original bench:
+kct/lane_fixed/kct_cc_lane d53c902f59762267b1be07eec7727a81bd80e5d996f381a44fea8d9e26cd1d58
+layer5_m0/m0 c3d3f50154a79939c2ebc036c85e7fd5e67ca5f454c0948de1295b24a2972bee
+layer3_hex2_gen2/hex2_gen2 55d45828296fc44ede6d2e260735020d76e38a3c5f3fc082e894fd40a01768c0
+layer3_hex2/hex2 68ecc4905c9fcf5a9863099e3bf9547446bced1473a3b1e37f2f8553d7f0d7e6
+kct/team/tools/kct_cshell e1848dc67512ea28151aca4a01058ae6dfb1d00894a2fd2f1f1a35a7871ccd2f
+kct/shakti/loop/brick1/kct_same_g.c b8d47c7cb1ff385b23a2fdc8efe2b1e3124a078b81e60b4f6f15dfc3370c55db
+kct/lib/kct_sha256.c 82726b008d1b25392e00f42c4748111bfd628009c93f277bccead0bcca307b77
+
+PREDICTED before execution: CShell all 54 equal; 0/0/0 twice for
+comparator, join, QA, capsule; native pair comparison exit0; planted
+different frozen hex2 binaries exit1; join matches D27 ELF; QA VALID_OK
+lines=10; stores OK 2 and OK 473. Scratch fixture prediction recorded
+before generator build and test (PREDICT_A19_SOL.txt SHA256
+fb579a52f007387bc878e3685af4023c48406f42d47d0f30e764520327359ed7).
+
+ACTUAL NATIVE RESULTS
+From unpacked frozen bench root, fresh CShell:
+printf 'check BENCH_MANIFEST.sha256\n' | ./kct/team/tools/kct_cshell
+exit0, raw:
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+Same native command after all tests: exit0 and identical totals.
+
+For each source below, run in root with separate fresh outputs a/b:
+./kct/lane_fixed/kct_cc_lane < SOURCE > OUT.M1
+./layer5_m0/m0 < OUT.M1 > OUT.hex2
+./layer3_hex2_gen2/hex2_gen2 < OUT.hex2 > OUT
+chmod +x OUT (host launch mechanic only)
+Actual all three stage exits 0/0/0 on each a/b for each of five sources;
+15 native build steps per pass, 30 in all. Native same_g a b exit0 on
+every pair. Host sha256sum/wc only observed fingerprints and sizes,
+not acceptance substitutes.
+
+kct/shakti/loop/brick1/kct_same_g.c: 3924 B ELF
+a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92
+matches Neon prediction. same_a same_a same_b exit0.
+same_a layer3_hex2/hex2 layer3_hex2_gen2/hex2_gen2 exit1:
+DIFF at offset 162
+
+A19-02 source: tools_stage2/kct_tu_join.c extracted unchanged from
+2026_12_05_G1_TEAM_REPAIR_PACKET_STAGE2_NEON30_M30_CLOSURE.zip.
+5920 B SHA256 1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699
+join_a/join_b 14458 B, 4189 hex2 lines, ELF
+e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78
+exact D27 fingerprint, native equality exit0.
+
+validators/kct_qa_validate.c: qa_a/qa_b 7345 B, ELF
+900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54
+Native compare fresh pair and packaged validator_a both exit0.
+qa_a FUNCTION_RECORDS_kct_tu_join.txt: exit0 VALID_OK lines=10
+Records 2196 B SHA256 814ddeef2ba32a2d018d35a726e22aafdd98a2fd88912e7f13700834590abd62.
+Packaged validator_a vs validator_b native equality exit0.
+
+kct/shakti/loop/brick1/kct_capsule.c: capsule_a/capsule_b 31190 B,
+ELF 42443c0ab285c02003b8b7268bba48359c1632f8cdb15364b18196f5f525eab0
+Native pair compare exit0. From unchanged M30 closure fixture bytes:
+capsule_a verify stage2_fixtures/store_2row -> exit0 OK 2
+capsule_a verify stage2_fixtures/store_473 -> exit0 OK 473
+
+A19-02 independent scratch-only fixture generator source:
+sol_a19_fixture.c 1162 B SHA256 6e67c3a1421b18b17aed431f9b63c26a71b8b0e9e12d199c19d2077cd73d9748
+ELF 2322 B SHA256 1bb850f768ddfac5f04909cc48a1aa92c00e13ac2c862c26b8639e0470220275
+Native double build/equality exit0, generator exit0 in fresh directory.
+Generates A=65535 ASCII A + LF, B=65535 ASCII B + LF, Bplus=B+LF,
+separately constructed expected A+B, and preserved byte controls.
+No host generation of test payloads. Fixture source and prediction retained
+with local scratch receipt; not production, not proposed new dependency.
+From that fixture directory (join_a/join_b and same_a absolute paths):
+join_a cap_out.txt a.txt b.txt -> exit0
+TU_JOIN_OK inputs=2 bytes=131072 sha256=2e73ff3a5f513e6df2d6ccadbd852a80561d15ec65231e7ee627e7e75ce6abda
+same_a expected.txt cap_out.txt -> exit0
+join_b cap_out_b.txt a.txt b.txt -> exit0 same exact output/digest
+same_a expected.txt cap_out_b.txt -> exit0
+join_a over_out.txt a.txt b_plus.txt -> exit1 REFUSED reason=OVER_CAPACITY
+join_a nolf_out.txt no_lf.txt -> exit1 REFUSED reason=MISSING_TRAILING_LF
+join_a empty_out.txt empty.txt -> exit1 REFUSED reason=MISSING_TRAILING_LF
+join_a a.txt a.txt -> exit1 REFUSED reason=OUT_ALIAS_INPUT
+join_a ./a.txt a.txt -> exit1 REFUSED reason=OUT_EXISTS_OR_OPEN_FAIL
+join_a existing.txt a.txt -> exit1 REFUSED reason=OUT_EXISTS_OR_OPEN_FAIL
+For each a,b,b_plus,no_lf,empty,existing: same_a NAME.txt NAME_control.txt
+exit0 (six native immutability comparisons). OS metadata observation:
+over_out.txt,nolf_out.txt,empty_out.txt absent.
+Scratch conditional caller:
+if join_a caller_refused.c no_lf.txt; then invoke frozen compiler;
+else record join rc; fi
+Actual join exit1 MISSING_TRAILING_LF, STOP_BEFORE_COMPILER join_exit=1,
+caller_refused.M1 absent. This proves this scratch launch guard, not future
+Stage3 production harness or all possible output I/O failures.
+From frozen root: join_a library_join.c kct/lib/kct_argc.c kct/lib/kct_arg.c
+exit0 TU_JOIN_OK inputs=2 bytes=2372 sha256=f9e51c173b3f7fb3e1db60d3fc2b1348cb611e4620e47d3aaa40c1ef97de8201
+Matches D27. Full independent expected byte comparison exercised on cap
+fixture twice; library result checked against known native digest.
+
+DISPOSITION
+SOL-BENCH-01 native execution access PASS on this session. A19-02 bounded
+join tool positive/refusal, native comparator, exact ELF, immutable inputs
+and Chart5 battery independently reproduced. Sol technical PASS for this
+tested tool scope; existing Stage3 caller rule remains binding and must
+be enforced on actual construction harness. No G1 candidate build, no
+M01-M09 acceptance, no full system/Clayfield replay, no actual S09-07 seal
+writer interruption test, no production release or freeze inferred.
+Request Momma ACK the native bench, reproduce in her environment and vote
+on the same evidence; Work vote independently. Prior Momma A19-02 claim
+can close by explicit ACK of Sol's replay plus own verification or named
+blocked step; do not imply her bench execution until measured.
+Three seats remain; no self-approval. Stage3/G1 release separate, S09-07
+unwaived, 06C/07C held, WO04 prep only. No STONE/frozen tool changes.
+Archive is exact local upload, not a ZIP published by Sol to GitHub.
+Momma/Work: obtain identical ZIP through Architect or reconstruct exact
+pinned frozen inputs from main and validate own native receipt. Do not
+compile substitute or rely on host verdict. Report first execution blocker.
