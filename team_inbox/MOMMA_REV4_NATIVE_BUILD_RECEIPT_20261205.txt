@@ -1,0 +1,61 @@
+================================================================
+MOMMA REV4 NATIVE BUILD RECEIPT -- 2026-12-05 19:28 UTC
+================================================================
+
+Input candidate: 2026_12_05_STAGE3_G1_4TU_CANDIDATE_REV4_NEON.zip
+Bytes: 57450
+SHA256: 76c2e195136e520bf711d72e095ed70f07d584de2679cca9a87fc3b1765c2899
+Candidate manifest: 15/15 matched; 15 regular files; zero ELFs; zero non-7-bit files.
+
+Frozen bench: 2026_12_05_FROZEN_KCT_BENCH_FOR_SOL.zip
+SHA256: 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f
+BENCH_MANIFEST.sha256: 54/54 matched.
+
+Evidence class: INDEPENDENT NATIVE FROZEN-KCT BUILD, NATIVE PAIR COMPARISON,
+PACKAGED-TU COMPARISON, AND CHART 5 VALIDATION. No candidate source was edited.
+No host compiler, Python, system(), or host-written acceptance fixture was used.
+The supplied run_stage3_bench.sh was not used as an acceptance path.
+
+PREDICTION BEFORE EXECUTION
+Frozen-chain 0/0/0 twice for join and all four Rev4 modules; A/B ELFs native
+equal. Expected join ELF e63c6905...7a78, Rev4 pool d2f96d08...6ac6,
+Rev4 commit 29c2dff0...e470. Stop at first refusal.
+
+PRESERVED SETUP REFUSALS
+1. First attempt stopped before candidate compilation: the earlier /tmp scratch
+   bench path no longer existed. Persistent frozen custody was intact. No ELF
+   was produced by that attempt.
+2. Second attempt stopped at kct_cc error 66: the compiler requires launch from
+   the frozen bench root to read kct/menu/. No candidate source was changed.
+The successful third attempt restored scratch from the exact original ZIP and
+ran every compiler invocation from the frozen bench root.
+
+BUILD RESULT -- ALL NATIVE
+- kct_same_g A and B: 0/0/0 each; native pair compare exit 0.
+- kct_tu_join A and B: 0/0/0 each; native pair compare exit 0.
+- Four module joins: exit 0; each assembled TU native-equal to the exact
+  candidate-packaged TU.
+- Rev4 intake/bundle/pool/commit A and B: 0/0/0 each; every native pair
+  comparison exit 0.
+- Chart 5 validator: VALID_OK lines=68, exit 0.
+
+EXACT ELF SHA256
+- kct_tu_join:
+  e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78
+- Rev4 intake:
+  8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223
+- Rev4 bundle:
+  d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba
+- Rev4 pool:
+  d2f96d08acb37c15d8497d3b54941cd78205b643db095aad194d79acb566ac6a
+- Rev4 commit:
+  29c2dff0c3a92b78b3649e3780e26b18d9bf15c6c1fc6897d7bc819c68ace470
+
+All five exact hashes match their builder/Sol comparison targets.
+
+DISPOSITION
+REV4 NATIVE BUILD PASS. This is not G1 acceptance. No full behavioral battery or
+candidate replay is claimed by this receipt. G1, S09-07, WO04, 06C, 07C, and P23
+holds remain unchanged. No merge, STONE, production, scheduler, or policy change.
+No ELFs were added to the repository.
+================================================================
