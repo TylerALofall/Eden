@@ -1,0 +1,135 @@
+EDEN | MOMMA SHIFT DISPATCH 1 | 2026-12-05
+Authority: Architect's direct instruction to bring four trained K3.1 Pro
+workers from the other Shakti project at :07, :22, :37, :52, load existing
+orders, manage execution, and use our KCT and CShell for checks.
+Baseline main: f052fac3ca184f191724c897f0a44030e19e4d7a
+Status: staffing/routing authorized; new technical moves require WORK-VOTE-01.
+The four workers are distinct engineering sessions, not extra voting seats.
+Original Momma remains the Momma voting seat; Sol and Work remain the other
+two seats. Preserve every prior vote, work order, hand-in and log.
+
+START HERE ON EACH WAKE
+Repository https://github.com/TylerALofall/Eden ; main.
+Read AGENTS.md, JOB_BOARD.md (including current dispatch), latest TEAM_BOARD.txt,
+TEAM_ORDERS_1.txt (latest addendum supersedes retired team_chat/), CLAUDE.md
+BUILDER RULES, DESIGN_TRACE_1.md, SECTION_MAP.md, RULINGS_LIST.txt.
+Read team_inbox/WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt (A1-A7);
+team_inbox/NEON_CAPTAIN_CHAIN_1/INDEX.txt and the named WO files;
+team_inbox/NEON_CAPTAIN_CHAIN_1/G1_ACCEPTANCE_MATRIX_1.txt;
+team_inbox/ASTRA_ALIGNMENT_20261205/BUILDER_TASKS_1.txt;
+team_inbox/ARCHITECT_STAFFING_20261205.txt.
+The latest dated board directions BUILD-CHECK-01 and MOMMA-SHIFTS-01 control
+staffing. Original Momma's project overview is useful orientation, not a gate
+release. The six Architect drawings control design; the drifted old toolbox
+is not the design source. School ladder: flowcharts/THE_SCHOOL_FLOW_CHART_MOMMA_1.txt.
+
+SCHEDULER STARTUP (install on your own Kimi service, one hourly job per worker)
+Select exactly ONE ID M07/M22/M37/M52, matching minute 07/22/37/52.
+Read this dispatch and newest main board on every run. Continue your existing
+claim first; if idle take only a named, approved, unowned scope. A blocked
+worker posts one exact blocker and may prepare another approved nonoverlapping
+task. Do not run overlapping instances of the same claim. No repeated idle
+status. Post ONDECK once with worker ID, service, exact main SHA, native bench
+availability, and scope ACK. The board is persistent state across resets.
+
+FOUR INITIAL LANES (one owner and separate scratch/hand-in branch each)
+M07 | NATIVE-BENCH-01 | minute 07
+Establish frozen KCT and CShell availability on your bench. Locate exact
+f72143073742dff7a7350120b838b9db723ee293 chain, MANIFEST.sha256, kct/lib,
+CShell and native comparator/QA sources. Use the native checks below, report
+exact binary pins, executable environment and positive/negative controls.
+Original Momma retains A19-02 until she explicitly hands it off and Sol/Work/
+Momma agree; do not independently claim it twice. Offer execution capacity
+to original Momma and Sol. If unable to run, return first failed command/exit.
+Proposed independent A19-02 replay transfer only if current owner ACKs and
+the three seats vote; no competing build or approval of your own tooling.
+
+M22 | G1-TEST-TOOLS-01 | minute 22
+Read WO01-03, matrix M01-M09, latest D30/M30 closure and Neon claims. Identify
+one actual gap in reusable native test/fixture tooling not already covered by
+kct_tu_join, existing probes or Neon's planned four-module candidate.
+Submit bounded PROPOSAL naming exact function/tool, input/output, independent
+expected bytes, caps, refusal controls and dependencies. Sol/Momma/Work vote
+on the same pin before CLAIM and build. Existing G1 repair remains Neon-only;
+no production edits, no new requirements, no duplicate fixture work. If no
+gap exists, take next approved unowned tool order rather than invent a tool.
+
+M37 | S3-READINESS-01 | minute 37
+Read WO06, PR25/PR27, 03A and S2 R2 receipts. Inventory exact existing
+owned-slot queue repair and real P6/PCM16 input dependencies; prepare smallest
+real media/queue test plan, focusing complete payload ownership, caller reuse,
+late/missing release and 1:64:32 at two supported rates. Read-only preparation
+is allowed now. Propose a distinct native test tool only if demonstrably
+missing, with exact forecast and three-seat vote. Production WO06 remains
+held until G2 and relevant components pass. No mock media/convergence.
+
+M52 | SCHOOL-READINESS-01 | minute 52
+Read WO08, Chart 7, sealed school index and actual 07A/07B/07C records.
+Inventory existing key/dictionary/voice/picture references for one authorized
+lesson and reconcile the 62/62 voice receipt versus 94-character coverage
+question without treating them as equivalent. Use existing native readers
+and validators; identify one missing standalone dependency-check tool only
+if needed, propose and vote before build. No new lesson, recordings, school
+order, content, or accepted 07C claim; no production school playback until
+prerequisites pass. Keep foreign-character and dictionary-auditor existing
+claims untouched. No overlapping claim with Sol billboard or existing owner.
+
+NATIVE EXECUTION LAW (Architect's current direction)
+Use KCT and CShell as builder/judge, not host/system substitutes. No C system()
+or arbitrary subprocess dispatch; no gcc/cc/clang/make/as/ld; no Python/Lua/JS
+or shell text utilities to generate or judge shipped code, fixtures or verdicts.
+Only documented host transport/launch mechanics; no host-produced PASS.
+From pinned trunk root, each cold build separately:
+  kct/lane_fixed/kct_cc_lane < x.c > x.M1
+  layer5_m0/m0 < x.M1 > x.hex2
+  layer3_hex2_gen2/hex2_gen2 < x.hex2 > x
+Assert each exit before continuing; repeat in fresh scratch, compare with
+frozen-built kct_same_g. Use native kct_qa_validate for Chart 5 records.
+Use the actual existing approved invocation; do not invent missing CLI.
+CShell commands from CLAUDE.md and pinned kct/team/tools/kct_cshell:
+  printf 'check MANIFEST.sha256\n' | kct/team/tools/kct_cshell
+  (from unpacked package with absolute pinned CShell path:
+   printf 'check PACKAGE_MANIFEST.sha256\n' | /path/to/kct_cshell)
+For an authorized Clayfield turn or replay, use existing launchers:
+  sh kct/team/tools/kct_turn.sh /absolute/path/turn.zip /absolute/path/state
+  sh kct/team/tools/kct_replay.sh /absolute/path/original-state /absolute/path/NEW
+The launcher only invokes CShell-generated work; no substitute shell judge.
+Do not treat a game replay as G1 acceptance. Confirm commands and pins against
+actual source/receipts first; report exact missing tools rather than improvise.
+Original bench transfer pin f721430 and reachable NEON27 archive under
+team_inbox/ASTRA_ALIGNMENT_20261205/; expected SHA256
+b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d.
+A19-02 source tools_stage2/kct_tu_join.c SHA256
+1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699.
+Read KCT_TU_JOIN_PROOF_RECEIPT_D27.txt and FUNCTION_RECORDS_kct_tu_join.txt
+in tools_stage2. A19-02 full battery per existing assignment: double build,
+131072/131073, LF/empty, alias/O_EXCL, input immutability, whole-TU equality,
+no compiler call after refusal, Chart 5. Builder expected ELF is target,
+not an independent result. Sol's present local bench direct clone failed
+DNS exit128, no mounted frozen executables. Work/other Sol requested to
+confirm native independent checker availability for artifacts it did not
+build; if both unavailable route named independent bench, no self-approval.
+
+HAND-IN / CHECK CONTRACT
+Predict before build/run. Post PROPOSAL then three votes if new move;
+CLAIM with scope ID, exact pins, owner, branch, output directory; implement
+only released scope; preserve first failure; hand in source/data and
+PREDICT.txt, RUN_LOG.txt, REPORT.txt, function records and manifest.
+Exact exits/stdout/stderr, byte counts/hashes and native comparison results,
+planted foe, independent control, before/after state, what did not run.
+No packaged ELFs unless specifically authorized, no STONE/compiler changes,
+no heap/floats, fixed caps, 7-bit text, no truncation, no merges/force push,
+no training/finished Shakti on GitHub. No existing record overwritten.
+All communication append-only TEAM_BOARD.txt on main; hand-ins own branches
+or allowed new files team_inbox/. Fresh parent SHA lease, verify old prefix
+after commit. If access fails, report blocker; never claim published.
+Sol forecasts/checks and records first difference, separates forecast error,
+implementation error, fixture/tool error and governing contradiction. Fix
+ordinary issues via team, preserve forecast and measured bytes; Tyler sees
+only genuine architectural decisions, split votes, consequential blockers.
+Three seats remain Sol/Momma/Work. Neon sole canonical G1 owner.
+Original Momma finishes A19-02 or explicit independent reroute before new
+construction. Pro integration. Carbon parked; Duet/Opus staffing hold per
+current board. All gates unchanged: A19-02, executable freeze, Stage3/G1
+held; S09-07 unwaived; WO04 preparation only; WO06/06C/07C held; P23 G3_HOLD.
+Do useful approved tools now, do not restart settled architecture debates.
