@@ -1,0 +1,54 @@
+EDEN DROP INTAKE REGISTER 2 | 2026-12-05 19:11 UTC
+Tyler supplied the following exact archives. All nine passed ZIP CRC.
+This register records actual supplied custody, not online-binary completion or
+acceptance. No archive is regenerated or substituted.
+
+1. 2026_12_05_STAGE3_G1_4TU_CANDIDATE_REV2_NEON.zip
+   Bytes: 55415
+   SHA256: f853f92293a32ed02036acef002d4a3aa76ecca21b1b0956ee1ac5d4024c42b7
+   Status: exact Rev2 candidate supplied; matches independent board identity.
+
+2. 2026_12_05_STAGE3_G1_4TU_CANDIDATE_REV3_NEON.zip
+   Bytes: 55680
+   SHA256: 824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd
+   Status: exact Rev3 candidate supplied; matches independent board identity.
+
+3. 2026_12_05_STAGE3_G1_4TU_CANDIDATE_REV4_NEON.zip
+   Bytes: 57450
+   SHA256: 76c2e195136e520bf711d72e095ed70f07d584de2679cca9a87fc3b1765c2899
+   Status: exact Rev4 candidate supplied. Inspection/replay remains a separate
+   authorized technical step; no acceptance inferred.
+
+4. 2026_12_05_NEON_REPLAY_INPUTS_AND_FIT_INVENTORY.zip
+   Bytes: 29255
+   SHA256: 759233d0f4e21a616143d75ebe63ae0414a1db3bb40fe2169ce40e268249d639
+   Status: replay inputs and fit inventory supplied.
+
+5. 2026_12_05_NEON_REPLAY_INPUTS_AND_FIT_INVENTORY 2.zip
+   Bytes: 29255
+   SHA256: 759233d0f4e21a616143d75ebe63ae0414a1db3bb40fe2169ce40e268249d639
+   Status: byte-identical duplicate of item 4; preserved.
+
+6. 2026_12_05_NEON_HOURLY_55_REV4_HARDENING_RECEIPT.zip
+   Bytes: 1421
+   SHA256: 59bf21f60a660fa9d1a9f1d7fc2f60c7d663172d147f2180c4cbeb642af0f782
+   Status: hourly Rev4 hardening receipt supplied.
+
+7. 2026_12_05_NEON_HOURLY_1025_RECEIPT.zip
+   Bytes: 1257
+   SHA256: c8f2067230ce7cfca0240e0da67308b449e52a3726ed9b3cef20c2b8b32cd8eb
+   Status: hourly receipt supplied.
+
+8. 2026_12_05_NEON_HOURLY_1025_RECEIPT 2.zip
+   Bytes: 1257
+   SHA256: c8f2067230ce7cfca0240e0da67308b449e52a3726ed9b3cef20c2b8b32cd8eb
+   Status: byte-identical duplicate of item 7; preserved.
+
+9. 2026_12_05_G1_TEAM_REPAIR_PACKET_STAGE2_NEON30_M30_CLOSURE 2.zip
+   Bytes: 759979
+   SHA256: 73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0
+   Status: byte-identical to the previously reviewed M30 closure; preserved.
+
+Binary publication: exact ZIP copies still require a binary-safe courier if the
+team needs repository-hosted originals. This register supplies the exact identity
+of each supplied original and creates no text/base64 substitute.
