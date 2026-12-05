@@ -1,0 +1,99 @@
+<item name="capsule">
+<item name="identity" value="bundle_P1"/>
+<item name="version" value="2"/>
+<item name="epoch" value="100"/>
+<item name="batch_id" value="P1"/>
+<item name="reflection_state" value="immediate_lt"/>
+<item name="ctx_sha256" value="af9070cd6020719f90466c1e33fa6c260f92e55e45c2c03ad8dad83815f81d4e"/>
+<item name="context_bundle">
+<item name="e1" value="SUBMIT dest=8 id=101 len=15 -&gt; OK"/>
+<item name="e2" value="DISPATCH id=101 -&gt; OK rid=1"/>
+<item name="e3" value="DRAIN rid=1 for=101 status=OK text=heard 15 bytes beat 0 slot 2"/>
+<item name="e4" value="SUBMIT dest=8 id=102 len=15 -&gt; OK"/>
+<item name="e5" value="DISPATCH id=102 -&gt; OK rid=2"/>
+<item name="e6" value="DRAIN rid=2 for=102 status=OK text=heard 15 bytes beat 0 slot 4"/>
+<item name="e7" value="SUBMIT dest=8 id=103 len=15 -&gt; OK"/>
+<item name="e8" value="DISPATCH id=103 -&gt; OK rid=3"/>
+<item name="e9" value="DRAIN rid=3 for=103 status=OK text=heard 15 bytes beat 0 slot 6"/>
+<item name="e10" value="SUBMIT dest=8 id=104 len=15 -&gt; OK"/>
+<item name="e11" value="DISPATCH id=104 -&gt; OK rid=4"/>
+<item name="e12" value="DRAIN rid=4 for=104 status=OK text=heard 15 bytes beat 0 slot 8"/>
+<item name="e13" value="SUBMIT dest=8 id=205 len=16 -&gt; OK"/>
+<item name="e14" value="DISPATCH id=205 -&gt; NOTED"/>
+<item name="e15" value="SUBMIT dest=8 id=105 len=15 -&gt; OK"/>
+<item name="e16" value="DISPATCH id=105 -&gt; OK rid=5"/>
+<item name="e17" value="DRAIN rid=5 for=105 status=OK text=heard 15 bytes beat 0 slot 10"/>
+<item name="e18" value="SUBMIT dest=8 id=106 len=15 -&gt; OK"/>
+<item name="e19" value="DISPATCH id=106 -&gt; OK rid=6"/>
+<item name="e20" value="DRAIN rid=6 for=106 status=OK text=heard 15 bytes beat 0 slot 12"/>
+<item name="e21" value="SUBMIT dest=8 id=107 len=15 -&gt; OK"/>
+<item name="e22" value="DISPATCH id=107 -&gt; OK rid=7"/>
+<item name="e23" value="DRAIN rid=7 for=107 status=OK text=heard 15 bytes beat 0 slot 14"/>
+<item name="e24" value="SUBMIT dest=8 id=108 len=15 -&gt; OK"/>
+<item name="e25" value="DISPATCH id=108 -&gt; OK rid=8"/>
+<item name="e26" value="DRAIN rid=8 for=108 status=OK text=heard 15 bytes beat 0 slot 16"/>
+<item name="e27" value="SUBMIT dest=8 id=109 len=15 -&gt; OK"/>
+<item name="e28" value="DISPATCH id=109 -&gt; OK rid=9"/>
+<item name="e29" value="DRAIN rid=9 for=109 status=OK text=heard 15 bytes beat 0 slot 18"/>
+<item name="e30" value="CALL n=9 beat=0 slot=18 pending9=0"/>
+<item name="e31" value="SUBMIT dest=8 id=210 len=16 -&gt; OK"/>
+<item name="e32" value="DISPATCH id=210 -&gt; NOTED"/>
+<item name="e33" value="SUBMIT dest=8 id=110 len=15 -&gt; OK"/>
+<item name="e34" value="DISPATCH id=110 -&gt; OK rid=10"/>
+<item name="e35" value="DRAIN rid=10 for=110 status=OK text=heard 15 bytes beat 0 slot 20"/>
+</item>
+<item name="reflection">
+<item name="q1">
+<item name="prompt" value="Title the last 10 tool calls"/>
+<item name="answer" value="a01_capture_whole_slot9_experience"/>
+</item>
+<item name="q2">
+<item name="prompt" value="Summary"/>
+<item name="answer" value="a02_ingested_ten_ordered_calls"/>
+</item>
+<item name="q3">
+<item name="prompt" value="Did I finish - if no, the reason"/>
+<item name="answer" value="a03_batch_sealed_and_verified"/>
+</item>
+<item name="q4">
+<item name="prompt" value="Was it successful"/>
+<item name="answer" value="a04_outcome_matched_intent"/>
+</item>
+<item name="q5">
+<item name="prompt" value="If I was to redo it, what would I do different"/>
+<item name="answer" value="a05_ordered_capture_and_resume"/>
+</item>
+<item name="q6">
+<item name="prompt" value="Tools used"/>
+<item name="answer" value="a06_none_in_valid_path"/>
+</item>
+<item name="q7">
+<item name="prompt" value="What tools would have helped"/>
+<item name="answer" value="a07_zero_byte_drift_confirmed"/>
+</item>
+<item name="q8">
+<item name="prompt" value="What could Tyler have done different to help"/>
+<item name="answer" value="a08_nothing_omitted_from_bundle"/>
+</item>
+<item name="q9">
+<item name="prompt" value="What files did I save, and their paths"/>
+<item name="answer" value="a09_preserve_separate_seal_consume"/>
+</item>
+<item name="q10">
+<item name="prompt" value="Memories recalled that helped, by the epoch of the first memory in the batch"/>
+<item name="answer" value="a10_immutable_lt_and_whole_recall"/>
+</item>
+<item name="q11">
+<item name="prompt" value="Notes"/>
+<item name="answer" value="a11_awaiting_independent_replay"/>
+</item>
+<item name="q12">
+<item name="prompt" value="Meta tags for auto-search - shoot for 15"/>
+<item name="answer" value="slot9 whole_bundle cue_v1_set immediate_lt"/>
+</item>
+<item name="q13">
+<item name="prompt" value="Cross reference - override all additional memory sets to link this to:"/>
+<item name="answer" value="/store/capsule_00000001.cml.xml"/>
+</item>
+</item>
+</item>
