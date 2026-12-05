@@ -1,0 +1,590 @@
+diff --git a/Makefile b/Makefile
+index 64fa4d7..dc4d115 100644
+--- a/Makefile
++++ b/Makefile
+@@ -301,3 +301,9 @@ qemu-check: $(KERNEL_ELF) $(KERNEL_PANIC_ELF)
+ 
+ clean:
+ 	rm -rf $(BUILD_DIR)
++
++# Separate sealed output keeps the unsealed release and its pin intact.
++# Gate 3 consumes prequalified kernel objects, with a freshly assembled entry.
++.PHONY: gate3-kernel gate3-write-test
++gate3-kernel gate3-write-test:
++	@sh gate3/link.sh "$(EDEN_ROOT)" "$(VERIFY_TOOL)" "$(BUILD_DIR)" "$@" $(filter-out $(BUILD_DIR)/entry.o,$(KERNEL_NORMAL_OBJS))
+diff --git a/arch/x86_64/entry.S b/arch/x86_64/entry.S
+index 3a06e17..026d107 100644
+--- a/arch/x86_64/entry.S
++++ b/arch/x86_64/entry.S
+@@ -27,16 +27,16 @@
+  *    `boot_info_record`, and jumps to `kmain(&boot_info_record)`.
+  */
+ 
+-#define MB2_HEADER_MAGIC     0xE85250D6
+-#define MB2_ARCH_I386        0
+-#define MB2_LOADER_KIND_MB2  1
++.equ MB2_HEADER_MAGIC, 0xE85250D6
++.equ MB2_ARCH_I386, 0
++.equ MB2_LOADER_KIND_MB2, 1
+ 
+-#define CR0_PG               (1 << 31)
+-#define CR4_PAE              (1 << 5)
+-#define MSR_EFER             0xC0000080
+-#define EFER_LME             (1 << 8)
+-#define PTE_PRESENT_RW       0x03
+-#define PDE_PRESENT_RW_HUGE  0x83
++.equ CR0_PG, (1 << 31)
++.equ CR4_PAE, (1 << 5)
++.equ MSR_EFER, 0xC0000080
++.equ EFER_LME, (1 << 8)
++.equ PTE_PRESENT_RW, 0x03
++.equ PDE_PRESENT_RW_HUGE, 0x83
+ 
+ .section .multiboot2, "a", @progbits
+ .align 8
+@@ -107,6 +107,10 @@ _start:
+     addl $8, %edi
+     loop .Lfill_pd
+ 
++.ifdef SHAKTI_GATE3
++    call gate3_map_night
++.endif
++
+     /* 4. Load CR3 with physical address of boot_pml4 */
+     movl $boot_pml4, %eax
+     movl %eax, %cr3
+@@ -120,11 +124,17 @@ _start:
+     movl $MSR_EFER, %ecx
+     rdmsr
+     orl  $EFER_LME, %eax
++.ifdef SHAKTI_GATE3
++    orl $0x800, %eax              /* EFER.NXE */
++.endif
+     wrmsr
+ 
+     /* 7. Enable Paging (PG) in CR0 */
+     movl %cr0, %eax
+     orl  $CR0_PG, %eax
++.ifdef SHAKTI_GATE3
++    orl $0x10000, %eax            /* CR0.WP */
++.endif
+     movl %eax, %cr0
+ 
+     /* 8. Load 64-bit GDT and far-jump to 64-bit code segment (selector 0x08) */
+@@ -171,6 +181,15 @@ long_mode_entry:
+     decl %ecx
+     jnz .Lfill_idt
+ 
++.ifdef SHAKTI_GATE3
++    leaq boot_idt+14*16(%rip), %rdi
++    leaq gate3_pf(%rip), %rax
++    movw %ax, (%rdi)
++    shrq $16, %rax
++    movw %ax, 6(%rdi)
++    shrq $16, %rax
++    movl %eax, 8(%rdi)
++.endif
+     lidt idt64_desc(%rip)
+ 
+     /*
+@@ -198,6 +217,10 @@ long_mode_entry:
+     movq %rcx, 40(%rdi)
+ 
+     /* Call kmain(&boot_info_record); call pushes 8-byte return address so %rsp % 16 == 8 */
++.ifdef SHAKTI_GATE3
++    call gate3_pre_main
++    leaq boot_info_record(%rip), %rdi
++.endif
+     call kmain
+ 
+ .global arch_panic_halt
+@@ -283,3 +306,7 @@ boot_stack_bottom:
+ boot_stack_top:
+ 
+ .section .note.GNU-stack,"",@progbits
++
++.ifdef SHAKTI_GATE3
++.include "gate3/early.S"
++.endif
+diff --git a/gate3/early.S b/gate3/early.S
+new file mode 100644
+index 0000000..e4096e5
+--- /dev/null
++++ b/gate3/early.S
+@@ -0,0 +1,168 @@
++/* Included by the actual Multiboot entry; same translation unit as boot_pd. */
++.section .text
++.code32
++gate3_map_night:
++    pushal
++    movl $0x80000000, %eax
++    cpuid
++    cmpl $0x80000001, %eax
++    jb .Lgate3_unsupported
++    movl $0x80000001, %eax
++    cpuid
++    btl $20, %edx
++    jnc .Lgate3_unsupported
++    movl $__night_start, %ebx
++    andl $0xffe00000, %ebx
++    movl $__night_pts, %edi
++.Lgate3_region:
++    movl %ebx, %edx
++    shrl $21, %edx
++    movl %edi, %eax
++    orl $3, %eax
++    movl %eax, boot_pd(,%edx,8)
++    movl $0, boot_pd+4(,%edx,8)
++    movl $512, %ecx
++.Lgate3_page:
++    movl %ebx, %eax
++    orl $3, %eax
++    xorl %edx, %edx
++    cmpl $__night_start, %ebx
++    jb .Lgate3_emit
++    cmpl $__night_end, %ebx
++    jae .Lgate3_emit
++    andl $-3, %eax
++    movl $0x80000000, %edx
++.Lgate3_emit:
++    movl %eax, (%edi)
++    movl %edx, 4(%edi)
++    addl $8, %edi
++    addl $4096, %ebx
++    loop .Lgate3_page
++    testl %ebx, %ebx
++    jz .Lgate3_mapped
++    cmpl $__night_end, %ebx
++    jb .Lgate3_region
++.Lgate3_mapped:
++    popal
++    ret
++.Lgate3_unsupported:
++    cli
++    hlt
++    jmp .Lgate3_unsupported
++
++.code64
++gate3_pre_main:
++    /* The caller has already saved the Multiboot registers in boot_info. */
++    subq $8, %rsp
++    call shakti_serial_init
++    addq $8, %rsp
++    leaq __light_start(%rip), %rax
++    pushq %rax
++    leaq __night_payload_start(%rip), %rax
++    pushq %rax
++    pushq $__light_size
++    /* KCT's stack ABI pushes arguments from first to last. */
++    call gate3_kct_verify
++    addq $24, %rsp
++    testq %rax, %rax
++    jnz .Lgate3_mismatch
++    leaq gate3_good(%rip), %rsi
++    call gate3_puts
++.ifdef GATE3_WRITE_TEST
++.global gate3_test_store
++gate3_test_store:
++    movb $0, __night_start(%rip)
++    leaq gate3_unexpected(%rip), %rsi
++    call gate3_puts
++    jmp arch_panic_halt
++.endif
++    ret
++.Lgate3_mismatch:
++    decq %rax
++    movq %rax, %r9
++    leaq gate3_bad(%rip), %rsi
++    call gate3_puts
++    movq %r9, %rax
++    call gate3_hex
++    leaq gate3_mask(%rip), %rsi
++    call gate3_puts
++    leaq __light_start(%rip), %rdi
++    leaq __night_start(%rip), %rcx
++    movzbl (%rdi,%r9), %eax
++    xorb (%rcx,%r9), %al
++    notb %al
++    call gate3_hex
++    jmp gate3_fault_end
++gate3_pf:
++    /* Interrupt gate has already cleared IF. Snapshot CR2 before logging. */
++    movq %cr2, %r9
++    movq (%rsp), %r10
++    movq 8(%rsp), %r11
++    leaq gate3_cr2(%rip), %rsi
++    call gate3_puts
++    movq %r9, %rax
++    call gate3_hex
++    leaq gate3_rip(%rip), %rsi
++    call gate3_puts
++    movq %r11, %rax
++    call gate3_hex
++    leaq gate3_err(%rip), %rsi
++    call gate3_puts
++    movq %r10, %rax
++    call gate3_hex
++gate3_fault_end:
++    leaq gate3_nl(%rip), %rsi
++    call gate3_puts
++    jmp arch_panic_halt
++gate3_puts:
++    lodsb
++    testb %al, %al
++    jz .Lgate3_return
++    call gate3_putc
++    jmp gate3_puts
++gate3_hex:
++    movq %rax, %rdi
++    movl $16, %r8d
++.Lgate3_digit:
++    rolq $4, %rdi
++    movl %edi, %eax
++    andl $15, %eax
++    cmpb $10, %al
++    jb .Lgate3_decimal
++    addb $7, %al
++.Lgate3_decimal:
++    addb $48, %al
++    call gate3_putc
++    decl %r8d
++    jnz .Lgate3_digit
++.Lgate3_return:
++    ret
++gate3_putc:
++    movb %al, %ah
++    movw $0x3fd, %dx
++    movl $100000, %ecx
++.Lgate3_tx:
++    inb %dx, %al
++    testb $32, %al
++    jnz .Lgate3_send
++    loop .Lgate3_tx
++    ret
++.Lgate3_send:
++    movb %ah, %al
++    movw $0x3f8, %dx
++    outb %al, %dx
++    ret
++
++gate3_kct_verify:
++    .incbin "verify-range.bin"
++.section .rodata
++gate3_good: .asciz "GATE3 PAIR OK\r\n"
++gate3_bad: .asciz "GATE3 MISMATCH offset="
++gate3_mask: .asciz " mask="
++gate3_cr2: .asciz "GATE3 PF CR2="
++gate3_rip: .asciz " RIP="
++gate3_err: .asciz " ERR="
++gate3_nl: .asciz "\r\n"
++.ifdef GATE3_WRITE_TEST
++gate3_unexpected: .asciz "GATE3 FAIL writable Night\r\n"
++.endif
+diff --git a/gate3/kct_elf_gate.c b/gate3/kct_elf_gate.c
+new file mode 100644
+index 0000000..58d85df
+--- /dev/null
++++ b/gate3/kct_elf_gate.c
+@@ -0,0 +1,96 @@
++/* kct_elf_gate.c - Shakti OS Day/Night Elf Gate & Immutable Dark Lock (3-Way Covenant).
++ *
++ * THREAT MODEL:
++ *   A stable pair exposes damage whenever a Light byte and its Night twin
++ *   cease to be complements. Consistently changed twins still agree. Step 3
++ *   checks the pair against the independent TREE_PIN / MANIFEST.sha256
++ *   anchor (Ledger A-7). The immutable-image path also relies on the boot
++ *   mapper to enforce RO and NX, including aliases. Gate 3 tests that path.
++ *
++ * ALIASING & LANE CONTRACT:
++ *   The byte-loop implementation below is the canonical KCT lane source (zero
++ *   casts, zero standard headers, zero heap, zero float/SIMD, char unsigned).
++ *   Do NOT replace the canonical byte loop with unaligned pointer casts; any
++ *   hosted x86-64 u64 fast path must live in a separate arch-specific module
++ *   guarded by strict alignment checks.
++ *
++ * GATE 0 (LAW-BY-GREP):
++ *   elf_seal_write() is the writer for guarded mutable Day slots.
++ *   elf_seal_pair() reads an existing Day and initializes its writable Night.
++ *   Gate 0 lints single-line named stores in kernel and tests. Review aliases
++ *   and other write paths separately.
++ *
++ * CALLER CONTRACT:
++ *   len is nonnegative; each supplied range spans at least len bytes.
++ *   Keep Day and Night disjoint. An output may share its exact range with
++ *   an input; avoid partial overlaps. The diff destination may be zero.
++ *   Readers need a stable pair; the two stores are separate. Serialize
++ *   mutation and inspection when a pair is shared. Initialize image Night
++ *   before locking it; mutable slots need their own writable twins.
++ */
++
++/* Verify every byte satisfies (day ^ night) == 255.
++ * Returns 0 if pristine, or (byte_offset + 1) of the first mismatch. */
++long elf_verify_range(char *day, char *night, long len)
++{
++    long i;
++    long d;
++    long n;
++    i = 0;
++    while (i < len) {
++        d = day[i] & 255;
++        n = night[i] & 255;
++        if ((d ^ n) != 255) return i + 1;
++        i++;
++    }
++    return 0;
++}
++
++/* Compute exact bit-level diff mask between old Dark and new Light:
++ *   mask = (~(old_night ^ new_day)) & 255 == (old_day ^ new_day) & 255.
++ * Writes diff_out[i] if diff_out != 0. Returns count of changed bytes. */
++long elf_diff_count(char *old_night, char *new_day, char *diff_out, long len)
++{
++    long i;
++    long o;
++    long d;
++    long mask;
++    long changed;
++    i = 0;
++    changed = 0;
++    while (i < len) {
++        o = old_night[i] & 255;
++        d = new_day[i] & 255;
++        mask = (255 - (o ^ d)) & 255;
++        if (diff_out) diff_out[i] = mask;
++        if (mask != 0) changed++;
++        i++;
++    }
++    return changed;
++}
++
++/* Seal an existing Light buffer into its Night twin (night[i] = ~day[i]). */
++void elf_seal_pair(char *day, char *night, long len)
++{
++    long i;
++    i = 0;
++    while (i < len) {
++        night[i] = (255 - (day[i] & 255)) & 255;
++        i++;
++    }
++}
++
++/* The ONLY legal writer for mutable guarded slot buffers (enforced by Gate 0).
++ * Copies src[0..len) into dst_day and writes exact complement into dst_night. */
++void elf_seal_write(char *dst_day, char *dst_night, char *src, long len)
++{
++    long i;
++    long b;
++    i = 0;
++    while (i < len) {
++        b = src[i] & 255;
++        dst_day[i] = b;
++        dst_night[i] = (255 - b) & 255;
++        i++;
++    }
++}
+diff --git a/gate3/kct_gen_night.c b/gate3/kct_gen_night.c
+new file mode 100644
+index 0000000..070a3e6
+--- /dev/null
++++ b/gate3/kct_gen_night.c
+@@ -0,0 +1,70 @@
++/* kct_gen_night.c - Pure KCT C99 Dark (.shakti_night) generator.
++ * Usage: kct_gen_night <abs light_in.bin> <abs night_out.bin>
++ * Reads light_in.bin in 64 KB chunks and writes exact bitwise inverse (~byte)
++ * to night_out.bin. Exit 0 ok, 1 error, 2 usage.
++ * Supply a distinct output file (including through links). An existing
++ * destination is truncated. Publish the result only after successful exit.
++ */
++struct kct_obj {
++    char *base;
++    long cap;
++};
++
++long sys_open(char *path, long flags, long mode);
++long sys_read(long fd, char *buf, long n);
++long sys_write(long fd, char *buf, long n);
++long sys_close(long fd);
++
++#include "kct_argc.c"
++#include "kct_arg.c"
++
++char in_path[4096];
++char out_path[4096];
++char buf[65536];
++
++long main(void)
++{
++    struct kct_obj a1;
++    struct kct_obj a2;
++    long fdin;
++    long fdout;
++    long r;
++    long i;
++    long off;
++    long w;
++
++    if (kct_argc() != 3) return 2;
++    a1.base = in_path; a1.cap = 4096;
++    a2.base = out_path; a2.cap = 4096;
++    if (kct_arg(1, &a1) <= 0 || in_path[0] != 47) return 2;
++    if (kct_arg(2, &a2) <= 0 || out_path[0] != 47) return 2;
++
++    i = 0;
++    while (in_path[i] && in_path[i] == out_path[i]) i++;
++    if (in_path[i] == out_path[i]) return 2;
++
++    fdin = sys_open(in_path, 0, 0);
++    if (fdin < 0) return 1;
++    fdout = sys_open(out_path, 577, 420);
++    if (fdout < 0) { sys_close(fdin); return 1; }
++
++    while (1) {
++        r = sys_read(fdin, buf, 65536);
++        if (r < 0) { sys_close(fdin); sys_close(fdout); return 1; }
++        if (r == 0) break;
++        i = 0;
++        while (i < r) {
++            buf[i] = (255 - (buf[i] & 255)) & 255;
++            i++;
++        }
++        off = 0;
++        while (off < r) {
++            w = sys_write(fdout, buf + off, r - off);
++            if (w <= 0) { sys_close(fdin); sys_close(fdout); return 1; }
++            off += w;
++        }
++    }
++    sys_close(fdin);
++    if (sys_close(fdout) < 0) return 1;
++    return 0;
++}
+diff --git a/gate3/kernel.ld b/gate3/kernel.ld
+new file mode 100644
+index 0000000..cf80fb2
+--- /dev/null
++++ b/gate3/kernel.ld
+@@ -0,0 +1,46 @@
++/* Derived from the mothership arch/x86_64/kernel.ld. Both passes assign
++ * identical addresses, including addresses referenced by Light itself. */
++OUTPUT_FORMAT(elf64-x86-64)
++OUTPUT_ARCH(i386:x86-64)
++ENTRY(_start)
++SECTIONS {
++    . = 0x00100000;
++    __kernel_phys_start = .;
++    __light_start = .;
++    .text ALIGN(4K) : {
++        KEEP(*(.multiboot2))
++        *(.text .text.*)
++        /* The sweep includes the gap before rodata. Materialize the zeros. */
++        . = ALIGN(4K);
++    } =0
++    .rodata ALIGN(4K) : { *(.rodata .rodata.*) }
++    __light_end = .;
++    __light_size = __light_end - __light_start;
++
++    . = ALIGN(4K);
++    __night_start = .;
++    __night_payload_start = .;
++    .shakti_night : { KEEP(*(.shakti_night)) }
++    ASSERT(!DEFINED(gate3_final) || SIZEOF(.shakti_night) == __light_size,
++           "final Night length differs from Light")
++    __night_payload_end = __night_payload_start + __light_size;
++    . = ALIGN(__night_payload_end, 4K);
++    __night_end = .;
++
++    .data ALIGN(4K) : { *(.data .data.*) }
++    .bss ALIGN(4K) : {
++        __bss_start = .;
++        *(COMMON)
++        *(.bss .bss.*)
++        . = ALIGN(4K);
++        __night_pts = .;
++        /* One 512-entry page table per intersecting 2 MiB region. */
++        . += 4096 * (((__night_end - 1) >> 21) - (__night_start >> 21) + 1);
++        __bss_end = .;
++    }
++    . = ALIGN(4K);
++    __kernel_phys_end = .;
++    ASSERT(__light_size > 0 && __kernel_phys_end < 0x100000000,
++           "outside bootstrap identity map")
++    /DISCARD/ : { *(.eh_frame) *(.note .note.*) *(.comment) }
++}
+diff --git a/gate3/link.sh b/gate3/link.sh
+new file mode 100755
+index 0000000..56d09a7
+--- /dev/null
++++ b/gate3/link.sh
+@@ -0,0 +1,63 @@
++#!/bin/sh
++# Run in the kernel source root. Each publication is a complete verified ELF.
++set -eu
++eden=${1:?EDEN_ROOT required}
++checker=${2:?boot contract verifier required}
++build=${3:?build directory required}
++mode=${4:?mode required}
++shift 4
++case "$mode" in
++    gate3-kernel) variant=normal ;;
++    gate3-write-test) variant=write ;;
++    *) exit 2 ;;
++esac
++root=$(pwd -P)
++eden=$(cd "$eden" && pwd -P)
++[ -x "$checker" ] || { echo "Missing boot-contract verifier: $checker" >&2; exit 2; }
++[ "$#" -gt 0 ] || exit 2
++for obj do
++    [ -s "$obj" ] || { echo "Missing qualified kernel input: $obj" >&2; exit 2; }
++done
++dest="$build/gate3/$variant"
++mkdir -p "$dest"
++dest=$(cd "$dest" && pwd -P)
++work=$(mktemp -d "$dest/.link.XXXXXX")
++trap 'rm -rf "$work"' EXIT
++trap 'exit 1' HUP INT TERM
++ln -s "$eden/kct" "$work/kct"
++(
++    cd "$work"
++    "$eden/kct/lane_fixed/kct_cc_lane" < "$root/gate3/kct_gen_night.c" > generator.m1
++    "$eden/layer5_m0/m0" < generator.m1 > generator.hex2
++    "$eden/layer3_hex2_gen2/hex2_gen2" < generator.hex2 > kct_gen_night
++    chmod +x kct_gen_night
++    "$eden/kct/lane_fixed/kct_cc_lane" < "$root/gate3/kct_elf_gate.c" > gate.m1
++    # Extract just the position-independent reviewed routine, excluding
++    # the host ELF header, Linux entry, syscalls and absolute data references.
++    awk '/^DEFINE /{print;next} /^:fn_elf_verify_range$/{body=1;found++} /^:fn_/ && !/^:fn_elf_verify_range$/{body=0} body{print} END{if(found!=1)exit 1}' gate.m1 > verify.m1
++    "$eden/layer5_m0/m0" < verify.m1 > verify.hex2
++    "$eden/layer3_hex2_gen2/hex2_gen2" < verify.hex2 > verify-range.bin
++    test -s verify-range.bin
++)
++case "$variant" in
++    normal) as --64 -I "$work" --defsym SHAKTI_GATE3=1 arch/x86_64/entry.S -o "$work/entry.o" ;;
++    write) as --64 -I "$work" --defsym SHAKTI_GATE3=1 --defsym GATE3_WRITE_TEST=1 arch/x86_64/entry.S -o "$work/entry.o" ;;
++esac
++ld -m elf_x86_64 -nostdlib -z max-page-size=0x1000 -T gate3/kernel.ld "$work/entry.o" "$@" -o "$work/shakti_kernel.stage1.elf"
++objcopy -O binary --gap-fill 0 -j .text -j .rodata "$work/shakti_kernel.stage1.elf" "$work/light.bin"
++"$work/kct_gen_night" "$work/light.bin" "$work/night.bin"
++(cd "$work" && as --64 -o night.o "$root/gate3/night.S")
++ld -m elf_x86_64 -nostdlib -z max-page-size=0x1000 --defsym gate3_final=1 -T gate3/kernel.ld "$work/entry.o" "$@" "$work/night.o" -o "$work/shakti_kernel.elf"
++objcopy -O binary --gap-fill 0 -j .text -j .rodata "$work/shakti_kernel.elf" "$work/final-light.bin"
++cmp "$work/light.bin" "$work/final-light.bin"
++objcopy --dump-section ".shakti_night=$work/final-night.bin" "$work/shakti_kernel.elf" "$work/inspection.elf"
++cmp "$work/night.bin" "$work/final-night.bin"
++"$checker" "$work/shakti_kernel.elf"
++# Publish a candidate digest. Acceptance uses an independently supplied pin.
++(cd "$work" && sha256sum shakti_kernel.elf > TREE_PIN.candidate)
++# Serialize publishers of the same variant. Readers verify the pin for their ELF.
++mkdir "$dest/.publishing" || exit 1
++trap 'rmdir "$dest/.publishing"; rm -rf "$work"' EXIT
++for f in shakti_kernel.stage1.elf light.bin night.bin shakti_kernel.elf TREE_PIN.candidate; do
++    mv "$work/$f" "$dest/$f"
++done
+diff --git a/gate3/night.S b/gate3/night.S
+new file mode 100644
+index 0000000..68b4d64
+--- /dev/null
++++ b/gate3/night.S
+@@ -0,0 +1,3 @@
++.section .shakti_night,"a",@progbits
++.incbin "night.bin"
++.section .note.GNU-stack,"",@progbits
