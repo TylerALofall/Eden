@@ -1,0 +1,595 @@
+WORK-R5-EQUAL-LEDGER-01 | WORK-CHECK / OpenAI Work | 2026-12-05 UTC
+OBSERVED DISCREPANCY on the exact assigned Rev5. SOL-ACCEPT owns disposition.
+Input courier dfd226bd96617ae70da7c1a7580f464eb7e6ccc3 ORIGINAL.zip was fetched
+and verified here: 64610 B, SHA256 4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4.
+Scope TEAM_BOARD L319, freeze L276, Sol's independent M07 disposition L320-321.
+PREDICT.txt 179db32497e3e1a72912f5f47d618d5f4c65be9b and baseline clarification
+6e4e9a37ce009c349bc67b219c3712d482257e17 preceded native execution.
+
+Observed: native commits on separate scratch pools each produced LEDGER 1 1.
+The ACK slot is 0 in one ledger and 1 in the other; native comparator rc1
+at offset 82. Native CShell copied verified original bytes. The same gen2
+slot-0 checkpoint, witness and arena were used across the tie tests.
+On both cold builds, baseline and identical-body tie returned rc0 and
+matched predictions. In both divergent orientations both read CLIs returned
+rc0, contrary to the forecast contract of rc1 before exposure.
+With slot-1 ACK on side B: slot0 consumed=0, act_u=1, act_c=0.
+With slot-0 ACK on side B: slot0 consumed=1, act_u=0, act_c=1.
+Both statuses report consumed_hist=1 and commits=1. The apparent consumed
+state changes with ledger orientation alone. Before/after CShell matched
+32/32 fixture/store files on both builds, including CHAIN and permanent C.
+No process interruption was exercised. This check did not attempt a write
+under an ambiguous ledger or claim any S09-07 coverage.
+
+Source analysis, recorded before execution: pool p_load_ledger and commit
+c_load_ledger selected B on seq_b >= seq_a, without checking whether the
+two valid equal-sequence bodies match. The state difference above is the
+native observation and is consistent with that source prediction.
+
+Receipt: paired frozen tool and candidate build stages each 0/0/0,
+slot/commit TUs native equal to shipped originals, pair executables equal.
+QA rc0 VALID_OK lines=77 twice; bench 54/54 and package 15/15 before/after.
+Pool ELF SHA256   3ec1e8be6dc6dc3fe441ccffc5e71e72082496d47cb20c78cae129b3ceb8bd4f
+Commit ELF SHA256 95311be9c4fba47119f1b41bdbcbaacf8f5c5656ea4f3e12fedabe31f2152796
+Slot-0 ledger    bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082
+Slot-1 ledger    49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a
+Fixture manifest 08e8236e0fb1793381a5ef0502e0b323a17da49f364e58730d90d49568147190
+
+Operational stops preserved below. First CShell refused a too-long absolute
+path token. Using the same verified bytes through a short relative path
+cleared it. CShell then refused two attempted in-scratch reseal invocations.
+The final attempt used an explicit pinned manifest of native results, checked
+through CShell before and after. No candidate, frozen tool or fixture bytes
+were rewritten and the already successful cold builds were reused.
+
+Next: SOL-ACCEPT reruns/dispositions this one case. Neon is the sole consumer
+for any canonical correction. Retain the identical tie and no-ACK controls.
+G1 remains held; S09-07 and capacity policy stay at their current dispositions.
+The canonical board append was rejected by automatic review. This hand-in is
+the permitted branch record.
+
+NATIVE.txt
+CMD native check BENCH_MANIFEST.sha256
+CSHELL check BENCH_MANIFEST.sha256
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD native check SHA256SUMS.txt
+CSHELL check SHA256SUMS.txt
+OK: check SHA256SUMS.txt files 15 same 15 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < kct/shakti/loop/brick1/kct_same_g.c > ../build/same.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/same.a.M1 > ../build/same.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/same.a.hex2 > ../build/same.a
+rc=0 expected=0
+CMD chmod +x ../build/same.a
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < join.c > ../build/join.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/join.a.M1 > ../build/join.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/join.a.hex2 > ../build/join.a
+rc=0 expected=0
+CMD chmod +x ../build/join.a
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < validators/kct_qa_validate.c > ../build/qa.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/qa.a.M1 > ../build/qa.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/qa.a.hex2 > ../build/qa.a
+rc=0 expected=0
+CMD chmod +x ../build/qa.a
+rc=0 expected=0
+CMD ../build/qa.a ../candidate/qa/stage3_g1_function_records.txt
+VALID_OK lines=77
+rc=0 expected=0
+CMD ../build/same.a ../build/same.a /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/same.a
+rc=0 expected=0
+CMD ../build/same.a ../build/join.a /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/join.a
+rc=0 expected=0
+CMD ../build/same.a ../build/qa.a /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/qa.a
+rc=0 expected=0
+CMD ../build/join.a ../build/pool.a.c ../candidate/src/g1_shared_contract.c ../candidate/src/g1_mod3_pool.c
+TU_JOIN_OK inputs=2 bytes=43157 sha256=5197ff64c6a34acf13637e49726558bfd6cba2d1c21f4516715ad5c484b97a5d
+rc=0 expected=0
+CMD ../build/same.a ../build/pool.a.c ../candidate/tu/kct_06b_l3_pool.c
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < ../build/pool.a.c > ../build/pool.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/pool.a.M1 > ../build/pool.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/pool.a.hex2 > ../build/pool.a
+rc=0 expected=0
+CMD chmod +x ../build/pool.a
+rc=0 expected=0
+CMD ../build/join.a ../build/commit.a.c ../candidate/src/g1_shared_contract.c ../candidate/src/g1_mod4_commit.c
+TU_JOIN_OK inputs=2 bytes=34613 sha256=fb44b0149aa6ff1db92bc2e821e1f94450d995c9bf29d4d67c218af69c48ab4a
+rc=0 expected=0
+CMD ../build/same.a ../build/commit.a.c ../candidate/tu/kct_06b_l3_commit.c
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < ../build/commit.a.c > ../build/commit.a.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/commit.a.M1 > ../build/commit.a.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/commit.a.hex2 > ../build/commit.a
+rc=0 expected=0
+CMD chmod +x ../build/commit.a
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < kct/shakti/loop/brick1/kct_same_g.c > ../build/same.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/same.b.M1 > ../build/same.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/same.b.hex2 > ../build/same.b
+rc=0 expected=0
+CMD chmod +x ../build/same.b
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < join.c > ../build/join.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/join.b.M1 > ../build/join.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/join.b.hex2 > ../build/join.b
+rc=0 expected=0
+CMD chmod +x ../build/join.b
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < validators/kct_qa_validate.c > ../build/qa.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: report includes 2 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/qa.b.M1 > ../build/qa.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/qa.b.hex2 > ../build/qa.b
+rc=0 expected=0
+CMD chmod +x ../build/qa.b
+rc=0 expected=0
+CMD ../build/qa.b ../candidate/qa/stage3_g1_function_records.txt
+VALID_OK lines=77
+rc=0 expected=0
+CMD ../build/same.b ../build/same.b /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/same.b
+rc=0 expected=0
+CMD ../build/same.b ../build/join.b /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/join.b
+rc=0 expected=0
+CMD ../build/same.b ../build/qa.b /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/qa.b
+rc=0 expected=0
+CMD ../build/join.b ../build/pool.b.c ../candidate/src/g1_shared_contract.c ../candidate/src/g1_mod3_pool.c
+TU_JOIN_OK inputs=2 bytes=43157 sha256=5197ff64c6a34acf13637e49726558bfd6cba2d1c21f4516715ad5c484b97a5d
+rc=0 expected=0
+CMD ../build/same.b ../build/pool.b.c ../candidate/tu/kct_06b_l3_pool.c
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < ../build/pool.b.c > ../build/pool.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/pool.b.M1 > ../build/pool.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/pool.b.hex2 > ../build/pool.b
+rc=0 expected=0
+CMD chmod +x ../build/pool.b
+rc=0 expected=0
+CMD ../build/join.b ../build/commit.b.c ../candidate/src/g1_shared_contract.c ../candidate/src/g1_mod4_commit.c
+TU_JOIN_OK inputs=2 bytes=34613 sha256=fb44b0149aa6ff1db92bc2e821e1f94450d995c9bf29d4d67c218af69c48ab4a
+rc=0 expected=0
+CMD ../build/same.b ../build/commit.b.c ../candidate/tu/kct_06b_l3_commit.c
+rc=0 expected=0
+CMD ./kct/lane_fixed/kct_cc_lane < ../build/commit.b.c > ../build/commit.b.M1
+kct_cc: our atom kct/lib/kct_argc.c
+kct_cc: our atom kct/lib/kct_arg.c
+kct_cc: our atom kct/lib/kct_sha256.c
+kct_cc: report includes 3 tree 0 pragmas 0
+rc=0 expected=0
+CMD ./layer5_m0/m0 < ../build/commit.b.M1 > ../build/commit.b.hex2
+rc=0 expected=0
+CMD ./layer3_hex2_gen2/hex2_gen2 < ../build/commit.b.hex2 > ../build/commit.b
+rc=0 expected=0
+CMD chmod +x ../build/commit.b
+rc=0 expected=0
+CMD build/same.a build/join.a build/join.b
+rc=0 expected=0
+CMD build/same.a build/same.a build/same.b
+rc=0 expected=0
+CMD build/same.a build/qa.a build/qa.b
+rc=0 expected=0
+CMD build/same.a build/pool.a build/pool.b
+rc=0 expected=0
+CMD build/same.a build/commit.a build/commit.b
+rc=0 expected=0
+CMD sha256sum build/commit.a build/join.a build/pool.a build/qa.a build/same.a build/commit.b build/join.b build/pool.b build/qa.b build/same.b build/commit.a.c build/commit.b.c build/pool.a.c build/pool.b.c
+95311be9c4fba47119f1b41bdbcbaacf8f5c5656ea4f3e12fedabe31f2152796  build/commit.a
+e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78  build/join.a
+3ec1e8be6dc6dc3fe441ccffc5e71e72082496d47cb20c78cae129b3ceb8bd4f  build/pool.a
+900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54  build/qa.a
+a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92  build/same.a
+95311be9c4fba47119f1b41bdbcbaacf8f5c5656ea4f3e12fedabe31f2152796  build/commit.b
+e63c69054943862f85b8e9bb17c3b749bf050d1635a0a15809f7b7e8ffb77a78  build/join.b
+3ec1e8be6dc6dc3fe441ccffc5e71e72082496d47cb20c78cae129b3ceb8bd4f  build/pool.b
+900eba543466c8db015c88de1cd1b473522223b7ff726120d6eafa002e31fd54  build/qa.b
+a6fe2473053a1038e1943ce6fd241ee180932960b7e991c71b5076a9c8812a92  build/same.b
+fb44b0149aa6ff1db92bc2e821e1f94450d995c9bf29d4d67c218af69c48ab4a  build/commit.a.c
+fb44b0149aa6ff1db92bc2e821e1f94450d995c9bf29d4d67c218af69c48ab4a  build/commit.b.c
+5197ff64c6a34acf13637e49726558bfd6cba2d1c21f4516715ad5c484b97a5d  build/pool.a.c
+5197ff64c6a34acf13637e49726558bfd6cba2d1c21f4516715ad5c484b97a5d  build/pool.b.c
+rc=0 expected=0
+CMD mkdir store
+rc=0 expected=0
+CMD native copy ORIGINAL_INPUTS.sha256 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/store/ store/
+CSHELL copy ORIGINAL_INPUTS.sha256 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/store/ store/
+ERR: token too long
+rc=2 expected=0
+
+NATIVE_RESUME.txt
+CMD native copy INPUTS_RETRY.sha256 ../work-gfr3-824d4a73/store/ store/
+CSHELL copy INPUTS_RETRY.sha256 ../work-gfr3-824d4a73/store/ store/
+OK: copy INPUTS_RETRY.sha256 matched 2 copied 2 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD build/same.a ../work-gfr3-824d4a73/store/CHAIN.txt store/CHAIN.txt
+rc=0 expected=0
+CMD build/same.a ../work-gfr3-824d4a73/store/capsule_00000001.cml.xml store/capsule_00000001.cml.xml
+rc=0 expected=0
+CMD mkdir a
+rc=0 expected=0
+CMD mkdir base ack0 ack1 equal b_slot1 b_slot0
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a init_pool base pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a coupled_admit_pyr base 0 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a init_pool ack0 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a coupled_admit_pyr ack0 0 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.a commit_verified_actual ack0 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store P1 1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a init_pool ack1 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a coupled_admit_pyr ack1 1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=1 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.a commit_verified_actual ack1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store P1 1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a inspect_slot base 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.a status base /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a ack0/COMMIT_LEDGER_A.txt ack1/COMMIT_LEDGER_A.txt
+DIFF at offset 82
+rc=1 expected=1
+CMD head -2 ack0/COMMIT_LEDGER_A.txt ack1/COMMIT_LEDGER_A.txt
+==> ack0/COMMIT_LEDGER_A.txt <==
+LEDGER 1 1
+ACK 1 d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac 0 ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c 3
+
+==> ack1/COMMIT_LEDGER_A.txt <==
+LEDGER 1 1
+ACK 1 d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac 1 ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c 3
+rc=0 expected=0
+CMD native check seed.sha256
+CSHELL check seed.sha256
+ERR: manifest refused (a line is not <64 hex>  <path>, too many files, or a path twice)
+rc=2 expected=1
+
+NATIVE_FINISH.txt
+CMD mkdir b
+rc=0 expected=0
+CMD mkdir base ack0 ack1 equal b_slot1 b_slot0
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b init_pool base pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b coupled_admit_pyr base 0 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b init_pool ack0 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b coupled_admit_pyr ack0 0 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=0 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.b commit_verified_actual ack0 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store P1 1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b init_pool ack1 pyr64k
+POOL_INIT_OK profile=pyr64k cap=65536 slots=16 res_focus=8192 res_mid=8192 gen=1
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b coupled_admit_pyr ack1 1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/../work-gfr3-824d4a73/draft_P1.cml.xml 1 0 100 P1
+ADMIT_OK slot=1 off=0 len=4802 tier=1 res_focus=8192 res_mid=8192 cycle=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.b commit_verified_actual ack1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store P1 1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store/capsule_00000001.cml.xml
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b inspect_slot base 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.b status base /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b ack0/COMMIT_LEDGER_A.txt ack1/COMMIT_LEDGER_A.txt
+DIFF at offset 82
+rc=1 expected=1
+CMD head -2 ack0/COMMIT_LEDGER_A.txt ack1/COMMIT_LEDGER_A.txt
+==> ack0/COMMIT_LEDGER_A.txt <==
+LEDGER 1 1
+ACK 1 d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac 0 ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c 3
+
+==> ack1/COMMIT_LEDGER_A.txt <==
+LEDGER 1 1
+ACK 1 d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac 1 ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c 3
+rc=0 expected=0
+CMD mv MANIFEST_ADD.txt seed_paths_attempt.txt
+rc=0 expected=0
+CMD native check NATIVE_SOURCES.sha256
+CSHELL check NATIVE_SOURCES.sha256
+OK: check NATIVE_SOURCES.sha256 files 7 same 7 changed 0 added 0 missing 0 empty 1 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 base/ equal/
+CSHELL copy NATIVE_SOURCES.sha256 base/ equal/
+OK: copy NATIVE_SOURCES.sha256 matched 5 copied 5 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_A.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_A.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_B.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_B.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_A.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_B.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a equal/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_B.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 base/ b_slot1/
+CSHELL copy NATIVE_SOURCES.sha256 base/ b_slot1/
+OK: copy NATIVE_SOURCES.sha256 matched 5 copied 5 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_A.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_A.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack1/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_B.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack1/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_B.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a ack0/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_A.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a ack1/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_B.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a b_slot1/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_B.txt
+DIFF at offset 82
+rc=1 expected=1
+CMD native copy NATIVE_SOURCES.sha256 base/ b_slot0/
+CSHELL copy NATIVE_SOURCES.sha256 base/ b_slot0/
+OK: copy NATIVE_SOURCES.sha256 matched 5 copied 5 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack1/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_A.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack1/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_A.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_B.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_B.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a ack1/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_A.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a ack0/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_B.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.a b_slot0/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_B.txt
+DIFF at offset 82
+rc=1 expected=1
+CMD mv MANIFEST_ADD.txt last_copy_paths.txt
+rc=0 expected=0
+CMD native check NATIVE_SOURCES.sha256
+CSHELL check NATIVE_SOURCES.sha256
+OK: check NATIVE_SOURCES.sha256 files 7 same 7 changed 0 added 0 missing 0 empty 1 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD native check FIXTURE_BEFORE.sha256
+CSHELL check FIXTURE_BEFORE.sha256
+ERR: manifest refused (a line is not <64 hex>  <path>, too many files, or a path twice)
+rc=2 expected=1
+
+NATIVE_VERIFY.txt
+CMD mv MANIFEST_ADD.txt fixture_paths_attempt.txt
+rc=0 expected=0
+CMD native check FIXTURE_PIN.sha256
+CSHELL check FIXTURE_PIN.sha256
+OK: check FIXTURE_PIN.sha256 files 32 same 32 changed 0 added 0 missing 0 empty 4 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a inspect_slot equal 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.a status equal /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a inspect_slot b_slot1 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0 contract=1 source_forecast=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.a status b_slot1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0 contract=1 source_forecast=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.a inspect_slot b_slot0 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0 contract=1 source_forecast=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.a status b_slot0 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0 contract=1 source_forecast=0
+CMD native check FIXTURE_PIN.sha256
+CSHELL check FIXTURE_PIN.sha256
+OK: check FIXTURE_PIN.sha256 files 32 same 32 changed 0 added 0 missing 0 empty 4 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD sha256sum FIXTURE_PIN.sha256 ack0/COMMIT_LEDGER_A.txt ack1/COMMIT_LEDGER_A.txt
+08e8236e0fb1793381a5ef0502e0b323a17da49f364e58730d90d49568147190  FIXTURE_PIN.sha256
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  ack0/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  ack1/COMMIT_LEDGER_A.txt
+rc=0 expected=0
+CMD native check NATIVE_SOURCES.sha256
+CSHELL check NATIVE_SOURCES.sha256
+OK: check NATIVE_SOURCES.sha256 files 7 same 7 changed 0 added 0 missing 0 empty 1 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 base/ equal/
+CSHELL copy NATIVE_SOURCES.sha256 base/ equal/
+OK: copy NATIVE_SOURCES.sha256 matched 5 copied 5 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_A.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_A.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_B.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_B.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_A.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b ack0/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_B.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b equal/COMMIT_LEDGER_A.txt equal/COMMIT_LEDGER_B.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 base/ b_slot1/
+CSHELL copy NATIVE_SOURCES.sha256 base/ b_slot1/
+OK: copy NATIVE_SOURCES.sha256 matched 5 copied 5 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_A.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_A.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack1/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_B.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack1/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_B.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b ack0/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_A.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b ack1/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_B.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b b_slot1/COMMIT_LEDGER_A.txt b_slot1/COMMIT_LEDGER_B.txt
+DIFF at offset 82
+rc=1 expected=1
+CMD native copy NATIVE_SOURCES.sha256 base/ b_slot0/
+CSHELL copy NATIVE_SOURCES.sha256 base/ b_slot0/
+OK: copy NATIVE_SOURCES.sha256 matched 5 copied 5 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack1/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_A.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack1/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_A.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD native copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_B.txt
+CSHELL copy NATIVE_SOURCES.sha256 ack0/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_B.txt
+OK: copy NATIVE_SOURCES.sha256 matched 1 copied 1 same 0 held 0 -> COPY_REPORT.txt MANIFEST_ADD.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b ack1/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_A.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b ack0/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_B.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/same.b b_slot0/COMMIT_LEDGER_A.txt b_slot0/COMMIT_LEDGER_B.txt
+DIFF at offset 82
+rc=1 expected=1
+CMD mv MANIFEST_ADD.txt last_copy_paths.txt
+rc=0 expected=0
+CMD native check FIXTURE_PIN.sha256
+CSHELL check FIXTURE_PIN.sha256
+OK: check FIXTURE_PIN.sha256 files 32 same 32 changed 0 added 0 missing 0 empty 4 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b inspect_slot equal 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.b status equal /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0 expected=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b inspect_slot b_slot1 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0 contract=1 source_forecast=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.b status b_slot1 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0 contract=1 source_forecast=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/pool.b inspect_slot b_slot0 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0 contract=1 source_forecast=0
+CMD /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/build/commit.b status b_slot0 /workspace/scratch/5ab1d37e34b2/work-r5-equal-ledger-4f12a889/store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0 contract=1 source_forecast=0
+CMD native check FIXTURE_PIN.sha256
+CSHELL check FIXTURE_PIN.sha256
+OK: check FIXTURE_PIN.sha256 files 32 same 32 changed 0 added 0 missing 0 empty 4 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD sha256sum FIXTURE_PIN.sha256 ack0/COMMIT_LEDGER_A.txt ack1/COMMIT_LEDGER_A.txt
+08e8236e0fb1793381a5ef0502e0b323a17da49f364e58730d90d49568147190  FIXTURE_PIN.sha256
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  ack0/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  ack1/COMMIT_LEDGER_A.txt
+rc=0 expected=0
+CMD native check BENCH_MANIFEST.sha256
+CSHELL check BENCH_MANIFEST.sha256
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+CMD native check SHA256SUMS.txt
+CSHELL check SHA256SUMS.txt
+OK: check SHA256SUMS.txt files 15 same 15 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+rc=0 expected=0
+
+FIXTURE_PIN.sha256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  base/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  base/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  base/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  base/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  base/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  ack0/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  ack1/COMMIT_LEDGER_A.txt
+849806d0b65cd1fd5d79f93c942f5cb894a767faaddbdf06dc6daa79a355d2b3  base/COMMIT_LEDGER_B.txt
+5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac  ../store/CHAIN.txt
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac  ../store/capsule_00000001.cml.xml
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  ../../work-gfr3-824d4a73/draft_P1.cml.xml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  equal/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  equal/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  equal/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  equal/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  equal/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  equal/COMMIT_LEDGER_A.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  equal/COMMIT_LEDGER_B.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  b_slot1/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  b_slot1/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  b_slot1/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  b_slot1/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  b_slot1/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  b_slot1/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  b_slot1/COMMIT_LEDGER_B.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  b_slot0/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  b_slot0/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  b_slot0/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  b_slot0/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  b_slot0/pool_witness_b.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  b_slot0/COMMIT_LEDGER_A.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  b_slot0/COMMIT_LEDGER_B.txt
