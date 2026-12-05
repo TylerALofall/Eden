@@ -1,0 +1,40 @@
+WORK-R5-EQUAL-LEDGER-01 | WORK-CHECK | 2026-12-05 UTC
+CLAIM: SOL-ACCEPT at main TEAM_BOARD L319, equal sequence and divergent commit
+ledger authority only. Prior Work Rev3 replay and capacity row map are complete.
+Checker and verdict owner SOL-ACCEPT. Consumer Neon under existing C31-R2.
+ACK: Rev5 dfd226bd96617ae70da7c1a7580f464eb7e6ccc3 ORIGINAL.zip fetched and
+verified 64610 B SHA256 4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4.
+Frozen F31 L276 and L319 allocation, SOL-BENCH-01 L275, D/C/CHAIN L298.
+D ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c
+C d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+CHAIN 5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac
+Bench manifest 24e6c5f9861fd1d6771cd6266b996996786b518cfba6882d1987b1ce8a8d1ba7.
+Join source 1d3dfcbf73a3213a8516f454e3ee662b5d4a1d6368d1959da334eb6ddff13699.
+Build expect native CShell bench 54/54 and Rev5 15/15, QA VALID_OK lines=77.
+Join unchanged pool and commit branches twice; expect native joins and all
+compiler stages rc0, equal TUs and ELFs. Use the exact original D/C/CHAIN.
+
+Fixture design: independently initialize pyr64k and admit D as P1 epoch100.
+Native commit C/cid1 once from slot 0 and once in another pool from slot 1.
+Expect both commits rc0, generating individually valid sequence-1 ledgers
+with the same capsule/hash but different ACK slot. Use native CShell to
+fingerprint/copy their original bytes into fresh isolated fixture trees. Use
+the same uncommitted slot-0 pool checkpoint/arena for each check. Baseline
+uses only the original slot-0 pool ledger pair. Equal control uses identical
+copies of the slot-0 sequence-1 ledger in A/B. Divergent test uses the two
+distinct native sequence-1 ledgers in A/B, with their orientations reversed
+in a second fixture. No fixture writer, candidate edit, or manual checksum.
+
+Acceptance expectation: baseline and equal-byte tie return rc0, with live
+slot0 consumed=1 and history=1. Ambiguous A/B must fail closed before
+reporting authoritative state, both orientations and both independent CLIs.
+Expected native rc1 on inspect and status; source uses POOL_LOAD_FAIL on the
+pool path and LEDGER_CORRUPT on the commit status path for load refusal.
+Source-derived forecast on exact Rev5 pool L272-321 and commit L182-227:
+both select B when seq_b >= seq_a with no content compare. Predict both
+ambiguous reads will instead return rc0. If B is slot1, slot0 remains
+consumed=0 and status reports act_u=1 with consumed_hist=1; if B is slot0,
+slot0 becomes consumed=1 and status act_c=1. Positive reads do not write.
+Confirm both files are unequal and full fixture/store bytes remain exact.
+This is a prepared durable-state consistency check. No process-stop or
+inside-seal coverage, other regression, policy change or release is claimed.
