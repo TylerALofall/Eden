@@ -1,0 +1,60 @@
+========================================================================
+STAGE 2 M30-01 RECIPE-ONLY SUPPLEMENT (NEON, CLOSING MOMMA 8a8a89c)
+Date:       2026-12-05 (Pacific)
+Predecessor: NEON30 (728042 B, SHA256 985a0960ccd5d6b78938ed76fc5bda9552e03001062e3018c31e8f502b0bb0e0)
+Scope:      Closes Momma M30-01.A and M30-01.B for Sol (31) prediction freeze
+            (no new dialogue number consumed; zero G1 candidate code written)
+========================================================================
+
+1. M30-01.A -- PINNED PURE-KCT RAW-CONTEXT GENERATOR & PACKAGED PAYLOADS
+------------------------------------------------------------------------
+Pure-KCT 5-syscall generator source packaged at:
+  tools_stage2/kct_p18a_fx.c (3741 B, sha256=7893df76ee1e4a40cb6e9fa65ec4187af7e22083bffa5811438e86b6f32c1525)
+Frozen KCT double-build (kct_cc_lane | layer5_m0/m0 | layer3_hex2_gen2/hex2_gen2):
+  0/0/0 twice, kct_same_g=0, 1531 .hex2 lines, 5144 B ELF,
+  sha256=a38647365cdd7da72f11dc4f52aa96695f37e1e7ef9646fc991dd1f02ea0ea1d
+  (zero ELF packaged in ZIP; source + generated payloads only).
+
+Exact commands, packaged payloads (FX-18..FX-20), and frozen ingest_06a checks:
+- FX-18 (P18a.1): kct_p18a_fx 1 stage2_fixtures/p18a1_calls_15500.out
+  bytes=15500 (<= 16384 CTX_CAP), quotes=300, escaped_ctx_alone=17000 B
+  sha256=64eab0035d8df1ebf88ea2e982829f9ab785320767e415c8352aa9a0906c48a1
+  frozen kct_06b_l3 ingest_06a -> exit 0, batch_P1.ctx = 15500 B
+- FX-19 (P18a.2): kct_p18a_fx 2 stage2_fixtures/p18a2_calls_16000_q7000.out
+  bytes=16000 (<= 16384 CTX_CAP), quotes=7000, escaped_ctx_alone=51000 B
+  sha256=1bf3e73e7c7cdcc2ba4500e5155ce50ca1c924a1f1dfbae1cdde819c2c55dc3b
+  frozen kct_06b_l3 ingest_06a -> exit 0, batch_P1.ctx = 16000 B
+- FX-20 (P18a.3): kct_p18a_fx 3 stage2_fixtures/p18a3_calls_8200.out
+  bytes=8200 (<= 16384 CTX_CAP), quotes=0, escaped_ctx_alone=8200 B
+  sha256=ffa091c3d7c69095612bbf18eac13aa793330ff909798acf88b803706f6bc2c1
+  frozen kct_06b_l3 ingest_06a -> exit 0, batch_P1.ctx = 8200 B
+
+2. M30-01.B -- INDEPENDENT v2 WRAPPER UPPER BOUND & CAPACITY-CHECK ORDER
+------------------------------------------------------------------------
+Independent mathematical upper bound on v2 wrapper + FX-04 (for 10 calls =
+30 lines, FX-04 = 415 B answers with 0 XML-escaped chars, 13 fixed A5 prompts):
+  - Capsule header + metadata tags (identity, version="2", epoch, batch_id,
+    reflection_state, ctx_sha256, context_bundle open/close): <= 320 B
+  - 30 context line tags (<item name="eNN" value="..."/>\n, <=28 B x 30 =
+    840 B) + 20 "->" arrow escapes (+3 B x 20 = 60 B):        <= 900 B
+  - Reflection wrapper + 13 fixed A5 prompt tags (<=120 B each -> <=1560 B)
+    + 13 answer tags (<=36 B each -> <=468 B) + FX-04 (415 B)
+    + closing tags (<=136 B):                                 <= 2600 B
+  Total independent upper bound on v2 wrapper + FX-04:        <= 3820 B
+  (conservatively <= 4096 B; strictly below 14536 B headroom under FILE_CAP).
+
+Therefore, without claiming any measured full-v2 length pre-execution:
+  - P18a.1: 17000 < ser_len <= 21096 B (< 65536 FILE_CAP; > 16384 leg16k fit)
+  - P18a.2: 51000 < ser_len <= 55096 B (< 65536 FILE_CAP; > 49152 pyr64k t1)
+  - P18a.3:  8200 < ser_len <= 12296 B (< 65536 FILE_CAP; >  8192 pyr64k t3)
+
+Exact capacity-check order in prepare_bundle_actual / prepare_bundle_pyr:
+  Step 1: read_file_checked(ctx_path, CTX_CAP=16384) -> OVER_CAPACITY if >16384.
+  Step 2: compute exact ser_len into bounded buffer (FILE_CAP=65536); because
+          ser_len <= 55096 < 65536 for P18a.1..3, FILE_CAP is never exceeded.
+  Step 3: check ser_len > arena_fit(profile, tier, use_res) BEFORE creating any
+          draft file or seal -> exit 1 REFUSED reason=BUNDLE_EXCEEDS_ARENA_FIT
+          (0 draft, 0 seal, intake_state/pending untouched, kct_same_g=0).
+
+Ready for Sol (31) Stage 2 prediction freeze. S09-07 unwaived; P23 [G3_HOLD].
+========================================================================
