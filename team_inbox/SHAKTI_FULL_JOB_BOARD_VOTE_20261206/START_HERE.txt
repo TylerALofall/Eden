@@ -1,0 +1,132 @@
+SHAKTI FULL JOB BOARD | EXACT-COPY DESIGN AND SCHEDULING VOTE | 2026-12-06
+Authority: Tyler's direct instruction to copy the whole FLOW-03 board, check it,
+and open three choices on every item before scheduling the remaining build.
+
+STATUS
+Documentary ballot setup only. No native PASS, gate release, construction claim,
+scheduler change, task transfer, merge, or new voting seat is created here.
+
+SOURCE BEING VOTED
+Repository: TylerALofall/Eden
+Original board: team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/JOBS_1.txt
+Original Git blob: 46cc8fe39cae747f61689fa2308b0fa7a2030588
+Original whole-file SHA256:
+  be7afc5c35948d05390070d3ee119098f78ba1bc1cdd6c84bcbb76fa75747849
+Original dependency order:
+  team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/DEPENDENCIES_1.txt
+  Git blob d3f29d29f33d1c21d7a562a26eb9973f6f325fc6
+Original schedule/authority:
+  team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/SCHEDULE_AND_AUTHORITY_1.txt
+  Git blob 0e37a803af87bb0aec195671aa336920f8be1c56
+Original source pins:
+  team_inbox/SHAKTI_FULL_JOB_BOARD_20261205/SOURCE_PINS_1.txt
+  Git blob 0bd405d45f84a2486b8cf0bb6bee6d4580eaa6f0
+Original evidence baseline:
+  f7008f60f38f76e304ef4e7134bb63a9a1858cee
+Later coordination inspected by the original board:
+  c42d70e0a4d23f756dca7c6b9a389166f4993dba
+
+PACKET FILES
+1. JOBS_1_EXACT_COPY.txt is the whole original 121-card board, unchanged.
+   Its readback Git blob must equal 46cc8fe39cae747f61689fa2308b0fa7a2030588;
+   equal Git blobs prove byte-identical file content. No vote text is inserted
+   into that preserved copy.
+2. BALLOT_TEMPLATE_1.txt enumerates every one of those 121 cards exactly once.
+   It is the per-item voting and booking overlay for the unchanged copy.
+3. Each voting seat publishes a NEW return file copied from the template.
+   Never edit another seat's ballot, the template, the exact copy, or FLOW-03.
+
+THREE VOTING SEATS ONLY
+SOL-ACCEPT / Sol
+MOMMA-ORIGINAL / Original Momma
+WORK-CHECK / OpenAI Work
+SOL-COORD does not cast a second Sol ballot. M07/M22/M37/M52, Neon, Pro, Opus,
+Duet, Copilot, and other sessions add no voting seat. An explicit delegation is
+required if an existing seat delegates its ballot; two sessions never double it.
+
+QUESTION A - DESIGN VOTE, REQUIRED ON EVERY ITEM
+1 = AGREE
+2 = THERE IS A BETTER WAY
+3 = THIS IS NOT RIGHT
+Choose exactly one.
+For option 2, OPTION_2_PROPOSAL must state the better way concretely.
+For option 3, OPTION_3_DESIGN_QUOTE must quote the other design Tyler discussed.
+If a cited rule or document contradicts the card under option 3, attach its link
+in OPTION_3_CONTRADICTION_LINK. Use an exact repository commit/path/blob link or
+another exact source link. Do not invent a citation. If no contradicting rule or
+document is claimed, write N/A; the quoted design is still required.
+An empty option 2 or option 3 return is incomplete, not agreement.
+
+QUESTION B - PHASE, REQUIRED BEFORE COLD OR BOOKING
+Name the exact phase being answered: PREP, BUILD, CHECK, CLOSE, or RELEASE.
+A multi-phase card needs separate answers when those phases have different
+inputs, cold eligibility, Copilot eligibility, dependencies, or booking gates.
+Do not let readiness to prepare imply permission to build, execute, or close.
+
+QUESTION C - CAN THIS PHASE BE DONE COLD?
+COLD means a fresh session can perform the stated phase from exact pinned inputs
+and cited documents, without chat memory or an unstated private prerequisite.
+Answer YES or NO. Cold does not mean host-built, and does not remove native KCT,
+custody, forecast, independent-checker, scope-release, or acceptance law.
+If Tyler must supply teaching content, a physical target, an original input, or
+an unresolved authority decision for that phase, answer NO until it is pinned.
+
+QUESTION D - COULD COPILOT DO IT?
+This field is answered only when COLD=YES. Otherwise write N/A.
+YES means Copilot is a candidate worker for that exact cold phase, not that it
+may replace the frozen KCT/CShell builder or judge, self-accept, create a vote,
+take an active claim silently, or receive a held-stage release by implication.
+A native build/check still requires the actual approved frozen native path and
+independent evidence. Documentary/transport eligibility is not native authority.
+
+QUESTION E - BOOKING
+BOOK_AFTER names the exact accepted artifact, supplied input, decision, or scope
+release that must exist first. Use the original dependency card; do not invent a
+calendar date or treat a scheduled minute as completion evidence.
+EARLIEST_WINDOW names the earliest eligible EXISTING crew window after that
+dependency is actually complete and the receiver has ACKed the exact input.
+Valid answers include :00, :07, :12, :15, :22, :30, :37, :47, :52, :55,
+EXISTING_CLAIM, EXTERNAL_INPUT, or UNASSIGNED. A window never releases a gate.
+No same-hour future dependency is valid. Work :15 cannot consume a new :30
+result until a later wake; Neon :55 cannot consume an unfinished :47 replay.
+
+VOTING RETURN CONTRACT
+Each return file begins with VOTER_SEAT, SOURCE_GIT_BLOB, BALLOT_TEMPLATE pin,
+and MAIN_BASELINE. Preserve all 121 item IDs in template order. Record UNCAST
+only for an explicitly incomplete return; UNCAST is not consent and not a vote.
+Publish the return as a new immutable team_inbox file and post its exact pin to
+the public queue through the established append-only route.
+Agreement does not itself authorize construction. Existing releases still apply.
+Disagreement names a successor design/dependency proposal; it does not erase the
+original card or its history.
+
+MOMMA DOCUMENTARY REVIEW - WHAT LOOKS RIGHT
+1. No dependency inversion was found in DEPENDENCIES_1.txt. Preparation can run
+   early, but execution requires actual accepted inputs and released scope.
+2. Rev5 custody and independent replay remain open; builder claims are not PASS.
+3. WO04 construction follows G1-CLOSE/release; WO05 follows WO04-Q/release.
+4. WO06 minimum visual feedback does not wait for full S9; 07C does not wait for
+   full school, all future lessons, or all 15 currently missing recordings.
+5. CAP-ACCEPT core proof is not made circularly dependent on CAP-INTEGRATE or on
+   final WO06-Q/06C/07C receipts that may consume that integration.
+6. A narrow G1 scope cannot erase G1-RECOVERY from final S11 verification.
+7. Completed A19/F31/Work/Neon/Pro duties are credited, not reopened as missing.
+
+MOMMA FLAGS FOR EXPLICIT VOTE - NOT SILENT CORRECTIONS
+A. Multi-phase cards need phase-specific cold/Copilot/booking answers. The ballot
+   therefore requires PHASE_VOTED and permits separate phase returns.
+B. G1-SCOPE remains a real Option A versus Option B architectural decision. This
+   ballot does not adopt the board's Option A recommendation by implication.
+C. Copilot eligibility is worker routing only. It cannot weaken native execution
+   law, independent lineage, the three seats, or existing claim ownership.
+D. Future owner/window assignments in FLOW-03 remain proposals until the proper
+   scope owner records assignment and the receiver ACKs. Booking must preserve that.
+E. This review is documentary. No new source execution was run and no contradiction
+   is claimed without an exact cited source in the corresponding option-3 return.
+
+CURRENT HARD HOLDS PRESERVED
+G1 remains held pending actual evidence and the S09-07 decision. S09-07 is
+unwaived. WO04 is preparation only until its named release. 06C/07C/P23 and later
+integration gates remain held. Capacity policy remains separate from Rev5 and
+all CAP-T01..T18 remain. No STONE/compiler/production/forecast/history changes.
+No finished Shakti build is published on GitHub.
