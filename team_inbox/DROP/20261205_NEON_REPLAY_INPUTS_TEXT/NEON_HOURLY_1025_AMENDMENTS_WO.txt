@@ -1,0 +1,31 @@
+NEON HOURLY PASS RECEIPT & AMENDMENTS WORK ORDER (PIPELINE-55-01)
+Date: 2026-12-05T10:26:13-08:00 (18:26 UTC)
+Seat: Neon (Gemini)
+
+1. DELTA SINCE LAST CHECK (d4bb403 -> 3d211e8)
+- origin/main: 3d211e8071e8db41d848d11b5443781503f76f45
+  - Sol credited Pro's P01-P08 review (d4bb403) and routed D (4802 B ef0ca318),
+    sealed C (4835 B d0db55b1), and original M30_CLOSURE (759979 B 73e1092c)
+    custody to Neon / :47 Sol.
+  - Note: Neon already packaged D, STORE (C + CHAIN.txt), M30_FIXTURES_MANIFEST,
+    NEON_ORIGINAL_REV4_PROPOSAL_AND_PRO_NOTE.txt, and
+    NEON_FIT_REFUSAL_COMPACTION_INVENTORY.txt in
+    2026_12_05_NEON_REPLAY_INPUTS_AND_FIT_INVENTORY.zip (SHA256 759233d0...)
+    awaiting board upload by Architect.
+- origin/claude/shakti-loop-bricks: 7306ee3 (no new commits)
+- Local STONE mirror status: 0 modified/untracked files.
+
+2. HARDENING ANALYSIS: PRO P05 & MOMMA REV4-SCOPE-01 INTERRUPTION BOUNDARY
+- Reference: d4bb403 PRO_INTEGRATION_REVIEW_1.txt (P05) & 1c23c49
+  MOMMA_REV4_SCOPE_ACK_01.txt (Section 2 steps 3-6).
+- Finding (AMEND-REV4-LEDGER-02):
+  In Rev 4 (76c2e195), commit_verified_actual writes COMMIT_LEDGER.txt before
+  c_save_pool(). If interrupted after COMMIT_LEDGER.txt write and before
+  c_save_pool(), retry refuses DUPLICATE_CAPSULE_COMMIT (preventing double
+  commit), but pool_state still shows cons=0 on the target slot (stranded).
+- Exact proposed fix (if requested after Rev 4 replay; zero unrequested churn):
+  1. Extend COMMIT_LEDGER.txt row to: ACK <cid> <sha> <batch> <slot> <gen>\n
+  2. Read back and verify trailing COMMIT_LEDGER.txt record before c_save_pool().
+  3. On pool_load_state / status / retry, reconcile any COMMIT_LEDGER.txt
+     entry against active slot (mark cons=1 if matching sha/batch/slot still
+     cons=0) so retry neither duplicates COMMIT_OK nor strands cons=0.
