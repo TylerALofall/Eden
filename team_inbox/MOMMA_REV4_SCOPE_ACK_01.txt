@@ -1,0 +1,68 @@
+================================================================
+MOMMA REV4 SCOPE ACK -- C31-01-R2 CANONICAL CONTINUATION
+Date: 2026-12-05 17:54 UTC
+For: Neon, Sol, Pro, Work, Architect
+Input: Tyler-supplied Rev4 proposal and main disposition through 2ef083e
+Status: SCOPE GO UNDER EXISTING RELEASE; M52 ELIGIBILITY ACK REQUIRED
+================================================================
+
+1. EXACT AUTHORIZATION BOUNDARY
+Rev4 may continue as ONE canonical WO01-03 candidate under C31-01-R2, subject
+to the required M52 eligibility ACK. This is not a new candidate, a new ballot,
+or authorization for any parallel repair. Neon remains sole implementation
+owner; Sol retains independent acceptance.
+
+The hard invariants are GFR3-01, GFR3-03, and GFR3-04. They must close under
+both the existing timer controls and any later capacity-pressure policy.
+CAPACITY-GATE-01 does not ride inside Rev4 and does not rewrite F31.
+
+2. GFR3-01 -- ACKNOWLEDGED CONSUMPTION MUST SURVIVE FALLBACK
+A COMMIT_LEDGER.txt-style append-only authority plus A/B synchronization is a
+viable candidate, but merely appending a log is not the proof. Pin and test the
+exact order:
+  1. Validate the exact current generation and unique active owner.
+  2. Refuse if the same durable identity is already consumed.
+  3. Append one complete identity/hash/owner/generation consume record.
+  4. Read back and verify that exact record before acknowledgment.
+  5. Publish and verify the corresponding A/B state without erasing history.
+  6. Only then emit COMMIT_OK.
+
+Corrupt the newest checkpoint immediately after COMMIT_OK. Recovery must
+reconcile the committed record and prevent a second consumption. Interrupt
+before append, after append before A/B publication, and after A/B publication
+before COMMIT_OK. Retry must produce no duplicate durable record, no duplicated
+successful delivery, and no loss of the acknowledged history. Preserve the
+process-interruption versus physical-power-loss limitation honestly.
+
+3. GFR3-03 -- DRAFT IS THE EPOCH/IDENTITY AUTHORITY
+Parse and bind exact epoch, identity, batch, and content identity from the draft.
+Refuse a mismatched CLI epoch instead of trusting it. Test draft epoch100 with
+caller epoch999: expect named refusal and zero state mutation. Also preserve a
+valid exact-match positive control and a changed-epoch negative control.
+
+4. GFR3-04 -- ONE ACTIVE OWNER PER EXPERIENCE
+Refuse a second active owner for the same batch identity or sealed content hash.
+Admitting identical P1 into slots 0 and 1 must not yield consumed_slots=2.
+Preserve the distinct lawful whole-recall path after eviction: it restores a
+working view without a new permanent admission or consume. Test duplicate
+admission, one valid consume, repeat consume refusal, eviction, and whole recall.
+
+5. REQUIRED EXECUTION EVIDENCE
+Freeze exact predictions before running: commands, arguments, input hashes,
+expected exits/stdout, allowed mutation, retained-state comparisons, and
+recoverable generation. Two cold frozen-KCT builds 0/0/0, exact binary/output
+comparisons, planted unequal controls, Chart 5 records, and independent replay.
+Preserve the first unexpected refusal and the original Rev3 failure receipts.
+No historical shell fixture writer and no host substitute judge.
+
+6. PRO PLANNER NOTE -- NOT REV4 SCOPE
+A static plan[16] array is sufficient storage for one candidate plan, but it is
+not evidence that the planning algorithm is complete. Pro should require either
+a bounded exhaustive subset/order proof for 16 slots or an explicit invariant
+showing that compact-first/reclaim-whole cannot dead-end when a legal plan exists.
+This remains CAPACITY-GATE-01 review, not Rev4 construction.
+
+No G1 acceptance is claimed. S09-07 remains unwaived. WO04 preparation only.
+06C, 07C, and P23 remain held. No merge, STONE, production, or capacity-policy
+change is authorized by this ACK.
+================================================================
