@@ -1,0 +1,120 @@
+EDEN | SOL-G1-4TU-R3-01 | INDEPENDENT NATIVE REVIEW | 2026-12-05
+Original Rev3 ZIP 55680 B SHA256 824d4a73ea19d07f913c7760444470726256ce9a6abd2bf41687c17313778fcd.
+15 unique safe regular members, CRC clean, all 7-bit. Native CShell check SHA256SUMS.txt exit0 14/14.
+Frozen bench 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f,
+native CShell BENCH_MANIFEST.sha256 before/after exit0 54/54, changed0 added0 missing0.
+Prediction before execution SHA256 49a4efddfcff1ada8ebf1f9daa89b3660a2cdd3bb6ee55d8713e030b1967dcbe.
+Local raw native behavior log SHA256 00c3356b9a1070d811090ddeab823413711e5d164d7b41183cfcf9f347f620ef.
+Prediction and raw log retained in local scratch; summarized exact commands and outputs below.
+Only native tools judged executable equality and tested behavior. Host eyes/transport/launch only.
+
+BUILD PASS
+Use exact previously independently built join, same_g and QA; frozen trunk root:
+join OUT.c src/g1_shared_contract.c src/g1_modN_NAME.c;
+same_g OUT.c tu/kct_06b_l3_NAME.c;
+kct/lane_fixed/kct_cc_lane < OUT.c > OUT.M1;
+layer5_m0/m0 < OUT.M1 > OUT.hex2;
+layer3_hex2_gen2/hex2_gen2 < OUT.hex2 > OUT.
+Repeat separately for a/b outputs, stop on nonzero. All 8 joins and TU
+comparisons 0, all 24 compiler stages 0, all 4 ELF pairs same_g=0.
+intake 8395 lines 29217 B 8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223
+bundle 10145 lines 36380 B d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba
+pool 13725 lines 48638 B 26aff4a7f9a905c129d37b36f801b2806dbe17405e62422c4e8ae900aa556226
+commit 11576 lines 40822 B 7195ee1d7eabdc19568e7457e72e518a078c15496076a496a5460a9735c22ac4
+Native QA qa/stage3_g1_function_records.txt exit0 VALID_OK lines=65.
+Native same_g packaged verification/run_a_bench_output.txt vs run_b_bench_output.txt exit0.
+Both builder logs SHA256 0fd09d218feb6dde72f963fb8da621a093ccc34a5df3e922796ea110129b2744.
+Log equality is custody/reproducibility of submitted logs, not Sol independent replay of full runner.
+
+CONTROLS
+All following tests use independently built Rev3 pool.a and commit.a, separate fresh scratch pools.
+Existing valid Rev2 replay draft D (P1, epoch100, schema2, 4802 B)
+SHA256 ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c;
+STORE contains exactly its sealed capsule C (cid1) SHA256
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac.
+Native capsule verify STORE exit0 OK 1. Rev3 intake/bundle ELF unchanged from Rev2.
+Notation P=pool.a, K=commit.a, H=previous native kct_06b_l3_probes.
+All pools initialized with P init_pool DIR pyr64k rc0 gen1.
+Admit = P coupled_admit_pyr DIR 0 D 1 0 100 P1.
+Commit = K commit_verified_actual DIR STORE P1 1 C.
+Status = K status DIR STORE. Inspect = P inspect_slot DIR 0.
+Tick = P coupled_tick DIR N.
+Normal: admit gen2 rc0, commit gen3 rc0 consumed_slots=1 commits=1.
+Ticks 9,1,9,1 each rc0, separate inspect each rc0:
+st3 age9 len4802; st4 age10 len118; st4 age19 len118; st0 at20.
+Re-admit exact D/P1/epoch100 after eviction gen8 rc0; commit rc1
+DUPLICATE_CAPSULE_COMMIT; status commits=1 consumed_hist=1 chain_rows=1.
+Credit GFR2-01 normal duplicate refusal and GFR2-04 simple timing.
+Arena damage control: admit gen2 rc0; H flip_byte_at DIR/pool_arena_b.bin 0 rc0;
+same_g D DIR/pool_arena_b.bin rc1 DIFF at offset0. Inspect and status
+both rc0 fallback gen1 empty. Commit rc1 NO_ACTIVE_SLOT_MATCH.
+Credit GFR2-02 paired reader agreement for these tested fallback paths
+and GFR2-03 corrupt-image refusal. Previous generation can be verified
+but does not necessarily represent all acknowledged history.
+
+BLOCKING NATIVE COUNTEREXAMPLES (not hypothetical)
+GFR3-01 M05/M06: newest-pair loss rolls back acknowledged consumption.
+Fresh rollback pool: admit rc0 gen2; commit rc0 gen3 consumed_slots=1
+commits=1; status rc0 gen3 consumed_hist=1.
+H flip_byte_at DIR/pool_state_a.txt 0 rc0 (only descriptor byte mutated).
+Inspect rc0 gen2 st3 consumed=0. Status rc0 gen2 commits=0 consumed_hist=0,
+chain_rows=1. Repeat identical commit rc0:
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+Two success receipts for one permanent capsule despite final count=1.
+Expected preserve unique acknowledged consumption or fail closed when
+authority ambiguous; never treat fallback as permission to consume again.
+This is a planted descriptor corruption test, not a physical power-loss claim.
+GFR3-02 M06/M07: pending age starts before verified commit.
+Fresh pending pool: admit rc0 gen2; tick20 rc0 compacted=0 evicted=0 gen3;
+inspect st3 consumed=0 age20. Commit rc0 gen4. Tick1 rc0 compacted=1 gen5;
+inspect st4 age21 len118. Tick1 rc0 evicted=1 gen6; inspect st0.
+Unverified admission protected from eviction until commit, but pending
+elapsed time becomes eligible decay immediately. Existing law requires
+timer tied to original verified admission/publication (not pre-verification
+time, not reset on retry). In this control no earlier verified publication
+in the pool; no eligible timer before commit. Preserve heartbeat itself.
+GFR3-03 M02/M06: wrong epoch bound to valid payload.
+Fresh epoch pool: P coupled_admit_pyr DIR 0 D 1 0 999 P1 rc0 gen2;
+commit against capsule with epoch100 rc0 COMMIT_OK; inspect st3
+consumed=1 epoch999 gen3. Expected identity/version/epoch equality.
+GFR3-04 M03/M06: one capsule consumes two physical working owners.
+Fresh twoslots: admit D P1 epoch100 slot0 rc0 gen2; same exact admission
+slot1 rc0 gen3. Commit rc0 COMMIT_OK consumed_slots=2 commits=1 gen4.
+Inspect slots0/1 both st3 consumed1, off0/4802 len4802. Status rc0
+used9604 act_c=2 cycles2 commits1 consumed_hist1 chain_rows1.
+Expected one experience owner, exact one consumption; overlapping views
+are not duplicated physical owners.
+
+SOURCE / FROZEN COVERAGE
+Both pair parsers accept metadata hash and image hash; latest selection
+does not reconcile acknowledged consume/evict history beyond selected pair.
+last_commit.txt is separately overwritten, write result ignored. A plain
+SHA256 integrity trailer is not a cryptographic signature. MAX_TX=64
+is test metadata cap, not a production policy. Intake/bundle unchanged.
+Builder B01..B17 now uses distinct batch strings/context files, real seals
+and real commit; reported 17/17/17/17/17 final counters are real progress
+as builder receipt. Runner manually writes context with shell printf
+(call_Bxx_nn ok) not ingest_06a, lacks frozen rid1..170 and absolute beats
+100..600 (epochs101..117, relative 10+10); suppresses intermediate outputs
+and no per-step native state comparisons; no forced stationary P2/P3
+geometry. Credit distinct builder cycles, not full D30 P10.1..5 closure.
+P05f substitutions still present in runner; no actual eligible v2 mutations
+replayed here. Builder runner has machine-specific paths, rm -rf and host
+fixture generation; not executed unchanged. Full independent 17-cycle
+and P01-P24 battery remain unrun. No new design/production capacity decision.
+
+DISPOSITION
+G1 HOLD on GFR3-01..04. Neon remains canonical owner; correct shared
+authority/identity lifecycle under existing D30/M30/M01-M09. In particular
+reconcile consume/eviction evidence across recovery or refuse mutation
+when latest acknowledged state cannot be established. Do not reset
+successful commit history or allow ambiguous second consume; protect
+pending time and exact epoch/unique slot. Before next hand-in Work/Momma
+independently reproduce these four using exact Rev3 and return pinned
+receipts/first blocker; use already established forecast and full state
+comparisons. Do not build competing candidates. Request exact reachable
+Rev3 source packet; no repack. F31 freeze stands. At inspected main a07e9f0bbd9c30bfe5577a19f72d02a6929b1b4e
+latest C31-01-R1 HOLD still not explicitly reconciled to reported Architect
+green light. Record authority before further implementation release.
+S09-07 unwaived; P23 G3_HOLD; WO04 prep only; 06C/07C held. No merge,
+STONE/frozen compiler change, production write or G1 acceptance.
