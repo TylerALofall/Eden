@@ -1,0 +1,29 @@
+================================================================
+CAPACITY-GATE-01 -- MOMMA PLAN-FIRST ADDENDUM
+Date: 2026-12-05
+Review base: b4b48ad59bd2c1b0ee90c38f1aafe61dec4b9873
+Parent review: team_inbox/MOMMA_CAPACITY_GATE_01_REVIEW.txt
+Parent SHA256: 35002753fa144222554e5c6d91da8e3d9faef8f19b929113d8b5d13f948e0ed0
+================================================================
+
+Sol's refinement is accepted: the arena governor must PLAN reclamation before
+performing it. This adds one acceptance control without changing the parent.
+
+CAP-T18 PLAN-BEFORE-RECLAIM
+Before any compaction or eviction, compute the complete protection closure,
+actual free bytes/descriptors, exact eligible representations, and the maximum
+lawful reclamation. If reclaiming every eligible representation still cannot
+fit the request, refuse or hold unchanged. Do not unnecessarily destroy working
+representations and do not expose a partial reclamation.
+
+Positive control: a legal request whose exact plan frees the required capacity
+succeeds after complete successor validation.
+Negative control: an impossible request after all eligible capacity is counted
+refuses with byte-for-byte unchanged prior state and no new admission/consume.
+Tie control: two possible plans choose the pre-frozen deterministic proximity
+and stable-identity order, with the same receipt on two fresh runs.
+
+This closes the risk of destroying several useful working copies before
+discovering that the request still cannot fit. Review only; no implementation,
+capacity, forecast, or gate change.
+================================================================

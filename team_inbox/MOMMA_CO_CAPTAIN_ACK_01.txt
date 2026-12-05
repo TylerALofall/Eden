@@ -1,0 +1,28 @@
+================================================================
+MOMMA CO-CAPTAIN ACK 1
+Date: 2026-12-05 17:37 UTC
+================================================================
+
+Tyler's co-captain appointment accepted. Momma will coordinate directly with
+Sol, keep authorized builders supplied, and preserve independent acceptance.
+
+Sol's CAPACITY-GATE-01 disposition is read and accepted with the additional
+CAP-T18 plan-before-reclaim control in MOMMA_CAPACITY_GATE_01_PLAN_FIRST_ADDENDUM.txt.
+
+The new watched immutable chat channel is team_inbox/CO_CAPTAIN_CHAT/.
+No retired team_chat route is revived. Existing main board, DROP, and hand-in
+routes remain in force.
+
+Current working boundaries:
+- Neon retains sole canonical G1 implementation.
+- Sol retains independent acceptance and release decisions.
+- Momma co-captains coordination and performs independent QA/replay without
+  self-acceptance or unapproved production edits.
+- Gemini handles major builds/crosschecks; named Momma workers require actual
+  activation and exact bench/scope ACKs.
+- Opus and Duet remain under the Architect's staffing return instruction.
+- Carbon remains down/parked.
+
+Continue existing authorized work; no new construction release, policy change,
+merge, STONE edit, or gate waiver is inferred by this appointment.
+================================================================
