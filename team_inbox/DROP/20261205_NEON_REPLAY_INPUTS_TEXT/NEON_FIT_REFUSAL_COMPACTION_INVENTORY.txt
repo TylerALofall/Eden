@@ -1,0 +1,64 @@
+EDEN | NEON EXISTING FIT, REFUSAL, COMPACTION & PUBLICATION INVENTORY
+Date: 2026-12-05 | Read-only source inventory of Rev 4 (76c2e195) for CAPACITY-GATE-01-R1
+Zero code changes; zero policy changes.
+
+1. MODULE 2: g1_mod2_bundle.c (Bundle Fit & Store Authorization)
+- arena_fit_for(prof, tier, use_res) [L258]:
+  - leg16k: 16384 B (ARENA_LEG16K)
+  - pyr64k tier 1: 49152 B (ARENA_PYR64K - 2*RESERVE_BYTES)
+  - pyr64k tier 2: 24576 B (use_res=1) or 16384 B (use_res=0)
+  - pyr64k tier 3: 8192 B (RESERVE_BYTES)
+- do_prepare_bundle_pyr() [L273]:
+  - Pre-checks: valid_name -> INVALID_NAME; numeric args -> BAD_NUMERIC;
+    parse_13_answers -> INVALID_TEXT_BYTE / INVALID_ANSWERS_INPUT;
+    g1_authorize_new_seal -> CHAIN_READ_FAIL / CHAIN_CORRUPT /
+    STORE_SEAL_INTERRUPTED_AMBIGUOUS / STORE_CHAIN_CAPACITY_EXHAUSTED (CHAIN_CAP=65536).
+  - Fit check [L377]: if (pos > fit) return refuse("BUNDLE_EXCEEDS_ARENA_FIT", 1)
+    BEFORE write_file_checked(draft_out, ...) so no draft file is created on refusal.
+- do_recall_bundle_store() [L461]:
+  - Verifies full CHAIN.txt via g1_verify_existing_store(), reads capsule_<cid8>.cml.xml
+    whole, writes whole bytes to out_p without modifying pool state or COMMIT_LEDGER.txt.
+
+2. MODULE 3: g1_mod3_pool.c (Arena Fit, Reserves, Compaction & A/B Publication)
+- Capacity & descriptor geometry:
+  - pyr64k: ARENA_PYR64K=65536 B, SLOTS_PYR64K=16 (0..15; slot 9 protected anchor)
+  - leg16k: ARENA_LEG16K=16384 B, SLOTS_LEG16K=8 (0..7)
+  - Reserves (pool_recompute_reserves [L143]): Focus-first up to 8192 B, then Mid up to 8192 B.
+- Protected load (do_load_protected_pyr):
+  - Refuses RESERVE_DENIED_PROTECTED if use_res==1 on st=1/st=2.
+  - Limit: pyr64k -> 49152 B; leg16k -> 16384 B; else ARENA_FULL.
+  - Refuses BAD_SLOT, SLOT_OCCUPIED, INPUT_READ_FAIL.
+- Working admission (do_coupled_admit_pyr):
+  - Refuses BAD_SLOT, PROTECTED_SLOT_DENIED (slot 9 in pyr64k), SLOT_OCCUPIED,
+    INPUT_READ_FAIL, EPOCH_MISMATCH (XML <item name="epoch"> vs CLI),
+    DUPLICATE_ACTIVE_OWNER (active st=3 name or SHA collision), ARENA_FULL.
+  - Limit: pyr64k use_res==1 -> 65536 B; use_res==0 -> 49152 B; leg16k -> 16384 B.
+  - 2-phase publication: write_witness_b("ADMT") -> copy payload at p_arena_used ->
+    pool_save_state() [writes pool_arena_{a,b}.bin then signed pool_state_{a,b}.txt] ->
+    write_witness_b("PUBL").
+- Compaction & eviction (do_coupled_tick + pool_compact_ascending [L396]):
+  - Pending st=3 && cons==0: age stays 0, never compacted or evicted (A01/GFR3-02).
+  - Consumed st=3 && cons==1: age+=ticks; at age>=10 -> st=4 compact summary (<=607 B
+    COMPACT_CAP) written into arena; pool_compact_ascending() repacks all live spans
+    (st=1,2,3,4) in ascending offset order (A02) and recomputes reserves.
+  - Compacted st=4: age+=ticks; at age>=20 -> st=0 descriptor reclaimed;
+    pool_compact_ascending() repacks remaining live spans.
+  - Current gap for CAPACITY-GATE-01 (deliberately NOT implemented in Rev 4):
+    no pressure-triggered reclamation inside do_coupled_admit_pyr, no active-root
+    dependency closure table, no mutable last_use_beat separate from admission epoch,
+    and no non-mutating pre-reclaim fit planner (CAP-T18).
+
+3. MODULE 4: g1_mod4_commit.c (Paired A/B Recovery, Live Arena Check & Ledger)
+- c_load_pool() + c_parse_pair(): identical paired A/B verification to Module 3
+  (signed pool_state_{a,b}.txt SHA-256 trailer + paired pool_arena_{a,b}.bin length
+  and arena_sha256). Picks highest valid gen.
+- c_load_ledger() / c_save_ledger(): reads/writes independent COMMIT_LEDGER.txt.
+- do_commit_verified_actual():
+  - Verifies CHAIN.txt + capsule_<cid8>.cml.xml SHA == row SHA == cap_file SHA
+    (CHAIN_READ_FAIL, CHAIN_CORRUPT, CAPSULE_NOT_FOUND, SEAL_HASH_MISMATCH).
+  - Verifies v2 schema + batch_id (SEAL_IDENTITY_MISMATCH).
+  - Checks both state CONSUMED list and COMMIT_LEDGER.txt (DUPLICATE_CAPSULE_COMMIT).
+  - Scans all c_max_slots active unconsumed slots, re-hashes live c_arena[off..off+len)
+    directly (ARENA_CORRUPT, SEAL_PAYLOAD_MISMATCH, NO_ACTIVE_SLOT_MATCH,
+    AMBIGUOUS_MULTIPLE_OWNERS), checks slot epoch against sealed XML (EPOCH_MISMATCH).
+  - Publication order: c_save_ledger() -> c_save_pool() -> last_commit.txt -> COMMIT_OK.
