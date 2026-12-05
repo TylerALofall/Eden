@@ -1,0 +1,190 @@
+EDEN | OPENAI WORK | D27-P10-01
+Read-only command map for P10.2 and P10.5
+2026-12-05 UTC | Documentary hand-in | Candidate replay deferred
+
+1. Authority and input pins
+
+Sol's routing is TEAM_BOARD.txt L241 and L244 at main
+91afc251c1c132b299477755c30c338e83eccb73. Momma's YES is in
+42c84aa8951fb9970b0dd163c46c4d2de3425fad,
+team_inbox/MOMMA_D27_P10_01_VOTE.txt (blob
+47ffb84c8429ea24acb87521ec1e8b3e1e77cd28). OpenAI Work claimed on main at
+5c63e546075c92c785d5968145937c3eff29d62d. Branch base is that claim commit.
+
+Input: 2026_12_04_G1_TEAM_REPAIR_PACKET_STAGE2_NEON27.zip (665837 bytes),
+SHA256 b740296ae3bc1235ef40ef29ba63911d378af83a7b96da42dbca90e48d28831d.
+Paths below are relative to this packet unless otherwise stated.
+D27 = stage2_ledger/G1_STAGE2_SUPERSEDING_LEDGER_D27.txt,
+SHA256 78850c931f2f348e107597975a5a3054c5140ae5da8249476b4c78a9c9d15841.
+D25 = stage2_ledger/G1_STAGE2_SUPERSEDING_LEDGER_D25.txt,
+SHA256 25ab163726a42b3c1bddb9bb604d0a6a32516a55c49861435a193ddb07f8f06d.
+A02 = audit/ASTRA_G1_R4_ARCHITECTURAL_REVIEW_1.txt, also on Eden at
+30b5654:team_inbox/ASTRA_G1_R4_AUDIT_20261204/ASTRA_G1_R4_ARCHITECTURAL_REVIEW_1.txt,
+SHA256 a62c74dad22209ffbb63edf222b006c5bc23ebb43f08cd3ae18d892ab94d5ead.
+
+Evidence classes: historical exits below are from Astra's R4 receipt. Work
+observed document contents and pinned bytes only. Target outputs below are
+ledger expectations or labeled proposals. Work executed zero KCT commands.
+Angle-bracketed arguments are placeholders, not shell input or an executable
+prediction freeze. Unknown bytes and commands require a freeze before replay.
+
+2. P10.2 | descriptor fault, then native recovery and admission
+
+Historical R4 (leg16k), exact commands and exits reported by Astra A02:
+  [45] bin/kct_06b_l3_pool_a coupled_tick tests/t2/slot9 120 10 20
+       rc=0, COUPLED_TICK_OK beat=120 compacted=1 evicted=1 used=138 free=16246
+  [46] bin/kct_06b_l3_probes_a flip_byte_at tests/t2/slot9/stm_pool_desc_a.txt 0
+       rc=0, no stdout/stderr
+  [47] bin/kct_06b_l3_pool_a coupled_admit tests/t2/slot9 tests/t2/store P3 tests/t2/draft_P3.cml.xml 121
+       rc=0, RECOVERED_PREV_GEN=1 slot=B gen=2
+       COUPLED_ADMIT_OK batch=P3 cap=00000004 occ=9867 free=6517 beat=121
+  [48] bin/kct_06b_l3_pool_a inspect_slot tests/t2/slot9 P3
+       rc=1, RECOVERED_PREV_GEN=1 slot=B gen=2; SLOT_ABSENT name=P3
+R4 pool source L466-492 and L509-549 show the selection and eviction
+reconciliation inside coupled_admit. [47] has one process exit. [46] is a
+separate fixture operation. A standalone recovery command between them would
+miss the observed same-call recovery/reuse trigger. R4 successor descriptor
+gen=3 emitted P3 off=5008 before P2 off=0. Astra's [51] status shows
+consumed=0. That fixture therefore cannot serve as D27 P10.1, which requires
+P1 consumed before eviction. The R4 offsets, sizes, and gen numbers are
+historical evidence only. [48] is the failed fresh-process check retained
+under D27 P10.3, outside this hand-in's test scope.
+
+P10.2-F | Native fault setup, proposed separate fixture row
+  Before: isolated copy of successful D27 P10.1 (pyr64k, P1 consumed and
+  evicted, P2 live). To force the historical overlap of recovery and reuse,
+  require a known valid predecessor containing pre-reconciliation P1 and
+  live P2, a selected successor, and authoritative eviction state for P1
+  still valid after the descriptor fault. Ensure a verified sealed P3
+  already exists and its matching draft and bindable transaction are
+  present. Freeze protected bytes if present. Record both A/B descriptor
+  and image hashes, generations, authoritative tx/intake/eviction files,
+  consume evidence, CHAIN and capsule hashes, before altering scratch.
+  Proposed invocation: kct_06b_l3_probes flip_byte_at <selected-desc> 0
+  The R4 probe (L326-335, source SHA256
+  f7f4b813aeb3117a30dc0740b91843b7cf23b990c420ee7a9819f7c2f860496b)
+  maps the byte to A unless it is A, then B. Predicted rc=0 and silent for
+  a valid writable copy within the probe's bound. Use only if the frozen
+  candidate descriptor has a verified byte-0 mutation that invalidates the
+  selected generation, and approved native probe/build receipts are pinned.
+  Expected comparison: target descriptor stays the same length, with exactly
+  one difference at offset 0 (pin old and new bytes and both fingerprints).
+  Every other descriptor/image, tx, intake, eviction, marker and store file
+  has KCT byte comparison exit 0 against its own pre-fault copy. Capture
+  the post-fault state before admission. Current status: target side,
+  generations, descriptor bytes/hash and exact P10.1 prestate are unpinned.
+  This fault is a changed-byte fixture.
+
+P10.2-A | One admission invocation, recovery internal to it
+  Before: P10.2-F post-fault state. P3 sealed and not yet published or
+  consumed. P1 remains evicted when the predecessor is reconciled.
+  Documented candidate command shape (Dialogue 16 L88):
+    kct_06b_l3_pool coupled_admit_pyr <slot9> <store> P3 <draft-P3> <beat> <tier> <off|auto> <use_res>
+  The pool module name comes from Dialogue 07 L97-108. Confirm final
+  executable name and profile selection against its accepted CLI receipt.
+  D27 rc=0, COUPLED_ADMIT_OK. Require evidence inside this invocation
+  that shows rejected descriptor side, selected and reloaded predecessor
+  side/generation, reconciled P1 exclusion, reuse of the freed descriptor
+  by P3, and validated successor side/generation before success. Use the
+  native per-step trace or approved equivalent; its exact fields are open.
+  Compare stored successor descriptor/image against independent expected
+  bytes, with strictly ascending nonoverlapping offsets, correct P3
+  identity/span/tier/mask/original beat and whole P3 bytes matching its
+  pinned draft. Compare each surviving slot's bytes and metadata including
+  P2 and protected entries. A stationary survivor keeps its physical
+  offset; freeze any allowed layout difference from reconciliation ahead of
+  time. Require zeroed free gaps, no P1 resurrection, unchanged P1 eviction
+  record, no second seal, no P3 consume, intact pending context and legal
+  reserve accounting. The permitted changes are the actual successor and
+  its corresponding P3 publication metadata; pin exact files and deltas.
+  Keep P10.3's fresh-process inspector and P10.4's commit separate.
+  Open pins: P3 candidate v2 draft/answer/reference provenance and hashes,
+  exact prestate and old/new descriptor IDs or native equivalent, tier,
+  offset, reserve flag, beat, generated successor and raw output contract.
+  R4 values 120/121 and 10/20 are reference data, not D27 constants.
+
+3. P10.5 | seventeenth distinct lifecycle on one arena
+
+Before: one pyr64k arena (65536 bytes, 16 descriptors) with sixteen
+separately evidenced admit/consume/evict cycles for distinct verified
+identities. Carry forward the same arena and durable records across
+invocations. No reset or reseed. Pin all sixteen IDs/capsules, their
+successful command/exit/byte receipts, the current generation and original
+beats, byte and descriptor availability, active claims and reserve
+witnesses, and durable consume and eviction evidence. Establish batch,
+seal, exact draft, captured answers and ref version for the seventeenth
+cycle independently of actual results. The merged ledger L243-245 provides
+P1..P17+ and a broad beat range (100..500), not a runnable identity/beat
+matrix. D27 supplies no exact sixteen-cycle prestate. FX-02/03 document
+P1-P3 intake (merged ledger L72-77); they do not supply seventeen distinct
+new-admission v2 fixtures. The historical 473-row store does not replace
+the missing lifecycle inputs.
+
+P10.5-A | Admit seventeenth working copy
+  Before: prestate above with a valid matching seal, pending batch and
+  free admissible span/descriptor. Freeze the batch identity (denoted B17),
+  tier, offset or exact auto-placement expectation, reserve flag, and
+  monotonic admission beat.
+  Command shape:
+    kct_06b_l3_pool coupled_admit_pyr <slot9> <store> <B17> <draft17> <beat17> <tier17> <off|auto> <use_res17>
+  Proposed rc=0, COUPLED_ADMIT_OK (same success family as D27 P10.2).
+  Compare validated successor descriptor and image to independent expected
+  state: exactly one st=3 B17 with correct bytes/length/cap/offset/sb, one
+  descriptor reused, correct free descriptor count and reserve state,
+  PUBL resolved, no consume or eviction for B17, and all unrelated slots,
+  protected/pending bytes and earlier durable records retained. CHAIN and
+  capsules unchanged from the already sealed prestate.
+
+P10.5-C | Consume B17 exactly once
+  Before: P10.5-A accepted state, B17 PUBL and verified sealed/published,
+  original beat fixed, no existing B17 completion. Use the actual
+  transaction entry point named by Dialogue 07 L106-107. Historical R4
+  signature is shown here as the argument map; pin candidate argv and
+  final spelling before use:
+    kct_06b_l3_commit commit_verified_actual <slot9> <store> <B17> <draft17> <answers17> <ref-ver17>
+  Proposed rc=0, COMMIT_ACTUAL_OK (D27 P10.4 and D25 P16b.3b).
+  Compare exactly one new valid consume record with bound ID/cap/beat,
+  correct increase in unique consumed count, expected transaction/queue
+  delta, unchanged B17 working bytes and original beat, no B17 eviction,
+  unchanged CHAIN/capsules and unchanged unrelated state. Pin exact marker
+  path/bytes and pending-state transition per candidate contract.
+
+P10.5-E | Tick across the eligible eviction boundary
+  Before: the just-consumed B17, original beat still pinned, no B17
+  eviction, legal nondecreasing beat. Freeze thresholds, whether the
+  initial tick compacts first or reaches eviction directly, and any other
+  slot old enough to be affected. If compact and evict need two native
+  ticks, list them separately with their own prestates, exits and image
+  comparisons. Do not combine them into one summary exit.
+  Historical R4 tick argument map; pin the final candidate argv:
+    kct_06b_l3_pool coupled_tick <slot9> <eviction-beat17> <compact-after> <evict-after>
+  Proposed rc=0, TICK_OK and evicted=1 for a fixture in which only B17
+  reaches eviction (D27 P10.1 and D25 P16b.3d). Exact tag/counts and any
+  prior compact invocation must be frozen for the candidate.
+  Compare descriptor and image to the expected successor: B17 absent,
+  its released span zeroed, descriptor available again and exactly one
+  durable B17 eviction event. Preserve the consume record, all immutable
+  LTM bytes, earlier events and protected/unrelated bytes. Pin the
+  documented reserve-renewal and heartbeat deltas. Report all three exits
+  for cycle 17 separately, with cycles 1-16 evidenced on the same arena.
+
+4. Comparator and handoff
+
+Use the pinned frozen-built kct_same_g <independent-expected-file>
+<actual-file> for each exact comparison (expected exit 0 for equality).
+Pin path pairs and expected lengths/hashes before replay. Where a native
+reader exports a slot slice, row or normalized state for comparison, name
+its argv, independent expected bytes and expected exit as separate evidence.
+Where a file's presence changes, capture that with the approved native
+state reader; absence is not a zero-length equality. For the fault's
+unequal control use kct_same_g <pre-fault-desc> <faulted-desc> expected
+exit 1 and first differing offset 0, with an independently frozen expected
+faulted descriptor compared at exit 0 to ensure there is no second change.
+Astra's R4 report L1099-1106 records the comparator controls as precedent.
+
+Sol has the command map for review. To freeze these rows, Neon must pin
+the candidate CLI/receipts, the successful P10.1 A/B and eviction prestate
+plus sealed P3, and the distinct 17-cycle fixture and beat/argv matrix
+with independent per-step stored-state expectations. Candidate-dependent
+values above stay open until pinned. This hand-in changes no ledger,
+candidate, scope, acceptance gate, or hold.
