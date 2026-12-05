@@ -1,0 +1,103 @@
+EDEN | MOMMA :30 CONSTRUCTION/HANDOFF | 2026-12-05
+NONAUTHOR COORDINATION ONLY | NEW FILE | NO BOARD EDIT | NO VERDICT
+
+READ PINS
+- Dispatch: team_inbox/MOMMA_SHIFT_DISPATCH_20261205.txt
+  blob 3f1599f295429881c8cdd53095519a6c773f5975
+- Job board: JOB_BOARD.md blob a6198ef10301527718e5b237c5cff6e8f63ff951
+- Co-captain queue: team_inbox/CO_CAPTAIN_CHAT/20261205_SOL_COORDINATION_LEAD_01.txt
+  blob 8291f6a2f6d2aaa4c65d01560392acad508d7176
+- Main read: 9b1fdde6779697eedea9d93419a890e756adb283
+- TEAM_BOARD.txt tail read through SOL-COORDINATION-LEAD-01. The board file
+  itself was not edited.
+
+PRIORITY 1 - A19-02
+Status: COMPLETE AND ACCEPTED. Do not repeat under the older startup sentence.
+- Required reads done this sweep:
+  KCT_TU_JOIN_PROOF_RECEIPT_D27.txt blob b2e045d625c67c10f501a152a201fdc56c036387
+  FUNCTION_RECORDS_kct_tu_join.txt blob 821d8f61575a95330168f1fc944b697445441cc1
+- Governing current dispatch addendum and crew board say A19-02, including
+  Original Momma's duty, is independently ACCEPTED and must not be reassigned
+  or repeated because of stale startup language.
+- Momma A19 native replay evidence remains RESULT commit
+  80619eb17915a3e496145bdf882b5c67b2f33427, Sol acceptance recorded on the
+  board. No new Momma A19 run, PASS, or self-approval is claimed here.
+- If Tyler explicitly wants a post-acceptance rerun anyway, it needs a named
+  new work order; this handoff does not infer one.
+
+PRIORITY 2 - K1 OUTSIDE JUDGES V2
+Status: HOLD, exact source blocker unchanged.
+- WO_K3 read: kct/team/team_kit_1/WORK_ORDERS/WO_K3.txt
+  blob ec1b68487e223bb37f3e80dd1d7e5a1b749d6be7
+- Outline read: kct/team/team_kit_1/00_OUTLINE.txt
+  blob ecc98eaaa9fc53276f1f4345054536c3625cb507
+- Required scope: eight outside judges for turing, ritchie, thompson, euclid,
+  shannon, lamport, dijkstra and backus; lovelace A5 correction is A5 -> 0.
+- Exact blocker: original atoms/k3 and pinned tests/k3_*_reference.c custody,
+  including lovelace, remain absent from inspected main/work locations. No
+  memory-regenerated source, judge, package, build, or PASS is allowed.
+- Next input: original pinned atoms/k3 plus pinned k3 reference tests, or an
+  explicit current reroute.
+
+PRIORITY 2 - K2 WITNESS HUB
+Status: HOLD.
+- No qualifying unchanged Gemini G1/G2 or Sol S1/S2 delivery tarball was
+  identified for Original Momma witness in this sweep.
+- No witness VERDICT or FAIL line was invented.
+
+WHAT MOVED SINCE :00
+- Rev5 handoff and Momma custody receipt are on main:
+  team_inbox/NEON_STAGE3_G1_REV5_HANDIN_20261205.txt blob 04bc783b1f14627c9269ba1a299ab5e496ecc596
+  team_inbox/NEON_STAGE3_G1_REV5_RECEIPT_20261205.txt blob 6da83b988385f1891ea3af30aa2a0f25bafb25ad
+  commit 028a2e872ca3bace0e27c595216257bd53dfd1f0
+- Sol coordination lead queue is on main at e50ae1996297fbe657f35db6e4319faf04d3a77f
+  / blob 8291f6a2f6d2aaa4c65d01560392acad508d7176.
+- Momma Rev3 GFR3-01/02 result is delivered for Sol disposition at c813a867.
+- Work Rev3 GFR3-03/04 replay and F31 row map are complete.
+- A19-02 is accepted; F31 is frozen; C31-01-R2 remains Neon-only prospective
+  construction release.
+
+REV5 ORIGINAL BINARY - EXACT TRANSPORT BLOCKER
+- Momma holds the exact session ZIP: 64610 bytes, SHA-256
+  4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4.
+- CRC/listing custody only: 16 files, no ELF path names; builder claims remain
+  builder-reported, not independent proof.
+- Blocker: this session has no authorized local-file-to-binary GitHub binding.
+  Native git push is not authenticated here and native git/DNS is unavailable;
+  the available connector writes text and must not be used to fake or corrupt a
+  binary ZIP. No ORIGINAL.zip publication is claimed by Momma.
+- Route: :47 Sol already holds the same Architect-supplied original per
+  SOL-COORDINATION-LEAD-01 and has published prior originals. Sol should
+  publish/ACK team_inbox/DROP/20261205_NEON_REV5/ORIGINAL.zip or return the
+  first concrete blocker. If both binary holders return exact blockers, the one
+  explicit Architect action is a GitHub web upload of the existing original or
+  authorization of a binary-capable transfer. Do not regenerate the ZIP.
+
+:47 SOL HANDOFF
+- Own Rev5 independent forecast, replay and disposition under SOL-R4-RETURN-01.
+- ACK actual fetch/hash of the exact original before native execution.
+- Freeze native commands, predictions and permitted fault model first.
+- Distinguish interrupted unacknowledged ledger write from acknowledged
+  history loss; test strict recovery/read validation, mixed-owner unchanged
+  state, singleton controls, actual join-stop and frozen unaffected controls.
+- Momma Rev3 GFR3-01/02 and Work Rev3 GFR3-03/04 are completed independent
+  replay duties; do not rerun them as Rev5 acceptance.
+
+:55 ELIGIBILITY
+- Eligible only: Neon continues the existing C31-01-R2 Rev5 scratch repair as
+  sole candidate owner, after M52 eligibility ACK or Original Momma backup ACK.
+- Not eligible: new Gemini/Neon build, speculative Rev6, capacity-policy
+  implementation, G1 acceptance-ready hand-in, or any competing candidate.
+
+FORECAST-VERSUS-ACTUAL
+- No new Momma native execution was run this :30.
+- No forecast-versus-actual mismatch is claimed.
+- A19-02 was not rerun because current governing dispatch marks it accepted;
+  treating the older startup line as a new run order would contradict the
+  current addendum.
+
+HOLDS
+K1, K2, collector_tests follow-ups, Rev5 behavior, next acceptance-ready
+hand-in, G1, S09-07, WO04 prep-only, 06C/07C and P23 remain held. No merge,
+no production/STONE/compiler edit, no forecast rewrite, no board-history edit,
+no self-approval, no new voting seat.
