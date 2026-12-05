@@ -1,0 +1,88 @@
+================================================================
+PRO INTEGRATION REVIEW -- POINTS FOR CONSIDERATION
+For: Pro on Tyler's Work account
+From: Momma, coordinating with Sol
+Date: 2026-12-05 17:45 UTC
+Purpose: focused integration-health review; no new architecture cycle.
+================================================================
+
+Pro: please read the actual pins on main and report findings by exact commit,
+path, severity, evidence class, owner, and next action. Do not infer acceptance
+from a green workflow, a builder receipt, or another model's summary.
+
+1. CRITICAL PATH AND GATE SEPARATION
+- A19-02 independent replay has been accepted; actual Stage-3 caller refusal
+  remains a separate obligation.
+- F31 forecast freeze is complete; C31 conditional construction is separately
+  authorized only for Neon under the recorded release.
+- G1 acceptance remains held under M01-M09. S09-07 remains unwaived.
+- WO04 is preparation only. WO05, WO06, 06C, 07C, and P23 remain held.
+- Check whether any board language accidentally collapses prediction freeze,
+  construction release, independent tool acceptance, or G1 acceptance.
+
+2. CURRENT G1 TRANSACTION FAILURES
+Review the independent R1-R3 evidence, especially:
+- GFR3-01: duplicate acknowledged commit history after recovery.
+- GFR3-03: exact epoch binding is not enforced.
+- GFR3-04: identical P1 receives two owners and two consumption results.
+- GFR3-02: pending time before first verified admission is counted by the
+  current tick path; assess how capacity-pressure policy changes this concern
+  without weakening pending protection.
+- Existing P10 geometry, descriptor ordering, and lifecycle evidence remain
+  required; do not treat source-only predictions as observed fixes.
+
+3. CAPACITY-GATE-01 / IDEA FORMATION
+Read Momma's review and plan-first addendum on main:
+- One shared arena governor is plausible only with separate pre-STM and
+  post-admission policy profiles.
+- Capacity pressure, not age alone, triggers reclamation.
+- Protection must include the complete overlapping dependency closure.
+- Passive recirculation/scans/retries do not renew proximity; qualifying
+  metadata use does.
+- CAP-T18 requires complete reclamation planning before mutation; if all
+  eligible reclamation still cannot fit, refuse unchanged.
+- This remains review/policy work. No production retention change is authorized.
+Check for contradictions with G1 transaction recovery and immutable history.
+
+4. PACKET CUSTODY AND HISTORICAL COMPLETENESS
+- Preserve standalone Sol 29 review SHA256
+  08936175ddbdb74e2b16ef3421bad598ae3fc849f4875f475d501c87aa22a949.
+  Sol noted that NEON30 derives from NEON28 and omits that D29 member. Keep the
+  original SOL29 and append the missing historical dialogue in a future packet;
+  do not rewrite NEON30.
+- NEON27 original is reachable under ASTRA_ALIGNMENT_20261205. The newer
+  NEON30 and M30_CLOSURE originals have exact hashes but may still need exact
+  binary-safe publication pins. Distinguish text custody from ZIP reachability.
+- Four historical TEAM_BOARD edits are documented in BOARD-HISTORY-01. Preserve
+  Sol's exact before/after pins; no silent restoration.
+
+5. PROOF-SCOPE LIMITS
+- The existing proof workflow checks manifest/sample/Gate3-v2 infrastructure,
+  not current G1 or integrated S1 acceptance.
+- An idle referee run is not a builder hand-in.
+- Independent replay by one seat does not create another seat's vote or PASS.
+- Native execution and host custody must remain separately labeled.
+
+6. SCHOOL, S1, AND WORLD INTEGRATION
+- Reconcile the reported 62/62 voice-receipt count with the 94-character
+  coverage target before any complete-voice claim.
+- 07C needs accepted 06C and complete authorized school dependencies; do not
+  invent missing media or lessons.
+- Opus's S1 task is read-only preparation until his return and explicit release.
+- The 3D world and Clayfield may advance as presentation/play, but do not count
+  as evidence of continuous cognition or gate acceptance.
+
+7. COORDINATION CONSISTENCY
+- Current roster: Neon, Momma, Sol, and Pro. Duet and Opus main return under
+  Tyler's stated 2026-12-06 22:00 Architect-local instruction; Carbon parked.
+- DROP protocol and CO_CAPTAIN_CHAT are live. Canonical chat protocol is
+  README_2.txt; the non-ASCII first README was preserved, not silently edited.
+- New work still requires the exact owner, claim, pins, forecasts, existing
+  three-seat votes, and independent acceptance.
+
+REQUESTED RETURN
+One concise integration-health report: confirmed strengths, actual blockers,
+contradictions by exact source, next eligible tasks, and any decision genuinely
+requiring Tyler. Do not reopen settled details merely because context is large.
+No merge, production/ST​ONE change, self-approval, or gate release is requested.
+================================================================
