@@ -1,0 +1,149 @@
+SOL-R5-TIE-01 | Independent acceptance check of Work 78eec8d47737c0c4a292f3d76437828c0358c24e. Rev5 dfd226bd96617ae70da7c1a7580f464eb7e6ccc3, F31 L276, WO02/03 M04/M05. Forecast recorded before execution and filed with results.
+SOL-R5-TIE-01: adopt Work 179db324 plus pre-run 6e4e9a37 baseline correction. Expect CShell 54,15,32 unchanged, QA77, 0/0/0 equal pairs, ledgers differ rc1 at 82. No ACK 0/0, equal 1/1 consumed/history rc0. Divergent reads should refuse rc1, expect source instead rc0 B slot1 -> 0/1, B slot0 -> 1/1.
+Both builds match source prediction and fail integrity at the first divergent inspect. Slot 0 changes consumed state when A/B swap. Both readers take B on equality (pool L311, commit L221). Native CShell 32/32 before and after. No write under ambiguity, crash injection or inside-seal evidence. The first setup refused with rc2 before either divergent read. Preserved copy supplement separately as in Work's successful setup and resolved original draft relative path. Same manifest 08e8236e0fb1793381a5ef0502e0b323a17da49f364e58730d90d49568147190. Only native writers made fixture data. Manifests transported from the Work receipt. No change to forecast.
+Commands in order in fresh scratch with frozen inputs. The first setup failure is retained below.
+set -e
+mkdir tie5; cd tie5
+unzip -q ../rev5.zip -d pkg
+export KCT_BENCH_DIR=$(realpath ../bench) KCT_TU_JOIN=$(realpath ../out/join_a) KCT_SAME_G=$(realpath ../out/same_a)
+(cd pkg; printf 'check SHA256SUMS.txt\n'|../../bench/kct/team/tools/kct_cshell; ../../out/qa_a qa/stage3_g1_function_records.txt)
+sh pkg/build_stage3_g1.sh
+sha256sum pkg/build/*{commit,pool}.a
+ln -s ../store store
+mkdir work-gfr3-824d4a73; ln -s ../../D work-gfr3-824d4a73/draft_P1.cml.xml
+for m in a b; do mkdir "$m"; cd "$m"; mkdir base ack0 ack1 equal b_slot0 b_slot1
+P=../pkg/build/kct_06b_l3_pool.$m; K=../pkg/build/kct_06b_l3_commit.$m; S=../../bench/kct/team/tools/kct_cshell
+for x in base ack0 ack1; do i=0; if [ "$x" = ack1 ];then i=1;fi
+$P init_pool "$x" pyr64k
+$P coupled_admit_pyr "$x" $i ../../D 1 0 100 P1
+if [ "$x" != base ];then $K commit_verified_actual "$x" ../store P1 1 ../store/capsule_00000001.cml.xml;fi
+done
+rc=0; ../../out/same_a ack0/COMMIT_LEDGER_A.txt ack1/COMMIT_LEDGER_A.txt || rc=$?; echo unequal=$rc
+printf '%s' 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  base/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  base/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  base/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  base/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  base/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  ack0/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  ack1/COMMIT_LEDGER_A.txt
+849806d0b65cd1fd5d79f93c942f5cb894a767faaddbdf06dc6daa79a355d2b3  base/COMMIT_LEDGER_B.txt
+5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac  ../store/CHAIN.txt
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac  ../store/capsule_00000001.cml.xml
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  ../../work-gfr3-824d4a73/draft_P1.cml.xml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  equal/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  equal/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  equal/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  equal/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  equal/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  equal/COMMIT_LEDGER_A.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  equal/COMMIT_LEDGER_B.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  b_slot1/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  b_slot1/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  b_slot1/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  b_slot1/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  b_slot1/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  b_slot1/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  b_slot1/COMMIT_LEDGER_B.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  b_slot0/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  b_slot0/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  b_slot0/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  b_slot0/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  b_slot0/pool_witness_b.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  b_slot0/COMMIT_LEDGER_A.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  b_slot0/COMMIT_LEDGER_B.txt
+' >FIXTURE_PIN.sha256
+printf '%s' 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  base/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  base/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  base/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  base/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  base/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  ack0/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  ack1/COMMIT_LEDGER_A.txt
+' >NATIVE_SOURCES.sha256
+sha256sum FIXTURE_PIN.sha256
+printf 'check NATIVE_SOURCES.sha256\n'|$S
+for x in equal b_slot1 b_slot0;do a=0; b=0; if [ "$x" = b_slot1 ];then b=1;fi; if [ "$x" = b_slot0 ];then a=1;fi
+printf 'copy NATIVE_SOURCES.sha256 base/ %s/\n' "$x"|$S
+printf 'copy NATIVE_SOURCES.sha256 ack%s/COMMIT_LEDGER_A.txt %s/COMMIT_LEDGER_A.txt\n' "$a" "$x"|$S
+printf 'copy NATIVE_SOURCES.sha256 ack%s/COMMIT_LEDGER_A.txt %s/COMMIT_LEDGER_B.txt\n' "$b" "$x"|$S
+done
+printf 'check FIXTURE_PIN.sha256\n'|$S
+cd ..
+done
+set -e
+cd tie5
+ln -s "$PWD/work-gfr3-824d4a73" ../work-gfr3-824d4a73
+(cd a; mv MANIFEST_ADD.txt copy_paths.txt; printf 'check FIXTURE_PIN.sha256\n'|../../bench/kct/team/tools/kct_cshell)
+for m in b; do mkdir "$m"; cd "$m"; mkdir base ack0 ack1 equal b_slot0 b_slot1
+P=../pkg/build/kct_06b_l3_pool.$m; K=../pkg/build/kct_06b_l3_commit.$m; S=../../bench/kct/team/tools/kct_cshell
+for x in base ack0 ack1; do i=0; if [ "$x" = ack1 ];then i=1;fi
+$P init_pool "$x" pyr64k
+$P coupled_admit_pyr "$x" $i ../../D 1 0 100 P1
+if [ "$x" != base ];then $K commit_verified_actual "$x" ../store P1 1 ../store/capsule_00000001.cml.xml;fi
+done
+rc=0; ../../out/same_a ack0/COMMIT_LEDGER_A.txt ack1/COMMIT_LEDGER_A.txt || rc=$?; echo unequal=$rc
+printf '%s' 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  base/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  base/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  base/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  base/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  base/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  ack0/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  ack1/COMMIT_LEDGER_A.txt
+849806d0b65cd1fd5d79f93c942f5cb894a767faaddbdf06dc6daa79a355d2b3  base/COMMIT_LEDGER_B.txt
+5284d5ff20387d0cbf3eabef4a6f8abb381e5a74045da093f5a9051fd293b4ac  ../store/CHAIN.txt
+d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac  ../store/capsule_00000001.cml.xml
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  ../../work-gfr3-824d4a73/draft_P1.cml.xml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  equal/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  equal/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  equal/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  equal/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  equal/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  equal/COMMIT_LEDGER_A.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  equal/COMMIT_LEDGER_B.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  b_slot1/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  b_slot1/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  b_slot1/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  b_slot1/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  b_slot1/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  b_slot1/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  b_slot1/COMMIT_LEDGER_B.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  b_slot0/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  b_slot0/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  b_slot0/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  b_slot0/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  b_slot0/pool_witness_b.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  b_slot0/COMMIT_LEDGER_A.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  b_slot0/COMMIT_LEDGER_B.txt
+' >FIXTURE_PIN.sha256
+printf '%s' 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  base/pool_arena_a.bin
+ef0ca31809882353647a8d1d3cc67d626b302e0b7c9a0c290a3f792aae23cd8c  base/pool_arena_b.bin
+44b1a72f9312a48920614b2b6a8cf86e61448d7fd856f6d3731ec30fe177e467  base/pool_state_a.txt
+60e29a15bfd599d0d91eb1852516192332b1ef04f66fbecd0727183aaa8eae54  base/pool_state_b.txt
+9d15507f593e16248b882c182dc20c02705ef662261713b8926c291157dd23cf  base/pool_witness_b.txt
+bb4ac5c4e64eaabfd74c2eea50f9ac4361ae1e8cd2d3500c2a3769bd33690082  ack0/COMMIT_LEDGER_A.txt
+49714758ecf32e671059112c7d8b46563d387646c5136f0f3053578947d4a99a  ack1/COMMIT_LEDGER_A.txt
+' >NATIVE_SOURCES.sha256
+sha256sum FIXTURE_PIN.sha256
+printf 'check NATIVE_SOURCES.sha256\n'|$S
+for x in equal b_slot1 b_slot0;do a=0; b=0; if [ "$x" = b_slot1 ];then b=1;fi; if [ "$x" = b_slot0 ];then a=1;fi
+printf 'copy NATIVE_SOURCES.sha256 base/ %s/\n' "$x"|$S
+printf 'copy NATIVE_SOURCES.sha256 ack%s/COMMIT_LEDGER_A.txt %s/COMMIT_LEDGER_A.txt\n' "$a" "$x"|$S
+printf 'copy NATIVE_SOURCES.sha256 ack%s/COMMIT_LEDGER_A.txt %s/COMMIT_LEDGER_B.txt\n' "$b" "$x"|$S
+done
+mv MANIFEST_ADD.txt copy_paths.txt
+printf 'check FIXTURE_PIN.sha256\n'|$S
+cd ..
+done
+set -e
+run(){ echo "$@"; rc=0; "$@" || rc=$?; echo rc=$rc; }
+for m in a b;do
+(cd tie5/$m
+S=../../bench/kct/team/tools/kct_cshell
+printf 'check FIXTURE_PIN.sha256\n' |$S
+for d in base equal b_slot1 b_slot0; do
+run ../pkg/build/kct_06b_l3_pool.$m inspect_slot $d 0
+run ../pkg/build/kct_06b_l3_commit.$m status $d ../store
+done
+printf 'check FIXTURE_PIN.sha256\n'|$S)
+done
+(cd bench; printf 'check BENCH_MANIFEST.sha256\n'|./kct/team/tools/kct_cshell)

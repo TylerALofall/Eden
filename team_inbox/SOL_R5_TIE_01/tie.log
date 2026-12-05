@@ -1,0 +1,53 @@
+OK: check FIXTURE_PIN.sha256 files 32 same 32 changed 0 added 0 missing 0 empty 4 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+../pkg/build/kct_06b_l3_pool.a inspect_slot base 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_commit.a status base ../store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_pool.a inspect_slot equal 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_commit.a status equal ../store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_pool.a inspect_slot b_slot1 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_commit.a status b_slot1 ../store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_pool.a inspect_slot b_slot0 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_commit.a status b_slot0 ../store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+OK: check FIXTURE_PIN.sha256 files 32 same 32 changed 0 added 0 missing 0 empty 4 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+OK: check FIXTURE_PIN.sha256 files 32 same 32 changed 0 added 0 missing 0 empty 4 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+../pkg/build/kct_06b_l3_pool.b inspect_slot base 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_commit.b status base ../store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=0 consumed_hist=0 chain_rows=1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_pool.b inspect_slot equal 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_commit.b status equal ../store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_pool.b inspect_slot b_slot1 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=0 age=0 epoch=100 name=P1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_commit.b status b_slot1 ../store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=1 act_c=0 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_pool.b inspect_slot b_slot0 0
+SLOT_INFO slot=0 st=3 tier=1 off=0 len=4802 consumed=1 age=0 epoch=100 name=P1 gen=2
+rc=0
+../pkg/build/kct_06b_l3_commit.b status b_slot0 ../store
+STATUS_OK cap=65536 slots=16 used=4802 res_focus=8192 res_mid=8192 prot=0 act_u=0 act_c=1 compact=0 empty=15 cycles=1 evictions=0 commits=1 consumed_hist=1 chain_rows=1 gen=2
+rc=0
+OK: check FIXTURE_PIN.sha256 files 32 same 32 changed 0 added 0 missing 0 empty 4 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
+OK: check BENCH_MANIFEST.sha256 files 54 same 54 changed 0 added 0 missing 0 empty 0 text_no_final_newline 0 -> KCT_MANIFEST_REPORT.txt
