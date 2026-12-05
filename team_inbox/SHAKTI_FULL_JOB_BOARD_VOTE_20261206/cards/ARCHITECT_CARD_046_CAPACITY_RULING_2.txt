@@ -1,0 +1,29 @@
+CARD 046 / 03A-G6 - ARCHITECT CAPACITY RULING 2
+2026-12-05 | Design capacity decision; not a construction release.
+Architect: "Actually make it 1mb and let thete be free space"
+Supersedes the 64/128 KiB alternatives in
+ARCHITECT_CARD_046_CAPACITY_CLARIFICATION_1.txt @ 3d4d6d57cef7c6e6484a86d0e4086aa98d64b4af.
+Preserve that earlier record as history.
+
+CAPACITY: 1 MB requested; use 1 MiB = 1048576 bytes as the binary
+implementation convention for the temporary sensory payload budget.
+This convention follows the earlier KiB discussion. Reserve unused space;
+do not reduce the capacity to match only the current test specimens.
+This is a capacity ceiling, not a requirement to fill it.
+For the reader-calculated 96000-byte slice, 952576 bytes remain before
+metadata and other simultaneous allocations. The calculated slice is not
+a measured supported maximum.
+
+M37/Duet-Q3: carry the new capacity into the exact working-set calculation.
+Explicitly distinguish per-slot payload limit, shared arena size, occupied
+slots, staging, metadata, and consumer ownership. Do not silently multiply
+the allocation by the number of slots or assume every slot has a full MiB.
+Return the exact allocation layout before construction. Fixed caps, zero
+heap, actual byte accounting, intact payload through caller reuse, overflow
+refusal before mutation, and all existing controls remain required.
+Forecast exact boundary and simultaneous occupancy cases; use native
+KCT/CShell verification after the named release.
+Keep Card 051 live visual feedback and durable object/change-chain design
+separate. No permanent raw-frame retention is authorized by this capacity
+decision. No G1 repair change, new policy, or downstream construction
+release. Neon remains sole canonical implementation owner.
