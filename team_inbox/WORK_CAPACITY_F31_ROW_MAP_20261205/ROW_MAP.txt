@@ -1,0 +1,153 @@
+EDEN | OPENAI WORK | WORK-CAPACITY-F31-ROW-MAP
+2026-12-05 UTC | CAPACITY-GATE-01-R1 | Documentary hand-in for Sol and Momma
+Claim 21b0668f4d112ddb101581b3093a568b8399aff1, TEAM_BOARD L307.
+Disposition: Proposed successor expectations only. F31 remains the active freeze
+for Neon's canonical repair. All original rows and receipts are historical
+evidence and must remain byte-exact. No new CLI, fixture geometry, exit token,
+production threshold, executable forecast, ballot, implementation or release.
+
+SOURCE ORDER AND CUSTODY
+F31 L276, freeze evidence 05dfc3d2c9eb9f90bd906bf4a97e1e953083c29b.
+M30.zip at f7c3f54c91e5cf927416f198c47865334263e939,
+team_inbox/DROP/20261205T1917Z_SOL_R4/M30.zip. Work recovered 759979 B;
+host custody SHA256 73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0.
+Members in stage2_ledger/:
+- G1_STAGE2_MERGED_PREDICTION_LEDGER.txt (D22):
+  56fe1690d73850b6695298ff45884344957611120a50b48e71219df581d2e655
+- G1_STAGE2_SUPERSEDING_LEDGER_D25.txt:
+  25ab163726a42b3c1bddb9bb604d0a6a32516a55c49861435a193ddb07f8f06d
+- G1_STAGE2_SUPERSEDING_LEDGER_D27.txt:
+  78850c931f2f348e107597975a5a3054c5140ae5da8249476b4c78a9c9d15841
+- G1_STAGE2_SUPERSEDING_LEDGER_D28.txt:
+  7df8c6308d0c6aeb0fc8152365040c315e97093e2afa8de3bede70a0c22c9b30
+- G1_STAGE2_SUPERSEDING_LEDGER_D30.txt:
+  0a64e7c1a8856013858f6cfe7fb0e7902fec7a0646caedaa909e4e54cff3e3e1
+- G1_STAGE2_M30_01_SUPPLEMENT.txt:
+  e46c4ab213bb81dc120dec0c2b69ba7b520338447f82e0461b3659062202fcf0
+D30 overrides named rows and inherits the others. D30 S29-03 expressly
+incorporates D28 P10.1a-e. D25 P16b.2 is a lost-ack clock test; the older
+D22 P16b.2 compact/commit/retry/evict test is now D25 P16b.3a-d.
+Proposed policy at b4b48ad59bd2c1b0ee90c38f1aafe61dec4b9873 L284, Sol scoped
+delta a2a0efb blob 3d20a501fa2e7c1d5919c09a53e5754495a87553, Momma controls
+91bc989c3de2d585cf778fbd9495860c960cc671 blob 464ab2029841045d527c6f75cd6b976c4c52df35,
+CAP-T18 blob 866b1db51e89d5c34dd29222f1220b4b79144245. WO02 blob
+58f1ad368231a1550d34d3885ff5e01e60b67f16; matrix
+169bda83c3dbd452ee9537ae458527f0bfb33dfc.
+
+ROWS WHOSE EXPECTED TRIGGER OR ELIGIBILITY WOULD CHANGE
+D30/D28 P10.1d and P10.1e (only age-driven setup for forced geometry).
+  Old: tick 120 compacts P1 and P2 (2/0), tick 130 evicts only P1 (0/1),
+  producing gen3 A and gen4 B with one durable eviction.
+  Proposed: no-pressure clock-only companion at 120/130 keeps bytes whole,
+  no eviction; the geometry successor uses actual requests with exact
+  verified pressure and legal victim selection to create the required A/B
+  and durable P1 eviction before proceeding. Pending P2 stays protected
+  and stationary. If it is pending, don't force its historical compaction
+  to synthesize gen3; freeze a legal gen3 prestate independently. Preserve
+  P10.1a-c admits/consume; pin actual predecessor/successor and refuse any
+  setup that disturbs A02 rather than counting a smoke substitute.
+  Controls CAP-T01/02/06/11/12/16/18.
+D30 P10.5-T1<i> and P10.5-E<i>, i=1..17 (trigger only).
+  Old: after A<i> and C<i>, beat+10 ticks compact 1/evict 0 and beat+20
+  ticks compact 0/evict 1, freeing the descriptor and recording eviction i.
+  Proposed: preserve the frozen beat matrix as clock observations with a
+  no-pressure whole-copy control; drive actual whole-to-canonical-compact and
+  descriptor-freeing transitions with separately pinned legally unsatisfied
+  requests and proven fit. Include a branch where compaction suffices and
+  further reclamation stops. Before the next admission, preserve the
+  comparable free-descriptor boundary or account for every pressure request's
+  lifecycle in the same arena and return to that boundary lawfully. A pressure
+  witness may not silently add a seal, consume or durable eviction. Preserve
+  B01..B17, rid 1..170, distinct native contexts/capsules, uninterrupted arena,
+  A<i>/C<i> real and unique, per-command evidence, 16->15->16 where compared,
+  zeroed freed spans, immutable history and durable count i. Exact scratch
+  request/fixture geometry and separate outcome codes remain to be frozen.
+  Controls CAP-T01/02/03/05/12/15/16/18.
+D25 P16b.3a and P16b.3d (P16b.3b dependency changes).
+  Old: unconsumed P1 at tick 120 compacts to st4 (0, 1 compact/0 evict);
+  commit that st4 once (0); retry refuses ALREADY_CONSUMED (1); tick 140
+  evicts it (0); whole Slot 9 recall returns 0.
+  Proposed: advance clock past old boundaries and separately apply pressure
+  with P1 pending; P1 remains whole, eligible work reclaims if legal, or
+  admission holds/refuses unchanged. Commit the original whole pending P1
+  exactly once, retry still refuses without a second marker. Then clock-only
+  preserves committed P1; sufficient pressure may compact or evict only the
+  now eligible copy with whole Slot 9 recall. P16b.3b's prestate changes;
+  its single durable consume is retained, as is P16b.3c duplicate refusal.
+  Keep P19.1/.2 compact representation controls; see below for prestate.
+  Controls CAP-T01/05/06/10/11/12/15/18.
+D22 P18b.1 and P18b.2.
+  Old: temporary Base full, reserve/admit refuses STM_CAPACITY_EXHAUSTED
+  rc1 unchanged; later tick evicts eligible; retry rc0 single seal/admit.
+  Proposed split: request fits without reclaim (commit successor unchanged
+  outside admission); request cannot fit initially but complete legal plan
+  fits (request itself drives minimum needed reclaim, then one admission);
+  request cannot fit legally or planning limit hit (distinct documented
+  statuses once frozen, no mutation). Tick alone frees nothing. Retain original
+  refusal case as the no-legal-fit control. CAP-T01/02/06/07/18.
+D22 P14b.2 (preceding reclaim trigger only).
+  Old: intervening tick evicts eligible older F0, renews Focus reserve,
+  skips ADMT P1; P1 retry succeeds without resetting its original beat.
+  Proposed: use qualifying pressure to remove eligible F0, prove actual
+  Focus reserve renewal, and leave unresolved ADMT P1 whole and protected.
+  Clock-only must not evict F0. Retain exact reserve accounting, refusal
+  TX_ADMISSION_UNRESOLVED before retry, one publication and no timer/use
+  reset on retry. CAP-T02/11/12/18.
+
+ROWS RETAINED WITH EXPLICIT PRESTATE OR OPERATING-BOUNDARY NOTES
+- D30 P10.2-F/A, P10.3/4: recovery/placement outcomes retained. P1/P2=4096 B,
+  P3=4800 B, reused descriptor 0, P2 stays at its offset, P3 after P2,
+  old 4096 B gap zeroed, one corrupted B descriptor byte, evict history
+  reconciled before exposure, native fresh inspect and one verified consume.
+- D22 P08, D25 P09f.5, D22 P12d.1-.4/P19.1-.2/P20: use a lawfully
+  compacted/evicted prestate if replacing its setup. Keep geometry, Witness_B
+  and actual reserve renewal, absent/duplicate behavior, genuine bounded
+  compact representation and mutated-cue refusal, and verified whole
+  permanent recall. P09f.5 starts AFTER eviction in D25; it is reserve
+  recomputation, so is not authorization for a clock-driven eviction.
+- D22 P15a/P15b/P15c.1/.2: retain historical interrupted publication and
+  recovery coverage. P15b's committed-prefix receipt cannot serve as the
+  new plan-first refusal proof. For any adopted pressure publication case,
+  Sol must explicitly freeze the boundary for a complete recognized
+  successor versus a previously acknowledged durable effect. Require
+  no destructive planning pre-write and no exposed partial representation.
+  Reconcile durable history or fail closed. CAP-T12/18; no change to the
+  C31 repair and no inferred waiver for the Rev4 boundary findings.
+- D25 P16b.1/.2 and D22 P14b.1/P16a: immutable original beat and clock/
+  lost-ack checks remain. Elapsed beat evidence does not trigger reclaim.
+  Last qualifying use is separate and may not be refreshed by retry.
+- D25 P18d.1/.2 and D22 P24: preserve protected saturation/refusal and
+  resident restart checks. Add explicit pressure to the saturation successor,
+  verify pending/resident/active bytes and immutable history unchanged;
+  clock progress and a separately recorded refusal may legitimately differ.
+- D30 P05f.0/.1v2/.2v2/.3v2, P18a.1-.3 and M30 supplement: unchanged.
+  Permanent unfitness precedes reclaim, preserve fixtures, wrapper bounds,
+  checks for no drafts/seals, and prior intake/pending state. D25 P09d.1/.2
+  fixed geometry and reserve constraints and D22 P09b.1/.2 descriptor
+  floor still apply; add allocatable one-over as a separate CAP-T02 input.
+- D22 P09f.8; D25 P17a.2b/P17b.2: retain unmaterialized-claim guard and
+  marker conflict/read prechecks, including tick refusal where frozen.
+  P23 remains G3_HOLD. KCT proof and actual join-stop remain required.
+
+GATE-LEVEL CHANGE, IF ADOPTED
+WO02/M07: actual whole/compact/evicted working copies remain meaningful;
+replace 10/20 age-only transition triggers and independent timers as eviction
+selectors with pressure and deterministic qualifying-use order. Keep heartbeat,
+original verified admission beat, backwards/duplicate beat behavior and
+restart persistence. M05/M06 timing subcases gain pressure and no-pressure
+companions; actual recovery and sealed exactly-once consume remain. GFR3-02:
+past 20 before first valid commit stays protected even under pressure, then
+clock-only leaves committed copy whole; apply real pressure only when eligible.
+Historical GFR3-02 remains a failure on its original control. M01-M04,
+M08-M09, A02 and GFR3-01/03/04 are retained, including history/epoch/unique
+owner and the Rev4 first failures. Explicitly keep all CAP-T01..T18 for Sol
+consolidation, with T13/14 pre-STM/school integration behind WO06/07 and
+resident protection in the current scope. T15 compares immutable prefix
+across real legal appends, exact chain for pressure/recall alone.
+
+NEXT
+Sol consolidate with Momma's pinned geometry and Neon's fit inventory. Freeze
+exact inputs, authentic native commands/fixtures and outcomes with Architect
+and the existing three same-pin seats before changing policy. No KCT command
+executed for this documentary map. Archive inventory and member hashes used
+unzip -Z1, unzip -p and sha256sum for custody and source inspection.
