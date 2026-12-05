@@ -1,0 +1,125 @@
+EDEN | SOL-G1-4TU-R2-01 | INDEPENDENT NATIVE REVIEW | 2026-12-05
+Candidate original 55415 B, SHA256 f853f92293a32ed02036acef002d4a3aa76ecca21b1b0956ee1ac5d4024c42b7.
+15 members, CRC clean, safe unique names, 7-bit. CShell SHA256SUMS.txt exit0 14/14.
+Frozen bench 8af515a33d48cde649257494ab08a93c1d626ccbd599a6ea1e38da02baefd46f,
+CShell BENCH_MANIFEST.sha256 exit0 54/54 before/after. D30/M30 original fixture
+packet 73e1092c9ca816772637ab240781e9133d7a940ea6f95a58569a7aa76125c4a0.
+Forecast written before runs in scratch PREDICT_SOL_REV2.txt SHA256
+5d28478c0f7cdf6e9fb2f98f29cf94f1fb0bf71ef0e79bd3c3a3bdaaf216e13c.
+Raw command/exit log SOL_REV2_NATIVE_RUN.txt SHA256
+55f903669cff8a8efec5cf675439e746e18139355199f7a52f24fa964c9ce33a.
+Host used only for custody, observing sizes/hashes, scratch launch/directory
+setup and log capture; native KCT/CShell/comparator judged bytes. Original
+inputs retained. No production or STONE changes.
+
+1. BUILD PASS
+Use previously independently built native join/same_g/QA from SOL-G1-4TU-01.
+For each NAME intake/bundle/pool/commit twice:
+join OUT.c src/g1_shared_contract.c src/g1_modN_NAME.c; same_g OUT.c tu/kct_06b_l3_NAME.c;
+kct_cc_lane < OUT.c > OUT.M1; m0 < OUT.M1 > OUT.hex2;
+hex2_gen2 < OUT.hex2 > OUT. All eight joins/TU comparisons exit0,
+24 compiler stages exit0, all four executable pairs native same_g exit0.
+intake 8395 lines 29217 B 8d4a71b52fbd72c9dca35bfb45405412783848d5d41026e034547c36cc941223
+bundle 10145 lines 36380 B d56ac9d6aed5eec37612703e8f9334d8170a2f6fcd76822f34a33eb1cee534ba
+pool 13026 lines 46123 B ba10ade9066434fda5527edec32ba84ab8fa0ae6bc697349c779a96a5a9bc0a9
+commit 10547 lines 37082 B 527865d5d5ac4503234d1cc116b9a19b7dc62d0db7fb28aef49736780c60d230
+QA exit0 VALID_OK lines=65; four formerly omitted function names now present.
+Descriptions still boilerplate, e.g. Pure 5-syscall KCT C99 command ...;
+format pass, not complete meaningful flow review.
+Frozen capsule source and original R4 kct_06b_l3_probes.c each built 0/0/0
+for scratch tests; not independently double-built in this turn.
+
+2. POSITIVE/REFUSAL CONTROLS -- CREDIT
+Notation B=Rev2 native binaries, FX=M30 stage2_fixtures, SLOT9 and STORE
+fresh dirs, DRAFT=output path, CAP=STORE/capsule_00000001.cml.xml.
+B/intake.a ingest_06a FX/calls_22.out SLOT9 -> rc0 calls=22 batches=2 trailing_calls=2 trailing_bytes=475 resumed=0 gen=1
+B/intake.a ingest_06a FX/calls_next8.out SLOT9 -> rc0 calls=30 batches=3 trailing_calls=0 trailing_bytes=0 resumed=2 gen=2
+B/bundle.a seed_anchor_ver SLOT9/anchor.cml.xml 3 anchor_v3 -> rc0 137 B
+B/bundle.a prepare_bundle_pyr SLOT9 STORE P1 100 FX/answers_v1.txt DRAFT 1 0 pyr64k -> rc0 PREPARE_OK schema=2 batch=P1 ser_len=4802
+B/bundle.a verify_bundle DRAFT FX/answers_v1.txt P1 100 -> rc0 VERIFY_OK schema=2 batch=P1 bytes=4802
+capsule seal STORE DRAFT -> rc0 sealed 00000001 d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+Fresh pyr64k pool slot15 admit DRAFT 1 0 100 P1 -> rc0; fresh leg16k slot8 -> rc1 BAD_SLOT. GF01 PASS.
+mark_consumed POOL 15 -> rc2 BAD_ARGC; coupled_tick POOL 5 -> rc0 compacted=0 evicted=0; inspect_slot 15 -> st3 consumed=0 age=5. GF02 direct bypass removed, unconsumed protection measured. Admission of an unsealed arbitrary anchor still rc0; pre-seal workflow is not full transaction proof.
+Fresh WRONG pool admit FX/a1.cml.xml at slot0 name WRONG, then
+commit_verified_actual WRONGPOOL FX/store_2row WRONG 2 FX/store_2row/capsule_00000002.cml.xml -> rc1 SEAL_IDENTITY_MISMATCH.
+Fresh pool admit FX/a1.cml.xml under P1 then commit_verified_actual POOL STORE P1 1 CAP -> rc1 SEAL_PAYLOAD_MISMATCH.
+GF03 two refusal controls PASS, plus correct DRAFT/CAP commit positive below.
+P18a independent exact input bytes via same_g on stored contexts rc0 all;
+prepare_bundle_pyr using (FX18 tier1 leg16k, FX19 tier1 pyr64k, FX20 tier3 pyr64k), each rc1 BUNDLE_EXCEEDS_ARENA_FIT, draft absent. Full prior-state snapshot not done.
+No claim full 17-cycle or P01-P24 replay.
+
+3. ROOT TRANSACTION FAILURES -- NATIVE OBSERVATIONS
+Each probe uses separate fresh pool, same valid DRAFT/STORE/CAP control.
+GFR2-01 (M06 unique consumption / P10.5):
+pool init_pool DUP pyr64k; coupled_admit_pyr DUP 0 DRAFT 1 0 100 P1 rc0 gen2;
+commit commit_verified_actual DUP STORE P1 1 CAP rc0 commits=1 gen3;
+pool coupled_tick DUP 1 rc0 compacted=1 evicted=0 used=118 gen4;
+inspect_slot DUP 0 rc0 st4 age1; coupled_tick DUP 1 rc0 compacted=0 evicted=1 used=0 gen5; inspect slot0 st0.
+Re-admit EXACT SAME DRAFT, SAME P1, SAME epoch100 at slot0 rc0 cycle2 gen6;
+commit SAME CAP cid1 again rc0:
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=2 gen=7 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+status rc0 cycles=2 evictions=1 commits=2 chain_rows=1.
+Expected one historical unique consume; actual repeated success. No new seal.
+Re-admission/recall must not grant a second consume of same durable identity.
+
+GFR2-02 (M04/M05 unified checkpoint selection):
+pool init_pool AB pyr64k -> gen1
+pool load_protected_pyr AB 9 SLOT9/anchor.cml.xml 1 0 100 anchor_v3 -> gen2 used137
+pool coupled_admit_pyr AB 0 DRAFT 1 0 100 P1 -> gen3 used4939
+native probe flip_byte_at AB/pool_state_a.txt 0 -> rc0
+commit status AB STORE -> rc0 STATUS_OK ... used=137 prot=1 act_u=0 ... gen=2
+pool inspect_slot AB 9 -> rc1 REFUSED reason=POOL_LOAD_FAIL
+Both see same stored files. State descriptors alternate but the arena is
+one overwritten file; mod3 L194-250 selects metadata then requires current
+arena length, mod4 L176-205 accepts metadata alone. Expected matching
+verified generation or consistent refusal, not false recovered status.
+No physical power loss or actual kill claimed.
+
+GFR2-03 (M04/M06/M08 actual live byte integrity):
+pool init_pool TAMPER pyr64k; coupled_admit_pyr TAMPER 0 DRAFT 1 0 100 P1 -> rc0 gen2
+native probe flip_byte_at TAMPER/pool_arena.bin 0 -> rc0
+native same_g DRAFT TAMPER/pool_arena.bin -> rc1 DIFF at offset 0
+commit commit_verified_actual TAMPER STORE P1 1 CAP -> rc0
+COMMIT_OK batch=P1 cid=00000001 consumed_slots=1 commits=1 gen=3 sha256=d0db55b1c35eaab15107799c0a3ce4962158e10d1e98eb95a717b5f16043f7ac
+status rc0 act_c=1. Expected refusal on corrupt actual working bytes.
+mod4 L176-205 never reads arena; do_commit_verified_actual compares stored
+descriptor SHA to capsule/draft SHA, not measured live bytes. Fix shared
+verified reader, not a further name/hash exception.
+
+GFR2-04 (M07 and D30 P10.5 timing):
+Same GFR2-01 two tick1 calls: age1 compacted, second call evicted.
+Frozen test thresholds 10/20 and absolute monotonic beat, not count of CLI
+invocations. Mod3 L597-679 compacts any consumed st3 and evicts st4 on next
+call regardless of age. Actual staged representation credited; decay law not.
+A/B descriptor-only fallback in builder log is not complete recovery.
+
+4. REMAINING FROZEN COVERAGE (documentary)
+D30 P10.5 requires B01..B17, rid1..170, beats100..600, each distinct actual
+context and captured answers and separate compared admit/consume/tick results.
+Rev2 runner reuses SLOT9 P1, FX-04, changes epoch101..117, admits before seal,
+tick1 twice; final 17/17/17/17 count is builder evidence, not frozen P10.5.
+P10.1-4 forced lower descriptor reuse with stationary P2 and P3 physically
+after it, generation fallback + durable eviction not exercised. Mod3 uses
+pool_compact_ascending moving survivors; reconcile with D30. P05f.1v2..3v2
+runner still substitutes store473/orphan/tamper for three changed-field
+verify_bundle tests. Intake and bundle source unchanged. No claim those
+tests fail without execution; coverage remains open. c_verify_store checks
+chain row links and target file, not all historical capsules; last_commit.txt
+overwritten and write result ignored (mod4 L476-477). Existing frozen M01-M09
+contract governs, no new policy or cap. S09-07 unwaived.
+
+5. DISPATCH
+G1 HOLD. Build reproducibility and GF01, narrow GF02/03 and P18a controls
+credited; no full acceptance. Neon sole candidate owner. Stop isolated
+symptom patching: align pool and commit around one shared authoritative
+verified generation (descriptor plus image), exact unique consume ledger
+and transaction identity, durable eviction/recovery and monotonic timer
+law before another hand-in. Reuse existing frozen D30/M30 predictions; run
+four GFR2 counterexamples first, then complete frozen battery with exact
+state comparisons and genuine fixture identity. Work/Momma independently
+review or reproduce bounded nonauthor probes; no competing implementation.
+Latest main 31e336397a1a263f1b3077589a4d8353b714b039 still C31-01-R1 HOLD, F31-01 freeze 3/3. Builder repeats
+reported direct Architect green light; exact authority still needs main
+reconciliation. Do not silently infer a gate release. Request original
+Rev2 reachable source-only pin; no new policy, STONE change, merge, G1
+acceptance, WO04 build, 06C/07C or P23 release.
