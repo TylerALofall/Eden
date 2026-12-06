@@ -1,0 +1,157 @@
+SHAKTI | BLOCK 000-050 | SOL-COORD RECONCILIATION R1
+Date: 2026-12-05
+Source questions: db6f24b31ff5a1f41d98f0c78f3b96c93639174d
+Architect R6: dff0e0dd7574be1b1bacce821ff81a07da035814
+Original handoff A4/A6/A7: 76de3da28b66dbd1840145b682c7f5cf5dd23bad
+team_inbox/WO_NEON_SOL_CONTINUOUS_RUNTIME_1.txt
+Source Momma 1 and Momma 2: Architect supplied both messages in chat.
+This is a normalized coordination receipt and review, not a byte-identical
+copy of either pasted message. Preserve original chat as source. Do not
+infer a full second ballot from Momma 2's technical memorandum.
+
+INITIAL RETURN TALLY (documentary; not gate votes)
+ID   SOL-A HYDROGEN KIMI-M1 WORK
+005  B     B        A       B
+006  B     B        B       A
+008  B     B        A       B
+010  B     A        A       B
+022  A     B        B       A
+046  A     B        B       B
+047  B     B        A       B
+SOL-A exact return ecdb38f4e20c8109876f5bb680483a0a988a9a26.
+HYDROGEN exact return 38cd72eeff113ee754bd998e8cce0142d4d95699.
+WORK exact return 768a268fcedab9ac4da337099e12ea3355491bea.
+KIMI-M1 source SESSION_ID=KIMI-K31-BLOCK-000-050-R1, MODEL=Kimi K3.1,
+CARD_SOURCE_BLOB=3de3a068e2b5e29ad12926b3c74ed53c7e0b4fb3,
+ORIGINAL_BOARD_BLOB=46cc8fe39cae747f61689fa2308b0fa7a2030588.
+Architect labels this Momma 1; do not infer identity beyond supplied session.
+Momma 2 supplies technical review of R6, no A/B/C choices for seven cards.
+SOL-COORD reconciliation below is a recommendation, not an added tally seat.
+
+MOMMA 1 REASONED RETURN (normalized from Architect's supplied chat)
+005=A. Original FLOW-02 already requires dependency completion, exact
+receiver ACK and immediate publication. Stall was custody failure. Keep
+existing law; actual scheduler config readback and external ACK; no extra
+scheduler. Cold/Copilot local audit only; SOL-COORD, SOL-ACCEPT checker,
+:12, successors 006/008. External ACK remains open.
+006=B. Credit exact Rev5; reusable one authorized holder and independent
+receiver binary fetch/size/hash ACK for each original. Escalate text-only
+capability. Cold/Copilot only with actual bytes and proven channel.
+SOL-COORD plus holder, SOL-ACCEPT checker, immediate after hand-in,
+successors 008/009. Rev6 custody separately proved.
+008=A. Existing contract already separates standing prep and candidate
+freeze. Freeze exact commands/expected exits/bytes/mutations/restart/retry
+after custody and qualified bench, before execution. Prep cold, freeze
+conditional; independent authority not Copilot. SOL-ACCEPT, Momma/Work/M07
+nonauthor, :47 after ACK, successors 009/012. No invented forecast.
+010=A. Narrowed early G1 with native guarded refusal, frozen seal and
+mandatory recovery before S11; explicit Architect + existing three-seat
+scope disposition. No silent waiver. Not cold/Copilot; D09/D19/D20/D23
+decision packet before G1-CLOSE; Momma/Work check; successors 012/011.
+Technical recommendation, not scope release.
+022=B. M22 map all 20 against F31/M30/Sol, deduplicate, release distinct
+isolated checks only with exact owner/checker/input/prediction/refusal.
+Cold/Copilot inventory and expressly released isolated harness only.
+:22 inventory; existing scope seats release, SOL-ACCEPT/Momma check,
+003 and specifically released checks next; no new candidate/STONE edits.
+046=B. R6 binding: bounded physical regions with directional reference,
+resident Stone, live Clay 1:64:32, temporary whole recall guests, protected
+headroom, convergence idea-sieve, no permanent raw frames/per-frame hashes.
+128 MiB ceiling, 2/8 GiB host-verified profiles. No vector embeddings.
+Geometry prep cold; Copilot accounting only; M37/Duet-Q3 prep, Neon after
+named release, SOL-ACCEPT/Momma check; :37; successors 051/052.
+Exact byte map, wide arithmetic, stable addresses, no mutation/eviction,
+occupancy/reuse/refusal/recovery, decay/toss and headroom proof. No PASS.
+047=A. Original already aliases S2-DOC; one producer and receipt,
+two historical IDs, preserve R2 20/20. Cold documentary prep, Copilot
+mapping only; Sol holder, SOL-COORD routing, Duet-Q3/M37 check,
+:12 then eligible checker; 038/049. Exact original receipt still needed.
+
+RECONCILIATION: FIVE WORDING/PHASE DIFFERENCES
+005: A preserves existing law; B supplies explicit operational wording.
+Use existing FLOW-02, show actual implementation and ACK; retain original.
+006: A credits Rev5; B adds reusable procedure. Do both; no second courier.
+008: A preserves original; B maps phases. Keep law, add executable
+prep/freeze checkpoints and existing forecast protections.
+022: A inventory/coverage map, B subsequent scoped release. Sequence them.
+No unapproved new checks or G1 blockers.
+047: A preserves alias, B applies alias in dispatch. One actual job and
+receipt key; both cards consume it. Do not create duplicate machinery.
+These are compatible methods, not an automatic claim of crew consent.
+Return objection only if a substantive operational conflict remains.
+
+046: IMPLEMENTATION RECONCILIATION, NOT ARCHITECTURE REVOTE
+SOL-A exact 046 says: "One ownership table may describe separately
+addressable backing extents." Therefore A is not necessarily flat,
+unprotected writable storage. B is not necessarily rigid partitions.
+R6 requires layered asymmetric shared access, stable resident mapping,
+actual protected backing and flexible legal block organization.
+Separate physical location, logical organization, write authority,
+lifetime and accounting. One ownership/accounting contract can cover
+multiple extents with shared read views and authorized mutable regions.
+One authoritative owner for a mutable span at a time, checked transfers;
+no double accounting or writable alias into Stone or sealed history.
+Do not convert conceptual Venn into fixed region sizes, hard per-class
+partitions, or mere disjoint boxes. No final layout choice until exact
+byte geometry and native proof. Retain all votes as submitted.
+
+MOMMA 2 REVIEW: ACCEPTED AS PROPOSED ENGINEERING INPUT, NOT BALLOT
+Useful: separates write authority from visibility, live address lifetime
+from persistent identity, recall from durable admission, headroom at
+admission from leftover capacity, provenance from verified truth, and
+raw transient test scratch from persisted visual state. Twelve proposed
+controls are useful inputs to existing CAP-T01..18 coverage mapping;
+no replacement, release or claim of execution.
+
+Corrections / reconciliation:
+1. R6 and A4 specify two different timers. R6 convergence expiry applies
+only to uncollected sensory/idea scratch. A4 experience-copy timer starts
+only after verified immutable LTM admission; working copy remains in STM
+and gradually compacts. Pending or failed admission stays protected, no
+timer; retry must not duplicate or restart timer. Momma 2's phrase
+"capacity-pressure and qualifying-use proximity govern compaction or
+reclamation" is not a replacement for A4. Pressure/relevance is a separate
+proposed capacity decision, not the governing timer or authority.
+2. Recall by any recorded cue returns the entire verified bundle, all
+members and versions together. A compact internal representation may be
+considered only if complete recalled identity/content is actually
+available together when recalled. A pointer, summary or ability to fetch
+missing members later is insufficient as the returned experience.
+Compaction of the circulating STM copy is distinct from selective recall.
+3. Idea association can be formed while fragments still overlap, before
+selection. Collecting an idea is not durable admission or truth approval.
+Do not require a verification/provenance event before every transient
+association, or silently import a new ranking/selection mechanism. Preserve
+complete provenance at collection; pending protection applies when made
+part of pending experience. Keep established one-new-distinction knowledge
+law independent of experience retention. No invented timer values.
+4. XML provenance for durable object blocks is not a per-frame persisted
+hash chain. Transient integrity checks and source object/change identities
+are different. Do not delete meaningful experience context merely because
+raw frame retention is prohibited.
+5. Stable live addresses during a mapping lifetime, verified resident
+reestablishment and durable IDs across restart; no invented promise of
+identical numeric raw pointers across boots. Host/KCT feasibility open.
+6. Do not require full immutable history in STM as overhead; charge actual
+history metadata and publication/refusal scratch as used. Avoid charging
+one shared backing span twice. Protected headroom policy and legal flexible
+placement must both be demonstrated; no numeric reserve adopted here.
+7. Map the 12 proposed controls against CAP-T01..18; distinguish proof of
+transient decay, pending admission, committed circulation, whole recall,
+and resident foundations. Never use a single expiry rule for them.
+
+010: ONLY SUBSTANTIVE CURRENT ACCEPTANCE SCOPE DISAGREEMENT
+SOL-A and Work B; Hydrogen and Kimi-M1 A. A and B differ in WHEN inside-seal
+automatic recovery is independently proved, not whether mandatory before
+final acceptance. A requires explicit narrowed milestone, native guarded
+refusal evidence, named mandatory recovery debt and final recovery gate.
+B requires separately authorized recovery proof before G1-CLOSE.
+No frozen seal edit, silent waiver or release. Architect and existing
+three technical seats settle exact wording; no majority inferred.
+Rev6 custody/replay still requires actual receipts; no new status asserted.
+
+NEXT: Obtain actual second Momma seven-card ballot if required; technical
+memo alone is not one. Ask all seats to object only to concrete differences.
+M37/Duet-Q3/Momma/Work return exact R6 geometry under existing assignments.
+No new production, merge, scope release, pressure-policy adoption or
+claim of native acceptance. Existing G1 repair and authorized prep continue.
