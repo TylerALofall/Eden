@@ -1,0 +1,608 @@
+WORK-CHECK | OpenAI Work | BLOCK 000-050 | Build ballot R1 | 2026-12-05 Pacific
+SESSION_ID=WORK-CHECK-20261205-B050-R1
+SOURCE=JOBS_1.txt at 76de3da28b66dbd1840145b682c7f5cf5dd23bad; blob 46cc8fe39cae747f61689fa2308b0fa7a2030588
+QUESTIONS=db6f24b31ff5a1f41d98f0c78f3b96c93639174d; blob 3de3a068e2b5e29ad12926b3c74ed53c7e0b4fb3
+MAIN_REVIEW_BASELINE=4244722804fd448fdd48c6d7b61a5f1e227df319
+RECEIPTS=TEAM_BOARD L319-L325; SOL-R5-TIE-01 at ed0035cc3216c9e34991a185e2e22320a2cc71ef; R6 at dff0e0dd7574be1b1bacce821ff81a07da035814
+SCOPE=One Work ballot for this block. Documentary recommendations only.
+Work's exact Rev5 case is complete and accepted as discrepancy evidence. No new
+native case is allocated to Work in these lines. Neon retains the canonical
+repair and Sol-A owns the next independent allocation and verdict.
+The claimed Rev6 hash prefix in an advisory ballot supplies no receiver ACK.
+All 50 actual cards are answered. The remaining phases follow the active
+block dispatch, with 051 and 057/058 preserved as real successor dependencies.
+PHASE FORMAT=Cold/Copilot. A YES prep is narrow document/fixture inventory.
+A conditional phase becomes eligible only after named inputs, assigned owner,
+authority and exact receipt. EARLIEST_WINDOW uses the approved lane after those
+conditions and receiver ACK. Independent QA still needs the frozen bench and
+forecasts. Unnamed or unowned lanes are held for actual Sol allocation.
+
+DISPUTED VOTES: 005 B, 006 A, 008 B, 010 B, 022 A, 046 B, 047 B.
+Other 43: agree with the original work-order intent, with individualized
+phase and readiness evidence below. R6 is binding and is applied, never tallied
+as a proposal. Capacity design does not change the frozen G1 repair scope.
+
+CARD_ID=001 OPS-CLAIMS
+VOTE=AGREE
+REASON=SOL-COORD can compare current claims now. Close only after Duet Q1/Q2/Q3/C1 and Opus each give an actual return, active checkpoint or explicit transfer. Use unrelated authorized prep during missing ACKs. Next 004, then the specifically assigned job.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Current main board, work-branch returns and latest applicable orders.
+OWNER=SOL-COORD; each current owner supplies its actual return.
+INDEPENDENT_CHECKER=SOL-ACCEPT checks acceptance ownership; original Momma checks QA overlap.
+EARLIEST_WINDOW=:12 SOL-COORD
+NEXT_ACTION_AND_SUCCESSORS=SOL-COORD can compare current claims now. Close only after Duet Q1/Q2/Q3/C1 and Opus each give an actual return, active checkpoint or explicit transfer. Use unrelated authorized prep during missing ACKs. Next 004, then the specifically assigned job.
+PROOF_REQUIRED=Each scope has one RUNNING/READY/WAIT state, exact input and output pin, independent checker and consumer. An explicit handoff or captain disposition precedes reassignment. Other unowned prep proceeds during a status gap.
+
+CARD_ID=002 OPS-BENCH
+VOTE=AGREE
+REASON=Inventory each named bench. M07/M22/M37/M52 each supply their own allowed launch/transport, exact frozen pins and native equal/unequal evidence; prior Work and Sol receipts do not credential another seat. Next 003, assigned check.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=That seat's actual frozen chain and already authorized control inputs.
+OWNER=M07 coordinates; each new worker ACKs its own environment.
+INDEPENDENT_CHECKER=SOL-ACCEPT or assigned qualified nonauthor verifies the evidence.
+EARLIEST_WINDOW=:07 M07 (each worker verifies its own seat)
+NEXT_ACTION_AND_SUCCESSORS=Inventory each named bench. M07/M22/M37/M52 each supply their own allowed launch/transport, exact frozen pins and native equal/unequal evidence; prior Work and Sol receipts do not credential another seat. Next 003, assigned check.
+PROOF_REQUIRED=Exact chain/tool/input pins, actual equal and unequal controls, commands, exits and raw output, plus authorized launch/transport method. No assumed access. Existing qualified seats continue; this is not a global G1 hold.
+
+CARD_ID=003 OPS-TOOLS
+VOTE=AGREE
+REASON=M22 maps the approved tools to assigned operations and named bench. Only an actual unsupported operation with a scoped release warrants construction and registration. Next approved scoped tool or existing operation, then its assigned consumer.
+PHASE_COLD_COPILOT=PREP:YES/YES, BUILD:NO/N/A, CHECK:NO/N/A
+BOOK_AFTER=Exact assigned test plan, approved existing tools, per-seat OPS-BENCH.
+OWNER=M22 inventory; one scoped approved builder if a real gap.
+INDEPENDENT_CHECKER=SOL-ACCEPT, with original Momma/Work in the existing decision process.
+EARLIEST_WINDOW=:22 M22
+NEXT_ACTION_AND_SUCCESSORS=M22 maps the approved tools to assigned operations and named bench. Only an actual unsupported operation with a scoped release warrants construction and registration. Next approved scoped tool or existing operation, then its assigned consumer.
+PROOF_REQUIRED=Reproducible approved operation or one bounded tool contract/forecast, independent native proof and proper tool registration. No speculative toolkit.
+
+CARD_ID=004 OPS-HANDOFF
+VOTE=AGREE
+REASON=The active owner pins last observed result, pending action, forecast, blocker and fallback. The receiver verifies the exact hand-in and ACKs next action. Finish this handoff once, then resume the original scoped work.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Current task ID, active claim, exact source/input pins and last result.
+OWNER=Every active owner; SOL-COORD maintains the queue pointer.
+INDEPENDENT_CHECKER=Actual receiving owner ACKs usable input and understands the next step.
+EARLIEST_WINDOW=active owner and verified receiving lane
+NEXT_ACTION_AND_SUCCESSORS=The active owner pins last observed result, pending action, forecast, blocker and fallback. The receiver verifies the exact hand-in and ACKs next action. Finish this handoff once, then resume the original scoped work.
+PROOF_REQUIRED=Note names completed steps, still-running operation, first missing input, exact expected next output, predictions/actuals separately, applicable hold, checker and fallback. Receiver resumes from evidence, not recollection.
+
+CARD_ID=005 OPS-SCHEDULE
+VOTE=B
+REASON=Make completion and receipt explicit in routing text. A published ZIP or elapsed window can coexist with a receiver who cannot read the exact bytes.
+EXACT_METHOD_OR_WORDING=Keep existing clocks. Require completed prerequisite and exact receiving ACK. If producer is still running or the exact ACK is absent, preserve its claim and dispatch only its approved independent fallback.
+EVIDENCE_PIN=TEAM_BOARD L313/L317; FLOW-03 SCHEDULE_AND_AUTHORITY; BLOCK 005.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Published full board and each actual scheduler holder's configuration.
+OWNER=SOL-COORD; Pro updates accessible stale prompts only; external holders apply/ACK their own unchanged-window routing instructions.
+INDEPENDENT_CHECKER=Configuration readback plus next actual receiver/result checkpoint.
+EARLIEST_WINDOW=:12 SOL-COORD
+NEXT_ACTION_AND_SUCCESSORS=Check the installed local phase once, then verify external holder readback with a completed producer object and recipient ACK. The clock is a checkpoint; eligibility is evidence-based. Next 006 as needed, then the actual named checker; keep 024/031 prepared.
+PROOF_REQUIRED=Readback of the installed route and one actual completed transfer, including a delayed producer and fallback. No new scheduler.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None.
+REMAINING_OBJECTION=None within the selected wording; preserve the stated phase gates.
+DISPOSITION_OR_EVIDENCE_OWNER=SOL-COORD
+
+CARD_ID=006 G1-CUSTODY
+VOTE=A
+REASON=The original DONE condition already asks for branch, commit, path, byte count, hash and actual SOL-ACCEPT ACK. L319 satisfies it for Rev5.
+EXACT_METHOD_OR_WORDING=Close exact Rev5 custody in the queue. Keep the existing receipt fields and use a single authorized holder plus independent fetch for a later candidate if required.
+EVIDENCE_PIN=TEAM_BOARD L319; original ZIP at dfd226bd96617ae70da7c1a7580f464eb7e6ccc3.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:YES/NO (exact existing receipt only)
+BOOK_AFTER=Rev5 CUSTODY complete per L319. For a later candidate require its exact holder, original bytes, independent receiver hash/byte count and ACK.
+OWNER=MOMMA-ORIGINAL coordinates existing holder/capable courier; SOL-COORD resolves capability handoff. Neon supplies source answers only.
+INDEPENDENT_CHECKER=SOL-ACCEPT independently fetches and hashes the actual original.
+EARLIEST_WINDOW=:00 holder path/:47 verified SOL-ACCEPT if new delivery; Rev5 complete
+NEXT_ACTION_AND_SUCCESSORS=L319 closed exact Rev5 delivery; preserve original bytes, producer/commit/path/hash and independent recipient ACK. A future candidate's transport is held until its own receipt. Next 008 then 009 on the corresponding revision.
+PROOF_REQUIRED=Use the 64610-byte original and exact SHA256 4f12a889295dd02156132c107b72745bcdc73cbddcf77bf1b483f12a877fb6a4. Do not repeat a complete courier.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None.
+REMAINING_OBJECTION=None within the selected wording; preserve the stated phase gates.
+DISPOSITION_OR_EVIDENCE_OWNER=SOL-ACCEPT for Rev5 CUSTODY complete; next transfer may be started by MOMMA-ORIGINAL after a fresh request.
+
+CARD_ID=007 G1-DISPOSITION
+VOTE=AGREE
+REASON=L319 accepted Momma's historical Rev3 01/02; Sol had already accepted Work 03/04 at L308. Link the corresponding controls and retire those historical production duties. Next 008 then the applicable current 009.
+PHASE_COLD_COPILOT=CLOSE:YES/NO (exact existing receipt only)
+BOOK_AFTER=Momma result c813a867464b18550649302226a8af031011136c and original pins.
+OWNER=MOMMA-ORIGINAL already delivered; no new construction.
+INDEPENDENT_CHECKER=SOL-ACCEPT.
+EARLIEST_WINDOW=:47 SOL-ACCEPT; recorded complete
+NEXT_ACTION_AND_SUCCESSORS=L319 accepted Momma's historical Rev3 01/02; Sol had already accepted Work 03/04 at L308. Link the corresponding controls and retire those historical production duties. Next 008 then the applicable current 009.
+PROOF_REQUIRED=Named disposition records both reproduced defects as historical evidence, links the current candidate's corresponding regression rows, and removes this completed producer duty from the live missing-input queue.
+
+CARD_ID=008 G1-FORECAST
+VOTE=B
+REASON=Rev5 shows why an index of frozen controls and an executable forecast are separate. Transport and fixture type must be explicit before a native result can be attributed to an interruption boundary.
+EXACT_METHOD_OR_WORDING=Keep F31 immutable. First index exact historical controls. For an actual assigned revision write command, input hash, exact output/exit/side effects, pre/post state, fault mechanism, checker and expected recovery ordering before running.
+EVIDENCE_PIN=F31 L276; TEAM_BOARD L319-L323; WORK-R5-EQUAL-LEDGER-01 at 78eec8d47737c0c4a292f3d76437828c0358c24e.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=F31, M30 original ledger, G1M, exact Rev5 for source-dependent fixtures, actual approved fault mechanism and qualified checkers.
+OWNER=SOL-ACCEPT forecast; Momma/Work/M07 take assigned cases.
+INDEPENDENT_CHECKER=Independent nonauthor review of expected bytes before execution.
+EARLIEST_WINDOW=:47 SOL-ACCEPT plan, then assigned checker
+NEXT_ACTION_AND_SUCCESSORS=Index unchanged F31/M30 coverage now. Freeze exact candidate-dependent inputs and per-step expected state only after receipt and qualified bench. Include real B01-B17, forced P10 geometry, P05f/P18a and defined interruption. Next 009 then 012 if all scope conditions exist.
+PROOF_REQUIRED=A revision-specific forecast preserves P05f/P18a, forced P10 and real B01-B17. It distinguishes process stop, short writes and prepared corruption.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None.
+REMAINING_OBJECTION=None within the selected wording; preserve the stated phase gates.
+DISPOSITION_OR_EVIDENCE_OWNER=SOL-ACCEPT; assigned independent nonauthor checks.
+
+CARD_ID=009 G1-REPLAY
+VOTE=AGREE
+REASON=L323 closed Work's exact Rev5 assignment as discrepancy evidence. L320/L323 route M07 and divergent ledger to Neon. Future repeat needs exact replacement pin and Sol-A allocation/forecast; Hydrogen's receipt alone does not establish either. Next canonical repair return then 012.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=L319 custody applies to exact Rev5; L323 disposition closes Work's case. For a new replay require exact candidate and executable forecast pins, approved fixture/bench and distinct assignment.
+OWNER=Neon owns unchanged candidate; no speculative Rev6.
+INDEPENDENT_CHECKER=SOL-ACCEPT with assigned nonauthor Momma/Work/M07 cases.
+EARLIEST_WINDOW=:47 SOL-ACCEPT or specifically allocated bench; Work Rev5 case complete
+NEXT_ACTION_AND_SUCCESSORS=L323 closed Work's exact Rev5 assignment as discrepancy evidence. L320/L323 route M07 and divergent ledger to Neon. Future repeat needs exact replacement pin and Sol-A allocation/forecast; Hydrogen's receipt alone does not establish either. Next canonical repair return then 012.
+PROOF_REQUIRED=Cold native builds/actual replay, first discrepancy or full explicit result. Check acknowledged generation/history loss, equal-sequence divergent ledgers, absent authority, mixed-owner refusal before mutation, singleton, actual join-stop/retry and unaffected full F31 controls. Hash recall-returned completed bundle with all 13 answers against pre-eviction independent bytes; disk storage hash alone does not prove recall. Preserve all prior history. A measured failure routes one named repair to Neon under C31-R2, then exact regression replay; this repair iteration is not a second implementation.
+
+CARD_ID=010 G1-SCOPE
+VOTE=B
+REASON=Recommend proving the interruption path before G1-CLOSE. With a separately written capsule and CHAIN, clean refusal can leave the producer unable to resume a pending experience in the approved fault model. If G1 uses narrower semantics by explicit decision, that guarantee must be tracked before final release.
+EXACT_METHOD_OR_WORDING=First stage a precise process-interruption contract consistent with frozen interfaces and all preserved bytes. Explicitly authorize the small recovery scope, then require independent real-stop and retry receipts before G1-CLOSE if B is adopted.
+EVIDENCE_PIN=NEXT_TWO_PACKETS_1 S09-07; WO03 blob 9e2d67278ff870415b71221123cd7ecafe17b697; TEAM_BOARD L319-L324.
+PHASE_COLD_COPILOT=PREP:YES/YES, RELEASE:NO/N/A
+BOOK_AFTER=D09 section8 and D19 separate scope ruling, current frozen interfaces.
+OWNER=SOL-ACCEPT defines acceptance consequence; SOL-COORD routes the decision; Architect and existing three seats decide the same exact scope.
+INDEPENDENT_CHECKER=Original Momma/Work verify the selected wording and preserved limits.
+EARLIEST_WINDOW=:12 routes; :47 acceptance consequence on exact decision pin
+NEXT_ACTION_AND_SUCCESSORS=Draft the narrow scope decision now. Inside-seal orphan/torn-chain prefixes and refusal are distinct from automatic recovery. Until explicit Architect and existing three-seat scope disposition, G1-CLOSE remains held. Next 011 if authorized, then 012.
+PROOF_REQUIRED=Orphan and torn-chain boundaries tested with actual process interruption and checked retry/no-op cases. Frozen-law incompatibility goes back as the exact blocked operation.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=Whether G1-CLOSE may use guarded refusal with named recovery debt, or must carry the automatic inside-seal proof. This ballot recommends B and supplies no scope disposition.
+REMAINING_OBJECTION=Explicit selection still pending.
+DISPOSITION_OR_EVIDENCE_OWNER=Architect + existing three seats for scope; SOL-ACCEPT for evidence; Neon only upon named release.
+
+CARD_ID=011 G1-RECOVERY
+VOTE=AGREE
+REASON=Inventory permitted outer-owner interfaces. Prior to native work require the exact approved contract/fault model, authorized actual process interruption and explicit release. Controlled retries must preserve acknowledged bytes and expose no orphan. Next 012 if the selected scope requires it.
+PHASE_COLD_COPILOT=PREP:YES/YES, BUILD:NO/N/A, CHECK:NO/N/A
+BOOK_AFTER=G1-SCOPE selecting/authorizing a recovery contract; exact permitted frozen operations, ownership, identity/write checks and actual fault model.
+OWNER=Neon under the separately released bounded work order.
+INDEPENDENT_CHECKER=SOL-ACCEPT with original Momma independent fault execution.
+EARLIEST_WINDOW=:55 Neon only after named scoped release; assigned independent bench
+NEXT_ACTION_AND_SUCCESSORS=Inventory permitted outer-owner interfaces. Prior to native work require the exact approved contract/fault model, authorized actual process interruption and explicit release. Controlled retries must preserve acknowledged bytes and expose no orphan. Next 012 if the selected scope requires it.
+PROOF_REQUIRED=Approved real process-stop/short-write/retry cases either restore the verified intended state exactly once or return the precisely scoped safe state; no false empty store, hidden orphan adoption, history loss or partial exposure. State the actual liveness coverage. If narrowed G1 is selected, this remains a visible downstream item before claiming full automatic scope.
+
+CARD_ID=012 G1-CLOSE
+VOTE=AGREE
+REASON=Require one exact revision, all applicable WO01-03/M01-M09/F31 evidence plus 010 and applicable 011. L320/L323 are unresolved failures for Rev5. Keep 024/031 prep available. Next 029 only on named release, then 030.
+PHASE_COLD_COPILOT=CLOSE:NO/N/A, RELEASE:NO/N/A
+BOOK_AFTER=G1-REPLAY accepted on one exact revision; G1-SCOPE decided; G1-RECOVERY only if the selected G1 scope requires it before release; all applicable M01-M09/F31 receipts and unresolved discrepancies closed.
+OWNER=SOL-COORD compiles evidence; Neon answers exact questions.
+INDEPENDENT_CHECKER=SOL-ACCEPT issues the independent gate disposition.
+EARLIEST_WINDOW=:47 SOL-ACCEPT
+NEXT_ACTION_AND_SUCCESSORS=Require one exact revision, all applicable WO01-03/M01-M09/F31 evidence plus 010 and applicable 011. L320/L323 are unresolved failures for Rev5. Keep 024/031 prep available. Next 029 only on named release, then 030.
+PROOF_REQUIRED=Explicit G1 PASS with exact source/fixture/receipt pins, actual scope and any separately authorized follow-up. Sol then releases WO04 only under its standing prerequisites. This never automatically releases 06C/07C/P23.
+
+CARD_ID=013 CAP-GEOMETRY
+VOTE=AGREE
+REASON=Use pinned ROWMAP, NEON-FIT and all 18 controls. Momma must supply the exact R6-aware owner/region/event table. Work checks the mapped rows against that return; Sol checks all 18. Don't assume a numerical headroom or lifetime. Next 014 then 015.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=ROWMAP, NEON-FIT, CAP18 and PRO-CAP at their preserved pins.
+OWNER=MOMMA-ORIGINAL; Neon answers exact source geometry questions.
+INDEPENDENT_CHECKER=Work checks mapped rows; Sol checks shared contract against all18.
+EARLIEST_WINDOW=:30 original Momma; Work next eligible wake after exact ACK
+NEXT_ACTION_AND_SUCCESSORS=Use pinned ROWMAP, NEON-FIT and all 18 controls. Momma must supply the exact R6-aware owner/region/event table. Work checks the mapped rows against that return; Sol checks all 18. Don't assume a numerical headroom or lifetime. Next 014 then 015.
+PROOF_REQUIRED=Exact fixture geometry and event sequence for success/no-legal-fit/ planning-limit, deterministic qualifying use and preserved ownership. No proposed status/threshold/CLI is represented as an implemented interface.
+
+CARD_ID=014 CAP-CONTRACT
+VOTE=AGREE
+REASON=Draft crosswalk to F31 but require 013 exact return, ownership and fixture bounds before completing the policy delta. Distinguish uncollected convergence expiry from protected selected/pending state and sealed bytes. Next 015 then 016 only if adopted/released.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=CAP-GEOMETRY, delivered ROWMAP and NEON-FIT, all CAP-T01..T18.
+OWNER=SOL-COORD compiles; SOL-ACCEPT freezes executable forecasts only after the scoped decision; original Momma/Work reconcile evidence.
+INDEPENDENT_CHECKER=Architect and existing three seats on the same proposed revision.
+EARLIEST_WINDOW=:12 consolidation after usable :30 return; :47 freeze as scoped
+NEXT_ACTION_AND_SUCCESSORS=Draft crosswalk to F31 but require 013 exact return, ownership and fixture bounds before completing the policy delta. Distinguish uncollected convergence expiry from protected selected/pending state and sealed bytes. Next 015 then 016 only if adopted/released.
+PROOF_REQUIRED=Exact changed rows P10.1d/e, P10.5-T1/E, P16b.3a/d (3b prestate), P18b.1/.2 and P14b.2 setup; unaffected history/identity/permanent-fitness controls retained. Pending/current experience, Eden and resident lessons protected; permanent capsules immutable. Placement does not set retention.
+
+CARD_ID=015 CAP-DECISION
+VOTE=AGREE
+REASON=Decision packet can start from the extant proposal and R6; final technical scope requires 014 exact revision, all 18 controls and explicit adoption/rejection/deferral. Next 016 if adopted, then 017; keep frozen G1 policy intact.
+PHASE_COLD_COPILOT=PREP:YES/YES, RELEASE:NO/N/A
+BOOK_AFTER=CAP-CONTRACT exact revision, all18 controls, bounded implementation and native forecast plan with named owner/checker and production limits explicit.
+OWNER=Sol routes; Architect and the same three seats decide.
+INDEPENDENT_CHECKER=SOL-ACCEPT records scope and supersession without rewriting F31.
+EARLIEST_WINDOW=after exact authority decision; :12 routing and :47 disposition
+NEXT_ACTION_AND_SUCCESSORS=Decision packet can start from the extant proposal and R6; final technical scope requires 014 exact revision, all 18 controls and explicit adoption/rejection/deferral. Next 016 if adopted, then 017; keep frozen G1 policy intact.
+PROOF_REQUIRED=Explicit adoption/rejection/defer decision, exact affected work orders, unchanged invariants, permitted profile and native acceptance coverage. Rejection/defer keeps current policy visible; it does not erase user retention requirements or authorize decay of protected knowledge.
+
+CARD_ID=016 CAP-BUILD
+VOTE=AGREE
+REASON=Neon alone after exact adopted scope, gated current candidate disposition and successor forecast. Require a complete deterministic plan before legal working-copy reclamation and unchanged protected history. Next 017 then 018 if applicable.
+PHASE_COLD_COPILOT=BUILD:NO/N/A
+BOOK_AFTER=CAP-DECISION adoption; settled current G1 candidate disposition and explicit sequenced canonical release; accepted exact successor forecasts.
+OWNER=Neon alone within the released capacity scope.
+INDEPENDENT_CHECKER=SOL-ACCEPT; original Momma/Work run assigned independent controls.
+EARLIEST_WINDOW=:55 Neon following accepted release
+NEXT_ACTION_AND_SUCCESSORS=Neon alone after exact adopted scope, gated current candidate disposition and successor forecast. Require a complete deterministic plan before legal working-copy reclamation and unchanged protected history. Next 017 then 018 if applicable.
+PROOF_REQUIRED=Whole-to-compact-to-evicted working copies only on legal eligible demand, complete plan before destructive mutation, proven real fit or unchanged refusal, consistent persistent recovery and protected knowledge intact. No new production size, ratio or lifetime cap inferred from a test profile.
+
+CARD_ID=017 CAP-ACCEPT
+VOTE=AGREE
+REASON=Require exact 016 candidate, frozen nonauthor bench and prerecord expectations. Distinguish core evidence from T13/T14 later caller evidence. Next eligible 018, then only the actual receiving policy gate.
+PHASE_COLD_COPILOT=CHECK:NO/N/A
+BOOK_AFTER=CAP-BUILD exact pin; independent predictions and qualified nonauthor bench.
+OWNER=Neon supplies complete hand-in and unchanged original inputs.
+INDEPENDENT_CHECKER=SOL-ACCEPT with assigned original Momma/Work cases.
+EARLIEST_WINDOW=:47 SOL-ACCEPT or named independent checker
+NEXT_ACTION_AND_SUCCESSORS=Require exact 016 candidate, frozen nonauthor bench and prerecord expectations. Distinguish core evidence from T13/T14 later caller evidence. Next eligible 018, then only the actual receiving policy gate.
+PROOF_REQUIRED=Every applicable core control executed, all18 tracked; T13/T14 explicitly remain downstream integration obligations where their actual components do not yet exist. No paper PASS for deferred integration and no cycle making full school a prerequisite for core-governor checking.
+
+CARD_ID=018 CAP-INTEGRATE
+VOTE=AGREE
+REASON=Map later actual consumers now. Run on accepted CAP-ACCEPT, G1-CLOSE and S6 contract plus real released interfaces and explicit integration release. Produce T13/T14 where the corresponding gate consumes them. Next applicable 06C/07C only by receipt.
+PHASE_COLD_COPILOT=PREP:YES/YES, BUILD:NO/N/A, CHECK:NO/N/A
+BOOK_AFTER=CAP-ACCEPT core result, G1-CLOSE, S6-CONTRACT, applicable real released pre-STM/school component interfaces and explicit integration release. The final WO06-Q/06C/07C acceptance gates are not prerequisites of an integration needed to pass those same gates. Does not gate unchanged G1 or core proof.
+OWNER=Neon integrates once under the applicable order.
+INDEPENDENT_CHECKER=SOL-ACCEPT with M37/M52 nonauthor cases after bench qualification.
+EARLIEST_WINDOW=released Neon lane and separately assigned M37/M52 check
+NEXT_ACTION_AND_SUCCESSORS=Map later actual consumers now. Run on accepted CAP-ACCEPT, G1-CLOSE and S6 contract plus real released interfaces and explicit integration release. Produce T13/T14 where the corresponding gate consumes them. Next applicable 06C/07C only by receipt.
+PROOF_REQUIRED=T13/T14 actual callers and all remaining integration obligations close; no pending/resident/lesson decay, no partial ownership or duplicated physical spans, deterministic fit/refusal and restart. Full policy acceptance then names both core and integration receipts.
+
+CARD_ID=019 AUX-K1
+VOTE=AGREE
+REASON=Name original atoms/k3 and exact source/reference receipts from holders. No native witness until originals, work-order scope and bench are pinned. Preserve the original witness controls. Next assigned K1 witness then Sol disposition.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=Original producer's exact atoms/k3 and reference-file commits/hashes.
+OWNER=Original source holder; scoped K1 owner after custody.
+INDEPENDENT_CHECKER=Independent native checker under K1; Sol records scope disposition.
+EARLIEST_WINDOW=named original supplier and scoped K1 witness
+NEXT_ACTION_AND_SUCCESSORS=Name original atoms/k3 and exact source/reference receipts from holders. No native witness until originals, work-order scope and bench are pinned. Preserve the original witness controls. Next assigned K1 witness then Sol disposition.
+PROOF_REQUIRED=Exact originals acquired, Lovelace A5 -> 0 retained, predictions before native execution, approved package and receipt. No regenerated originals, fixtures, judges or invented PASS. Not an automatic prerequisite of G1.
+
+CARD_ID=020 AUX-K2
+VOTE=AGREE
+REASON=Identify which original delivery satisfies the order and its actual owner. Witness only after exact qualifying package and applicable contract are readable. Next authorized replay and Sol disposition.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=Qualifying unchanged Gemini G1/G2 or Sol S1/S2 delivery, exact producer, source pin and governing K2 contract.
+OWNER=Original delivery owner; Momma coordinates custody.
+INDEPENDENT_CHECKER=Independent K2 witness under the existing order; Sol dispositions.
+EARLIEST_WINDOW=named delivery owner and scoped K2 witness
+NEXT_ACTION_AND_SUCCESSORS=Identify which original delivery satisfies the order and its actual owner. Witness only after exact qualifying package and applicable contract are readable. Next authorized replay and Sol disposition.
+PROOF_REQUIRED=Actual package verified and native witness receipt; no fabricated VERDICT or FAIL lines. Unrelated current component checks continue while it waits.
+
+CARD_ID=021 AUX-COLLECTOR
+VOTE=AGREE
+REASON=Compare existing collector T1-T4 and live claims against 07B-V4. Link the one unclosed required case or record no follow-up; avoid a second collector. Next 07B-V4 if genuinely affected, otherwise the next owned documentary task.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Current collector work order, original T1-T4 receipts, active claim list.
+OWNER=SOL-COORD plus original scoped owner.
+INDEPENDENT_CHECKER=SOL-ACCEPT; 07B-V4 covers real meaning integration separately.
+EARLIEST_WINDOW=:12 SOL-COORD with scoped original owner
+NEXT_ACTION_AND_SUCCESSORS=Compare existing collector T1-T4 and live claims against 07B-V4. Link the one unclosed required case or record no follow-up; avoid a second collector. Next 07B-V4 if genuinely affected, otherwise the next owned documentary task.
+PROOF_REQUIRED=Exact remaining released job linked to 07B-V4, or explicit no-follow-up disposition. No duplicate collector implementation or broadened authority.
+
+CARD_ID=022 AUX-ATTACK-SCOPE
+VOTE=A
+REASON=The original card already requires distinct scope and owner. A broad release before comparison to actual claimed/accepted coverage could duplicate tests or crowd the frozen G1 plan.
+EXACT_METHOD_OR_WORDING=M22 supplies a coverage-only comparison of the 20 proposed items, grouped by actual required check and existing owner/status. Sol and the existing decision seats authorize any remaining specific defensive case separately.
+EVIDENCE_PIN=BLOCK 022; JOBS_1 AUX-ATTACK-SCOPE; TEAM_BOARD L308.
+PHASE_COLD_COPILOT=PREP:YES/YES, RELEASE:NO/N/A
+BOOK_AFTER=Exact proposal, source pin, nonoverlapping intended case and owner.
+OWNER=Proposal owner; no implementation pending scoped decision.
+INDEPENDENT_CHECKER=Existing Sol/original Momma/Work decision seats.
+EARLIEST_WINDOW=:22 M22 documentary inventory; Sol review when exact scope matrix available
+NEXT_ACTION_AND_SUCCESSORS=Produce a doc-only coverage crosswalk. A proposed item stays unassigned until Sol/standing scope owners identify a distinct bounded defensive control, its exact input and check owner. Next one explicitly scoped READY case, then its existing consumer.
+PROOF_REQUIRED=An exact map links required invariant and evidence to existing coverage or a unique open case. No proposal becomes a held-gate execution or competing candidate.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None.
+REMAINING_OBJECTION=None within the selected wording; preserve the stated phase gates.
+DISPOSITION_OR_EVIDENCE_OWNER=Proposal owner/M22 for mapping; Sol and standing seats for scope.
+
+CARD_ID=023 AUX-STALE-ROWS
+VOTE=AGREE
+REASON=Link obsolete rows to exact ruling/accepted receipt and keep actual residual open. Preserve old evidence. Next current queue routing, then the receiving owner checkpoint.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Current rulings, exact accepted receipts and source-reference map.
+OWNER=SOL-COORD; Pro provides BLOCKERS_AND_COMPLETED_1.txt.
+INDEPENDENT_CHECKER=SOL-ACCEPT or responsible source owner verifies factual closure.
+EARLIEST_WINDOW=:12 SOL-COORD
+NEXT_ACTION_AND_SUCCESSORS=Link obsolete rows to exact ruling/accepted receipt and keep actual residual open. Preserve old evidence. Next current queue routing, then the receiving owner checkpoint.
+PROOF_REQUIRED=Current board credits completed work and names real remaining obligations; old text preserved as history. No implementation rebuild merely to satisfy a stale counter or previously superseded model of Shakti.
+
+CARD_ID=024 WO04-P1
+VOTE=AGREE
+REASON=Opus lists original eight headers, six bodies, plumbing kmain and harness with full pins. A missing member needs its exact original supplier. Next 025/026/027 as their inputs become ready, then 028.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Existing original archives, source revisions and receipt access.
+OWNER=Opus OPUS-S1-PREP-01; Neon supplies existing original inputs.
+INDEPENDENT_CHECKER=Sol verifies source identity/custody independently.
+EARLIEST_WINDOW=existing OPUS-S1-PREP-01
+NEXT_ACTION_AND_SUCCESSORS=Opus lists original eight headers, six bodies, plumbing kmain and harness with full pins. A missing member needs its exact original supplier. Next 025/026/027 as their inputs become ready, then 028.
+PROOF_REQUIRED=INPUTS.txt identifies eight headers, six bodies, plumbing kmain, harness, original/corrected versions, exact archive member paths and full hashes.
+
+CARD_ID=025 WO04-P2
+VOTE=AGREE
+REASON=Read reachable live includes/redirects and historical header blobs without changing them. Complete HEADER_REFERENCES after exact 024 inventory, with preservation disposition for both old blobs. Next 028 then 029 after release.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=WO04-P1 input inventory for complete closure.
+OWNER=Opus inventories; Neon implements only after WO04 release.
+INDEPENDENT_CHECKER=Sol or assigned nonauthor reviewer; Sol records disposition.
+EARLIEST_WINDOW=existing OPUS-S1-PREP-01
+NEXT_ACTION_AND_SUCCESSORS=Read reachable live includes/redirects and historical header blobs without changing them. Complete HEADER_REFERENCES after exact 024 inventory, with preservation disposition for both old blobs. Next 028 then 029 after release.
+PROOF_REQUIRED=HEADER_REFERENCES.txt accounts for every live reference and identifies a preservation/rename disposition for both old blobs, without history loss.
+
+CARD_ID=026 WO04-P3
+VOTE=AGREE
+REASON=Trace actual link hooks and ABI/entry placements from pinned original inputs. Record missing operations explicitly. Next 028 then 030 on real hand-in.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=WO04-P1 exact link receipt and real source inputs.
+OWNER=Opus symbol inventory; Neon answers canonical source gaps.
+INDEPENDENT_CHECKER=Sol verifies symbol, ABI and placement claims against actual inputs.
+EARLIEST_WINDOW=existing OPUS-S1-PREP-01
+NEXT_ACTION_AND_SUCCESSORS=Trace actual link hooks and ABI/entry placements from pinned original inputs. Record missing operations explicitly. Next 028 then 030 on real hand-in.
+PROOF_REQUIRED=SYMBOL_AND_ABI_MAP.txt pins entry symbol, every hook, code/data placement, calling convention, actual format and first unsupported operation.
+
+CARD_ID=027 WO04-P4
+VOTE=AGREE
+REASON=Read original PR18/mothership and pin each source-derived boot/Root Seal/UART finding, control and root authority. Next 028, then 032 under its prerequisites.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=WO04-P1 and the actual PR18/preserved mothership source.
+OWNER=Opus/Momma inspect; Neon owns any released canonical repair.
+INDEPENDENT_CHECKER=Sol independently disposes each finding and its evidence class.
+EARLIEST_WINDOW=existing OPUS-S1-PREP-01 and scoped Momma
+NEXT_ACTION_AND_SUCCESSORS=Read original PR18/mothership and pin each source-derived boot/Root Seal/UART finding, control and root authority. Next 028, then 032 under its prerequisites.
+PROOF_REQUIRED=Each finding has exact source locations, outcome, required negative control and a resolved or explicit open disposition; root authority is named.
+
+CARD_ID=028 WO04-P5
+VOTE=AGREE
+REASON=Inventory actual approved tools now. Exact post-release plan needs P1-P4; unsupported tool goes to 003 with one concrete operation. Next 029 after G1/release, then 030.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=WO04-P1, WO04-P2, WO04-P3, WO04-P4.
+OWNER=Opus POST_RELEASE_PLAN; Neon existing-tool/source inventory.
+INDEPENDENT_CHECKER=Sol verifies the actual tool interfaces and authority.
+EARLIEST_WINDOW=existing OPUS-S1-PREP-01
+NEXT_ACTION_AND_SUCCESSORS=Inventory actual approved tools now. Exact post-release plan needs P1-P4; unsupported tool goes to 003 with one concrete operation. Next 029 after G1/release, then 030.
+PROOF_REQUIRED=POST_RELEASE_PLAN.txt plus RESULT.txt gives exact usable inputs/commands, construction scope, prediction contract and first blocker. Any genuinely new tool gets its own bounded work order; it is not presumed approved here.
+
+CARD_ID=029 WO04-B
+VOTE=AGREE
+REASON=Build only after 012 plus usable P1-P5 and named release. Require two native equal builds, real six-body plumbing, strict placements and no unresolved required symbols. Next 030 then 032.
+PHASE_COLD_COPILOT=BUILD:NO/N/A
+BOOK_AFTER=G1-CLOSE; WO04-P1 through WO04-P5; named Sol WO04 release.
+OWNER=Neon, one canonical implementation.
+INDEPENDENT_CHECKER=Sol independent; separate nonauthor probes as assigned.
+EARLIEST_WINDOW=:55 Neon after release
+NEXT_ACTION_AND_SUCCESSORS=Build only after 012 plus usable P1-P5 and named release. Require two native equal builds, real six-body plumbing, strict placements and no unresolved required symbols. Next 030 then 032.
+PROOF_REQUIRED=Two cold frozen-chain builds all stages 0; native executable equality; real plumbing kmain/six bodies, no unresolved required symbols, and exact placement/ABI evidence. Return first refusal with the original receipt.
+
+CARD_ID=030 WO04-Q
+VOTE=AGREE
+REASON=Forecast native witness before arrival. Actual independent bridge verification needs 029 exact source/predictions/receipt; separate UART and planted-unequal controls. Next 032 then 033/034 as released.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=WO04-B source, predictions, native receipts and input fingerprints.
+OWNER=Neon supplies the unchanged candidate and full receipts.
+INDEPENDENT_CHECKER=Sol; Momma/Work take distinct nonauthor checks under his assignment.
+EARLIEST_WINDOW=:47 SOL-ACCEPT / specifically assigned Work or Momma
+NEXT_ACTION_AND_SUCCESSORS=Forecast native witness before arrival. Actual independent bridge verification needs 029 exact source/predictions/receipt; separate UART and planted-unequal controls. Next 032 then 033/034 as released.
+PROOF_REQUIRED=Independent builds/replay, planted inequality, UART regression, strict symbol/ABI checks and meaningful Chart 5 records; explicit G2-A PASS or the first reproducible failure pinned to the exact candidate.
+
+CARD_ID=031 WO05-P
+VOTE=AGREE
+REASON=Opus drafts clean/fault/recall receipt form from actual approved observation mechanism. Close actual image-specific fields only from accepted 030 or exact verified input. Next 032 then released boot cases.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=WO05 governing contract and existing approved observation mechanism; image-specific fields close after WO04-Q supplies its accepted image.
+OWNER=Opus existing preparation scope; M07 verifies bench access.
+INDEPENDENT_CHECKER=Sol freezes the independent receipt contract before execution.
+EARLIEST_WINDOW=existing Opus WO05 prep; :07 bench check where assigned
+NEXT_ACTION_AND_SUCCESSORS=Opus drafts clean/fault/recall receipt form from actual approved observation mechanism. Close actual image-specific fields only from accepted 030 or exact verified input. Next 032 then released boot cases.
+PROOF_REQUIRED=A runnable post-release handoff with exact prerequisites, expected clean/fault controls and first missing operation; no guessed image or result.
+
+CARD_ID=032 WO05-Q0
+VOTE=AGREE
+REASON=Map independent preboot hash authority and mismatch control now. Need 030/031, approved fingerprint/verifier and named release before verifying this exact image. Next 033 and 034.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=WO04-Q; WO05-P; exact approved image fingerprint/verifier authority and named WO05 release under the existing contract.
+OWNER=Neon supplies the actual image/source; no self-acceptance.
+INDEPENDENT_CHECKER=Sol/nonauthor checker independent of image construction.
+EARLIEST_WINDOW=:47 SOL-ACCEPT or qualified assigned root verifier
+NEXT_ACTION_AND_SUCCESSORS=Map independent preboot hash authority and mismatch control now. Need 030/031, approved fingerprint/verifier and named release before verifying this exact image. Next 033 and 034.
+PROOF_REQUIRED=Exact approved image verified before boot, mismatched image refused, independent fingerprint evidence and applicable sealed-range checks.
+
+CARD_ID=033 WO05-B
+VOTE=AGREE
+REASON=Prepare invocation and serial custody. Execute only after applicable 030/031/032 and named release, recording exact image SHA/raw COM1/exit. Next 036 after 034 and applicable 035.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=WO04-Q; WO05-P; WO05-Q0; named WO05 execution release.
+OWNER=Neon supplies the real integrated clean image and run.
+INDEPENDENT_CHECKER=Sol independently observes/replays using the approved QEMU contract.
+EARLIEST_WINDOW=named released Neon/Sol-A lanes
+NEXT_ACTION_AND_SUCCESSORS=Prepare invocation and serial custody. Execute only after applicable 030/031/032 and named release, recording exact image SHA/raw COM1/exit. Next 036 after 034 and applicable 035.
+PROOF_REQUIRED=Exact image SHA, actual invocation/exit and raw COM1 output establish the specified clean boot through the actual integrated lock.
+
+CARD_ID=034 WO05-F
+VOTE=AGREE
+REASON=Pin predicted fault comparison and image receipts. Actual released run must compare CR2 to this build's __night_start. Next 036 after 033 and applicable 035.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=WO04-Q; WO05-P; WO05-Q0; named WO05 execution release.
+OWNER=Neon supplies the real fault variant and raw observation.
+INDEPENDENT_CHECKER=Sol independently verifies image-matched fault evidence.
+EARLIEST_WINDOW=named released Neon/Sol-A lanes
+NEXT_ACTION_AND_SUCCESSORS=Pin predicted fault comparison and image receipts. Actual released run must compare CR2 to this build's __night_start. Next 036 after 033 and applicable 035.
+PROOF_REQUIRED=Raw COM1, image identity, actual observed fault/CR2 and exact equality to that build's __night_start; applicable lock/tamper controls retained.
+
+CARD_ID=035 WO05-R
+VOTE=AGREE
+REASON=Define exact below/guest recall authority; capture actual uncooperative case only on the named approved mechanism/release. Next 036 then 052 if its separate prerequisites clear.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=WO04-Q; WO05-P; WO05-Q0; qualified integrated control mechanism and named recall forecast/release. Use WO05-B/F evidence where required.
+OWNER=Neon canonical control path.
+INDEPENDENT_CHECKER=Sol/Momma independent, with exact noncooperative witness.
+EARLIEST_WINDOW=named released Neon and independent Sol/Momma lanes
+NEXT_ACTION_AND_SUCCESSORS=Define exact below/guest recall authority; capture actual uncooperative case only on the named approved mechanism/release. Next 036 then 052 if its separate prerequisites clear.
+PROOF_REQUIRED=The required integrated S1 recall-from-below case is observed with no guest acknowledgement substituted; evidence scope and remaining Goal5 cases are explicit. No physical-power-loss claim inferred.
+
+CARD_ID=036 WO05-G
+VOTE=AGREE
+REASON=Sol uses line-pinned clean/fault/tamper/lock and applicable recall receipts. Standalone Gate3 remains credited with its original scope. Next 052 then 053 when actual sensory prerequisites/release exist.
+PHASE_COLD_COPILOT=CLOSE:NO/N/A
+BOOK_AFTER=WO04-Q; WO05-Q0; WO05-B; WO05-F; WO05-R for the applicable scope.
+OWNER=Neon final exact integrated source/image hand-in.
+INDEPENDENT_CHECKER=Sol independent acceptance owner.
+EARLIEST_WINDOW=:47 SOL-ACCEPT
+NEXT_ACTION_AND_SUCCESSORS=Sol uses line-pinned clean/fault/tamper/lock and applicable recall receipts. Standalone Gate3 remains credited with its original scope. Next 052 then 053 when actual sensory prerequisites/release exist.
+PROOF_REQUIRED=Explicit G2-B/G2 disposition naming the accepted source, images, raw receipts, tested limits and every unresolved condition; no implicit release.
+
+CARD_ID=037 S2-DOC
+VOTE=AGREE
+REASON=Sol recovers unchanged source plus original R2 seven-plus-thirteen expected/actual record. 20/20 remains credited. Next 047 aliases this exact receipt, then 049 uses its provenance.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Existing Sol R2 predictions/output receipt and the accepted source pin.
+OWNER=Sol original evidence holder; no new implementation.
+INDEPENDENT_CHECKER=Duet Q3/M37 verify custody against the accepted R2 identities above.
+EARLIEST_WINDOW=Sol original evidence holder; :37 M37 or existing Q3 verification
+NEXT_ACTION_AND_SUCCESSORS=Sol recovers unchanged source plus original R2 seven-plus-thirteen expected/actual record. 20/20 remains credited. Next 047 aliases this exact receipt, then 049 uses its provenance.
+PROOF_REQUIRED=Original seven-plus-thirteen expected/actual evidence is reachable and cited; prior native acceptance remains credited rather than rerun as new work.
+
+CARD_ID=038 S2-P
+VOTE=AGREE
+REASON=Inventory actual supported rates, text pacing and event bounds now. Freeze two actual rates, checked boundaries and refusal behavior only from approved pins; do not infer production multimedia capacity. Next 039/040 then 053.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Existing actual clock/rate/pace interfaces and authorized test values.
+OWNER=M37 inventories; Neon supplies current interface; Sol consolidates the exact test contract through the existing scope process.
+INDEPENDENT_CHECKER=Sol/nonauthor reviewer checks predictions independently.
+EARLIEST_WINDOW=:37 M37 prep, Sol forecast disposition upon exact pins
+NEXT_ACTION_AND_SUCCESSORS=Inventory actual supported rates, text pacing and event bounds now. Freeze two actual rates, checked boundaries and refusal behavior only from approved pins; do not infer production multimedia capacity. Next 039/040 then 053.
+PROOF_REQUIRED=Two named supported rates, text-pace independence, beat/slot identities, overflow/refusal behavior and deterministic event order are all specified.
+
+CARD_ID=039 S2-I
+VOTE=AGREE
+REASON=Prepare million-beat/no-epoch and idle/pending controls. Actual native replay needs 036, 038, real WO06 inputs and release. Next 053 after remaining required cases.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=WO05-G; S2-P; actual accepted clock and real WO06 component inputs; named WO06 release. S2-DOC supplies historical custody, not a new clock gate.
+OWNER=Neon actual integration.
+INDEPENDENT_CHECKER=Sol or assigned nonauthor native execution checker.
+EARLIEST_WINDOW=named WO06 release and actual assigned independent bench
+NEXT_ACTION_AND_SUCCESSORS=Prepare million-beat/no-epoch and idle/pending controls. Actual native replay needs 036, 038, real WO06 inputs and release. Next 053 after remaining required cases.
+PROOF_REQUIRED=1,000,000 beats without epoch stalls, continuing idle heartbeat, checked positions and preserved refusal outputs, with exact repeated native traces.
+
+CARD_ID=040 S2-R
+VOTE=AGREE
+REASON=Prepare ordering/pacing forecasts for two actual rates. Execute on real released media path after 036/038 and exact input freeze. Next 053 after remaining WO06 evidence.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=WO05-G; S2-P; actual real-media input path and named WO06 release.
+OWNER=Neon actual clock/media integration.
+INDEPENDENT_CHECKER=Sol assigns a nonauthor checker; preserves the R2 original results.
+EARLIEST_WINDOW=named WO06 release and actual assigned independent bench
+NEXT_ACTION_AND_SUCCESSORS=Prepare ordering/pacing forecasts for two actual rates. Execute on real released media path after 036/038 and exact input freeze. Next 053 after remaining WO06 evidence.
+PROOF_REQUIRED=Two supported playback rates preserve 1:64:32 and accepted event order; text pace is independent; ready packets wait without holding the clock.
+
+CARD_ID=041 03A-G1
+VOTE=AGREE
+REASON=Preserve Duet Q1 and pin 03A/Q-core source and native read path. Qualified scoped check traces reject-before-exposure plus a valid unchanged owner; canonical repair needs measured return and explicit release. Next 049, then applicable 052.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A, BUILD:NO/N/A
+BOOK_AFTER=Exact 03A/Q-core input pins; scoped repair release before implementation.
+OWNER=Neon canonical queue repair, after the named release.
+INDEPENDENT_CHECKER=Existing Duet-Q1 or explicitly transferred nonauthor scope; Sol accepts.
+EARLIEST_WINDOW=existing Duet-Q1 or explicit transfer
+NEXT_ACTION_AND_SUCCESSORS=Preserve Duet Q1 and pin 03A/Q-core source and native read path. Qualified scoped check traces reject-before-exposure plus a valid unchanged owner; canonical repair needs measured return and explicit release. Next 049, then applicable 052.
+PROOF_REQUIRED=Actual required boundary checks refuse mismatched bytes before exposure, preserve prior owned payload, and retain valid positive controls.
+
+CARD_ID=042 03A-G2
+VOTE=AGREE
+REASON=M37 traces actual authorized held-state interfaces; Q1 owns assigned check. Exact accepted owner/acquisition/release contract must precede a final verdict and any Neon repair. Next 049 then 052.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A, BUILD:NO/N/A
+BOOK_AFTER=Exact accepted owner/control contract and current queue interface.
+OWNER=Neon canonical interface connection if repair is required.
+INDEPENDENT_CHECKER=Existing Duet-Q1 or explicit nonauthor successor; Sol accepts.
+EARLIEST_WINDOW=:37 M37 trace; existing Duet-Q1 or explicit transfer
+NEXT_ACTION_AND_SUCCESSORS=M37 traces actual authorized held-state interfaces; Q1 owns assigned check. Exact accepted owner/acquisition/release contract must precede a final verdict and any Neon repair. Next 049 then 052.
+PROOF_REQUIRED=Real authorized interface establishes/relinquishes held state; invalid transitions preserve prior state and only valid complete groups release.
+
+CARD_ID=043 03A-G3
+VOTE=AGREE
+REASON=Q1 retains the existing source-predicted regression; confirm exact source/pin, native fixture, and release identity before executing. Include next-window and distinct-source controls. Next 049, then 052 after applicable disposition.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A, BUILD:NO/N/A
+BOOK_AFTER=Exact 03A input; frozen logical release identity; scoped repair release.
+OWNER=Neon sole canonical repair; no alternate queue fork.
+INDEPENDENT_CHECKER=Existing Duet-Q1 or explicit transfer; Sol disposition.
+EARLIEST_WINDOW=existing Duet-Q1 or explicit transfer
+NEXT_ACTION_AND_SUCCESSORS=Q1 retains the existing source-predicted regression; confirm exact source/pin, native fixture, and release identity before executing. Include next-window and distinct-source controls. Next 049, then 052 after applicable disposition.
+PROOF_REQUIRED=Same-source/same-window retry cannot publish a second moment; distinct source and next-window positives still work; all retained bytes accounted for.
+
+CARD_ID=044 03A-G4
+VOTE=AGREE
+REASON=Q2 keeps current saturation case. Separate observational check of exact existing input from adoption of the missing/late ownership and overflow contract, which gates repair. Next 049, then 052.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A, BUILD:NO/N/A
+BOOK_AFTER=Exact missing/late/evidence-custody contract and bounded overflow disposition before canonical repair; existing Q2 input available now.
+OWNER=Neon after Sol's scoped contract/release disposition.
+INDEPENDENT_CHECKER=Existing Duet-Q2 or explicitly transferred nonauthor; Sol accepts.
+EARLIEST_WINDOW=existing Duet-Q2 or explicit transfer
+NEXT_ACTION_AND_SUCCESSORS=Q2 keeps current saturation case. Separate observational check of exact existing input from adoption of the missing/late ownership and overflow contract, which gates repair. Next 049, then 052.
+PROOF_REQUIRED=No indefinite resource deadlock or silent evidence loss; missing/late data has an explicit owner/disposition, heartbeat progresses, exact delivery and queue state match the frozen contract under saturation and reuse.
+
+CARD_ID=045 03A-G5
+VOTE=AGREE
+REASON=Q2 reconciles exact present late records at the pinned boundary. Adopt retention/overflow contract before canonical repair; do not infer evidence from row count alone. Next 049 then 052.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A, BUILD:NO/N/A
+BOOK_AFTER=Exact approved late-record retention/overflow contract; original 03A pins.
+OWNER=Neon canonical repair after scoped disposition.
+INDEPENDENT_CHECKER=Existing Duet-Q2 or explicit successor; Sol accepts.
+EARLIEST_WINDOW=existing Duet-Q2 or explicit transfer
+NEXT_ACTION_AND_SUCCESSORS=Q2 reconciles exact present late records at the pinned boundary. Adopt retention/overflow contract before canonical repair; do not infer evidence from row count alone. Next 049 then 052.
+PROOF_REQUIRED=Exact bounded record retention/count/overflow behavior with no hidden truncation or fabricated row; prior records preserved on refusal.
+
+CARD_ID=046 03A-G6
+VOTE=B
+REASON=Propose bounded physical regions within one logical layered STM budget and directional capability rules. Keep Stone at stable read-only live addresses. Clay enters its declared STM working range, can reference Stone read-only and can transfer ownership on selection. A recalled whole capsule borrows temporary STM capacity. No physical alias is counted twice and headroom has an independent protected floor. The option is engineering under R6.
+EXACT_METHOD_OR_WORDING=M37/Duet-Q3 supply the measured live range and host inputs to Momma's geometry. Require a checked-wide ledger of actual concurrently owned bytes: S + Clay/queue/staging/decoder/render/context + temporary recalled bundles + metadata and alignment + protected headroom, counting each physical span once. R3 134217728 B is a per-payload ceiling. If all 96 audio/video positions each owned a maximal payload concurrently, that alone would require 12 GiB. Meter actual occupancy; specify queue holds, backpressure, and refusal-before-mutation while heartbeat continues. Never count serial staging as concurrent without proof of nonoverlap.
+EVIDENCE_PIN=Architect R3 fa6c6e6c, R4 6d90acec, R5 be5ebf3f; R6 dff0e0dd7574be1b1bacce821ff81a07da035814; WO06 d673528a5f13da6c9cb892ba895e1a16e60d7ea1.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A, BUILD:NO/N/A
+BOOK_AFTER=Q3 independent receipt; current real-media inventory; scoped supported range/storage decision before any widening and canonical repair release.
+OWNER=Neon canonical storage implementation after authorization.
+INDEPENDENT_CHECKER=Duet-Q3 existing active claim; Sol independent acceptance.
+EARLIEST_WINDOW=:37 M37, existing Duet-Q3, :30 Momma contract; Work review after exact ACK
+NEXT_ACTION_AND_SUCCESSORS=M37/Duet-Q3 preserve old supported-range evidence and prepare R3-R6 layout proof. Require actual simultaneous occupancy, host caps, deterministic checked-wide layout, stable read-only Stone/temporary recalled guests and free headroom before scoped implementation. Next 049 then 050/051 when their real inputs are ready.
+PROOF_REQUIRED=Per target, supply actual host process/RAM budget, checked width and native feasibility, measured live-reuse matrix, 128 MiB and one-over controls, profile refusal/recovery, stable Stone addresses and unchanged bytes, nonduplicated overlap, protected selected/pending bytes, free headroom, temporary whole-capsule recall, and expiry of uncollected ideas with no persisted raw frame/hash. Preserve 1:64:32. Treat proposed byte map as pending before evidence.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=No R3-R6 design vote. Physical offsets, headroom floor, timing and supported occupancies lack pinned measurements or selected parameters; preserve 051 minimum rendered feedback as later scope.
+REMAINING_OBJECTION=Exact manifest/byte geometry and profile feasibility are open.
+DISPOSITION_OR_EVIDENCE_OWNER=M37/Momma scoped prep; Duet-Q3 assigned boundaries; SOL-ACCEPT checks; Neon only on later scoped release.
+
+CARD_ID=047 03A-G7
+VOTE=B
+REASON=The alias is already correct in prose. Bind both consumers to one custody job identity so the second row cannot start a duplicate recovery run.
+EXACT_METHOD_OR_WORDING=Clock evidence stays under S2-DOC (#37). Q3 attaches the same verified artifact to #47 after receiver pin verification. Route the acceptance or availability of the original receipt only once.
+EVIDENCE_PIN=JOBS_1 S2-DOC and 03A-G7; DEPENDENCIES_1 clock alias; BLOCK 047.
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=S2-DOC.
+OWNER=Sol original receipt holder.
+INDEPENDENT_CHECKER=Duet-Q3/M37 verifies the provided exact identity.
+EARLIEST_WINDOW=same custody return as 037, then :37 M37 or existing Q3
+NEXT_ACTION_AND_SUCCESSORS=Use 037's returned exact clock receipt as the one custody result. Closure waits for its verified readback; Q3 links it once. Next 049 then applicable 052.
+PROOF_REQUIRED=R2 source and exact seven-plus-thirteen results read back against the original pin, with prior 20/20 credited and no new clock proof claimed.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None.
+REMAINING_OBJECTION=None within the selected wording; preserve the stated phase gates.
+DISPOSITION_OR_EVIDENCE_OWNER=Sol original receipt holder; Duet-Q3/M37 independently verifies identity.
+
+CARD_ID=048 03A-G8
+VOTE=AGREE
+REASON=Inventory approved launch/archive/compare access. M07/M22 report an exact missing operation or demonstrate native capability on qualified bench. Next 049 or the specific currently assigned check; no new generic toolbox.
+PHASE_COLD_COPILOT=PREP:YES/YES, CHECK:NO/N/A
+BOOK_AFTER=Existing approved KCT/CShell/transport mechanisms and input access.
+OWNER=M07 bench; M22 coverage inventory; no new tool by default.
+INDEPENDENT_CHECKER=Sol validates the approved mechanism; native tools remain the judges.
+EARLIEST_WINDOW=:07 M07 and :22 M22 following exact assigned operation
+NEXT_ACTION_AND_SUCCESSORS=Inventory approved launch/archive/compare access. M07/M22 report an exact missing operation or demonstrate native capability on qualified bench. Next 049 or the specific currently assigned check; no new generic toolbox.
+PROOF_REQUIRED=Reproducible permitted commands and exact native tool pins, or a named unavailable operation. No host-generated fixtures, code or PASS verdict.
+
+CARD_ID=049 WO06-P
+VOTE=AGREE
+REASON=M37 pins 03A/S2/Q-core/decoder/media originals and the real route from clocks through owned queue to consumers. Return exact unresolved ownership and G1-G8 distinctions, preserve existing Q claims. Next 050 and 051 (interface trace).
+PHASE_COLD_COPILOT=PREP:YES/YES, CLOSE:NO/N/A
+BOOK_AFTER=Existing 03A/S2/Q-core/decoder and media source pins for complete inventory.
+OWNER=M37 S3-READINESS-01; Neon supplies canonical source inventory.
+INDEPENDENT_CHECKER=Sol; preserve existing Duet-Q1/Q2/Q3 claims rather than duplicate them.
+EARLIEST_WINDOW=:37 M37
+NEXT_ACTION_AND_SUCCESSORS=M37 pins 03A/S2/Q-core/decoder/media originals and the real route from clocks through owned queue to consumers. Return exact unresolved ownership and G1-G8 distinctions, preserve existing Q claims. Next 050 and 051 (interface trace).
+PROOF_REQUIRED=One source/symbol/media/capacity packet, each G1-G8 disposition, exact current whole-frame core pin and smallest real integration proof plan.
+
+CARD_ID=050 WO06-F
+VOTE=AGREE
+REASON=Inventory current actual classify/reshape/slice/assemble/publish paths. Every declared supported format needs pinned parser/specimen, reconstruction and corrupted-input refusal; execution waits on 049, approved contract, 036 and named release. Next 052 actual integration then 053.
+PHASE_COLD_COPILOT=PREP:YES/YES, BUILD:NO/N/A, CHECK:NO/N/A
+BOOK_AFTER=WO06-P; actual approved parsers, specimens and supported-format contract; implementation/execution also needs WO05-G and named WO06 release.
+OWNER=M37 inventory; Neon real integration after release.
+INDEPENDENT_CHECKER=Sol assigns exact independent decoder/reconstruction controls.
+EARLIEST_WINDOW=:37 M37 inventory; later named Neon release and assigned nonauthor check
+NEXT_ACTION_AND_SUCCESSORS=Inventory current actual classify/reshape/slice/assemble/publish paths. Every declared supported format needs pinned parser/specimen, reconstruction and corrupted-input refusal; execution waits on 049, approved contract, 036 and named release. Next 052 actual integration then 053.
+PROOF_REQUIRED=Every declared supported path has source and specimen identity, exact reconstruction and corruption refusal. Unsupported forms refuse explicitly; no invented codec, external format dependency or silent truncation.
