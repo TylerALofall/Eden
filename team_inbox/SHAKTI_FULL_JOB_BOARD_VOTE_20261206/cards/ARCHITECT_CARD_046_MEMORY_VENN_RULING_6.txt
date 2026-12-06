@@ -1,0 +1,188 @@
+ARCHITECT RULING 6 -- MEMORY VENN DIAGRAM, LAYERED ASYMMETRIC STM, AND CONVERGENCE IDEA-SIEVE DECAY
+====================================================================================================
+Date: 2026-12-05
+Authority: Tyler Allen Lofall (Architect) -- BINDING DESIGN RULING (NON-NEGOTIABLE)
+Applies To: Card 046 (03A-G6), Card 051 (WO06-V), Card 013-018 (CAP-GEOMETRY / CAP-CONTRACT)
+Supersedes / Clarifies: Any flat-arena or rigid-wall-only interpretation; aligns with
+  R3 (fa6c6e6: 128 MiB single payload ceiling),
+  R4 (6d90ace: multi-GiB connected convergence arena),
+  R5 (be5ebf3: configurable 2 GiB mobile / 8 GiB desktop target budgets),
+  RULINGS_LIST.txt LOG 759 (live-only 1:64:32 vision, XML object chains),
+  RULINGS_LIST.txt LOG 896 (change-only redraws, seeded top-coat recipes).
+Baseline main: e02c014
+
+0. AUTHORITY NOTICE (READ FIRST)
+----------------------------------------------------------------------------------------------------
+This document records direct architectural instructions from Tyler Allen Lofall (Architect).
+These core architectural rules are NOT open for re-voting, reinterpretation, or negotiation.
+Do not debate them with Neon/Hydrogen or re-open them as "competing theories" -- prior crew
+disagreements stemmed from incomplete grounding and misreading the layered memory model.
+Blame the Architect directly for closing debate on these points; crew work now is strictly to
+implement, verify, and prove exact byte-level layouts that obey this ruling.
+
+This document presents the exact same architecture in TWO layers so there is zero gap between
+plain English and formal systems/model engineering:
+  Part 1: Formal Engineering & Model Specification (for Sol, Opus, Momma, Work, Kimi, Neon)
+  Part 2: Plain-English Explanation & Verbatim Architect Conversation Excerpt
+
+====================================================================================================
+PART 1: FORMAL ENGINEERING & MODEL SPECIFICATION
+====================================================================================================
+
+1.1 MEMORY VENN DIAGRAM (LAYERED, ASYMMETRIC OVERLAPPING ARENAS IN STM)
+----------------------------------------------------------------------------------------------------
+Short-Term Memory (STM) is NOT a single flat free-for-all buffer, and NOT isolated walled-off
+boxes that cannot share references. It is a MEMORY VENN DIAGRAM of smaller, layered arenas
+inside STM with DIRECTIONAL (ASYMMETRIC) OVERLAP RULES:
+
+  [Region A: Resident Foundations -- "STONE" Side in RAM]
+  - Contents: Core primitives and resident lessons (e.g., digits 0-9, what counting is, dots,
+    resident lesson tables) that MUST stay permanently resident in RAM with stable live addresses.
+  - Rule: Always addressable in place. You NEVER haul every past math problem ever solved into
+    the middle of STM just to compute 2 + 2; only core primitives remain permanently pinned.
+  - Protection: Strictly read-only / non-displaceable by transient convergence or recalled
+    capsules. Creative association can READ and REFERENCE Stone primitives, NEVER overwrite,
+    evict, or contaminate them.
+
+  [Region B: Live Sensory Convergence -- "CLAY" Side inside STM]
+  - Contents: Live 1:64:32 sensory convergence (1 beat : 64 audio slices : 32 video frames)
+    and active associative/creative workspace.
+  - Budget: 128 MiB individual payload ceiling (R3 fa6c6e6) inside configurable 2 GiB mobile /
+    8 GiB desktop target profiles (R4 6d90ace / R5 be5ebf3). Note: 32 KiB is ~1/100th of a
+    real image and is explicitly rejected for general vision.
+  - Overlap Rule (Asymmetric): Convergence sits INSIDE STM and may share/overlap addressing
+    space with STM working slots so Shakti can relate live objects to resident Stone primitives
+    (e.g., relating 2 dots to 2 live objects) WITHOUT contaminating Stone or sealed history.
+  - Persistence Rule (LOG 759 / LOG 896): ZERO raw frames or per-frame hashes are persisted to
+    long-term storage. Only deterministic XML object blocks and their <from sha256="..."/>
+    change chains persist.
+
+  [Region C: Recalled Long-Term Capsules -- Temporary Guests in STM]
+  - Contents: Sealed historical capsules recalled from long-term store on demand.
+  - Rule: Capsules enter STM ONLY SOMETIMES (when actively recalled/needed), occupy bounded
+    temporary space, and decay back out when no longer needed. They NEVER permanently crowd
+    resident lessons or force-evict Stone.
+
+  [Region D: Protected Unforced Free Space -- Mandatory Cognitive Headroom]
+  - Rule: Free space inside STM is NOT wasted RAM; it is a REQUIRED architectural invariant.
+  - Why: Different tasks require organizing and stacking memory blocks in different ways to
+    maximize different goals. Just as language models lose reasoning quality rapidly near max
+    context, crowding STM to 100% destroys Shakti's ability to organize ideas her own way.
+  - Enforcement: The capacity governor MUST preserve unforced free-space headroom rather than
+    forcing rigid, packed layouts.
+
+1.2 ASYMMETRIC SHARING INVARIANT (ONE-WAY OVERLAP)
+----------------------------------------------------------------------------------------------------
+Let S = Resident Stone (lessons/primitives), C = Convergence/Clay, R = Recalled Capsules,
+F = Protected Free Space:
+  - C may reference S (read-only live address lookup), and C may promote collected ideas into
+    STM working slots.
+  - S is NEVER mutated, overwritten, or displaced by C or R.
+  - R may borrow temporary STM capacity and decay out without displacing S or starving F.
+  - F remains reserved so Shakti's own block-organization methods have headroom.
+
+1.3 TIMER DECAY AT CONVERGENCE = DUAL-ROLE IDEA SIEVE (PRIMARY COLLECTOR + SECONDARY MAKER)
+----------------------------------------------------------------------------------------------------
+Timer decay is NOT merely a post-commit garbage collector. At Convergence (Region B), timer
+decay operates directly as a two-role cognitive filter:
+  1. PRIMARY IDEA COLLECTOR (IMMEDIATE FILTER):
+     Incoming sensory/thought fragments enter convergence with a bounded short decay timer.
+     - If Shakti actively collects/selects an idea, it promotes into STM with clean provenance.
+     - If NOT collected before expiry, it decays and is TOSSED automatically -- never
+       cluttering STM, never polluting long-term capsules, never consuming permanent store.
+  2. SECONDARY IDEA MAKER (SHORT-WINDOW ASSOCIATION):
+     While fragments remain alive in that brief convergence window before tossing, overlapping
+     live fragments can trigger secondary associations against Stone primitives (Region A) or
+     other active Clay fragments. Collected associations promote; uncollected ones drop cleanly.
+
+1.4 IMPLEMENTATION CONSEQUENCE FOR CREW (CARD 046 / 051 / CAP-GEOMETRY)
+----------------------------------------------------------------------------------------------------
+- Keep G1 Rev 6 transaction/memory repairs strictly on their existing frozen contract (do NOT
+  mix this future STM/convergence expansion into G1-CLOSE).
+- For Card 046 (03A-G6), Card 051 (WO06-V), and CAP-GEOMETRY:
+  * Design bounded, deterministic, zero-heap physical regions with asymmetric overlap/accounting
+    matching Sections 1.1-1.3 above.
+  * Prove: (a) Stone resident lessons keep stable live addresses and cannot be mutated/evicted
+    by Clay/Convergence or Recalled Capsules; (b) 128 MiB payload ceiling fits inside 2 GiB /
+    8 GiB host-verified profiles with checked wide arithmetic; (c) uncollected convergence
+    fragments decay and toss cleanly without persisting raw frames; (d) protected free-space
+    headroom is preserved.
+
+====================================================================================================
+PART 2: PLAIN-ENGLISH EXPLANATION & VERBATIM ARCHITECT CONVERSATION
+====================================================================================================
+
+2.1 PLAIN-ENGLISH SUMMARY (ZERO JARGON)
+----------------------------------------------------------------------------------------------------
+Think of Shakti's RAM like two sides of a brain overlapping in a Venn diagram:
+
+1. THE STONE SIDE (Things she always knows):
+   Basic building blocks -- numbers 0 through 9, what counting means, what dots are, and her
+   core lessons -- stay in RAM all the time so they always have an address she can point to
+   instantly. When she adds 2 + 2, she does NOT drag every math worksheet she ever completed
+   into the middle of her head; she just uses 0-9, counting, and dots.
+
+2. THE CLAY SIDE (Live senses + creative thinking):
+   Her live eyes/ears (convergence) and creative associations sit inside Short-Term Memory
+   right next to those resident lessons. That lets her freely connect "two dots" to "two real
+   things she is looking at" -- without ever messing up or overwriting her permanent Stone
+   knowledge or sealed history.
+
+3. RECALLED MEMORIES (Old capsules):
+   Old capsules from long-term storage only visit Short-Term Memory when she actually recalls
+   them, then leave again. They do not live there permanently.
+
+4. FREE SPACE (Room to think):
+   Empty space in Short-Term Memory is NOT wasted. Just like AI models get sloppy and lose
+   quality the moment their context window gets full, Shakti needs breathing room so she can
+   arrange and stack her blocks in different ways depending on what she is trying to figure
+   out -- her way, not forced into one rigid box.
+
+5. CONVERGENCE TIMER DECAY (Keep the good ideas, toss the noise):
+   New sensory/thought pieces arrive at convergence with a short timer. If Shakti grabs an
+   idea right away, she keeps it (or lets overlapping live pieces spark a second idea). If she
+   does not collect it, the timer runs out and it gets tossed automatically. That keeps her
+   head clear and prevents junk from piling up.
+
+2.2 VERBATIM ARCHITECT CONVERSATION EXCERPT (2026-12-05, CLEANED TO 7-BIT ASCII ONLY)
+----------------------------------------------------------------------------------------------------
+[Tyler / Architect]:
+"32kb let's 1/100 of a picture"
+"Thank you if so... I raised it to 128mb"
+
+[Tyler / Architect]:
+"what the memory is supposed to be is layered smaller arenas but they overlap same slot so
+that the different areas can share but very particular how that should go ... for example
+convergence should be inside the short term memory and lessons should be inside short term too
+but capsules should only sometimes be in there because lessons are always in ram and it allows
+them to have an address and you can separate the way ideas stack soo some free space helps
+those ideas get organized how shakti wants to organize them not forced ... is my understanding"
+
+[Tyler / Architect]:
+"Yeah like my butt and opus face share a space but not his butt and my face !"
+(Engineering translation: directional / asymmetric overlap -- Region B may reference Region A
+without Region B ever overwriting or displacing Region A.)
+
+[Tyler / Architect]:
+"lol ... yeah we made one of those diagrams you helped me with convergence it's a memory Venn
+diagram and free space is critical because organizing the blocks in different methods maxes
+different things for different reasons... it's simple yall lose quality in a heart beat near
+max context... also I thought to keep the timer decay as a secondary idea maker at convergence
+or a first primary idea collector right away and toss ideas not collected"
+
+[Tyler / Architect]:
+"Yeah the reason we did that was two sides of the brain... all math problems ever learned
+don't need to move in the middle if we're adding two and two but definitely the 0-9 and what
+counting is and dots and the creative side is how she's going to relate two dots to two
+objects (my butt and opus face) without contaminating stone and clay"
+
+[Tyler / Architect -- Binding Scope Close]:
+"Yes and put my name on it these arguments are not for negotiation ... I'm here talking to you
+because you have this concept down and please blame me why we're not even going to hear
+anything else because their theories are due to volume of false information and grounding they
+are basing their information on and they are plainly wrong. ... and when explained I don't
+think they will even contest it."
+
+====================================================================================================
+END OF ARCHITECT RULING 6 (7-BIT ASCII VERIFIED)
+====================================================================================================
