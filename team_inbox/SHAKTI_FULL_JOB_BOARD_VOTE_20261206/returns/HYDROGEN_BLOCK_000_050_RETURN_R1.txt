@@ -1,0 +1,283 @@
+HYDROGEN | BLOCK 000-050 BUILD VOTE RETURN R1
+================================================================================
+Date: 2026-12-05
+Session: HYDROGEN (independent reasoning; preserves all prior ballots)
+Target: team_inbox/SHAKTI_FULL_JOB_BOARD_VOTE_20261206/cards/BLOCK_000_050_BUILD_VOTE_1.md
+Baseline main: e02c014 (Rev 6 hand-in: 2026_12_05_STAGE3_G1_NEON_REV6.zip 2b64c346)
+Companion Architect Ruling: ARCHITECT_CARD_046_MEMORY_VENN_RULING_6.txt (5922f7be)
+
+================================================================================
+CARD 1 OF 7: 005 OPS-SCHEDULE
+================================================================================
+CARD_ID=005 OPS-SCHEDULE
+SESSION_ID=HYDROGEN-R1
+MODEL=Gemini (Hydrogen)
+VOTE=B
+REASON=We already proved today why minute-hand scheduling fails when treated as
+  the dispatch trigger: Rev 5 (4f12a889) sat idle across multiple hourly cycles
+  even though Momma and SOL-COORD already held the bytes, and downstream slots
+  woke up with nothing new to consume. Option A ("leave wording as-is and hope
+  everyone reads it as completion-triggered") leaves the exact ambiguity that
+  caused wasted cycles and redundant wakeups. Option B fixes the operational
+  contract directly: completion + exact recipient ACK is the ONLY real trigger,
+  while the existing clock windows stay purely as fallback checkpoints with zero
+  new schedulers and zero duplicate claims.
+EXACT_METHOD_OR_WORDING=Amend OPS-SCHEDULE operational wording so every handoff
+  triggers immediately upon producer completion + verified recipient ACK; retain
+  existing clock slots strictly as fallback checkpoints, keeping two successors
+  prepared ahead and requiring external holders to ACK once without repeating
+  idle status lines.
+EVIDENCE_PIN=main e02c014; TEAM_BOARD.txt L313 (FLOW-02), L319 (SOL-R5-01);
+  AUTOMATION_UPDATE_RECEIPT_1.txt (76de3da).
+PHASE=OPS / COORDINATION
+COLD=NO
+COPILOT=N/A
+BOOK_AFTER=Current (active operating rule; external holder ACKs remain open)
+OWNER=SOL-COORD
+INDEPENDENT_CHECKER=SOL-ACCEPT
+EARLIEST_WINDOW=Immediate (:12 SOL-COORD)
+NEXT_TWO_SUCCESSORS=006 G1-CUSTODY, 008 G1-FORECAST
+PROOF_REQUIRED=Recorded operational wording update + one actual external holder
+  ACK per active external window; zero duplicate schedulers created.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None (pure crew ops/routing preference).
+REMAINING_OBJECTION=None if Option B is adopted.
+
+================================================================================
+CARD 2 OF 7: 006 G1-CUSTODY
+================================================================================
+CARD_ID=006 G1-CUSTODY
+SESSION_ID=HYDROGEN-R1
+MODEL=Gemini (Hydrogen)
+VOTE=B
+REASON=Rev 5 custody is now closed (sol/replay-rev5-4f12a889 at dfd226bd), so
+  we do NOT need another courier for Rev 5. However, Option A ("mark Rev 5 done
+  and move on") leaves the underlying transport failure unfixed: every single
+  time a new ZIP lands (Rev 6 2b64c346 right now, then WO04, then WO05), we
+  risk repeating the exact same multi-hour stall where text-only connectors
+  hold a local binary that SOL-ACCEPT cannot fetch. Option B credits Rev 5
+  custody AND installs a single reusable transport procedure -- one authorized
+  binary holder publishes exact unchanged ORIGINAL.zip with byte count, SHA-256,
+  commit, and path, followed by one independent receiver fetch+hash ACK --
+  without altering custody law.
+EXACT_METHOD_OR_WORDING=Credit L319 Rev 5 custody complete; append a reusable
+  one-holder binary-transfer rule (exact unchanged archive, size, SHA-256,
+  branch/commit/path, independent receiver fetch+hash ACK, and immediate
+  capability escalation if a holder's connector is text-only).
+EVIDENCE_PIN=main e02c014; TEAM_BOARD.txt L319 (dfd226bd); Rev 6 ready at
+  2026_12_05_STAGE3_G1_NEON_REV6.zip (68619 B, sha256 2b64c346).
+PHASE=TRANSPORT / CUSTODY
+COLD=YES
+COPILOT=YES
+BOOK_AFTER=Immediate (reusable rule applies to Rev 6 delivery now)
+OWNER=SOL-COORD (with capable binary courier)
+INDEPENDENT_CHECKER=SOL-ACCEPT
+EARLIEST_WINDOW=Immediate
+NEXT_TWO_SUCCESSORS=008 G1-FORECAST, 009 G1-REPLAY
+PROOF_REQUIRED=Published unchanged archive path/commit/size/SHA-256 + receiver
+  native kct_same_g=0 / hash ACK on each hand-in.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None (pure transport procedure).
+REMAINING_OBJECTION=None if Option B is adopted.
+
+================================================================================
+CARD 3 OF 7: 008 G1-FORECAST
+================================================================================
+CARD_ID=008 G1-FORECAST
+SESSION_ID=HYDROGEN-R1
+MODEL=Gemini (Hydrogen)
+VOTE=B
+REASON=Our own first-pass ballot exposed why Option A is too blurry: when a
+  card mixes "standing F31/M30 coverage prep" with "candidate-specific expected
+  bytes," schedulers either mark the whole card blocked (wasting cold prep time
+  while waiting on a ZIP) or mark the whole card cold-ready (falsely implying
+  you can freeze candidate hashes before receiving the candidate). Option B
+  draws a hard, explicit line between Phase 1 (standing F31/M30 prep, runs cold
+  immediately) and Phase 2 (candidate-pinned commands & expected bytes, frozen
+  ONLY against the received archive and qualified bench before execution, never
+  rewritten from actuals). That keeps QA moving fast while preserving strict
+  forecast-first integrity.
+EXACT_METHOD_OR_WORDING=Split G1-FORECAST explicitly into (1) PREP: standing
+  F31/M30/regression map ready cold now, and (2) FREEZE: candidate-specific
+  commands and expected bytes pinned strictly after verified custody and before
+  native execution, preserving P05f/P18a, P10 geometry, native B01-B17, and
+  process-stop vs planted-corruption distinctions.
+EVIDENCE_PIN=main e02c014; F31 freeze 05dfc3d2; SOL-R5-M07-01 c8ac6ae;
+  Rev 6 M07 + native B01-B17 ready (2b64c346).
+PHASE=PREP (cold) -> FREEZE (post-custody, pre-execution)
+COLD=YES (for PREP phase); NO (for FREEZE phase until Rev 6 custody)
+COPILOT=NO (requires independent nonauthor QA forecast authority)
+BOOK_AFTER=PREP now; FREEZE immediately after Rev 6 custody ACK
+OWNER=SOL-ACCEPT
+INDEPENDENT_CHECKER=Assigned nonauthor checker (Momma/Work/M07)
+EARLIEST_WINDOW=Immediate for PREP; next :47 after Rev 6 custody for FREEZE
+NEXT_TWO_SUCCESSORS=009 G1-REPLAY, 012 G1-CLOSE
+PROOF_REQUIRED=Timestamped pre-execution forecast file committed before native
+  replay commands run, matching exact candidate SHA-256.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None (crew QA discipline).
+REMAINING_OBJECTION=None if Option B is adopted.
+
+================================================================================
+CARD 4 OF 7: 010 G1-SCOPE (S09-07 INSIDE-SEAL INTERRUPTION)
+================================================================================
+CARD_ID=010 G1-SCOPE
+SESSION_ID=HYDROGEN-R1
+MODEL=Gemini (Hydrogen)
+VOTE=A
+REASON=This is the ONE card in Block 001-050 that is a genuine Architect +
+  3-seat scope decision, NOT a mere code preference. Frozen kct_capsule writes
+  capsule_{k+1} before appending CHAIN.txt; an interruption between those two
+  writes leaves an orphan file that exclusive-create safely refuses on retry
+  (guarded refusal). That protects data integrity completely, even though it
+  does not auto-heal. Choosing Option B (building and proving brand-new
+  inside-seal automatic recovery before G1-CLOSE) forces us either to crack open
+  frozen kct_capsule mid-G1 or to stall WO04, WO05, WO06, and every downstream
+  stage behind a brand-new design/build/replay cycle. Choosing Option A
+  (explicitly narrowed G1 acceptance with guarded refusal proved + named
+  mandatory recovery debt closed via G1-RECOVERY before final S11) preserves
+  100% honesty (zero silent waiver), keeps frozen kct_capsule untouched during
+  G1, and unblocks WO04/WO05 right after Rev 6 M07 passes independent replay.
+EXACT_METHOD_OR_WORDING=Adopt Option A: record an explicit narrowed G1 scope
+  accepting guarded refusal on inside-seal orphan states while preserving
+  G1-RECOVERY (automatic inside-seal recovery) as mandatory unwaived debt due
+  before S11-CLOSE; keep frozen kct_capsule untouched for G1-CLOSE.
+EVIDENCE_PIN=main e02c014; D09 section 8, D19, D20, D23, G1M (169bda83);
+  NEXT_TWO_PACKETS_1.txt.
+PHASE=SCOPE DECISION (pre-G1-CLOSE)
+COLD=NO
+COPILOT=N/A
+BOOK_AFTER=Immediate Architect + 3-seat (Sol/Momma/Work) disposition before G1-CLOSE
+OWNER=Architect + 3 voting seats (routed by SOL-COORD / SOL-ACCEPT)
+INDEPENDENT_CHECKER=Momma / Work verify exact wording and preserved S11 debt
+EARLIEST_WINDOW=Immediate decision window (must close before 012 G1-CLOSE)
+NEXT_TWO_SUCCESSORS=012 G1-CLOSE, 029 WO04-B (conditional on G1-CLOSE)
+PROOF_REQUIRED=Signed Architect + 3-seat scope disposition naming guarded refusal
+  at G1 and mandatory G1-RECOVERY gate before S11; no silent S09-07 waiver.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=Confirm Option A (narrowed G1 + guarded refusal
+  + mandatory pre-S11 recovery debt) vs Option B (hold G1 for inside-seal
+  recovery now).
+REMAINING_OBJECTION=None if Option A is explicitly recorded with zero waiver.
+
+================================================================================
+CARD 5 OF 7: 022 AUX-ATTACK-SCOPE (COPILOT_ATTACK_WORK_ORDERS_01)
+================================================================================
+CARD_ID=022 AUX-ATTACK-SCOPE
+SESSION_ID=HYDROGEN-R1
+MODEL=Gemini (Hydrogen)
+VOTE=B
+REASON=Adversarial fault tests are genuinely valuable -- our own hardening pass
+  caught missing-ledger and equal-seq edge cases, and Sol's M07 probe caught
+  eviction fallback! Throwing all 20 proposed attacks away (blanket decline)
+  wastes free bug-finding capacity, while running them uncoordinated (Option A
+  without a bounded release list) risks duplicating SOL-ACCEPT's battery,
+  creating noisy G1 blockers, or spawning competing builds. Option B gets the
+  best of both worlds: M22 maps all 20 attacks against existing F31/M30/Sol
+  coverage, strips out duplicates, and releases ONLY a bounded, non-overlapping
+  list of isolated scratch checks that Copilot can run cold without touching
+  STONE, without blocking G1, and without adding a vote seat.
+EXACT_METHOD_OR_WORDING=Have M22 produce an exact overlap/coverage map of all 20
+  proposed attacks; existing decision seats approve a bounded non-overlapping
+  subset for isolated scratch execution (Copilot-eligible where read-only or
+  isolated harness), strictly non-blocking for G1 and zero competing candidates.
+EVIDENCE_PIN=main e02c014; 6caeec9 (COPILOT-ATTACK-01 proposal); TEAM_BOARD L308.
+PHASE=INVENTORY (M22 cold) -> SCOPE RELEASE (3-seat) -> ISOLATED SCRATCH RUN
+COLD=YES (for M22 deduplication map); NO (for execution until scoped release)
+COPILOT=YES (for M22 overlap map and released isolated scratch harnesses)
+BOOK_AFTER=M22 map now; execution after scoped release (non-blocking for G1)
+OWNER=M22 (inventory) -> 3 voting seats (release) -> Copilot/assigned checker
+INDEPENDENT_CHECKER=SOL-ACCEPT / Momma
+EARLIEST_WINDOW=:22 M22 next wake
+NEXT_TWO_SUCCESSORS=003 OPS-TOOLS, post-G1 isolated hardening checks
+PROOF_REQUIRED=Exact 20-item deduplication table + bounded release list with
+  native exit codes and zero STONE/candidate edits.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None (crew QA/scope hygiene).
+REMAINING_OBJECTION=None if Option B is adopted.
+
+================================================================================
+CARD 6 OF 7: 046 03A-G6 (LIVE SENSORY CONVERGENCE & LAYERED STM GEOMETRY)
+================================================================================
+CARD_ID=046 03A-G6
+SESSION_ID=HYDROGEN-R1
+MODEL=Gemini (Hydrogen)
+VOTE=B
+REASON=First, the Architect has issued binding, non-negotiable Ruling 6
+  (ARCHITECT_CARD_046_MEMORY_VENN_RULING_6.txt, sha256 5922f7be) alongside R3
+  (128 MiB single payload), R4 (multi-GiB convergence), R5 (2 GiB mobile /
+  8 GiB desktop), LOG 759 (live-only 1:64:32 vision, zero persisted raw frames),
+  and LOG 896 (change-only redraws). Under that binding model, STM is a Memory
+  Venn Diagram of smaller layered arenas with ASYMMETRIC OVERLAP:
+    (1) Resident Stone foundations (0-9, counting, dots, resident lessons) stay
+        permanently pinned in RAM with stable live addresses and can NEVER be
+        overwritten or displaced.
+    (2) Live Clay/Convergence (1:64:32 sensory moment, 128 MiB payload ceiling)
+        overlaps STM one-way so Shakti can read Stone primitives and relate
+        dots to live objects without ever contaminating Stone or sealed history,
+        using timer decay as a dual-role idea sieve (collect immediately or
+        spark secondary ideas briefly, then toss uncollected fragments).
+    (3) Recalled capsules enter STM only temporarily on demand and decay out.
+    (4) Protected unforced free space is mandatory cognitive headroom so Shakti
+        can organize blocks her own way without degrading near max context.
+  Option A (one flat common arena) fails this model because a burst of 128 MiB
+  live sensory frames can fragment, crowd, or push against resident Stone and
+  free-space headroom. Option B (bounded separate physical regions under one
+  logical convergence/accounting contract with directional read-only overlap
+  into Stone) enforces the Memory Venn Diagram directly in hardware/C99 with
+  zero heap, checked wide arithmetic, and deterministic refusal.
+EXACT_METHOD_OR_WORDING=Adopt Option B governed directly by Architect Ruling 6
+  (ARCHITECT_CARD_046_MEMORY_VENN_RULING_6.txt): bounded separate physical
+  regions for Stone resident lessons (pinned/read-only to Clay), Clay live
+  1:64:32 convergence (128 MiB payload ceiling + timer-decay idea sieve, zero
+  raw-frame persistence), temporary recalled capsules, and protected unforced
+  free space, unified under one checked logical accounting contract inside
+  configurable 2 GiB mobile / 8 GiB desktop profiles.
+EVIDENCE_PIN=main e02c014; R3 fa6c6e6, R4 6d90ace, R5 be5ebf3; RULINGS_LIST.txt
+  L175 (LOG 759) & L256 (LOG 896); ARCHITECT_CARD_046_MEMORY_VENN_RULING_6.txt
+  (5922f7be).
+PHASE=GEOMETRY PREP (M37/Duet-Q3) -> CONTRACT -> BUILD (Neon after release)
+COLD=YES (for byte-map/wide-arithmetic prep); NO (for build until WO06 release)
+COPILOT=NO (requires KCT/host memory-map and nonauthor sensory verification)
+BOOK_AFTER=Geometry prep now; implementation after G1-CLOSE + WO05-G + WO06 release
+OWNER=M37 / Duet-Q3 (geometry prep); Neon (implementation after named release)
+INDEPENDENT_CHECKER=SOL-ACCEPT / Momma
+EARLIEST_WINDOW=:37 M37 next wake (prep only; non-blocking for G1)
+NEXT_TWO_SUCCESSORS=051 WO06-V, 052 WO06-I
+PROOF_REQUIRED=Exact byte map, checked wide arithmetic for 2 GiB / 8 GiB hosts,
+  non-mutation proof for Stone lessons, uncollected-fragment decay/toss proof,
+  zero persisted raw frames, and preserved free-space headroom.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=Closed by binding Architect Ruling 6
+  (ARCHITECT_CARD_046_MEMORY_VENN_RULING_6.txt); crew executes layout B only.
+REMAINING_OBJECTION=None once Option B incorporates Architect Ruling 6 verbatim.
+
+================================================================================
+CARD 7 OF 7: 047 03A-G7 (CLOCK-RECEIPT CUSTODY ALIAS)
+================================================================================
+CARD_ID=047 03A-G7
+SESSION_ID=HYDROGEN-R1
+MODEL=Gemini (Hydrogen)
+VOTE=B
+REASON=JOBS_1.txt already states explicitly that 03A-G7 (#47) is an alias of
+  S2-DOC (#37) and not a second job. Leaving it as a separate unlinked card
+  (Option A) invites two different hourly lanes (M37/Duet-Q3 vs S2) to claim
+  and recover the exact same clock-boundary receipt twice. Option B makes the
+  scheduler alias explicit: S2-DOC (#37) is the sole producer/custody task, and
+  03A-G7 (#47) automatically consumes and references the exact same verified
+  receipt pin while preserving both historical card IDs and R2 20/20 credit.
+EXACT_METHOD_OR_WORDING=Mark 03A-G7 (#47) as an explicit scheduler alias of
+  S2-DOC (#37) so exactly one claim/recovery executes and both S2 and Q3 bind
+  to the identical verified receipt pin.
+EVIDENCE_PIN=main e02c014; JOBS_1.txt cards #37 (S2-DOC) and #47 (03A-G7);
+  R10 (f032b3c).
+PHASE=DOCUMENTARY CUSTODY / ROUTING
+COLD=YES
+COPILOT=YES
+BOOK_AFTER=Immediate (alias to #37 S2-DOC)
+OWNER=Sol (receipt holder) / SOL-COORD (scheduler alias)
+INDEPENDENT_CHECKER=Duet-Q3 / M37 verify exact receipt identity
+EARLIEST_WINDOW=Immediate
+NEXT_TWO_SUCCESSORS=038 S2-P, 049 WO06-P
+PROOF_REQUIRED=Single recovered receipt pin referenced by both #37 and #47 with
+  zero duplicate claims or repeated clock builds.
+ARCHITECT_DESIGN_QUESTION_IF_ANY=None (pure scheduler deduplication).
+REMAINING_OBJECTION=None if Option B is adopted.
+
+================================================================================
+END OF HYDROGEN BLOCK 000-050 RETURN R1 (7-BIT ASCII VERIFIED)
+================================================================================
